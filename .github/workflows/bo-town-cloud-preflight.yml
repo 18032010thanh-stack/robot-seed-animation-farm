@@ -9,20 +9,20 @@ permissions:
   contents: read
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libgl1-mesa-dri
           blender --version
           ffmpeg -version
       - name: Verify headless renderer
         run: |
           mkdir -p bo-town-production/preflight
-          blender -b -t 2 --python-expr "import bpy; s=bpy.context.scene; s.render.engine='BLENDER_WORKBENCH'; s.render.resolution_x=540; s.render.resolution_y=960; s.render.resolution_percentage=100; s.render.filepath='//bo-town-production/preflight/cloud-smoke.png'; bpy.ops.render.render(write_still=True)"
+          blender -b -t 2 --python-expr "import bpy, os; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_x=540; s.render.resolution_y=960; s.render.resolution_percentage=100; s.render.filepath=os.path.abspath('bo-town-production/preflight/cloud-smoke.png'); bpy.ops.render.render(write_still=True)"
           test -s bo-town-production/preflight/cloud-smoke.png
       - uses: actions/upload-artifact@v4
         with:
