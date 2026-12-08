@@ -1,0 +1,100 @@
+name: POV Monster - SourceIO isolated smoke
+on:
+  push:
+    branches: [pov-monster-sourceio-rd]
+    paths:
+      - '.github/workflows/pov-monster-sourceio-smoke.yml'
+      - 'projects/pov-monster-sourceio-rd/scripts/smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pov-monster-sourceio-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: ${{ github.ref == 'refs/heads/pov-monster-sourceio-rd' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      POV_SMOKE_OUT: ${{ runner.temp }}/pov-sourceio-out
+      BLENDER_USER_SCRIPTS: ${{ runner.temp }}/pov-blender-user/scripts
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Preflight and install pinned Blender and SourceIO
+        run: |
+          set -euo pipefail
+          mkdir -p "$POV_SMOKE_OUT" "$BLENDER_USER_SCRIPTS/addons"
+          nproc
+          free -h
+          df -h .
+          cd "$RUNNER_TEMP"
+          archive=blender-4.5.17-linux-x64.tar.xz
+          base=https://download.blender.org/release/Blender4.5
+          curl --fail --location --retry 2 --max-time 300 -o "$archive" "$base/$archive"
+          curl --fail --location --retry 2 --max-time 60 -o blender.sha256 "$base/blender-4.5.17.sha256"
+          awk -v name="$archive" '$NF==name || $NF=="*"name {print $1"  "name; found++} END {if(found!=1)exit 1}' blender.sha256 > blender-check.txt
+          sha256sum --strict --check blender-check.txt
+          tar -xf "$archive"
+          echo "$RUNNER_TEMP/blender-4.5.17-linux-x64" >> "$GITHUB_PATH"
+          curl --fail --location --retry 2 --max-time 120 -o SourceIO.zip https://github.com/REDxEYE/SourceIO/releases/download/6.1.0/SourceIO.zip
+          printf '%s  %s\n' dbfb12ec8904e5ccb5b109fe424317a76a4d8530075d9b5bcea3fab51d932da2 SourceIO.zip | sha256sum --check --strict
+          python3 - <<'PY'
+          import os, shutil, zipfile
+          from pathlib import Path
+          root = Path("sourceio-unpacked")
+          with zipfile.ZipFile("SourceIO.zip") as z:
+              for item in z.infolist():
+                  p = Path(item.filename)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise RuntimeError("unsafe archive path")
+              z.extractall(root)
+          candidates = [p.parent for p in root.rglob("__init__.py") if (p.parent / "library").is_dir() and (p.parent / "blender_bindings").is_dir()]
+          if len(candidates) != 1:
+              raise RuntimeError("Unexpected SourceIO package layout: " + str(candidates))
+          shutil.copytree(candidates[0], Path(os.environ["BLENDER_USER_SCRIPTS"]) / "addons" / "SourceIO")
+          PY
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Register SourceIO operators and render 2 seconds
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o "$POV_SMOKE_OUT/time.txt" blender -b --factory-startup --python-exit-code 1 --python projects/pov-monster-sourceio-rd/scripts/smoke.py 2>&1 | tee "$POV_SMOKE_OUT/blender.log"
+      - name: Encode and verify actual clip
+        run: |
+          set -euo pipefail
+          ffmpeg -v error -y -framerate 15 -start_number 1 -i "$POV_SMOKE_OUT/frames/frame-%04d.png" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$POV_SMOKE_OUT/smoke.mp4"
+          ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,nb_read_frames:format=duration -of json "$POV_SMOKE_OUT/smoke.mp4" > "$POV_SMOKE_OUT/ffprobe.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["POV_SMOKE_OUT"])
+          probe=json.loads((p/"ffprobe.json").read_text())
+          s=probe["streams"][0]
+          assert s["codec_name"]=="h264" and (s["width"],s["height"])==(320,180),s
+          assert s["avg_frame_rate"]=="15/1" and int(s["nb_read_frames"])==30,s
+          assert abs(float(probe["format"]["duration"])-2)<0.1,probe
+          m=json.loads((p/"metrics.json").read_text())
+          m["status"]="sourceio_registered_and_smoke_video_verified"
+          (p/"metrics.json").write_text(json.dumps(m,indent=2))
+          PY
+          sha256sum "$POV_SMOKE_OUT/smoke.mp4" > "$POV_SMOKE_OUT/sha256.txt"
+      - name: Upload temporary evidence only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pov-sourceio-smoke-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pov-sourceio-out/*.json
+            ${{ runner.temp }}/pov-sourceio-out/*.txt
+            ${{ runner.temp }}/pov-sourceio-out/*.log
+            ${{ runner.temp }}/pov-sourceio-out/smoke.mp4
+          retention-days: 7
+          if-no-files-found: warn
