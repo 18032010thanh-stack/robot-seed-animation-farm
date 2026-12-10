@@ -1,0 +1,83 @@
+name: AI video - AnimateDiff CPU smoke
+on:
+  push:
+    branches:
+      - experiment/ai-video-render
+    paths:
+      - .github/workflows/ai-video-smoke.yml
+permissions:
+  contents: read
+concurrency:
+  group: ai-video-smoke
+  cancel-in-progress: true
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - name: Check CPU and disk resources
+        run: |
+          lscpu | head -25
+          free -h
+          df -h .
+          command -v ffprobe
+      - name: Install pinned CPU runtime
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ai-video-venv"
+          source "$RUNNER_TEMP/ai-video-venv/bin/activate"
+          python -m pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir diffusers==0.32.2 transformers==4.49.0 accelerate==1.4.0 safetensors==0.5.3 huggingface-hub==0.29.3 imageio==2.37.0 imageio-ffmpeg==0.6.0
+      - name: Generate an actual video from a pretrained diffusion motion model
+        run: |
+          source "$RUNNER_TEMP/ai-video-venv/bin/activate"
+          mkdir -p ai-video-output
+          python -u - <<'PY'
+          import json, time, torch
+          from diffusers import AnimateDiffPipeline, MotionAdapter, EulerDiscreteScheduler
+          from diffusers.utils import export_to_video
+          from huggingface_hub import hf_hub_download
+          from safetensors.torch import load_file
+          start = time.monotonic()
+          torch.set_num_threads(4)
+          torch.set_num_interop_threads(1)
+          base = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+          motion = "ByteDance/AnimateDiff-Lightning"
+          checkpoint = "animatediff_lightning_4step_diffusers.safetensors"
+          adapter = MotionAdapter()
+          adapter.load_state_dict(load_file(hf_hub_download(motion, checkpoint)))
+          pipe = AnimateDiffPipeline.from_pretrained(base, motion_adapter=adapter, torch_dtype=torch.float32, use_safetensors=True, low_cpu_mem_usage=True)
+          pipe.to("cpu")
+          pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing="trailing", beta_schedule="linear")
+          pipe.enable_vae_slicing()
+          prompt = "A bright red toy ball rolling slowly across a wooden floor, warm window light, static camera, clean stylized 3D animation"
+          ready = time.monotonic()
+          with torch.inference_mode():
+              output = pipe(prompt=prompt, height=256, width=256, num_frames=8, num_inference_steps=4, guidance_scale=1.0, generator=torch.Generator(device="cpu").manual_seed(2026))
+          frames = output.frames[0]
+          export_to_video(frames, "ai-video-output/animatediff.mp4", fps=8)
+          with open("ai-video-output/metadata.json", "w") as f:
+              json.dump({"model":motion,"base":base,"checkpoint":checkpoint,"device":"cpu","seed":2026,"frames":len(frames),"fps":8,"width":256,"height":256,"steps":4,"prompt":prompt,"load_seconds":round(ready-start,2),"generation_and_encode_seconds":round(time.monotonic()-ready,2),"purpose":"CPU feasibility smoke test, not production quality"},f,indent=2)
+          PY
+      - name: Validate actual MP4
+        run: |
+          test -s ai-video-output/animatediff.mp4
+          ffprobe -v error -select_streams v:0 -show_streams -show_format -of json ai-video-output/animatediff.mp4 > ai-video-output/ffprobe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("ai-video-output/ffprobe.json"))
+          s=p["streams"][0]
+          assert s["width"]==256 and s["height"]==256 and int(s["nb_frames"])==8
+          assert float(p["format"]["duration"]) > 0
+          PY
+      - name: Upload verified video and metadata
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ai-video-animatediff-cpu
+          path: ai-video-output/
+          retention-days: 7
+          if-no-files-found: error
