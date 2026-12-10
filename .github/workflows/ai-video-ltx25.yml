@@ -1,0 +1,83 @@
+name: AI video - LTX 2.5 flagship free GPU test
+on:
+  push:
+    branches: [experiment/ai-video-render]
+    paths: ['.github/workflows/ai-video-ltx25.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ai-video-ltx25
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      GRADIO_ANALYTICS_ENABLED: "False"
+    steps:
+      - name: Install API client and video verification tool
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ltx"
+          source "$RUNNER_TEMP/ltx/bin/activate"
+          python -m pip install --disable-pip-version-check 'gradio_client>=2,<3'
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          ffprobe -version | sed -n '1p'
+      - name: Request real LTX 2.5 generation on official public ZeroGPU demo
+        run: |
+          source "$RUNNER_TEMP/ltx/bin/activate"
+          mkdir -p ai-video-output
+          python -u - <<'PY'
+          import json, time, shutil, pathlib, os, traceback
+          from importlib.metadata import version
+          from gradio_client import Client
+          out = pathlib.Path("ai-video-output")
+          prompt = ("A polished cinematic stylized 3D block-character animation. Vertical shot: an expressive blocky adult explorer in a blue jacket with a small brass lantern, slowly turns his head toward an old wooden door in a dim workshop. Warm lantern light sweeps naturally across the face, cool moonlight through a window, sharp clean geometry, detailed wood grain, steady framing, coherent character design, subtle environmental motion. One continuous shot, no cuts, no text, no watermark. Soft room ambience and a distant creak.")
+          metadata = {"model":"Lightricks/LTX-2.5 distilled 22B","space":"Lightricks/LTX-2.5","backend":"official public Hugging Face ZeroGPU demo","paid_api":False,"authentication":"anonymous public quota only","width":832,"height":1472,"requested_seconds":1.0,"seed":2026,"decoder":"conv","prompt":prompt,"client":version("gradio_client")}
+          t=time.monotonic()
+          try:
+              client=Client("Lightricks/LTX-2.5", verbose=True, httpx_kwargs={"timeout":180.0}, download_files=str(out.resolve()))
+              client.view_api()
+              result=client.predict(prompt, None, 1472, 832, 1.0, 2026, "conv", False, False, False, api_name="/run")
+              print("Returned:",repr(result))
+              v=result[0] if isinstance(result,(tuple,list)) else result
+              if isinstance(v,dict):
+                  v=v.get("video") or v.get("path")
+                  if isinstance(v,dict): v=v.get("path")
+              if not isinstance(v,str) or not pathlib.Path(v).is_file():
+                  raise RuntimeError("Provider did not return a downloaded video file")
+              dest=out/"ltx25.mp4"
+              if pathlib.Path(v).resolve()!=dest.resolve(): shutil.copyfile(v,dest)
+              metadata.update(status="downloaded",reported_length=str(result[-1]),elapsed_seconds=round(time.monotonic()-t,2))
+          except Exception as e:
+              metadata.update(status="failed",error_type=type(e).__name__,error=str(e),elapsed_seconds=round(time.monotonic()-t,2))
+              traceback.print_exc()
+              raise
+          finally:
+              (out/"metadata.json").write_text(json.dumps(metadata,indent=2))
+          PY
+      - name: Verify generated MP4 and extract actual frames
+        run: |
+          test -s ai-video-output/ltx25.mp4
+          ffprobe -v error -show_streams -show_format -of json ai-video-output/ltx25.mp4 > ai-video-output/ffprobe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("ai-video-output/ffprobe.json"))
+          s=next(x for x in p["streams"] if x["codec_type"]=="video")
+          assert s["width"]==832 and s["height"]==1472, s
+          assert float(p["format"]["duration"])>=0.8
+          print(s["width"],s["height"],s["avg_frame_rate"],p["format"]["duration"])
+          PY
+          ffmpeg -hide_banner -loglevel error -y -ss 0.5 -i ai-video-output/ltx25.mp4 -frames:v 1 ai-video-output/preview.png
+      - name: Upload result or failure metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ai-video-ltx25-result
+          path: |
+            ai-video-output/metadata.json
+            ai-video-output/ltx25.mp4
+            ai-video-output/ffprobe.json
+            ai-video-output/preview.png
+          retention-days: 7
+          if-no-files-found: warn
