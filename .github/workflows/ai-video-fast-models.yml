@@ -1,0 +1,121 @@
+name: AI video - distilled Wan CPU speed comparison
+on:
+  push:
+    branches: [experiment/ai-video-render]
+    paths: ['.github/workflows/ai-video-fast-models.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ai-video-fast-models
+  cancel-in-progress: true
+jobs:
+  benchmark:
+    name: ${{ matrix.model }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - model: fastwan-5b-q6-3step
+            weights: Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/3e8fe55/FastWan2.2-TI2V-5B-q6_k.gguf
+            recipe: fastwan
+            steps: 3
+          - model: wan-turbo-5b-q6-4step
+            weights: hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF/resolve/9873ba1/Wan2_2-TI2V-5B-Turbo-Q6_K.gguf
+            recipe: turbo
+            steps: 4
+    env:
+      ENGINE_COMMIT: 50caf6d45204e2abf81c257c2eb625309afc3b3a
+      MODEL_NAME: ${{ matrix.model }}
+      MODEL_WEIGHTS: ${{ matrix.weights }}
+      MODEL_RECIPE: ${{ matrix.recipe }}
+      MODEL_STEPS: ${{ matrix.steps }}
+      OMP_NUM_THREADS: '4'
+    steps:
+      - name: Runner preflight and dependencies
+        run: |
+          mkdir -p result
+          { lscpu; free -h; df -h .; } > result/runner.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg ninja-build cmake build-essential libssl-dev
+          ffprobe -version | sed -n '1p'
+      - name: Build native CPU engine at reviewed revision
+        run: |
+          git init "$RUNNER_TEMP/sdcpp"
+          git -C "$RUNNER_TEMP/sdcpp" remote add origin https://github.com/leejet/stable-diffusion.cpp.git
+          git -C "$RUNNER_TEMP/sdcpp" fetch --depth=1 origin "$ENGINE_COMMIT"
+          git -C "$RUNNER_TEMP/sdcpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/sdcpp" rev-parse HEAD)" = "$ENGINE_COMMIT"
+          git -C "$RUNNER_TEMP/sdcpp" submodule update --init --recursive --depth 1
+          cmake -S "$RUNNER_TEMP/sdcpp" -B "$RUNNER_TEMP/sdcpp/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DSD_CUDA=OFF -DSD_VULKAN=OFF -DSD_METAL=OFF -DGGML_NATIVE=ON -DSD_BUILD_EXAMPLES=ON
+          cmake --build "$RUNNER_TEMP/sdcpp/build" --target sd-cli --parallel 4
+          CLI="$RUNNER_TEMP/sdcpp/build/bin/sd-cli"
+          "$CLI" --help > result/engine-help.txt 2>&1
+          grep -q -- '--sigmas' result/engine-help.txt
+      - name: Fetch model weights only
+        run: |
+          mkdir -p "$RUNNER_TEMP/weights"
+          cd "$RUNNER_TEMP/weights"
+          curl -fL --retry 2 --max-time 1200 "https://huggingface.co/$MODEL_WEIGHTS" -o generator.gguf
+          curl -fL --retry 2 --max-time 1200 https://huggingface.co/off-grid-ai/Wan2.2-TI2V-5B-GGUF/resolve/8817cf6/wan2.2_vae.safetensors -o vae.safetensors
+          curl -fL --retry 2 --max-time 1200 https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7/umt5-xxl-encoder-Q4_K_M.gguf -o t5.gguf
+          sha256sum generator.gguf vae.safetensors t5.gguf > "$GITHUB_WORKSPACE/result/weights.sha256"
+      - name: Run comparable native AI generation on CPU
+        timeout-minutes: 50
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import json,os
+          p={k:os.environ[k] for k in ("MODEL_NAME","MODEL_WEIGHTS","MODEL_RECIPE","MODEL_STEPS","ENGINE_COMMIT")}
+          p.update(width=480,height=832,frames=17,fps=16,seed=2026,backend="GitHub Actions CPU only",purpose="speed/quality A/B preview")
+          json.dump(p,open("result/parameters.json","w"),indent=2)
+          PY
+          if [ "$MODEL_RECIPE" = fastwan ]; then
+            recipe=(--sampling-method lcm --sigmas 1,0.757,0.522,0)
+          else
+            recipe=(--sampling-method euler --flow-shift 3.0)
+          fi
+          CLI="$RUNNER_TEMP/sdcpp/build/bin/sd-cli"
+          /usr/bin/time -v -o result/timing.txt "$CLI" -M vid_gen \
+            --diffusion-model "$RUNNER_TEMP/weights/generator.gguf" \
+            --vae "$RUNNER_TEMP/weights/vae.safetensors" \
+            --t5xxl "$RUNNER_TEMP/weights/t5.gguf" \
+            --threads 4 --mmap --flash-attn off,diffusion=on --vae-tiling --vae-tile-size 256x256 \
+            "${recipe[@]}" --cfg-scale 1 --steps "$MODEL_STEPS" \
+            -W 480 -H 832 --video-frames 17 --fps 16 -s 2026 \
+            -p "Polished cinematic stylized 3D block-character animation, an adult blocky explorer with a warm lantern slowly turning his head toward an old wooden door in a dark workshop, subtle natural body motion, coherent geometry, cinematic lighting, sharp detailed wood textures, steady camera" \
+            -o "$GITHUB_WORKSPACE/result/raw.avi" 2>&1 | tee result/inference.log
+      - name: Verify video, frame count and nonidentical frames
+        run: |
+          ffmpeg -v error -y -i result/raw.avi -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart result/video.mp4
+          ffprobe -v error -count_frames -show_streams -show_format -of json result/video.mp4 > result/ffprobe.json
+          ffmpeg -v error -y -i result/video.mp4 -frames:v 1 result/preview.png
+          ffmpeg -v error -i result/video.mp4 -f framemd5 result/frames.md5
+          python3 - <<'PY'
+          import json,pathlib
+          p=json.load(open("result/ffprobe.json"))
+          s=next(x for x in p["streams"] if x["codec_type"]=="video")
+          assert (s["width"],s["height"])==(480,832)
+          assert int(s["nb_read_frames"])>=17
+          rows=[x.rsplit(",",1)[-1].strip() for x in pathlib.Path("result/frames.md5").read_text().splitlines() if x and not x.startswith("#")]
+          assert len(set(rows))>1
+          print("Validated actual video",s["width"],s["height"],s["nb_read_frames"])
+          PY
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.model }}-evidence
+          path: |
+            result/*.txt
+            result/*.log
+            result/*.json
+            result/*.sha256
+            result/*.md5
+            result/*.mp4
+            result/*.png
+          retention-days: 7
+          if-no-files-found: warn
