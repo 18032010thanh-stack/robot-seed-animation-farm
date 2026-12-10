@@ -1,0 +1,90 @@
+name: AI video - Wan 2.2 5B native GitHub CPU test
+on:
+  push:
+    branches: [experiment/ai-video-render]
+    paths: ['.github/workflows/ai-video-wan22-cpu.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ai-video-wan22-cpu
+  cancel-in-progress: true
+jobs:
+  pipeline-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "4"
+      ENGINE_COMMIT: "1f843098c1f25f432846aa7e4fc11011b53ff51c"
+    steps:
+      - name: Verify runner and install local build dependencies
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/ai-video-output"
+          { lscpu; free -h; df -h .; } > ai-video-output/runner.txt
+          cat ai-video-output/runner.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg ninja-build cmake build-essential libssl-dev
+          ffprobe -version | sed -n '1p'
+      - name: Build pinned CPU-only inference engine
+        run: |
+          git init "$RUNNER_TEMP/sdcpp"
+          git -C "$RUNNER_TEMP/sdcpp" remote add origin https://github.com/leejet/stable-diffusion.cpp.git
+          git -C "$RUNNER_TEMP/sdcpp" fetch --depth=1 origin "$ENGINE_COMMIT"
+          git -C "$RUNNER_TEMP/sdcpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/sdcpp" rev-parse HEAD)" = "$ENGINE_COMMIT"
+          git -C "$RUNNER_TEMP/sdcpp" submodule update --init --recursive --depth 1
+          cmake -S "$RUNNER_TEMP/sdcpp" -B "$RUNNER_TEMP/sdcpp/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DSD_CUDA=OFF -DSD_VULKAN=OFF -DSD_METAL=OFF -DGGML_NATIVE=ON -DSD_BUILD_EXAMPLES=ON
+          cmake --build "$RUNNER_TEMP/sdcpp/build" --target sd-cli --parallel 4
+          "$RUNNER_TEMP/sdcpp/build/bin/sd-cli" --help > ai-video-output/engine-help.txt 2>&1
+      - name: Download public model weight files only (no external inference)
+        run: |
+          mkdir -p "$RUNNER_TEMP/wan"
+          cd "$RUNNER_TEMP/wan"
+          curl --fail --location --retry 2 --max-time 1200 -o transformer.gguf https://huggingface.co/unsloth/Wan2.2-TI2V-5B-GGUF/resolve/main/Wan2.2-TI2V-5B-Q5_K_M.gguf
+          curl --fail --location --retry 2 --max-time 1200 -o vae.safetensors https://huggingface.co/off-grid-ai/Wan2.2-TI2V-5B-GGUF/resolve/main/wan2.2_vae.safetensors
+          curl --fail --location --retry 2 --max-time 1200 -o umt5.gguf https://huggingface.co/off-grid-ai/Video-Companions-GGUF/resolve/main/umt5-xxl-encoder-Q4_K_M.gguf
+          sha256sum transformer.gguf vae.safetensors umt5.gguf > "$GITHUB_WORKSPACE/ai-video-output/weights.sha256"
+      - name: Native 704x1280 model inference on this runner
+        timeout-minutes: 65
+        run: |
+          mkdir -p ai-video-output
+          cat > ai-video-output/parameters.json <<'EOF'
+          {"model":"Wan2.2 TI2V 5B","quant":"Q5_K_M","text_encoder_quant":"Q4_K_M","backend":"local GitHub-hosted CPU","engine":"1f843098c1f25f432846aa7e4fc11011b53ff51c","width":704,"height":1280,"frames":17,"fps":24,"steps":16,"cfg":6,"seed":2026,"purpose":"bounded integration test, not a production clip"}
+          EOF
+          /usr/bin/time -v "$RUNNER_TEMP/sdcpp/build/bin/sd-cli" -M vid_gen \
+            --diffusion-model "$RUNNER_TEMP/wan/transformer.gguf" \
+            --vae "$RUNNER_TEMP/wan/vae.safetensors" \
+            --t5xxl "$RUNNER_TEMP/wan/umt5.gguf" \
+            --threads 4 --mmap --fa --vae-tiling --vae-tile-size 256x256 \
+            --sampling-method euler --flow-shift 3.0 --cfg-scale 6.0 --steps 16 \
+            -W 704 -H 1280 --video-frames 17 --fps 24 --seed 2026 \
+            -p "Polished cinematic stylized 3D block-character animation, an adult blocky explorer with a warm lantern turning his head toward an old wooden door in a dark workshop, subtle natural body motion, coherent geometry, cinematic lighting, clean sharp detailed image, steady camera" \
+            -n "blurry, low resolution, distorted anatomy, flickering, text, watermark" \
+            -o "$GITHUB_WORKSPACE/ai-video-output/wan22.webm" \
+            2>&1 | tee ai-video-output/inference.log
+      - name: Verify real video frames and encode MP4 without upscaling
+        run: |
+          ffmpeg -v error -y -i ai-video-output/wan22.webm -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -movflags +faststart ai-video-output/wan22.mp4
+          ffprobe -v error -count_frames -show_streams -show_format -of json ai-video-output/wan22.mp4 > ai-video-output/ffprobe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("ai-video-output/ffprobe.json"))
+          s=next(x for x in p["streams"] if x["codec_type"]=="video")
+          assert (s["width"],s["height"])==(704,1280), s
+          assert int(s["nb_read_frames"])>=17, s
+          print("Verified native video:",s["width"],s["height"],s["nb_read_frames"])
+          PY
+          ffmpeg -v error -y -i ai-video-output/wan22.mp4 -frames:v 1 ai-video-output/preview.png
+          ffmpeg -v error -i ai-video-output/wan22.mp4 -f framemd5 ai-video-output/frames.md5
+          python3 - <<'PY'
+          from pathlib import Path
+          rows=[x.split(",")[-1].strip() for x in Path("ai-video-output/frames.md5").read_text().splitlines() if x and not x.startswith("#")]
+          assert len(set(rows))>1, "No distinct video frames"
+          PY
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wan22-native-cpu-test
+          path: ai-video-output/
+          retention-days: 7
+          if-no-files-found: warn
