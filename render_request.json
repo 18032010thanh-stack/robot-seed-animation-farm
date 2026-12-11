@@ -1,5 +1,5 @@
 {
-  "request_id": "independent-r02-native-motion-and-art",
+  "request_id": "independent-r03-new-native-motion",
   "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
   "fps": 30,
   "resolution": [
@@ -10,38 +10,31 @@
   "max_parallel": 2,
   "tasks": [
     {
-      "id": "opening-motion-r02",
-      "script": "src/opening_plate.py",
+      "id": "cuff-motion-r03",
+      "script": "src/cuff/motion_v2.py",
       "range": [
-        0,
-        62
+        315,
+        376
       ],
       "audit_frames": [
-        0,
-        30,
-        61
+        315,
+        345,
+        375
       ]
     },
     {
-      "id": "cuff-art-r02",
-      "script": "src/cuff/build_scene.py",
-      "frames": [
-        330
-      ]
-    },
-    {
-      "id": "stage-motion-r02",
-      "script": "src/stage/build_scene.py",
+      "id": "lifter-motion-r03",
+      "script": "src/lifter_closeup.py",
       "range": [
-        936,
-        1009
+        62,
+        92
       ],
       "audit_frames": [
-        936,
-        975,
-        1008
+        62,
+        72,
+        91
       ]
     }
   ],
-  "purpose": "Second source-comparison revision; continuous native scene verification for opening and wet academy. Not film approval."
+  "purpose": "New cuff articulation and bodybuilder closeup motion, with independent rebuild audit. Previous pilot issues and full-film work remain open."
 }
