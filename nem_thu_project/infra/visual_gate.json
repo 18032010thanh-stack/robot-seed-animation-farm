@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "reviewed": true,
+  "technical_only": true,
+  "render_key": "f1545faf41eed4107126cbef594768330f25ed0335b528905c0a39f2e398e879",
+  "preview_run_id": 48742543647,
+  "preview_head": "74e5d990d9415500ac07518c9c58c588fa402baa",
+  "audio_artifact_id": 16499716366,
+  "audio_sha256": "ac366b5918e7340178a116b97199889f993c12951f7267b4d3450d442e49a902",
+  "timing_sha256": "2c570ff933f36d752546575655c506ec1d5bb4de893f609b6aa25448bbd22fc4",
+  "review_method": "Actual GitHub 10 native stills, all 60 decoded motion frames in contact sheets, selected native frames and consecutive landing sequence; root plus independent reviewers. No real-time playback or audio audition claimed.",
+  "review_findings": [
+    "Ten native 1080x1920 Blender5 stills show no blocking geometry, missing texture or unreadable Vietnamese glyph issue in the sampled frames.",
+    "Both raw and composed two-second clips decode as 60 frames at 30fps, native 1080x1920 H264 yuv420p; 60 distinct decoded frames, zero adjacent duplicates and no black frames detected.",
+    "Actual jump sequence including F28-F35 shows coherent takeoff, apex, descent, small landing recovery and next jump; no observed wall/platform penetration or camera teleport.",
+    "Native composite F30 and twelve-frame sequence have stable readable first card and visible near platforms. Maximum later cumulative card intentionally covers the distant route; near surface remains partly visible in the sampled F923.",
+    "Raw PNG frame zero from separate proof and motion jobs is pixel-identical despite different PNG metadata hashes.",
+    "Audio bytes and segment timings are the verified original preview narration; measured WAV loudness -16.14 LUFS and true peak -1.50 dBTP; no human audition is claimed.",
+    "Fine temporal shimmer is not fully certified by still-sequence inspection. Full output must be reviewed at material transitions, card changes, chunk joins and final landing before delivery."
+  ],
+  "preview_artifacts": [
+    {
+      "id": 16500300191,
+      "role": "ten-still-proof",
+      "zip_sha256": "a9cbc9528fd21782668aa7b83e61cae3c1661cabbe13bacd651c5268da1d10a3"
+    },
+    {
+      "id": 16501051475,
+      "role": "raw-motion-60-frames",
+      "zip_sha256": "cfdc7bfb518e954f8697d892adc7b2fe964f97facee8b89c2e34eb979c6f17f3",
+      "video_sha256": "ca7c69ecc95165e86c26e03905c415fc3b84709f76055b0f66ba2736ec86987a"
+    },
+    {
+      "id": 16500247743,
+      "role": "composed-preview",
+      "zip_sha256": "203a372804500cb3cc3bf23fcd9ebdfd1910a4eb2f8ea202793d03e5df301879",
+      "video_sha256": "deb7009befc4d265c8cd976ae827b6beef1b09366b1db8cd99e11e8df3b82114"
+    },
+    {
+      "id": 16499716366,
+      "role": "exact-reusable-audio",
+      "zip_sha256": "59ede8b0324b4e55d7b07b8d3c0c6f66fc01bda54610f5b700bf659805cb19a6"
+    }
+  ],
+  "local_evidence_sha256": {
+    "CLOUD_VISUAL_QA.md": "a74bc99593ab33b8f9606f4655e44b397f4fa9729bd9ea4ca0581983930ac4d1",
+    "MOTION_QA.json": "cc87a5ea33fd3e4dfedda6807dac29e55d57eed420d2721b469e3736be86e040"
+  },
+  "remaining_final_checks": [
+    "1087 decoded frames in exact order",
+    "Card transition timing and long-card near-platform visibility",
+    "All chunk joins",
+    "Last two seconds landing/cut",
+    "Final audio decode, level and duration"
+  ]
+}
