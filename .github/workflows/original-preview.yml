@@ -1,0 +1,123 @@
+name: Original YouTube - three preview stills
+
+# Review boundary: this workflow produces three PNGs for the user's visual review.
+# It has no video-render mode. A full render needs a later, explicit instruction.
+# The independent branch pattern avoids the legacy xa-don-365-* push workflow.
+on:
+  push:
+    branches:
+      - 'original-youtube-*'
+    paths:
+      - 'original/**'
+      - '.github/workflows/original-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: original-youtube-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  preview:
+    # Also protect manual dispatch from running on the legacy project branch.
+    if: startsWith(github.ref, 'refs/heads/original-youtube-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout this preview commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+
+      - name: Install verified CPU rasterizer and font dependencies
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip check
+          python tools/fetch_fonts.py
+          mkdir -p out/original
+
+      - name: Render hook preview only
+        run: python original/render_preview.py --shot hook --output out/original/hook.png
+
+      - name: Publish hook PNG immediately
+        if: always() && hashFiles('out/original/hook.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: original-preview-${{ github.run_id }}-a${{ github.run_attempt }}-hook
+          path: out/original/hook.png
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Render training preview only
+        run: python original/render_preview.py --shot training --output out/original/training.png
+
+      - name: Publish training PNG immediately
+        if: always() && hashFiles('out/original/training.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: original-preview-${{ github.run_id }}-a${{ github.run_attempt }}-training
+          path: out/original/training.png
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Render rescue preview only
+        run: python original/render_preview.py --shot rescue --output out/original/rescue.png
+
+      - name: Publish rescue PNG immediately
+        if: always() && hashFiles('out/original/rescue.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: original-preview-${{ github.run_id }}-a${{ github.run_attempt }}-rescue
+          path: out/original/rescue.png
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Record preview provenance
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+
+          lines = [
+              '# Original YouTube preview',
+              '',
+              'This workflow requests three still PNGs and contains no full-video render or encoding step.',
+              '',
+              f"Commit: `{os.environ['GITHUB_SHA']}`",
+              '',
+              '| Shot | File | SHA-256 |',
+              '| --- | --- | --- |',
+          ]
+          for shot in ('hook', 'training', 'rescue'):
+              path = Path('out/original') / f'{shot}.png'
+              digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else 'not produced'
+              lines.append(f'| {shot} | `{path}` | `{digest}` |')
+          lines.extend(['', 'Full render remains pending the user\'s review of these preview images.'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('\n'.join(lines) + '\n')
+          PY
