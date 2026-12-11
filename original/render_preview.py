@@ -386,7 +386,7 @@ def main():
     args=p.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     renderer=Original();im=renderer.draw(args.shot)
-    raw=im.encodeToData(skia.kPNG)
+    raw=im.encodeToData(skia.kPNG,100)
     import io
     final=Image.open(io.BytesIO(bytes(raw))).convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
     final.save(args.output,optimize=True)
