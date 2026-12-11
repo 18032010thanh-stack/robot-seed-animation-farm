@@ -101,7 +101,7 @@
         "openclipart_fence.svg",
         "barred_fence.svg"
       ],
-      "transform": "Wiremesh source scaled600→300 then tiled/cropped1080x200; alpha0.28. Rails/posts cropped from Pinhead existing fence icon then scaled/positioned. White alpha.",
+      "transform": "Wiremesh source scaled600→396 then tiled/cropped1080x200; alpha0.28; horizontal mesh period≈22px. Rails/posts cropped from Pinhead existing fence icon then scaled/positioned; five posts centered60/300/540/780/1020. White alpha.",
       "target_top_left": [
         0,
         1380
@@ -110,14 +110,20 @@
         "top_rail_y": 0,
         "bottom_rail_y": 195,
         "post_x": [
-          0,
-          180,
-          360,
+          57,
+          297,
+          537,
+          777,
+          1017
+        ],
+        "post_centers_x": [
+          60,
+          300,
           540,
-          720,
-          900,
-          1074
-        ]
+          780,
+          1020
+        ],
+        "post_width": 6
       },
       "usage": "drawImageRect1080x200; colorize alpha mask with dark gray.",
       "path": "assets/prepared/fence.png",
@@ -131,9 +137,9 @@
         1080,
         200
       ],
-      "sha256": "91ef76d9d440316d4cdb8a141dc62d4b8e07a3514a36690207512b0eaff92ca9",
-      "bytes": 20180,
-      "visual_check": "Checked extracted source artwork and prepared asset in inspection board; not a rendered scene/proof."
+      "sha256": "9a2f00770f73bb7fce7e364de3accd2979784372fa26c8811144979b23900d7b",
+      "bytes": 11513,
+      "visual_check": "Source/GitHub proof QA: source mesh period≈22px vs prior proof16.67px, source five posts≈60/300/540/780/1020; revised existing asset scale/placement accordingly. No local scene render."
     },
     "lamp": {
       "sources": [

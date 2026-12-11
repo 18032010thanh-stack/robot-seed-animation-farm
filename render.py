@@ -61,6 +61,19 @@ def line_path(points, close=False):
     return path
 
 
+def landscape_path(points, fill=False):
+    """Smooth distant terrain from measured silhouette anchors, never a prop."""
+    path=skia.Path()
+    path.moveTo(*points[0])
+    for i in range(1,len(points)-1):
+        a,b=points[i],points[i+1]
+        path.quadTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)
+    path.lineTo(*points[-1])
+    if fill:
+        path.lineTo(1080,1580);path.lineTo(0,1580);path.close()
+    return path
+
+
 class Renderer:
     def __init__(self, scale=1.0, motion_samples=1):
         self.scale = scale
@@ -124,7 +137,7 @@ class Renderer:
 
     def text(self, c, text, cx, top, height, tracking=0, color=TEXT_WHITE,
              red_words=(), target_width=None, max_width=None, alpha=1.0, glow=5,
-             reveal=1.0):
+             reveal=1.0,glow_color=None):
         """Pixel anchored text; colors are assigned before reveal, center stays fixed."""
         if not text or alpha <= 0:
             return
@@ -153,7 +166,7 @@ class Renderer:
             x=-total/2
             for i,(ch,w) in enumerate(zip(text,widths)):
                 if i < visible and ch != ' ':
-                    p=paint(colors[i],alpha*(.23 if soft else 1),blur=glow if soft else 0)
+                    p=paint(glow_color if soft and glow_color else colors[i],alpha*(.23 if soft else 1),blur=glow if soft else 0)
                     c.drawString(ch,x,baseline,f,p)
                 x+=w+tracking
         c.restore()
@@ -181,42 +194,50 @@ class Renderer:
         s=skia.Surface(WIDTH,HEIGHT)
         c=s.getCanvas();c.clear(rgba((6,6,6)))
         self.radial(c,540,1200,680,(24,26,31),.55)
-        for x in [180,980]:
-            self.radial(c,x,1130,400,(114,77,33),.29)
+        lower=[(0,1238),(45,1286),(100,1257),(150,1276),(196,1288),
+               (241,1280),(284,1258),(328,1276),(371,1237),(412,1294),
+               (459,1302),(497,1328),(544,1283),(578,1294),(617,1327),
+               (665,1335),(705,1291),(748,1272),(789,1300),(832,1306),
+               (868,1341),(911,1320),(950,1305),(993,1329),(1033,1301),(1080,1324)]
+        c.drawPath(landscape_path(lower,True),paint((10,11,14)))
+        if winter:
+            upper=[(0,1175),(52,1175),(100,1149),(137,1183),(198,1184),
+                   (246,1163),(288,1126),(333,1143),(375,1124),(420,1161),
+                   (474,1134),(520,1155),(565,1192),(614,1158),(655,1135),
+                   (696,1141),(735,1102),(755,1091),(779,1113),(809,1126),
+                   (838,1123),(880,1163),(913,1147),(951,1152),(981,1148),
+                   (1015,1129),(1050,1135),(1080,1158)]
+            c.drawPath(landscape_path(upper),paint((47,47,47),.76,5))
+            c.drawPath(landscape_path(lower),paint((39,39,42),.72,6))
+        for x in [190,970]:
+            self.radial(c,x,1130,400,(114,77,33),.25)
             cone=line_path([(x-9,1061),(x+10,1061),(x+89,1580),(x-90,1580)],True)
-            p=paint((104,78,43),.19)
+            p=paint((104,78,43),.17)
             c.drawPath(cone,p)
             self.asset(c,'lamp',(x-44,1045,x+12,1582),tint=(57,48,36))
             c.save();c.clipRect(skia.Rect.MakeLTRB(x-12,1055,x+17,1066))
             self.asset(c,'lamp',(x-44,1045,x+12,1582),tint=(239,215,158))
             c.restore()
             self.radial(c,x,1060,35,(223,180,94),.10)
-        # Landscape is a transformed existing silhouette, not generated props.
-        for x,flip in [(-80,False),(475,True)]:
-            if winter:
-                self.asset(c,'shrub',(x,1090,x+780,1390),tint=(46,46,46),alpha=.85)
-                self.asset(c,'shrub',(x,1095,x+780,1395),tint=(9,10,13))
-            else:
-                self.asset(c,'shrub',(x,1230,x+780,1420),tint=(7,8,10))
-        self.asset(c,'fence',(0,1377,1080,1582),tint=(37,39,41),alpha=.65)
-        self.asset(c,'bar',(19,813,1061,1581),tint=(39,39,39))
-        c.save();c.clipRect(skia.Rect.MakeLTRB(15,812,1066,826))
-        self.asset(c,'bar',(19,813,1061,1581),tint=(87,87,87))
+        self.asset(c,'fence',(0,1377,1080,1572),tint=(37,39,41),alpha=.65)
+        self.asset(c,'bar',(33,822,1047,1564),tint=(39,39,39))
+        c.save();c.clipRect(skia.Rect.MakeLTRB(30,822,1050,834))
+        self.asset(c,'bar',(33,822,1047,1564),tint=(79,79,79))
         c.restore()
-        c.save();c.clipRect(skia.Rect.MakeLTRB(15,812,1066,815))
-        self.asset(c,'bar',(19,813,1061,1581),tint=(150,150,150))
+        c.save();c.clipRect(skia.Rect.MakeLTRB(30,822,1050,824))
+        self.asset(c,'bar',(33,822,1047,1564),tint=(116,116,116))
         c.restore()
         if winter:
-            c.save();c.clipRect(skia.Rect.MakeLTRB(15,812,1066,819))
-            self.asset(c,'bar',(19,813,1061,1581),tint=(211,211,211))
+            c.save();c.clipRect(skia.Rect.MakeLTRB(30,821,1050,824))
+            self.asset(c,'bar',(33,822,1047,1564),tint=(151,151,151))
             c.restore()
             p=skia.Paint(AntiAlias=True)
-            p.setShader(skia.GradientShader.MakeLinear((0,1574),(0,1620),
-                [rgba((188,188,188)),rgba((10,10,10))]))
-            c.drawRect(skia.Rect.MakeLTRB(0,1574,1080,1620),p)
-            c.drawLine(0,1376,1080,1376,paint((177,177,177),.75,3))
+            p.setShader(skia.GradientShader.MakeLinear([(0,1570),(0,1620)],
+                [rgba((72,73,76)),rgba((26,26,26)),rgba((10,10,10))],[0,.6,1]))
+            c.drawRect(skia.Rect.MakeLTRB(0,1570,1080,1620),p)
+            c.drawLine(0,1372,1080,1372,paint((158,158,158),.70,3))
         else:
-            c.drawLine(0,1582,1080,1582,paint((62,62,62),.65,1))
+            c.drawLine(0,1572,1080,1572,paint((48,48,48),.65,1))
         im=s.makeImageSnapshot()
         self.backgrounds[winter]=im
         return im
@@ -237,11 +258,14 @@ class Renderer:
                     continue
                 wrist=points.get('wrist_'+side);elbow=points.get('elbow_'+side);shoulder=points.get('shoulder_'+side)
                 if wrist and elbow and shoulder:
-                    # Strain follows the actual articulated chain.
+                    # Red strain belongs to the articulated arm, with a soft halo.
                     offset=3 if side=='r' else -3
                     chain=[(wrist[0]+offset,wrist[1]+3),(elbow[0]+offset,elbow[1]),(shoulder[0]+offset,shoulder[1])]
-                    c.drawPath(line_path(chain),paint((153,22,38),opacity*strain,5))
-                    c.drawCircle(*wrist,10,paint((171,22,40),opacity*strain))
+                    c.drawPath(line_path(chain),paint((150,18,34),opacity*strain*.50,30,11))
+                    colored_chain=chain if a.get('day',1)==365 else chain[:2]
+                    c.drawPath(line_path(colored_chain),paint((153,22,38),opacity*strain,7))
+                    c.drawRoundRect(skia.Rect.MakeLTRB(wrist[0]-19,wrist[1]-10,wrist[0]+19,wrist[1]+10),
+                                    3,3,paint((153,18,34),opacity*strain))
                     for k in range(3):
                         dx=(k-1)*11
                         c.drawLine(wrist[0]+dx,wrist[1]+5,wrist[0]+dx-2,wrist[1]+19+7*k,
@@ -285,7 +309,8 @@ class Renderer:
             self.text(c,name.upper(),x,387,33,tracking=5,target_width=width,
                       color=RED if name=='obsession' else TEXT_WHITE,glow=7 if name=='obsession' else 3)
             count=frame['counters'][name]
-            self.text(c,f'{count:,}',x,442,60,tracking=3.5,color=(241,231,232) if name=='obsession' else (233,233,233),glow=7)
+            self.text(c,f'{count:,}',x,440,60,tracking=3.5,color=(236,197,201) if name=='obsession' else (233,233,233),
+                      glow=10 if name=='obsession' else 7,glow_color=RED if name=='obsession' else None)
 
     def captions(self,c,frame):
         t=frame['time']
@@ -302,12 +327,12 @@ class Renderer:
         ]
         for start,end,who,lines,redwords in events:
             if start<=t<end:
-                a=actors[who];head=a['points']['head'];cx=head[0]
-                h=33;spacing=49
-                top=head[1]-(171 if len(lines)>1 else 124)
+                a=actors[who];head=a['points']['head'];cx=head[0]+(12 if who=='motivation' else -17)
+                h=36;spacing=49
+                top=head[1]-(165 if len(lines)>1 else 118)
                 # Keep a long right-column line inside the reference canvas.
-                maxwidth=395 if who=='obsession' else 340
-                cx=clamp(cx,maxwidth/2+15,1080-maxwidth/2-15)
+                maxwidth=355 if who=='obsession' else 340
+                cx=clamp(cx,maxwidth/2+5,1080-maxwidth/2-5)
                 alpha=min(smooth(start,start+.055,t),1-smooth(end-.08,end,t))
                 progress=clamp((t-start)/.24)
                 total=sum(len(s) for s in lines)
@@ -315,7 +340,7 @@ class Renderer:
                 used=0
                 for n,line in enumerate(lines):
                     rev=clamp((count-used)/max(1,len(line)));used+=len(line)
-                    self.text(c,line,cx,top+n*spacing,h,tracking=2.1,red_words=redwords,
+                    self.text(c,line,cx,top+n*spacing,h,tracking=3.8,red_words=redwords,
                               max_width=maxwidth,alpha=alpha,glow=7,reveal=rev)
         if t>=47.7:
             self.text(c,'WHICH ONE ARE YOU?',540,637,66,tracking=4,target_width=840,
@@ -323,8 +348,9 @@ class Renderer:
 
     def weather(self,c,frame):
         t=frame['time'];day=frame['day']
+        c.save();c.clipRect(skia.Rect.MakeLTRB(0,140,1080,1574))
         if day==100:
-            for i in range(104):
+            for i in range(172):
                 u=((i*0.61803398875+.187)%1)
                 v=((i*.41421356237+.423)%1)
                 speed=900+400*((i*.739)%1)
@@ -332,7 +358,7 @@ class Renderer:
                 x=(u*1240+105*(t-25.2))%1240-80
                 length=46+83*((i*.291)%1)
                 c.drawLine(x,y,x+length*.14,y+length,
-                           paint((189,193,199),.10+.22*((i*.373)%1),.9+((i*.733)%1)))
+                           paint((189,193,199),(.10+.22*((i*.373)%1))*smooth(200,370,y),.9+((i*.733)%1)))
         elif day==365:
             for i in range(290):
                 u=((i*.61803398875+.107)%1)
@@ -342,6 +368,7 @@ class Renderer:
                 x=(u*1140+16*math.sin(t*.8+i*.91)+14*(t-36.7))%1140-30
                 r=.65+3.3*((i*.397)%1)**2
                 c.drawCircle(x,y,r,paint((229,232,233),.28+.50*((i*.317)%1)))
+        c.restore()
 
     def cards(self,c,frame):
         for card in frame.get('cards',[]):

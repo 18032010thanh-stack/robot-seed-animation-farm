@@ -44,6 +44,8 @@ jobs:
     timeout-minutes: 5
     outputs:
       mode: ${{ steps.request.outputs.mode }}
+      proof_frames: ${{ steps.request.outputs.proof_frames }}
+      include_motion: ${{ steps.request.outputs.include_motion }}
     steps:
       - name: Checkout this independent project
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -83,6 +85,7 @@ jobs:
             python tools/fetch_fonts.py
           fi
       - name: Render proof frame 000060
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 60)
         run: |
           python render.py --frames '60' --output out/proof_stills/f000060 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f000060 --output out/proof_stills/f000060/manifest.json --frames '60'
@@ -96,6 +99,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 000300
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 300)
         run: |
           python render.py --frames '300' --output out/proof_stills/f000300 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f000300 --output out/proof_stills/f000300/manifest.json --frames '300'
@@ -109,6 +113,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 000588
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 588)
         run: |
           python render.py --frames '588' --output out/proof_stills/f000588 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f000588 --output out/proof_stills/f000588/manifest.json --frames '588'
@@ -122,6 +127,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 001590
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 1590)
         run: |
           python render.py --frames '1590' --output out/proof_stills/f001590 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f001590 --output out/proof_stills/f001590/manifest.json --frames '1590'
@@ -135,6 +141,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 002280
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 2280)
         run: |
           python render.py --frames '2280' --output out/proof_stills/f002280 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f002280 --output out/proof_stills/f002280/manifest.json --frames '2280'
@@ -148,6 +155,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 002400
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 2400)
         run: |
           python render.py --frames '2400' --output out/proof_stills/f002400 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f002400 --output out/proof_stills/f002400/manifest.json --frames '2400'
@@ -161,6 +169,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 002886
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 2886)
         run: |
           python render.py --frames '2886' --output out/proof_stills/f002886 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f002886 --output out/proof_stills/f002886/manifest.json --frames '2886'
@@ -174,6 +183,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render proof frame 002998
+        if: contains(fromJSON(needs.plan.outputs.proof_frames), 2998)
         run: |
           python render.py --frames '2998' --output out/proof_stills/f002998 --scale 1
           python tools/frame_manifest.py --input out/proof_stills/f002998 --output out/proof_stills/f002998/manifest.json --frames '2998'
@@ -187,10 +197,12 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Render and encode the 0.2-2.2 second motion proof
+        if: needs.plan.outputs.include_motion == 'true'
         run: |
           python render.py --start 12 --end 132 --output out/motion_frames --scale 1
           python tools/assemble.py --frames out/motion_frames --start 12 --end 132 --output out/motion/xa_don_motion_0p2_2p2.mp4 --preset fast
       - name: Publish motion proof as soon as encoded
+        if: always() && needs.plan.outputs.include_motion == 'true' && hashFiles('out/motion/*.mp4') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: motion-${{ github.run_id }}-a${{ github.run_attempt }}-f000012-000131
@@ -200,7 +212,7 @@ jobs:
           retention-days: 7
       - name: Assemble the proof overview and complete PNG gallery
         if: always() && hashFiles('out/proof_stills/**/*.png') != ''
-        run: python tools/contact_sheet.py --input out/proof_stills --output out/proof_stills/contact.jpg --columns 4 --max-frames 8 --title 'Xa don 365 - eight rendered proof frames'
+        run: python tools/contact_sheet.py --input out/proof_stills --output out/proof_stills/contact.jpg --columns 4 --max-frames 8 --title 'Xa don 365 - selected rendered proof frames'
       - name: Publish proof overview with every original PNG
         if: always() && hashFiles('out/proof_stills/**/*.png') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

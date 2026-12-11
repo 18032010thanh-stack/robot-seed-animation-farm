@@ -21,8 +21,8 @@ FPS = 60
 N_FRAMES = 2999
 DURATION = N_FRAMES / FPS
 WIDTH, HEIGHT = 1080, 1920
-BAR_Y = 823.0
-GROUND_Y = 1580.0
+BAR_Y = 830.0
+GROUND_Y = 1570.0
 HEAD_RADIUS = 35.5
 LINE_WIDTH = 22.0
 UPPER_ARM = 77.0
@@ -37,6 +37,7 @@ COUNTER_ANCHORS = (
     (16.3, 30, 8, 1346, 5690), (17., 30, 8, 1348, 5694),
     (18., 30, 8, 1350, 5699), (20., 30, 8, 1350, 5704),
     (23.1, 30, 8, 1352, 5711), (25.2, 100, 8, 4235, 18487),
+    (26.5, 100, 8, 4237, 18490),
     (27., 100, 8, 4237, 18491), (30., 100, 8, 4240, 18501),
     (34.9, 100, 8, 4242, 18511), (35., 100, 8, 4242, 18512),
     (36.7, 365, 8, 16452, 66341), (38., 365, 8, 16453, 66344),
@@ -70,7 +71,7 @@ COUNTER_EVENTS = {
     },
     100: {
         "motivation": (),
-        "discipline": (25.95, 26.95, 27.93, 28.83, 29.42, 32.42, 33.32),
+        "discipline": (25.95, 26.40, 27.93, 28.83, 29.42, 32.42, 33.32),
         "obsession": (25.58, 26.00, 26.42, 26.84, 27.13, 27.43,
                       27.73, 28.03, 28.33, 28.63, 28.93, 29.23, 29.53,
                       29.83, 30.33, 30.78, 31.23, 31.68, 32.13, 32.58,
@@ -90,19 +91,19 @@ COUNTER_EVENTS = {
 M_PEAKS = (.45, .80, 1.167, 1.517, 2.083, 2.75, 3.40, 4.48)
 D_PEAKS = {
     1: (.517, .95, 1.40, 1.867, 2.417, 2.95, 3.50, 4.25,
-        4.833, 5.867, 6.867, 7.867),
+        4.900, 5.867, 6.867, 7.867),
     30: (16.35, 16.80, 17.25, 17.70),
-    100: (25.35, 26.317, 27.317, 28.333, 29.34),
+    100: (25.35, 26.333, 27.317, 28.333, 29.34),
     365: (37.35, 38.30, 39.233, 40.167),
 }
 O_EARLY = (.517, .683, .833, .983, 1.15, 1.30, 1.467, 1.633,
            1.817, 2.017, 2.20, 2.40, 2.60, 2.783, 2.983, 3.167,
-           3.367, 3.567, 3.767, 4.333, 4.85, 5.383, 5.90,
+           3.367, 3.567, 3.767, 4.333, 4.833, 5.383, 5.90,
            6.433, 6.967, 7.50)
 O_DAY30 = (16.4, 16.56, 16.72, 16.883, 17.05, 17.217, 17.383,
            17.533, 17.70, 17.85, 18.25, 18.70, 19.15, 19.60,
            20.05, 20.50, 20.817, 21.267, 21.717, 22.167, 22.617, 23.067)
-O_DAY100 = (25.367, 25.783, 26.20, 26.617, 27.033, 27.45, 27.867,
+O_DAY100 = (25.367, 25.783, 26.217, 26.617, 27.033, 27.45, 27.867,
             28.267, 28.683, 28.983, 29.30, 29.65, 30.00, 30.45,
             30.90, 31.35, 31.80, 32.25, 32.70, 33.15, 33.60, 34.05, 34.50, 34.95)
 O_ONEARM = (39.10, 39.80, 40.45, 41.05, 41.65, 42.25, 42.90,
@@ -218,10 +219,15 @@ def _hanging(name, t, peaks, one_arm=False):
     x = CENTRES[name]
     if one_arm:
         x = 938. + 5. * q
+    elif name == "motivation":
+        x -= 5. * q
     head_y = 808. + 105. * q
     sway = (1.4 * sin(t * 5.1) if name == "obsession" else .6 * sin(t * 3.3))
+    if name == "motivation":
+        sway += 9. * q
     px = x + sway
-    py = head_y + 174.
+    # The first GitHub/source comparison exposed a torso about 12 px too long.
+    py = head_y + 162.
     pts = {
         "head": (x, head_y), "neck": (x, head_y + 38.),
         "chest": (x, head_y + 48.), "pelvis": (px, py),
@@ -237,14 +243,16 @@ def _hanging(name, t, peaks, one_arm=False):
         else:
             pts["elbow_" + side] = two_bone(pts["shoulder_" + side], hand, side)
     if name == "motivation":
-        pts.update(knee_l=(px - 12., py + 83.), knee_r=(px + 12., py + 83.),
-                   ankle_l=(px - 15., py + 166.), ankle_r=(px + 15., py + 166.))
+        # Source lower hang bends the knees outward and brings the feet back
+        # inward; two straight parallel shins gave the wrong silhouette.
+        pts.update(knee_l=(px - 18., py + 80.), knee_r=(px + 18., py + 80.),
+                   ankle_l=(px - 11., py + 150.), ankle_r=(px + 11., py + 150.))
     else:
         pts.update(knee_l=(px - 18., py + 82.), knee_r=(px + 18., py + 82.),
                    ankle_l=(px + 15., py + 164.), ankle_r=(px - 15., py + 164.))
     strain = 0.
     if name == "obsession":
-        strain = .22 + .55 * ramp(t, 3.3, 6.) if t < 16.22 else (.78 if t < 25.1 else .94)
+        strain = .95 * ramp(t, 3.3, 4.7) if t < 16.22 else (.78 if t < 25.1 else .94)
         if one_arm:
             strain = 1.
     return _record(name, "pullup_one_arm" if one_arm else "pullup", pts,
@@ -270,14 +278,14 @@ def _rest(name, t, full_height=False):
         "knee_r": (x + (14. if full_height else 34.), mix(py, GROUND_Y, .48)),
         "ankle_l": (x - 28., GROUND_Y), "ankle_r": (x + 28., GROUND_Y),
     }
-    rec = _record(name, "rest", pts, strain=.60 if name == "obsession" else 0.)
+    rec = _record(name, "rest", pts)
     rec["ground_contact"] = True
     return rec
 
 
 def _seated(t, phone=False):
     wobble = .9 * sin(2. * pi * t / 3.1)
-    x, hy = 178., (1415. if phone else 1442.) + wobble
+    x, hy = 178., (1415. if phone else 1446.) + wobble
     chest_x, sy = (166., 1465.) if phone else (178., 1487.)
     pts = {
         "head": (x + (2. * sin(t * .9) if phone else 0.), hy),
@@ -290,12 +298,25 @@ def _seated(t, phone=False):
         "wrist_r": (198. if phone else 218., 1514. if phone else 1542.),
         "hip_l": (172., 1566.), "hip_r": (172., 1566.),
         "knee_l": (83., 1546.), "knee_r": (257., 1546.),
-        "ankle_l": (194., 1573.), "ankle_r": (149., 1573.),
+        "ankle_l": (194., 1569.), "ankle_r": (149., 1569.),
     }
+    if phone:
+        # F1590: the crossed legs rest above the ground line, not below it.
+        pts.update(pelvis=(178., 1553.), hip_l=(178., 1553.), hip_r=(178., 1553.),
+                   knee_l=(95., 1537.), knee_r=(262., 1537.),
+                   ankle_l=(199., 1559.), ankle_r=(156., 1559.))
+        if chapter(t) == 100:
+            # The source day-100 phone pose leans a little farther right.
+            for key in ("neck", "chest", "shoulder_l", "shoulder_r", "elbow_l",
+                        "elbow_r", "wrist_l", "wrist_r"):
+                px, py = pts[key]
+                pts[key] = (px + 7., py - 10.)
+            pts["head"] = (pts["head"][0] + 10., pts["head"][1] - 3.)
     rec = _record("motivation", "seated_phone" if phone else "seated", pts)
     rec["ground_contact"] = True
     if phone:
-        rec["phone"] = {"visible": True, "center": (180., 1502.),
+        rec["phone"] = {"visible": True,
+                        "center": (187., 1492.) if chapter(t) == 100 else (180., 1502.),
                         "size": (43., 70.), "angle": 17. + 1.3 * sin(t * .9),
                         "layer": "between_forearms"}
     return rec
@@ -329,9 +350,9 @@ def _motivation(t, day):
     if t < 4.72:
         return _hanging("motivation", t, M_PEAKS)
     if t < 5.38:
-        u = ramp(t, 4.72, 5.05)
+        u = ramp(t, 4.72, 4.98)
         base = _hanging("motivation", 4.72, M_PEAKS)["points"]
-        x, hy, px, py = 155., 925., 124., 1099.
+        x, hy, px, py = 155., 925., 124., 1085.
         target = dict(base)
         target.update(head=(x, hy), neck=(x - 5., hy + 38.),
                       chest=(x - 9., hy + 48.), pelvis=(px, py),
@@ -339,7 +360,7 @@ def _motivation(t, day):
                       elbow_r=(x + 88., hy + 47. + 4. * sin(t * 25.)),
                       wrist_r=(x + 60., hy - 18. + 8. * sin(t * 18.)),
                       hip_l=(px - 1., py), hip_r=(px + 1., py),
-                      knee_l=(px - 12., py + 83.), knee_r=(px + 12., py + 83.),
+                      knee_l=(px - 20., py + 83.), knee_r=(px + 13., py + 83.),
                       ankle_l=(px - 28., py + 166.), ankle_r=(px + 1., py + 166.))
         p = {key: point_mix(base[key], target[key], u) for key in POINT_NAMES}
         p["wrist_l"] = (110., BAR_Y)
