@@ -216,13 +216,22 @@ def setup_compositor(sc,width,height):
     if modern:
         # Socket labels and identifiers differ for the Highlights panel.
         # Fail explicitly if a future API changes, rather than removing bloom.
-        def set_socket(identifier,value):
+        def set_socket(identifier,value,aliases=()):
             sock=next((item for item in gl.inputs if item.identifier==identifier),None)
             if sock is None:
                 raise RuntimeError('Required Glare socket missing: '+identifier)
-            sock.default_value=value
-        set_socket('Type','FOG_GLOW')
-        set_socket('Quality','LOW')
+            errors=[]
+            for candidate in (value,)+tuple(aliases):
+                try:
+                    sock.default_value=candidate
+                    return
+                except (TypeError,ValueError) as exc:
+                    errors.append(str(exc))
+            raise RuntimeError('Glare socket '+identifier+' ('+sock.bl_idname+') rejected equivalent values: '+repr((value,)+tuple(aliases))+'; actual API errors: '+' | '.join(errors))
+        # Actual Blender 5.0.1 NodeSocketMenu Python enums use display labels,
+        # not the internal C++ identifiers. Only equivalent aliases are tried.
+        set_socket('Type','Fog Glow',('FOG_GLOW',))
+        set_socket('Quality','Low',('LOW',))
         set_socket('Highlights Threshold',1.25)
         set_socket('Highlights Smoothness',0.0)
         set_socket('Clamp Highlights',False)

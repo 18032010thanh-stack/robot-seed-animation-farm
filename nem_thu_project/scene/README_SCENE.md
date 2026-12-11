@@ -59,3 +59,10 @@ Primary references checked:
 - https://developer.blender.org/docs/release_notes/5.0/compositor/
 - https://github.com/blender/blender/blob/v5.0.1/source/blender/nodes/composite/nodes/node_composite_glare.cc
 - https://github.com/blender/blender/blob/v4.4.0/source/blender/blenloader/intern/versioning_400.cc
+
+
+### Actual Blender 5.0.1 menu enum correction
+
+GitHub preview run `48742099977` successfully created the new compositor node group, then returned an exact runtime error showing that `NodeSocketMenu.default_value` accepts display enum labels such as `Fog Glow`, not the internal C++ identifier `FOG_GLOW`. The previous source-based assumption about Python menu values was incorrect. The script now assigns `Fog Glow` and `Low`, with only their equivalent uppercase aliases as compatibility fallbacks. If both equivalent representations fail, it raises an error containing the socket identifier, socket type, attempted values and Blender's actual enum errors. It never substitutes another glare type or disables compositing.
+
+This patch changes only the modern menu-value assignment. The Blender 4.3 branch and all material, geometry, motion, resolution, sample and glow-intensity parameters remain unchanged. The next pinned 5.0.1 preview still has to prove successful image rendering; creation of a node tree alone is not a render-success claim.
