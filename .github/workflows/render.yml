@@ -1,48 +1,355 @@
-name: Render Blender chunks (manual)
+name: Xa don 365 - reference reconstruction
+
 on:
+  push:
+    branches:
+      - 'xa-don-365-*'
+    paths:
+      - '**/*.py'
+      - 'assets_manifest.json'
+      - 'render_request.json'
+      - 'requirements-render.txt'
+      - 'src/**'
+      - 'assets/**'
+      - 'tools/**'
+      - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
-      chunks:
-        description: 'JSON chunk list, e.g. [1] or [1,2]'
+      mode:
+        description: Render proof frames or the complete video
+        type: choice
         required: true
-        default: '[1]'
-      publish:
-        description: 'Publish to public GitHub Release'
-        type: boolean
-        default: false
+        default: proof
+        options:
+          - proof
+          - full
+
 permissions:
-  contents: write
+  contents: read
+  actions: read
+
+concurrency:
+  group: xa-don-365-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+
 jobs:
-  render:
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+    steps:
+      - name: Checkout this independent project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read this commit's render request
+        id: request
+        env:
+          REQUEST_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || '' }}
+        run: python3 tools/plan_request.py --request render_request.json --override "$REQUEST_MODE"
+
+  proof:
+    needs: plan
+    if: needs.plan.outputs.mode == 'proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout this commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install CPU rasterizer and media tools
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          python -m pip check
+          ffmpeg -version
+          if [ -f tools/fetch_fonts.py ]; then
+            python tools/fetch_fonts.py
+          fi
+      - name: Render proof frame 000060
+        run: |
+          python render.py --frames '60' --output out/proof_stills/f000060 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f000060 --output out/proof_stills/f000060/manifest.json --frames '60'
+      - name: Publish frame 000060 immediately
+        if: always() && hashFiles('out/proof_stills/f000060/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f000060
+          path: out/proof_stills/f000060/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 000300
+        run: |
+          python render.py --frames '300' --output out/proof_stills/f000300 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f000300 --output out/proof_stills/f000300/manifest.json --frames '300'
+      - name: Publish frame 000300 immediately
+        if: always() && hashFiles('out/proof_stills/f000300/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f000300
+          path: out/proof_stills/f000300/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 000588
+        run: |
+          python render.py --frames '588' --output out/proof_stills/f000588 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f000588 --output out/proof_stills/f000588/manifest.json --frames '588'
+      - name: Publish frame 000588 immediately
+        if: always() && hashFiles('out/proof_stills/f000588/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f000588
+          path: out/proof_stills/f000588/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 001590
+        run: |
+          python render.py --frames '1590' --output out/proof_stills/f001590 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f001590 --output out/proof_stills/f001590/manifest.json --frames '1590'
+      - name: Publish frame 001590 immediately
+        if: always() && hashFiles('out/proof_stills/f001590/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f001590
+          path: out/proof_stills/f001590/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 002280
+        run: |
+          python render.py --frames '2280' --output out/proof_stills/f002280 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f002280 --output out/proof_stills/f002280/manifest.json --frames '2280'
+      - name: Publish frame 002280 immediately
+        if: always() && hashFiles('out/proof_stills/f002280/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f002280
+          path: out/proof_stills/f002280/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 002400
+        run: |
+          python render.py --frames '2400' --output out/proof_stills/f002400 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f002400 --output out/proof_stills/f002400/manifest.json --frames '2400'
+      - name: Publish frame 002400 immediately
+        if: always() && hashFiles('out/proof_stills/f002400/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f002400
+          path: out/proof_stills/f002400/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 002886
+        run: |
+          python render.py --frames '2886' --output out/proof_stills/f002886 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f002886 --output out/proof_stills/f002886/manifest.json --frames '2886'
+      - name: Publish frame 002886 immediately
+        if: always() && hashFiles('out/proof_stills/f002886/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f002886
+          path: out/proof_stills/f002886/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof frame 002998
+        run: |
+          python render.py --frames '2998' --output out/proof_stills/f002998 --scale 1
+          python tools/frame_manifest.py --input out/proof_stills/f002998 --output out/proof_stills/f002998/manifest.json --frames '2998'
+      - name: Publish frame 002998 immediately
+        if: always() && hashFiles('out/proof_stills/f002998/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-${{ github.run_id }}-a${{ github.run_attempt }}-f002998
+          path: out/proof_stills/f002998/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render and encode the 0.2-2.2 second motion proof
+        run: |
+          python render.py --start 12 --end 132 --output out/motion_frames --scale 1
+          python tools/assemble.py --frames out/motion_frames --start 12 --end 132 --output out/motion/xa_don_motion_0p2_2p2.mp4 --preset fast
+      - name: Publish motion proof as soon as encoded
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: motion-${{ github.run_id }}-a${{ github.run_attempt }}-f000012-000131
+          path: out/motion/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Assemble the proof overview and complete PNG gallery
+        if: always() && hashFiles('out/proof_stills/**/*.png') != ''
+        run: python tools/contact_sheet.py --input out/proof_stills --output out/proof_stills/contact.jpg --columns 4 --max-frames 8 --title 'Xa don 365 - eight rendered proof frames'
+      - name: Publish proof overview with every original PNG
+        if: always() && hashFiles('out/proof_stills/**/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-overview-${{ github.run_id }}-a${{ github.run_attempt }}
+          path: out/proof_stills/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  full:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    name: Frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
-        chunk: ${{ fromJSON(inputs.chunks) }}
+        include:
+          - start: 0
+            end: 750
+          - start: 750
+            end: 1500
+          - start: 1500
+            end: 2250
+          - start: 2250
+            end: 2999
     steps:
-      - uses: actions/checkout@v4
-      - name: Install Blender and FFmpeg
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y blender ffmpeg
-      - name: CPU benchmark and render
-        run: python3 scripts/pipeline.py run --chunk ${{ matrix.chunk }} --threads 2
-      - name: Upload temporary result
-        uses: actions/upload-artifact@v4
+      - name: Checkout this commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          name: part-${{ matrix.chunk }}
-          path: outputs/part_*.mp4
-          retention-days: 2
-          if-no-files-found: error
-      - name: Publish release asset
-        if: ${{ inputs.publish }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install CPU rasterizer and media tools
+        shell: bash
         run: |
-          gh release view robot-seed-v0.1 >/dev/null 2>&1 || gh release create robot-seed-v0.1 --title 'Robot Seed v0.1' --notes 'Blender chunks' || gh release view robot-seed-v0.1
-          f="outputs/$(printf 'part_%03d.mp4' '${{ matrix.chunk }}')"
-          gh release upload robot-seed-v0.1 "$f" --clobber
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          python -m pip check
+          ffmpeg -version
+          if [ -f tools/fetch_fonts.py ]; then
+            python tools/fetch_fonts.py
+          fi
+      - name: Render chunk 0 in global frame coordinates
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 0 --chunk-size 150 --output out/chunk-0
+      - name: Publish chunk 0 immediately with gallery and PNGs
+        if: always() && hashFiles('out/chunk-0/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+          path: out/chunk-0/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 1 in global frame coordinates
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 1 --chunk-size 150 --output out/chunk-1
+      - name: Publish chunk 1 immediately with gallery and PNGs
+        if: always() && hashFiles('out/chunk-1/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+          path: out/chunk-1/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 2 in global frame coordinates
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 2 --chunk-size 150 --output out/chunk-2
+      - name: Publish chunk 2 immediately with gallery and PNGs
+        if: always() && hashFiles('out/chunk-2/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
+          path: out/chunk-2/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 3 in global frame coordinates
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 3 --chunk-size 150 --output out/chunk-3
+      - name: Publish chunk 3 immediately with gallery and PNGs
+        if: always() && hashFiles('out/chunk-3/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c3
+          path: out/chunk-3/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 4 in global frame coordinates
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 4 --chunk-size 150 --output out/chunk-4
+      - name: Publish chunk 4 immediately with gallery and PNGs
+        if: always() && hashFiles('out/chunk-4/*.png') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c4
+          path: out/chunk-4/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  assemble:
+    needs: [plan, full]
+    if: needs.plan.outputs.mode == 'full' && needs.full.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout this commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install CPU rasterizer and media tools
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          python -m pip check
+          ffmpeg -version
+          if [ -f tools/fetch_fonts.py ]; then
+            python tools/fetch_fonts.py
+          fi
+      - name: Download complete chunks including successful earlier attempts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: full-${{ github.run_id }}-a*-*
+          path: received
+          merge-multiple: false
+      - name: Verify every PNG and encode the silent visual master
+        run: |
+          python tools/collect_chunks.py --input received --output selected
+          python tools/assemble.py --frames selected --start 0 --end 2999 --require-manifests --output out/final/xa_don_365_visual_master.mp4
+      - name: Publish the complete visual master and decode report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: video-${{ github.run_id }}-a${{ github.run_attempt }}-visual-master
+          path: out/final/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
