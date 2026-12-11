@@ -245,11 +245,16 @@ class Renderer:
     def actor(self,c,a,t,opacity=1.0):
         points=a['points'];lw=a.get('line_width',22);r=a.get('head_radius',35.5)
         paths=[line_path([points[k] for k in chain]) for chain in a['chains']]
+        strain=a.get('strain',0)
+        if strain>.01:
+            for side in ('l','r'):
+                if f'arm_{side}' in a.get('hidden_limbs',[]):continue
+                chain=[points['wrist_'+side],points['elbow_'+side],points['shoulder_'+side]]
+                c.drawPath(line_path(chain),paint((150,18,34),opacity*strain*.64,32,12))
         for soft in (True,False):
             pp=paint(WHITE,opacity*(.13 if soft else 1),lw,11 if soft else 0)
             for path in paths:c.drawPath(path,pp)
             c.drawCircle(*points['head'],r,paint(WHITE,opacity*(.13 if soft else 1),blur=11 if soft else 0))
-        strain=a.get('strain',0)
         if strain > .01:
             for side in ['l','r']:
                 contact=a.get('contacts',{}).get('left' if side=='l' else 'right',{})
@@ -261,7 +266,6 @@ class Renderer:
                     # Red strain belongs to the articulated arm, with a soft halo.
                     offset=3 if side=='r' else -3
                     chain=[(wrist[0]+offset,wrist[1]+3),(elbow[0]+offset,elbow[1]),(shoulder[0]+offset,shoulder[1])]
-                    c.drawPath(line_path(chain),paint((150,18,34),opacity*strain*.50,30,11))
                     colored_chain=chain if a.get('day',1)==365 else chain[:2]
                     c.drawPath(line_path(colored_chain),paint((153,22,38),opacity*strain,7))
                     c.drawRoundRect(skia.Rect.MakeLTRB(wrist[0]-19,wrist[1]-10,wrist[0]+19,wrist[1]+10),
@@ -279,12 +283,24 @@ class Renderer:
             self.asset(c,'phone',(-size[0]/2,-size[1]/2,size[0]/2,size[1]/2),alpha=opacity)
             c.restore()
 
+    def winter_surface(self,c,t):
+        # The source's snow settles into a brighter strip after the 38 s reveal.
+        q=smooth(38.,40.,t)
+        top=round(72+104*q)
+        p=skia.Paint(AntiAlias=True)
+        p.setShader(skia.GradientShader.MakeLinear([(0,1570),(0,1620)],
+            [rgba((top,top+1,top+3)),rgba((round(26+14*q),)*3),rgba((10,10,10))],[0,.6,1]))
+        c.drawRect(skia.Rect.MakeLTRB(0,1570,1080,1620),p)
+        c.drawLine(33,823,1047,823,paint((221,221,221),q*.8,3))
+
     def injury(self,c,frame):
         t=frame['time'];day=frame['day']
         if day < 100:return
         winter=day==365
-        pool_w=300 if winter else 88
-        c.drawOval(skia.Rect.MakeXYWH(900-pool_w/2,1575,pool_w,16 if winter else 10),paint((133,17,31),.86))
+        pool_progress=smooth(36.6,49.97,t)
+        pool_w=175+150*pool_progress if winter else 88
+        c.drawOval(skia.Rect.MakeXYWH(900-pool_w/2,1569+7*pool_progress if winter else 1573,pool_w,
+                                    18+8*pool_progress if winter else 10),paint((133,17,31),.86))
         for i in range(16 if winter else 12):
             age=((t*(.9+i*.015)+i*.317)%1)
             x=(912 if winter else (818 if i%2 else 988))+math.sin(i*6.32)*7
@@ -343,7 +359,7 @@ class Renderer:
                     self.text(c,line,cx,top+n*spacing,h,tracking=3.8,red_words=redwords,
                               max_width=maxwidth,alpha=alpha,glow=7,reveal=rev)
         if t>=47.7:
-            self.text(c,'WHICH ONE ARE YOU?',540,637,66,tracking=4,target_width=840,
+            self.text(c,'WHICH ONE ARE YOU?',540,635,66,tracking=4,target_width=805,
                       red_words=['YOU?'],reveal=clamp((t-47.7)/.3),glow=8)
 
     def weather(self,c,frame):
@@ -366,8 +382,8 @@ class Renderer:
                 speed=28+88*((i*.719)%1)
                 y=(v*1980+speed*(t-36.7))%1980-30
                 x=(u*1140+16*math.sin(t*.8+i*.91)+14*(t-36.7))%1140-30
-                r=.65+3.3*((i*.397)%1)**2
-                c.drawCircle(x,y,r,paint((229,232,233),.28+.50*((i*.317)%1)))
+                r=1.1+4.1*((i*.397)%1)
+                c.drawCircle(x,y,r,paint((242,244,245),.80+.18*((i*.317)%1)))
         c.restore()
 
     def cards(self,c,frame):
@@ -384,6 +400,7 @@ class Renderer:
         alpha=frame['scene_alpha']
         c.saveLayerAlpha(None,round(alpha*255))
         c.drawImage(self.background(frame['day']==365),0,0)
+        if frame['day']==365:self.winter_surface(c,t)
         self.injury(c,frame)
         # Multi-sample pose blur is optional and uses absolute-time evaluations.
         if self.motion_samples>1:

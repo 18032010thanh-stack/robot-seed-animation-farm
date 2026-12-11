@@ -94,7 +94,8 @@ D_PEAKS = {
         4.900, 5.867, 6.867, 7.867),
     30: (16.35, 16.80, 17.25, 17.70),
     100: (25.35, 26.333, 27.317, 28.333, 29.34),
-    365: (37.35, 38.30, 39.233, 40.167),
+    # R02/source F2280 and F2400: phase-calibrated head heights ~825/873 px.
+    365: (37.35, 38.15, 39.233, 40.29),
 }
 O_EARLY = (.517, .683, .833, .983, 1.15, 1.30, 1.467, 1.633,
            1.817, 2.017, 2.20, 2.40, 2.60, 2.783, 2.983, 3.167,
@@ -106,9 +107,9 @@ O_DAY30 = (16.4, 16.56, 16.72, 16.883, 17.05, 17.217, 17.383,
 O_DAY100 = (25.367, 25.783, 26.217, 26.617, 27.033, 27.45, 27.867,
             28.267, 28.683, 28.983, 29.30, 29.65, 30.00, 30.45,
             30.90, 31.35, 31.80, 32.25, 32.70, 33.15, 33.60, 34.05, 34.50, 34.95)
-O_ONEARM = (39.10, 39.80, 40.45, 41.05, 41.65, 42.25, 42.90,
-            43.90, 44.70, 45.50, 46.30, 47.10, 47.90, 48.70, 49.40, 50.20)
-O_PRE_DETACH = (36.70, 37.50, 38.317, 39.10, 39.80)
+O_ONEARM = (39.10, 39.90, 40.45, 41.05, 41.65, 42.25, 42.90,
+            43.90, 44.70, 45.50, 46.30, 47.10, 47.90, 48.70, 49.40, 50.08)
+O_PRE_DETACH = (36.70, 37.50, 38.205, 39.10, 39.90)
 DETACH_TIME = 39.18
 
 POINT_NAMES = (
@@ -460,15 +461,20 @@ def _detached_arms(t):
     angle = 3.1 * u
     ca, sa = cos(angle), sin(angle)
     pts = []
-    straighten = ramp(u, .65, 1.)
+    landing_blend = ramp(u, .65, 1.)
+    age = max(0., t - DETACH_TIME - .82)
+    straighten = ramp(age, 0., .55)
+    # F2400 still shows the landed arm bent. It relaxes to the persistent flat
+    # pose only after contact, instead of becoming straight during the fall.
+    bent_landing = ((-49., -11.), (0., -66.), (55., -25.))
     for i, (x, y) in enumerate(original):
         dx, dy = x - centre[0], y - centre[1]
         rotated = (ca * dx - sa * dy, sa * dx + ca * dy)
         flat = ((i - 1) * 75., 0.)
-        local = point_mix(rotated, flat, straighten)
+        landed = point_mix(bent_landing[i], flat, straighten)
+        local = point_mix(rotated, landed, landing_blend)
         pts.append((cx + local[0], cy + local[1]))
     if u >= 1.:
-        age = t - DETACH_TIME - .82
         lift = -10. * exp(-11. * age) * abs(sin(12. * pi * age))
         pts = [(x, y + lift) for x, y in pts]
     return [{"actor": "obsession", "side": "screen_left", "points": pts,
@@ -494,7 +500,8 @@ def _cards(t):
         ("365 DAYS LATER", 35.20, 35.40, 36.55, 38.1),
     ):
         if start <= t < end:
-            result.append({"text": text, "alpha": ramp(t, start, full) * (1. - ramp(t, hold, end))})
+            fade=clamp((t-hold)/(end-hold)) if text=='365 DAYS LATER' else ramp(t,hold,end)
+            result.append({"text": text, "alpha": ramp(t, start, full) * (1. - fade)})
     return result
 
 
