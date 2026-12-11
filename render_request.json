@@ -1,0 +1,35 @@
+{
+  "request_id": "independent-r01-native-art-gates",
+  "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
+  "fps": 30,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samples": 16,
+  "max_parallel": 2,
+  "tasks": [
+    {
+      "id": "opening-f0",
+      "script": "src/opening_plate.py",
+      "frames": [
+        0
+      ]
+    },
+    {
+      "id": "cuff-f330",
+      "script": "src/cuff/build_scene.py",
+      "frames": [
+        330
+      ]
+    },
+    {
+      "id": "stage-f975",
+      "script": "src/stage/build_scene.py",
+      "frames": [
+        975
+      ]
+    }
+  ],
+  "purpose": "First independent image and native-scene reproducibility gate. Not full-film or motion approval."
+}
