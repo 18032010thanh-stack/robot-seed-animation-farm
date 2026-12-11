@@ -76,7 +76,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r requirements-render.txt
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python -m pip check
           ffmpeg -version
           if [ -f tools/fetch_fonts.py ]; then
@@ -246,7 +246,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r requirements-render.txt
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python -m pip check
           ffmpeg -version
           if [ -f tools/fetch_fonts.py ]; then
@@ -329,7 +329,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r requirements-render.txt
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python -m pip check
           ffmpeg -version
           if [ -f tools/fetch_fonts.py ]; then
