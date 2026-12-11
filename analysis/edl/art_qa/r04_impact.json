@@ -1,0 +1,101 @@
+{
+  "review": "R04 impact independent visual QA",
+  "verdict": "FAIL_SOURCE_MATCH",
+  "event_and_timing_verdict": "PASS",
+  "source": {
+    "path": "/workspace/scratch/2d1fcf148e37/independent_weights/input/reference.mp4",
+    "source_ref": "sediment://file_0000000032fc8206a4feff07fe2a6916",
+    "frame_in": 192,
+    "frame_out_exclusive": 195,
+    "fps": 30
+  },
+  "native": {
+    "path": "/tmp/pip_weights_independent/github_r04/impact/preview.mp4",
+    "source_ref": "sediment://file_000000000ac8820683f871f3befb2c25",
+    "duration_seconds": 0.1,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "local_zero_maps_to_source": 192
+  },
+  "method": {
+    "tool": "Video Tool",
+    "modalities": [
+      "frames"
+    ],
+    "sampling_fps": 30,
+    "resolution_height": 540,
+    "native_frames_seen": [
+      192,
+      193,
+      194
+    ],
+    "source_frames_seen": [
+      192,
+      193,
+      194
+    ],
+    "audio_reviewed": false,
+    "production_code_changed": false,
+    "technical_replay": "Parent reports all three native source-frame replays exact; not repeated here.",
+    "limitations": "All three frames were visually compared at960x540 review size. No full-resolution pixel registration or adjacent-shot continuity review is claimed."
+  },
+  "passes": [
+    {
+      "category": "polarity_timing",
+      "evidence": "Both reference and native hold dark background/light rays and pale hero for192\u2013193, then invert the background/rays and darken the lifter silhouette at194."
+    },
+    {
+      "category": "event_composition",
+      "evidence": "Large left lifter silhouette, left plate stack, bar crossing the hero neck, centered neck impact star, pale circular hero head at right-center, and angled right plate stack are all recognizable and broadly well placed."
+    },
+    {
+      "category": "temporal_stability",
+      "evidence": "The two dark frames remain held without an observed unwanted pop; the third-frame polarity change occurs on the correct frame. No gross plate-depth inversion is visible in this render."
+    }
+  ],
+  "findings": [
+    {
+      "id": "IM01",
+      "priority": "P1",
+      "category": "burst_ray_topology_and_density",
+      "frames": [
+        192,
+        193,
+        194
+      ],
+      "evidence": "Native substitutes a smaller set of clean broad wedges and long simple lines for the source's dense irregular fan. Thin splinter rays, layered jagged pieces, and small flecks around the center/left and lower-right are missing or follow different paths. The broad upper-right and lower-left shapes also differ. The difference remains equally visible after the194 inversion.",
+      "fix": "Match native ray endpoints, widths and jagged contours to the source at192; include the fine interleaving splinters and flecks. Apply the existing194 palette inversion to that same geometry."
+    },
+    {
+      "id": "IM02",
+      "priority": "P1",
+      "category": "lifter_silhouette_and_grip",
+      "frames": [
+        192,
+        193,
+        194
+      ],
+      "evidence": "Native left figure has visibly faceted shoulder/forearm/head profile and stepped grip shapes. Source shoulder and chin contours are rounder and hands around the bar have smoother separate lobes. Native pale edge is cleaner and more uniformly thin.",
+      "fix": "Refine outline and grip curves with source anchors, especially the face/chin, outer shoulder, forearm underside and hands. Preserve the existing broad layout."
+    },
+    {
+      "id": "IM03",
+      "priority": "P2",
+      "category": "bar_and_plate_finish",
+      "frames": [
+        192,
+        193,
+        194
+      ],
+      "evidence": "Native horizontal bar end to the right of the neck is a sharp square cut, while source has a rounded dark end. Native right plate stack sits slightly farther right and has cleaner concentric geometry; source contours are less mechanically regular.",
+      "fix": "Round the visible bar end and compare plate ring silhouette/tilt/position at full resolution. These are small finishing corrections; the corrected broad depth ordering is usable."
+    }
+  ],
+  "next_acceptance": [
+    "Compare all three full-resolution stills after the ray/silhouette corrections.",
+    "Review191\u2192192\u2192193\u2192194\u2192195 in the assembled preview to confirm the corrected hero-approach bar connects to this impact.",
+    "Preserve the correct192/193 hold and194 inversion."
+  ],
+  "scope": "Only the three-frame impact insert; no approval of other shots or the full film."
+}

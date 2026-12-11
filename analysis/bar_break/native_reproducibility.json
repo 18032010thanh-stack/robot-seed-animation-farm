@@ -1,0 +1,35 @@
+{
+  "engine": "Blender4.3.2 Cycles CPU",
+  "samples": 24,
+  "source_frame_offset": 1,
+  "method": "Build each scene at first source frame; reopen saved blend and render midpoint without builder; compare raw RGB to independent midpoint build.",
+  "checks": [
+    {
+      "source_frame": 225,
+      "scene_built_at_source": 195,
+      "width": 1920,
+      "height": 1080,
+      "raw_rgb_equal": true,
+      "different_pixels": 0,
+      "maximum_channel_difference": 0,
+      "rebuild_raw_sha256": "be51a46f0405ba41c14fa67c5e292ef9e0117ddebfa8eade05b2cc0e061197fa",
+      "native_raw_sha256": "be51a46f0405ba41c14fa67c5e292ef9e0117ddebfa8eade05b2cc0e061197fa",
+      "rebuild_path": "independent_weights/analysis/bar_break/still_225_final.png",
+      "native_path": "independent_weights/analysis/bar_break/replay_from195_225.png"
+    },
+    {
+      "source_frame": 272,
+      "scene_built_at_source": 262,
+      "width": 1920,
+      "height": 1080,
+      "raw_rgb_equal": true,
+      "different_pixels": 0,
+      "maximum_channel_difference": 0,
+      "rebuild_raw_sha256": "c59b751ead5865bf8cd1ac7780418a2749e3acf50cd27402ba89c56b174cb744",
+      "native_raw_sha256": "c59b751ead5865bf8cd1ac7780418a2749e3acf50cd27402ba89c56b174cb744",
+      "rebuild_path": "independent_weights/analysis/bar_break/still_272_final.png",
+      "native_path": "independent_weights/analysis/bar_break/replay_from262_272.png"
+    }
+  ],
+  "all_exact": true
+}

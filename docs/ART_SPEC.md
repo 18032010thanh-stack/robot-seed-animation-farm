@@ -5,6 +5,25 @@ Source: user-confirmed 26754-frame video, SHA256 5aeb18fa0e67f064bcbac5d7203fad4
 ## Visual method
 The source uses detailed cel-animation drawings, expressive silhouettes, shaped lavender shadows and painted environments. Recreate in Blender with editable curve/mesh artwork and spatial elements appropriate to the shot. Camera-specific orthographic illustrations are explicitly identified as2.5D, not freely rotatable character models. No source video, source image planes or source-pixel replacement is rendered.
 
+### R05 facial-asset method revision
+
+The athlete closeup now uses source-derived colour-region vector geometry for
+its face. The permitted source72 was segmented into32 colours; its visible
+regions were traced and triangulated into editable Blender meshes, with the
+mouth separated for native animation. This is an explicit rotoscoping step,
+not a claim that facial topology was manually invented or recovered in3D.
+The render asset contains vertex coordinates, triangle indices and materials;
+the native scene contains no facial raster texture. Body, hands, props and
+other shot elements remain separately authored.
+
+The first extraction lost thin ink and created gaps at colour boundaries.
+The accepted still candidate instead traces subpixel boundaries and triangulates
+holes explicitly. Source72 face-region mean absolute RGB error at960x540 fell
+from31.227 for the R03 manual face to6.610 for the native vector face on a
+42368-pixel eroded face mask. This diagnostic is not a likeness percentage,
+motion approval, or full-film acceptance. The source/old/new face comparison
+and mask definition are recorded in `analysis/face_contours`.
+
 ## Opening plate, source frames0–61
 Hard cut to athlete at62. The large front disk occupies the right half, tilts diagonally, and is followed by several individually outlined rear plates. The off-centre projected socket and diagonal steel shaft require distinct geometry. Steel is desaturated violet, with dark ring recesses, irregular pale wear, rust patches and thin yellow rim highlights. The stadium/track behind is directionally blurred; thin air/water trails pass behind most of the plate silhouette. Camera movement includes push-in and lateral drift, to be matched from intermediate frames before motion approval. Initial controls are provisional.
 

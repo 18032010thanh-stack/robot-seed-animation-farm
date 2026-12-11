@@ -1,5 +1,5 @@
 {
-  "request_id": "independent-r04-new-wide-hero-impact",
+  "request_id": "independent-r05-opening-face-cuff-bar-repair",
   "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
   "fps": 30,
   "resolution": [
@@ -7,60 +7,90 @@
     1080
   ],
   "samples": 16,
-  "max_parallel": 2,
+  "max_parallel": 4,
   "tasks": [
     {
-      "id": "wide-motion-r04",
-      "script": "src/lifter_wide.py",
+      "id": "opening-motion-r05",
+      "script": "src/opening_plate.py",
       "range": [
-        92,
-        160
+        0,
+        62
       ],
       "audit_frames": [
-        92,
-        122,
-        159
+        0,
+        30,
+        55,
+        61
       ]
     },
     {
-      "id": "hero-approach-r04",
-      "script": "src/hero_closeup/build_closeups.py",
+      "id": "lifter-vector-r05",
+      "script": "src/lifter_closeup.py",
       "range": [
-        160,
-        192
+        62,
+        92
       ],
       "audit_frames": [
-        160,
-        180,
-        191
+        62,
+        72,
+        91
       ]
     },
     {
-      "id": "impact-flash-r04",
-      "script": "src/impact_flash.py",
+      "id": "cuff-complete-r05",
+      "script": "src/cuff/motion_v3.py",
       "range": [
-        192,
-        195
+        308,
+        387
       ],
       "audit_frames": [
-        192,
-        193,
-        194
+        308,
+        312,
+        347,
+        381,
+        386
       ]
     },
     {
-      "id": "hero-neck-r04",
-      "script": "src/hero_closeup/build_closeups.py",
+      "id": "bar-interaction-a-r05",
+      "script": "src/bar_break/build_bar_break.py",
       "range": [
-        283,
-        308
+        195,
+        229
       ],
       "audit_frames": [
-        283,
-        300,
-        307
+        195,
+        210,
+        225,
+        228
+      ]
+    },
+    {
+      "id": "bar-interaction-b-r05",
+      "script": "src/bar_break/build_bar_break.py",
+      "range": [
+        229,
+        262
+      ],
+      "audit_frames": [
+        229,
+        245,
+        261
+      ]
+    },
+    {
+      "id": "bar-reaction-r05",
+      "script": "src/bar_break/build_bar_break.py",
+      "range": [
+        262,
+        283
+      ],
+      "audit_frames": [
+        262,
+        272,
+        282
       ]
     }
   ],
-  "purpose": "Independent native whole-shot replay gates for four newly authored shots. Visual approval and full-film completion remain false."
+  "purpose": "Correct observed opening timing, use explicitly source-derived native face geometry, complete cuff-shot animation, and render the missing bar interaction/reaction. Exact native replay remains separate from visual and whole-film approval."
 }

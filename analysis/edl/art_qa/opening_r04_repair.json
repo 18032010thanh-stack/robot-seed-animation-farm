@@ -1,0 +1,139 @@
+{
+  "revision": "Opening R04 focused source-motion repair",
+  "files_sha256": {
+    "src/opening_plate.py": "61cf4a0b23c4a2db23dbac438d1c94b9c791a0cfcd9478a99241f649b4befcc3",
+    "src/opening_pose.json": "cd6340e6c662bb413752311f110d5bf8df71fff6cd2f8a8fce4c248f9d2713da"
+  },
+  "native_audit": {
+    "scene": "opening_r04.blend",
+    "rendered_source_frames": [
+      0,
+      30,
+      55,
+      61
+    ],
+    "render_size": [
+      1920,
+      1080
+    ],
+    "saved_native_frame_range": [
+      1,
+      62
+    ],
+    "source_mapping": "Blender frame = zero-based source frame+1",
+    "external_image_files": [],
+    "image_texture_nodes": [],
+    "scope": "Selected technical and visual repair checks; full R04 motion review still required."
+  },
+  "selected_frame_boundary_checks": [
+    {
+      "source_frame": 0,
+      "green_upper_boundary_candidates": {
+        "source": {
+          "5": 262,
+          "20": 267,
+          "40": 276,
+          "60": 282,
+          "80": 290
+        },
+        "native": {
+          "5": 262,
+          "20": 268,
+          "40": 276,
+          "60": 284,
+          "80": 292
+        }
+      }
+    },
+    {
+      "source_frame": 30,
+      "green_upper_boundary_candidates": {
+        "source": {
+          "5": 229,
+          "20": 234,
+          "40": 238,
+          "60": 242,
+          "80": 246
+        },
+        "native": {
+          "5": 230,
+          "20": 233,
+          "40": 238,
+          "60": 242,
+          "80": 247
+        }
+      }
+    },
+    {
+      "source_frame": 55,
+      "green_upper_boundary_candidates": {
+        "source": {
+          "5": 197,
+          "20": 198,
+          "40": 200,
+          "60": 196,
+          "80": 199
+        },
+        "native": {
+          "5": 198,
+          "20": 199,
+          "40": 200,
+          "60": 202,
+          "80": 203
+        }
+      }
+    },
+    {
+      "source_frame": 61,
+      "green_upper_boundary_candidates": {
+        "source": {
+          "5": 177,
+          "20": 177,
+          "40": 178,
+          "60": 184,
+          "80": 180
+        },
+        "native": {
+          "5": 178,
+          "20": 180,
+          "40": 184,
+          "60": 184,
+          "80": 185
+        }
+      }
+    }
+  ],
+  "boundary_metric_limit": "First green-like pixel in sampled columns is only a rough background boundary observation. Foreground strokes, blur and white shaft occlusion can change it. It is not a full-image similarity metric.",
+  "source55_socket_region_check": {
+    "display_resolution": [
+      640,
+      360
+    ],
+    "reference_centroid": [
+      377.32,
+      229.24
+    ],
+    "native_centroid": [
+      378.07,
+      227.03
+    ],
+    "reference_bbox": [
+      344,
+      201,
+      402,
+      260
+    ],
+    "native_bbox": [
+      351,
+      200,
+      399,
+      258
+    ],
+    "limitation": "Different inks/lighting and the bar occlusion affect masks. Position is much closer, but projected socket shape/material do not fully match."
+  },
+  "status": "FROZEN_FOR_GITHUB_R04_RERENDER",
+  "visual_approved": false,
+  "full_motion_review_required": true,
+  "stage_modified": false,
+  "final_boundary_adjustment": "Raised the late stadium/concourse at56,58,60,61 to prevent it occluding the source-matched green boundary; re-rendered61. Frames0/30/55 unchanged by this adjustment."
+}

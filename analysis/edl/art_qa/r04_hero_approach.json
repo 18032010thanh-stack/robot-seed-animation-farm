@@ -1,0 +1,150 @@
+{
+  "review": "R04 hero approach independent source-match visual QA",
+  "verdict": "FAIL_SOURCE_MATCH",
+  "source": {
+    "path": "/workspace/scratch/2d1fcf148e37/independent_weights/input/reference.mp4",
+    "source_ref": "sediment://file_0000000032fc8206a4feff07fe2a6916",
+    "frame_in": 160,
+    "frame_out_exclusive": 192,
+    "fps": 30
+  },
+  "native": {
+    "path": "/tmp/pip_weights_independent/github_r04/hero_approach/preview.mp4",
+    "source_ref": "sediment://file_0000000034f48206b55287c997b54fb1",
+    "duration_seconds": 1.0666666666666667,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "local_zero_maps_to_source": 160
+  },
+  "method": {
+    "primary": "Video Tool bounded windows, frames only at 540-pixel height; 7.5/15fps overview and 30fps targeted transition samples",
+    "source_frames_seen": [
+      160,
+      164,
+      168,
+      172,
+      176,
+      177,
+      178,
+      179,
+      180,
+      184,
+      186,
+      188,
+      189,
+      190,
+      191
+    ],
+    "native_source_frames_seen": [
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      186,
+      188,
+      189,
+      190,
+      191
+    ],
+    "audio_reviewed": false,
+    "technical_replay": "Parent reports exact native replay and 32-frame lossless RGB checks; accepted as technical evidence only, not independently rerun here.",
+    "limitations": "Sampled visual comparison, not an all-frame flicker or audio review. Image-coordinate estimates below are visual estimates at 960x540, not registration measurements. No production code read or changed during this review."
+  },
+  "what_matches": [
+    "Recognizable right-of-center weighted hero, school/field/stand layout, stern face and late close framing.",
+    "At source180 and near191, overall hero head size and location are close enough to form useful timing anchors.",
+    "Incoming bar reaches approximately the correct left-neck target by191; sampled late frames show a continuous motion without an obvious visibility gap."
+  ],
+  "findings": [
+    {
+      "id": "HA01",
+      "priority": "P0",
+      "category": "zoom_timing",
+      "frames": [
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        191
+      ],
+      "result": "FAIL",
+      "evidence": "At164 native feet are already below the frame while source still shows the full body. At168/172 the native head is substantially larger. At176 native is a head-and-chest close-up whereas source is smaller and still shows the sash and wrist area. Source then accelerates sharply toward180. At180 sizes are close; by184 native is slightly undersized compared with source.",
+      "fix": "Replace the early near-continuous enlargement with directly measured source head/neck anchors at164,170,176,178,180,184,191. Preserve the slow early approach and rapid176-180 acceleration, then the near-settled final framing. Measure background perspective independently rather than scaling the whole image."
+    },
+    {
+      "id": "HA02",
+      "priority": "P0",
+      "category": "lighting_timing",
+      "frames": [
+        164,
+        168,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "result": "FAIL",
+      "evidence": "Native loses its bright yellow rim within the early approach and is uniformly lavender/shaded by168; source retains a broad warm rim on left face/neck/arm through177. Source178 retains a reduced rim,179 is largely shaded,180 is fully shaded. Native lighting therefore anticipates the dramatic shadow transition by many frames.",
+      "fix": "Hold bright face/neck/arm rim and brighter tank through177, reduce at178, mostly remove179 and reach shaded state180. Treat background shadow sweep and hero shading as separately measured layers."
+    },
+    {
+      "id": "HA03",
+      "priority": "P0",
+      "category": "bar_entry_timing",
+      "frames": [
+        184,
+        186,
+        188,
+        189,
+        190,
+        191
+      ],
+      "result": "FAIL",
+      "evidence": "Source184/186/188 has thin white horizontal approach streaks but no solid bar. Native188 already shows the solid dark wedge (tip approximatelyx215). Exact source189 first shows a bar tip approximatelyx285,190 approximatelyx480,191 approximatelyx610. Native189/190/191 tips are approximatelyx340/470/600. Native bar is early and its early trajectory is too gradual.",
+      "fix": "Keep solid bar absent through188. First show it at189, then use the source189/190/191 tip anchors; add the preceding thin white approach streaks and match the soft blurred leading edge. Do not delay first visibility to190: exact source189 contains the bar."
+    },
+    {
+      "id": "HA04",
+      "priority": "P1",
+      "category": "material_background_finish",
+      "frames": [
+        160,
+        176,
+        180,
+        191
+      ],
+      "result": "FAIL",
+      "evidence": "Native grass is a regularly striped graphic field; source has dense irregular blades, local value variation and more natural shadow. School, trees, crowd and mountains are simplified and crisp. Native bright/dark field contrast and late background depth softness differ. Native bar remains a clean hard polygon versus the broad soft moving source silhouette.",
+      "fix": "After timing, restore measured field texture/value variation and shadow shape, school/tree/crowd detail, atmospheric depth and bar motion softness using native geometry/procedural materials. These are remaining art issues, not part of the minimum timing repair."
+    },
+    {
+      "id": "HA05",
+      "priority": "P2",
+      "category": "hero_drawing_finish",
+      "frames": [
+        160,
+        164,
+        180,
+        191
+      ],
+      "result": "FAIL",
+      "evidence": "Hands/toes/cuffs are simplified, line thickness and shoulder/tank contours differ, and the native head is too mechanically smooth. The end face and neck are recognizable but source contour nuance is missing.",
+      "fix": "Refine silhouette and contour detail after motion approval. Preserve the useful source180/191 head placement anchors."
+    }
+  ],
+  "temporal_artifact_assessment": "No sampled mesh explosion or transient missing hero was observed. The dominant temporal defects are incorrect enlargement/shadow timing and premature bar entry. This statement does not certify every frame.",
+  "acceptance_for_next_round": [
+    "Compare exact164,170,176,177,178,179,180,184,188,189,190,191 against source.",
+    "Source188 must have approach streaks but no solid bar;189 must contain the bar.",
+    "Check complete32-frame preview in motion after native replay passes.",
+    "Reassess background/material and silhouette differences separately; corrected timing alone is not final source-match approval."
+  ],
+  "scope": "Only this32-frame shot. No approval of other shots or full-film recreation."
+}

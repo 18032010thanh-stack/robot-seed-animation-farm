@@ -79,7 +79,7 @@ def build_profile_head():
     return head
 
 def build(frame,output,blend=None,resolution=(1920,1080),samples=16):
-    art.build(62,output,None,resolution,samples,do_render=False)
+    art.build(62,output,None,resolution,samples,do_render=False,vector_face=False)
     scene=bpy.context.scene;keep={scene.camera}
     for obj in list(scene.objects):
         if obj not in keep:bpy.data.objects.remove(obj,do_unlink=True)

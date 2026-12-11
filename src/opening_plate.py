@@ -51,11 +51,91 @@ def ellipse(cx,cy,s=1,dx=0,dy=0,n=100):
     return [(cx+dx+s*(120*math.cos(i*math.tau/n)+66*math.sin(i*math.tau/n)),
              cy+dy+s*(-48*math.cos(i*math.tau/n)+151*math.sin(i*math.tau/n))) for i in range(n)]
 
+def original_plate_rng():
+    """Keep authored plate/trail detail unchanged when background detail grows."""
+    rng=random.Random(923)
+    for _ in range(130):
+        rng.uniform(-100,670);rng.uniform(170,400);rng.uniform(10,110)
+        rng.choice(['#afb0a0','#d6cfbc','#a8b076','#708d35','#839c4c','#ede1c7'])
+    for _ in range(22):
+        rng.uniform(-80,35);rng.uniform(68,110);rng.uniform(25,72)
+        rng.choice(['#dfedf1','#eff5f4','#c2e0ee','#acd1e4'])
+    for _ in range(42):
+        rng.uniform(-20,660);rng.uniform(-20,380);rng.uniform(10,85)
+        rng.choice(['#2076b2','#348fca','#459acb']);rng.uniform(.35,1.8)
+    return rng
+
+def screen_polygon_keys(obj, observations):
+    """Native shape poses in640x360 source coordinates, at source_frame+1."""
+    obj.shape_key_add(name='Basis')
+    frames=sorted(observations)
+    for f in range(62):
+        lo=max(t for t in frames if t<=f);hi=min(t for t in frames if t>=f)
+        fac=0 if hi==lo else (f-lo)/(hi-lo)
+        pts=[(a[0]+(b[0]-a[0])*fac,a[1]+(b[1]-a[1])*fac)
+             for a,b in zip(observations[lo],observations[hi])]
+        key=obj.shape_key_add(name=f'Source background shape {f:02d}')
+        for q,(x,y) in zip(key.data,pts):q.co=(x,H-y,0)
+        if f>0:key.value=0;key.keyframe_insert(data_path='value',frame=f)
+        key.value=1;key.keyframe_insert(data_path='value',frame=f+1)
+        key.value=0;key.keyframe_insert(data_path='value',frame=f+2)
+
+def native_late_stands(rng):
+    """New native stadium continuation revealed near the end of this shot.
+
+    Its source56 layout and reveal are independently observed. Fine crowd marks
+    remain approximations; no image texture or source plane is created.
+    """
+    root=bpy.data.objects.new('Late stadium reveal control',None)
+    bpy.context.collection.objects.link(root)
+    shape('Late stadium crowd wedge',[(-200,-12),(950,162),(950,285),(-200,111)],
+          3.1,'#a6a6af',parent=root)
+    palette=['#c6c7c4','#768596','#a17478','#c6ad88','#7a9a97','#b9c4c6',
+             '#d2cbb8','#7693b0','#a85165','#b6a9ae','#d3d6cc','#6c788d']
+    verts=[];faces=[];mats=[]
+    for row in range(51):
+        for col in range(510):
+            x=-190+col*2.25+rng.uniform(-.7,.7)
+            y=20+x*.151+row*2.1+rng.uniform(-.5,.5)
+            if y>141+x*.151:continue
+            w=rng.uniform(.45,.9);h=rng.uniform(.8,1.4)
+            start=len(verts)
+            verts.extend([(x-w,H-y,0),(x+w,H-y,0),(x+w*.65,H-y+h,0),(x-w*.6,H-y+h,0)])
+            faces.append((start,start+1,start+2,start+3));mats.append(rng.randrange(len(palette)))
+    mesh=bpy.data.meshes.new('Native late crowd geometry');mesh.from_pydata(verts,[],faces);mesh.update()
+    obj=bpy.data.objects.new('Native late crowd geometry',mesh);bpy.context.collection.objects.link(obj)
+    obj.location.z=31.4;obj.parent=root
+    for col in palette:mesh.materials.append(mat(col))
+    for face,index in zip(mesh.polygons,mats):face.material_index=index
+    for i in range(15):
+        y=10+i*9
+        line(f'Late stand row {i}',[(-200,y-30.2),(950,y+143.45)],3.16,
+             '#c3c2cb' if i%3 else '#777f91',rng.uniform(.45,.85),parent=root)
+    for i,x in enumerate([-60,58,163,270,390,520,665,805]):
+        line(f'Late stand aisle {i}',[(x,20+x*.151),(x-24,141+(x-24)*.151)],3.18,'#c4c4ce',2,parent=root)
+        line(f'Late aisle edge {i}',[(x+4,20+x*.151),(x-20,141+(x-24)*.151)],3.19,'#777e91',.5,parent=root)
+    shape('Late stadium dark concourse',[(-200,111),(950,285),(950,255),(-200,175)],3.22,'#35394b',parent=root)
+    shape('Late stadium low running edge',[(-200,175),(950,255),(950,263),(-200,183)],3.23,'#a57964',parent=root)
+    for i,x in enumerate(range(-160,950,58)):
+        line(f'Late concourse column {i}',[(x,140+x*.145),(x,184+x*.069)],3.24,'#a6a2ad',1.2,parent=root)
+        line(f'Late concourse rail {i}',[(x,178+x*.069),(x+52,182+(x+52)*.069)],3.25,'#ccc4ba',.7,parent=root)
+    for i,x in enumerate([18,80,147,212,274,345,430,520,620]):
+        top=5+x*.145
+        line(f'Late flagpole {i}',[(x,top+11),(x,top-12)],3.27,'#858e97',.45,parent=root)
+        shape(f'Late fixed flag {i}',[(x,top-12),(x+10,top-11),(x+10,top-6),(x,top-7)],
+              3.28,['#748773','#b8a57b','#83958b'][i%3],parent=root)
+    for f,x,y in [(0,900,400),(30,900,400),(40,760,320),(45,530,220),
+                   (49,270,110),(52,100,35),(54,20,8),(55,0,0),(56,0,-9),
+                   (58,-85,-16),(60,-150,-32),(61,-180,-33)]:
+        root.location=(x,-y,0);root.keyframe_insert(data_path='location',frame=f+1)
+    root['scope']='Native source56 stadium continuation; approximate crowd and reveal, not source pixels.'
+    return root
+
 def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=samples
     scene.cycles.seed=1212;scene.cycles.use_denoising=False;scene.cycles.max_bounces=1
-    scene.render.threads_mode='FIXED';scene.render.threads=2
+    scene.render.threads_mode='FIXED';scene.render.threads=1
     scene.render.resolution_x,scene.render.resolution_y=resolution;scene.render.resolution_percentage=100
     scene.render.fps=30;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
     scene.view_settings.view_transform='Standard';scene.view_settings.look='None';scene.view_settings.exposure=0;scene.view_settings.gamma=1
@@ -65,21 +145,47 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     sky=shape('Blue sky',[(-50,-80),(750,-80),(750,450),(-50,450)],0,'#2486c5')
     rng=random.Random(923)
     # Layered diagonal stadium and ground shapes directly designed for this shot.
-    shape('Distant stand shadow',[(-20,151),(670,483),(670,557),(-20,225)],1,'#66646b')
-    shape('Cream stadium parapet',[(-30,165),(660,499),(660,541),(-30,208)],1.2,'#dad0b8')
-    shape('Grass in motion',[(-10,246),(665,584),(665,700),(-10,700)],1.4,'#6ea326')
-    shape('Track in motion',[(-50,311),(540,602),(680,713),(-50,425)],1.6,'#bc5948')
-    for i in range(130):
-        x=rng.uniform(-100,670); y=rng.uniform(170,400)+.48*x
+    shadow=shape('Distant stand shadow',[(-400,-30),(1400,834),(1400,920),(-400,56)],1,'#66646b')
+    wall=shape('Cream stadium parapet',[(-400,-13),(1400,851),(1400,900),(-400,64)],1.2,'#dad0b8')
+    grass=shape('Grass in motion',[(-400,99),(1400,819),(1400,1600),(-400,1600)],1.4,'#6ea326')
+    track=shape('Track in motion',[(-50,311),(540,602),(680,713),(-50,425)],1.6,'#bc5948')
+    # Direct source ground/wall boundaries need their own changing projection.
+    # A single moving/rotating cutout could not reproduce their observed wedge.
+    boundaries={0:(179,.48,259,.40),15:(154,.48,244,.28),30:(130,.47,228,.22),
+                45:(108,.35,214,.12),49:(98,.28,210,.10),54:(75,.20,199,.05),
+                55:(70,.20,196,.06),56:(68,.18,187,.03),58:(55,.17,184,.04),
+                60:(40,.15,176,.04),61:(36,.15,176,.03)}
+    wall_keys={};grass_keys={};shadow_keys={}
+    for f,(top,ts,bottom,bs) in boundaries.items():
+        wall_keys[f]=[(-400,top-400*ts),(1400,top+1400*ts),
+                      (1400,bottom+1400*bs),(-400,bottom-400*bs)]
+        grass_keys[f]=[(-400,bottom-400*bs),(1400,bottom+1400*bs),(1400,1600),(-400,1600)]
+        shadow_keys[f]=[(-400,top-400*ts-20),(1400,top+1400*ts-20),
+                        (1400,bottom+1400*bs+3),(-400,bottom-400*bs+3)]
+    for obj,keys in [(wall,wall_keys),(grass,grass_keys),(shadow,shadow_keys)]:screen_polygon_keys(obj,keys)
+    for f,x,y in [(0,0,0),(15,-100,0),(30,-650,0),(45,-1000,0),(61,-1600,0)]:
+        track.location=(x,y,16);track.keyframe_insert(data_path='location',frame=f+1)
+    for i in range(235):
+        x=rng.uniform(-100,1800); y=rng.uniform(170,400)+.48*x
         leng=rng.uniform(10,110); col=rng.choice(['#afb0a0','#d6cfbc','#a8b076','#708d35','#839c4c','#ede1c7'])
         shape(f'Ground streak {i}',[(x,y),(x+leng,y+leng*.49),(x+leng-5,y+leng*.49+1.8),(x-4,y+2)],2+i*.0001,col)
     for i in range(22):
         x=rng.uniform(-80,35);y=rng.uniform(68,110)+x*.48;length=rng.uniform(25,72)
         shape(f'Cloud stroke {i}',[(x,y),(x+length*.2,y-5),(x+length,y+length*.43),(x+length*.75,y+length*.46+7),(x+3,y+8)],2.5+i*.0001,rng.choice(['#dfedf1','#eff5f4','#c2e0ee','#acd1e4']),smooth=True)
-    shape('Blurred scoreboard mass',[(169,208),(226,159),(285,182),(296,250),(239,254)],2.7,'#34415d',smooth=True)
-    for i in range(42):
-        x=rng.uniform(-20,660);y=rng.uniform(-20,380);length=rng.uniform(10,85)
+    # The source's dark structure has a long diagonal motion tail. Keeping only
+    # the old oval made it disappear too completely at the corrected parallax.
+    shape('Scoreboard diagonal motion tail',[(159,190),(205,153),(278,176),
+          (403,284),(335,261),(265,220)],2.66,'#2d3b55')
+    for j in range(13):
+        x=163+j*2.4;y=162+j*5.7;length=106+(j%4)*13
+        shape(f'Scoreboard dark motion streak {j}',[(x,y),(x+length,y+length*.56),
+              (x+length-19,y+length*.56+2),(x-15,y+1)],2.67+j*.0001,
+              ['#26364f','#31435d','#43566b'][j%3])
+    shape('Blurred scoreboard mass',[(169,208),(226,159),(285,182),(296,250),(239,254)],2.7,'#2c3953',smooth=True)
+    for i in range(90):
+        x=rng.uniform(-20,1800);y=rng.uniform(-20,380)+x*.25;length=rng.uniform(10,85)
         line(f'Atmosphere motion {i}',[(x,y),(x+length,y+length*.52)],3,rng.choice(['#2076b2','#348fca','#459acb']),rng.uniform(.35,1.8))
+    rng=original_plate_rng()
     rig=bpy.data.objects.new('Plate stack motion control',None);bpy.context.collection.objects.link(rig)
     # Back plates have distinct rims and surfaces, not a single flattened disk.
     for j in range(5,0,-1):
@@ -145,11 +251,25 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     background_motion=bpy.data.objects.new('Native stadium travel',None);bpy.context.collection.objects.link(background_motion)
     air_motion=bpy.data.objects.new('Native trailing air bend',None);bpy.context.collection.objects.link(air_motion)
     for obj in list(scene.objects):
-        if obj.type=='CURVE' and obj.location.z<40 and obj is not sky:obj.parent=background_motion
+        if obj.type=='CURVE' and obj.location.z<40 and obj not in (sky,wall,grass,shadow,track):obj.parent=background_motion
         elif obj.name.startswith('Arc trail'):obj.parent=air_motion
-    for f,x,y,angle in [(0,0,0,0),(15,-30,5,.015),(30,-75,15,.05),(45,-95,35,.14),(52,-120,65,.21),(61,-145,120,.28)]:
+    for f,x,y,angle in [(0,0,0,0),(15,-120,62,.06),(30,-250,128,.15),
+                        (45,-390,140,.25),(52,-465,143,.32),(55,-500,145,.33),
+                        (56,-505,147,.33),(58,-540,153,.335),(61,-600,165,.34)]:
         background_motion.location=(x,y,0);background_motion.rotation_euler.z=angle
         background_motion.keyframe_insert(data_path='location',frame=f+1);background_motion.keyframe_insert(data_path='rotation_euler',frame=f+1)
+    late_stands=native_late_stands(random.Random(561223))
+    # The late pale sky is part of the source's environment traversal, not a
+    # global exposure correction applied to the plate.
+    sn=sky.data.materials[0].node_tree.nodes;sl=sky.data.materials[0].node_tree.links
+    se=next(n for n in sn if n.type=='EMISSION')
+    st=sn.new('ShaderNodeTexCoord');ss=sn.new('ShaderNodeSeparateXYZ');sr=sn.new('ShaderNodeValToRGB')
+    sl.new(st.outputs['Generated'],ss.inputs[0]);sl.new(ss.outputs['X'],sr.inputs[0]);sl.new(sr.outputs['Color'],se.inputs[0])
+    for f,left,right in [(0,'#2382c4','#237fc3'),(30,'#217fc3','#579ad0'),
+                         (45,'#719fc4','#c3d4da'),(55,'#91adc9','#ece8ce'),
+                         (56,'#9bb8ce','#efead0'),(61,'#a4b6c9','#d2d6d4')]:
+        for element,col in zip(sr.color_ramp.elements,[left,right]):
+            element.color=colour(col);element.keyframe_insert(data_path='color',frame=f+1)
     for f,y,angle,ys in [(0,0,0,1),(30,-35,.08,.94),(45,-70,.14,.9),(61,-110,.20,.85)]:
         air_motion.location=(0,y,0);air_motion.rotation_euler.z=angle;air_motion.scale=(1,ys,1)
         for prop in ('location','rotation_euler','scale'):air_motion.keyframe_insert(data_path=prop,frame=f+1)
@@ -178,9 +298,14 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     # an entire static drawing. All points use manual image-space measurements.
     bar_anchors={
         0:[(-40,339),(363,206),(372,207),(378,213),(380,224),(370,231),(-40,397)],
-        30:[(-40,314),(358,210),(370,210),(376,216),(378,227),(366,234),(-40,371)],
-        45:[(-40,294),(345,213),(358,212),(365,218),(369,231),(357,240),(-40,351)],
-        61:[(-40,263),(279,222),(290,224),(299,233),(299,259),(285,273),(-40,340)]}
+        30:[(-40,313),(358,211),(370,212),(375,218),(376,231),(365,237),(-40,362)],
+        49:[(-40,294),(358,215),(368,215),(374,221),(375,235),(364,242),(-40,343)],
+        54:[(-40,282),(352,215),(361,214),(368,220),(369,234),(359,241),(-40,332)],
+        55:[(-40,285),(353,220),(362,218),(369,223),(370,238),(360,246),(-40,335)],
+        56:[(-40,280),(354,214),(362,213),(369,219),(370,233),(360,241),(-40,330)],
+        58:[(-40,278),(334,222),(341,222),(349,230),(350,245),(341,257),(-40,334)],
+        60:[(-40,269),(309,222),(318,224),(326,233),(327,254),(314,268),(-40,337)],
+        61:[(-40,263),(287,222),(299,224),(307,234),(307,259),(294,274),(-40,337)]}
     highlight_anchors={
         0:[(-40,340),(318,221),(331,220),(339,230),(337,243),(-40,395)],
         30:[(-40,315),(312,222),(326,221),(334,230),(330,239),(-40,369)],
@@ -191,12 +316,25 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
         lo=max(t for t in times if t<=f);hi=min(t for t in times if t>=f)
         fac=0 if hi==lo else (f-lo)/(hi-lo)
         return [(a[0]+(b[0]-a[0])*fac,a[1]+(b[1]-a[1])*fac) for a,b in zip(mapping[lo],mapping[hi])]
+    def keep_highlight_inside(points,outline):
+        result=[]
+        for x,y in points:
+            hits=[]
+            for a,b in zip(outline,outline[1:]+outline[:1]):
+                if abs(a[0]-b[0])<1e-8:continue
+                fac=(x-a[0])/(b[0]-a[0])
+                if -.00001<=fac<=1.00001:hits.append(a[1]+fac*(b[1]-a[1]))
+            if hits:y=max(min(hits)+.6,min(max(hits)-.6,y))
+            result.append((x,y))
+        return result
     for obj,mapping in [(bar,bar_anchors),(bpy.data.objects['Steel bar shaft contour'],bar_anchors),(reflection,highlight_anchors)]:
         obj.shape_key_add(name='Basis')
         for pose in poses:
             f=pose['source_frame'];s=pose['scale'];tx,ty=pose['translation_xy']
             key=obj.shape_key_add(name=f'Observed bar perspective {f:02d}')
-            for point,(x,y) in zip(key.data,interp_anchors(mapping,f)):
+            points=interp_anchors(mapping,f)
+            if obj is reflection:points=keep_highlight_inside(points,interp_anchors(bar_anchors,f))
+            for point,(x,y) in zip(key.data,points):
                 point.co=((x-tx)/s,((H-y)-ty)/s,0)
             if f>0:key.value=0;key.keyframe_insert(data_path='value',frame=f)
             key.value=1;key.keyframe_insert(data_path='value',frame=f+1)
@@ -225,7 +363,7 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
         for f,fac in [(0,1),(30,.95),(45,.90),(61,.68)]:
             mix.inputs[1].default_value=tuple(c*fac for c in base[:3])+(1,)
             mix.inputs[1].keyframe_insert(data_path='default_value',frame=f+1)
-    for animated in (rig,spin,background_motion,air_motion):
+    for animated in (rig,spin,background_motion,air_motion,late_stands,track):
         action=animated.animation_data.action
         if hasattr(action,'fcurves'):curves=list(action.fcurves)
         else:curves=[fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
@@ -237,7 +375,7 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     bg=bpy.data.collections.new('Authored blurred background');scene.collection.children.link(bg)
     fg=bpy.data.collections.new('Authored sharp foreground');scene.collection.children.link(fg)
     for obj in list(scene.objects):
-        if obj.type=='CURVE':
+        if obj.type in ('CURVE','MESH'):
             target=bg if obj.location.z<40 else fg
             for collection in list(obj.users_collection):collection.objects.unlink(obj)
             target.objects.link(obj)
@@ -263,6 +401,14 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
         blur.inputs['Size'].default_value[1]=14
     else:
         blur.filter_type='GAUSS';blur.size_x=30;blur.size_y=14
+    for f,bx,by in [(0,30,14),(30,36,14),(49,30,10),(54,24,8),(55,24,8),
+                    (56,0,0),(57,8,3),(58,24,8),(60,24,8),(61,24,8)]:
+        if bpy.app.version >= (5,0,0):
+            blur.inputs['Size'].default_value[0]=bx;blur.inputs['Size'].default_value[1]=by
+            blur.inputs['Size'].keyframe_insert(data_path='default_value',frame=f+1)
+        else:
+            blur.size_x=bx;blur.size_y=by
+            blur.keyframe_insert(data_path='size_x',frame=f+1);blur.keyframe_insert(data_path='size_y',frame=f+1)
     over=nodes.new('CompositorNodeAlphaOver')
     if bpy.app.version >= (5,0,0):
         over.inputs['Factor'].default_value=1
@@ -277,6 +423,8 @@ def build(frame,output,resolution=(1920,1080),samples=16,blend=None):
     scene['source_frame']=frame;scene['independent_authorship']=True
     scene['asset_origin']='Hand-authored editable vector/mesh geometry; no image textures'
     scene['visual_approved']=False
+    scene['opening_motion_revision']='R04 source-anchored late hub trajectory and separate native background reveal; full motion QA pending'
+    scene.frame_set(frame+1)
     scene.render.filepath=str(Path(output).resolve())
     if blend:
         Path(blend).parent.mkdir(parents=True,exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=str(Path(blend).resolve()))

@@ -1,10 +1,11 @@
-"""Independent native cel-art reconstruction of source frames 62..91.
+"""Independent native cel-art reconstruction of source frames62..91.
 
-Authored from direct inspection of the user-confirmed video. No source pixels,
-image planes, previous experiment assets or previous experiment code are used.
-This is a source-camera-specific 2.5D scene, not a general-purpose 3D human rig.
+Authored from the user-confirmed video. The default facial asset is explicitly
+source-derived colour-region vector geometry; other shapes are manually drawn.
+No raster payload, image plane, previous experiment asset or code is rendered.
+This is camera-specific2.5D, not a general-purpose3D human rig.
 """
-import argparse,math,random,sys
+import argparse,importlib.util,math,random,sys
 from pathlib import Path
 import bpy
 
@@ -58,7 +59,7 @@ def linear_actions():
         for curve in curves:
             for key in curve.keyframe_points:key.interpolation='LINEAR'
 
-def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=True):
+def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=True,vector_face=True):
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=samples
     scene.cycles.seed=6230;scene.cycles.use_denoising=False;scene.cycles.max_bounces=2
@@ -71,9 +72,19 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=Tr
     bpy.context.collection.objects.link(camera);camera.location=(480,270,1300);camera.data.type='ORTHO';camera.data.ortho_scale=960;camera.data.clip_end=2400;scene.camera=camera
     sky=path('Blue afternoon sky',[(-200,-200),(1200,-200),(1200,800),(-200,800)],0,'#2b84c5',smooth=False)
     m=sky.data.materials[0];n=m.node_tree.nodes;l=m.node_tree.links;e=next(x for x in n if x.type=='EMISSION')
-    tc=n.new('ShaderNodeTexCoord');sep=n.new('ShaderNodeSeparateXYZ');ramp=n.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color=rgba('#699bc9');ramp.color_ramp.elements[1].color=rgba('#1573bd')
-    l.new(tc.outputs['Generated'],sep.inputs[0]);l.new(sep.outputs['Y'],ramp.inputs[0]);l.new(ramp.outputs['Color'],e.inputs[0])
+    geo=n.new('ShaderNodeNewGeometry');sep=n.new('ShaderNodeSeparateXYZ');ramp=n.new('ShaderNodeValToRGB')
+    y=n.new('ShaderNodeMath');y.operation='MULTIPLY';y.inputs[1].default_value=1/540
+    ramp.color_ramp.elements[0].color=rgba('#69a8d2');ramp.color_ramp.elements[1].color=rgba('#147ac4')
+    l.new(geo.outputs['Position'],sep.inputs[0]);l.new(sep.outputs['Y'],y.inputs[0]);l.new(y.outputs[0],ramp.inputs[0])
+    cloud=n.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=.007;cloud.inputs['Detail'].default_value=3;cloud.inputs['Roughness'].default_value=.65
+    l.new(geo.outputs['Position'],cloud.inputs['Vector'])
+    threshold=n.new('ShaderNodeValToRGB');threshold.color_ramp.elements[0].position=.42;threshold.color_ramp.elements[1].position=.78
+    l.new(cloud.outputs['Fac'],threshold.inputs[0])
+    right=n.new('ShaderNodeMapRange');right.inputs['From Min'].default_value=420;right.inputs['From Max'].default_value=1100;right.inputs['To Min'].default_value=0;right.inputs['To Max'].default_value=.46
+    l.new(sep.outputs['X'],right.inputs['Value']);fac=n.new('ShaderNodeMath');fac.operation='MULTIPLY'
+    l.new(right.outputs['Result'],fac.inputs[0]);l.new(threshold.outputs['Color'],fac.inputs[1])
+    mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[2].default_value=rgba('#9bbfdb')
+    l.new(fac.outputs[0],mix.inputs[0]);l.new(ramp.outputs['Color'],mix.inputs[1]);l.new(mix.outputs[0],e.inputs[0])
     # Native distant bleachers with restrained soft colour dots.
     path('Stadium right silhouette',[(798,425),(895,367),(984,338),(1020,550),(795,550)],1,'#7e849c',smooth=False)
     for j in range(8):
@@ -147,10 +158,10 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=Tr
     line('Right lower eye crease',[(339,240),(352,243),(365,241)],5.49,'#b67d68',.7,parent=head)
     line('Brow central crease',[(307,199),(310,210),(309,222)],5.5,'#744d43',.8,parent=head)
     path('Long nose light',[(315,201),(321,226),(318,247),(326,263),(324,272),(307,277),(296,272),(301,258),(302,233)],5.5,'#efb586',parent=head)
-    line('Nose outer fold',[(327,261),(333,273),(326,281),(314,282)],5.52,'#754840',1.3,parent=head)
-    line('Nose left fold',[(291,259),(282,272),(286,280),(301,283)],5.52,'#754840',1.3,parent=head)
-    path('Nostrils',[(288,278),(298,274),(310,275),(321,279),(316,284),(305,281),(296,285)],5.54,'#7f4d42',parent=head)
-    ellipse('Nose tip reflected warm light',311,283,13,5,5.56,'#ecb783',parent=head)
+    line('Nose outer fold',[(327,261),(333,273),(326,279),(314,280)],5.52,'#754840',1,parent=head)
+    line('Nose left fold',[(291,263),(283,273),(287,279),(301,281)],5.52,'#754840',1,parent=head)
+    path('Nostrils',[(288,278),(298,274),(309,275),(321,280),(314,282),(305,280),(296,283)],5.54,'#7f4d42',parent=head)
+    ellipse('Nose tip reflected warm light',310,284,8.5,2.2,5.56,'#e6b181',parent=head)
     beard=[(217,286),(228,307),(243,307),(259,294),(282,283),(299,294),(317,296),(330,287),(346,289),(363,302),(384,316),(389,301),(389,330),(379,353),(359,369),(330,380),(294,377),(263,370),(243,357),(228,337),(221,315)]
     path('Full auburn beard',beard,5.6,'#642a27','#402124',1.4,parent=head)
     path('Beard right warm plane',[(327,290),(346,290),(365,305),(386,316),(383,343),(373,348),(353,330),(343,309)],5.63,'#94412f',parent=head)
@@ -166,6 +177,12 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=Tr
     line('Lower beard lip',[(281,337),(305,343),(331,340),(347,333)],5.78,'#9b5d44',.8,parent=head)
     for i,(x,y) in enumerate([(242,232),(239,238),(370,239),(372,247),(248,277)]):
         line(f'Face micro crease {i}',[(x,y),(x+5,y+1)],5.8,'#ad7660',.55,parent=head)
+
+    if vector_face:
+        spec=importlib.util.spec_from_file_location('source_derived_face',Path(__file__).parent/'face_contours/build_face.py')
+        face_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(face_module)
+        from types import SimpleNamespace
+        mouth=face_module.replace_face(SimpleNamespace(path=path,empty=empty,material=material),head,mouth)
 
     # Large near plates, partly occluded by the forearm.
     path('Near disk outer silhouette',[(554,573),(658,471),(761,431),(846,419),(925,426),(1014,453),(1030,610)],6.1,'#656273',INK,2.5,parent=grip)
@@ -214,13 +231,15 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=Tr
     # Scale mouth about its centre using a parent inverse, preserving head motion.
     mouth.location=(312,H-320,0)
     for obj in list(mouth.children):obj.matrix_parent_inverse=mouth.matrix_basis.inverted()
-    for f,ys in [(62,1),(72,.95),(82,.65),(91,.75)]:mouth.scale=(1,ys,1);mouth.keyframe_insert(data_path='scale',frame=f+1)
+    mouth_poses=[(62,1.05),(72,1),(82,.68),(91,.79)] if vector_face else [(62,1),(72,.95),(82,.65),(91,.75)]
+    for f,ys in mouth_poses:mouth.scale=(1,ys,1);mouth.keyframe_insert(data_path='scale',frame=f+1)
     for f,s in [(62,.001),(68,.001),(70,.65),(72,1),(74,.55),(77,.001),(91,.001)]:
         flare.scale=(s,s,s);flare.keyframe_insert(data_path='scale',frame=f+1)
     linear_actions();scene.frame_start=63;scene.frame_end=92;scene.frame_set(frame+1)
     scene['source_sha256']='5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04'
     scene['source_range_exclusive']=[62,92];scene['visual_approved']=False
     scene['authorship']='Independent source-camera-specific native cel geometry. No file image datablocks.'
+    scene['face_vector_trace_enabled']=vector_face
     scene.render.filepath=str(Path(output).resolve());Path(output).parent.mkdir(parents=True,exist_ok=True)
     if blend:Path(blend).parent.mkdir(parents=True,exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=str(Path(blend).resolve()))
     if do_render:bpy.ops.render.render(write_still=True)
@@ -228,5 +247,6 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16,do_render=Tr
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--frame',type=int,required=True);p.add_argument('--output',required=True)
     p.add_argument('--blend');p.add_argument('--resolution',default='1920x1080');p.add_argument('--samples',type=int,default=16)
+    p.add_argument('--vector-face',action='store_true',default=True);p.add_argument('--manual-face',action='store_false',dest='vector_face')
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);assert 62<=a.frame<92
-    build(a.frame,a.output,a.blend,tuple(map(int,a.resolution.split('x'))),a.samples)
+    build(a.frame,a.output,a.blend,tuple(map(int,a.resolution.split('x'))),a.samples,vector_face=a.vector_face)
