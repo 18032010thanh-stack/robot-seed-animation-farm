@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "files": {
+    "audio/assemble_video.py": "46a85422a0f535d0183214ad5d938b74ba2472d0be776e6c70074b3b3295b9b5",
+    "audio/generate_audio.py": "54e53a532e7a5f6dd0e06a7f9ddae167af5173364a23ca8a1f5fdcdb810686f1",
+    "audio/story.json": "0e477da6885ef868c39e486a77d3206608b3d753f7dd8cf50d965d7ed305c01a",
+    "infra/control.py": "89d68634e3d9b5602c9e18ed41b640ac7c3f71b56156c633eefd404b5cec86d8",
+    "infra/nem-thu-parkour.yml": "f8e7d92eac5e9bcd4b498b4d9953689d9a4a3f71e16f8acdf342f29ea310e133",
+    "infra/render_control/00_READ_FIRST.md": "31b0f523cd6ae98643f2f2f840a14ec834db1635803ea4903b2a50a6ade9f50d",
+    "infra/render_control/AGENTS.md": "1db8fddbfe7d87c13858ba47bd49416523150ad00ac1a45094f4a728818f01e5",
+    "infra/render_control/PROMPT_CODEX.txt": "d20c766cb79d17e59aeffdafbfbd6b58b8248bbf3722e893e7dfee4fb2291c5b",
+    "infra/render_control/SOURCE_LOCK.json": "13726dfe832957e013d27396868632f662820722cd8996c361f478047ed66be5",
+    "infra/render_control/V11_LOCK.json": "b7e7e9803b9b5ee6e049ad364325567b7ac03f472574c47020aeb135825b19c4",
+    "infra/render_control/VERIFY_SOURCE.py": "1ae592b9ad554438d5158db57897618edfd43f5c3b15012646ee9cb22b167f7b",
+    "infra/render_control/config/asset_manifest.example.json": "6a27c9596722f7d9324616aea152495bb268355cfdd528853c44eb0c6f3a9b16",
+    "infra/render_control/config/request.example.json": "7324bb1cc4f6a96d4ae8c835911dbdd16c4cf29a85b237bdf032aa78f667ac7a",
+    "infra/render_control/runtime/STEPS.yml": "09c2e1c9c0ff81728ddfd4d67a8162c2b8f2874779af2b4214211fcc8d540702",
+    "infra/render_control/runtime/pack_shard.py": "7f280a24ae98608b780011f1baa0bb6fd8375cc9eb07818cc0eb5bdee0b93711",
+    "infra/render_control/runtime/setup-blender.sh": "1e3d9a05fe39cfeb585274c56c53ac8f82883be9e91495da4d55e5514fe64878",
+    "infra/render_control/v11.py": "f530d923bfbf86fed476f51b2dbd6a54c39d5a18911d271f2c66d48cf8d81c79",
+    "infra/render_control/vendor/rc1-ep02/setup.sh": "b50b3d3009f255d8425a1d8f3f372a08658d85aa5c7262f39c40cd2c2e556b1f",
+    "infra/render_control/vendor/tools/render-control/artifact_manager.py": "5184ea12565bf24e99f005d37bc8e6230a4821bdbe2f4bcf2e09161b360ba5b6",
+    "infra/render_control/vendor/tools/render-control/notify.py": "8c46d0c062ce58c16c571fd732ec4db42193e66de5fdb222c9fe1789f0551d05",
+    "infra/render_control/vendor/tools/render-control/recovery_plan.py": "859b4320d3ef716b23e986fbb65d30b47f3ff0abdeece67ac287d16ac95d5a64",
+    "infra/render_control/vendor/tools/render-control/status.py": "4f6b35c694811da2933fc927d78f9990eaf027628438d6c62a9f5ce3b9c8d470",
+    "infra/render_control/workflows/render-v11.yml.example": "18aebe38944c60750ac65ab2b9ee0fea6e98bf04d6896415ea5d8926c71ed6fe",
+    "infra/settings.json": "e5404991ca8d86420d0c512c2888193c65376daff11b23014ed48bb23fd06e74",
+    "scene/render_scene.py": "2eca52b8c2088853e990e2ed562f2a91ce9dd064db920980316194ce9422fa25"
+  },
+  "settings": {
+    "task": "nem-thu-parkour",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "engine": "BLENDER_EEVEE_NEXT",
+    "samples": 8,
+    "threads": 4,
+    "blender_version": "5.0.1",
+    "encoding": {
+      "codec": "libx264",
+      "crf": 18,
+      "preset": "medium",
+      "pixel_format": "yuv420p"
+    },
+    "chunk_frames": 120,
+    "preview_seconds": 2,
+    "risk_frame_fractions": [
+      0,
+      0.18,
+      0.3,
+      0.41,
+      0.53,
+      0.62,
+      0.74,
+      0.85,
+      0.94,
+      1
+    ],
+    "max_parallel": 6,
+    "job_timeout_minutes": 45
+  },
+  "render_key": "3f882de158c3933aa705925e24725088d59a2da3fa4847bf7ca22e5fc41c35f6"
+}
