@@ -41,3 +41,21 @@ Blender 4.3.2 is verified locally. GitHub is responsible for checking its pinned
 ## Limits and remaining gate
 
 There is no filmed human performance, no lip sync and no hospital reconstruction because the reference visual is a parkour background behind a narrated text card. The 3D scene can render all frames independently and reproducibly. A contiguous 2-second GitHub render, typography composite and final native-resolution risk frames must be reviewed before expanding to full production.
+
+
+## Blender 5.0 compositor migration patch
+
+The initial GitHub preview run `48741430231` reached the pinned Blender 5.0.1 runtime and failed before its first frame because `Scene.node_tree` was removed in Blender 5.0. This was a deterministic compatibility issue, so the fix requires a new source identity and a fresh preview gate.
+
+`setup_compositor()` now uses a separate `CompositorNodeTree`, assigns it to `scene.compositing_node_group`, creates an Image output socket, and connects the effect to `NodeGroupOutput` on Blender 5. The Blender 4.3 branch retains the existing scene tree and Composite output. Compositing remains enabled in both branches.
+
+Blender 5 also removed deprecated Glare properties. The new branch writes exact socket identifiers from the official v5.0.1 source: Type, Quality, Highlights Threshold, Highlights Smoothness, Clamp Highlights, Strength, Size, Saturation and Tint. Threshold remains 1.25, mode Fog Glow and quality Low. The old mix −0.92 maps to strength 0.08, and the old size 6 maps to `(2**6 + 1) / max(width, height)`, following Blender's official migration implementation. At native 1080×1920 this is 65/1920. Smoothness is set to 0 and highlight clamping is disabled to retain the legacy highlight extraction intent.
+
+No scene geometry, material, lighting, camera, resolution or sample-count setting is changed by this patch. Blender 5 itself revised the fog-glow algorithm, so the fresh pinned-runtime proof is still required; this patch does not assert cross-version pixel identity or silently remove glow.
+
+Primary references checked:
+
+- https://developer.blender.org/docs/release_notes/5.0/migration/compositor_migration/
+- https://developer.blender.org/docs/release_notes/5.0/compositor/
+- https://github.com/blender/blender/blob/v5.0.1/source/blender/nodes/composite/nodes/node_composite_glare.cc
+- https://github.com/blender/blender/blob/v4.4.0/source/blender/blenloader/intern/versioning_400.cc

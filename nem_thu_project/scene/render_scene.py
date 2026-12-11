@@ -189,6 +189,62 @@ def setup(args):
     return sc
 
 
+def setup_compositor(sc,width,height):
+    """Keep the same restrained fog-glow recipe across Blender compositor APIs.
+
+    Blender 5 removed scene.node_tree and the Composite output node. It also
+    removed deprecated Glare properties. The socket conversion below follows
+    Blender's official versioning_400.cc conversion (v4.4.0) and exact socket
+    identifiers from node_composite_glare.cc (v5.0.1), rather than new defaults.
+    """
+    sc.render.use_compositing=True
+    modern=hasattr(sc,'compositing_node_group')
+    if modern:
+        nt=bpy.data.node_groups.new('NEM_THU restrained fog glow','CompositorNodeTree')
+        sc.compositing_node_group=nt
+        nt.interface.new_socket(name='Image',in_out='OUTPUT',socket_type='NodeSocketColor')
+        output=nt.nodes.new('NodeGroupOutput')
+        output.is_active_output=True
+    else:
+        sc.use_nodes=True
+        nt=sc.node_tree
+        nt.nodes.clear()
+        output=nt.nodes.new('CompositorNodeComposite')
+    rl=nt.nodes.new('CompositorNodeRLayers')
+    rl.scene=sc
+    gl=nt.nodes.new('CompositorNodeGlare')
+    if modern:
+        # Socket labels and identifiers differ for the Highlights panel.
+        # Fail explicitly if a future API changes, rather than removing bloom.
+        def set_socket(identifier,value):
+            sock=next((item for item in gl.inputs if item.identifier==identifier),None)
+            if sock is None:
+                raise RuntimeError('Required Glare socket missing: '+identifier)
+            sock.default_value=value
+        set_socket('Type','FOG_GLOW')
+        set_socket('Quality','LOW')
+        set_socket('Highlights Threshold',1.25)
+        set_socket('Highlights Smoothness',0.0)
+        set_socket('Clamp Highlights',False)
+        set_socket('Strength',1.0-abs(-.92))
+        # Official old absolute-kernel to new image-relative size conversion.
+        set_socket('Size',min(1.0,((1<<6)+1)/max(width,height)))
+        set_socket('Saturation',1.0)
+        set_socket('Tint',(1.0,1.0,1.0,1.0))
+    else:
+        gl.glare_type='FOG_GLOW'
+        gl.quality='LOW'
+        gl.threshold=1.25
+        gl.size=6
+        gl.mix=-.92
+    nt.links.new(rl.outputs['Image'],gl.inputs['Image'])
+    nt.links.new(gl.outputs['Image'],output.inputs['Image'])
+    print('COMPOSITOR_READY',json.dumps({'api':'node_group_5' if modern else 'scene_tree_4',
+        'effect':'FOG_GLOW','quality':'LOW','threshold':1.25,'legacy_size':6,
+        'legacy_mix':-.92,'strength':.08,'relative_size':65/max(width,height)}),flush=True)
+    return nt
+
+
 def build(args):
     t0=time.time();sc=setup(args);rr=random.Random(SEED)
     rock_palettes=[
@@ -298,8 +354,7 @@ def build(args):
     camdata.sensor_fit='VERTICAL';camdata.sensor_height=32;camdata.lens=22.0;camdata.clip_start=.055;camdata.clip_end=240
     camdata.dof.use_dof=False;sc.camera=cam
     # Small bloom only around emissive highlights; text is composited separately later.
-    sc.use_nodes=True;nt=sc.node_tree;nt.nodes.clear();rl=nt.nodes.new('CompositorNodeRLayers');gl=nt.nodes.new('CompositorNodeGlare');gl.glare_type='FOG_GLOW';gl.quality='LOW';gl.threshold=1.25;gl.size=6;gl.mix=-.92
-    out=nt.nodes.new('CompositorNodeComposite');nt.links.new(rl.outputs['Image'],gl.inputs['Image']);nt.links.new(gl.outputs['Image'],out.inputs['Image'])
+    setup_compositor(sc,args.width,args.height)
     print('SCENE_BUILT',json.dumps({'seconds':round(time.time()-t0,2),'objects':len(bpy.data.objects),'vertices':sum(len(o.data.vertices) for o in objects.values()),'platforms':len(pts)}),flush=True)
     return sc,cam,pts,objects
 

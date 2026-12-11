@@ -27,6 +27,8 @@ Render then produces ten semantic risk samples and a genuine two-second continuo
 
 The assemble job downloads verified current artifacts and the exact same narration, checks frame/source/audio identity, retains the background clip and sampled PNGs, and calls `audio/assemble_video.py` to make a voiced two-second preview with progressive story cards. It verifies dimensions, FPS, decoded frame count, video codec and presence of audio. The source and final composites must still be inspected visually by the assistant; technical pass does not claim user approval.
 
+When a previous preview produced valid speech but its scene failed, a new preview request may provide `audio_source` with the observed artifact/run IDs, WAV/timing SHA256 and unchanged story/generator SHA256. Preflight verifies the source hashes; prepare restores that immutable artifact and verifies its receipt and every delivered audio file. It then writes a new receipt bound to the new render identity, preserving the original source run/identity under `derived_from_audio_source`. Only the receipt is rebound; WAV, MP3 and measured timing remain identical, and the TTS provider is not called. The new preview uploads this verified audio plus the new receipt, so subsequent production uses the newly reviewed preview's artifact/run normally.
+
 ## Production gate
 
 There is intentionally no `visual_gate.json` until actual preview output is inspected. The record must contain all of:

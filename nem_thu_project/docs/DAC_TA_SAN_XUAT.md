@@ -1,6 +1,6 @@
 # ĐẶC TẢ SẢN XUẤT — LÚ GÌ THÌ LÚ… VẪN PHẢI NẾM TRƯỚC
 
-**Phiên bản:** 1.1 · **Ngày:** 11/12/2026 · **Dự án:** `nem_thu_project`  
+**Phiên bản:** 1.2 · **Ngày:** 11/12/2026 · **Dự án:** `nem_thu_project`  
 **Mục tiêu:** một video dọc tiếng Việt có giọng TTS mới, nền parkour voxel 3D nguyên bản, được kiểm hình và chuyển động rồi render qua GitHub.  
 **Ưu tiên của người dùng:** chất lượng đồ họa, chuyển động, bối cảnh và độ tin cậy của code; phải kiểm bằng hình thực tế, không suy ra chất lượng từ việc script chạy thành công.
 
@@ -143,7 +143,7 @@ Dung nham có họa tiết pixel và chuyển động nhẹ độc lập với c
 
 Bloom nhẹ giới hạn ở vùng phát sáng. Không làm mờ chữ; chữ compositing sau render 3D. Không dùng depth of field làm mờ các đích parkour. Giữ phần tối có sắc và texture, phần sáng còn thấy cạnh. Sau khi chọn exposure, không tự động thay exposure theo frame vì có thể gây nhấp nháy.
 
-Năm canary v3 local F000004, F000292, F000527, F000816, F001055 đã được xem cùng thẻ đúng thời điểm: geometry, đường đi gần và chữ đều đọc được; cạnh lava/slime/gỗ/đá không bị mất trong các ảnh này. Đây là kiểm tĩnh cục bộ; chưa chứng minh chuyển động không giật/nhấp nháy hoặc toàn tuyến không xuyên mesh. Cần clip và bằng chứng runtime GitHub trước duyệt full.
+Năm canary v3 local F000004, F000292, F000527, F000816, F001055 đã được xem cùng thẻ đúng thời điểm (bằng chứng hướng mỹ thuật local; source chuyển động sau đó có cập nhật cubic nên vẫn phải proof lại đúng hash trên GitHub): geometry, đường đi gần và chữ đều đọc được; cạnh lava/slime/gỗ/đá không bị mất trong các ảnh này. Đây là kiểm tĩnh cục bộ; chưa chứng minh chuyển động không giật/nhấp nháy hoặc toàn tuyến không xuyên mesh. Cần clip và bằng chứng runtime GitHub trước duyệt full.
 
 ## 5. Camera, chuyển động và tiếp đất
 
@@ -151,7 +151,7 @@ Năm canary v3 local F000004, F000292, F000527, F000816, F001055 đã được x
 
 Dùng mét làm đơn vị nội bộ: Z hướng lên, Y hướng tiến chung, X đổi bên theo đường cong. Mỗi điểm tuyến có `index`, `x`, `y`, `top`, `width`, `depth`, `kind`. Một điểm tuyến xác định tâm bề mặt tiếp đất, không phải tâm hình học của block.
 
-Camera tính trực tiếp từ **frame toàn cục / fps**, cùng seed và cấu hình. Không tích lũy vị trí theo frame đã chạy trước đó. Vì thế render shard bắt đầu ở bất kỳ frame nào cũng cho cùng pose như render liên tục từ frame 0.
+Camera hiện đi theo nội suy cubic qua các tâm tiếp đất cho X/Y/cao độ nền; hướng nhìn pha trộn tiếp tuyến. Camera tính trực tiếp từ **frame toàn cục / fps**, cùng seed và cấu hình. Không tích lũy vị trí theo frame đã chạy trước đó. Vì thế render shard bắt đầu ở bất kỳ frame nào cũng cho cùng pose như render liên tục từ frame 0.
 
 ### 5.2. Một nhịp nhảy
 

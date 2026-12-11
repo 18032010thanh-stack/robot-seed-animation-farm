@@ -27,7 +27,7 @@ jobs:
       total_frames: ${{ steps.plan.outputs.total_frames }}
       audio_sha256: ${{ steps.plan.outputs.audio_sha256 }}
       audio_artifact_id: ${{ steps.audio_upload.outputs.artifact-id || steps.config.outputs.audio_artifact_id }}
-      audio_run_id: ${{ steps.config.outputs.audio_run_id || github.run_id }}
+      audio_run_id: ${{ steps.audio_upload.outputs.artifact-id && github.run_id || steps.config.outputs.audio_run_id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
@@ -35,7 +35,7 @@ jobs:
         id: config
         run: python3 nem_thu_project/infra/control.py preflight
       - name: Install audio tools
-        if: steps.config.outputs.mode == 'preview'
+        if: steps.config.outputs.mode == 'preview' && steps.config.outputs.audio_artifact_id == ''
         timeout-minutes: 5
         run: |
           sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
@@ -43,12 +43,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/nem-python"
           "$RUNNER_TEMP/nem-python/bin/pip" install --disable-pip-version-check edge-tts==7.4.2 numpy==2.2.6
       - name: Generate current Vietnamese narration once
-        if: steps.config.outputs.mode == 'preview'
+        if: steps.config.outputs.mode == 'preview' && steps.config.outputs.audio_artifact_id == ''
         timeout-minutes: 9
         run: |
           "$RUNNER_TEMP/nem-python/bin/python" nem_thu_project/audio/generate_audio.py --output-dir "$RUNNER_TEMP/nem-audio" --fps 30
       - name: Restore the exact approved preview narration
-        if: steps.config.outputs.mode == 'production'
+        if: steps.config.outputs.audio_artifact_id != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           artifact-ids: ${{ steps.config.outputs.audio_artifact_id }}

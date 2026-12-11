@@ -66,6 +66,18 @@ def request():
     require(q['mode'] in ['preview','production'],'Invalid run mode')
     return q
 
+def preview_audio_source(q):
+    source=q.get('audio_source')
+    if source is None:return None
+    require(q['mode']=='preview','Optional audio_source is only for a preview request')
+    for k in ['artifact_id','run_id']:
+        require(type(source.get(k)) is int and source[k]>0,'Invalid preview audio source '+k)
+    for k in ['audio_sha256','timing_sha256','story_sha256','generator_sha256']:
+        require(isinstance(source.get(k),str) and HEX64.fullmatch(source[k]),'Invalid preview audio source '+k)
+    require(source['story_sha256']==sha(ROOT/'audio/story.json'),'Reused narration story source changed')
+    require(source['generator_sha256']==sha(ROOT/'audio/generate_audio.py'),'Reused narration generator source changed')
+    return source
+
 def output(**data):
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -83,6 +95,9 @@ def preflight():
     values={'mode':q['mode'],'request_id':q['request_id'],'render_key':lock['render_key'],
             'max_parallel':s['max_parallel'],'timeout_minutes':s['job_timeout_minutes'],
             'audio_artifact_id':'','audio_run_id':''}
+    if q['mode']=='preview':
+        source=preview_audio_source(q)
+        if source:values.update(audio_artifact_id=source['artifact_id'],audio_run_id=source['run_id'])
     if q['mode']=='production':
         g=read(INFRA/'visual_gate.json')
         require(g.get('reviewed') is True and g.get('technical_only') is True,'Actual reviewed preview gate missing')
@@ -104,17 +119,33 @@ def audio_state(folder):
     require(wav.is_file() and wav.stat().st_size>2000,'Missing real narration')
     q=request();h=sha(wav);timing=sha(folder/'audio_timing.json')
     if q['mode']=='preview':
+        source=preview_audio_source(q)
+        previous=None
+        if source:
+            require(h==source['audio_sha256'] and timing==source['timing_sha256'],'Requested preview audio/timing hash mismatch')
+            previous=read(folder/'audio_receipt.json')
+            require(previous['audio_sha256']==h and previous['timing_sha256']==timing,'Downloaded preview audio receipt mismatch')
+            for name,h0 in previous['files'].items():require(sha(folder/name)==h0,'Downloaded preview audio file changed '+name)
+            if previous['render_key']==lock['render_key']:
+                require(previous.get('derived_from_audio_source')==source,'Rebound preview audio provenance mismatch')
+                return d,previous
+            require(previous['run_id']==source['run_id'],'Downloaded narration came from the wrong source run')
         if (folder/'audio_receipt.json').exists():
             existing=read(folder/'audio_receipt.json')
-            require(existing['render_key']==lock['render_key'],'Preview narration source mismatch')
-            require(existing['audio_sha256']==h and existing['timing_sha256']==timing,'Preview narration/timing bytes changed')
-            for name,h0 in existing['files'].items():require(sha(folder/name)==h0,'Preview audio file changed '+name)
-            return d,existing
+            if not source:
+                require(existing['render_key']==lock['render_key'],'Preview narration source mismatch')
+                require(existing['audio_sha256']==h and existing['timing_sha256']==timing,'Preview narration/timing bytes changed')
+                for name,h0 in existing['files'].items():require(sha(folder/name)==h0,'Preview audio file changed '+name)
+                return d,existing
         receipt={'schema':1,'render_key':lock['render_key'],'audio_sha256':h,'timing_sha256':timing,
                  'duration_seconds':d['duration_seconds'],'total_frames':d['total_frames'],
                  'fps':d['fps'],'source_head':os.environ.get('GITHUB_SHA'),
                  'run_id':int(os.environ.get('GITHUB_RUN_ID','0')),
                  'files':{name:sha(folder/name) for name in ['NEM_THU_NARRATION.wav','NEM_THU_NARRATION.mp3','audio_timing.json','generation_receipts.json','narration_vi.txt','NEM_THU_SUBTITLES.srt']}}
+        if source:
+            receipt['derived_from_audio_source']=source
+            receipt['previous_render_key']=previous['render_key']
+            receipt['previous_source_head']=previous.get('source_head')
         write(folder/'audio_receipt.json',receipt)
     else:
         receipt=read(folder/'audio_receipt.json');g=read(INFRA/'visual_gate.json')
@@ -166,7 +197,7 @@ def render(args):
     tmp=Path(os.environ.get('RUNNER_TEMP',str(dest.parent)))/('nemframes-'+job['id'])
     require(not tmp.exists() or not list(tmp.iterdir()),'Frame directory must be fresh')
     tmp.mkdir(parents=True,exist_ok=True)
-    command=['blender','-b','-t',s['threads'],'--python',ROOT/'scene/render_scene.py','--',
+    command=['blender','-b','-t',s['threads'],'--python-exit-code','1','--python',ROOT/'scene/render_scene.py','--',
         '--output-dir',tmp,'--fps',s['fps'],'--duration',duration,'--width',s['width'],'--height',s['height'],
         '--samples',s['samples'],'--engine',s['engine']]
     if 'frames' in job:command+=['--frames',','.join(map(str,frames))]
