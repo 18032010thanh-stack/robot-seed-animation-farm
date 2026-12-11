@@ -1,0 +1,252 @@
+{
+  "review": "Independent bounded visual motion QA of actual GitHub R02 native clips",
+  "overall_verdict": "FAIL_SOURCE_MATCH",
+  "method": {
+    "primary_tool": "Video Tool video_view",
+    "modalities": [
+      "frames"
+    ],
+    "audio_assessed": false,
+    "sampling": "Opening: 5fps paired samples through the clip, plus15fps late approach; stage: 5fps paired samples across the clip. All returned pages for requested windows inspected.",
+    "scope": "Visual source match only; technical replay already reported passing by parent. Not exhaustive every-frame flicker QA; no full-film approval.",
+    "source": "/workspace/scratch/2d1fcf148e37/independent_weights/input/reference.mp4",
+    "source_frame_convention": "zero-based, inclusive in, exclusive out"
+  },
+  "opening": {
+    "clip": "/tmp/pip_weights_independent/github_r02/opening/preview.mp4",
+    "source_range": [
+      0,
+      62
+    ],
+    "verdict": "FAIL_SOURCE_MATCH",
+    "confidence": "high",
+    "sample_source_frames": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      31,
+      37,
+      43,
+      49,
+      54,
+      55,
+      56,
+      58,
+      60,
+      61
+    ],
+    "findings": [
+      {
+        "id": "OPEN-P0-01",
+        "priority": "P0",
+        "category": "primary_trajectory",
+        "finding": "The approach/leftward shift develops too early. The reference maintains its wider plate/hub placement substantially longer, then closes rapidly over the final frames.",
+        "evidence": [
+          {
+            "source_frame": 43,
+            "seconds": 1.433333333,
+            "observation": "Native plate/hub already farther left than source."
+          },
+          {
+            "source_frame": 55,
+            "seconds": 1.833333333,
+            "observation": "Native hub roughly70px left of reference when viewed at960x540; approximate manual estimate, not a fitted metric."
+          },
+          {
+            "source_frame": 61,
+            "seconds": 2.033333333,
+            "observation": "Both end in a large closeup, so matching the end pose alone hides the earlier trajectory error."
+          }
+        ],
+        "fix": "Re-measure shaft exit, hub centre and plate outline at0/30/49/54/55/56/58/60/61. Hold the source mid-shot composition longer and match the late acceleration instead of broad early interpolation."
+      },
+      {
+        "id": "OPEN-P0-02",
+        "priority": "P0",
+        "finding": "The native background is much slower and remains simplified blue sky/dark oval/cream strip. The reference wall, ground and stands traverse up-left strongly and reveal a bright, detailed stadium late.",
+        "evidence": [
+          {
+            "source_frame": 30,
+            "seconds": 1.0,
+            "observation": "Reference dark structure has swept far up-left; native dark oval remains near the left-middle."
+          },
+          {
+            "source_frame": 55,
+            "seconds": 1.833333333,
+            "observation": "Source upper background is pale sky and fast gray stadium streaks; native upper background remains blue with an isolated dark oval."
+          },
+          {
+            "source_frame": 56,
+            "seconds": 1.866666667,
+            "observation": "Reference briefly resolves crowd, rails and flags; native has no equivalent environment detail or blur phase."
+          }
+        ],
+        "fix": "Use separate directly measured source parallax layers for wall, ground and stands; introduce the actual late stadium band and pale sky with source-relative timing. Match the brief detail/blur change around56.",
+        "category": "background_parallax"
+      },
+      {
+        "id": "OPEN-P1-01",
+        "priority": "P1",
+        "category": "secondary_motion",
+        "finding": "White speed strokes form overly uniform looping strands, and the particle field has too little independent travel. Late source streaks cross the foreground plate/shaft; native long strokes mostly remain behind the plate.",
+        "evidence": [
+          {
+            "source_frame": 49,
+            "seconds": 1.633333333,
+            "observation": "Reference streak field is denser, straighter and extends across the subject; native strands remain mainly upper-left/behind."
+          },
+          {
+            "source_frame": 61,
+            "seconds": 2.033333333,
+            "observation": "Reference has long fine streaks over the hub/plate; native has small bright dots but lacks the equivalent foreground streak pass."
+          }
+        ],
+        "fix": "Key streak direction, density, length, blur and foreground/background depth separately. Advect small particles relative to the camera instead of making them appear attached to a global plate field."
+      },
+      {
+        "id": "OPEN-P1-02",
+        "priority": "P1",
+        "category": "material_lighting",
+        "finding": "The front face remains too evenly concentric and smoothly mottled, while source broad wear/pitting and uneven painted values differ. Native bright yellow-white stack rims stay conspicuous late when source rims are mostly darker and more broken.",
+        "fix": "After trajectory repair, match source wear shapes, uneven face values and the changing stack-rim light phase. Do not treat this cosmetic pass as the primary motion fix."
+      }
+    ],
+    "limited_passes": [
+      "Recognizable opening plate/shaft composition and correct shot subject.",
+      "Continuous visible native object motion in the sampled frames; no sampled object disappearance."
+    ],
+    "temporal_limit": "No claim of all-frame flicker or motion-blur correctness; sampled evidence already establishes source mismatch."
+  },
+  "stage": {
+    "clip": "/tmp/pip_weights_independent/github_r02/stage/preview.mp4",
+    "source_range": [
+      936,
+      1009
+    ],
+    "verdict": "FAIL_SOURCE_MATCH",
+    "confidence": "high",
+    "sample_source_frames": [
+      936,
+      942,
+      948,
+      954,
+      960,
+      966,
+      972,
+      978,
+      984,
+      990,
+      996,
+      1002,
+      1008
+    ],
+    "findings": [
+      {
+        "id": "STAGE-P0-01",
+        "priority": "P0",
+        "category": "gait_contact",
+        "finding": "Native motion is dominated by body growth/bob and comparatively small limb changes. The source alternates distinctly lifted weighted feet and planted feet, coordinated arm swings, and body roll. Native cuffs are repeatedly held paired near the same ground line.",
+        "evidence": [
+          {
+            "source_frame": 972,
+            "local_seconds": 1.2,
+            "source_seconds": 32.4,
+            "observation": "Source has an asymmetric step and foot contact event; native feet remain paired and much less articulated."
+          },
+          {
+            "source_frame": 990,
+            "local_seconds": 1.8,
+            "source_seconds": 33.0,
+            "observation": "Source has a raised foot plus large contact splash; native feet remain near a paired stance."
+          },
+          {
+            "source_frame": 1008,
+            "local_seconds": 2.4,
+            "source_seconds": 33.6,
+            "observation": "Source ends in an active step with one cuff lifted and a fresh splash; native ends with two feet together."
+          }
+        ],
+        "fix": "Author source-timed plant/lift/transfer poses for each foot, knee and wrist. Match contact locations before adjusting torso bob or overall scale; then add body roll and arm counter-motion."
+      },
+      {
+        "id": "STAGE-P0-02",
+        "priority": "P0",
+        "category": "official_trajectory",
+        "finding": "The official exits frame too late. His broad early approach is recognizable, but his late lateral acceleration/exit is missing.",
+        "evidence": [
+          {
+            "source_frame": 1002,
+            "local_seconds": 2.2,
+            "source_seconds": 33.4,
+            "observation": "Source official is almost entirely off the left edge; native official remains a large visible figure."
+          },
+          {
+            "source_frame": 1008,
+            "local_seconds": 2.4,
+            "source_seconds": 33.6,
+            "observation": "Source official is gone; native torso and legs remain prominently visible at left."
+          }
+        ],
+        "fix": "Measure the official bounds at990/996/1002/1008, match his last lateral pass and completely remove him from the frame at the source exit. Preserve independent leg phases."
+      },
+      {
+        "id": "STAGE-P1-01",
+        "priority": "P1",
+        "category": "water_secondary_motion",
+        "finding": "The recurring foot splashes and evolving droplets/ripples are absent or greatly underdeveloped. White footprint/puddle elements are largely locked in place through the native clip, while source contact events repeatedly create visible splashes and change the trail.",
+        "evidence": [
+          {
+            "source_frame": 948,
+            "local_seconds": 0.4,
+            "source_seconds": 31.6,
+            "observation": "Source contact creates visible water around the feet; native lacks a comparable event."
+          },
+          {
+            "source_frame": 978,
+            "local_seconds": 1.4,
+            "source_seconds": 32.6,
+            "observation": "Reference has a clear impact splash under the active foot."
+          },
+          {
+            "source_frame": 1008,
+            "local_seconds": 2.4,
+            "source_seconds": 33.6,
+            "observation": "Reference final contact splash and newly visible foreground trail differ strongly from native."
+          }
+        ],
+        "fix": "Trigger splash shape, droplets, ripple expansion and new wet-print states from actual source-aligned contacts, with separate birth/lifetime timing."
+      },
+      {
+        "id": "STAGE-P1-02",
+        "priority": "P1",
+        "category": "face_performance",
+        "finding": "Expression phases diverge. Native eyes remain closed over much of the late interval and mouth stays rounded, whereas source alternates open/half-lidded eyes and gritted/open mouth shapes.",
+        "evidence": [
+          {
+            "source_frame": 1008,
+            "local_seconds": 2.4,
+            "source_seconds": 33.6,
+            "observation": "Source eyes open with gritted teeth; native eyes closed with open rounded mouth."
+          }
+        ],
+        "fix": "Key the observed mouth, eyebrow and eyelid states on source frames, including holds and brief changes. Do not substitute a generic blink or breathing cycle."
+      },
+      {
+        "id": "STAGE-P1-03",
+        "priority": "P1",
+        "category": "environment_motion_and_finish",
+        "finding": "Broad train/school/track layout is source-specific, but native environment/reflections are too clean and static. Reference has subtle framing change, rough track grain, softer wet reflections and changing contact/water overlays.",
+        "fix": "Match background/ground landmark drift first; then soften and distort reflections, reproduce native track grain and improve train underframe/school details without baking source pixels."
+      }
+    ],
+    "limited_passes": [
+      "Correct general low track view with train left, school/scoreboard right and approaching two-person staging.",
+      "Approximate growth of the hero and early official approach are recognizable."
+    ],
+    "temporal_limit": "The observed gait/contact/exit mismatch is decisive. No claim that all frames were screened for flicker or every face state was enumerated."
+  },
+  "repair_scope_next": "Parent authorized opening_plate.py/opening_pose.json trajectory and background repair after this report. Stage stays untouched. R02 report is a record of the pre-repair clips."
+}

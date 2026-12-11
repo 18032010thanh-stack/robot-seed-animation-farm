@@ -1,5 +1,5 @@
 {
-  "request_id": "independent-r03-new-native-motion",
+  "request_id": "independent-r04-new-wide-hero-impact",
   "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
   "fps": 30,
   "resolution": [
@@ -10,31 +10,57 @@
   "max_parallel": 2,
   "tasks": [
     {
-      "id": "cuff-motion-r03",
-      "script": "src/cuff/motion_v2.py",
+      "id": "wide-motion-r04",
+      "script": "src/lifter_wide.py",
       "range": [
-        315,
-        376
+        92,
+        160
       ],
       "audit_frames": [
-        315,
-        345,
-        375
+        92,
+        122,
+        159
       ]
     },
     {
-      "id": "lifter-motion-r03",
-      "script": "src/lifter_closeup.py",
+      "id": "hero-approach-r04",
+      "script": "src/hero_closeup/build_closeups.py",
       "range": [
-        62,
-        92
+        160,
+        192
       ],
       "audit_frames": [
-        62,
-        72,
-        91
+        160,
+        180,
+        191
+      ]
+    },
+    {
+      "id": "impact-flash-r04",
+      "script": "src/impact_flash.py",
+      "range": [
+        192,
+        195
+      ],
+      "audit_frames": [
+        192,
+        193,
+        194
+      ]
+    },
+    {
+      "id": "hero-neck-r04",
+      "script": "src/hero_closeup/build_closeups.py",
+      "range": [
+        283,
+        308
+      ],
+      "audit_frames": [
+        283,
+        300,
+        307
       ]
     }
   ],
-  "purpose": "New cuff articulation and bodybuilder closeup motion, with independent rebuild audit. Previous pilot issues and full-film work remain open."
+  "purpose": "Independent native whole-shot replay gates for four newly authored shots. Visual approval and full-film completion remain false."
 }

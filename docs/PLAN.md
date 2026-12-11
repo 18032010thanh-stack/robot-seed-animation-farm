@@ -8,4 +8,8 @@
 6. Assemble only verified matching source-frame ranges, then synchronize audio and inspect the full film.
 7. Complete three distinct QA rounds; rerender affected ranges until material issues are resolved. Unfinished film stays explicitly unfinished.
 
-Current authoring: independent reference editorial analysis, cuff/hand closeup, wet academy scene and hero. These do not yet cover the full film.
+Current authoring also includes the opening plate, athlete closeup/wide shot,
+two hero closeups, the three-frame impact flash, and the complete cuff-shot
+extension. The broken-bar interaction is being authored separately. Most of
+the film still has no native reconstruction. Native replay checks and visual
+acceptance are tracked independently; none of these pilot shots is final.
