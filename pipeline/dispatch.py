@@ -56,7 +56,7 @@ def png_info(path):
 def source_inventory():
     selected=[]
     for directory in ['src','pipeline']:
-        selected += [p for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.json')]
+        selected += [p for p in (ROOT/directory).rglob('*') if p.suffix in ('.py','.json','.z85')]
     selected += [ROOT/'render_request.json']
     return {str(p.relative_to(ROOT)):digest(p) for p in sorted(selected)}
 
@@ -157,8 +157,12 @@ def render(task_id):
     print(json.dumps({'task':task_id,'technical_pass':True,'visual_approved':False,'frames':task.get('frames'),'range':task.get('range')}))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--plan',action='store_true'); p.add_argument('--task'); a=p.parse_args()
-    if a.plan:
-        d=request(); print(json.dumps({'include':[{'id':t['id']} for t in d['tasks']]},separators=(',',':')))
+    p=argparse.ArgumentParser(); p.add_argument('--plan',action='store_true'); p.add_argument('--plan-github',action='store_true'); p.add_argument('--task'); a=p.parse_args()
+    if a.plan or a.plan_github:
+        d=request(); matrix=json.dumps({'include':[{'id':t['id']} for t in d['tasks']]},separators=(',',':'))
+        if a.plan_github:
+            with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+                output.write('matrix='+matrix+'\nparallel='+str(d['max_parallel'])+'\n')
+        else: print(matrix)
     elif a.task: render(a.task)
-    else: p.error('Choose --plan or --task')
+    else: p.error('Choose --plan, --plan-github or --task')

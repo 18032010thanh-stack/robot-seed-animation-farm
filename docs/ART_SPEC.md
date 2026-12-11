@@ -50,3 +50,13 @@ Only a few independently authored image/short-motion candidates exist. Most shot
 
 ## Runtime compatibility
 GitHub uses guide-pinned Blender5.0.1; local authoring uses4.3.2. The compositor and action-channel accessors are version-aware, following official Blender5.0 migration notes: https://developer.blender.org/docs/release_notes/5.0/python_api/ . Actual GitHub rendering will verify compatibility.
+
+### R06 graphic-impact method revision
+
+The source192–194 flat graphic flash is now explicitly reconstructed with
+source-derived native vector contours and keyed colour pairs. The permitted
+raw input is traced into mesh geometry, without an image/video surface.
+See `src/impact_vector/README.md` and the measured full-frame diagnostics in
+`analysis/impact_contours`. This replaces the looser manual R04 graphic only
+after native GitHub sequence validation. It does not change the status of
+unbuilt shots or imply a reusable3D character rig.

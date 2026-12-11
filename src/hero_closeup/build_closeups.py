@@ -393,13 +393,38 @@ def hero(shot):
 
 
 def foreground(shot):
+    global U
     collection('Closeup_Foreground')
     if shot=='A':
-        root=B.empty('Incoming_bar_sweep',0,625);B.DEFAULT_PARENT=root
+        # Keep the authored bar geometry, but project its late pose into screen
+        # space so the source189–191 entry grows from the left edge. A translating
+        # wedge exposed a thin, premature tip at188 in R04.
+        root=B.empty('Incoming_bar_sweep',0,0);B.DEFAULT_PARENT=root
+        def bar_projection(x,y):
+            px=1340+(x-1340)*1.19
+            py=272+(y-335)*1.19
+            return px,py+(644-625.43)*px/1206.72
+        B.TRANSFORM=bar_projection;U=1.19
         P('Bar_dark_face',[(-1500,243),(1228,632),(-1500,1120)],'#2d2b47',70,'#1a192f',8)
         P('Bar_top_metal_edge',[(-1500,243),(1228,632),(1200,650),(-1500,393)],'#aeb5cf',70.1)
         L('Bar_lower_glint',[(-1300,807),(1202,649)],'#494a6c',70.2,7)
-        for f,dx in [(160,-5000),(181,-5000),(187,-900),(191,0)]:root.location.x=dx;root.keyframe_insert('location',frame=f+1)
+        B.TRANSFORM=None;U=1.0
+        for ob in root.children:
+            for f,hidden in [(160,True),(188,True),(189,False),(191,False)]:
+                ob.hide_render=hidden;ob.keyframe_insert('hide_render',frame=f+1)
+        # The source's thin advance streaks first appear at182, seven frames
+        # before the solid bar. Keep them behind the hero, with the background
+        # focus layer; they are native polygons and contain no source imagery.
+        collection('Closeup_Background')
+        B.DEFAULT_PARENT=None
+        streaks=B.empty('Bar_approach_streaks',0,0);B.DEFAULT_PARENT=streaks
+        P('Bar_approach_white',[(-500,610),(0,612),(1150,617),(740,619),(-500,616)],'#eff2d9',-29)
+        P('Bar_approach_lower',[(-500,642),(0,644),(1040,645),(560,646),(-500,645)],'#cdd8ad',-29.1)
+        P('Bar_approach_lowest',[(-500,670),(0,671),(840,672),(410,673),(-500,672)],'#bccf9e',-29.1)
+        for ob in streaks.children:
+            for f,hidden in [(160,True),(181,True),(182,False),(191,False)]:
+                ob.hide_render=hidden;ob.keyframe_insert('hide_render',frame=f+1)
+        collection('Closeup_Foreground');B.DEFAULT_PARENT=root
     else:
         root=B.empty('Near_hand_and_pole',150,900);B.DEFAULT_PARENT=root
         P('Held_metal_pole',[(51,-250),(184,-250),(216,877),(91,913)],'#4f547d',70,INK,10)
@@ -448,11 +473,62 @@ def animated_opacity(c,keys):
     for f,value in keys:mx.inputs[0].default_value=value;mx.inputs[0].keyframe_insert('default_value',frame=f+1)
 
 
+def hero_approach_states():
+    # All32 source frames were measured independently from the raw video.
+    # These numeric keys fit face-fill height/center to the existing native
+    # drawing. They retain the slow beginning, small vertical bob, rapid
+    #176–182 approach and settled ending; no reference image is loaded.
+    measured=[
+        (160,.402761,1339.8766,388.2205),
+        (161,.402761,1339.8766,388.2205),
+        (162,.403636,1339.7045,387.7711),
+        (163,.408699,1339.7758,386.2095),
+        (164,.415128,1339.7675,383.9117),
+        (165,.425376,1339.8712,381.6510),
+        (166,.437815,1339.8204,379.3073),
+        (167,.452648,1339.8201,377.8367),
+        (168,.471300,1339.9999,378.3427),
+        (169,.492974,1339.9479,379.9975),
+        (170,.518270,1339.9994,382.5958),
+        (171,.547733,1339.9454,385.4423),
+        (172,.579034,1340.0475,387.7093),
+        (173,.618053,1340.0459,389.4317),
+        (174,.661239,1340.0935,389.5488),
+        (175,.709252,1340.2190,387.4794),
+        (176,.763334,1340.1978,383.0709),
+        (177,.819342,1340.3647,375.5231),
+        (178,.881905,1340.7542,365.3312),
+        (179,.945379,1340.1941,352.4610),
+        (180,1.007148,1340.2647,337.6475),
+        (181,1.066350,1340.4709,322.8828),
+        (182,1.115489,1340.6092,309.5846),
+        (183,1.145747,1340.6142,300.2297),
+        (184,1.159161,1340.6249,296.8103),
+        (185,1.162299,1340.5981,296.2765),
+        (186,1.168692,1340.6995,294.6932),
+        (187,1.174815,1340.6164,292.3186),
+        (188,1.184200,1340.8050,289.8172),
+        (189,1.192320,1340.7054,287.3110),
+        (190,1.198599,1340.7398,285.5435),
+        (191,1.201149,1340.7650,284.9485),
+    ]
+    # Keep the existing background layout independent of the repaired hero
+    # approach. Geometry, sceneB and its camera-specific drawing are untouched.
+    back=[(160,.97,816,553),(170,.99,816,575),(180,1,816,583),(191,1.01,816,554)]
+    states=[]
+    for f,zoom,hx,hy in measured:
+        left,right=next((a,b) for a,b in zip(back,back[1:]) if a[0]<=f<=b[0])
+        t=(f-left[0])/(right[0]-left[0])
+        bzoom,bx,by=[left[i]+(right[i]-left[i])*t for i in range(1,4)]
+        states.append((f,zoom,hx,hy,bzoom,bx,by))
+    return states
+
+
 def keys(scene,shot,bg,bg_anchor,hero_root,neck,eyes,near,pal):
     cam=scene.camera
     if shot=='A':
         center=(1340,335)
-        states=[(160,.40,1340,388,.97,816,553),(170,.73,1340,368,.99,816,575),(180,1.0,1340,335,1,816,583),(191,1.19,1340,272,1.01,816,554)]
+        states=hero_approach_states()
     else:
         center=(980,400)
         states=[(283,.795,1013,433,1,371,530),(300,1,980,400,1,337,530),(307,1.14,970,398,1,323,530)]
@@ -466,17 +542,29 @@ def keys(scene,shot,bg,bg_anchor,hero_root,neck,eyes,near,pal):
             dx=35 if f==283 else (-14 if f==307 else 0)
             near.location=(cx+(150+dx-960)/zoom,cy+(540-900)/zoom,0);near.scale=(1/zoom,1/zoom,1)
             near.keyframe_insert('location',frame=f+1);near.keyframe_insert('scale',frame=f+1)
+        else:
+            # Frame-exact solid-bar entry: source188 is streaks only;189 is
+            # already a broad blurred wedge. Tip anchors are full-HD pixels.
+            tip_x={189:570,190:960,191:1220}.get(f,0)
+            near.location=(cx-960/zoom,cy+540/zoom,0)
+            near.scale=(max(tip_x,1)/1206.72/zoom,1/zoom,1)
+            near.keyframe_insert('location',frame=f+1);near.keyframe_insert('scale',frame=f+1)
+            streaks=bpy.data.objects['Bar_approach_streaks']
+            extent={182:355,183:580,184:790,185:960,186:1080,187:1130,188:1150,189:1150,190:1150,191:1150}.get(f,1)
+            streaks.location=(cx-960/zoom,cy+540/zoom,0)
+            streaks.scale=(extent/1150/zoom,1/zoom,1)
+            streaks.keyframe_insert('location',frame=f+1);streaks.keyframe_insert('scale',frame=f+1)
         # The source holds the angry expression; explicit pose keys preserve it.
         neck.keyframe_insert('location',frame=f+1);eyes.keyframe_insert('location',frame=f+1)
         neck.keyframe_insert('rotation_euler',frame=f+1);eyes.keyframe_insert('rotation_euler',frame=f+1)
     if shot=='A':
-        animated_color(pal['skin'],[(160,'#d7d2e8'),(170,'#b2aacf'),(180,pal['skin']),(191,pal['skin'])])
-        animated_color(pal['shade'],[(160,'#aea6c9'),(170,'#958bb8'),(180,pal['shade']),(191,pal['shade'])])
-        animated_color(pal['rim'],[(160,'#f4dda0'),(169,'#bbb0cc'),(175,pal['skin']),(191,pal['skin'])])
-        animated_opacity(pal['rim'],[(160,1),(170,.25),(176,0),(191,0)])
+        animated_color(pal['skin'],[(160,'#d7d2e8'),(176,'#d7d2e8'),(179,'#b2aacf'),(180,pal['skin']),(191,pal['skin'])])
+        animated_color(pal['shade'],[(160,'#aea6c9'),(176,'#aea6c9'),(179,'#958bb8'),(180,pal['shade']),(191,pal['shade'])])
+        animated_color(pal['rim'],[(160,'#f4dda0'),(177,'#f4dda0'),(178,'#e0ca9b'),(179,'#bbb0cc'),(180,pal['skin']),(191,pal['skin'])])
+        animated_opacity(pal['rim'],[(160,1),(177,1),(178,.75),(179,.15),(180,0),(191,0)])
         animated_opacity('#356b56',[(160,.85),(168,.6),(176,0),(191,0)])
-        animated_color(pal['shirt'],[(160,'#cda04b'),(170,'#ac884a'),(180,pal['shirt']),(191,pal['shirt'])])
-        animated_color(pal['shirtlit'],[(160,'#d7af5d'),(170,'#b69559'),(180,pal['shirtlit']),(191,pal['shirtlit'])])
+        animated_color(pal['shirt'],[(160,'#cda04b'),(176,'#cda04b'),(179,'#ac884a'),(180,pal['shirt']),(191,pal['shirt'])])
+        animated_color(pal['shirtlit'],[(160,'#d7af5d'),(176,'#d7af5d'),(179,'#b69559'),(180,pal['shirtlit']),(191,pal['shirtlit'])])
     return states
 
 
@@ -536,8 +624,8 @@ def main():
     setup_compositor(scene,shot)
     for action in bpy.data.actions:
         for fc in all_fcurves(action):
-            for kp in fc.keyframe_points:kp.interpolation='LINEAR'
-    scene['reference_source']='Direct inspection of reference.mp4:160,180,191,283,300,307; boundaries159,192,282,308.'
+            for kp in fc.keyframe_points:kp.interpolation='CONSTANT' if fc.data_path=='hide_render' else 'LINEAR'
+    scene['reference_source']=('Direct source160–191: all32 face-height/center measurements; warm-rim transition177–180; streak182, solid bar189.' if shot=='A' else 'Direct inspection of reference.mp4:160,180,191,283,300,307; boundaries159,192,282,308.')
     scene['reconstruction_scope']='Independent hand-authored orthographic contour geometry. Native layered camera push; no image or movie source embedded.'
     scene['supported_source_range']='160–191' if shot=='A' else '283–307'
     scene['limitations']='Camera-specific2.5D; background and crowd simplified; interpolated push/shading/held expression, not motion-approved.'

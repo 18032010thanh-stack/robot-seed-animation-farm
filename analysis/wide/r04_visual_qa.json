@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "review_id": "r04_wide_independent_visual_qa",
+  "reviewer": "independent_cuff_art",
+  "status": "visual_gate_not_passed",
+  "classification": "unapproved_native_motion_pilot",
+  "scope": {
+    "source_start_inclusive": 92,
+    "source_end_exclusive": 160,
+    "fps": 30,
+    "total_native_frames": 68,
+    "native_preview": "/tmp/pip_weights_independent/github_r04/wide/preview.mp4",
+    "native_video_ref": "sediment://file_00000000c56c8206b5bfec497655c17b",
+    "raw_reference": "/workspace/scratch/2d1fcf148e37/independent_weights/input/reference.mp4",
+    "raw_video_ref": "sediment://file_0000000032fc8206a4feff07fe2a6916",
+    "mapping": "source_frame = preview_frame + 92",
+    "method": "direct_bounded_frames_only_video_tool_inspection",
+    "audio_reviewed": false,
+    "source_code_reviewed": false,
+    "code_edited": false,
+    "external_ai_experiment_artifacts_reviewed": false,
+    "paired_frames_inspected": [92,104,106,107,108,109,110,111,112,113,116,122,128,130,131,132,133,134,140,146,152,153,154,155,156,157,158,159],
+    "additional_raw_frames_inspected": [93,135,136,138],
+    "all_native_frames_visually_inspected": false,
+    "tool_image_heights": [360,480,720],
+    "technical_replay": {
+      "parent_reported_pass": true,
+      "parent_reported_replay_frames": [92,122,159],
+      "parent_reported_lossless_frame_count": 68,
+      "retested_in_this_review": false
+    }
+  },
+  "findings": [
+    {
+      "id": "W01",
+      "priority": "P0",
+      "category": "bar_plate_alignment_projection",
+      "frames": [128,130,131,132,133,134,140,146],
+      "observation": "Native near stack becomes edge-on and far plate separates too early. At134 the source shows only a right-side far rim while native shows a complete narrow vertical oval. At140/146 native shaft crosses the far plate below its center; source hub/shaft alignment and near-face width differ substantially.",
+      "repair": "Match visible hub axis, plate face projection, occlusion and re-emergence together; do not infer hidden centers as observed.",
+      "confidence": "high"
+    },
+    {
+      "id": "W02",
+      "priority": "P1",
+      "category": "pose_timing_articulation",
+      "frames": [130,131,132,133,134,140,146,152,153,154,155,156,157,158,159],
+      "observation": "Source continues substantial upward bar rotation and head/shoulder leftward shift during152–159; native changes little after152. Source checked body/bar drawings use paired exposures; native timing differs.",
+      "repair": "Coordinate head, shoulder, wrists, shaft, stack and body exposures at130/132/134 and152/154/156/158, then inspect intervening frames.",
+      "confidence": "high"
+    },
+    {
+      "id": "W03",
+      "priority": "P1",
+      "category": "hand_contact_occlusion",
+      "frames": [92,122,128,134,140,146,159],
+      "observation": "Native hands are narrow repeated finger loops, with wrong palm/thumb mass and far-hand exposure. At140–146 the foreground forearm incorrectly crosses the upper near plate face; the source stack hides more of the arm. Far grip is not independently observable in source134.",
+      "unsupported_claims_excluded": ["proven hand-shaft air gap on every frame","inferred hidden hand coordinates"],
+      "repair": "Author separate near/far grasp and cuff silhouettes with source overlap order and changing wrist orientation.",
+      "confidence": "high"
+    },
+    {
+      "id": "W04",
+      "priority": "P1",
+      "category": "footing_pivot",
+      "frames": [122,128,130,131,132,133,134,140,146,152,153,154,155,156,157,158,159],
+      "observation": "Source screen-left shoe turns into a foreshortened front view in128–134 and resolves by140; native stays a broad side-facing slipper shape. Late opposite shoe lacks source sole/heel planes. Broad screen-space foot trajectories are closer than bar motion.",
+      "unsupported_claims_excluded": ["gross foot sliding throughout shot","whole-body ground detachment"],
+      "repair": "Match shoe perspective, ankle, toe/heel/sole contact edge, knee and calf contour during the pivot.",
+      "confidence": "high"
+    },
+    {
+      "id": "W05",
+      "priority": "P1",
+      "category": "cloth_identity_path_deformation",
+      "frames": [106,107,108,109,110,111,112,113,116,122,128,134,140,146,152,153,154,155,156,157,158,159],
+      "observation": "Source already has blue cloth at106; native has none at106–107 and introduces yellow at108 moving left. Later native pieces are comparatively rigid with different silhouette, order and paths; source keeps bending and changing late.",
+      "limitation": "First raw-source cloth appearance before106 was not determined.",
+      "repair": "Track each strip by color and source trajectory; animate its fold, stripe and tail contour separately.",
+      "confidence": "high"
+    },
+    {
+      "id": "W06",
+      "priority": "P1",
+      "category": "foreground_proportions_motion",
+      "frames": [92,122,140,146,152,153,154,155,156,157,158,159],
+      "observation": "Native foreground panel is narrower, glove shape/shading differs, garment/hem and ankle planes are simplified, and contour is effectively fixed in checked samples while source boundaries shift. This changes shaft/plate/cloth occlusion at right.",
+      "limitation": "Visible source motion was not attributed to a specific rig or camera mechanism.",
+      "repair": "Match foreground contours at92/122/146/159, especially glove, robe occlusion boundary and ankle/shin.",
+      "confidence": "high"
+    },
+    {
+      "id": "W07",
+      "priority": "P1",
+      "category": "athlete_anatomy_cel_art",
+      "frames": [92,104,122,140,146,159],
+      "observation": "Native shoulder/arm/torso masses, shorts openings and leg anatomy differ. Later source belt buckle is absent in native. Face, teeth, beard, skin shadow planes and highlights remain approximate.",
+      "repair": "Correct silhouette and changing body overlap first, then clothing and face/surface details in both side and front views.",
+      "confidence": "high"
+    },
+    {
+      "id": "W08",
+      "priority": "P2",
+      "category": "background_grass_depth",
+      "frames": [92,122,146,159],
+      "observation": "Broad field/stadium composition is present. Native grass has thinner repeated crisp blades, less depth variation and weaker foot/ankle turf occlusion; wall, stands, sky and lighting are more schematic.",
+      "repair": "After action repairs, match foreground turf scale and occlusion, then stadium/wall/sky values and structural perspective.",
+      "confidence": "high"
+    }
+  ],
+  "source_landmarks": {
+    "coordinate_system": "original1920x1080_pixels_top_left_origin",
+    "method": "manual_read_from1280x720_video_tool_stills_scaled1.5",
+    "center_uncertainty_pixels_approx": 15,
+    "aspect_uncertainty_approx": 0.05,
+    "aspect_definition": "visible_front_face_width_divided_by_height_excluding_stack_depth",
+    "frames": [
+      {
+        "source_frame": 134,
+        "source_seconds": 4.466666667,
+        "preview_seconds": 1.4,
+        "near_hub": [1103,311],
+        "near_face_aspect_range": [0.98,1.0],
+        "far_hub": null,
+        "far_hub_visibility": "occluded_thin_right_rim_only",
+        "far_face_aspect": null,
+        "visible_grip": [1127,294],
+        "second_grip": null,
+        "second_grip_visibility": "not_independently_observable",
+        "shaft_axis": null,
+        "shaft_note": "Only short near-hub spindle visible; full axis not observable."
+      },
+      {
+        "source_frame": 140,
+        "source_seconds": 4.666666667,
+        "preview_seconds": 1.6,
+        "near_hub": [1085,306],
+        "near_face_aspect": 0.95,
+        "far_hub": [1323,284],
+        "far_hub_visibility": "visible",
+        "far_face_aspect": 1.0,
+        "near_grip": [1161,293],
+        "far_grip": [1206,293],
+        "shaft_axis": [[1085,306],[1323,284]]
+      },
+      {
+        "source_frame": 146,
+        "source_seconds": 4.866666667,
+        "preview_seconds": 1.8,
+        "near_hub": [1032,315],
+        "near_face_aspect": 0.85,
+        "far_hub": null,
+        "far_hub_visibility": "occluded_by_foreground",
+        "far_face_aspect": null,
+        "near_grip": [1178,290],
+        "far_grip": [1275,285],
+        "visible_shaft_occlusion_endpoint": [1540,254],
+        "shaft_note": "Occlusion endpoint is observed; it is not a measured far-hub center."
+      }
+    ]
+  },
+  "far_plate_visibility": {
+    "visible_at_shot_start": 92,
+    "later_right_side_reemergence": {
+      "no_distinct_right_rim": [132,133],
+      "first_observed_thin_right_rim": 134,
+      "thin_right_rim": [134,135],
+      "partial_disk": 136,
+      "nearly_complete_disk": 138,
+      "complete_centered_disk": 140,
+      "foreground_clips_disk_and_hub": 146
+    }
+  },
+  "recommended_order": ["W01","W02","W03","W04","W06","W05","W07","W08"],
+  "approval_limits": [
+    "No all68frames visual approval.",
+    "No fullfilm approval.",
+    "No contact approval inferred from technical replay.",
+    "No hidden geometry reported as directly observed."
+  ]
+}

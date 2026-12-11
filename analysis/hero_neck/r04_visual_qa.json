@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "review_id": "r04_hero_neck_independent_visual_qa",
+  "reviewer": "independent_cuff_art",
+  "status": "art_and_secondary_motion_gate_not_passed",
+  "principal_motion_assessment": "broadly_matches_source_push_in_and_expression",
+  "scope": {
+    "source_start_inclusive": 283,
+    "source_end_exclusive": 308,
+    "fps": 30,
+    "total_native_frames": 25,
+    "native_preview": "/tmp/pip_weights_independent/github_r04/hero_neck/preview.mp4",
+    "native_video_ref": "sediment://file_00000000989c8206ba666629555ac67f",
+    "raw_reference": "/workspace/scratch/2d1fcf148e37/independent_weights/input/reference.mp4",
+    "raw_video_ref": "sediment://file_0000000032fc8206a4feff07fe2a6916",
+    "mapping": "source_frame = preview_frame + 283",
+    "method": "direct bounded frames-only Video Tool inspection",
+    "paired_frames_inspected": [283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307],
+    "additional_raw_frames_inspected": [308],
+    "all_native_frames_visually_inspected": true,
+    "tool_image_heights": [360,480],
+    "full_resolution_microdetail_approved": false,
+    "audio_reviewed": false,
+    "source_code_reviewed": false,
+    "prior_reports_reviewed": false,
+    "external_ai_experiment_artifacts_reviewed": false,
+    "code_edited": false,
+    "technical_replay_retested": false
+  },
+  "positive_observations": [
+    "Principal head push-in and stern expression broadly follow source.",
+    "No obvious principal-pose freeze or large timing jump observed across25frames.",
+    "No clear hand-shaft air gap or gross contour break observed at inspected resolution.",
+    "Source308 is the cuff close-up, confirming supplied hero range ends at the observed cut."
+  ],
+  "findings": [
+    {
+      "id": "H01",
+      "priority": "P1",
+      "category": "debris_secondary_motion",
+      "frames": [283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307],
+      "observation": "White outlined rotating pieces above/left of source head are absent. Close neck fragments are missing; native isolated right fragment has a different placement and downward path. Light motes also differ.",
+      "repair": "Author observed pieces and their changing face orientation, translation and head-edge occlusion; match neck fragments individually.",
+      "confidence": "high"
+    },
+    {
+      "id": "H02",
+      "priority": "P1",
+      "category": "focus_depth_light",
+      "frames": [283,289,295,307],
+      "observation": "Native background and foreground grip are sharp where source has pronounced depth softness; localized pale haze/glow around left neck/shoulder is largely absent.",
+      "repair": "Match depth-specific foreground/background softness and local glow while preserving face/neck detail.",
+      "confidence": "high"
+    },
+    {
+      "id": "H03",
+      "priority": "P1",
+      "category": "neck_and_collar_art",
+      "frames": [283,289,295,299,300,301,302,303,304,305,306,307],
+      "observation": "Native repeated jagged band and regular V-like lower contours replace the source's irregular marks, curved parallel channels, stipple and asymmetric neck/shoulder transition.",
+      "repair": "Match neck contour and internal marks at283/289/295, maintain attachment and correct cropping throughout push-in.",
+      "confidence": "high"
+    },
+    {
+      "id": "H04",
+      "priority": "P2",
+      "category": "head_feature_alignment",
+      "frames": [283,289,295,307],
+      "observation": "Small outer-head, feature vertical placement, shadow/highlight boundary and tuft-cropping differences remain despite close overall framing.",
+      "repair": "Refine outer head, eye/mouth lines and shading contours without disturbing the close scale trajectory.",
+      "limitation": "No calibrated pixel residuals measured for these small offsets.",
+      "confidence": "medium_high"
+    },
+    {
+      "id": "H05",
+      "priority": "P2",
+      "category": "foreground_hand_shaft_art",
+      "frames": [283,289,295,307],
+      "observation": "Grasp is coherent, but thumb/finger folds and large shadow plane are simplified; shaft highlight and side-plane widths differ.",
+      "repair": "Refine major contours and shading planes, match foreground focus and recheck grasp over all25frames.",
+      "confidence": "high"
+    }
+  ],
+  "recommended_order": ["H01","H02","H03","H04","H05"],
+  "approval_limits": [
+    "Visual inspection covered all25frames at360/480image height, not full-resolution microdetail.",
+    "No technical replay revalidation performed.",
+    "No whole-film approval.",
+    "No external experiment materials inspected."
+  ]
+}

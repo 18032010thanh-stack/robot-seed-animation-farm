@@ -12,6 +12,18 @@ spec=importlib.util.spec_from_file_location('independent_lifter_face',ROOT/'lift
 art=importlib.util.module_from_spec(spec);spec.loader.exec_module(art)
 H=540
 KEYS=[92,122,152,159]
+# Source158/159's continuing shoulder turn must keep the new measured grips
+# attached. These are manual visible-contour endpoints, not hidden rig recovery.
+LATE_POSES={
+ 'Wide near arm':[(384,97),(410,96),(437,103),(465,108),(518,115),(555,119),(562,134),(545,142),(513,137),(473,130),(429,129),(389,122)],
+ 'Wide near arm cel shadow':[(389,105),(410,106),(438,115),(465,119),(515,129),(550,133),(544,140),(511,134),(468,127),(426,122)],
+ 'Far arm raised forearm':[(479,115),(520,133),(574,132),(628,93),(643,96),(613,125),(583,150),(535,147)],
+ 'Far forearm cool shadow':[(522,137),(575,139),(607,118),(632,97),(638,108),(611,136),(575,148)],
+ 'Wide gold wrist band':[(528,101),(541,104),(539,123),(529,127),(524,120)],
+ 'Wide gold wrist sun plane':[(528,103),(532,105),(530,122),(525,119)],
+ 'Far gold wrist band':[(614,109),(620,101),(629,108),(625,120),(618,123)],
+}
+
 
 def sampled(points,closed=True,steps=7):
     out=[];N=len(points);count=N if closed else N-1
@@ -24,21 +36,37 @@ def sampled(points,closed=True,steps=7):
     if not closed:out.append(points[-1])
     return out
 
-def morph(name,poses,z,col,outline=art.INK,width=1.2,closed=True,smooth=True):
-    if len(poses)==3:poses=poses+[poses[-1]]
-    assert len(poses)==4 and len(set(map(len,poses)))==1,name
+def morph(name,poses,z,col,outline=art.INK,width=1.2,closed=True,smooth=True,times=None,exposure=0):
+    keys=KEYS if times is None else times
+    if times is None and len(poses)==3:
+        last=LATE_POSES.get(name,poses[-1])
+        if name.startswith('Arm chalk fleck'):last=[(x-30,y-11) for x,y in poses[-1]]
+        if name in ('Wide blue singlet torso','Torso blue highlight','Side pale singlet stripe','Shoulder back exposed skin'):
+            last=[(x-max(0,(230-y)/140)*13,y) for x,y in poses[-1]]
+        keys=[92,122,152,158,159]
+        poses=poses+[last,last]
+    assert len(poses)==len(keys) and len(set(map(len,poses)))==1,name
+    if exposure:
+        original_keys=list(keys);original_poses=poses
+        keys=list(range(original_keys[0],original_keys[-1],exposure))+[original_keys[-1]]
+        poses=[]
+        for f in keys:
+            j=max(0,min(len(original_keys)-2,next((i-1 for i,x in enumerate(original_keys) if x>f),len(original_keys)-2)))
+            t=(f-original_keys[j])/max(1,original_keys[j+1]-original_keys[j])
+            poses.append([(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t) for a,b in zip(original_poses[j],original_poses[j+1])])
     allpoints=[sampled(p,closed) if smooth else p for p in poses]
     o=art.path(name,allpoints[0],z,col,outline,width,False,closed)
     targets=[o]
     if outline:targets.append(bpy.data.objects[name+' ink'])
     for obj in targets:
         obj.shape_key_add(name='Basis source92')
-        for idx,(f,points) in enumerate(zip(KEYS,allpoints)):
+        if exposure:obj.data.shape_keys['paired_source_exposures']=True
+        for idx,(f,points) in enumerate(zip(keys,allpoints)):
             key=obj.shape_key_add(name=f'Authored source pose {f}')
             for p,(x,y) in zip(key.data,points):p.co=(x,H-y,0)
-            if idx:key.value=0;key.keyframe_insert(data_path='value',frame=KEYS[idx-1]+1)
+            if idx:key.value=0;key.keyframe_insert(data_path='value',frame=keys[idx-1]+1)
             key.value=1;key.keyframe_insert(data_path='value',frame=f+1)
-            if idx<len(KEYS)-1:key.value=0;key.keyframe_insert(data_path='value',frame=KEYS[idx+1]+1)
+            if idx<len(keys)-1:key.value=0;key.keyframe_insert(data_path='value',frame=keys[idx+1]+1)
     return o
 
 def elposes(centres,radii,offset=(0,0),n=72):
@@ -73,7 +101,7 @@ def build_profile_head():
     p('Wide teeth top',[(435,89),(440,88),(446,89),(447,91),(442,92),(437,91)],5.73,'#eee3ca',smooth=False)
     p('Wide lower teeth',[(437,93),(442,94),(446,93),(443,95)],5.73,'#cbbda3',smooth=False)
     l('Wide cheek crease',[(430,81),(434,83),(433,86)],5.72,'#8f594d',.35)
-    for f,dx,dy,s in [(92,-15,29,.91),(122,0,0,1),(152,64,-30,1.18),(159,66,-30,1.18)]:
+    for f,dx,dy,s in [(92,-15,29,.91),(122,0,0,1),(152,64,-30,1.18),(154,57,-33,1.18),(156,46,-36,1.18),(158,28,-36,1.18),(159,28,-36,1.18)]:
         head.location=(436+dx-436*s,540-(79+dy)-(540-79)*s,0);head.scale=(s,s,1)
         for attr in ('location','scale'):head.keyframe_insert(data_path=attr,frame=f+1)
     return head
@@ -179,24 +207,41 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16):
         [(360,378),(369,379),(374,383),(362,395),(356,397),(356,391)],
         [(405,411),(415,413),(419,418),(409,430),(402,431),(400,424)]],5.43,'#596c9e',None)
 
-    # Barbell face projection changes strongly as the shaft rotates.
-    front_centres=[(527,184),(555,157),(496,161)]
-    front_radii=[(43,43,4),(43,44,5),(17,57,-4)]
-    for j in reversed(range(5)):
-        offsets=[(-j*2,-j*1),(j*2,-j*1),(j*10,-j*.8)]
-        pts=[elposes([c],[rad],off)[0] for c,rad,off in zip(front_centres,front_radii,offsets)]
-        morph(f'Near plate stack {j}',pts,6.85+(5-j)*.14,'#4b4b64',width=.6,smooth=False)
-        inner=[[(c[0]+off[0]+rad[0]*.94*math.cos(i*math.tau/72)+rad[2]*math.sin(i*math.tau/72),c[1]+off[1]+rad[1]*.95*math.sin(i*math.tau/72)) for i in range(72)] for c,rad,off in zip(front_centres,front_radii,offsets)]
-        morph(f'Near plate thin bright edge {j}',inner,6.87+(5-j)*.14,'#a7a5a8',None,closed=False,width=.5,smooth=False)
-    for i,s in enumerate([.77,.63,.27]):
-        rad=[(a*s,b*s,c*s) for a,b,c in front_radii]
-        morph(f'Front disc recess {i}',elposes(front_centres,rad),7.65+i*.08,'#3d3e57',width=.45,smooth=False)
-    morph('Bar far plate',elposes([(469,105),(516,115),(813,69)],[(27,28,0),(26,26,0),(15,37,0)]),6.5,'#45465d',width=1.3,smooth=False)
-    morph('Far plate lit ring',elposes([(469,105),(516,115),(813,69)],[(24,25,0),(23,23,0),(12,34,0)]),6.52,'#656477','#c1baa2',.7,smooth=False)
-    morph('Shaft diagonal to frontal',[
-        [(466,103),(472,101),(532,185),(527,188)],
-        [(512,113),(518,110),(560,156),(555,161)],
-        [(480,165),(483,169),(824,77),(821,72)]],7.6,'#b8b8c3',art.INK,.8,smooth=False)
+    # Measured screen-space rigid-bar repair. Hidden hubs at132/134/146+
+    # are drafting continuations, not observations of hidden source geometry.
+    bar_times=[92,122,132,134,136,138,140,146,152,154,156,158,159]
+    near=[(527,184),(555,157),(555,156),(552,156),(551,155),(548,154),(543,153),(515,158),(485,166),(475,167),(474,169),(467,169),(467,169)]
+    far=[(469,105),(516,115),(559,135),(588,135),(601,139),(630,140),(662,141),(771,126),(820,75),(820,58),(820,32),(820,7),(820,7)]
+    radii=[(43,43,4),(48,50,2),(52,54,0),(52,54,1),(51,55,0),(50,55,0),(49,56,0),(40,57,-2),(16,53,-9),(2,53,-11),(11,51,-10),(22,50,-12),(22,50,-12)]
+    depths=[(-2,-1),(2,-1),(2,-.7),(2,-.7),(2.4,-.6),(2.8,-.4),(3.2,-.2),(6,-.4),(10,-.8),(12,-2),(11,-2.7),(11,-3),(11,-3)]
+    def bm(name,poses,z,col,outline=art.INK,width=.7,closed=True):
+        return morph(name,poses,z,col,outline,width,closed,False,times=bar_times,exposure=2)
+    for j in range(5):
+        centres=[(x+j*d[0],y+j*d[1]) for (x,y),d in zip(near,depths)]
+        face=bm(f'Near plate stack {j}',elposes(centres,radii),7.55-j*.14,'#4b4b64')
+        rr=[(x*.94,y*.95,s*.94) for x,y,s in radii]
+        edge=bm(f'Near plate thin bright edge {j}',elposes(centres,rr),7.57-j*.14,'#a7a5a8',None,.5,False)
+        # Source152 presents the left face; after the edge-on154 exposure,
+        # source156 exposes the opposite end of the same five-disk stack.
+        objects=[face,bpy.data.objects[f'Near plate stack {j} ink'],edge]
+        for ob in objects:
+            old=ob.location.z
+            for f,dz in [(92,0),(155,0),(156,(2*j-4)*1.4),(159,(2*j-4)*1.4)]:
+                ob.location.z=old+dz;ob.keyframe_insert(data_path='location',frame=f+1)
+    visible_front=[(c[0]+(4*d[0] if f>=156 else 0),c[1]+(4*d[1] if f>=156 else 0)) for f,c,d in zip(bar_times,near,depths)]
+    for i,size in enumerate([.77,.63,.27]):
+        rr=[(x*size,y*size,s*size) for x,y,s in radii]
+        bm(f'Front disc recess {i}',elposes(visible_front,rr),7.65+i*.08,'#3d3e57',width=.45)
+    far_radii=[(27,28,0),(26,26,0),(27,28,0),(28,28,0),(29,29,0),(30,30,0),(32,32,0),(34,35,0),(23,36,0),(18,36,0),(15,36,0),(12,36,0),(12,36,0)]
+    bm('Bar far plate',elposes(far,far_radii),6.5,'#45465d',width=1.3)
+    bm('Far plate lit ring',elposes(far,[(x-3,y-3,s) for x,y,s in far_radii]),6.52,'#656477','#c1baa2',.7)
+    shaft=[]
+    for f,a,b in zip(bar_times,visible_front,far):
+        dx=b[0]-a[0];dy=b[1]-a[1];length=max(1,math.hypot(dx,dy));nx=-dy/length*2.5;ny=dx/length*2.5
+        # Consistent far-first / near-last vertex correspondence prevents
+        # the twisted quad observed in R04's122→152 interpolation.
+        shaft.append([(b[0]+nx,b[1]+ny),(b[0]-nx,b[1]-ny),(a[0]-nx,a[1]-ny),(a[0]+nx,a[1]+ny)])
+    bm('Shaft diagonal to frontal',shaft,7.95,'#b8b8c3',width=.8)
     # Near horizontal shoulder, forearm and measured gripping hand.
     armposes=[[(400,114),(414,112),(434,121),(468,141),(501,149),(509,159),(503,170),(488,175),(464,168),(432,154),(411,148),(400,138)],
               [(411,94),(427,94),(453,109),(481,124),(514,132),(523,144),(512,155),(497,155),(473,146),(444,131),(423,125),(413,113)],
@@ -221,20 +266,29 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16):
         [(477,137),(481,138),(482,142),(480,145),(477,144)],
         [(501,124),(506,124),(507,129),(505,132),(502,131)],
         [(628,140),(634,134),(642,143),(638,153),(631,155)]],8.12,'#c49a34',art.INK,.45)
-    hand_centres=[(507,158),(533,136),(584,140)]
-    for j in range(4):
-        poses=[[(x-7+j*4,y-8),(x-4+j*4,y-11),(x-1+j*4,y-5),(x+j*4,y+8),(x-4+j*4,y+10),(x-7+j*4,y+3)] for x,y in hand_centres]
-        morph(f'Near grip finger {j}',poses,8.2+j*.01,'#c8c1cd',art.INK,.7)
-    morph('Near hand top chalk',[
-        [(495,150),(500,144),(510,145),(517,151),(517,159),(509,161),(503,156)],
-        [(519,130),(524,125),(535,124),(543,130),(543,139),(535,140),(528,134)],
-        [(571,132),(577,125),(587,128),(595,133),(594,141),(585,142),(578,137)]],8.26,'#e8e0d3',art.INK,.65)
-    # A second far hand is distinct in the final frontal stance.
-    for j in range(4):
-        poses=[[(480+j*3,134),(484+j*3,132),(487+j*3,137),(485+j*3,145),(481+j*3,144)] ,
-               [(504+j*3,119),(508+j*3,116),(511+j*3,121),(508+j*3,130),(505+j*3,129)],
-               [(650+j*3,115),(654+j*3,111),(658+j*3,116),(656+j*3,132),(652+j*3,134)]]
-        morph(f'Far frontal hand finger {j}',poses,8.16+j*.01,'#d4cbd1',art.INK,.65)
+    grip_near=[(507,158),(533,136),(559,148),(563,147),(570,147),(577,146),(581,146),(589,145),(586,140),(580,137),(570,133),(557,126),(557,126)]
+    grip_far=[(482,139),(508,124),(556,148),(559,148),(575,147),(589,146),(603,146),(637,142),(658,126),(657,117),(650,105),(638,93),(638,93)]
+    def grip(label,centres,z):
+        palm=[[(x-10,y-8),(x-5,y-12),(x+5,y-10),(x+11,y-5),(x+10,y+6),(x+3,y+10),(x-6,y+7)] for x,y in centres]
+        bm(label+' palm',palm,z,'#d6cbd1',width=.7)
+        for j in range(4):
+            poses=[[(x-8+j*4,y-5),(x-5+j*4,y-8),(x-2+j*4,y-4),(x-1+j*4,y+7),(x-4+j*4,y+10),(x-7+j*4,y+5)] for x,y in centres]
+            bm(label+f' finger {j}',poses,z+.02+j*.01,'#d4cbd1',width=.65)
+        thumb=[[(x-11,y-5),(x-9,y-10),(x-4,y-12),(x+1,y-10),(x+1,y-5),(x-4,y-4),(x-7,y+1)] for x,y in centres]
+        bm(label+' thumb',thumb,z+.09,'#e7ded5',width=.55)
+    grip('Near grip',grip_near,8.2)
+    grip('Far grip',grip_far,8.16)
+    # Hide the far grip only in the verified near-face occlusion interval.
+    for ob in list(scene.objects):
+        if ob.name.startswith('Far grip'):
+            for f,hidden in [(92,False),(130,True),(135,True),(136,False),(159,False)]:
+                ob.hide_render=hidden;ob.keyframe_insert(data_path='hide_render',frame=f+1)
+    # During the late turn the near stack occludes the horizontal forearm.
+    for ob in list(scene.objects):
+        if ob.name in ('Wide near arm','Wide near arm ink','Wide near arm cel shadow') or ob.name.startswith(('Arm chalk fleck','Wide gold wrist','Far gold wrist')):
+            base=ob.location.z
+            for f,dz in [(92,0),(130,0),(134,-14),(159,-14)]:
+                ob.location.z=base+dz;ob.keyframe_insert(data_path='location',frame=f+1)
 
     # Cropped foreground weighted character. No inferred off-screen anatomy is
     # presented as a reusable full model; only the source-visible forms exist.
@@ -285,10 +339,23 @@ def build(frame,output,blend=None,resolution=(1920,1080),samples=16):
     morph('Gold lower darker fold',cloth_poses([(582,246),(591,244),(596,254),(594,273),(587,294),(581,288)],582,291,(651,339),.035),10.03,'#bf8324',None,smooth=False)
     for name,points,centre,mid,s in [('Upper loose thread',[(729,166),(744,158),(751,164)],(689,225),(702,275),.48),('Lower thread',[(562,247),(557,233)],(582,291),(651,339),.035),('Blue tail loose thread',[(689,314),(702,306),(707,310)],(659,312),(713,319),.025)]:
         morph(name,cloth_poses(points,*centre,mid,s),10.06,'#d7e1c7',None,.4,False,False)
-    art.linear_actions();scene.frame_start=93;scene.frame_end=160;scene.frame_set(frame+1)
+    art.linear_actions()
+    for ob in scene.objects:
+        shape=getattr(ob.data,'shape_keys',None) if ob.data else None
+        action=shape.animation_data.action if shape and shape.animation_data else None
+        if action and shape.get('paired_source_exposures'):
+            curves=list(action.fcurves) if hasattr(action,'fcurves') else [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
+            for curve in curves:
+                for key in curve.keyframe_points:key.interpolation='CONSTANT'
+        if ob.animation_data and ob.animation_data.action and (ob.name.startswith('Near plate') or ob.name.startswith('Far grip')):
+            action=ob.animation_data.action
+            curves=list(action.fcurves) if hasattr(action,'fcurves') else [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
+            for curve in curves:
+                for key in curve.keyframe_points:key.interpolation='CONSTANT'
+    scene.frame_start=93;scene.frame_end=160;scene.frame_set(frame+1)
     scene['source_range_exclusive']=[92,160];scene['visual_approved']=False
     scene['environment_module_present']=env_path.is_file()
-    scene['known_limitations']='New three-pose artwork and native interpolation; source silhouette/contact and environment endpoints need review.'
+    scene['known_limitations']='R06 rigid-bar and grip repair from measured visible landmarks. Hidden hub continuation is inferred. Body, cloth, foreground, contact silhouettes and environment remain unapproved.'
     scene.render.filepath=str(Path(output).resolve());Path(output).parent.mkdir(parents=True,exist_ok=True)
     if blend:Path(blend).parent.mkdir(parents=True,exist_ok=True);bpy.ops.wm.save_as_mainfile(filepath=str(Path(blend).resolve()))
     bpy.ops.render.render(write_still=True)

@@ -13,7 +13,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: independent-weights-${{ github.ref }}
+  group: independent-weights-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -22,19 +22,20 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      parallel: ${{ steps.plan.outputs.parallel }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - id: plan
-        run: echo "matrix=$(python3 pipeline/dispatch.py --plan)" >> "$GITHUB_OUTPUT"
+        run: python3 pipeline/dispatch.py --plan-github
   render:
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       OMP_NUM_THREADS: '2'

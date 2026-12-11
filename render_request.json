@@ -1,5 +1,5 @@
 {
-  "request_id": "independent-r05-opening-face-cuff-bar-repair",
+  "request_id": "independent-r06-contact-timing-graphic-wet-motion",
   "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
   "fps": 30,
   "resolution": [
@@ -10,87 +10,61 @@
   "max_parallel": 4,
   "tasks": [
     {
-      "id": "opening-motion-r05",
-      "script": "src/opening_plate.py",
+      "id": "wide-contact-r06",
+      "script": "src/lifter_wide.py",
       "range": [
-        0,
-        62
+        92,
+        160
       ],
       "audit_frames": [
-        0,
-        30,
-        55,
-        61
+        92,
+        134,
+        140,
+        158,
+        159
       ]
     },
     {
-      "id": "lifter-vector-r05",
-      "script": "src/lifter_closeup.py",
+      "id": "hero-timing-r06",
+      "script": "src/hero_closeup/build_closeups.py",
       "range": [
-        62,
-        92
+        160,
+        192
       ],
       "audit_frames": [
-        62,
-        72,
-        91
+        160,
+        164,
+        188,
+        189,
+        191
       ]
     },
     {
-      "id": "cuff-complete-r05",
-      "script": "src/cuff/motion_v3.py",
+      "id": "impact-vector-r06",
+      "script": "src/impact_vector/build_impact.py",
       "range": [
-        308,
-        387
+        192,
+        195
       ],
       "audit_frames": [
-        308,
-        312,
-        347,
-        381,
-        386
+        192,
+        193,
+        194
       ]
     },
     {
-      "id": "bar-interaction-a-r05",
-      "script": "src/bar_break/build_bar_break.py",
+      "id": "wet-stage-motion-r06",
+      "script": "src/stage/motion_repair.py",
       "range": [
-        195,
-        229
+        936,
+        1009
       ],
       "audit_frames": [
-        195,
-        210,
-        225,
-        228
-      ]
-    },
-    {
-      "id": "bar-interaction-b-r05",
-      "script": "src/bar_break/build_bar_break.py",
-      "range": [
-        229,
-        262
-      ],
-      "audit_frames": [
-        229,
-        245,
-        261
-      ]
-    },
-    {
-      "id": "bar-reaction-r05",
-      "script": "src/bar_break/build_bar_break.py",
-      "range": [
-        262,
-        283
-      ],
-      "audit_frames": [
-        262,
-        272,
-        282
+        936,
+        972,
+        1008
       ]
     }
   ],
-  "purpose": "Correct observed opening timing, use explicitly source-derived native face geometry, complete cuff-shot animation, and render the missing bar interaction/reaction. Exact native replay remains separate from visual and whole-film approval."
+  "purpose": "Bounded repairs from direct raw-source QA. True native geometry and saved animation; graphic flash is explicitly source-traced vector geometry. No full-film or visual completion is asserted."
 }

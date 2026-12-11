@@ -1,0 +1,175 @@
+{
+  "status": "FROZEN_FOR_R06_REMOTE_MOTION_QA",
+  "final_source_match_approval": false,
+  "scope": "Focused repair of hero approach source[160,192). Production code changed only in src/hero_closeup/build_closeups.py. ShotB283\u2013307 drawing and branches preserved. No opening/stage/environment source files changed.",
+  "production_file": "/workspace/scratch/2d1fcf148e37/independent_weights/src/hero_closeup/build_closeups.py",
+  "sha256": "ccd9d8af4772ec327bff093be1ee12e2007cf9fb98c0eb23ea525b7c3e33c02b",
+  "changes": [
+    "All32 source face-fill centers/heights were measured from original raw frames. Numeric camera keys retain the slow early approach, small vertical bob, rapid176\u2013182 growth and settled ending.",
+    "Hero base shading begins its transition at177 and reaches the existing shaded palette at180. Warm rim remains through177, uses an explicit warm178 color, fades179 and is absent180 onward. Existing background cast-shadow opacity keys were retained.",
+    "Three native advance streaks first appear182. Solid bar hide_render is constant-true through188 and false starting189. Native bar projection expands from the left with full-HD tip anchors570/960/1220 at189/190/191, around full-HD y644.",
+    "Streak root is independent of the incoming bar root. Existing compositor blur is preserved. All geometry and materials remain native; no reference image/movie is loaded."
+  ],
+  "source_measurement": {
+    "frames_measured": [
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "method": "Analysis-only960x540 raw frame color masks plus robust face-fill ellipse fit, calibrated to our R04 native180 drawing. Fitted vertical radius/center were transferred to numeric camera keys. This does not solve the non-elliptical ink outline, head width or body proportions.",
+    "data": "/workspace/scratch/2d1fcf148e37/independent_weights/analysis/edl/art_qa/hero_r06_reference/source_head_measurements.json"
+  },
+  "local_validation": {
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "cycles_samples": 8,
+    "cpu_threads": 1,
+    "rendered_source_frames": [
+      164,
+      170,
+      176,
+      178,
+      180,
+      188,
+      189,
+      190,
+      191
+    ],
+    "saved_blend": "/workspace/scratch/2d1fcf148e37/independent_weights/renders/hero_r06_local/hero_r06.blend",
+    "saved_blend_out_of_order_replay": [
+      {
+        "source_frame": 191,
+        "rgb_exact": true,
+        "different_channel_values": 0,
+        "maximum_channel_delta": 0
+      },
+      {
+        "source_frame": 164,
+        "rgb_exact": true,
+        "different_channel_values": 0,
+        "maximum_channel_delta": 0
+      },
+      {
+        "source_frame": 188,
+        "rgb_exact": true,
+        "different_channel_values": 0,
+        "maximum_channel_delta": 0
+      },
+      {
+        "source_frame": 178,
+        "rgb_exact": true,
+        "different_channel_values": 0,
+        "maximum_channel_delta": 0
+      }
+    ],
+    "fresh_production_build_vs_saved_blend_188": {
+      "rgb_exact": true,
+      "different_channel_values": 0,
+      "maximum_channel_delta": 0
+    },
+    "max_sampled_center_error_review_pixels": 0.256,
+    "max_sampled_abs_vertical_radius_error_review_pixels": 0.166,
+    "max_sampled_horizontal_radius_error_review_pixels": 4.457,
+    "178_rim_patch_rgb_source": [
+      216,
+      198,
+      173
+    ],
+    "178_rim_patch_rgb_native": [
+      217,
+      198,
+      173
+    ],
+    "external_images": [],
+    "image_texture_nodes": [],
+    "visibility_fcurve_values": {
+      "181": {
+        "bar_hidden": true,
+        "white_streak_hidden": true
+      },
+      "182": {
+        "bar_hidden": true,
+        "white_streak_hidden": false
+      },
+      "188": {
+        "bar_hidden": true,
+        "white_streak_hidden": false
+      },
+      "189": {
+        "bar_hidden": false,
+        "white_streak_hidden": false
+      },
+      "190": {
+        "bar_hidden": false,
+        "white_streak_hidden": false
+      },
+      "191": {
+        "bar_hidden": false,
+        "white_streak_hidden": false
+      }
+    }
+  },
+  "remaining_visual_issues": [
+    {
+      "priority": "P1",
+      "issue": "Head drawing is wider/flatter than source: sampled horizontal-radius residual grows from about1.2 to4.5 review pixels despite matching center/vertical radius. Existing neck/shoulder/tank/hand/cuff/body contour differences remain."
+    },
+    {
+      "priority": "P1",
+      "issue": "Source environment is more painterly and detailed, with different field shadow/light variation, blade structure, school/mountain/tree/crowd shapes, perspective and depth softness. The existing environment was not rebuilt in this timing patch."
+    },
+    {
+      "priority": "P1",
+      "issue": "Bar entry timing/tip trajectory now matches the sampled source event, but the native edge is sharper, the upper highlight wider, and the tip more bevelled than the source. Existing compositor blur was retained."
+    },
+    {
+      "priority": "P2",
+      "issue": "White advance streak intensity and fade along their length are simplified. The native late face palette is somewhat lighter than the source; this repair primarily fixes transition timing."
+    }
+  ],
+  "limits": [
+    "Nine actual full-HD local checks, four exact replay checks and one exact fresh production-code rebuild comparison are complete; no new full32-frame local motion clip was rendered or motion-approved.",
+    "The final R06 GitHub clip still needs Video Tool review against raw source[160,192), including177\u2013180 light change and181\u2192182/188\u2192189/191\u2192192 boundaries.",
+    "Local checks used8samples for bounded verification; production CLI default24 is unchanged.",
+    "ShotB branch/geometry preservation is verified structurally; no new shotB render/replay approval is claimed.",
+    "No full-film or audio approval."
+  ],
+  "evidence_paths": {
+    "pixel_check": "/workspace/scratch/2d1fcf148e37/independent_weights/analysis/edl/art_qa/hero_r06_pixel_check.json",
+    "code_scope_audit": "/workspace/scratch/2d1fcf148e37/independent_weights/analysis/edl/art_qa/hero_r06_code_scope_audit.json",
+    "native_audit": "/workspace/scratch/2d1fcf148e37/independent_weights/renders/hero_r06_local/native_audit.json",
+    "bar_comparison_analysis_only": "/workspace/scratch/2d1fcf148e37/independent_weights/analysis/edl/art_qa/hero_r06_bar_comparison.jpg"
+  }
+}
