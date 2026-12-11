@@ -1,12 +1,3 @@
-# Robot Seed — Codex agent notes
-- For Blender animation, render orchestration, GitHub Actions or FFmpeg tasks, load and follow `.agents/skills/blender-animation/SKILL.md` (repo-local Codex skill). Start with a 2-second benchmark before any large run.
-- Objective: create a 180-second 3D low-poly film with Blender Python.
-- Global timeline: 15 FPS, 854x480, 18 independent 10-second chunks.
-- Keep the original story: lonely robot finds seed, waters it, flower blooms.
-- Don't commit rendered frames/videos or binary media to git.
-- Run a 2-second benchmark before any full chunk.
-- Use CPU-friendly geometry, simple shaders, no external assets, no secrets.
-- Rendering task: `python3 scripts/pipeline.py run --chunk 1 --test-frames 30`.
-- Never claim cloud availability or GPU support before testing.
-- Preserve frame continuity by using global frame numbers.
-- Store completed outputs via workflow artifacts; optional Releases publication.
+# Independent experiment instructions
+
+Use only input/reference.mp4, its new measurements, and the user's uploaded GITHUB_RENDER_CONTROL_V10_CODEX(5).zip as external project inputs. Do not read the other AI experiment's project, documents, code, renders or assets. All new local work belongs to independent_weights. Do not change main or other branches. Never claim full-film completion from partial scenes or technical render success. Keep source-frame IDs zero-based, with exclusive range ends. Report artwork limitations accurately. Preserve new code and receipts in this branch.
