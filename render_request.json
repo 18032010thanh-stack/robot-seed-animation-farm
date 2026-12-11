@@ -1,5 +1,5 @@
 {
-  "request_id": "independent-r01-native-art-gates",
+  "request_id": "independent-r02-native-motion-and-art",
   "source_sha256": "5aeb18fa0e67f064bcbac5d7203fad4098ffc1d41a2ff15351cb1aa77a33eb04",
   "fps": 30,
   "resolution": [
@@ -10,26 +10,38 @@
   "max_parallel": 2,
   "tasks": [
     {
-      "id": "opening-f0",
+      "id": "opening-motion-r02",
       "script": "src/opening_plate.py",
-      "frames": [
-        0
+      "range": [
+        0,
+        62
+      ],
+      "audit_frames": [
+        0,
+        30,
+        61
       ]
     },
     {
-      "id": "cuff-f330",
+      "id": "cuff-art-r02",
       "script": "src/cuff/build_scene.py",
       "frames": [
         330
       ]
     },
     {
-      "id": "stage-f975",
+      "id": "stage-motion-r02",
       "script": "src/stage/build_scene.py",
-      "frames": [
-        975
+      "range": [
+        936,
+        1009
+      ],
+      "audit_frames": [
+        936,
+        975,
+        1008
       ]
     }
   ],
-  "purpose": "First independent image and native-scene reproducibility gate. Not full-film or motion approval."
+  "purpose": "Second source-comparison revision; continuous native scene verification for opening and wet academy. Not film approval."
 }

@@ -33,7 +33,9 @@ def args():
     p.add_argument('--blend', default='')
     p.add_argument('--resolution', default='1920x1080')
     p.add_argument('--samples', type=int, default=8)
-    return p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    a=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+    if not 936 <= a.frame <= 1008:p.error('This independently authored shot supports source frames 936 through 1008 only.')
+    return a
 
 
 def rgb(c):
@@ -177,6 +179,25 @@ def paper_variation(c,dark,light,scale):
     m.node_tree.links.new(geo.outputs['Position'],noise.inputs['Vector']);m.node_tree.links.new(noise.outputs['Fac'],ramp.inputs['Fac']);m.node_tree.links.new(ramp.outputs['Color'],em.inputs['Color'])
 
 
+def haze_patch(name,x,y,w,h,c,opacity,z):
+    nx,ny=20,10;verts=[];faces=[];alphas=[]
+    for j in range(ny+1):
+        for i in range(nx+1):
+            u,v=i/nx,j/ny;verts.append(point((x+w*u,y+h*v),z))
+            alphas.append(opacity*math.sin(math.pi*u)**.65*math.sin(math.pi*v)**.65)
+    for j in range(ny):
+        for i in range(nx):
+            k=j*(nx+1)+i;faces.append((k,k+1,k+nx+2,k+nx+1))
+    me=bpy.data.meshes.new(name);me.from_pydata(verts,[],faces);me.update()
+    attr=me.color_attributes.new(name='atmosphere',type='FLOAT_COLOR',domain='POINT')
+    color=srgb_linear(c)
+    for a,v in zip(attr.data,alphas):a.color=(*color,v)
+    ob=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(ob)
+    m=bpy.data.materials.new(name+'_haze');m.use_nodes=True
+    ns=m.node_tree.nodes;ns.clear();out=ns.new('ShaderNodeOutputMaterial');em=ns.new('ShaderNodeEmission');tr=ns.new('ShaderNodeBsdfTransparent');mixn=ns.new('ShaderNodeMixShader');attrn=ns.new('ShaderNodeAttribute');attrn.attribute_name='atmosphere'
+    m.node_tree.links.new(attrn.outputs['Color'],em.inputs['Color']);m.node_tree.links.new(attrn.outputs['Alpha'],mixn.inputs[0]);m.node_tree.links.new(tr.outputs[0],mixn.inputs[1]);m.node_tree.links.new(em.outputs[0],mixn.inputs[2]);m.node_tree.links.new(mixn.outputs[0],out.inputs[0]);me.materials.append(m)
+
+
 def sky():
     gradient('sky_wash',0,0,W,570,'#909eb7','#d0d2cf',-50)
     clouds=[([(0,33),(320,45),(540,18),(749,0),(1117,0),(1090,17),(1000,36),(956,57),(1085,64),(1120,86),(1300,87),(1518,53),(1690,39),(1818,21),(1868,0)],'#9ca7bd'),
@@ -195,14 +216,14 @@ def sky():
     # Hazy distant vegetation and athletic stands.
     poly('far_tree_band',[(350,389),(372,352),(416,332),(465,330),(512,350),(545,342),(588,371),(667,359),(747,388),(812,366),(903,371),(1018,386),(1110,386),(1123,521),(352,527)],'#a7bb94',-37,smooth=True)
     poly('bleacher_concrete',[(0,133),(49,157),(64,174),(101,173),(103,192),(132,191),(135,211),(165,211),(168,230),(201,229),(202,249),(235,248),(236,268),(266,268),(268,289),(302,289),(306,307),(342,307),(342,383),(0,340)],'#b29a89',-35)
-    poly('bleacher_seating',[(0,143),(44,171),(44,187),(77,201),(77,215),(112,232),(111,244),(148,264),(150,278),(190,295),(191,308),(222,324),(219,341),(0,285)],'#818ca9',-34)
+    poly('bleacher_seating',[(0,143),(44,171),(44,182),(82,197),(83,210),(118,225),(119,238),(153,252),(154,265),(188,280),(190,291),(225,307),(227,319),(263,334),(266,344),(310,362),(0,285)],'#818ca9',-34)
     for i in range(6):
         line('seat_bench',[(0,169+i*22),(218,315+i*8)],'#b9bbc4',-33,2)
 
 
 def trees():
     # Fine distant trunks, then broad crowns with individual cell clusters.
-    for x,y,sc in [(704,356,.8),(749,355,.78),(800,354,.76),(951,342,1.0),(1012,355,1.1)]:
+    for x,y,sc in [(704,356,.8),(749,355,.78),(800,354,.76),(951,358,1.0),(1012,355,1.1)]:
         poly('tree_trunk',[(x-5*sc,518),(x-7*sc,449),(x-28*sc,407),(x-51*sc,382),(x-45*sc,377),(x-11*sc,407),(x+1*sc,435),(x+21*sc,398),(x+46*sc,378),(x+52*sc,383),(x+28*sc,414),(x+9*sc,452),(x+9*sc,521)],'#9a9186',-28,smooth=True)
         crown=[(x+75*sc*math.cos(i*math.tau/20),y+58*sc*math.sin(i*math.tau/20)+RNG.uniform(-8,7)*sc) for i in range(20)]
         poly('tree_crown',crown,'#91ac79',-27,stroke='#92a27b',sw=1,smooth=True)
@@ -325,7 +346,8 @@ def scoreboard(z=-8):
 
 def train(z=-10):
     # Freight cars converge toward the track's vanishing region.
-    poly('train_long_dark_mass',[(0,229),(804,474),(804,523),(0,539)],'#52586b',z)
+    poly('railway_ballast',[(0,508),(804,515),(827,528),(0,552)],'#7c777c',z-.1)
+    poly('train_long_dark_mass',[(0,229),(804,474),(804,523),(0,479)],'#52586b',z)
     # Cars in order, with genuine repeated corrugated panel geometry.
     bounds=[(0,248),(247,441),(440,564),(563,652),(651,710),(709,752),(751,782),(781,808)]
     def top(x):return 230+.304*x
@@ -486,15 +508,21 @@ def footprints():
 def coach():
     global DEFAULT_PARENT
     root=empty('Coach_motion',629,588);DEFAULT_PARENT=root
+    poly('coach_cast_shadow',[(595,568),(615,567),(647,577),(672,582),(660,590),(616,593),(569,609),(477,612),(540,591)],'#55586c',24,smooth=True)
+    farleg=empty('Coach_far_leg_stride',614,405,parent=root)
+    nearleg=empty('Coach_near_leg_stride',650,403,parent=root)
+    DEFAULT_PARENT=farleg
     # Shoes and legs are elongated, tapered contours.
     poly('coach_far_leg',[(601,393),(633,401),(625,447),(613,513),(609,572),(593,575),(591,568),(596,501),(595,431)],'#2d436b',25,OUTLINE,2.7)
     poly('coach_far_leg_shadow',[(602,408),(617,410),(610,479),(605,550),(596,568),(596,502)],'#233656',25.1)
     line('coach_far_leg_stripe',[(631,418),(619,483),(610,570),(595,571)],'#e3ddcb',25.2,3)
     poly('coach_far_shoe',[(594,568),(609,568),(609,575),(590,576),(590,573)],'#d5cfbf',25.3,OUTLINE,1.5)
+    DEFAULT_PARENT=nearleg
     poly('coach_near_leg',[(634,397),(672,395),(670,444),(672,497),(674,582),(658,585),(649,523),(644,471),(635,432)],'#2a416d',25.5,OUTLINE,2.7)
     poly('coach_near_leg_shadow',[(635,407),(646,417),(657,508),(661,579),(654,582),(645,514)],'#213457',25.6)
     line('coach_near_leg_stripe',[(670,406),(670,477),(672,560),(674,584)],'#e5ddc8',25.7,3)
     poly('coach_near_shoe',[(656,580),(674,580),(677,588),(653,589),(653,584)],'#d7d3c5',25.8,OUTLINE,1.5)
+    DEFAULT_PARENT=root
     # Neck, ears and face.
     poly('coach_neck',[(626,271),(645,272),(644,293),(658,300),(621,309),(611,300),(627,290)],'#e5d4bf',26,OUTLINE,2)
     poly('coach_neck_shadow',[(628,274),(644,277),(639,290),(628,290)],'#b9a58f',26.1)
@@ -543,12 +571,18 @@ def coach():
     for f,sc,dx,dy in [(936,.49,164,-42),(957,.70,97,-31),(975,1,0,0),(993,1.83,-260,57),(1008,2.1,-470,100)]:
         root.location=(629+dx,H-(588+dy),0);root.scale=(sc,sc,1)
         root.keyframe_insert('location',frame=f+1);root.keyframe_insert('scale',frame=f+1)
+    for f,far,near in [(936,1,.84),(945,.85,1),(957,1.085,.803),(966,1.02,.94),(975,1,1),(984,.90,1),(993,.797,1),(1002,.92,.89),(1008,1,.86)]:
+        farleg.scale.y=far;nearleg.scale.y=near
+        farleg.keyframe_insert('scale',frame=f+1);nearleg.keyframe_insert('scale',frame=f+1)
     return root
 
 
 def hero():
     global DEFAULT_PARENT
     root=empty('Hero_walk',866,613);DEFAULT_PARENT=root
+    poly('hero_ground_shadow',[(813,596),(846,592),(891,595),(910,603),(891,614),(850,620),(806,617),(777,612)],'#68616b',38,smooth=True)
+    ellipse('hero_left_contact_shadow',834,609,25,5,'#4a4e5d',38.1)
+    ellipse('hero_right_contact_shadow',887,608,24,5,'#4a4e5d',38.1)
     # Occluded legs remain actual independently animated contour groups.
     left=empty('Hero_left_leg',839,479,parent=root)
     right=empty('Hero_right_leg',882,478,parent=root)
@@ -643,9 +677,27 @@ def hero():
     ellipse('hero_open_mouth',868,288,8,8.8,'#422133',49.4,'#292333',2)
     ellipse('hero_mouth_tongue',868,291,4.6,3.1,'#df8baa',49.5)
     ellipse('hero_mouth_inner_glint',865,284,1.4,1,'#f3c5d4',49.6)
+    # Source-observed expression states are native keyed contour overlays.
+    grit=empty('Hero_expression_clenched_teeth',866,270,parent=root);grit['pose_switch']=True;DEFAULT_PARENT=grit
+    ellipse('grit_mouth_skin_patch',868,288,12,12,'#f5f1fc',49.7)
+    poly('grit_teeth',[(856,283),(868,282),(880,283),(880,291),(867,292),(856,291)],'#f1f0ed',49.8,OUTLINE,1.8,smooth=True)
+    line('grit_teeth_middle',[(857,287),(879,287)],'#686576',49.9,1)
+    for x in [862,868,874]:line('grit_tooth_divider',[(x,283),(x,291)],'#686576',49.9,.9)
+    ellipse('grit_left_brow_patch',847,248,16,5,'#f5f1fc',49.7)
+    ellipse('grit_right_brow_patch',890,248,15,5,'#f5f1fc',49.7)
+    line('grit_left_brow',[(836,245),(848,247),(858,250)],OUTLINE,49.9,3,smooth=True)
+    line('grit_right_brow',[(879,250),(890,247),(901,245)],OUTLINE,49.9,3,smooth=True)
+    for f,v in [(936,1),(965,1),(966,0),(1008,0)]:
+        grit.scale=(v,v,1);grit.keyframe_insert('scale',frame=f+1)
+    closed=empty('Hero_expression_closed_eyes',866,270,parent=root);closed['pose_switch']=True;DEFAULT_PARENT=closed
+    for x in [847,891]:ellipse('closed_eye_skin_patch',x,263,12,9,'#f5f1fc',49.7)
+    line('hero_closed_left_eye',[(837,260),(843,264),(850,264),(856,261)],OUTLINE,49.9,2.4,smooth=True)
+    line('hero_closed_right_eye',[(881,261),(887,265),(894,265),(900,261)],OUTLINE,49.9,2.4,smooth=True)
+    for f,v in [(936,0),(980,0),(981,1),(1008,1)]:
+        closed.scale=(v,v,1);closed.keyframe_insert('scale',frame=f+1)
     DEFAULT_PARENT=None
     # Walking deformation is skeletal in screen space. Feet have planted phases.
-    for f,sc,dx,dy in [(936,.79,0,-17),(957,.89,1,-15),(975,1,0,0),(993,1.18,-6,21),(1008,1.28,-8,38)]:
+    for f,sc,dx,dy in [(936,.79,0,-17),(957,.85,1,-15),(975,1,0,0),(993,1.18,-6,24),(1008,1.28,-8,38)]:
         root.location=(866+dx,H-(613+dy),0);root.scale=(sc,sc,1)
         root.keyframe_insert('location',frame=f+1);root.keyframe_insert('scale',frame=f+1)
     for part,phase,amp in [(left,0,6),(right,math.pi,6),(leftarm,math.pi,5),(rightarm,0,5)]:
@@ -660,11 +712,20 @@ def hero():
     # Add the exact target pose to avoid interpolation offsets at the reference frame.
     for part in [left,right,leftarm,rightarm]:
         part.rotation_euler.z=0;part.keyframe_insert('rotation_euler',frame=976)
+    # Match observed endpoints of the small hero's stride and arm extension.
+    for part,frames in [(left,[(957,5),(975,0),(993,6)]),(right,[(957,0),(975,0),(993,0)])]:
+        baseline=Vector((839,H-479,0)) if part==left else Vector((882,H-478,0))
+        for f,lift in frames:
+            part.location=baseline+Vector((0,lift,0));part.rotation_euler.z=0
+            part.keyframe_insert('location',frame=f+1);part.keyframe_insert('rotation_euler',frame=f+1)
+    for part,frames in [(leftarm,[(936,1),(957,1.05),(975,1),(993,1.0),(1008,1.0)]),(rightarm,[(936,1.2),(957,1.25),(975,1),(993,.80),(1008,1.3)])]:
+        for f,sc in frames:
+            part.scale.y=sc;part.keyframe_insert('scale',frame=f+1)
     return root
 
 
-def splashes():
-    root=empty('Foot_contact_splashes',866,613)
+def splashes(hero_root):
+    root=empty('Foot_contact_splashes',866,613,parent=hero_root)
     for i,(x,y,s,a) in enumerate([(929,517,5,.2),(925,533,3,.5),(914,547,4,.7),(943,582,4,-.5),(956,601,3,-.7),(947,598,3,-.4),(994,577,4,.5),(978,590,3,.4),(811,553,3,.3)]):
         pp=[(x-s,y),(x-s*.2,y-s*.5),(x+s*.9,y-s*.2),(x+s,y+s*.5),(x,y+s*.7)]
         poly('water_contact_drop',pp,'#e4ece6',52,'#717f80',1.2,smooth=True,parent=root)
@@ -680,6 +741,7 @@ def configure(a):
     scene=bpy.context.scene
     scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=a.samples
     scene.cycles.use_denoising=False;scene.cycles.max_bounces=1
+    scene.cycles.transparent_max_bounces=8
     scene.render.resolution_x,scene.render.resolution_y=map(int,a.resolution.lower().split('x'))
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
@@ -704,7 +766,10 @@ def configure(a):
 def main():
     a=args();scene=configure(a)
     sky();trees();flags();school();train();scoreboard()
-    floor_and_reflections();field_equipment();footprints();coach();hero();splashes()
+    floor_and_reflections();field_equipment();footprints();coach();hero_root=hero()
+    # Attach splash keys in the authored reference pose, then evaluate requested time.
+    scene.frame_set(976);bpy.context.view_layer.update();splashes(hero_root)
+    haze_patch('Distance_at_track_center',647,398,473,142,'#d4d8d7',.43,20)
     paper_variation('#9e433b','#943d38','#ac4b40',.025)
     paper_variation('#a4463c','#9c4039','#ad4b40',.028)
     paper_variation('#a87570','#a16f6b','#b07d76',.035)
@@ -718,7 +783,7 @@ def main():
             else:
                 fcurves=[fc for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
             for fc in fcurves:
-                for kp in fc.keyframe_points:kp.interpolation='LINEAR'
+                for kp in fc.keyframe_points:kp.interpolation='CONSTANT' if ob.get('pose_switch') else 'LINEAR'
     scene.frame_set(a.frame+1)
     scene.render.filepath=os.path.abspath(a.output)
     os.makedirs(os.path.dirname(scene.render.filepath),exist_ok=True)
