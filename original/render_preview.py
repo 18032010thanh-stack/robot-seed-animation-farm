@@ -109,9 +109,10 @@ class Original(Renderer):
         c.restore()
 
     def atmosphere(self,c,storm=False):
-        linear(c,(0,0,W,H),[(0,0),(0,H)],[(5,15,25),(32,62,77)])
+        sky=[(5,15,25),(32,62,77)] if storm else [(14,25,35),(64,86,91)]
+        linear(c,(0,0,W,H),[(0,0),(0,H)],sky)
         self.radial(c,780,520,700,(54,105,121),.25 if storm else .22)
-        self.radial(c,105,850,580,(203,132,73),.10 if storm else .18)
+        self.radial(c,105,850,630,(231,169,96),.10 if storm else .29)
         # Layered cloud banks; no skyline from the previous reference scene.
         for k,(x,y,rx,ry) in enumerate([(160,530,430,75),(790,670,520,60),(380,710,600,56)]):
             ellipse(c,x,y,rx,ry,(18,36,49),.65,38)
@@ -230,10 +231,10 @@ class Original(Renderer):
         self.limb(c,[(824,1182),(818,1225)],28,color,AMBER)
         self.head(c,(829,1135),44,color,AMBER,look=(-.75,-.2),angle=-10)
         # Open supporting hand, never posed as a competitor.
-        a=(790,1230);b=(619,1180);e=ik(a,b,120,135,1)
+        a=(790,1230);b=(619,1180);e=ik(a,b,120,135,-1)
         self.limb(c,[a,e,b],27,color,AMBER)
         self.wrist(c,e,b,AMBER);self.hand(c,b,-65,color,AMBER,True)
-        a=(842,1233);b=(908,1382);e=ik(a,b,120,135,-1)
+        a=(842,1233);b=(887,1465);e=ik(a,b,120,135,-1)
         self.limb(c,[a,e,b],27,color,AMBER,True)
         self.wrist(c,e,b,AMBER);self.hand(c,b,167,color,AMBER)
 
@@ -313,19 +314,20 @@ class Original(Renderer):
 
     def grip(self,c):
         """Two blue hands wrap Amber's forearm; no merged-fist shortcut."""
-        for x,y,angle in [(630,1077,-32),(665,1112,-34)]:
-            c.save();c.translate(x,y);c.rotate(angle)
-            # Palm and curved fingers overlap opposite sides of the forearm.
-            p=skia.Path();p.moveTo(-24,-7);p.cubicTo(-18,-23,5,-27,20,-13)
-            p.lineTo(15,-4);p.cubicTo(5,-12,-8,-10,-10,1)
-            p.lineTo(-5,16);p.lineTo(-20,15);p.close()
-            c.drawPath(p,paint(mix(IVORY,INK,.5)))
-            c.save();c.translate(-1,-2);c.drawPath(p,paint(IVORY));c.restore()
+        for x,y,mirror in [(641,1086,1),(646,1116,-1)]:
+            c.save();c.translate(x,y);c.rotate(-11);c.scale(mirror,1)
+            # The palm meets its blue wrist. Four closed fingers cross the
+            # actual amber forearm rather than forming a hole around empty air.
+            c.drawRoundRect(skia.Rect.MakeLTRB(-25,-16,1,17),8,8,
+                            paint(mix(IVORY,INK,.45)))
+            c.drawRoundRect(skia.Rect.MakeLTRB(-24,-17,0,15),8,8,paint(IVORY))
             for j in range(4):
-                yy=-7+j*6
-                p2=skia.Path();p2.moveTo(12,yy-3);p2.quadTo(26,yy+4,15,yy+9)
-                c.drawPath(p2,paint(mix(IVORY,BLUE,.1),1,5))
-            path(c,[(-15,10),(-3,18),(9,12)],IVORY,8)
+                yy=-13+j*7
+                p2=skia.Path();p2.moveTo(-12,yy);p2.lineTo(12,yy)
+                p2.quadTo(20,yy+1,17,yy+6)
+                c.drawPath(p2,paint(mix(IVORY,BLUE,.08),1,6))
+                path(c,[(-11,yy-1),(10,yy-1)],(244,252,250),1.2,.65)
+            path(c,[(-18,14),(-6,4),(5,7)],IVORY,8)
             c.restore()
         # Small highlights at the contact, without a comic impact burst.
         path(c,[(644,1083),(651,1092)],(255,240,202),2,.9)
@@ -346,7 +348,10 @@ class Original(Renderer):
 
     def typography(self,c,shot):
         # These are candidate film captions, not renderer status labels.
-        linear(c,(0,0,W,690),[(0,0),(0,690)],[(4,12,21),(4,12,21)],.36)
+        scrim=skia.Paint(AntiAlias=True)
+        scrim.setShader(skia.GradientShader.MakeLinear([(0,0),(0,720)],
+            [rgba((4,12,21),.36),rgba((4,12,21),0)]))
+        c.drawRect(skia.Rect.MakeLTRB(0,0,W,720),scrim)
         if shot=='hook':
             self.text(c,"DON'T LET",540,190,106,tracking=1.5,color=IVORY,max_width=874,glow=0)
             self.text(c,'GO.',540,330,154,tracking=1,color=AMBER,max_width=580,glow=0)
