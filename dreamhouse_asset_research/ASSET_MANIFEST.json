@@ -17,7 +17,7 @@
     "no_main_warehouse_or_whole_rubble": true,
     "source_rights_check_required": true
   },
-  "notes": "Source metadata and source preview comparison only. No acquired/rendered/approved claims; receipt updates after real downloads and renders. Four independently separable debris candidates added from actual vendor preview images; binary links and Blender imports not yet verified. Whole demolition mound rejected.",
+  "notes": "Status schema migrated to user-defined gates. Recovered two actual CC0 source models from prior GitHub artifact; checked all dependencies, SHA256, texture decode and geometry locally. No new asset visual PASS. Old reference-projection film not used as visual evidence. Current runner blocked; never treat source images as ready. For exact count, some entries still group multiple props and must be decomposed as needed.",
   "assets": [
     {
       "id": "CAR-01",
@@ -35,7 +35,7 @@
         540
       ],
       "fit_and_changes": "Graphite metallic; black aero/wing, four circular rear lamps, red front splitter. Candidate not downloaded; verify original rights and high poly. No generic concept substitution.",
-      "status": "AUTH_REQUIRED",
+      "status": "BLOCKED",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -43,7 +43,17 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "AUTH_REQUIRED",
+      "blocker": "Authenticated authorized Sketchfab download unavailable in this session; no access circumvention. No verified direct licensed replacement.",
+      "reference_timestamps_s": [
+        20,
+        20.5,
+        21.5,
+        22,
+        22.5
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "CAR-02",
@@ -59,7 +69,7 @@
         528
       ],
       "fit_and_changes": "White, black roof, closed pop-up lamps, red seats, white rims. Candidate lowpoly without UV; inspect body, cabin and rear before accepting.",
-      "status": "AUTH_REQUIRED",
+      "status": "BLOCKED",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -67,7 +77,15 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "AUTH_REQUIRED",
+      "blocker": "Authenticated authorized Sketchfab download unavailable in this session; no access circumvention. No verified direct licensed replacement.",
+      "reference_timestamps_s": [
+        19.5,
+        21.5,
+        22
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "WRECK-01",
@@ -86,7 +104,7 @@
         300
       ],
       "fit_and_changes": "Foreground reference is a rusty low sports coupe, not a sedan. Candidate for distant wreck only; foreground requires different silhouette.",
-      "status": "AUTH_REQUIRED",
+      "status": "BLOCKED",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -94,7 +112,18 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "AUTH_REQUIRED",
+      "blocker": "Authenticated authorized Sketchfab download unavailable in this session; no access circumvention. No verified direct licensed replacement.",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        10.5,
+        11,
+        12,
+        12.5
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "WRECK-02",
@@ -112,7 +141,7 @@
         288
       ],
       "fit_and_changes": "Rust texture and red body are relevant but hatchback/open hood differs from low foreground coupe. Do not accept as hero.",
-      "status": "AUTH_REQUIRED",
+      "status": "BLOCKED",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -120,7 +149,17 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "AUTH_REQUIRED",
+      "blocker": "Authenticated authorized Sketchfab download unavailable in this session; no access circumvention. No verified direct licensed replacement.",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        10.5,
+        11,
+        12
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "MACHINE-01",
@@ -138,7 +177,7 @@
         312
       ],
       "fit_and_changes": "Dark horizontal housing, four light circular details, ribbed feet, handwheel right. Do not substitute generic V8 solely by name; identity uncertain.",
-      "status": "NEEDS_SOURCE",
+      "status": "SEARCHING",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -146,32 +185,56 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "NEEDS_SOURCE",
+      "reference_timestamps_s": [
+        8.5,
+        9,
+        10,
+        12.5,
+        13
+      ],
+      "license_url": null
     },
     {
       "id": "MACHINE-02",
       "priority": "P1",
       "name": "Lathe/flywheel/pipe machinery",
-      "source": "https://sketchfab.com/3d-models/model-of-the-watt-steam-engine-with-animation-36e57c231b6546b7bdd19bf4dba8063d",
-      "author": "Virtual Museums of Malopolska",
-      "license": "CC BY",
-      "reported_triangles": 124000,
+      "source": "https://vinish.dev/free-3d-models/industrial-machines",
+      "author": "vinish.dev",
+      "license": "CC BY 4.0",
+      "reported_triangles": 5475,
       "reference_frames": [
         204,
         240,
         312,
         324
       ],
-      "fit_and_changes": "Candidate flywheel only, not approved machine replacement; reference rear machine appears more like lathe or industrial drive.",
-      "status": "AUTH_REQUIRED",
-      "acquire": null,
+      "fit_and_changes": "Compared vendor preview with actual f204: bed, carriage and handwheels broadly fit rear lathe. Clean green cabinets and compact headstock differ; add dark weathering, replace cabinet forms with slender open legs if actual mesh permits, extend headstock/flywheel. Not visual PASS; foreground black machine remains separate.",
+      "status": "CANDIDATE",
+      "acquire": {
+        "type": "glb",
+        "url": "https://vinish-models.pages.dev/industrial-machines/metal-lathe.glb",
+        "binary_link_unverified": true
+      },
       "actual_file": null,
       "sha256": null,
       "actual_dimensions_m": null,
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "AUTH_REQUIRED",
+      "blocker": "Actual binary not downloaded, source preview only.",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        13,
+        13.5
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "previous_source": "https://sketchfab.com/3d-models/model-of-the-watt-steam-engine-with-animation-36e57c231b6546b7bdd19bf4dba8063d",
+      "source_preview": "https://vinish-models.pages.dev/industrial-machines/metal-lathe.webp"
     },
     {
       "id": "PROP-01",
@@ -187,18 +250,92 @@
         312
       ],
       "fit_and_changes": "Brown rust, weathered steel, only use where matched; 0.4m width per source.",
-      "status": "DIRECT_PENDING",
+      "status": "DOWNLOADED",
       "acquire": {
         "type": "polyhaven",
         "id": "rusted_wheel_rim_01"
       },
-      "actual_file": null,
-      "sha256": null,
-      "actual_dimensions_m": null,
-      "actual_geometry": null,
-      "actual_textures": null,
+      "actual_file": {
+        "artifact_url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48970495153/artifacts/16614893696",
+        "run_id": 48970495153,
+        "artifact_id": 16614893696,
+        "entry": "rusted_wheel_rim_01/rusted_wheel_rim_01.gltf",
+        "retention": "temporary; preserve local recovered zip or re-fetch from official source, verify file hashes"
+      },
+      "sha256": "ddbfc1b68e40d0efa8651ef2d62fbcd6d85050aae64fcc7c0ee56dd7e1293a0b",
+      "actual_dimensions_m": {
+        "axes": "glTF +Y up",
+        "xyz": [
+          0.40490928292274475,
+          0.404911071062088,
+          0.15003370493650436
+        ]
+      },
+      "actual_geometry": {
+        "triangles": 16440,
+        "meshes": 1,
+        "finite_vertices": true,
+        "local_parse": "trimesh successful"
+      },
+      "actual_textures": {
+        "resolution": [
+          1024,
+          1024
+        ],
+        "maps": [
+          "base color",
+          "ARM",
+          "normal"
+        ],
+        "decoded": true
+      },
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Current Blender independent preview pending runner; exact reference use of loose scrap tyre/rim not yet visually confirmed. Do not confuse with clean multi-spoke wheel display.",
+      "reference_timestamps_s": [
+        8.5,
+        11,
+        13
+      ],
+      "license_url": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "rusted_wheel_rim_01/rusted_wheel_rim_01.bin",
+          "bytes": 654048,
+          "sha256": "2dd5797a812d482f432b2a475c78dfddaa1a3e88f27d8d2d2cfebc3852737f5e"
+        },
+        {
+          "path": "rusted_wheel_rim_01/rusted_wheel_rim_01.gltf",
+          "bytes": 3748,
+          "sha256": "ddbfc1b68e40d0efa8651ef2d62fbcd6d85050aae64fcc7c0ee56dd7e1293a0b"
+        },
+        {
+          "path": "rusted_wheel_rim_01/textures/rusted_wheel_rim_01_arm_1k.jpg",
+          "bytes": 606086,
+          "sha256": "e3c5ec3531901f2b9901d232afb512bd0922289ba64cc9b9f975d1b4ed46da27"
+        },
+        {
+          "path": "rusted_wheel_rim_01/textures/rusted_wheel_rim_01_diff_1k.jpg",
+          "bytes": 517042,
+          "sha256": "e533e5d6b7d1526218f3795f5e3694541d3a87e428242645d04783bc3e416e61"
+        },
+        {
+          "path": "rusted_wheel_rim_01/textures/rusted_wheel_rim_01_nor_gl_1k.jpg",
+          "bytes": 816565,
+          "sha256": "6ec1550711bf462579f27237fab6fa77141dadc2b21dc13e6a37c59f185e7ecd"
+        }
+      ],
+      "origin": {
+        "current": "hub center, intentionally preserved",
+        "blender_axis": "glTF importer converts +Y up to +Z up",
+        "placement": "translate to ground when used; confirm orientation during Blender preview"
+      },
+      "license_verified": true,
+      "prior_blender_import": {
+        "job_url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48971803421/job/150624077967",
+        "note": "Previous job log shows same asset name and triangle count; current exact-byte Blender import not independently re-run."
+      }
     },
     {
       "id": "PROP-02",
@@ -214,18 +351,92 @@
         312
       ],
       "fit_and_changes": "Worn black rubber, 0.6m width per source; background scrap where visible.",
-      "status": "DIRECT_PENDING",
+      "status": "DOWNLOADED",
       "acquire": {
         "type": "polyhaven",
         "id": "old_tyre"
       },
-      "actual_file": null,
-      "sha256": null,
-      "actual_dimensions_m": null,
-      "actual_geometry": null,
-      "actual_textures": null,
+      "actual_file": {
+        "artifact_url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48970495153/artifacts/16614893696",
+        "run_id": 48970495153,
+        "artifact_id": 16614893696,
+        "entry": "old_tyre/old_tyre.gltf",
+        "retention": "temporary; preserve local recovered zip or re-fetch from official source, verify file hashes"
+      },
+      "sha256": "ba7b417eb3dc747c356ac3cd1f125754755684eb664737a9f1fc9e490c0b766e",
+      "actual_dimensions_m": {
+        "axes": "glTF +Y up",
+        "xyz": [
+          0.6000000238418579,
+          0.6000000238418579,
+          0.16499999910593033
+        ]
+      },
+      "actual_geometry": {
+        "triangles": 2880,
+        "meshes": 1,
+        "finite_vertices": true,
+        "local_parse": "trimesh successful"
+      },
+      "actual_textures": {
+        "resolution": [
+          1024,
+          1024
+        ],
+        "maps": [
+          "base color",
+          "ARM",
+          "normal"
+        ],
+        "decoded": true
+      },
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Current Blender independent preview pending runner; exact reference use of loose scrap tyre/rim not yet visually confirmed. Do not confuse with clean multi-spoke wheel display.",
+      "reference_timestamps_s": [
+        8.5,
+        11,
+        13
+      ],
+      "license_url": "https://polyhaven.com/license",
+      "files": [
+        {
+          "path": "old_tyre/old_tyre.bin",
+          "bytes": 84160,
+          "sha256": "659e7982c2de92ca1d13194c97bf112b6dec22d91daecc88e3912d37ce1b7252"
+        },
+        {
+          "path": "old_tyre/old_tyre.gltf",
+          "bytes": 2734,
+          "sha256": "ba7b417eb3dc747c356ac3cd1f125754755684eb664737a9f1fc9e490c0b766e"
+        },
+        {
+          "path": "old_tyre/textures/old_tyre_arm_1k.jpg",
+          "bytes": 776823,
+          "sha256": "3bcf192f5b99a7a574f9e21e75927043e6726c601a5da15e3210a31db05e12d4"
+        },
+        {
+          "path": "old_tyre/textures/old_tyre_diff_1k.jpg",
+          "bytes": 650708,
+          "sha256": "0e34ce658c0844c0c94022233226d495930d514c917a5fa15ffee4760567439e"
+        },
+        {
+          "path": "old_tyre/textures/old_tyre_nor_gl_1k.jpg",
+          "bytes": 722778,
+          "sha256": "34b716e140408985ddbab7d4bf1d8d430edf834cd2fd4639d82b14cb393fa73e"
+        }
+      ],
+      "origin": {
+        "current": "hub center, intentionally preserved",
+        "blender_axis": "glTF importer converts +Y up to +Z up",
+        "placement": "translate to ground when used; confirm orientation during Blender preview"
+      },
+      "license_verified": true,
+      "prior_blender_import": {
+        "job_url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48971803421/job/150624077967",
+        "note": "Previous job log shows same asset name and triangle count; current exact-byte Blender import not independently re-run."
+      }
     },
     {
       "id": "GYM-01",
@@ -239,7 +450,7 @@
         540
       ],
       "fit_and_changes": "Source image compared: four uprights, storage pegs and loaded bar match layout; recolor red/blue/green/yellow plates black, remove branding, add second lower bar, retain metal bar.",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://vinish-models.pages.dev/gym-equipment/power-rack.glb"
@@ -250,7 +461,13 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        22.5
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "GYM-02",
@@ -265,7 +482,7 @@
         584
       ],
       "fit_and_changes": "Source image compared: red angled pad differs; flatten back and recolor black, reference low flat bench.",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://vinish-models.pages.dev/gym-equipment/adjustable-bench.glb"
@@ -276,7 +493,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        22.5,
+        24.333333333333332
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "GYM-03",
@@ -291,7 +515,7 @@
         584
       ],
       "fit_and_changes": "Source image compared: three tiers of hex dumbbells differs from two tiers of circular ends. Remove tier, replace end shape with round, remove red banner; not visual pass.",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://vinish-models.pages.dev/gym-equipment/dumbbell-rack.glb"
@@ -302,7 +526,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        22.5,
+        24.333333333333332
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "BED-01",
@@ -316,7 +547,7 @@
         552
       ],
       "fit_and_changes": "Two pillows; lower headboard/base, dark frame, grey duvet, remove beige throw. Published 1.8x1.12x2.1m (source axes).",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://tevy.dev/models/double-bed/v1/lod0.glb"
@@ -327,7 +558,13 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        23
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "DESK-01",
@@ -342,7 +579,7 @@
         576
       ],
       "fit_and_changes": "Dark T legs, graphite top, monitor and keyboard/mouse; remove lamp and mug if not matched, add speakers and plant. Source desk 1.4x0.7m.",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://tevy.dev/models/office-desk/v2/lod0.glb"
@@ -353,7 +590,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        23.5,
+        24
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "CHAIR-01",
@@ -369,7 +613,7 @@
         576
       ],
       "fit_and_changes": "Black upholstered high back rather than mesh, five-star casters and arms; adjust back geometry/material.",
-      "status": "DIRECT_PENDING",
+      "status": "CANDIDATE",
       "acquire": {
         "type": "glb",
         "url": "https://tevy.dev/models/office-chair/v1/lod0.glb"
@@ -380,7 +624,15 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "DIRECT_PENDING",
+      "blocker": "Sandbox DNS/download unavailable; replacement Actions run 49004466801 queued, no artifacts.",
+      "reference_timestamps_s": [
+        22.5,
+        23.5,
+        24
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "MAT-01",
@@ -397,7 +649,7 @@
         264
       ],
       "fit_and_changes": "2m tile; use maps on independently constructed rubble only. Never use as geometry replacement.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -405,7 +657,15 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        10.5,
+        11
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "MAT-02",
@@ -421,7 +681,7 @@
         264
       ],
       "fit_and_changes": "2m tile; granular aggregate, plaster and broken brick; mix with dark slats/boards.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -429,7 +689,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        11
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "MAT-03",
@@ -445,7 +712,7 @@
         312
       ],
       "fit_and_changes": "3m tile; weathered concrete walls, green-yellow moss; mask localized rather than uniform.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -453,7 +720,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        13
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "MAT-04",
@@ -471,7 +745,7 @@
         564
       ],
       "fit_and_changes": "4m tile; neutral concrete for renovated walls, adjust groove prominence and roughness.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -479,7 +753,16 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        14.5,
+        20,
+        22.5,
+        23,
+        23.5
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "ENV-01",
@@ -498,7 +781,7 @@
         420
       ],
       "fit_and_changes": "4.6m tree; broadleaf candidate, heavy mesh use low LOD; do not choose without checking crown. Background camera depth.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -506,7 +789,17 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        0.5,
+        2.5,
+        4,
+        5.5,
+        7,
+        17.5
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "ENV-02",
@@ -524,7 +817,7 @@
         240
       ],
       "fit_and_changes": "Dark lawn and hanging ragged vines from beams, not dense forest; separate foliage assets needed.",
-      "status": "NEEDS_SOURCE",
+      "status": "SEARCHING",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -532,7 +825,16 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "NEEDS_SOURCE",
+      "reference_timestamps_s": [
+        0.5,
+        4,
+        7,
+        8.5,
+        10
+      ],
+      "license_url": null
     },
     {
       "id": "ENV-03",
@@ -547,7 +849,7 @@
         240
       ],
       "fit_and_changes": "Lighting candidate only; use for indirect illumination, not visible warehouse replacement; match daylight through windows.",
-      "status": "SOURCE_VERIFIED",
+      "status": "CANDIDATE",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -555,7 +857,13 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_VERIFIED",
+      "reference_timestamps_s": [
+        8.5,
+        10
+      ],
+      "license_url": "https://polyhaven.com/license"
     },
     {
       "id": "ARCH-01",
@@ -571,7 +879,7 @@
         84
       ],
       "fit_and_changes": "Small gabled grey suburban house, ornate pale mansion, modern white box house. Distinct facades; secondary asset research only, no main warehouse substitution.",
-      "status": "NEEDS_SOURCE",
+      "status": "SEARCHING",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -579,7 +887,14 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "NEEDS_SOURCE",
+      "reference_timestamps_s": [
+        1.5,
+        2,
+        3.5
+      ],
+      "license_url": null
     },
     {
       "id": "PROP-03",
@@ -598,8 +913,8 @@
         540,
         564
       ],
-      "fit_and_changes": "Broken boards, blocks, corrugated scrap, grate, steel pipes, wheel display, remote with red button, small plant, 2 speakers, keyboard, mouse. Need source and visibility checks.",
-      "status": "NEEDS_SOURCE",
+      "fit_and_changes": "Broken boards, blocks, corrugated scrap, grate, steel pipes, wheel display, remote with red button, small plant, 2 speakers, keyboard, mouse. Need source and visibility checks. f264: push broom with dark long shaft and broad rectangular worn head, both hands grip shaft; f480: clean display of four distinctive wheel rims (silver/dark) in black polygonal wall frames, distinct from rusted wheel assets. f432: black remote with red button.",
+      "status": "SEARCHING",
       "acquire": null,
       "actual_file": null,
       "sha256": null,
@@ -607,7 +922,18 @@
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "NEEDS_SOURCE",
+      "reference_timestamps_s": [
+        8.5,
+        10.5,
+        13,
+        18,
+        20,
+        22.5,
+        23.5
+      ],
+      "license_url": null
     },
     {
       "id": "RUB-01",
@@ -624,16 +950,29 @@
         288
       ],
       "fit_and_changes": "Photo comparison: large rectangular slab has plausible light concrete, but its clean intact rectangular profile differs from irregular small fragments at f204. Separate individual small chips; fracture and weather large pieces; never place the complete slab as the rubble layout.",
-      "status": "SOURCE_PREVIEW_COMPARED",
+      "status": "CANDIDATE",
       "source_preview": "https://vinish-models.pages.dev/bricks-rubble-and-debris/broken-concrete-slab.webp",
-      "acquire": null,
+      "acquire": {
+        "type": "glb",
+        "url": "https://vinish-models.pages.dev/bricks-rubble-and-debris/broken-concrete-slab.glb",
+        "binary_link_unverified": true
+      },
       "actual_file": null,
       "sha256": null,
       "actual_dimensions_m": null,
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_PREVIEW_COMPARED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        11,
+        12
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "blocker": "Source preview compared; actual binary download and individual part separation blocked by current network/runner."
     },
     {
       "id": "RUB-02",
@@ -650,16 +989,29 @@
         288
       ],
       "fit_and_changes": "Photo comparison: hollow square blocks and half-block chips are gray and clean. Individual half blocks only where matching f204/f240; add dust and chipped edges, avoid regular repeated hollow shapes.",
-      "status": "SOURCE_PREVIEW_COMPARED",
+      "status": "CANDIDATE",
       "source_preview": "https://vinish-models.pages.dev/bricks-rubble-and-debris/broken-cinder-blocks.webp",
-      "acquire": null,
+      "acquire": {
+        "type": "glb",
+        "url": "https://vinish-models.pages.dev/bricks-rubble-and-debris/broken-cinder-blocks.glb",
+        "binary_link_unverified": true
+      },
       "actual_file": null,
       "sha256": null,
       "actual_dimensions_m": null,
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_PREVIEW_COMPARED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        11,
+        12
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "blocker": "Source preview compared; actual binary download and individual part separation blocked by current network/runner."
     },
     {
       "id": "RUB-03",
@@ -676,16 +1028,29 @@
         288
       ],
       "fit_and_changes": "Photo comparison: jagged long timbers are similar to dark scattered boards at f204/f240 but much cleaner/lighter. Separate beams, thin and darken, add dirt and broken ends.",
-      "status": "SOURCE_PREVIEW_COMPARED",
+      "status": "CANDIDATE",
       "source_preview": "https://vinish-models.pages.dev/bricks-rubble-and-debris/snapped-timber-beams.webp",
-      "acquire": null,
+      "acquire": {
+        "type": "glb",
+        "url": "https://vinish-models.pages.dev/bricks-rubble-and-debris/snapped-timber-beams.glb",
+        "binary_link_unverified": true
+      },
       "actual_file": null,
       "sha256": null,
       "actual_dimensions_m": null,
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_PREVIEW_COMPARED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        11,
+        12
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "blocker": "Source preview compared; actual binary download and individual part separation blocked by current network/runner."
     },
     {
       "id": "RUB-04",
@@ -702,16 +1067,70 @@
         288
       ],
       "fit_and_changes": "Photo comparison: pale thin broken plates with jagged edges have relevant silhouette; too clean and oversized. Separate chips and scale individual pieces, dusty grey plaster, do not place source pile as a unit.",
-      "status": "SOURCE_PREVIEW_COMPARED",
+      "status": "CANDIDATE",
       "source_preview": "https://vinish-models.pages.dev/bricks-rubble-and-debris/smashed-drywall-sheets.webp",
-      "acquire": null,
+      "acquire": {
+        "type": "glb",
+        "url": "https://vinish-models.pages.dev/bricks-rubble-and-debris/smashed-drywall-sheets.glb",
+        "binary_link_unverified": true
+      },
       "actual_file": null,
       "sha256": null,
       "actual_dimensions_m": null,
       "actual_geometry": null,
       "actual_textures": null,
       "changes_applied": [],
-      "visual_gate": "NOT_PASSED"
+      "visual_gate": "NOT_PASSED",
+      "previous_status": "SOURCE_PREVIEW_COMPARED",
+      "reference_timestamps_s": [
+        8.5,
+        10,
+        11,
+        12
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "blocker": "Source preview compared; actual binary download and individual part separation blocked by current network/runner."
     }
-  ]
+  ],
+  "status_schema": [
+    "NOT_STARTED",
+    "SEARCHING",
+    "CANDIDATE",
+    "DOWNLOADED",
+    "NEEDS_MODIFICATION",
+    "QA_FAILED",
+    "ASSET_READY",
+    "BLOCKED"
+  ],
+  "ready_requirements": [
+    "actual source file and checksum",
+    "commercial modification and storage rights confirmed",
+    "Blender import and dependencies validated on actual file",
+    "scale orientation origin normalized for use",
+    "reference-matched visual comparison after any changes",
+    "durable retrieval URL and provenance",
+    "visual QA PASS"
+  ],
+  "recovery_pack": {
+    "filename": "DREAMHOUSE_recovered_CC0_assets.zip",
+    "sha256": "bbafdfd310631c077963f949c1010a27acf514fddb89fc3544d610499177ead3",
+    "bytes": 4478801,
+    "storage": "local conversation delivery; original files retrieved from GitHub artifact 16614893696; ZIP not committed",
+    "asset_ids": [
+      "PROP-01",
+      "PROP-02"
+    ]
+  },
+  "current_render_run": {
+    "id": 49004466801,
+    "url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49004466801",
+    "observed_status": "queued",
+    "artifact_count": 0
+  },
+  "status_counts": {
+    "BLOCKED": 4,
+    "SEARCHING": 4,
+    "CANDIDATE": 17,
+    "DOWNLOADED": 2
+  }
 }
