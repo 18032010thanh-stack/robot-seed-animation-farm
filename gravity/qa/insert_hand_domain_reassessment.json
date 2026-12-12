@@ -1,0 +1,145 @@
+{
+  "status": "HAND_DOMAIN_REASSESSMENT_COMPLETE_NO_NEW_CANDIDATE_OR_RENDER",
+  "trigger": "N7 late lobe/gray loss and N8 early continuous return stripe/upper-gray loss require a representation reassessment, not another color or isolated-point outline adjustment.",
+  "reference_scope": {
+    "frames": [
+      8124,
+      8125,
+      8126,
+      8127,
+      8136,
+      8137,
+      8138
+    ],
+    "source_clip": "private_reference/qa/source_8118_8143.mkv",
+    "local_frame_zero": 8118,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "sampling": "Exact decoded source frames; identical fixed crops; no retiming, source shifting or upscale used as native QA. Source-only boards enlarge nearest pixels for diagnosis.",
+    "manifest": "private_reference/qa/insert_n8_topology/SOURCE_ADJACENT_MANIFEST.json"
+  },
+  "evidence": [
+    "private_reference/qa/insert_n8_topology/SOURCE_EARLY_DOMAIN_SEQUENCE.png",
+    "private_reference/qa/insert_n8_topology/SOURCE_LATE_DOMAIN_SEQUENCE.png",
+    "private_reference/qa/insert_n8_topology/SOURCE_BOUNDARY_DOMAINS_F008126.json",
+    "private_reference/qa/insert_n8_topology/EARLY_GRAY_ROW_RUNS.json",
+    "private_reference/qa/insert_n8_topology/LATE_GRAY_ROW_RUNS.json",
+    "outputs/compare-closeup-r06n7/FINGER_DETAIL_F008137.png",
+    "outputs/compare-closeup-r06n8/HAND_F008126.png",
+    "outputs/compare-closeup-r06n8/FOREARM_F008126.png"
+  ],
+  "critical_corrections": [
+    {
+      "old": "Small early gray fragment approximately156142; assumed a palm extension.",
+      "observed": "Exact156142 is dark19/13/24. Fragment runs: y141:x158.5..160; y142:159..161.5; y143:159.5..163.5; y144:160..164.5; y145:161..163.5; y146:162..163.5. It vanishes at147.",
+      "reassessment": "Adjacent8125/8127 show the lowest gray strip extending downward across this area while the foreground wrist occludes it. The8126 fragment is consistent with the continuation of that strip, not a newly extended lower palm. This continuity is a strong projected-layer inference, not an anatomical claim."
+    },
+    {
+      "old": "All gray-to-dark measurements could constrain one stroked forearm outline.",
+      "observed": "The inner gray left edge is x180.5@98,x178@100,x172@110,x170.5@118..120,x171@124,x167@134,x169.5@136. N8 lower-bend gain came with loss of protected gray atx172/y110..127.",
+      "reassessment": "Fit visible gray surface boundary separately from the adjacent dark occluding region. A fixed10px centered stroke couples two boundaries and shifts protected gray when the lower corner is pulled. Where dark regions merge, outer edge is unobservable and must not be invented from an inner threshold."
+    },
+    {
+      "old": "The late gray patch could be merged with the middle finger face.",
+      "observed": "At8137 row134 has separate gray near137..140 and main palm near149+; row136 has a narrow gap between middle face ending131.5 and neighboring gray starting135. Adjacent8136/8138 retain the adjoining region with separate recesses.",
+      "reassessment": "Keep the middle strip and adjoining gray return as separate visible domains. A lobe grafted onto the middle face destroys the source gap."
+    }
+  ],
+  "domain_ownership": [
+    {
+      "id": "OUTER_HAND_DARK",
+      "observable_owner": "Outer projected fist/return silhouette against blue room or gray cloth",
+      "layer": "Behind visible finger strips and near forearm",
+      "current_problem": "N7 small closed triangles terminate too early, leaving too much of this dark carrier exposed. Shrinking the outer silhouette or recoloring it globally would alter different boundaries.",
+      "repair_rule": "Preserve its established outer source contour and N6 right-side band. Correct the actual visible gray domains inside it."
+    },
+    {
+      "id": "LOWEST_GRAY_STRIP",
+      "observable_owner": "Lowest source-gray finger-like strip; long and curved at8125/8127, interrupted by wrist at8126",
+      "layer": "Behind the near forearm/its dark edge; in front of hand recess",
+      "current_problem": "It was authored as a short independent triangle, so its lower continuation cannot appear under genuine occlusion. N8 falsely gave that continuation to palm.",
+      "repair_rule": "Author the entire projected gray strip from the observed neighboring actions; let the real foreground wrist occlude its middle. Return belongs to its material domain, not palm pigment. Key shape change must follow the observed frames rather than only seat interpolation."
+    },
+    {
+      "id": "MIDDLE_GRAY_STRIPS",
+      "observable_owner": "Two adjacent curved gray faces with thin irregular dark separations and aligned warm returns",
+      "layer": "Behind foreground wrist, with source-observed local overlaps",
+      "current_problem": "Closed short triangular patches and equal smoothing give regular taper/gaps. At8124/8125 source visible strips are longer, with asymmetric rounded leading ends.",
+      "repair_rule": "Use source-visible long-side boundaries and actual overlap. Shared recess geometry should define each narrow separation once; no generic triangle scaling or material-only rounding."
+    },
+    {
+      "id": "FRONT_THUMB_REGION",
+      "observable_owner": "Early upper gray projection crossing the forearm upper boundary",
+      "layer": "Foreground of early forearm edge at8124..8126",
+      "current_problem": "N7 substantially improved gray/reflection profile; introducing a global order inversion would regress it.",
+      "repair_rule": "Preserve N7 closed receiver/Cguard and tonal result; change only a measured boundary if full-domain evidence requires it."
+    },
+    {
+      "id": "NEAR_FOREARM_GRAY",
+      "observable_owner": "Broad gray foreground surface ending at the source inner gray contour",
+      "layer": "Occludes portions of the three lower strips and early palm",
+      "current_problem": "A single stroke centerline doubles as both gray-domain and dark-border control. N8 moving its lower bend destroyed upper gray continuity.",
+      "repair_rule": "Give the gray domain an explicit source-shaped inner contour. Preserve gray above/left of the repaired lower bend from full boundary evidence; do not fit only vertical endpoint samples."
+    },
+    {
+      "id": "NEAR_FOREARM_DARK_EDGE",
+      "observable_owner": "Dark boundary between foreground arm and visible gray strips/palm; indistinguishable from carrier in some regions",
+      "layer": "Foreground occluder for the lower gray-strip fragment",
+      "current_problem": "Fixed centered stroke supplies incorrect reveal/coverage near the wrist. N8 inferred a long palm connection instead of checking the occluder against neighboring source frames.",
+      "repair_rule": "Author the observed dark/gray-facing edge independently where visible. Keep unseen/merged parts conservative. It must reveal exactly the small8126 fragment while keeping166145/168146 dark."
+    },
+    {
+      "id": "LOWER_FOREARM_PLANE",
+      "observable_owner": "Angular lower gray material region inside the broad arm",
+      "layer": "On the same real arm surface, bounded/clipped by its gray contour",
+      "current_problem": "Current long strip is too uniform and shares an oversimplified lower path. The source also has a darker internal fold entering the lower edge near215130; that gray-to-dark transition is not automatically a silhouette.",
+      "repair_rule": "Keep plane boundary independent of outer silhouette, including its local angular turn. Treat interior folds as surface regions, not reasons to pull the entire arm edge. Far cuff is still a separate unresolved contour problem."
+    },
+    {
+      "id": "MAIN_PALM_GRAY",
+      "observable_owner": "Broad gray return below foreground wrist and behind white chalk",
+      "layer": "Behind forearm and in front of hand carrier; chalk remains foreground",
+      "current_problem": "N8 extended this face left to create a fragment belonging to another tracked gray strip. White chalk masks some lower borders, so point samples on it do not constrain palm silhouette.",
+      "repair_rule": "Restore bounded early palm ownership; preserve N6 late lower/right return and material field anchor. Do not move it to compensate for source/native chalk misalignment."
+    },
+    {
+      "id": "LATE_ADJOINING_GRAY_RETURN",
+      "observable_owner": "Small gray cap/return nearx135..141/y134..143 adjoining the main palm in projection",
+      "layer": "Behind the neighboring strip, below the foreground wrist edge",
+      "current_problem": "N7 turned it into a bright continuous middle-face lobe. Its anatomical identity is unresolved.",
+      "repair_rule": "Represent its observed boundary and shading as a distinct material/geometry domain, joining the palm only where source pixels show continuity; retain the source recess to the middle strip. N8 late proposal remains unrendered and unproven."
+    },
+    {
+      "id": "CHALK_FOREGROUND",
+      "observable_owner": "White schematic marks crossing hand/arm",
+      "layer": "Foreground over all these faces",
+      "current_problem": "Source/native placement still differs at8126. It can hide or reveal gray boundary samples.",
+      "repair_rule": "Preserve current chalk per scope, label obscured contour intervals unknown, and do not force underlying geometry through white-glyph pixels."
+    }
+  ],
+  "preserve": [
+    "Frozen N4\u2013N8 sources, actual images, receipts and QA; no rerender of them.",
+    "N7 local finger material gains and C unsigned-distance guard.",
+    "N6 source-fit late wrist/right gray-to-dark band, lower/right palm return and original material anchor.",
+    "Existing near forearm upper gray/core, early thumb-front order and reflection receiver unless a specific source boundary is changed.",
+    "Head/cap/SEAT/feet/chalk and all five exact renderer dependencies."
+  ],
+  "concrete_next_method": {
+    "source_choice": "Separate candidate from frozenN7, selectively retain verified N8 lower-corner intent. Do not use the N8 palm stripe or treat its unrendered late proposal as passed.",
+    "geometry": "Use elongated source-gray strips behind an explicit near-wrist gray domain and dark occluder, with each shared visible edge owned once. The small8126 return should emerge by occlusion of the lowest strip. Independent inner gray/outer dark boundaries avoid the current centered-stroke coupling.",
+    "implementation_bound": "Keep native Canvas meshes/materials and existing C helper. A local hand/near-wrist drawing partition can retain the distant forearm/cuff pixel producer while authoring the bounded joint contours; no image inputs, generic new renderer, or opaque repair overlay.",
+    "boundary_constraint": "Any local partition must meet the existing geometry/material along unchanged boundaries; no new flat clipping seam. Far cuff errors remain explicit and are not concealed.",
+    "preflight": "Check actual observed full gray domains, true occlusion and protected contour intervals, not just selected pixels. Include8125/8127 as source evidence for continuity; no new demo poses.",
+    "gates": "First actual8126. If no new domain/contour regression, actual8137 is mandatory to resolve N7 lobe. Then source-specific onset/neighbor risk keys as needed before any26-framebatch."
+  },
+  "rejected_shortcuts": [
+    "Further scalar-only color loop while topology is wrong",
+    "Adding an opaque gray palm strip over the old dark wrist outline",
+    "Uniformly shrinking black carrier or globally inverting layer order",
+    "Moving forearm/head to fit isolated chalk-covered samples",
+    "Calling source-point RGB improvements a visual PASS"
+  ],
+  "limits": "This audit is source-only/actual-artifact review. No new candidate or render was created. It does not establish full-scene graphics or motion fidelity. Visible region names are production labels; original rig/technology and hidden anatomy remain unknown."
+}

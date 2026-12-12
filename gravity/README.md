@@ -92,3 +92,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 - `qa/native_outputs_checkpoint_g_h_n123.json`:nine native G/G2/H and N/N2/N3 scenes, exact source bindings and linked W5 cache.
 
 - `qa/native_outputs_checkpoint_h234_n456_ll2_i.json`:seventeen native H2/H3/H4, N4/N5/N6, K-control/L/L2 and I scenes, including rejected regressions, bound to source64c778c and the W5 cache.
+
+- `qa/native_outputs_checkpoint_cd_i23_mn_n78.json`:seventeen new native HeadC/D, I2/I3, FXM/labelN and rejected insertN7/N8 scenes; source104cb1b, exact images/receipts/editable scenes and W5 cache retrieval.

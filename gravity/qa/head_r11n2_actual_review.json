@@ -1,0 +1,199 @@
+{
+  "status": "ACTUAL3_KEYS_LABEL_PROPORTION_AND_DRIFT_GAIN_REVEAL_REMAINS_OPEN_NOT_FINAL",
+  "source_sha256": "25a109e6f5becc930127c6aa064632566961374cc9d6c769464ca8d7157fa476",
+  "actuals": [
+    {
+      "frame": 8098,
+      "png_sha256": "8ac1ccb20eeef1c88ae6388290434cef40ae2942e379b4734f05abc0e880c21c",
+      "receipt": "outputs/source-snapshots/head-r11n2/outputs/native-25a109e6f5becc93/F008098.json",
+      "receipt_sha256": "3cab46f8ea7d82b6c6be775cec4b24861c8b9fd532b5ba66808847ff4e8cc3a4",
+      "blend_sha256": "9e08000e33fc46000e26e351eac6eb4d033f3ede826b29c1147342133695a3e1",
+      "build_seconds": 22.8803642089988,
+      "render_seconds": 26.442691600997932,
+      "mesh_objects": 1436,
+      "image_backed_inputs": 0,
+      "baseline": "D / OLD LABEL"
+    },
+    {
+      "frame": 8096,
+      "png_sha256": "d650b10d0a8d4db0e233911a914ac0c5a3d3c8cd9ba48096338782ee34bcff7f",
+      "receipt": "outputs/source-snapshots/head-r11n2/outputs/native-25a109e6f5becc93/F008096.json",
+      "receipt_sha256": "027b34eeed1212130e2b24df8a4d6b6ecd85a4b0c00e4f3e84d48f96824ad664",
+      "blend_sha256": "c51a1ca318cd17b17eb17ffa2addc19b0cf264fe9680be34fefd3ab2fa0faa90",
+      "build_seconds": 21.74228974900325,
+      "render_seconds": 27.135261408999213,
+      "mesh_objects": 1459,
+      "image_backed_inputs": 0,
+      "baseline": "N / OLD GEOMETRY"
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "ffebe671ed2d0e7107b04fb1929016e1cb5c093928139dceaae687627c7456df",
+      "receipt": "outputs/source-snapshots/head-r11n2/outputs/native-25a109e6f5becc93/F008117.json",
+      "receipt_sha256": "48163db78f5ef46b9b0abd2a5d7e9b2153cb6b2f13f52413cf25ee1d99e564a8",
+      "blend_sha256": "0c469d663d5f25b0d417691735f681894170b3beaa13f4ee00e26dc7e60ea68a",
+      "build_seconds": 20.32367479700042,
+      "render_seconds": 27.221002117999888,
+      "mesh_objects": 1430,
+      "image_backed_inputs": 0,
+      "baseline": "D / OLD LABEL"
+    }
+  ],
+  "temporal_shift_frames": 0,
+  "crop_rescale": "Uniform nearest-neighbor for inspection; no spatial realignment.",
+  "limit": "8096 N baseline uses old head field and FXM, whereas N2 retains D and FXK. Label ROI comparison is useful; outside whole-frame identity is not claimed.",
+  "candidate": "qa/reproposals/head_r11n2.py",
+  "candidate_sha256": "47e5077d36a4f93ae61baa6c691b6bf8041cf95d92732b03ad69fc1d49a95383",
+  "root_viewed": [
+    "outputs/compare-head-r11n2/LABEL_F008098.png",
+    "outputs/compare-head-r11n2/LABEL_F008096.png",
+    "outputs/compare-head-r11n2/LABEL_F008117.png"
+  ],
+  "observed_gains": [
+    "At8098 mature x50 is more compact with heavier strokes, closer to the source proportions.",
+    "At8117 the smaller label and corrected downward/leftward relative drift are visibly closer to source.",
+    "At8096 the segmented zero remains a scattered perimeter rather than a continuous left-C drawing prefix."
+  ],
+  "remaining": [
+    "At8096 the lower-left zero stroke ends too early and separated bottom fragments remain unlike the source.",
+    "The5 middle bend and bottom turn remain too smooth/regular; source contours are more angular and uneven.",
+    "Chalk has visible transverse segment bands, unlike the source finer irregular grain.",
+    "Actual8095/8097 and continuous60 motion must be assessed in the next combined render; monotone arc union is source-code continuity evidence only."
+  ],
+  "pixel_support": [
+    {
+      "frame": 8098,
+      "outside_label_changed_pixels": 0,
+      "within_label_changed_pixels": 3405,
+      "glyph_diagnostics": {
+        "source": {
+          "x": {
+            "bright_pixels": 318,
+            "bbox_design": [
+              433.0,
+              184.0,
+              443.0,
+              197.5
+            ]
+          },
+          "5": {
+            "bright_pixels": 650,
+            "bbox_design": [
+              450.0,
+              176.5,
+              465.0,
+              201.0
+            ]
+          },
+          "0": {
+            "bright_pixels": 697,
+            "bbox_design": [
+              471.5,
+              176.0,
+              487.0,
+              201.5
+            ]
+          }
+        },
+        "N2": {
+          "x": {
+            "bright_pixels": 288,
+            "bbox_design": [
+              433.0,
+              184.0,
+              443.0,
+              197.0
+            ]
+          },
+          "5": {
+            "bright_pixels": 616,
+            "bbox_design": [
+              450.0,
+              176.5,
+              465.0,
+              201.0
+            ]
+          },
+          "0": {
+            "bright_pixels": 674,
+            "bbox_design": [
+              471.0,
+              176.0,
+              487.0,
+              201.5
+            ]
+          }
+        }
+      }
+    },
+    {
+      "frame": 8117,
+      "outside_label_changed_pixels": 0,
+      "within_label_changed_pixels": 3720,
+      "glyph_diagnostics": {
+        "source": {
+          "x": {
+            "bright_pixels": 317,
+            "bbox_design": [
+              434.0,
+              189.5,
+              443.5,
+              203.5
+            ]
+          },
+          "5": {
+            "bright_pixels": 630,
+            "bbox_design": [
+              451.0,
+              182.0,
+              466.0,
+              207.0
+            ]
+          },
+          "0": {
+            "bright_pixels": 688,
+            "bbox_design": [
+              472.5,
+              182.0,
+              487.5,
+              207.5
+            ]
+          }
+        },
+        "N2": {
+          "x": {
+            "bright_pixels": 296,
+            "bbox_design": [
+              434.0,
+              189.5,
+              444.0,
+              203.0
+            ]
+          },
+          "5": {
+            "bright_pixels": 629,
+            "bbox_design": [
+              451.5,
+              181.5,
+              466.5,
+              206.5
+            ]
+          },
+          "0": {
+            "bright_pixels": 697,
+            "bbox_design": [
+              472.5,
+              181.5,
+              489.0,
+              207.5
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "graphics_final_pass": false,
+  "motion_final_pass": false,
+  "scene_final_pass": false,
+  "next": "Retain D and compact glyph/late-anchor gains. Resolve measured lower-left zero gap and label contour/texture residual without changing shared bone chalk; combined motion review still required."
+}
