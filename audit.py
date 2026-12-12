@@ -33,7 +33,7 @@ def decode(file,tag):
   imgs.append(cv.resize(f,(180,320),interpolation=cv.INTER_AREA))
  assert not c.read()[0];c.release()
  check(tag,scores)
- for k,subset in enumerate([[4,18,43,82,104,146,189,215,254,267,286,336],[362,377,428,437,469,496,516,535,555,574,588,598],[v['frame'] for v in sorted(scores,key=lambda s:s['ssim'])[:12]]):
+ for k,subset in enumerate([[4,18,43,82,104,146,189,215,254,267,286,336],[362,377,428,437,469,496,516,535,555,574,588,598],[v['frame'] for v in sorted(scores,key=lambda s:s['ssim'])[:12]]]):
   frames=[]
   for n in subset:
    im=np.hstack([cv.resize(source[n],(180,320),interpolation=cv.INTER_CUBIC),imgs[n]])
