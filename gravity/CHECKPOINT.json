@@ -9,7 +9,7 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R08_FOOT_RISKFRAMES_IMPROVED_CLOTH_ROOM_AND_FULL_MOTION_PENDING"
+    "gate": "R08_FIVE_RISKFRAMES_REVIEWED_FULL_MOTION_REQUEST_READY_STATIC_RESIDUALS_OPEN"
   },
   "completed": [
     "Read supplied MASTER and audited reusable controller",
@@ -47,18 +47,20 @@
     "Exact source map10500\u201312599 completed:56contiguous segments;61candidate checks and missingboundaries recorded",
     "RoomC actual8098 rendered: native low-order wall illumination improves measured244left/409right medians; discrete wear/props still open",
     "Farfoot and roomABC native checkpoints saved:6actualframes/19files/23.9MB, retrieval inqa/native_outputs_checkpoint_r08_foot_room.json",
-    "Exact source map12600\u201314699 completed:46contiguous segments,52candidate checks,453unique inspectedframes"
+    "Exact source map12600\u201314699 completed:46contiguous segments,52candidate checks,453unique inspectedframes",
+    "RoomC cache1133native meshes baked91.20s; actual fivecachedframes inspected, external referenceinputs0, filtering difference documented",
+    "Cloth actual8058/8077/8087/8098/8117 inspected: cuff/front folds improve, no newcriticaljoint gap; hand/sleeve shadow residuals remain"
   ],
   "in_progress": [
-    "Repair wide far sleeve/cuff and temporally appearing chest folds from actual source comparisons",
-    "Improve discrete room wear/props/scrape details after broad illumination correction",
-    "Repair insert bank strip geometry and late hand/whitebonecap/front occlusion",
-    "Continue independent source mapping14700\u201316799"
+    "Launch R08 full60frame GitHub motionQA from frozen source; no graphics/final approval",
+    "Separate hand+far-sleeve shadow refinement from actualsource measurements",
+    "R05 insert actualriskframes: first8118 improved bank caps; wrist/right-rim artifacts require repair",
+    "Independent source map16800\u201318899;14700\u201316799 complete awaitingcheckpoint"
   ],
   "next": [
-    "Compare actual changed cloth/room riskframes; do not mark known shape/material defects final",
-    "Freeze full8058\u20138117 GitHub motion request after structural riskframes",
-    "Render insert R05 actualriskstates before26-frame GitHub batch"
+    "Download/verify new60-frame GitHub artifacts; compare exactfullsequence/timing",
+    "Render proposed hand/shadow changes onlyafter currentactualreview",
+    "Repair R05 highlight overlaps/caps after frozenriskframes; no26framebatch until appropriate"
   ],
   "limitations": [
     "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",

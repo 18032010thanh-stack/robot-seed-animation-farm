@@ -1,6 +1,6 @@
 {
-  "schema_version": 4,
-  "status": "R04_ACTUAL_RISK_GATE_FAIL_R05_REPAIR_IN_PROGRESS",
+  "schema_version": 5,
+  "status": "R05_SOURCE_FROZEN_GEOMETRY_CHECKED_AWAITING_ACTUAL_RENDER_GATES",
   "scope": {
     "frames_inclusive": [
       8118,
@@ -129,9 +129,9 @@
     "Separate foreground lip covers only observed right-foot overlap."
   ],
   "inferred_or_provisional": {
-    "motion": "Seat-bottom silhouette timing is measured for all26 source frames. Three-key contours are interpolated against that measured progress; the arm bulge8120–8123 and diagram flips8137/8139 are explicit states. This improves the authored timing model but is not native motion approval.",
+    "motion": "Base foot/pants contours use measured seat progress; near arm has observed8137/8139 keys and local scalar source-edge fits. All26 native frames and normal-speed playback still require comparison. Discrete observed crease/reflection/bulge/diagram/ring events are explicit, not proof of motion fidelity.",
     "camera": "Floor scale/translation and foot bbox transforms are projected fits, not recovered original 3D camera parameters.",
-    "upper_crop": "The pointed folded form is the front/chest surface below the separate round head. Its three source outlines and8138 tip are observed; unobserved 3D joints are not claimed.",
+    "upper_crop": "The pointed folded occluder is the front/chest, separate from the round head arc. Lobed warm surface is reproduced only as observed projected contour, caps and exposure; anatomical identity and hidden contours remain unspecified.",
     "small_ring": "Exact source shows a small mark8130, expanding ellipse8131–8134 with four flecks, then a fade through8140 and absence by8141. Physical cause remains unspecified; no extra incoming stream is invented.",
     "lighting": "R02 uses one native feathered UV ribbon per warm highlight; a three-Gaussian floor light field fitted to sparse clear source anchors; and a y-gradient with analytic lateral basin falloff. No reference image/pixel array is loaded by the scene."
   },
@@ -658,7 +658,7 @@
         "right": [
           435,
           150,
-          27
+          27.0
         ],
         "search_scores": [
           0.761,
@@ -687,12 +687,12 @@
         "left": [
           375,
           182,
-          15
+          15.0
         ],
         "right": [
           434,
           152,
-          27
+          27.0
         ],
         "search_scores": [
           0.768,
@@ -704,7 +704,7 @@
         "left": [
           375,
           182,
-          15
+          15.0
         ],
         "right": [
           434,
@@ -721,12 +721,12 @@
         "left": [
           375,
           182,
-          15
+          15.0
         ],
         "right": [
           434,
           152,
-          27
+          27.0
         ],
         "search_scores": [
           0.774,
@@ -738,7 +738,7 @@
         "left": [
           374,
           181,
-          15
+          15.0
         ],
         "right": [
           434,
@@ -755,7 +755,7 @@
         "left": [
           374,
           179,
-          15
+          15.0
         ],
         "right": [
           434,
@@ -772,7 +772,7 @@
         "left": [
           373,
           175,
-          15
+          15.0
         ],
         "right": [
           435,
@@ -811,7 +811,7 @@
         "right": [
           436,
           135,
-          28
+          28.0
         ],
         "search_scores": [
           0.742,
@@ -828,7 +828,7 @@
         "right": [
           439,
           121,
-          28
+          28.0
         ],
         "search_scores": [
           0.739,
@@ -840,12 +840,12 @@
         "left": [
           367,
           149,
-          16
+          16.0
         ],
         "right": [
           438,
           119,
-          28
+          28.0
         ],
         "search_scores": [
           0.705,
@@ -891,12 +891,12 @@
         "left": [
           359,
           136,
-          15
+          15.0
         ],
         "right": [
           439,
           102,
-          29
+          29.0
         ],
         "search_scores": [
           0.707,
@@ -908,12 +908,12 @@
         "left": [
           358,
           131,
-          15
+          15.0
         ],
         "right": [
           440,
           97,
-          29
+          29.0
         ],
         "search_scores": [
           0.728,
@@ -925,7 +925,7 @@
         "left": [
           357,
           122,
-          16
+          16.0
         ],
         "right": [
           441,
@@ -942,7 +942,7 @@
         "left": [
           356,
           117,
-          16
+          16.0
         ],
         "right": [
           442,
@@ -976,12 +976,12 @@
         "left": [
           353,
           189,
-          16
+          16.0
         ],
         "right": [
           443,
           76,
-          30
+          30.0
         ],
         "search_scores": [
           0.771,
@@ -998,7 +998,7 @@
         "right": [
           443,
           74,
-          30
+          30.0
         ],
         "search_scores": [
           0.703,
@@ -1015,7 +1015,7 @@
         "right": [
           443,
           218,
-          30
+          30.0
         ],
         "search_scores": [
           0.727,
@@ -1032,7 +1032,7 @@
         "right": [
           440,
           206,
-          30
+          30.0
         ],
         "search_scores": [
           0.738,
@@ -1049,7 +1049,7 @@
         "right": [
           439,
           203,
-          30
+          30.0
         ],
         "search_scores": [
           0.766,
@@ -1066,7 +1066,7 @@
         "right": [
           439,
           201,
-          30
+          30.0
         ],
         "search_scores": [
           0.756,
@@ -1083,7 +1083,7 @@
         "right": [
           439,
           199,
-          30
+          30.0
         ],
         "search_scores": [
           0.779,
@@ -1680,5 +1680,211 @@
     "profile_format": "[peak_y,FWHM,peak_RGB], normalized960x540; same method as r04_source_measurements.",
     "decision": "G1_NOT_PASSED. Preserve R04 gains, finish read-only risk-key review, then target the bank defect and any verified deformation faults. No26-frame final batch yet."
   },
-  "authoritative_latest_actual_render_gate": "qa/insert_r04_gate.json"
+  "visual_review_r04_risk_keys": {
+    "frames_actually_viewed": [
+      8122,
+      8130,
+      8137,
+      8139,
+      8143
+    ],
+    "source_combined_sha256_from_root": "bf0f158c295c7ae018de9806d5d4525f968a35a357b3031ee8b9749417abe362",
+    "evidence": [
+      {
+        "frame": 8122,
+        "native": "gravity/outputs/local-closeup-r04/frame_008122.png",
+        "native_sha256": "f2a6640e622cebaf1da376156629617dedfa07036867af69c25b21569607edd6",
+        "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008122.png",
+        "exact1920_reference": "gravity/outputs/compare-closeup-r04/REFERENCE_F008122.png"
+      },
+      {
+        "frame": 8130,
+        "native": "gravity/outputs/local-closeup-r04/frame_008130.png",
+        "native_sha256": "abefeaa22a6884c2d29cd1f9237d1ebb71e76b7d6e55cef106be5a6c2ecfbefe",
+        "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008130.png",
+        "exact1920_reference": "gravity/outputs/compare-closeup-r04/REFERENCE_F008130.png"
+      },
+      {
+        "frame": 8137,
+        "native": "gravity/outputs/local-closeup-r04/frame_008137.png",
+        "native_sha256": "aeae99404c747be0ba26e55746e796732a6dcea60ad366a15c2f8d0f72a67c91",
+        "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008137.png",
+        "exact1920_reference": "gravity/outputs/compare-closeup-r04/REFERENCE_F008137.png"
+      },
+      {
+        "frame": 8139,
+        "native": "gravity/outputs/local-closeup-r04/frame_008139.png",
+        "native_sha256": "ca3d17f34b8db03fe949cd6cc0c86113ec244dba6714d4055aa85a33d869521f",
+        "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008139.png",
+        "exact1920_reference": "gravity/outputs/compare-closeup-r04/REFERENCE_F008139.png"
+      },
+      {
+        "frame": 8143,
+        "native": "gravity/outputs/local-closeup-r04/frame_008143.png",
+        "native_sha256": "da61a755bf7c05ad0677256cc1e180001ad1ff20f7674ea9e6face621c7a6b0b",
+        "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008143.png",
+        "exact1920_reference": "gravity/outputs/compare-closeup-r04/REFERENCE_F008143.png"
+      }
+    ],
+    "private_native_pixel_crops": [
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_LEFT_ARM_F008130.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_UPPER_CROP_F008130.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_LEFT_ARM_F008137.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_UPPER_CROP_F008137.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_LEFT_ARM_F008143.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_UPPER_CROP_F008143.png"
+    ],
+    "observed": [
+      "R04 renders the late near hand as a round frontal fist. Source has narrow side-on fingers, a dark palm return, and wrist overlap. This is a contour/occlusion error, not merely a uniform x translation.",
+      "Source8130 left cap white pixels have top-band left edge173.5 and overall edge170.0; R04 top outline is about10px farther left. Source local cap movement has nonmonotone shifts not explained by the seat lift.",
+      "The late forearm rotates sooner than R04 shared seat interpolation. Source8139 differs from both8137 and8143; explicit real pose keys are required.",
+      "Source late arm underside has a blue banded opening and warm lower U, separate from the near-vertical gray forearm edge. R04 omits this region/reflection.",
+      "The gray front/chest has lower diagonal crease branches at8118; its long vertical folds first appear8126 and become paired by8128. R04 incorrectly draws long folds at8118.",
+      "A lobed warm edge beneath/right of the head is visible at8130 and later partly hidden by the lifting front/chest. R04 substitutes a plain curved gap. The first visible point is an occlusion boundary, not a tracked material point.",
+      "Source8142 introduces a separate outer forearm crease. It is absent8140/8141; the long upper crease exits the crop instead of rotating into this mark.",
+      "Circle flip keys8137/8139 and overall foot placement remain broadly aligned. They do not grant a motion or graphic pass."
+    ],
+    "decision": "G1_NOT_PASSED; R05 targets measured geometry, occlusion and event timing. No26-frame native batch approved by this review."
+  },
+  "repair_r05": {
+    "file": "gravity/closeup_native.py",
+    "file_sha256": "5d4158eae53f5d8d8b5852da1cf63d9d0dd9f81cd32809dc6ec8725eede3281a",
+    "basis_snapshot": "gravity/outputs/source-snapshots/insert-r04",
+    "changed": [
+      "Five narrow worn bank polygons are replaced by the existing continuous-alpha native ribbon along the same source-observed banks. This removes closed strip caps/inset construction without adding a full halo, texture, or renderer.",
+      "Near forearm and side-on hand contours are reauthored at8130 and8143, with additional8137/8139 projected keys. The wrist occludes the late hand. First8118 arm contour, measured reflection, feet and pressure-lip geometry are retained.",
+      "A single x deformation about the source connectionx430 applies to the near arm, hand, planes and reflections together. Its scalar trajectory fits the measured hand outer edge; it prevents a shifted hand separating from its wrist.",
+      "The blue underside opening and its warm U are separately authored. The reflection starts8133 as observed; the broad prior outer-forearm reflection is not carried into the late frames.",
+      "Observed cropped warm ridge/caps, front shadow and branched chest creases are added. Visible ridge endpoints follow measured exposure; the earlier mistaken occluder name is corrected to front/chest, distinct from the separate round head.",
+      "Long chest folds start8126, paired branches start8128, and the separate outer forearm crease starts8142. The earlier arm bulge8120–8123, left/right diagram flips8137/8139 and ring envelope are preserved.",
+      "Left bone uses observed pre/post-flip contour keys and a measured local cap-edge trajectory, replacing an insufficient similarity transform. Circles and right bone controls are unchanged."
+    ],
+    "measured_source_events": [
+      {
+        "frame": 8126,
+        "event": "First visible long front/chest fold",
+        "evidence": "gravity/private_reference/qa/insert_motion/QA_ONLY_SOURCE_CHEST_ONSET.png",
+        "negative_prior_frame": "gravity/private_reference/qa/insert_motion/QA_ONLY_SOURCE_CHEST_F008125.png"
+      },
+      {
+        "frame": 8128,
+        "event": "Paired/branched long chest folds clearly visible",
+        "evidence": "gravity/private_reference/qa/insert_motion/QA_ONLY_SOURCE_CHEST_ONSET.png"
+      },
+      {
+        "frame": 8133,
+        "event": "Warm underarm U appears; absent8130–8132",
+        "measurement": "Cached source ROIx220..275,y55..115: count R-B>40 withR>100,G>90 is0 at8129–8132,311 at8133,562 at8134. This is supporting detection, not an image-quality score."
+      },
+      {
+        "frame": 8142,
+        "event": "Separate outer forearm crease appears; absent8140/8141",
+        "evidence": "gravity/private_reference/qa/insert_motion/QA_ONLY_SOURCE_ARM_CREASE_ONSET.png"
+      }
+    ],
+    "scalar_track_measurements": {
+      "left_cap": "gravity/private_reference/qa/insert_motion/MEASURED_LEFT_CAP_EDGES.json",
+      "hand_outer_edge": "gravity/private_reference/qa/insert_motion/MEASURED_HAND_OUTER_EDGE.json",
+      "coordinate_system": "960x540 normalized design units measured from decoded1920x1080 FFV1, without enlarging960 source previews.",
+      "uncertainty": "Approx0.5–1.5px edge threshold/anti-alias uncertainty; hand-component correspondence visually confirmed at inspected risk keys, provisionally inferred at intermediate frames. Production retains only scalar contour anchors."
+    },
+    "independent_source_geometry_note": "gravity/qa/insert_lobed_source_observations.json",
+    "verification": {
+      "python_compile": "PASS",
+      "blender": "4.3.2",
+      "type": "Native geometry/finalize only; no render operator invoked by this agent.",
+      "results": [
+        {
+          "frame": 8118,
+          "stats": {
+            "objects": 168,
+            "triangles": 26252,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8122,
+          "stats": {
+            "objects": 160,
+            "triangles": 25385,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8126,
+          "stats": {
+            "objects": 174,
+            "triangles": 26836,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8130,
+          "stats": {
+            "objects": 178,
+            "triangles": 27229,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8133,
+          "stats": {
+            "objects": 184,
+            "triangles": 27332,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8137,
+          "stats": {
+            "objects": 183,
+            "triangles": 27552,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8139,
+          "stats": {
+            "objects": 183,
+            "triangles": 27672,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        },
+        {
+          "frame": 8143,
+          "stats": {
+            "objects": 180,
+            "triangles": 27907,
+            "opacity_groups": 0,
+            "render_layers": 0
+          },
+          "image_inputs": []
+        }
+      ],
+      "metadata_only_edit_after_build": "Module docstring, pose_keys metadata and quality_status changed after geometry check; no geometry code changed after that check."
+    },
+    "remaining_limits": [
+      "No actual R05 native frame or motion has been viewed. Geometry success and zero image inputs do not prove fidelity.",
+      "R04 bank artifacts support changing method; narrow-inset self-intersection remains a diagnosis inference, not a proved mesh defect. R05 ribbons still need a same-frame visual check for width/brightness.",
+      "Intermediate key deformation and the x fit about430 are projected approximations. Source edge detection is not a recovered 3D rig and cannot validate motion by itself.",
+      "Warm ridge fragments are directly observed at8118/8122/8130/8137/8139/8143; the sampled intervals and partly covered contour remain interpolated. No hidden anatomy is asserted.",
+      "Bicep shadow transfer, late palm shading, native calf/foot material, basin surface variation and upper-crop fill ordering require actual R05 inspection. Existing smooth-surface differences are not declared resolved.",
+      "First8118 plus risk8122/8130/8137/8139/8143 should be visually compared before any26-frame batch. The newly explicit onsets8126/8133/8142 require actual sequence review afterward."
+    ],
+    "visual_status": "AWAITING_ROOT_NATIVE_R05_RENDER; NO_G1_OR_G2_PASS"
+  }
 }

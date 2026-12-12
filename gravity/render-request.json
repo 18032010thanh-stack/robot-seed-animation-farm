@@ -1,10 +1,17 @@
 {
-  "request": "G_RISE_WIDE_A_R07_MOTION_QA_8058_8117",
+  "request": "G_RISE_WIDE_A_R08_MOTION_QA_8058_8117",
   "authorized": true,
   "scope": "Complete actual sourcecut8058\u20138117,60frames at30fps,1920x1080",
-  "purpose": "Contiguous pose, facial transition and progressive chalk motion comparison after same-frame anatomy repairs; not final or a demo",
-  "visual_status": "KEYFRAME_REVIEW_DONE_MOTION_NOT_YET_REVIEWED",
+  "purpose": "Verify repaired coupledhead/shoulder/hem impacts, independentfist response, progressivechalk and pressurestreak timing afterR07FAIL; same actualtimeline, no demo",
+  "visual_status": "FIVE_ACTUAL_RISKFRAMES_REVIEWED_STATIC_RESIDUALS_OPEN_NOT_FINAL",
+  "risk_qa": "qa/cloth_r08_gate.json",
+  "native_cache_qa": "qa/cache_room_c_r08.json",
+  "known_static_residuals": [
+    "nearhand shape/finger controls",
+    "far sleeve shadow edge/tip",
+    "discrete roomwear and floor/basin appearance"
+  ],
   "reuse_run_ids": [],
-  "prior_native_run_verified": 49006447824,
-  "assembly_dependency_fix": "Installffmpeg oncleanassemblerunner; previousnativePNGretained"
+  "prior_native_run_verified": 49011259577,
+  "guard": "No known approved final frames are being replaced. This is a new necessary motion check of changedbody/FX; static graphic residuals are explicitly not cleared."
 }

@@ -2,7 +2,7 @@
 
 ensure_room_cache(cfg, callback) calls callback() on a cache miss. The callback
 must return the background-only scene (or scene,stats) at frame8098 with the
-original 960-unit camera and607 room meshes. A miss may replace Blender's
+original 960-unit camera and the pinned room mesh count. A miss may replace Blender's
 current scene; build the foreground scene after this call.
 
 configure_cached_room(scene, metadata, (cx,cy,width,roll,tilt)) projects only
@@ -28,6 +28,10 @@ CACHE_ROOT=ROOT/'outputs'/'native-room-cache'
 DEPENDENCIES=('room_native.py','native_canvas.py','render_config.json',
               'native_room_cache.py','build_scene.py','legacy_contours/tools2.py')
 SCHEMA='native-room-cache-v1'
+# Current Room C native background, independently counted at the actual
+# canonical source frame. See qa/room_c_background_geometry.json. Preserve
+# the strict count/order gate when the authored producer gains detail.
+EXPECTED_ROOM_MESH_COUNT=1133
 TRANSITION_ORIGIN='0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d'
 TRANSITION_PROOF=ROOT/'qa'/'native_room_cache_transition.json'
 ORIGIN_HELPER=ROOT/'qa'/'repro_native_cache'/'origin_helper_0fc122.py'
@@ -70,7 +74,7 @@ def _producer_signatures(path):
     for n in tree.body:
         if isinstance(n,ast.Assign):
             for target in n.targets:
-                if isinstance(target,ast.Name) and target.id in {'ROOT','CACHE_ROOT','DEPENDENCIES','SCHEMA'}:
+                if isinstance(target,ast.Name) and target.id in {'ROOT','CACHE_ROOT','DEPENDENCIES','SCHEMA','EXPECTED_ROOM_MESH_COUNT'}:
                     nodes[target.id]=n
     body=functions['ensure_room_cache'].body
     start=next(i for i,n in enumerate(body) if isinstance(n,ast.Assign)
@@ -183,7 +187,7 @@ def _check_scene(s,cfg):
 
 
 def ensure_room_cache(cfg,build_background_callback):
-    """Return native cache metadata; render607 native room meshes only on miss."""
+    """Return native cache metadata; render the pinned native room only on miss."""
     if cfg.get('engine')!='CYCLES' or cfg.get('device')!='CPU' or (cfg.get('width'),cfg.get('height'))!=(1920,1080):
         raise ValueError('Unsupported native cache configuration')
     try:callback_source=inspect.getsource(build_background_callback)
@@ -208,10 +212,10 @@ def ensure_room_cache(cfg,build_background_callback):
     if not isinstance(s,bpy.types.Scene):raise TypeError('Room callback must return a Blender scene')
     _check_scene(s,cfg)
     meshes=[o for o in s.objects if o.type=='MESH']
-    if s.frame_current!=8098 or len(meshes)!=607 or any(o.hide_render for o in meshes):
-        raise ValueError('Room callback must contain exactly607 visible room meshes at8098')
-    if sorted(int(o.get('canvas_order',-1)) for o in meshes)!=list(range(1,608)):
-        raise ValueError('Room callback must preserve the verified native room order1–607')
+    if s.frame_current!=8098 or len(meshes)!=EXPECTED_ROOM_MESH_COUNT or any(o.hide_render for o in meshes):
+        raise ValueError(f'Room callback must contain exactly{EXPECTED_ROOM_MESH_COUNT} visible room meshes at8098')
+    if sorted(int(o.get('canvas_order',-1)) for o in meshes)!=list(range(1,EXPECTED_ROOM_MESH_COUNT+1)):
+        raise ValueError(f'Room callback must preserve native room order1–{EXPECTED_ROOM_MESH_COUNT}')
     if s.use_nodes or any(i.source in {'FILE','MOVIE','SEQUENCE'} for i in bpy.data.images):
         raise RuntimeError('Room cache source must have no compositor or image-backed inputs')
     if _dependencies()!=provenance['files']:
@@ -235,7 +239,7 @@ def ensure_room_cache(cfg,build_background_callback):
         data={'schema':SCHEMA,'cache_identity':identity,'cache_path':str(path.resolve()),
               'cache_sha256':_sha(path),'provenance':provenance,'native_only':True,
               'external_reference_inputs':[],'dimensions':[3840,2160],
-              'pixels_per_design_unit':2,'room_mesh_objects':607,
+              'pixels_per_design_unit':2,'room_mesh_objects':len(meshes),
               'cache_render_seconds':elapsed,'created_from_frame':8098,
               'validation_status':'CAMERA_EQUIVALENCE_REQUIRES_ARTIFACT_QA'}
         staging=manifest.with_suffix('.partial.json')

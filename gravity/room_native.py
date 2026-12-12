@@ -195,6 +195,7 @@ def _wall_illumination_field(p):
     if not hasattr(p,'_materials'):
         return
     import bpy
+    from native_canvas import _inverse, _affine_point
     name='GravityWallIlluminationR08C'
     group=bpy.data.node_groups.get(name)
     if group is None:
@@ -202,9 +203,9 @@ def _wall_illumination_field(p):
         group.interface.new_socket(name='Factor',in_out='OUTPUT',socket_type='NodeSocketColor')
         nodes=group.nodes;links=group.links
         output=nodes.new('NodeGroupOutput')
-        geometry=nodes.new('ShaderNodeNewGeometry')
+        coordinates=nodes.new('ShaderNodeUVMap');coordinates.uv_map='RoomDesignUV'
         separate=nodes.new('ShaderNodeSeparateXYZ')
-        links.new(geometry.outputs['Position'],separate.inputs[0])
+        links.new(coordinates.outputs['UV'],separate.inputs[0])
         def math(op,a,b=None):
             n=nodes.new('ShaderNodeMath');n.operation=op
             for index,value in enumerate((a,b)):
@@ -212,7 +213,7 @@ def _wall_illumination_field(p):
                 if isinstance(value,(int,float)):n.inputs[index].default_value=value
                 else:links.new(value,n.inputs[index])
             return n.outputs[0]
-        x=separate.outputs['X'];y=math('MULTIPLY',separate.outputs['Y'],-1)
+        x=separate.outputs['X'];y=separate.outputs['Y']
         u=math('DIVIDE',math('SUBTRACT',x,480),250)
         v=math('DIVIDE',math('SUBTRACT',y,145),145)
         u=math('MAXIMUM',-1.1,math('MINIMUM',1.8,u))
@@ -247,9 +248,16 @@ def _wall_illumination_field(p):
         corner_mix=nodes.new('ShaderNodeMixRGB');corner_mix.blend_type='MIX'
         links.new(active,corner_mix.inputs[0]);corner_mix.inputs[1].default_value=(1,1,1,1)
         links.new(side_mix.outputs[0],corner_mix.inputs[2]);links.new(corner_mix.outputs[0],output.inputs['Factor'])
-    copies={}
+    copies={};inverse_canvas=_inverse(p.c.matrix)
     for obj in list(p.collection.all_objects):
         if obj.type!='MESH' or obj.get('canvas_order',0)<=1:continue
+        # All layers, including locally transformed glow ellipses, share the
+        # room's authored coordinates. This keeps illumination attached to
+        # the room during the actual8058–8117 camera movement and overscan.
+        design_uv=obj.data.uv_layers.new(name='RoomDesignUV')
+        for loop in obj.data.loops:
+            vertex=obj.data.vertices[loop.vertex_index].co
+            design_uv.data[loop.index].uv=_affine_point(inverse_canvas,(vertex.x,-vertex.y))
         old=obj.data.materials[0]
         if old.name not in copies:
             new=old.copy();new.name=old.name+'_wall_lit'

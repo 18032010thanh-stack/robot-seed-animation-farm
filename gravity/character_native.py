@@ -232,15 +232,19 @@ def draw_character(p,frame,controls):
           (424,347,423,343,423,338),'Z'],'676274',INK,1.9)
     line([420,339,(420,344,422,347,425,349)],'cbb38e',1.5)
 
-    # Rear/right trouser leg. The inner knee is an occluded boundary, not an
-    # outlined self-crossing tube. This fixes the R01 black triangular spur.
-    path([488,305,(504,296,522,289,539,291),(544,293,544,297,540,304),
-          (531,320,522,335,512,345),(509,347,506,345,503,343),
-          (494,336,490,332,486,329),(489,318,492,313,488,305),'Z'],
-         p.grad((517,294,505,345),['3d3b4b','34323f','23232f']),INK,2.5)
-    path([529,302,(521,318,513,329,503,339),(510,346),(519,335,532,314,539,299)],
-         '474451',None)
-    line([508,341,(515,333)],'171822',1.2)
+    # Source-visible far trouser cuff: its outer edge turns downward earlier
+    # and its lower opening is left of the old long, pointed wedge. Keep the
+    # upper knee anchor and planted foot; only the observed cloth changes.
+    path([488,305,(504,296,522,289,539,291),(541,292,541,294,538,298),
+          (528,314,515,333,506,344),(503,347,500,348,498,345),
+          (491,339,485,334,481,330),(485,322,491,313,488,305),'Z'],
+         p.grad((503,305,511,345),['434252','3b3b49','292a39']),INK,2.5)
+    # A low-contrast lit plane replaces the old hard diagonal slab and the
+    # long interior cuff stroke that is not evident in the source frames.
+    path([530,301,(522,314,514,327,501,339),(502,342,504,344,505,344),
+          (516,329,528,312,536,298),'Z'],
+         p.grad((521,311,505,340),[(0,'655c6810'),(.5,'6b626b50'),
+                                      (1,'8d7a7a35')]),None)
 
     # Near/left trouser leg with cloth taper, cuff stitching and the very thin
     # gold light on its inner contact edge.
@@ -296,12 +300,36 @@ def draw_character(p,frame,controls):
           (491,305,497,309,505,306),(519,304,532,296,538,287)],INK,2.1,True,
          early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
           (490,277,498,281,506,277),(514,275,522,272,526,267)])
-    # These are the two short source surface creases, not an invented muscle
-    # test. The right crease passes under the descending head in the late pose.
-    line([500,277,(500,281,500,285,501,287)],'3e4259',1.3,True,
-         early=[491,258,(496,259,502,262,504,264)])
-    line([520,270,(523,269,527,268,531,267)],'444458',1.2,True,
-         early=[512,264,(517,261,521,258,525,257)])
+    # Two short folds remain visible in the relaxed front. The extra long
+    # strain branches appear in the exact source at8070, persist through8115,
+    # and disappear at8116. This changes surface marks, not the body motion.
+    strained=8070<=frame<=8115
+    fold_color='2c3048' if strained else '3b3d53'
+    fold_left=[496,289,(500,289.7,504,292,508,293.5)]
+    fold_left_early=[491.8,260.5,(497,261.2,502,264.5,506.4,266.0)]
+    fold_right=[519,293,(523,290,527,286,531,284)]
+    fold_right_early=[513.5,266,(518,263,523,258,528,255.5)]
+    line(fold_left,'30364d30',3.5,True,early=fold_left_early)
+    line(fold_left,fold_color,1.5,True,early=fold_left_early)
+    line(fold_right,'30364d30',3.5,True,early=fold_right_early)
+    line(fold_right,fold_color,1.5,True,early=fold_right_early)
+    if strained:
+        # Early targets are interpolation controls for the observed8070+
+        # branch, not a claim of a visible crease in the hidden8058 state.
+        long_fold=[509.5,273.5,(509.5,280,506.7,288.5,508,293.5)]
+        long_early=[503.916,239.271,(504.031,244.494,500.284,257.228,506.4,266.0)]
+        line(long_fold,grad((509.5,273.5,508,293.5),
+             [(0,'242a4000'),(.18,'242a4050'),(.8,'242a4068'),
+              (1,'30364c38')],early=(503.916,239.271,506.4,266.0)),
+             4.5,True,early=long_early)
+        line(long_fold,grad((509.5,273.5,508,293.5),
+             [(0,'25283f00'),(.15,'25283fa0'),(.45,'20253df0'),
+              (.8,'242a42ee'),(1,'30364cb0')],
+             early=(503.916,239.271,506.4,266.0)),1.85,True,early=long_early)
+        right_branch=[528,279,(527,284,524,290,519,293)]
+        right_early=[519.697,251.469,(518.647,257.613,515.417,262.621,513.5,266.0)]
+        line(right_branch,'252b4140',4.0,True,early=right_early)
+        line(right_branch,'2e324ac9',1.5,True,early=right_early)
     # The warm rim turns from below the head into the shoulder. Its source
     # path is an inward turn, not a straight segment closing a neck capsule.
     line([542,268,(540,272,540,275,544,275),(545,275,546,274,547,273)],
@@ -337,30 +365,39 @@ def draw_character(p,frame,controls):
     line([541,269,(543,269,546,269,548,269)],'d8bd94',2.0,True,
          early=[529,265,(528,269,533,270,538,269)])
 
-    # The inner edge changes direction at the fold. Fill the native closed
-    # mesh, but stroke only the source-visible outer/lower edge; a complete
-    # capsule stroke invents a border through the neck/shoulder contact.
-    far_outline=[547,273,(553,272,557,276,562,279),(571,285,580,294,586,301),
-          (590,305,590,310,585,313),(576,314,563,308,554,303),
-          (548,300,546,294,545,290)]
-    far_early=[535,250,(539,245,547,243,556,247),(567,252,580,262,590,269),
-          (597,275,599,283,592,287),(583,291,568,289,555,285),
-          (547,283,541,279,540,273)]
-    path(far_outline+[(548,290,547,285,546,281),(545,278,546,275,547,273),'Z'],
-         grad((546,282,582,297),['817f91','b6acb6','c0b0b9'],early=(539,264,580,266)),None,warp=True,
+    # The far sleeve has a rounded lit upper plane and a bent lower fold.
+    # Retain its shared shoulder start and the established overlap surfaces;
+    # only the source-visible outer/lower contour is stroked.
+    far_outline=[547,273,(549,268.0,556,268.5,562,275.5),
+          (571,282,580,291,585,298),(589,302,589,307,584,310.5),
+          (575,311.5,562,305.5,553,300),(548,297,544,292,542,288.5)]
+    far_early=[535,250,(539,245,547,243,556,247),
+          (566,252,578,261.7,587.8,270),(594.1,275,596.4,283.6,590.2,287.8),
+          (581.1,291,565.9,288.8,553.8,284.6),(546.9,282,541.1,278.8,540,273)]
+    path(far_outline+[(544,288.5,547,285,546,281),(545,278,546,275,547,273),'Z'],
+         grad((546,282,582,297),['7b798d','c9bec4','b8a7af'],early=(539,264,580,266)),None,warp=True,
          early=far_early+[(541,270,540,269,538,267),(540,262,536,256,535,250),'Z'])
-    path([546,282,(553,282,565,286,577,293),(583,297,588,302,587,307),
-          (588,312,579,311,569,307),(557,303,550,297,546,290)],
-         grad((546,286,585,305),['817d90','9c93a4','b4a9b5'],early=(539,270,590,282)),None,warp=True,
-         early=[539,267,(548,268,562,263,577,265),(586,271,593,277,592,281),
-          (589,288,577,289,565,286),(551,284,544,280,541,274)])
-    line(far_outline,INK,2.4,True,early=far_early)
-    line([551,273,(556,274,562,279,568,284),(581,298)],'f0d0a0',2.6,True,
-         early=[538,248,(546,244,556,247,563,252),(584,268)])
-    line([547,278,(553,280,561,282,569,285)],'302b3d',1.7,True,
-         early=[539,266,(552,264,566,263,576,265)])
-    line([551,291,(557,297,568,302,580,303)],'746f83',1.4,True,
-         early=[553,278,(561,282,575,282,582,278)])
+    # Local soft shadow preserves the bright upper plane; the former opaque
+    # second fill flattened it across almost the entire sleeve.
+    path([546.5,283,(552,287,564,292,574,298),(579,301,584,301,586,302),
+          (587,306,583,309,577,310),(565,307,552,302,545,293),'Z'],
+         grad((547,287,581,307),[(0,'625f7630'),(.5,'6b6279a0'),(1,'71637bb8')],
+              early=(546,275,583,285)),None,warp=True,
+         early=[541,271,(550,276,562,281,578,277),(586,277,592,279,594,281),
+          (593,286,585,289,579,289),(563,287,548,282,542,276),'Z'])
+    line(far_outline,INK,2.6,True,early=far_early)
+    sleeve_rim=[550,270,(556,270.5,562,274,568,280),(574,286,579,290,583,296)]
+    sleeve_rim_early=[539,247,(546,244.5,555,247,562,251.5),
+                      (574,258,584,267,590,274)]
+    line(sleeve_rim,'e2c8ab42',4.1,True,early=sleeve_rim_early)
+    line(sleeve_rim,'f1d8b2',2.35,True,early=sleeve_rim_early)
+    line([544,275,(551,276,560,279,568,281)],'211d31',1.95,True,
+         early=[539,266,(550,264,565,262,576,264.5)])
+    bent_fold=[550,290,(556,294,563,297,570,299),(565,297,562,294,560,291)]
+    bent_fold_early=[550,277,(557,280.5,566,282,578,278),
+                    (573,275,568,271,564,268)]
+    line(bent_fold,'675b753e',3.8,True,early=bent_fold_early)
+    line(bent_fold,'746879',1.45,True,early=bent_fold_early)
 
     # Loaded near hand / forearm, with explicit knuckle and finger lines.
     warp_group='left'
@@ -398,8 +435,17 @@ def draw_character(p,frame,controls):
          early=[439,232,(448,231,451,230,458,228),(464,228,467,234,471,233),
           (471,238,472,245,465,249),(459,252,452,254,448,254),
           (450,246,447,237,439,232),'Z'])
-    line([443,257,(449,258,452,254,457,255),(469,257)],'f2d3a1',2.5,True,
-         early=[442,232.5,(448,231.5,452,229,458,228.5),(469,233)])
+    # Keep the cuff silhouette/arm seam, but inset the warm ridge. In the
+    # source it follows a dark rolled edge; it does not paint over that edge.
+    cuff_rim=[443,263,(448,261,454,260,460,259),(465,256.5,467,260,472,260.5)]
+    cuff_rim_early=[442,233.2,(448,231.8,452,230.6,456,230.5),
+                    (461,229.8,464,234,469,235.2)]
+    cuff_shadow=_deform(cuff_rim,lambda x,y:(x,y+2.35))
+    cuff_shadow_early=_deform(cuff_rim_early,lambda x,y:(x,y+2.35))
+    line(cuff_shadow,'34273736',5.0,True,early=cuff_shadow_early)
+    line(cuff_shadow,'352b3b74',2.8,True,early=cuff_shadow_early)
+    line(cuff_rim,'d9b99145',4.2,True,early=cuff_rim_early)
+    line(cuff_rim,'f0d6b5',2.1,True,early=cuff_rim_early)
     line([442,259,(447,266,447,277,445,280)],'3f3a4d',1.5,True,
          early=[441,234,(448,238,450,248,447,253)])
 

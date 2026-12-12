@@ -1,0 +1,129 @@
+{
+  "status": "READ_ONLY_PRIORITIZED_REVIEW_NO_HAND_CODE_CHANGE",
+  "source_frames": [
+    8058,
+    8077,
+    8098
+  ],
+  "private_evidence": "private_reference/body_qa/hand_r08/SOURCE_NATIVE_HAND_8058_8077_8098.png",
+  "native_baseline": [
+    "outputs/local-r08-contact/frame_008058.png",
+    "outputs/local-r08-coupled/frame_008077.png",
+    "outputs/local-r08-contact/frame_008098.png"
+  ],
+  "version_scope": "Hand/forearm paths are byte-identical through the integrated cloth065c candidate. These existing actual frames therefore show the unchanged hand; the new cloth batch has not been visually cleared here.",
+  "coordinates": "960x540 screen/design; manual observations have approximately1.5-2px uncertainty. Regions below are evidence for a later repair, not a complete anatomical landmark set.",
+  "priorities": [
+    {
+      "priority": 1,
+      "issue": "Lower hand/wrist silhouette and large rounded interior return",
+      "observed": "Source8058/8077 has an angular lower hand/wrist block. Native has a large rounded lower lobe/return, giving the hand a different projected shape.",
+      "regions": {
+        "8058_source_lower_block": [
+          [
+            389,
+            287
+          ],
+          [
+            396,
+            290
+          ],
+          [
+            405,
+            283
+          ]
+        ],
+        "8077_source_lower_block": [
+          [
+            392,
+            279
+          ],
+          [
+            391,
+            284
+          ],
+          [
+            395,
+            286
+          ],
+          [
+            405,
+            280
+          ]
+        ],
+        "8077_native_rounded_region": [
+          394,
+          275,
+          405,
+          283
+        ]
+      },
+      "limit": "Source8098 lower/right area is partly covered by chalk; no unseen thumb anatomy should be inferred."
+    },
+    {
+      "priority": 1,
+      "issue": "Finger-mark length, turn positions and early-pose alignment",
+      "observed": "The source has shorter folded bands/chevrons. Native finger marks extend as longer smooth loops, especially8058, and do not fit the same early outer contour convincingly.",
+      "code_cause": "Outer near-hand/forearm contour has an authored early target. The four internal finger/return line calls have warp=True but no early target, so they receive only the generic affine left-arm mapping.",
+      "regions": {
+        "8058_source_finger_marks": [
+          384,
+          273,
+          396,
+          284
+        ],
+        "8058_native_long_marks": [
+          385,
+          269,
+          401,
+          286
+        ],
+        "8077_source_fold_marks": [
+          386,
+          264,
+          401,
+          281
+        ]
+      },
+      "reason": "A pose-specific outer contour and differently deformed internal marks can remain numerically connected while describing incompatible visible hand surfaces."
+    },
+    {
+      "priority": 2,
+      "issue": "Knuckle crest shape and warm ridge placement",
+      "observed": "Source8058 shows a short, relatively flat dark upper shelf aroundx388..400,y265 with pale light lower inside it aroundy268..269. Native uses a rounded arch and places the golden ridge directly on its outer edge.",
+      "regions": {
+        "8058_source_dark_shelf": [
+          388,
+          265,
+          400,
+          267
+        ],
+        "8058_source_pale_inset": [
+          390,
+          268,
+          399,
+          269
+        ],
+        "8058_native_gold_arch": [
+          387,
+          264,
+          399,
+          269
+        ]
+      },
+      "limit": "Do not correct this by shifting the entire hand control; preserve its measured action/contact trajectory."
+    },
+    {
+      "priority": 2,
+      "issue": "Local tonal planes",
+      "observed": "Source finger planes have localized light/shadow and dark separation. Native broad pale fill plus uniformly thin dark loops looks flatter and more schematic.",
+      "proposed_method": "Use only source-supported small native tonal planes/soft edge strips after contour alignment; texture noise would not fix the shape."
+    }
+  ],
+  "proposed_next_scope_if_assigned": "One coherent local hand-surface correction: observed outer lower block, internal mark paths and inset warm ridge for8058/8077/8098. Retain hand control positions, coupled-load timing, forearm bend and all other body geometry. Validate actual same-frame output and then the complete existing60-frame motion interval.",
+  "limits": [
+    "No hand source edits or renders performed.",
+    "No hidden anatomy asserted; several overlapping boundaries and8098chalk occlusion remain uncertain.",
+    "This review does not approve the hand, cloth batch, scene or full video."
+  ]
+}

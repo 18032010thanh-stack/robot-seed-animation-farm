@@ -1,0 +1,223 @@
+{
+  "status": "FROZEN_PROPOSAL_NOT_RENDERED_NO_VISUAL_PASS",
+  "baseline_character_sha256": "e212eac20279eb667dbde9c381dbee323c596f02b390ca4842c58e378d0a7f95",
+  "candidate_path": "qa/reproposals/character_r08_cloth.py",
+  "candidate_sha256": "065c8b3e00280e271c43cf36b280d32dff8c91a0d651f2418ea25e9f4335a55b",
+  "actual_baseline_images": [
+    "outputs/compare-r08-foot/GRAVITY_R08_FOOT_REPAIR.png",
+    "outputs/compare-r08-coupled/R08_CURRENT_F008077_CROP.png",
+    "outputs/compare-r08-coupled/R08_CURRENT_F008087_CROP.png"
+  ],
+  "source_keyframes_inspected": [
+    8058,
+    8077,
+    8087,
+    8098,
+    8117
+  ],
+  "additional_exact_source_frames_for_fold_visibility": [
+    8062,
+    8066,
+    8067,
+    8068,
+    8069,
+    8070,
+    8074,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116
+  ],
+  "private_evidence_root": "private_reference/body_qa/cloth_r08",
+  "coordinate_system": "Screen/design coordinates at960x540 unless called world. Frame8098 is screen=world. Existing camera/warps remain unchanged.",
+  "observed_causes": [
+    "Near cuff warm stroke paints over the dark silhouette instead of sitting inside the rolled edge. At8098,x455 source is dark aty255..257 then warm aty259..260; native is gold aty254..255.",
+    "Far sleeve has a bright upper plane and darker bent lower fold. Existing opaque second fill flattens most of the surface; long parallel crease lines read as a smooth lozenge.",
+    "The long front crease is a real source visibility event: absent through8069, appears8070, visible through8115, absent8116..8117. Short base folds remain.",
+    "Far trouser cuff is too long/right and has a hard diagonal material slab. The source visible lower contour turns down earlier and closes farther left."
+  ],
+  "measurements": {
+    "source8098_trouser_outer_dark_x_ranges": {
+      "312": [
+        526,
+        529
+      ],
+      "324": [
+        518,
+        521
+      ],
+      "330": [
+        514,
+        517
+      ],
+      "340": [
+        507,
+        510.5
+      ],
+      "346": [
+        497.5,
+        506
+      ]
+    },
+    "native8098_trouser_outer_dark_x_ranges": {
+      "312": [
+        534,
+        536
+      ],
+      "324": [
+        526.5,
+        528.5
+      ],
+      "330": [
+        522.5,
+        524.5
+      ],
+      "340": [
+        515,
+        517
+      ],
+      "346": [
+        507,
+        511
+      ]
+    },
+    "source8098_cuff_left_turn": [
+      481,
+      330
+    ],
+    "source8098_cuff_lower_tip_approx": [
+      503.5,
+      346
+    ],
+    "far_sleeve_bright_component_bounds_source_native": {
+      "8058": [
+        [
+          534,
+          244.5,
+          593.5,
+          288.5
+        ],
+        [
+          534,
+          244.5,
+          595,
+          287.5
+        ]
+      ],
+      "8077": [
+        [
+          540,
+          256,
+          590.5,
+          299
+        ],
+        [
+          534,
+          256.5,
+          592,
+          300
+        ]
+      ],
+      "8087": [
+        [
+          542,
+          265,
+          588,
+          306
+        ],
+        [
+          543,
+          266.5,
+          589.5,
+          306.5
+        ]
+      ],
+      "8098": [
+        [
+          543.5,
+          270,
+          587.5,
+          309.5
+        ],
+        [
+          545.5,
+          272.5,
+          587.5,
+          311.5
+        ]
+      ],
+      "8117": [
+        [
+          546,
+          277,
+          591.5,
+          316.5
+        ],
+        [
+          549,
+          278,
+          592.5,
+          317.5
+        ]
+      ]
+    },
+    "component_limit": "Brightness-connected region bounds are diagnostics, not silhouette truth. Some proximal components meet other surfaces. They constrain large tail corrections; full images remain the basis.",
+    "source8077_front_long_crease": {
+      "top": [
+        507,
+        256
+      ],
+      "lower_bend": [
+        505,
+        273
+      ],
+      "bottom": [
+        507,
+        280
+      ]
+    },
+    "source8098_front_stem_visible_x": [
+      509,
+      510
+    ],
+    "manual_coordinate_uncertainty_design_px": 1.5
+  },
+  "changes": [
+    "Far trouser retains upper anchor(539,291), but visible outer/cuff contour follows source lower landmarks. Replaced hard solid diagonal slab by a low-contrast gradient plane and removed the unsupported long interior cuff stroke.",
+    "Far sleeve retains shared start(547,273), early shared start(535,250), and existing neck/shoulder overlap surfaces. Slightly rounder observed outer shape, brighter upper gradient, localized translucent lower shadow and bent fold replace the flat fill/parallel crease appearance.",
+    "Two short front folds strengthened/localized. Added only the source-observed strain branches for8070..8115; they use existing junction warp and coupled load deformation.",
+    "Near cuff silhouette and seam remain exactly unchanged. Warm ridge is inset with a narrow soft rolled shadow; near-hand and forearm geometry/material paths remain byte-identical."
+  ],
+  "preserved": [
+    "All camera/layout/deformation helpers and coupled load table are byte-identical.",
+    "Repaired far foot and near foot are byte-identical; no contact movement.",
+    "Shared U-front fill/outline, neck warm turn and shoulder overlap surfaces are byte-identical.",
+    "Garment hem, near leg, near hand/forearm, head call, room, canvas helper, FX and bank are untouched."
+  ],
+  "geometry_validation": {
+    "syntax_compile": "passed",
+    "frames_checked": 60,
+    "all_coordinates_finite": true,
+    "new_closed_contour_self_crossings": 0,
+    "sampling_steps_per_cubic": 32,
+    "sleeve_shadow_max_distance_outside_fill_centerline": 0.29725,
+    "sleeve_outer_stroke_halfwidth": 1.3,
+    "trouser_plane_max_distance_outside_fill": 0,
+    "initial_issue_fixed": "Numeric check found a2.22unit proximal shadow spill. Its start was moved inside the sleeve; residual max0.30 lies beneath the outer stroke. No render was used for this geometric check."
+  },
+  "actual_foot8098_review": {
+    "source_renderer_sha256": "7b0f2ce7415fb6493adcfbd0f89232a545efce67354c0423ba93abe256537107",
+    "observed": "Dark left edge, short interior pale highlight and separate right warm return clearly improve the source match. No new gap or floating toe was visible in this actual frame.",
+    "limit": "Only8098 reviewed; adjacent cuff remained longer/sharper and motivates this proposal. Endpoints/full motion not cleared."
+  },
+  "risks_and_remaining": [
+    "No actual render of this cloth candidate yet. Source-matched8058/8077/8087/8098/8117 must inspect fill joins, rim placement, soft shading and cuff-foot overlap before any full-motion pass.",
+    "Near hand/forearm still visibly differs. This candidate only changes cuff light/shadow adjacent to it and does not claim to fix the hand.",
+    "Source strain-crease timing was directly observed. Exact subpixel branch shape behind chalk/head is partly occluded and is not asserted as recovered hidden anatomy.",
+    "Existing neck warm turn was deliberately preserved; its intermediate appearance may retain a separate local difference.",
+    "Original production renderer/lighting method remains unverified. Native gradients are an implementation choice reproducing observed tonal planes, not evidence of the original technology."
+  ]
+}
