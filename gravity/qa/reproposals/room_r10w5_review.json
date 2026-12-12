@@ -1,0 +1,108 @@
+{
+  "schema": "gravity-room-proposal/1",
+  "status": "FROZEN_ACTUAL8098_REVIEWED_LOCAL_GAIN_SEQUENCE_GATE_NEXT",
+  "candidate": "qa/reproposals/room_r10w5.py",
+  "sha256": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+  "base": "qa/reproposals/room_r10w4.py",
+  "base_sha256": "60f54c0e8162c6d8c419329a6d7f76a3ad90082abc6f3de65ef0844a3254f2ef",
+  "source_sha256": "1b81de56a1f4b6148ffd0cd833fdcb47a216e2820881d2021a465a5bbe8d0c5b",
+  "snapshot": "outputs/source-snapshots/room-r10w5",
+  "source_evidence": "qa/room_r10w4_actual_review.json",
+  "crosssection_evidence": "outputs/compare-r10-w4/SCUFF_PROFILE_DIAGNOSTIC.json",
+  "method": [
+    "Retain exact W4 ribbon geometry and gradient/pigment controls. Replace the product of two paint-loss masks with one bounded native UV modulation within those existing pieces. Geometry already supplies gaps.",
+    "Retain a flat opacity body across the inner60percent of nominal width; smoothstep only over the outer20percent per side instead of suppressing nearly the entire transverse section.",
+    "Use restrained pale upper-left and right-wall mask ranges, a somewhat stronger blue-wall range, and a separate dark-pigment range. This is not a uniform wall/opacity increase."
+  ],
+  "material_ranges": {
+    "dark": [
+      0.78,
+      1.04
+    ],
+    "pale_blue_lower": [
+      0.62,
+      0.88
+    ],
+    "pale_left": [
+      0.48,
+      0.72
+    ],
+    "pale_right": [
+      0.46,
+      0.7
+    ]
+  },
+  "calibration_limits": [
+    "Fixed coarse trace6 and27 actual source/W4 profiles show peak contrast is not uniformly low. The target is visible body/area without simply increasing every peak.",
+    "Other source trace paths have weak/no ridge or background contamination. Their measurements do not justify centroid fitting or generic brightness gains.",
+    "Numerical profile values are QA only; no pixel arrays or source-centroid data enter this module."
+  ],
+  "preservation": {
+    "status": "SOURCE_AND_GEOMETRY_PRESERVATION_NOT_VISUAL_PASS",
+    "base_sha256": "60f54c0e8162c6d8c419329a6d7f76a3ad90082abc6f3de65ef0844a3254f2ef",
+    "candidate_sha256": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+    "all_existing_function_source_equal_except": [
+      "_draw_observed_scuff_w4",
+      "_scuff_softness_w4"
+    ],
+    "unchanged_functions": [
+      "_poly",
+      "_batch_lines",
+      "_elliptic_band",
+      "_soft_field",
+      "_material_wear",
+      "_painted_surface",
+      "_broken_paint_opacity_r",
+      "_wall_loss_opacity_u",
+      "_wall_loss_edge_v",
+      "_scuff_ribbon_shapes_w4",
+      "_seam_profile_w4",
+      "_observed_wall_wear_w2",
+      "_seam_paint_loss",
+      "_vault_cool_field_q",
+      "_vault_paint_losses_q",
+      "_observed_wear_regions_u",
+      "_wall_illumination_field",
+      "_encode_linear_rgb",
+      "_floor_lighting",
+      "_observed_tallies_s",
+      "draw_room_sun_annotation",
+      "draw_room",
+      "_basin_floor_shadow",
+      "_bank_crest_point",
+      "_bank_point",
+      "_bank_profile",
+      "_basin_side_planes",
+      "_bank_front_pigment",
+      "_basin_rim",
+      "draw_contact_foreground"
+    ],
+    "new_function": "_scuff_body_opacity_w5",
+    "actual41_trace_emission_commands_equal": true,
+    "observed_wall_region_commands_equal": true,
+    "compared_path_commands": 114,
+    "original_gradient_stops_pigments_opacities_equal": true,
+    "W4_seam_profile_and_placement_byte_identical": true,
+    "draw_room_and_all_after_skirting_byte_identical": true,
+    "room_RNG_calls_unchanged": true,
+    "geometry_centroids_masks_or_images_imported": false
+  },
+  "actual_gate": {
+    "frame": 8098,
+    "rendered": true,
+    "engine": "CYCLES CPU",
+    "samples": 16,
+    "threads": 3,
+    "direct_native_zero_image_input": true,
+    "new_cache_built": false
+  },
+  "limits": [
+    "Actual render and comparison remain required.",
+    "W4 has192 small actual pixel differences belowy670 despite source preservation; W5 does not claim pixel identity before checking.",
+    "No global wall noise or new content, props, geometry or active edit."
+  ],
+  "actual_review": {
+    "path": "qa/room_r10w5_actual_review.json",
+    "sha256": "2710e96357da87c23c6707332e5a8b836fab3095186d5d86ba7bd74c086d7173"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "gravity-room-proposal/1",
+  "status": "FROZEN_ACTUAL8098_REVIEWED_SEAM_GAIN_SCUFF_FAIL",
+  "candidate": "qa/reproposals/room_r10w4.py",
+  "sha256": "60f54c0e8162c6d8c419329a6d7f76a3ad90082abc6f3de65ef0844a3254f2ef",
+  "base": "qa/reproposals/room_r10w3.py",
+  "base_sha256": "7410f569329f38b4ee78bbac830aee84763f70a5f398f78360aa09524b54e0b6",
+  "source_sha256": "2e16b043090fbfd666980cce7d176071b5bcdc430d6fca5acf39599fc206c3d0",
+  "snapshot": "outputs/source-snapshots/room-r10w4",
+  "changes": [
+    "Keep all W3 seam positions, side choices, half-widths, reaches, offsets and material groups; replace one repeated crest with five asymmetric broad-lobe native profiles in the same envelope. No added random draws.",
+    "Keep the41 source-directed W2 trace paths and pigments; emit tapered unequal ribbons with one-to-three broken pieces and native centreline opacity feather instead of uniform subpixel hairlines. The two existing local paint-opacity scales stay limited to the authored ribbons."
+  ],
+  "source_evidence": [
+    "outputs/compare-r10-w3/GRAVITY_SEAM_W3_F008098.png",
+    "outputs/compare-r10-w3/GRAVITY_WALL_LEFT_W3_F008098.png",
+    "outputs/compare-r10-w3/GRAVITY_WALL_RIGHT_W3_F008098.png"
+  ],
+  "observed": "Source seam paint has broader varied clumps; source panel abrasions have a visible transverse width and irregular breaks. W3 repeated pointed profiles and narrow even traces are visible in the actual same-frame comparison.",
+  "inferred_authored_method": "Profiles and ribbon intervals are authored coarse geometry, not original source technology or extracted source centroids.",
+  "preservation": {
+    "status": "GEOMETRY_AND_SOURCE_FILTER_NOT_VISUAL_PASS",
+    "base_sha256": "7410f569329f38b4ee78bbac830aee84763f70a5f398f78360aa09524b54e0b6",
+    "candidate_sha256": "60f54c0e8162c6d8c419329a6d7f76a3ad90082abc6f3de65ef0844a3254f2ef",
+    "unchanged_function_names": [
+      "_poly",
+      "_batch_lines",
+      "_elliptic_band",
+      "_soft_field",
+      "_material_wear",
+      "_painted_surface",
+      "_broken_paint_opacity_r",
+      "_wall_loss_opacity_u",
+      "_wall_loss_edge_v",
+      "_vault_cool_field_q",
+      "_vault_paint_losses_q",
+      "_observed_wear_regions_u",
+      "_wall_illumination_field",
+      "_encode_linear_rgb",
+      "_floor_lighting",
+      "_observed_tallies_s",
+      "draw_room_sun_annotation",
+      "draw_room",
+      "_basin_floor_shadow",
+      "_bank_crest_point",
+      "_bank_point",
+      "_bank_profile",
+      "_basin_side_planes",
+      "_bank_front_pigment",
+      "_basin_rim",
+      "draw_contact_foreground"
+    ],
+    "draw_room_byte_identical": true,
+    "all_after_skirting_byte_identical": true,
+    "losses_data_byte_semantically_equal": true,
+    "scuff_path_pigment_opacity_width_data_unchanged": true,
+    "scuff_trace_count": 41,
+    "native_ribbon_pieces": 82,
+    "full_ribbon_width_design_range": [
+      1.218193813587787,
+      2.1368010909235906
+    ],
+    "seam_group_count": 531,
+    "seam_colour_and_group_order_equal": true,
+    "seam_RNG_final_state_equal": true,
+    "original_seam_body_equal_after_replacing_only_local_profile_expression": true,
+    "all_new_polygons_finite_nondegenerate_no_proper_crossings": true,
+    "global_or_room_RNG_calls_added": 0,
+    "source_image_inputs": 0
+  },
+  "actual_gate": {
+    "frame": 8098,
+    "rendered": true,
+    "engine": "CYCLES CPU",
+    "samples": 16,
+    "threads": 3,
+    "direct_native_zero_image_input": true,
+    "new_cache_built": false
+  },
+  "limits": [
+    "Source/geometry proof alone is not visual approval.",
+    "Only actual8098 is authorized for this first gate; motion and camera endpoints are not approved.",
+    "V soft wall paint/sun, U10-row tally, T picture, props, existing room RNG and source below skirting remain byte-identical.",
+    "No source image/texture, pixel mesh, broad fractal or noise field is introduced."
+  ],
+  "actual_review": {
+    "path": "qa/room_r10w4_actual_review.json",
+    "sha256": "66f2946f14d358e71bd8296dc79a615d2a6e832eb4e27a27b5d886d2830089fd"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "gravity-room-actual-review/1",
+  "status": "LOCAL_SCUFF_BODY_GAIN_CANDIDATE_FOR_SEQUENCE_QA_RESIDUALS_OPEN",
+  "candidate": "qa/reproposals/room_r10w5.py",
+  "candidate_sha256": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+  "source_sha256": "1b81de56a1f4b6148ffd0cd833fdcb47a216e2820881d2021a465a5bbe8d0c5b",
+  "frame": 8098,
+  "zero_offset": true,
+  "engine": "CYCLES CPU",
+  "samples": 16,
+  "threads": 3,
+  "external_reference_images": 0,
+  "native_cached_background": false,
+  "actual": {
+    "png": "outputs/local-r10-w5/frame_008098.png",
+    "png_sha256": "9d420e1a0ee636c94c0581dc87e03b5932eb423d514ea3ac32cf9e63fad76bb9",
+    "receipt": "outputs/source-snapshots/room-r10w5/outputs/native-1b81de56a1f4b614/F008098.json",
+    "receipt_sha256": "7b0a5607fc692208b3e54a66edf749eacf856f3972c546e21cdc5b51cd6b8881",
+    "blend": "outputs/source-snapshots/room-r10w5/outputs/native-1b81de56a1f4b614/F008098.blend",
+    "blend_sha256": "9f5f9ae20431b7c66900b1d4ab2409bc33327eba09d0e099b6eee8402d8d4273",
+    "build_seconds": 21.13167180199889,
+    "render_seconds": 27.030355468999915,
+    "mesh_objects": 1427,
+    "triangles": 236769
+  },
+  "comparison": {
+    "manifest": "outputs/compare-r10-w5/MANIFEST.json",
+    "manifest_sha256": "47aff10b6f62682d07df0358c5fa5d45211fa5be4c65a5cb58832d7140718812",
+    "all_input_and_board_hashes_verified": true,
+    "all6_boards_viewed": true,
+    "boards": [
+      "outputs/compare-r10-w5/COMPARE_F008098.png",
+      "outputs/compare-r10-w5/GRAVITY_WALL_LEFT_W5_F008098.png",
+      "outputs/compare-r10-w5/GRAVITY_WALL_RIGHT_W5_F008098.png",
+      "outputs/compare-r10-w5/GRAVITY_SEAM_W5_F008098.png",
+      "outputs/compare-r10-w5/GRAVITY_SCUFF_LEFT_W5_F008098.png",
+      "outputs/compare-r10-w5/GRAVITY_SCUFF_RIGHT_W5_F008098.png"
+    ],
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "W5_SCUFF_BODY",
+      "status": "VISIBLE_MODEST_LOCAL_GAIN",
+      "observed": "Abrasions retain more transverse body than W4; dark pieces are less suppressed. Broken geometry/taper remains and the seam broad-lobe improvement remains. The image still does not reproduce the full source medium-wear distribution/softness.",
+      "fixed_profile_example": "Dark trace9 peak contrast rises1.75 to3.80, source4.39; its selected visible support increases from0 to0.75design units. This is a coarse trace diagnostic, not an isolated ground-truth stroke."
+    },
+    {
+      "id": "W5_PALE_BALANCE",
+      "status": "RESIDUAL_OPEN_NO_FURTHER_UNIFORM_BOOST",
+      "observed": "Some pale marks become locally too strong. Fixed trace27 peak rises6.65 to10.29 versus source6.87, though selected support rises0.875 to1.125design units, toward source1.375. Trace6 stays8.51 versus source5.89. These mixed results do not justify a further overall opacity increase.",
+      "limits": "Several coarse W2 source paths miss the actual source ridge or include background paint; no exact pixel/centroid fitting is inferred from these values."
+    },
+    {
+      "id": "W5_SEAM_AND_REGIONS",
+      "status": "PRESERVED_SOURCE_AND_THIS_ACTUAL_VIEW",
+      "observed": "All W4 geometry/emission commands remain equal, including531 seam groups and all41 scuff trace paths. The comparison shows no new large wall/prop/body layout change. W4 seam-shape gain is retained rather than redesigned."
+    },
+    {
+      "id": "W5_PIXEL_SCOPE",
+      "status": "BOUNDED_ACTUAL_DIFFERENCE",
+      "observed": "W4-to-W5 changes3650RGB pixels inside native bbox[468,97,1890,532], max17 channel levels; alpha unchanged. Every pixel belowy670 is identical to W4 at this exact frame.",
+      "inherited_caveat": "The192 small W3-to-W4 differences belowy670 remain inherited and unexplained. W5 equality to W4 does not erase that evidence or prove identity to W3."
+    }
+  ],
+  "diagnostics": {
+    "pixel_scope": "outputs/compare-r10-w5/PIXEL_SCOPE_DIAGNOSTIC.json",
+    "pixel_sha256": "206ed2cfcaf347bcdd0e26e926c3761b72c8cadbf8dc3ca2b945a56f8f78128f",
+    "values": {
+      "status": "W4_TO_W5_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8098,
+      "changed_rgb_pixels": 3650,
+      "bbox_native": [
+        468,
+        97,
+        1890,
+        532
+      ],
+      "alpha_changed_pixels": 0,
+      "max_rgb_channel_difference": 17,
+      "floor_below_y670": {
+        "changed_pixels": 0,
+        "max_rgb_change": 0,
+        "mean_rgb_absolute_difference": 0.0
+      },
+      "inputs": [
+        {
+          "path": "outputs/local-r10-w4/frame_008098.png",
+          "sha256": "287563cd7f80798b28ab901546a77bec943319804547d1cf2b1f19d0cd8c0d82"
+        },
+        {
+          "path": "outputs/local-r10-w5/frame_008098.png",
+          "sha256": "9d420e1a0ee636c94c0581dc87e03b5932eb423d514ea3ac32cf9e63fad76bb9"
+        }
+      ]
+    },
+    "scuff_profiles": "outputs/compare-r10-w5/SCUFF_PROFILE_DIAGNOSTIC.json",
+    "scuff_profiles_sha256": "5fa6dbf7e3a137db4144f6b877a533968c5d8630890fce59b30c803829aa1187",
+    "profile_limits": "Eight unchanged coarse paths, four fixed samples each, no alignment shift. Source/W4 profiles reused from prior QA. Background pigment and path mismatch can contaminate profiles. These are QA-only and not production inputs or visual-pass scores."
+  },
+  "preservation_proof": "qa/reproposals/room_r10w5_review.json",
+  "decision": {
+    "keep_W5_immutable": true,
+    "candidate_for_root_integration_and_sequence_gate": true,
+    "whole_room_or_final_pass": false,
+    "motion_or_camera_endpoint_pass": false,
+    "new_cache_baked_by_agent": false,
+    "more_midpoint_iterations_scheduled": false,
+    "next": "Root may integrate the frozen W5 room candidate and evaluate the actual camera/60frame sequence with remaining wear/peak-balance differences explicitly open. Do not repeat scalar changes at8098 or label this isolated frame as a finished room."
+  },
+  "limits": [
+    "One actual W5 frame only, not a full-scene or normal-speed approval.",
+    "No native cache was built by this task.",
+    "Source room gradients, sun, tally, picture, vault, props, room RNG and floor geometry remain W4; all non-room source dependencies remain the frozen W4 snapshot.",
+    "No source image, pixel mesh, external texture or centroid table enters rendering.",
+    "The source medium-wear distribution is still not exact; a method/placement review would be needed if sequence QA makes this a critical remaining defect."
+  ]
+}

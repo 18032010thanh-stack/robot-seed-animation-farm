@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_E_GEOMETRY_CHECKED_ACTUAL_PENDING",
+  "character_E_sha256": "8f4509dcff0735aa1f93434e7ddef2da0e0afd39602c469e80ae6f86ae3ab3d2",
+  "parent_B_sha256": "005e6087b1f32a46581ac901468178c300ecd46da925beee99ccebb9dfc7a809",
+  "contact_D_sha256": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+  "native_source_sha256": "553696d441cc88e65f4aa922537586c76325b22ac347da6fd799ca5a2f9f19c3",
+  "parent_actual_review": "qa/near_ankle_r10bd_actual_review.json",
+  "source_supports": "qa/reproposals/character_r10_ankle_e_numeric_supports.json",
+  "source_supports_sha256": "874dd635dd1e982b8ec5d83248897661e6668745902944738fbfd7928a06b836",
+  "geometry_proof": "qa/reproposals/character_r10_ankle_e_geometry.json",
+  "geometry_proof_sha256": "bfe078275ee8bdfbb8d8cbc9c363f3d64f8a50a8e00b3cb601e6ecd17e7a23b6",
+  "reproduce_candidate": "python gravity/qa/reproposals/build_character_r10_ankle_e.py",
+  "reproduce_scope_check": "python gravity/qa/reproposals/check_character_r10_ankle_e.py",
+  "changes": [
+    "Existing upper-right cuff support cubics y300..336.8 respond to the same hipdy hem load; lower return, gray opening and toe/sole remain B.",
+    "Ridge top/control tangents and top taper position follow this same existing load. Lower fade remains at its source-supported positions. No new pose/alpha keys; shirt remains the actual occluder."
+  ],
+  "preserved": [
+    "HandF and all other body/far cuff/ankle",
+    "Ankle opening/light and fixed contact curves",
+    "ContactD including patches/crest/outer bank",
+    "Head/camera/FX/roomM/nativecache and materials below lower fade"
+  ],
+  "actual_gate_reason": {
+    "8058": "Long early ridge/support visibility previously missing.",
+    "8098": "B zero-load baseline should remain equal; no new geometry or material there.",
+    "8117": "Late small load and camera projection check; preserve ankle/contact.",
+    "8099": "Largest observed positive hem load compresses upper ridge; real source action, no unrelated test pose."
+  },
+  "snapshot_manifest": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/SNAPSHOT_MANIFEST.json",
+  "snapshot_manifest_sha256": "dad3bea66a98161074abe67ba7481e7edc8da82c321699d0ba77a24a94e5a17a",
+  "active_source_modified": false,
+  "quality_status": "NO_VISUAL_OR_MOTION_PASS_BEFORE_ACTUAL"
+}

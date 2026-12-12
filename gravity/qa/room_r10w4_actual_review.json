@@ -1,0 +1,114 @@
+{
+  "schema": "gravity-room-actual-review/1",
+  "status": "SEAM_PROFILE_GAIN_MEDIUM_SCUFF_SUPPORT_UNRESOLVED",
+  "candidate": "qa/reproposals/room_r10w4.py",
+  "candidate_sha256": "60f54c0e8162c6d8c419329a6d7f76a3ad90082abc6f3de65ef0844a3254f2ef",
+  "source_sha256": "2e16b043090fbfd666980cce7d176071b5bcdc430d6fca5acf39599fc206c3d0",
+  "frame": 8098,
+  "zero_offset": true,
+  "engine": "CYCLES CPU",
+  "samples": 16,
+  "threads": 3,
+  "external_reference_images": 0,
+  "native_cached_background": false,
+  "actual": {
+    "png": "outputs/local-r10-w4/frame_008098.png",
+    "png_sha256": "287563cd7f80798b28ab901546a77bec943319804547d1cf2b1f19d0cd8c0d82",
+    "receipt": "outputs/source-snapshots/room-r10w4/outputs/native-2e16b043090fbfd6/F008098.json",
+    "receipt_sha256": "449aa64412757914e0a7181969d87971eeb1f81d88d59efb2d978eabef2949e2",
+    "blend": "outputs/source-snapshots/room-r10w4/outputs/native-2e16b043090fbfd6/F008098.blend",
+    "blend_sha256": "2d15c03fbd8535dab3a8f2c4864fc25d68ad6fda962825dc8826a40546332d85",
+    "build_seconds": 18.940127395999298,
+    "render_seconds": 26.67823563300044,
+    "mesh_objects": 1427,
+    "triangles": 236769
+  },
+  "comparison": {
+    "manifest": "outputs/compare-r10-w4/MANIFEST.json",
+    "manifest_sha256": "2587a703778ca31c3cbf13c868d254c155c4bb1926b826782d2030e1d18876c4",
+    "all_input_and_board_hashes_verified": true,
+    "all6_boards_viewed": true,
+    "boards": [
+      "outputs/compare-r10-w4/COMPARE_F008098.png",
+      "outputs/compare-r10-w4/GRAVITY_WALL_LEFT_W4_F008098.png",
+      "outputs/compare-r10-w4/GRAVITY_WALL_RIGHT_W4_F008098.png",
+      "outputs/compare-r10-w4/GRAVITY_SEAM_W4_F008098.png",
+      "outputs/compare-r10-w4/GRAVITY_SCUFF_LEFT_W4_F008098.png",
+      "outputs/compare-r10-w4/GRAVITY_SCUFF_RIGHT_W4_F008098.png"
+    ],
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "W4_SEAM_SHAPE",
+      "status": "LOCAL_GAIN",
+      "observed": "Broad unequal plateaus/lobes reduce the repeated pointed crest visible in W3. W3 detachment/reach/gain remains; black seam geometry and all placement/RNG draws stay exact. Source chip silhouettes and clustering still vary more, so this is not exact equality or whole-room approval."
+    },
+    {
+      "id": "W4_SCUFF_BODY",
+      "status": "OPEN_FAIL",
+      "observed": "Breaks and tapered ends are visible, but the brighter area still reads as narrow/faint pieces rather than the source medium abrasions. The wider geometry alone has not resolved apparent support. Two-scale opacity multiplied by whole-width feather and longitudinal gradient can consume the intended body.",
+      "inference": "Compounded alpha suppression is a supported method concern, not a quantitatively isolated cause. Source-directed W2 paths are coarse and do not coincide with every source mark; some fixed cross-sections therefore do not contain a source ridge."
+    },
+    {
+      "id": "W4_PEAK_NOT_UNIFORMLY_LOW",
+      "status": "PREVENT_UNIFORM_BOOST",
+      "observed": "In the fixed QA profiles, pale trace6 has peak contrast8.16 in W4 versus5.89 in source; trace27 is6.65 versus6.87. Other source paths have weak/no ridge. A uniform opacity increase is not justified by these measurements.",
+      "next": "Change the transverse alpha profile to preserve more body while retaining restrained peak contrast; separate light and dark pigment responses. Geometry and seam remain fixed."
+    },
+    {
+      "id": "W4_BELOW_SKIRTING",
+      "status": "SOURCE_PRESERVED_PIXEL_LIMIT_RECORDED",
+      "observed": "Source from Skirting through the end of the file is byte-identical. Actual W3-to-W4 has192 RGB pixels changed below native y670, max6 levels, mean absolute channel error0.00037813; alpha unchanged. The source preservation does not establish pixel identity. Cause is not isolated and not dismissed as noise."
+    }
+  ],
+  "diagnostics": {
+    "pixel_scope": "outputs/compare-r10-w4/PIXEL_SCOPE_DIAGNOSTIC.json",
+    "pixel_sha256": "620e284cfe800cf36361184e976c0fda2c3d4f92e4cd1776c09eb1a404e16f36",
+    "values": {
+      "status": "W3_TO_W4_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8098,
+      "changed_rgb_pixels": 27933,
+      "bbox_native": [
+        73,
+        0,
+        1892,
+        734
+      ],
+      "alpha_changed_pixels": 0,
+      "max_rgb_channel_difference": 106,
+      "floor_below_y670": {
+        "changed_pixels": 192,
+        "max_rgb_change": 6,
+        "mean_rgb_absolute_difference": 0.00037813346883468836
+      },
+      "inputs": [
+        {
+          "path": "outputs/local-r10-w3/frame_008098.png",
+          "sha256": "397f112c8410fd13388982eb0426cbd7acbc1fd2649ea93f3f45e42426db50ea"
+        },
+        {
+          "path": "outputs/local-r10-w4/frame_008098.png",
+          "sha256": "287563cd7f80798b28ab901546a77bec943319804547d1cf2b1f19d0cd8c0d82"
+        }
+      ]
+    },
+    "scuff_profiles": "outputs/compare-r10-w4/SCUFF_PROFILE_DIAGNOSTIC.json",
+    "scuff_profiles_sha256": "927fd4647e6b4b66454ccece913f3b442112ac2b35c1caea3b307b019d06f8f6",
+    "profile_limits": "Eight unchanged coarse paths, four fixed samples each, no alignment shift. Background pigment and path mismatch can contaminate profiles. They are QA-only and not production positions or visual-pass scores."
+  },
+  "preservation_proof": "qa/reproposals/room_r10w4_review.json",
+  "decision": {
+    "keep_W4_immutable": true,
+    "adopt_W4_as_final_room": false,
+    "new_cache_baked": false,
+    "whole_room_or_motion_pass": false,
+    "next_authorized_candidate": "W5 material-only correction within existing W4 scuff ribbons; one actual8098 gate before integration/sequence review."
+  },
+  "limits": [
+    "One native frame only.",
+    "No motion or camera endpoint test in this gate.",
+    "No reference image, source centroid list, image texture or pixel mesh is introduced.",
+    "W4 keeps the same W3 body/FX snapshot for isolation, not all later production changes."
+  ]
+}

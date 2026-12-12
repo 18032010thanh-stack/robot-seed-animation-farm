@@ -1,0 +1,172 @@
+{
+  "status": "L_FROZEN_REQUIRES_ACTUAL_8137_THEN_CONDITIONAL_8126",
+  "candidate_sha256": "5cd57ba31d21a72de1e2c06c9eacc2c3d7e16a8653fb10eb8133a411ad719350",
+  "combined_source_sha256": "08911fb8a6068a15e16da270c5c54c0650b2cbe3c4ccafd32e849e79b99fc9a0",
+  "parent": "K",
+  "scope": [
+    "A/C source-measured rounded crease paths and core widths",
+    "early B hidden start, late K8137 B preserved",
+    "continuous gray material on existing SEAT/right body, old cap grade attenuated within same support",
+    "bounded onset shift/gain of late warm field; fixed L/aperture/width/return preserved"
+  ],
+  "observed": {
+    "source_native_resolution": [
+      1920,
+      1080
+    ],
+    "A_8137_end": [
+      786,
+      149
+    ],
+    "A_8126_dark_core_at_x739_y145_151_rgb_range": [
+      [
+        25,
+        25,
+        39
+      ],
+      [
+        30,
+        28,
+        40
+      ]
+    ],
+    "A_8137_dark_core_at_x761_y138_144_rgb_range": [
+      [
+        25,
+        25,
+        37
+      ],
+      [
+        31,
+        29,
+        41
+      ]
+    ],
+    "gray_material_ownership": "Source reflected patch crosses K SEAT/right-body; distinct old gradients create visible diagonal material seam."
+  },
+  "warm_fit": {
+    "frame": 8137,
+    "profile_width_preserved": 13.2,
+    "parameters": {
+      "normal_shift_design_px": 4.046724971484701,
+      "onset_gain": 0.49825712690002394,
+      "along_support_end": 0.18310415115783998
+    },
+    "along_full_shift_end": 0.025,
+    "sample_count": 103,
+    "rgb_red_rmse_before": 43.906453956441595,
+    "rgb_red_rmse_predicted": 15.539861256777069,
+    "limitations": "Prediction from frozen native alpha and closest-curve field, excludes fixed L. Actual render required."
+  },
+  "cloth_fit": [
+    {
+      "frame": 8133,
+      "cap": [
+        800.285714,
+        149.285714
+      ],
+      "samples": 740,
+      "rgb_rmse": [
+        7.481183336792191,
+        7.692989453781179,
+        8.25150205556892
+      ],
+      "rgb_median_abs_error": [
+        1.3797032355850973,
+        1.4775718128136766,
+        1.3949673048206508
+      ]
+    },
+    {
+      "frame": 8137,
+      "cap": [
+        810,
+        143
+      ],
+      "samples": 745,
+      "rgb_rmse": [
+        3.843265775314927,
+        3.8364390115123905,
+        3.5769459699850765
+      ],
+      "rgb_median_abs_error": [
+        1.7915128320269098,
+        1.399398345763156,
+        1.3074097745019364
+      ]
+    },
+    {
+      "frame": 8143,
+      "cap": [
+        816,
+        132
+      ],
+      "samples": 737,
+      "rgb_rmse": [
+        4.5569418055781945,
+        4.202235774479531,
+        3.836342672266632
+      ],
+      "rgb_median_abs_error": [
+        2.0149605258501655,
+        1.757969563443984,
+        1.5836461411377258
+      ]
+    }
+  ],
+  "inferred": [
+    "Interpolation between measured crease/source color keys",
+    "Half-strength warm-onset adjustment at8136/8138, zero outside8135..8139; source shows adjacent exposed vertical onset but no actual native keys yet",
+    "Gray field interpolation and cap-relative coordinates"
+  ],
+  "preserved_functions": [
+    "_surface_reflection",
+    "_round_head",
+    "_head_tonal_material",
+    "_feet",
+    "_chalk",
+    "_left_hand",
+    "_left_arm_path",
+    "_arm_planes",
+    "_reveal_lower_path",
+    "_reveal_material",
+    "_underarm_opening",
+    "_split_wrist_reflections",
+    "_foreground_contact",
+    "_background",
+    "_chest_path",
+    "_right_arm_details",
+    "_right_edge_shadow",
+    "_right_arm_path",
+    "_right_body_path",
+    "_reveal_caps",
+    "_chest_fill_outline",
+    "_chest",
+    "_right_opening_backdrop",
+    "_right_reveal_surface",
+    "_source_aperture_curves",
+    "_late_opening_side_paths",
+    "_reveal_corner_marks"
+  ],
+  "preflight": {
+    "path": "qa/reproposals/closeup_r06l_geometry.json",
+    "sha256": "fee7c8b0f90bab5795eccdeb491d1dec2e84c0b15532010d6a186fd96364865c",
+    "self_crossing_paths": [],
+    "image_inputs": 0,
+    "changed_functions": [
+      "_right_body_folds",
+      "_trousers",
+      "_late_reveal_profile"
+    ],
+    "new_functions": [
+      "_cap_gray_material"
+    ]
+  },
+  "limitations": [
+    "Preflight is not graphic PASS",
+    "No full26 native motion QA",
+    "Hands/forearms and broader scene still require source comparison after local cap gate",
+    "No original source-engine claim"
+  ],
+  "actual_rendered": false
+}

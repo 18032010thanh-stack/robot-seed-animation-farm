@@ -1,0 +1,193 @@
+{
+  "status": "M_LOCAL_REGRESSION_REMOVED_LATE_PRESERVED_FULL_INSERT_HOLD",
+  "candidate_sha256": "1ff55b3a8c3e67df7afe71d4056ab1deb8181960bbd1e7823e520f820984ac2d",
+  "combined_source_sha256": "146f32a522d2742926f0f4853f7ba86900f81d9d05c76dccf139e4d89050a86d",
+  "snapshot": "outputs/source-snapshots/insert-r06m",
+  "actual_frames": [
+    8126,
+    8137
+  ],
+  "actual_evidence": [
+    {
+      "frame": 8126,
+      "viewed": [
+        "CAP",
+        "RIGHT",
+        "full synchronized pair"
+      ],
+      "result": "L large unsupported C rounded start above shaft removed. Actual early shaft is closer to source; B no longer darkens750,170; A/early head/carrier retained."
+    },
+    {
+      "frame": 8137,
+      "viewed": [
+        "RIGHT",
+        "pixel identity of entire1920x1080RGBA against visually reviewed L"
+      ],
+      "result": "AllRGBA pixels identical to L, so late warm-onset/gray-material/A/aperture/marker gains are preserved."
+    }
+  ],
+  "measurements": {
+    "diagnostic_not_graphics_pass": true,
+    "preservation": [
+      {
+        "frame": 8126,
+        "native_rgba_pixels_changed_from_L": 18445,
+        "maximum_channel_difference": 233,
+        "change_box_design": [
+          214.5,
+          94.5,
+          798.5,
+          248.0
+        ],
+        "whole_frame_equal": false
+      },
+      {
+        "frame": 8137,
+        "native_rgba_pixels_changed_from_L": 0,
+        "maximum_channel_difference": 0,
+        "change_box_design": null,
+        "whole_frame_equal": true
+      }
+    ],
+    "actual_lower_shaft_8126_columns": [
+      {
+        "x": 520,
+        "source_white_center": 214.25,
+        "L_white_center": 217.75,
+        "M_white_center": 216.75
+      },
+      {
+        "x": 550,
+        "source_white_center": 209.75,
+        "L_white_center": 212.75,
+        "M_white_center": 211.0
+      },
+      {
+        "x": 580,
+        "source_white_center": 203.5,
+        "L_white_center": 208.0,
+        "M_white_center": 205.0
+      },
+      {
+        "x": 610,
+        "source_white_center": 198.75,
+        "L_white_center": 203.25,
+        "M_white_center": 199.0
+      },
+      {
+        "x": 640,
+        "source_white_center": 193.5,
+        "L_white_center": 198.0,
+        "M_white_center": 193.0
+      },
+      {
+        "x": 670,
+        "source_white_center": 189.25,
+        "L_white_center": 192.5,
+        "M_white_center": 189.0
+      },
+      {
+        "x": 690,
+        "source_white_center": 185.0,
+        "L_white_center": 188.5,
+        "M_white_center": 185.5
+      },
+      {
+        "x": 710,
+        "source_white_center": 181.75,
+        "L_white_center": 184.75,
+        "M_white_center": 182.75
+      },
+      {
+        "x": 730,
+        "source_white_center": 179.25,
+        "L_white_center": 181.25,
+        "M_white_center": 179.75
+      },
+      {
+        "x": 745,
+        "source_white_center": 176.25,
+        "L_white_center": 178.0,
+        "M_white_center": 177.5
+      },
+      {
+        "x": 750,
+        "source_white_center": 174.5,
+        "L_white_center": 177.25,
+        "M_white_center": 176.75
+      }
+    ],
+    "actual_shaft_error": {
+      "L": {
+        "rmse_design_px": 3.4170361958335125,
+        "median_abs_error_design_px": 3.25
+      },
+      "M": {
+        "rmse_design_px": 1.299038105676658,
+        "median_abs_error_design_px": 1.0
+      }
+    },
+    "white_band_center_uncertainty_design_px": [
+      0.7,
+      1.0
+    ],
+    "early_nonlocal_preservation": {
+      "design_region": [
+        445,
+        90,
+        815,
+        252
+      ],
+      "pixels_outside_with_difference_gt1": 0,
+      "pixels_outside_with_difference_eq1": 2,
+      "explanation": "The modified long curve changes flattened point count. Existing draw_chalk_path seeds all pore batches after sampling entire path, so unchanged nominal portions of this same right-bone path resample fine chalk pores. No other outline/join/circle coordinates change. Max1RGB changes outside the bone/cap region are recorded, not called exact preservation."
+    }
+  },
+  "component_limits": [
+    "C fine visible shadow/crease shape and shaft corner nearx750 still differ; no final C/wholecap PASS claimed",
+    "Existing chalk helper resamples fine pores within same rightbone after curve changes; cap/join/circle projected geometry preserved",
+    "Source8131..8134 curve keys fitted, interpolated8135 not rendered. No full26 G2motion gate."
+  ],
+  "full_insert_visual_priority": [
+    {
+      "priority": 1,
+      "component": "Near fist and forearm/wrist connection",
+      "observed": "Actual8126 has a broad two-divider mitten-like fist, sharp forearm return and an unsupported low black loop/blue wedge below wrist. Source shows compact rounded finger lobes, connected wrist/fold surfaces and different forearm return silhouette.8137 preserves major wrist/fold differences.",
+      "evidence": [
+        "outputs/compare-closeup-r06m/HAND_F008126.png",
+        "outputs/compare-closeup-r06m/HAND_F008137.png"
+      ],
+      "bounded_next_work": "Source-measure projected outer contour, finger divisions, wrist overlap and cuff/arm connection at existing8118/8122/8126/8130/8137/8143 states. Repair true filled geometry/visible boundaries first; keep head/feet/chalk-contact and currentcap unchanged. Firstactual8126 then8137; later riskkeys only when these advance.",
+      "inferred": "Physical surface correspondence across source motion remains an implementation hypothesis; do not invent an anatomical rig to force outlines."
+    },
+    {
+      "priority": 2,
+      "component": "Remaining broad body/chest folds and seat silhouette",
+      "observed": "Full pairs retain larger cloth shape/crease and shading differences; narrow material microtuning alone cannot establish similarity."
+    },
+    {
+      "priority": 3,
+      "component": "Basin/floor and room finish",
+      "observed": "Insert basin still reads as a smooth oval/pool; source has connected irregular depression, scuff clusters and broken slab edges. Native room/floor pattern and wear remain more uniform.",
+      "scope": "Separate next bounded effort after actor contours, reusing alreadyverified tools. No newscene."
+    }
+  ],
+  "no_scene_pass": true,
+  "no_full26_render": true,
+  "no_motion_pass": true,
+  "audio_not_assessed": true,
+  "no_active_source_edits": true,
+  "no_commit_push_by_subagent": true,
+  "source_render_integrity": {
+    "renderer": "Blender4.3.2 Cycles",
+    "samples": 16,
+    "threads": 3,
+    "meshes": {
+      "8126": 190,
+      "8137": 198
+    },
+    "image_inputs": 0,
+    "reference_frames_used_as_render_inputs": false
+  },
+  "preserved_checkpoint": "K and L snapshots remain immutable; M is isolated for root integration/review."
+}

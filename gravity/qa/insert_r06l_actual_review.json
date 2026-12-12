@@ -1,0 +1,534 @@
+{
+  "status": "L_PARTIAL_GAINS_EARLY_C_OCCLUSION_REGRESSION_HOLD_INTEGRATION",
+  "source_sha256": "08911fb8a6068a15e16da270c5c54c0650b2cbe3c4ccafd32e849e79b99fc9a0",
+  "candidate_sha256": "5cd57ba31d21a72de1e2c06c9eacc2c3d7e16a8653fb10eb8133a411ad719350",
+  "frames_actually_reviewed": [
+    8137,
+    8126
+  ],
+  "evidence": "Correct full1920 source/native same decoded global frames; RIGHT, CAP, full pair and near hand crops viewed. No resampled source used as native output.",
+  "gains": [
+    {
+      "frame": 8137,
+      "finding": "Warm onset local brightness/peak improves while K width/return, fixed thin L and aperture remain."
+    },
+    {
+      "frame": 8137,
+      "finding": "Continuous analytic gray material removes conspicuous cap seam and matches sampled gray reflection; no covering geometry added."
+    },
+    {
+      "frame": 8137,
+      "finding": "A/C projected endpoints and darker rounded cores improve, but fine texture and remaining contours are not final."
+    },
+    {
+      "frame": 8126,
+      "finding": "A endpoint/core improves; early gray material, head, carrier and fixed marker unchanged."
+    }
+  ],
+  "regressions": [
+    {
+      "frame": 8126,
+      "severity": "blocking_local_graphic_gate",
+      "finding": "C rounded visible start now sits above chalk shaft aroundx700..720,y176..180; source first portion is hidden below/behind shaft. Do not integrate L wholesale."
+    },
+    {
+      "frame": 8126,
+      "severity": "local_visible",
+      "finding": "B early onset too high/dark near750,170."
+    }
+  ],
+  "measured_root_causes": [
+    {
+      "frame": 8126,
+      "finding": "Actual lower chalk shaft is2..4designpx below source acrossx690..750 while distal join nearx760 aligns. Repair its existing long-curve controls, keep cap/join/circles. C visible contour must then follow source occlusion; no mask or cover.",
+      "evidence": "outputs/compare-closeup-r06l/EARLY_CREASE_CHALK_PROFILES.json"
+    }
+  ],
+  "diagnostics": [
+    {
+      "frame": 8126,
+      "changes_from_K": 7959,
+      "unchanged_outside_design_box": [
+        680,
+        125,
+        815,
+        205
+      ],
+      "changed_pixels_outside_box": 0,
+      "samples": [
+        {
+          "design_point": [
+            747,
+            146
+          ],
+          "source_rgb": [
+            62,
+            62,
+            74
+          ],
+          "K_rgb": [
+            64,
+            63,
+            75
+          ],
+          "L_rgb": [
+            58,
+            57,
+            70
+          ]
+        },
+        {
+          "design_point": [
+            760,
+            153
+          ],
+          "source_rgb": [
+            31,
+            31,
+            43
+          ],
+          "K_rgb": [
+            41,
+            41,
+            54
+          ],
+          "L_rgb": [
+            31,
+            30,
+            44
+          ]
+        },
+        {
+          "design_point": [
+            770,
+            125
+          ],
+          "source_rgb": [
+            68,
+            67,
+            76
+          ],
+          "K_rgb": [
+            63,
+            62,
+            74
+          ],
+          "L_rgb": [
+            63,
+            62,
+            74
+          ]
+        },
+        {
+          "design_point": [
+            770,
+            160
+          ],
+          "source_rgb": [
+            71,
+            70,
+            79
+          ],
+          "K_rgb": [
+            74,
+            72,
+            82
+          ],
+          "L_rgb": [
+            74,
+            72,
+            82
+          ]
+        },
+        {
+          "design_point": [
+            775,
+            180
+          ],
+          "source_rgb": [
+            67,
+            68,
+            77
+          ],
+          "K_rgb": [
+            69,
+            67,
+            78
+          ],
+          "L_rgb": [
+            69,
+            67,
+            78
+          ]
+        },
+        {
+          "design_point": [
+            712,
+            169
+          ],
+          "source_rgb": [
+            49,
+            49,
+            63
+          ],
+          "K_rgb": [
+            55,
+            58,
+            76
+          ],
+          "L_rgb": [
+            55,
+            58,
+            76
+          ]
+        },
+        {
+          "design_point": [
+            750,
+            170
+          ],
+          "source_rgb": [
+            54,
+            59,
+            70
+          ],
+          "K_rgb": [
+            64,
+            63,
+            74
+          ],
+          "L_rgb": [
+            42,
+            43,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8137,
+      "changes_from_K": 90440,
+      "unchanged_outside_design_box": [
+        630,
+        35,
+        850,
+        235
+      ],
+      "changed_pixels_outside_box": 0,
+      "samples": [
+        {
+          "design_point": [
+            726,
+            55
+          ],
+          "source_rgb": [
+            71,
+            53,
+            46
+          ],
+          "K_rgb": [
+            158,
+            133,
+            102
+          ],
+          "L_rgb": [
+            75,
+            63,
+            51
+          ]
+        },
+        {
+          "design_point": [
+            730,
+            55
+          ],
+          "source_rgb": [
+            125,
+            104,
+            86
+          ],
+          "K_rgb": [
+            162,
+            137,
+            104
+          ],
+          "L_rgb": [
+            121,
+            102,
+            79
+          ]
+        },
+        {
+          "design_point": [
+            740,
+            65
+          ],
+          "source_rgb": [
+            201,
+            171,
+            130
+          ],
+          "K_rgb": [
+            197,
+            168,
+            133
+          ],
+          "L_rgb": [
+            198,
+            169,
+            134
+          ]
+        },
+        {
+          "design_point": [
+            745,
+            72
+          ],
+          "source_rgb": [
+            201,
+            172,
+            129
+          ],
+          "K_rgb": [
+            211,
+            179,
+            136
+          ],
+          "L_rgb": [
+            211,
+            179,
+            136
+          ]
+        },
+        {
+          "design_point": [
+            690,
+            110
+          ],
+          "source_rgb": [
+            78,
+            81,
+            94
+          ],
+          "K_rgb": [
+            64,
+            66,
+            87
+          ],
+          "L_rgb": [
+            78,
+            83,
+            94
+          ]
+        },
+        {
+          "design_point": [
+            710,
+            110
+          ],
+          "source_rgb": [
+            82,
+            85,
+            96
+          ],
+          "K_rgb": [
+            65,
+            67,
+            88
+          ],
+          "L_rgb": [
+            79,
+            84,
+            94
+          ]
+        },
+        {
+          "design_point": [
+            730,
+            110
+          ],
+          "source_rgb": [
+            79,
+            84,
+            95
+          ],
+          "K_rgb": [
+            64,
+            66,
+            87
+          ],
+          "L_rgb": [
+            79,
+            83,
+            93
+          ]
+        },
+        {
+          "design_point": [
+            750,
+            110
+          ],
+          "source_rgb": [
+            75,
+            81,
+            89
+          ],
+          "K_rgb": [
+            61,
+            63,
+            81
+          ],
+          "L_rgb": [
+            78,
+            82,
+            92
+          ]
+        },
+        {
+          "design_point": [
+            710,
+            120
+          ],
+          "source_rgb": [
+            81,
+            87,
+            95
+          ],
+          "K_rgb": [
+            63,
+            66,
+            87
+          ],
+          "L_rgb": [
+            79,
+            84,
+            94
+          ]
+        },
+        {
+          "design_point": [
+            730,
+            120
+          ],
+          "source_rgb": [
+            80,
+            86,
+            94
+          ],
+          "K_rgb": [
+            63,
+            65,
+            86
+          ],
+          "L_rgb": [
+            81,
+            85,
+            95
+          ]
+        },
+        {
+          "design_point": [
+            710,
+            150
+          ],
+          "source_rgb": [
+            59,
+            57,
+            69
+          ],
+          "K_rgb": [
+            59,
+            62,
+            83
+          ],
+          "L_rgb": [
+            56,
+            55,
+            68
+          ]
+        },
+        {
+          "design_point": [
+            730,
+            150
+          ],
+          "source_rgb": [
+            57,
+            57,
+            71
+          ],
+          "K_rgb": [
+            58,
+            62,
+            82
+          ],
+          "L_rgb": [
+            57,
+            57,
+            69
+          ]
+        },
+        {
+          "design_point": [
+            770,
+            150
+          ],
+          "source_rgb": [
+            58,
+            56,
+            68
+          ],
+          "K_rgb": [
+            60,
+            60,
+            71
+          ],
+          "L_rgb": [
+            54,
+            53,
+            65
+          ]
+        },
+        {
+          "design_point": [
+            810,
+            140
+          ],
+          "source_rgb": [
+            47,
+            45,
+            57
+          ],
+          "K_rgb": [
+            76,
+            73,
+            83
+          ],
+          "L_rgb": [
+            50,
+            49,
+            61
+          ]
+        }
+      ]
+    }
+  ],
+  "next_scope": {
+    "M": "Authorized by root: preserve L8137 material/A gains; repair actual early shaft controls and C visible-start/bounded contour, B early placement only. Gate8126 then8137, no26.",
+    "after_M_full_insert_priority": "Near fist/forearm shape and wrist occlusion before smaller material details. Actual8126 has different compact finger grouping, forearm return curve and unsupported low black loop/blue triangular gap;8137 continues incorrect wrist fold relationships. Source/native HAND boards preserved for bounded follow-up.",
+    "hand_evidence": [
+      "outputs/compare-closeup-r06l/HAND_F008126.png",
+      "outputs/compare-closeup-r06l/HAND_F008137.png"
+    ]
+  },
+  "remaining": [
+    "No full26 native motion assessment",
+    "Source/gray-field interpolation at8133/8143 unrendered in L",
+    "Hands/forearms, chest folds, basin relief/scuffs/background still differ",
+    "No whole-scene G1/G2/G3 PASS"
+  ],
+  "active_source_edited": false,
+  "full26_rendered": false,
+  "image_inputs": 0,
+  "snapshot": "outputs/source-snapshots/insert-r06l"
+}

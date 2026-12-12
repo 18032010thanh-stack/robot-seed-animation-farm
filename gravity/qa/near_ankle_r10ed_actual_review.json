@@ -1,0 +1,146 @@
+{
+  "status": "FOUR_NATIVE_KEYS_REVIEWED_LENGTH_AND_CONTACT_GAIN_MATERIAL_RESIDUAL_OPEN",
+  "character_E_sha256": "8f4509dcff0735aa1f93434e7ddef2da0e0afd39602c469e80ae6f86ae3ab3d2",
+  "contact_D_sha256": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+  "native_source_sha256": "553696d441cc88e65f4aa922537586c76325b22ac347da6fd799ca5a2f9f19c3",
+  "reviewed_frame_indices": [
+    8058,
+    8098,
+    8117,
+    8099
+  ],
+  "review_method": "Exact global source indices, original1920 source/native pixels; UPPER_CUFF4x nearest, FEET2x and BODY1x views. No alignment, timestamp shift, playback or listening claim.",
+  "actuals": [
+    {
+      "frame": 8058,
+      "png": "outputs/local-r10-ankle-e-contact-d/frame_008058.png",
+      "png_sha256": "75f03ab02d0ed7bcdecd591002c564d0f5dd91094ac67e52c04964b76ddfc0a6",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008058.json",
+      "receipt_sha256": "25169ab2958c81976109bb397acc439565b3ee78158da799052e0f81c20cecfa",
+      "blend": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008058.blend",
+      "blend_sha256": "c8d91740bacb34cae7ea09571a8908074ec5bc102f2085ec2d295f1ff3abd8d2",
+      "build_seconds": 9.767389551001543,
+      "render_seconds": 3.9388531819968193,
+      "meshes": 113,
+      "external_reference_images": 0
+    },
+    {
+      "frame": 8098,
+      "png": "outputs/local-r10-ankle-e-contact-d/frame_008098.png",
+      "png_sha256": "df8696bcb37d5a02c51bb3081d8be8e11207c794f829edb3274ffbf06a5f77f2",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008098.json",
+      "receipt_sha256": "0657a868e83b423fc3f366022a42bc932803f5ddc4c80dd34fdce0eebadb941c",
+      "blend": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008098.blend",
+      "blend_sha256": "de490bb7c858e0151acfcd359cc6443aa387841671cb966a375758198bae2e96",
+      "build_seconds": 9.757946711997647,
+      "render_seconds": 4.295840054001019,
+      "meshes": 163,
+      "external_reference_images": 0
+    },
+    {
+      "frame": 8117,
+      "png": "outputs/local-r10-ankle-e-contact-d/frame_008117.png",
+      "png_sha256": "0d7ef12303bdad8cc3f1cbe6441740312b9455e06815f0db8748e6c85eb9a4a8",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008117.json",
+      "receipt_sha256": "ce33a72bcc3ecc055246caedd63157de5836192c6b3421a44f6ee9efc13bf8b6",
+      "blend": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008117.blend",
+      "blend_sha256": "6ca87bc582e68b92f399ababafcded52769a7748874575d87cff4dc529d7c314",
+      "build_seconds": 9.996076483999786,
+      "render_seconds": 4.325705570998252,
+      "meshes": 157,
+      "external_reference_images": 0
+    },
+    {
+      "frame": 8099,
+      "png": "outputs/local-r10-ankle-e-contact-d/frame_008099.png",
+      "png_sha256": "db78817e7960de0459e0affdd3dbde130d90ddcdc3a59ec1d10d6fe2fdaf1792",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008099.json",
+      "receipt_sha256": "13b757028a08526cc7ca6f69483c7d1a2daef765ac620c6c8a82eaf23e7281df",
+      "blend": "outputs/source-snapshots/wide-r10-ankle-e-contact-d/outputs/native-553696d441cc88e6/F008099.blend",
+      "blend_sha256": "31200239d32933057009d2584d848051fcc085948c014ab053d0de9876c43619",
+      "build_seconds": 10.118016770000395,
+      "render_seconds": 4.231095467999694,
+      "meshes": 163,
+      "external_reference_images": 0
+    }
+  ],
+  "comparison_manifest": "outputs/compare-r10-ankle-e-contact-d/manifest.json",
+  "comparison_manifest_sha256": "7036b1bbd3cb26548541f3aa9cc39bdbdb7b4dc9eb5c60baeecc369f9446e268",
+  "observed_gain": [
+    "8058 upper ridge/support length is restored, replacing the truncated B blob; the shirt covers the upper contour naturally and the lower ankle glint/contact remain intact.",
+    "8098 zero-load anchor is exactly equal to B+D in decoded RGBA, including the entire frame.",
+    "8117 upper ridge starts slightly higher with the observed late hem displacement; no new ankle gap or contact displacement is visible.",
+    "8099 upper light compresses coherently under the observed largest load. No detached form, visible gap, outside paint, floating foot or newly exposed sole was seen in the four reviewed keys."
+  ],
+  "remaining_material_residuals": [
+    "8058 main warm threshold support is generally3.0designpx versus source2.5; the onset is more abrupt/bright and the low taper lasts longer. Atrow334 source1.5 versusE3.0; at338 source falls below the threshold whileE still spans2.0.",
+    "8099 reveals a definite placement/width mismatch: atscreenrow334 source peakx423.5 with1.0designpx warm support versus E peakx422.0 with3.0; atrow336 source2.0 versusE3.0. This cannot be described as a matched impact material.",
+    "Native cuff stitch/tonal plane and low ankle glint remain smoother/more regular than source. Other known body/room/FX residuals are outside this bounded correction."
+  ],
+  "material_probe_record": "qa/near_ankle_r10ed_material_probes.json",
+  "material_probe_sha256": "b26bf3f37e8756f53aeef718d5df8211eba67b674a18182b72b9873824eb8551",
+  "probe_limit": "ThresholdR>130,R-B>20 and warm-score peaks are diagnostic. Source compression/blur differs; visual crops remain the evidence, not an automatic metric pass.",
+  "locality": {
+    "8098_full_frame_decoded_RGBA_max_delta": 0,
+    "8098_full_frame_nonzero_RGBA_values": 0,
+    "other_keys": [
+      {
+        "frame": 8058,
+        "excluded_native_roi": [
+          775,
+          590,
+          880,
+          725
+        ],
+        "outside_max_RGB_delta": 4,
+        "outside_nonzero_rgb_values": 3,
+        "outside_mae": 1.780432240390724e-06
+      },
+      {
+        "frame": 8117,
+        "excluded_native_roi": [
+          775,
+          590,
+          880,
+          725
+        ],
+        "outside_max_RGB_delta": 0,
+        "outside_nonzero_rgb_values": 0,
+        "outside_mae": 0.0
+      }
+    ],
+    "unexplained": "8058 has3RGBvalues outside ROI,max4; no causal attribution. Prior A/F166pixels and A/B419RGBvalues remain unexplained and are not retroactively cleared.",
+    "8099_baseline_limit": "R10 cloud has the old near foot/contact and older hand marks. Its full difference is not solely E; no extra B+D render was made just for reporting."
+  },
+  "geometry_proof": "qa/reproposals/character_r10_ankle_e_geometry.json",
+  "geometry_proof_sha256": "bfe078275ee8bdfbb8d8cbc9c363f3d64f8a50a8e00b3cb601e6ecd17e7a23b6",
+  "public_reproduction_files": [
+    "qa/reproposals/build_character_r10_ankle_e.py",
+    "qa/reproposals/check_character_r10_ankle_e.py",
+    "qa/reproposals/character_r10_ankle_e_numeric_supports.json",
+    "qa/reproposals/near_ankle_contact_numeric_supports.json",
+    "qa/reproposals/character_r10_ankle_b_geometry.json",
+    "qa/reproposals/compare_ankle_e_contact_d.py"
+  ],
+  "preserved": [
+    "All A/B/F sources and prior actuals",
+    "ContactD exact bytes, crest/outer bank and patches",
+    "Fixed toe/sole, low ankle, HandF, far cuff/foot, body controls, head, camera, FX",
+    "M background producer/cache513768; foreground character/contact remain outside native EXR"
+  ],
+  "decision": {
+    "keep_E_and_D_frozen": true,
+    "retain_contact_D": true,
+    "bounded_upper_length_improved": true,
+    "new_critical_gap_or_contact_defect_observed": false,
+    "material_match_pass": false,
+    "motion_pass": false,
+    "graphics_pass": false,
+    "final_scene_pass": false,
+    "next": "Parent review of four-key evidence; if continuing this surface, correct measured ridge lateral placement/width/taper in a separate candidate while preserving E support, lower contact and existing loading. Full60motion still required."
+  },
+  "active_source_modified": false,
+  "render_threads": 3,
+  "samples": 16,
+  "reference_raster_inputs": 0
+}
