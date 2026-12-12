@@ -1,0 +1,52 @@
+name: Gravity ink stage
+on:
+  push:
+    branches: [gravity-staging-r2-fa3e]
+    paths: [staging/request.json, .github/workflows/gravity-ink.yml]
+permissions:
+  contents: read
+concurrency:
+  group: gravity-ink-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.ref == 'refs/heads/gravity-staging-r2-fa3e' && github.repository == '18032010thanh-stack/robot-seed-animation-farm'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: staging
+      - name: Check request and estimated duration
+        id: select
+        working-directory: staging
+        run: python3 render/job.py --check
+      - name: Preflight
+        if: steps.select.outputs.mode != 'off'
+        working-directory: staging
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          { nproc; free -m; df -h .; } | tee result/host.txt
+          test "$(df -Pm . | awk 'END{print $4}')" -gt 3500
+          test "$(awk '/MemAvailable/{print $2}' /proc/meminfo)" -gt 2000000
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends blender python3-venv espeak-ng python3-cairo python3-pil python3-numpy ffmpeg > /dev/null
+          blender -b --python-exit-code 1 --python-expr 'import bpy,cairo,PIL,numpy;print(bpy.app.version_string,cairo.version,PIL.__version__)' | tee -a result/host.txt
+      - name: Ink Stage native Blender
+        if: steps.select.outputs.mode != 'voice' && steps.select.outputs.mode != 'off'
+        working-directory: staging
+        run: /usr/bin/python3 render/job.py
+      - name: Record separate lines for the mix
+        if: steps.select.outputs.mode == 'all' || steps.select.outputs.mode == 'voice'
+        working-directory: staging
+        run: bash render/voice.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.select.outputs.mode != 'off'
+        with:
+          name: ink-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: staging/result
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
