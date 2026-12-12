@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "status": "BOUNDED_REUSE_RESEARCH_COMPLETE_NO_RENDER_REUSE_APPROVED",
+  "scope": "Only opening 0–70s versus Daybreak return/reprise 846–930s. This is not a full-video duplicate search or an exhaustive shot list.",
+  "source": {
+    "file_name": "YTSave.to_YouTube_Media_JjM6StimdM4_What-If-You-Grew-Up-in-100x-Gravity_001_1080p(5).mp4",
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "fps": 30,
+    "frame_indexing": "zero_based",
+    "windows_half_open_frames": [
+      [
+        0,
+        2100
+      ],
+      [
+        25380,
+        27900
+      ]
+    ]
+  },
+  "conclusion": {
+    "verified_identical_intervals": [],
+    "verified_near_identical_intervals": [],
+    "verified_constant_frame_offset": null,
+    "can_reuse_completed_blender_render_without_new_shot_validation": false,
+    "finding": "The reprise repeats story motifs and assets, but no identical or near-identical rendered source interval was verified. Inspected metric leaders are unrelated shots. Semantically related samples use changed framing, pose/action state, presentation or timing.",
+    "certainty": "This is a negative result of a bounded sparse search, not proof that every frame in the two windows is unique.",
+    "scope_saving_decision": "Share character, wardrobe, city, monument, mast, debris and effect systems after those systems are validated. Retain separate shot/camera/timing work. Do not remove either interval from the production timeline or assume a universal offset."
+  },
+  "methods": {
+    "metric_screen": {
+      "sample_stride_frames": 15,
+      "sample_rate_fps": 2,
+      "opening_sample_frames": {
+        "start": 0,
+        "stop_exclusive": 2100,
+        "step": 15,
+        "count": 140
+      },
+      "reprise_sample_frames": {
+        "start": 25380,
+        "stop_exclusive": 27900,
+        "step": 15,
+        "count": 168
+      },
+      "comparisons": 23520,
+      "resolution": [
+        160,
+        90
+      ],
+      "phash": "63 bits from low-frequency 8x8 DCT excluding DC, after common 32x32 grayscale resize; median threshold",
+      "followup_metric": "RGB mean absolute difference on fixed common 160x90 frames for three nearest pHash candidates per opening sample",
+      "alignment": "No crop search, spatial alignment, mirroring, time warp, or color normalization. Original timestamp grid retained.",
+      "minimum_phash_hamming_63": 14,
+      "samples_with_phash_hamming_at_most_8": 0,
+      "metric_is_quality_pass": false
+    },
+    "visual_review": {
+      "tool": "Video Understanding, source_ref sediment://file_00000000930881f5a09d639e9b853288",
+      "resolution": [
+        960,
+        540
+      ],
+      "modalities": [
+        "frames"
+      ],
+      "normal_speed_continuous_playback_checked": false,
+      "opening_observed_seconds": [
+        0,
+        5,
+        10,
+        15,
+        17,
+        18,
+        20,
+        25,
+        30,
+        35,
+        36,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65
+      ],
+      "reprise_observed_seconds": [
+        846,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        862,
+        863,
+        864,
+        870,
+        918
+      ],
+      "opening_observed_zero_based_frames": [
+        0,
+        150,
+        300,
+        450,
+        510,
+        540,
+        600,
+        750,
+        900,
+        1050,
+        1080,
+        1200,
+        1350,
+        1500,
+        1650,
+        1800,
+        1950
+      ],
+      "reprise_observed_zero_based_frames": [
+        25380,
+        25470,
+        25500,
+        25530,
+        25560,
+        25590,
+        25620,
+        25650,
+        25680,
+        25710,
+        25740,
+        25770,
+        25800,
+        25830,
+        25860,
+        25890,
+        25920,
+        26100,
+        27540
+      ],
+      "pagination": "All returned cursor pages for 0–70s at 0.2fps and 849–865s at 1fps consumed; additional exact timestamps inspected."
+    },
+    "audio_context": "Existing local ASR draft supports the interpretation that the later passage summarizes earlier events. No listening verification; full dialogue remains in ignored private files."
+  },
+  "visually_rejected_metric_candidates": [
+    {
+      "opening_frame": 1350,
+      "reprise_frame": 25710,
+      "opening_time": 45.0,
+      "reprise_time": 857.0,
+      "offset_frames": 24360,
+      "phash_hamming_63": 14,
+      "rgb_mae_0_255_at_160x90": 40.4184,
+      "visual_inspected_both": true,
+      "decision": "REJECTED_AS_FRAME_OR_SHOT_REUSE",
+      "reason": "Different subject and action: opening protagonist stands with one hand against a damaged mast; reprise Daybreak crouches on a bronze head. Different background perspective. Not the same shot."
+    },
+    {
+      "opening_frame": 1050,
+      "reprise_frame": 26100,
+      "opening_time": 35.0,
+      "reprise_time": 870.0,
+      "offset_frames": 25050,
+      "phash_hamming_63": 14,
+      "rgb_mae_0_255_at_160x90": 65.9686,
+      "visual_inspected_both": true,
+      "decision": "REJECTED_AS_FRAME_OR_SHOT_REUSE",
+      "reason": "Opening is a close-up circular 100 G dial; reprise is Daybreak lying injured among rubble with a torso wound. Circular/light composition is an irrelevant perceptual similarity."
+    },
+    {
+      "opening_frame": 1080,
+      "reprise_frame": 27540,
+      "opening_time": 36.0,
+      "reprise_time": 918.0,
+      "offset_frames": 26460,
+      "phash_hamming_63": 16,
+      "rgb_mae_0_255_at_160x90": 26.1879,
+      "visual_inspected_both": true,
+      "decision": "REJECTED_AS_FRAME_OR_SHOT_REUSE",
+      "reason": "Opening foreground lamp and building grid; reprise rain/speed streaks, overhead halo arc and very different crop. Neither subject nor action matches."
+    }
+  ],
+  "semantic_relationships": [
+    {
+      "opening_frame_zero_based": 0,
+      "opening_seconds": 0,
+      "reprise_frame_zero_based": 25380,
+      "reprise_seconds": 846,
+      "anchor_delta_frames": 25380,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_CHARACTER_FLIGHT_MOTIF_CHANGED_CAMERA",
+      "observed_differences": "Opening: large feet/back toward camera over visible city in an oblique aerial view. Reprise: smaller hero seen head/front-first against dark sky with LIVE/PANORA overlay and radial speed lines."
+    },
+    {
+      "opening_frame_zero_based": 450,
+      "opening_seconds": 15,
+      "reprise_frame_zero_based": 25470,
+      "reprise_seconds": 849,
+      "anchor_delta_frames": 25020,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_CHARACTER_PAIR_CHANGED_COMPOSITION",
+      "observed_differences": "Opening: Daybreak in a three-quarter medium view near broken tower windows; protagonist mostly hidden behind him. Reprise: protagonist face dominates lower-left foreground while Daybreak smiles in the upper-right. Exact shot boundaries not determined."
+    },
+    {
+      "opening_frame_zero_based": 300,
+      "opening_seconds": 10,
+      "reprise_frame_zero_based": 25500,
+      "reprise_seconds": 850,
+      "anchor_delta_frames": 25200,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_TOWER_ATTACK_CONTEXT_CHANGED_FRAMING",
+      "observed_differences": "Opening: rear view of the pair near the top edge of a building with circular wake. Reprise: high oblique wide facade with pair small at left and shattered window area above."
+    },
+    {
+      "opening_frame_zero_based": 540,
+      "opening_seconds": 18,
+      "reprise_frame_zero_based": 25560,
+      "reprise_seconds": 852,
+      "anchor_delta_frames": 25020,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_DESTRUCTION_MOTIF_CHANGED_VIEW",
+      "observed_differences": "Opening: aerial LIVE/PANORA view of a large square, fountains and a long beam aimed at a small figure. Reprise: closer elevated view inside heavy rubble centered on the protagonist; next sampled second looks outward from behind him into bright cracks."
+    },
+    {
+      "opening_frame_zero_based": 750,
+      "opening_seconds": 25,
+      "reprise_frame_zero_based": 25620,
+      "reprise_seconds": 854,
+      "anchor_delta_frames": 24870,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_BRONZE_GROUP_PROP_DIFFERENT_ACTION_STATE",
+      "observed_differences": "Opening: bronze hero group flies horizontally above Daybreak against the sky. Reprise: bronze group upright beside a building and Daybreak crouched on a head. At 855–857s he stands then crouches on the monument in changing camera views; at 858s he flies away. Shared prop identity is supported, matching animation is not."
+    },
+    {
+      "opening_frame_zero_based": 1350,
+      "opening_seconds": 45,
+      "reprise_frame_zero_based": 25770,
+      "reprise_seconds": 859,
+      "anchor_delta_frames": 24420,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_MAST_CONTACT_ACTION_CHANGED_SHOT",
+      "observed_differences": "Opening: medium protagonist portrait with hand touching damaged metal and debris. Reprise: extreme close-up of fist clamped against mast, with changed camera, background and contact detail. Possible shared action concept; exact animation or camera reuse not established."
+    },
+    {
+      "opening_frame_zero_based": 1650,
+      "opening_seconds": 55,
+      "reprise_frame_zero_based": 25830,
+      "reprise_seconds": 861,
+      "anchor_delta_frames": 24180,
+      "delta_is_verified_reuse_offset": false,
+      "relationship": "SAME_HERO_AERIAL_REACTION_CHANGED_POSE_CROP",
+      "observed_differences": "Opening: very close blurred back/torso and outstretched arm. Reprise: front-facing Daybreak falling/flying through a vertically streaked city, arms up and one knee toward the camera. No matching pose sequence verified."
+    }
+  ],
+  "editorial_differences": [
+    {
+      "evidence_seconds": [
+        35,
+        849,
+        850,
+        851,
+        852,
+        853,
+        854,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860
+      ],
+      "observation": "The opening includes a gravity-dial insertion at 35s, while the later 849–860s samples condense glass, destruction, monument and mast beats into a short sequence. A single global replay offset is not supported."
+    },
+    {
+      "evidence_seconds": [
+        60,
+        65,
+        863,
+        864,
+        870
+      ],
+      "observation": "At 60s protagonist carries an enormous horizontal rooftop metal element and at 65s picture is black before the backstory. Later samples 863–864s continue Daybreak movement/impact and 870s show his injured body on rubble. Do not substitute the opening ending for the later continuation."
+    }
+  ],
+  "asset_reuse_candidates": [
+    {
+      "asset": "Daybreak character, white/gold suit, sun emblem, cape and glowing halo",
+      "support": "Repeated visible character design in both windows. Camera-dependent cel shadows, expression, deformation and motion still need separate validation."
+    },
+    {
+      "asset": "Adult protagonist, bare torso, gray trousers, single curl and upper-arm band",
+      "support": "Visible in both windows; poses and close-up hand shapes differ."
+    },
+    {
+      "asset": "Night city blocks, gridded facades, plaza, street lights, fountains, trees and broken paving",
+      "support": "Common setting elements. Observed compositions and destruction states differ; do not assume identical world placement without scene-specific reference."
+    },
+    {
+      "asset": "Bronze grouped-hero monument",
+      "support": "Distinctive recurring prop in opening 25s and reprise 854–858s. Orientation, shot scale and Daybreak contact differ."
+    },
+    {
+      "asset": "Metal mast/contact debris and rooftop metal element",
+      "support": "Mast contact visible at45s and859s. The relation of all large rooftop props needs exact shot inspection before merging their assets."
+    },
+    {
+      "asset": "Gold glow, halo, flying debris, speed streaks and LIVE/PANORA graphics",
+      "support": "Effect vocabulary recurs; overlays are not always present and timing differs."
+    }
+  ],
+  "limitations": [
+    "2fps metric grid can miss short inserts and replay intervals with frame-phase differences, heavy crop, retiming, overlays or changed color treatment.",
+    "Only listed timestamps were visually inspected for this reuse task; 865–930s remained largely metric-screened except870s and918s and existing separate sparse end-range research.",
+    "No claim that camera geometry, animation keys or rendered frames are reusable as-is. No Blender scene or quality gate was validated by this research.",
+    "No full-speed audio/video inspection or exact cut-boundary matching was performed here. Do not report sparse source-source comparison as scene final QA.",
+    "No source frames or speech are included in this public metadata. Source pixels may only be used privately as reference, never as Blender output."
+  ],
+  "private_reproducibility": {
+    "script": "private_reference/reuse_analysis/match_windows.py",
+    "metrics": "private_reference/reuse_analysis/sparse_matches.json",
+    "sha256_metrics": "2ec3d1760d9caa35823f300fc1db8c7baaf282436b4374796816149300b612c8",
+    "public_artifact_contains_source_pixels": false
+  },
+  "next_action": "Keep shared asset groups but no render-reuse shortcut. Revisit only when these actual shots enter production or if a specific visually matching interval is found; do not expand this task into full-video clustering."
+}

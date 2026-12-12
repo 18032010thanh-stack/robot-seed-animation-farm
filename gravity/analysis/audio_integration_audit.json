@@ -1,0 +1,290 @@
+{
+  "schema": "audio-integration-audit/1",
+  "status": "AUDITED_PRIVATE_COPY_MUX_VERIFIED_FINAL_INTEGRATION_NOT_YET_WIRED",
+  "scope": "Audio preservation, timestamp/sample integrity and controller integration only. No Blender render, final video, listening pass or action/lip-sync pass was produced.",
+  "controller": {
+    "path": "control/renderctl.py",
+    "sha256_at_audit": "3b84f1d4b0014a0677568f4f97a2ae67042eb2b656e66120ac94b4e7899eafbc",
+    "modified": false,
+    "symbols": [
+      "freeze",
+      "assemble"
+    ],
+    "current_manifest_audio": null,
+    "workflow_modified": false,
+    "findings": [
+      {
+        "id": "AUDIO-01",
+        "severity": "must_fix_for_final_soundtrack",
+        "observed_code": "-c:a aac -ar 48000 -ac 2 -af apad,atrim=duration=total/fps",
+        "effect": "Always decodes/resamples/re-encodes supplied audio and targets video duration. Supplied AAC is 44100Hz stereo and longer than the 34015-frame video. The trim window excludes the final 2942 native-rate sample frames; re-encoding cannot preserve original decoded PCM exactly."
+      },
+      {
+        "id": "AUDIO-02",
+        "severity": "must_fix_or_bypass_for_private_copy_mux",
+        "observed_code": "abs(audio.duration - total/fps) <= 1/fps + .025",
+        "effect": "At30fps the accepted difference is58.333333ms. The legitimate source tail is66.712018ms, so a simple replacement of the codec/filter options with AAC copy would still fail the existing audio-duration gate."
+      },
+      {
+        "id": "AUDIO-03",
+        "severity": "integration_constraint",
+        "observed_code": "freeze requires audio path inside manifest root; assembly validates its SHA256",
+        "effect": "A private audio path cannot be set in the active GitHub manifest without securely making the file available to every freeze/validation job. Keep the current manifest silent and add the private soundtrack after downloading the verified assembled video."
+      },
+      {
+        "id": "AUDIO-04",
+        "severity": "clarification",
+        "observed_code": "No -shortest or output -t in assemble; -frames:v is set",
+        "effect": "The explicit apad/atrim filter is the confirmed tail-trimming cause. Proposed second-stage stream copy has no frame cap or duration cap, so both finite input streams can drain to their original endpoints."
+      }
+    ]
+  },
+  "source_timing": {
+    "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "video_frame_count": 34015,
+    "video_frame_ids_inclusive": [
+      0,
+      34014
+    ],
+    "fps": "30/1",
+    "video_start_seconds": "0",
+    "video_end_seconds_exact": "6803/6",
+    "video_duration_seconds": 1133.8333333333333,
+    "audio_codec": "AAC-LC",
+    "audio_channels": 2,
+    "audio_sample_rate_hz": 44100,
+    "audio_start_seconds": "0",
+    "audio_packet_count": 48833,
+    "decoded_sample_frames_per_channel": 50004992,
+    "audio_end_seconds_exact": "12501248/11025",
+    "audio_duration_seconds": 1133.9000453514739,
+    "audio_tail_seconds_exact": "1471/22050",
+    "audio_tail_milliseconds": 66.71201814058956,
+    "tail_sample_frames_per_channel": 2942,
+    "skip_samples_reported": 0,
+    "discard_padding_reported": 0,
+    "initial_padding_reported": 0,
+    "negative_audio_packet_pts_count": 0,
+    "interpretation": "Preserve the supplied stream exactly. No extra priming removal, padding insertion or offset correction is justified by these observations; unreported encoder delay is not inferred."
+  },
+  "implemented_tool": {
+    "path": "tools/audio_verify.py",
+    "dependencies": "Python standard library plus installed ffmpeg/ffprobe; no new packages",
+    "source_media_read_only": true,
+    "pcm_saved_to_disk": false,
+    "codec_decoding_threads": 1,
+    "checks": [
+      "AAC codec/profile, sample rate, channel layout and extradata",
+      "SHA256 of every ordered encoded packet payload",
+      "Exact interleaved float32 PCM SHA256 and sample count at native rate/channels",
+      "Rational packet PTS/DTS/duration, relative timing sequence and gaps",
+      "Stream start/end/duration and explicit expected offset (default0)",
+      "Skip/discard padding side data and first decoded frame timestamps",
+      "Same FFmpeg build required for exact PCM baseline comparison"
+    ],
+    "limitations": [
+      "Integrity match is not listening or visual timing QA.",
+      "Recompute source baseline on the final verification machine if FFmpeg build differs.",
+      "The tool does not approve video frame coverage; retain controller coverage and final video checks."
+    ]
+  },
+  "verified_private_extraction": {
+    "status": "EXACT_DATA_AND_TIMING_MATCH",
+    "private_path": "private_reference/audio_analysis/reference_soundtrack.m4a",
+    "bytes": 18338794,
+    "sha256": "16ea2ec15de0a1c5016376a7950ff855b5718d244c5f77871760b15873793ede",
+    "evidence": "analysis/audio_extraction_integrity.json",
+    "data_and_timestamps_match_source": true,
+    "argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-n",
+      "-copyts",
+      "-i",
+      "PRIVATE_SOURCE_MP4",
+      "-map",
+      "0:a:0",
+      "-c:a",
+      "copy",
+      "-map_metadata",
+      "-1",
+      "-map_chapters",
+      "-1",
+      "-avoid_negative_ts",
+      "disabled",
+      "-use_editlist",
+      "1",
+      "-movflags",
+      "+faststart",
+      "private_reference/audio_analysis/reference_soundtrack.m4a"
+    ]
+  },
+  "verified_container_remux": {
+    "status": "EXACT_DATA_AND_TIMING_MATCH",
+    "evidence": "analysis/audio_mux_integrity.json",
+    "test_video": "Original source video packets used solely as a private mux/timestamp surrogate; not Blender output and never published.",
+    "video_frames": 34015,
+    "video_duration_seconds_exact": "6803/6",
+    "audio_duration_seconds_exact": "12501248/11025",
+    "container_duration_seconds_reported": "1133.900045",
+    "start_offset_seconds": "0",
+    "pcm_sha256": "5a7fc0d9cfb1e6e87bc5a917324ce8b59b54a8b10ed4912afc14042c6b00bc2c",
+    "packet_payload_sequence_sha256": "e3614b29a00bee526d5fdddebe688199f9b165a39322b80abbcf2cef2dff0103",
+    "data_and_timestamps_match_source": true,
+    "temporary_media_removed_after_audit": true
+  },
+  "negative_control": {
+    "method": "Stream-copy the same private AAC with explicit +0.1s timestamp shift; inspect real resulting file with the verifier.",
+    "candidate_first_pts_seconds": "1/10",
+    "pcm_hash_still_identical": true,
+    "encoded_packet_payload_still_identical": true,
+    "expected_zero_offset_result": "MISMATCH",
+    "failed_checks": [
+      "packet_first_pts_seconds_offset",
+      "packet_first_dts_seconds_offset",
+      "packet_end_seconds_offset",
+      "stream_start_seconds_offset",
+      "stream_end_seconds_offset"
+    ],
+    "explicit_expected_offset_1_over_10_result": "EXACT_DATA_AND_TIMING_MATCH",
+    "interpretation": "Identical PCM does not hide a timestamp shift. Final production must keep expected_offset0 for this supplied source.",
+    "temporary_shifted_audio_removed_after_audit": true
+  },
+  "recommended_minimal_adapter": {
+    "approach": "Keep the existing controller and all render/cache/coverage gates. Assemble the complete silent video on GitHub, download it, and perform one private second-stage MP4 stream-copy mux. Do not place the soundtrack or an audio-containing final in the public workflow upload paths.",
+    "controller_changes_required": false,
+    "preconditions": [
+      "Complete, reviewed34015-frame video at1920x1080,30fps, first presentation timestamp0 and duration34015/30; original render lock, receipts and delivery hash retained.",
+      "Verified private reference_soundtrack.m4a with the recorded hash and source integrity evidence.",
+      "Run source and final PCM comparisons under the same FFmpeg build."
+    ],
+    "mux_argv": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-xerror",
+      "-n",
+      "-copyts",
+      "-i",
+      "VERIFIED_SILENT_VIDEO_MP4",
+      "-i",
+      "PRIVATE_REFERENCE_SOUNDTRACK_M4A",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "copy",
+      "-map_metadata",
+      "-1",
+      "-map_chapters",
+      "-1",
+      "-avoid_negative_ts",
+      "disabled",
+      "-use_editlist",
+      "1",
+      "-movie_timescale",
+      "44100",
+      "-movflags",
+      "+faststart",
+      "PRIVATE_DELIVERY_VIDEO_FINAL_MP4"
+    ],
+    "deliberately_absent_options": [
+      "-shortest",
+      "-t",
+      "-to",
+      "-frames:v",
+      "-ss",
+      "-itsoffset",
+      "-start_at_zero",
+      "-ar",
+      "-ac",
+      "audio filters"
+    ],
+    "why_movie_timescale_44100": "Both30fps frame endpoints and44100Hz audio sample endpoints are exact integers at this movie timescale; audit mux retains container end1133.900045s and the full soundtrack tail.",
+    "verification_argv": [
+      "python",
+      "tools/audio_verify.py",
+      "compare",
+      "--reference-json",
+      "analysis/source_audio_integrity.json",
+      "--candidate",
+      "PRIVATE_DELIVERY_VIDEO_FINAL_MP4",
+      "--expected-offset",
+      "0",
+      "--out",
+      "FINAL_AUDIO_INTEGRITY_JSON"
+    ],
+    "required_receipt_fields": [
+      "silent_video_sha256",
+      "render_lock_id",
+      "source_mp4_sha256",
+      "private_soundtrack_sha256",
+      "final_mp4_sha256",
+      "mux_argv",
+      "ffmpeg_build_identity",
+      "audio_integrity_evidence",
+      "video_count_fps_size_start_end_checks",
+      "listening_status",
+      "visual_sync_status"
+    ],
+    "postconditions": [
+      "34015video frames,30fps,1920x1080,start0 and exact1133.833333...s video stream retained; do not add or omit frames to force equal stream lengths.",
+      "AAC packets, native PCM hash, sample count, stream/packet timestamps and padding match source at offset0.",
+      "Container retains audio endpoint1133.900045...s.",
+      "Apply the same private soundtrack policy to the synchronized side-by-side comparison.",
+      "Actual listening and timing against rebuilt actions remain mandatory and unperformed by this audit."
+    ],
+    "future_single_stage_alternative": "If a later requirement demands one controller call, add a frozen explicit copy-preserve audio policy and separate audio-source timing gate, remove audio filters/resampling, verify exact PCM/timestamps, and secure private input delivery. This is larger than the verified two-stage adapter and has not been implemented."
+  },
+  "privacy": {
+    "soundtrack_in_public_git": false,
+    "original_modified": false,
+    "source_frames_used_as_blender_output": false,
+    "current_workflow_upload_paths_checked": [
+      "gravity/render_frames",
+      "gravity/outputs",
+      "gravity/delivery"
+    ],
+    "private_soundtrack_outside_upload_paths": true,
+    "public_evidence_contains_only_metadata_hashes_and_commands": true
+  },
+  "artifacts": [
+    "tools/audio_verify.py",
+    "analysis/source_audio_integrity.json",
+    "analysis/audio_extraction_integrity.json",
+    "analysis/audio_mux_integrity.json"
+  ],
+  "sources": [
+    {
+      "url": "https://ffmpeg.org/ffmpeg.html",
+      "relevant_sections": [
+        "Streamcopy",
+        "copyts",
+        "shortest",
+        "itsoffset"
+      ]
+    },
+    {
+      "url": "https://ffmpeg.org/ffprobe.html",
+      "relevant_sections": [
+        "show_data_hash",
+        "show_packets",
+        "show_streams"
+      ]
+    },
+    {
+      "local_path": "control/renderctl.py",
+      "relevant_symbols": [
+        "freeze",
+        "assemble"
+      ]
+    }
+  ],
+  "next_action": "Wire the private stream-copy adapter only when the complete approved silent cut is available. Keep current canary render/audio settings untouched."
+}

@@ -7,9 +7,9 @@
   "full_video_qa_passes_completed": 0,
   "current_interval": {
     "start_frame": 8058,
-    "end_frame": 8265,
+    "end_frame": 8117,
     "fps": 30,
-    "gate": "STILL_QA_FAIL_IMPROVED_R02"
+    "gate": "R03_KEYPOSES_REVIEWED_FAIL_NO_MOTION_RENDER_YET"
   },
   "completed": [
     "Read supplied MASTER and audited reusable controller",
@@ -24,16 +24,20 @@
     "Genuine local native f8098 renders R01 and R02 inspected at exact source timestamp; both remain visually unapproved",
     "R01 contour-crossing cause found and removed in authored crouch",
     "23 approximate narrative blocks cover all34015frames, with observed vs ASR-inferred separation",
-    "Five measured source poses recorded for8058\u20138117"
+    "Five measured source poses recorded for8058\u20138117",
+    "R03 first/middle/last source poses rendered and directly compared; no final PASS",
+    "Exact expression switchframes8070/8116 and chalk reveal progression inspected",
+    "Private reference AAC extraction and no-trim stream-copy mux verified for packet, PCM and timestamp integrity"
   ],
   "in_progress": [
-    "R02 native GitHub canary using alternate Ubuntu host label after extended no-runner queue",
-    "R03 graphic refinements and actual first-cut facial states"
+    "R04 early bent elbow and shirt contour repair",
+    "R04 floor analytic light-field repair",
+    "Observed expression and progressive chalk timing implementation"
   ],
   "next": [
-    "Retrieve actual native GitHub artifact when runner is allocated",
-    "Correct remaining R02 differences and validate real keyframes",
-    "Render contiguous source frames8058\u20138117 only after still gate"
+    "Correct remaining first-cut pose/lighting/timing errors",
+    "Render real contiguous source interval after targeted fixes",
+    "Retrieve Github canary artifact when runner is allocated"
   ],
   "limitations": [
     "No scene has passed final graphics and motion gates",
@@ -42,8 +46,9 @@
     "Audio listening is unavailable; ASR is an automatic draft"
   ],
   "run": {
-    "id": 49005003266,
-    "commit": "1382bb24ef32bf3ba999d31ac5377e237352a4a7",
+    "id": 49006447824,
+    "commit": "f65a407d84823944d7c48c661998d7fe2554d8d0",
+    "runner": "ubuntu-22.04",
     "state_last_observed": "queued",
     "artifact_count_last_observed": 0
   }

@@ -1,0 +1,97 @@
+{
+  "schema": "audio-integrity/1",
+  "status": "SNAPSHOT_ONLY_NOT_LISTENING_QA",
+  "file_name": "YTSave.to_YouTube_Media_JjM6StimdM4_What-If-You-Grew-Up-in-100x-Gravity_001_1080p(5).mp4",
+  "file_bytes": 399638028,
+  "file_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "decoder": {
+    "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "build_text_sha256": "4d1ef871a0241a5e6ca4da6a39e18b3ec0c05b4b58e127d95b7a388ba2039e3a",
+    "threads": 1
+  },
+  "audio": {
+    "codec_name": "aac",
+    "profile": "LC",
+    "sample_rate": "44100",
+    "channels": 2,
+    "channel_layout": "stereo",
+    "time_base": "1/44100",
+    "start_pts": 0,
+    "duration_ts": 50004992,
+    "initial_padding": 0,
+    "extradata_hash": "SHA256:cabb50233fa5538a610abfe04caaa74502e99d0bbee694f437026906bf1f1568",
+    "nb_frames": "48833",
+    "r_frame_rate": "0/0",
+    "avg_frame_rate": "0/0",
+    "start_seconds": "0",
+    "duration_seconds": "12501248/11025",
+    "end_seconds": "12501248/11025"
+  },
+  "video": [
+    {
+      "codec_name": "h264",
+      "profile": "High",
+      "time_base": "1/15360",
+      "start_pts": 0,
+      "duration_ts": 17415680,
+      "extradata_hash": "SHA256:5ab6c1ec4b0fb25b3610ffda03d1018ac24924a7fa8e2e41396161a1661fdae3",
+      "nb_frames": "34015",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "start_seconds": "0",
+      "duration_seconds": "6803/6",
+      "end_seconds": "6803/6"
+    }
+  ],
+  "decoded_pcm": {
+    "format": "interleaved_f32le_native_rate_and_channels",
+    "bytes": 400039936,
+    "sample_frames_per_channel": 50004992,
+    "sha256": "5a7fc0d9cfb1e6e87bc5a917324ce8b59b54a8b10ed4912afc14042c6b00bc2c",
+    "duration_seconds": "12501248/11025"
+  },
+  "packets": {
+    "count": 48833,
+    "payload_sequence_sha256": "e3614b29a00bee526d5fdddebe688199f9b165a39322b80abbcf2cef2dff0103",
+    "relative_timing_sha256": "5f56d742ece9c75a444fddd287165668bf3ad19914045559767ecd70eb6b31a4",
+    "padding_side_data_sha256": "3e541346e140792cc62b22028c02c95495e6f1eef388aec912da3cd124c505ad",
+    "first_pts_seconds": "0",
+    "first_dts_seconds": "0",
+    "end_seconds": "12501248/11025",
+    "duration_sum_seconds": "12501248/11025",
+    "noncontiguous_pts_boundaries": 0,
+    "negative_pts_count": 0,
+    "skip_samples_total": 0,
+    "discard_padding_total": 0,
+    "packets_with_side_data": 0
+  },
+  "first_decoded_frames": [
+    {
+      "pts": 0,
+      "best_effort_timestamp": 0,
+      "nb_samples": 1024,
+      "channels": 2
+    },
+    {
+      "pts": 1024,
+      "best_effort_timestamp": 1024,
+      "nb_samples": 1024,
+      "channels": 2
+    }
+  ],
+  "limits": [
+    "Exact PCM comparison requires the same FFmpeg build/decoder settings.",
+    "Raw PCM hashing alone ignores offsets and gaps; packet and stream timing checks are separate.",
+    "Skip/discard metadata and negative packet timestamps are retained as evidence, never silently removed.",
+    "This verifies sound data and timestamps, not listening quality, lips, narration or SFX sync with rebuilt actions."
+  ],
+  "expected_video": {
+    "frames": 34015,
+    "fps": "30",
+    "duration_seconds": "6803/6",
+    "audio_tail_seconds": "1471/22050",
+    "audio_tail_sample_frames": "2942"
+  }
+}

@@ -12,14 +12,16 @@ import random
 REFERENCE_ROOM = {
     'source_seconds': 269.933,
     'reference_size': [960, 540],
-    'wall_corner': [536, 293],
+    'wall_corner': [527, 293],
+    'corner_face_edges_x': [509, 527, 544],
     'vault_center_radii': [-19, 140, 250, 188],
     'window_quad': [[348, 113], [450, 132], [450, 218], [347, 205]],
     'tally_bounds': [240, 174, 104, 111],
     'vent_quad': [[379, 48], [426, 60], [425, 94], [379, 82]],
     'right_hanging_slats_bounds': [733, 191, 57, 65],
     'floor_contact': [453, 350],
-    'floor_outer_ring': [636, 365, 286, 37],
+    'floor_outer_ring': [638, 363, 286, 37],
+    'floor_outer_ring_angle_radians': .05,
     'status': 'authored from observed image; native render comparison still required',
 }
 
@@ -49,42 +51,113 @@ def _elliptic_band(p, cx, cy, rx, ry, irx, iry, a, b, color):
     _poly(p, outer+inner, color)
 
 
+def _soft_field(p, x, y, rx, ry, stops):
+    """Native shader ellipse with an authored intensity profile."""
+    p.c.save();p.c.translate(x,y);p.c.scale(rx,ry)
+    p.el(0,0,1,1,p.grad((0,0,1),stops))
+    p.c.restore()
+
+
+def _material_wear(p, fill, amplitude=.12, scale=.5, alpha_variation=0):
+    """Subtle native procedural surface variation; no image-backed inputs.
+
+    The UVs are authored screen-plane geometry coordinates. This breaks the
+    untextured decal appearance without adding unrelated decorative objects.
+    """
+    if not hasattr(p,'_materials'):
+        return  # Geometry-count inspection uses a minimal non-rendering pad.
+    mat=p._material(fill)
+    if mat.get('room_surface_wear'):
+        return
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next((n for n in nodes if n.bl_idname=='ShaderNodeUVMap'),None)
+    if uv is None:
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='3D'
+    noise.inputs['Scale'].default_value=scale
+    noise.inputs['Detail'].default_value=2.6
+    noise.inputs['Roughness'].default_value=.66
+    links.new(uv.outputs['UV'],noise.inputs['Vector'])
+    variation=nodes.new('ShaderNodeMapRange')
+    variation.inputs['From Min'].default_value=0
+    variation.inputs['From Max'].default_value=1
+    variation.inputs['To Min'].default_value=1-amplitude
+    variation.inputs['To Max'].default_value=1+amplitude
+    links.new(noise.outputs['Fac'],variation.inputs['Value'])
+    multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY'
+    multiply.inputs[0].default_value=1
+    if emission.inputs['Color'].is_linked:
+        old=emission.inputs['Color'].links[0]
+        source=old.from_socket;links.remove(old)
+        links.new(source,multiply.inputs[1])
+    else:
+        multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+    links.new(variation.outputs['Result'],multiply.inputs[2])
+    links.new(multiply.outputs['Color'],emission.inputs['Color'])
+    if alpha_variation:
+        surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+        factor=nodes.new('ShaderNodeMapRange')
+        factor.inputs['From Min'].default_value=0
+        factor.inputs['From Max'].default_value=1
+        factor.inputs['To Min'].default_value=1-alpha_variation
+        factor.inputs['To Max'].default_value=1+alpha_variation
+        links.new(noise.outputs['Fac'],factor.inputs['Value'])
+        alpha=nodes.new('ShaderNodeMath');alpha.operation='MULTIPLY'
+        if surface.inputs[0].is_linked:
+            old=surface.inputs[0].links[0]
+            source=old.from_socket;links.remove(old)
+            links.new(source,alpha.inputs[0])
+        else:
+            alpha.inputs[0].default_value=surface.inputs[0].default_value
+        links.new(factor.outputs['Result'],alpha.inputs[1])
+        links.new(alpha.outputs[0],surface.inputs[0])
+    mat['room_surface_wear']=True
+
+
 def draw_room(p):
     """Emit the chamber at the original camera layout; caller owns finalize()."""
     r = random.Random(269933)
     # Continuous overscan allows the real shot's modest rise without blank edges.
     p.box(-400, -400, 1760, 1300, '10152d')
-    _poly(p, [(-400,-400),(536,-400),(536,301),(-400,336)],
-          p.grad((90,-80,540,330), ['171a35','302c45','2b3454']))
-    _poly(p, [(536,-400),(1360,-400),(1360,329),(536,301)],
-          p.grad((535,30,1010,280), ['302b43','202039','0d1128']))
-    p.glow(327,230,205,131,'345cbe75')
+    left_wall=p.grad((90,-80,540,330), ['171a35','302c45','2d3557'])
+    right_wall=p.grad((535,30,1010,280), ['302b43','1a1b33','0a0e23'])
+    _poly(p, [(-400,-400),(527,-400),(527,301),(-400,336)],left_wall)
+    _poly(p, [(527,-400),(1360,-400),(1360,329),(527,301)],right_wall)
+    _material_wear(p,left_wall,.13,.72)
+    _material_wear(p,right_wall,.14,.72)
+    p.glow(327,230,205,131,'3d60b767')
 
     # Main metal plate seams: left wall recedes toward the right-hand corner.
     left_vertical = [(-70,-400,-48,330),(92,-400,105,323),
-                     (226,-400,236,316),(349,-400,356,308),
-                     (454,-400,460,302),(509,-400,514,299)]
+                     (226,-400,228,316),(356,-400,355,308),
+                     (453,-400,454,302),(508,-400,509,299)]
     for x0,y0,x1,y1 in left_vertical:
-        p.line([x0,y0,(x1,y1)], '151b2d', 2.1)
-        p.line([x0+2,y0,(x1+2,y1)], '77717b24', .8)
-    for pts in [((-400,-268),(536,94)),((-400,37),(536,195)),
-                ((-400,303),(536,291))]:
-        _batch_lines(p,[pts],'151b2d',2)
-        _batch_lines(p,[[(x,y+1.6) for x,y in pts]],'aaa2a323',.75)
-    for x in [594,613,715,865,1037,1223]:
+        p.line([x0,y0,(x1,y1)], '15182f', 1.7)
+        p.line([x0+1.5,y0,(x1+1.5,y1)], '77717b18', .6)
+    for pts in [((-400,-248),(509,76)),((-400,37),(509,190)),
+                ((-400,303),(509,291))]:
+        _batch_lines(p,[pts],'15182f',1.6)
+        _batch_lines(p,[[(x,y+1.2) for x,y in pts]],'aaa2a31b',.6)
+    for x in [598,616,720,867,1037,1223]:
         ybase = 301+(x-536)*.021
-        p.line([x,-400,(x,ybase)], '141a2a', 2.4)
-        p.line([x+2,-400,(x+2,ybase)], '7b738329', .8)
-    for pts in [((536,88),(1360,-172)),((536,183),(1360,65)),
-                ((536,291),(1360,313))]:
-        _batch_lines(p,[pts],'151b2d',2)
-        _batch_lines(p,[[(x,y+1.5) for x,y in pts]],'aaa2a323',.75)
+        p.line([x,-400,(x,ybase)], '14172c', 1.7)
+        p.line([x+1.5,-400,(x+1.5,ybase)], '7b73831c', .6)
+    for pts in [((544,75),(1360,-186)),((544,189),(1360,71)),
+                ((544,291),(1360,313))]:
+        _batch_lines(p,[pts],'15182f',1.6)
+        _batch_lines(p,[[(x,y+1.2) for x,y in pts]],'aaa2a31b',.6)
 
     # Slightly inset structural corner; paired highlights are part of its depth.
-    _poly(p, [(518,-400),(535,-400),(535,301),(518,299)], '252a3a')
-    p.line([522,-400,(522,297)], '746e7828', 1.3)
-    p.line([535,-400,(535,301)], '111b2d', 2.5)
-    p.line([542,-400,(542,301)], '6e657826', 1)
+    _poly(p, [(509,-400),(527,-400),(527,301),(509,299)],
+          p.grad((509,0,527,0),['3d354e','484054']))
+    _poly(p, [(527,-400),(544,-400),(544,301),(527,301)],
+          p.grad((527,0,544,0),['3a344c','302c45']))
+    p.line([509,-400,(509,299)],'191a32',1.3)
+    p.line([527,-400,(527,301)],'302b444b',.9)
+    p.line([544,-400,(544,301)],'17192f',1.3)
+    p.line([509,76,(527,86),(544,75)],'191a31',1.35)
+    p.line([509,190,(527,197),(544,189)],'191a31',1.35)
 
     # Surface wear: large peeled islands and rusty trails define the original
     # wall. Sparse fine scratches support them, not a uniform confetti pattern.
@@ -97,18 +170,41 @@ def draw_room(p):
             paths.append([(x,y),(x+length*.4,y+dy*.8),
                           (x+length,y+dy),(x+length*.74,y+dy+2)])
         _batch_lines(p,paths,color,width)
-    for _ in range(155):
+    peel_colors=['8e7e9717','79758f19','6d687f1d',
+                 'b09a9e0f','8e687e11','14172c29']
+    for _ in range(125):
         x=r.uniform(235,955);y=r.uniform(-55,290)
         if 344<x<455 and 106<y<221:
             continue
-        rx=r.uniform(2.5,10);ry=r.uniform(4,19)
+        rx=r.uniform(2.5,9);ry=r.uniform(4,16)
         shape=[]
         for j in range(14):
             a=2*pi*j/14
-            rad=r.uniform(.38,1)
+            rad=r.uniform(.33,1)
             shape.append((x+rx*cos(a)*rad,y+ry*sin(a)*rad))
-        _poly(p,shape,r.choice(['8e7e972b','79758f30','6d687f38',
-                               'b09a9e20','8e687e22','14172c36']))
+        _poly(p,shape,r.choice(peel_colors))
+    for color in peel_colors:
+        _material_wear(p,color,.24,.47,.55)
+    # Layered branching paint losses observed around the lit window panel.
+    # Broad silhouettes are fixed authoring landmarks rather than new scatter.
+    wear_shapes=[
+      [(272,76),(279,79),(281,86),(287,90),(281,88),(279,94),(275,86)],
+      [(288,118),(295,116),(301,122),(295,124),(292,129),(285,127),(288,123)],
+      [(366,241),(372,239),(373,248),(378,245),(381,252),(389,253),(384,259),
+       (389,266),(382,264),(378,272),(375,260),(369,261),(371,252)],
+      [(419,96),(428,100),(425,105),(430,108),(422,107),(417,100)],
+      [(467,121),(474,126),(472,132),(478,139),(475,148),(469,139),(466,143),(463,134)],
+      [(483,207),(489,211),(487,222),(494,226),(491,233),(484,228),(481,216)],
+      [(298,47),(306,50),(312,58),(308,57),(307,64),(301,55)],
+      [(576,117),(580,110),(582,120),(588,125),(585,130),(581,124),(576,126)]
+    ]
+    for i,shape in enumerate(wear_shapes):
+        _poly(p,shape,peel_colors[i%3])
+        x0,y0=shape[0]
+        _poly(p,[(x0+(x-x0)*.72,y0+(y-y0)*.82) for x,y in shape],
+              'a69aa50b' if i%2 else '55566f12')
+    _material_wear(p,'a69aa50b',.24,.52,.6)
+    _material_wear(p,'55566f12',.24,.52,.6)
     rust=[]
     for _ in range(86):
         x=r.uniform(231,1000);y=r.uniform(-70,246)
@@ -117,17 +213,17 @@ def draw_room(p):
         length=r.uniform(12,74)
         rust.append([(x,y),(x+r.uniform(-1,1),y+length*.45),
                      (x+r.uniform(-1.5,1.5),min(290,y+length))])
-    _batch_lines(p,rust,'78434d29',1.6)
+    _batch_lines(p,rust,'75495113',1.1)
     seam_chips=[]
-    for xbase in [230,354,458,511,595,713,866]:
+    for xbase in [228,355,454,509,598,720,867]:
         for _ in range(31):
             y=r.uniform(-40,290);x=xbase+r.uniform(-1.8,1.8)
             seam_chips.append([(x,y),(x+r.uniform(-1.3,1.3),y+r.uniform(.6,3.1))])
-    _batch_lines(p,seam_chips,'c1bec94d',.8)
+    _batch_lines(p,seam_chips,'b2afc130',.7)
 
     # Rivet heads catch small highlights along metal joints.
     rivets=[]
-    for x in [235,355,460,514,594,614,715,865]:
+    for x in [228,355,454,509,598,616,720,867]:
         for y in [8,69,145,210,284]:
             rivets.append((x+r.uniform(-1,1),y+r.uniform(-4,4)))
     for x,y in rivets:
@@ -144,7 +240,9 @@ def draw_room(p):
     p.el(-19,140,236,178,'242843','0c142e',2.1)
     p.el(-19,140,225,170,None,'5360803b',1.1)
     p.el(-19,140,216,163,None,'111b30',2.4)
-    p.el(-19,140,198,150,p.grad((-100,19,194,284),['10162e','162347','203562']), '0c142c',2.2)
+    vault_fill=p.grad((-100,19,194,284),['0f142b','141d40','1b2d56'])
+    p.el(-19,140,198,150,vault_fill, '0c142c',2.2)
+    _material_wear(p,vault_fill,.17,.64)
     p.el(-19,140,190,144,None,'5a658b29',.8)
     for j in range(24):
         a=-pi+2*pi*j/24
@@ -205,8 +303,9 @@ def draw_room(p):
 
     # Dense chalk tally clusters; all strokes remain native geometry.
     tally_paths=[[],[],[]]
-    for row in range(14):
-        for col in range(9):
+    tally_counts=[8,8,9,9,10,9,9,9,9,9,9,9,9,9]
+    for row,count in enumerate(tally_counts):
+        for col in range(count):
             x=242+col*10.6+r.uniform(-1.1,1.1)
             y=176+row*7.4+col*.35+r.uniform(-.8,.8)
             for tick in range(4):
@@ -215,6 +314,7 @@ def draw_room(p):
             tally_paths[(row+col)%3].append([(x-.7,y+3.7),(x+5.8,y+.7)])
     for paths,color in zip(tally_paths,['b8cbeb60','ced2df54','a8bfd96c']):
         _batch_lines(p,paths,color,.72)
+        _material_wear(p,color,.20,.8,.52)
     # A few looser tallies at window-right, partly hidden by actor.
     ticks=[]
     for row in range(5):
@@ -225,10 +325,11 @@ def draw_room(p):
 
     # Upper-right framed picture, only its lower left portion lies in the crop.
     _poly(p,[(711,-120),(1160,-196),(1160,30),(711,101)],'0d1427','0b1428',3)
-    _poly(p,[(724,-108),(1147,-181),(1147,18),(724,79)],'152d43',None)
-    _poly(p,[(724,0),(1147,-65),(1147,18),(724,79)],'173b38',None)
-    _poly(p,[(724,41),(811,7),(893,-8),(959,8),(1147,-24),(1147,18),(724,79)],'174035',None)
-    _poly(p,[(724,0),(750,0),(839,56),(811,60)],'47626837',None)
+    _poly(p,[(724,-108),(1147,-181),(1147,18),(724,79)],'193651',None)
+    _poly(p,[(724,41),(795,11),(836,2),(905,-10),(1147,-65),
+             (1147,18),(724,79)],'123c35',None)
+    _poly(p,[(747,31),(767,22),(852,61),(828,66)],'506b6d2c',None)
+    _poly(p,[(824,4),(846,-3),(927,48),(900,52)],'54716e23',None)
     p.line([712,100,(1160,29)],'31314a',2)
 
     # Pipes, wall fittings and the hanging mustard-colored slatted object.
@@ -258,9 +359,15 @@ def draw_room(p):
     _poly(p,[(354,303),(416,302),(416,310),(354,310)],'735137','242538',1.5)
     p.line([358,295,(416,295)],'b091636e',1.1)
     floor_poly=[(-400,330),(536,306),(1360,319),(1360,900),(-400,900)]
-    _poly(p,floor_poly,p.grad((0,310,0,670),['3b4260','2b3558','1a2545','111b34']),None)
-    p.glow(466,340,325,63,'c4c1d460')
-    p.glow(363,324,271,33,'bac5dd1c')
+    floor_fill=p.grad((0,310,0,670),[
+        (0,'212641'),(.11,'202b4a'),(.25,'273253'),(.47,'1f2747'),(1,'111b34')])
+    _poly(p,floor_poly,floor_fill,None)
+    _material_wear(p,floor_fill,.10,.63)
+    # Keep the far-left floor dark while retaining the source's brighter band
+    # around x240–550. One broad smooth white ellipse was the R02 error.
+    _soft_field(p,466,340,330,55,[(0,'bbb5c85b'),(.25,'bbb5c857'),
+                (.60,'bbb5c83e'),(.78,'bbb5c826'),(.88,'bbb5c800'),(1,'bbb5c800')])
+    p.glow(450,365,320,100,'7287bc2d')
 
     # Authored source floor divisions. Most apparent curves are broad, faint
     # perspective circles; a bright fan of radial grid lines is absent.
@@ -270,19 +377,24 @@ def draw_room(p):
                  [(299,323),(87,353),(-180,396)],
                  [(761,322),(893,349),(1093,394)] ]
     _batch_lines(p,floorlines,'a6b1cb12',.8)
-    p.line([637,334,(616,361),(594,401),(565,456),(523,540)],'aebdda24',2.4)
-    p.path([188,394,(384,451,753,480,1070,471)],None,'bbc7dd25',2.6)
+    p.line([637,334,(616,361),(594,401),(565,456),(523,540)],'aebdda09',3.2)
+    p.line([637,334,(616,361),(594,401),(565,456),(523,540)],'aebdda11',1.5)
+    p.path([188,394,(384,451,753,480,1070,471)],None,'bbc7dd09',3.6)
+    p.path([188,394,(384,451,753,480,1070,471)],None,'bbc7dd13',1.7)
     p.path([-120,443,(148,419,376,381,574,344)],None,'a3b2ce15',1.1)
     # One tilted wide ellipse and one restrained inner pressure mark.
-    p.el(638,363,286,37,None,'b5c1dc1a',1.6,ang=.05)
-    p.el(642,354,107,17,None,'b7b0c51c',.75,ang=.045)
+    p.el(638,363,286,37,None,'b5c1dc05',2.8,ang=.05)
+    p.el(638,363,286,37,None,'b5c1dc0b',1.1,ang=.05)
+    p.el(642,354,107,17,None,'b7b0c50d',.7,ang=.045)
 
     # The feet sit in a real irregular, shallow depression. A filled basin and
     # chipped lip reproduce occlusion without concentric wire contours.
+    basin_fill=p.grad((450,337,450,366),['a99fa33c','77718070','423e5944'])
     p.path([360,350,(367,341,408,338,451,339),
             (496,339,528,343,535,350),(537,357,492,365,446,362),
             (406,363,369,359,360,350),'Z'],
-           p.grad((450,337,450,366),['a99fa34a','77718081','423e5955']),None,0)
+           basin_fill,None,0)
+    _material_wear(p,basin_fill,.20,.7,.3)
     p.path([365,350,(373,344,391,342,405,342)],None,'d4c3c356',1.15)
     p.path([367,352,(384,359,416,360,443,359),
             (480,361,515,358,531,353)],None,'3f3c518c',1.1)
@@ -296,7 +408,7 @@ def draw_room(p):
         x=449+88*cos(a);y=350+11*sin(a)
         rimchips.append([(x,y),(x+r.uniform(-3,3),y+r.uniform(-2,2)),
                          (x+r.uniform(1,5),y+r.uniform(-1.5,1.5))])
-    _batch_lines(p,rimchips,'c3afb253',.7)
+    _batch_lines(p,rimchips,'b8a9b32b',.6)
     # Observed cracks branch asymmetrically out of the contact patch.
     _batch_lines(p,[[(443,355),(437,360),(444,364),(433,371),(427,380),(425,385)],
                     [(438,356),(406,359),(381,366),(339,377),(292,388),
@@ -316,10 +428,12 @@ def draw_room(p):
     for _ in range(66):
         a=r.random()*2*pi;u=r.random()**.5
         x=610+69*cos(a)*u;y=352+12*sin(a)*u
-        w=r.uniform(1.5,8);h=r.uniform(.5,2.2)
+        w=r.uniform(1.5,6);h=r.uniform(.5,1.7)
         _poly(p,[(x-w,y),(x-w*.4,y-h),(x+w*.35,y-h*.7),
                  (x+w,y),(x+w*.6,y+h),(x-w*.6,y+h*.4)],
-              r.choice(['2530445a','242b414d','34344948','1d2c435a']))
+              r.choice(['25304448','242b413d','34344938','1d2c4348']))
+    for color in ['25304448','242b413d','34344938','1d2c4348']:
+        _material_wear(p,color,.25,.75,.4)
     # Light scratches on the wider floor; retain the dark foreground falloff.
     floorwear=[]
     for _ in range(42):

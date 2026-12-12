@@ -1,4 +1,4 @@
-"""Source-f8098 head and native chalk geometry.
+"""Source-8058–8117 head states and native chalk geometry.
 
 Landmarks/colors were observed in the private exact reference frame. No image,
 font, pixel buffer, external artwork or custom renderer is read by this module.
@@ -10,9 +10,12 @@ import random
 from contextlib import contextmanager
 
 INK='0a0616'
-_HEAD=[0,-56.0,(-25,-56.8,-48,-39,-54,-15),
-       (-61,10,-49,37,-25,51),(-7,62,20,56,39,39),
-       (56,23,61,3,54,-18),(47,-39,24,-55,0,-56.0),'Z']
+# Radius56.5 includes the1.75-unit outline. Four long arcs keep the observed
+# almost circular cranium; the earlier short lower arc made a pointed chin.
+_HEAD=[0,-54.75,(-28.2,-55.2,-53.8,-32.3,-54.75,-2),
+       (-55.7,28.0,-31.8,54.75,-1.4,54.75),
+       (29.9,54.75,54.9,30.3,54.75,.2),
+       (54.75,-29.7,29.1,-54.4,0,-54.75),'Z']
 
 
 @contextmanager
@@ -71,14 +74,85 @@ def _grit_mouth(p):
     p.line([25.2,14.7,(25.2,21.5)],INK,1.0)
 
 
-def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False):
-    """Draw the source-specific angry/open-eyed head, with caller transform.
+def _pant_eyes(p,weary):
+    # Both source states have heavy upper lids and visible dark pupils. Early
+    # brows lift at their inner ends; late brows are almost level, not angry.
+    shift=-1.4 if weary else 0
+    with _tx(p,shift,0):
+        p.path([1.0,-3.0,(11.8,-5.0),(11.4,.9,8.4,5.1,5.2,4.9),
+                (2.7,4.5,.9,.8,1.0,-3.0),'Z'],INK,None)
+        p.line([-.2,-2.5,(3.9,-3.5,9.4,-4.4,13.0,-5.0)],INK,2.7)
+        p.path([35.3,-4.4,(44.5,-1.8),(43.5,3.3,41.5,5.3,39.1,4.2),
+                (36.7,3.0,35.4,-.2,35.3,-4.4),'Z'],INK,None)
+        p.line([33.1,-5.1,(37.3,-3.7,41.5,-2.1,45.8,-1.2)],INK,2.5)
+    if weary:
+        p.line([-5.8,-18.2,(.5,-19.1,8.8,-18.8,14.6,-17.7)],INK,3.0)
+        p.line([31.6,-18.7,(36.5,-19.8,42.5,-19.8,47.2,-18.2)],INK,2.9)
+    else:
+        p.line([-4.0,-15.9,(2.2,-19.5,9.0,-22.4,14.9,-24.3)],INK,3.0)
+        p.line([32.2,-24.3,(37.9,-22.3,42.1,-18.9,46.6,-15.9)],INK,3.0)
 
-    f8098: draw_head(p, 539, 217, 56.5). Optional sweat is a separate mark;
-    f8098 uses sweat=False. Other mouth/eye states require their actual source
-    pose and are intentionally not silently replaced with this expression.
+
+def _pant_mouth(p,weary):
+    # Measured source boxes:8058 [542.5,191.5,556.5,208.5];8117
+    # [557.5,234.5,574,249.5]. A dark cavity and small lower tongue are visible.
+    if weary:
+        p.path([21.5,12.4,(26.5,12.2,30.0,15.4,30.0,19.8),
+                (30.0,24.3,26.8,27.0,21.6,27.0),
+                (16.8,27.0,13.6,24.0,13.6,19.7),
+                (13.6,15.5,16.8,12.4,21.5,12.4),'Z'],'120816',None)
+        p.path([16.2,23.8,(18.7,20.5,24.9,20.6,27.3,23.5),
+                (26.1,25.4,24.3,26.0,21.7,26.0),
+                (19.2,26.0,17.4,25.4,16.2,23.8),'Z'],'472d40',None)
+    else:
+        p.path([22.8,9.9,(26.8,9.9,29.8,13.4,29.8,18.4),
+                (29.8,23.8,27.0,26.8,22.8,26.8),
+                (18.5,26.8,15.9,23.6,15.9,18.4),
+                (15.9,13.4,18.6,9.9,22.8,9.9),'Z'],'120816',None)
+        p.path([18.7,23.1,(19.3,20.6,25.7,20.1,27.0,22.8),
+                (26.2,25.0,24.7,25.5,22.8,25.5),
+                (20.7,25.5,19.3,24.8,18.7,23.1),'Z'],'54293f',None)
+
+
+def _pant_cheeks(p):
+    # Unequal color/size is intentional: the right cheek sits in the light.
+    # A short alpha edge softens the marks without any image or raster mask.
+    for x,y,rx,ry,color in [(-7.5,13,10,4.5,'44344d'),
+                           (46,12.1,6,5.5,'ac7d8b')]:
+        with _tx(p,x,y,rx,ry):
+            p.el(0,0,1,1,p.grad((0,0,1),[(0,color+'ff'),(.72,color+'f0'),
+                                        (.94,color+'80'),(1,color+'00')]),None)
+
+
+def _sweat_marks(p,early):
+    if early:
+        # Two observed drops at8058. The small drop overlaps the silhouette.
+        with _tx(p,-42.1,-27.0):
+            p.path([-.8,-7.2,(-3.0,-3.9,-4.8,.1,-4.6,3.1),
+                    (-4.4,8.2,4.5,8.0,4.5,2.4),
+                    (4.4,-1.4,1.8,-5.2,-.8,-7.2),'Z'],
+                   p.grad((0,-5,0,6),['91a9bb','6d91a7','4d6b82']),INK,.9)
+        with _tx(p,-54,-8.9):
+            p.path([0,-4.0,(-1.5,-1.7,-2.4,1.0,-1.8,2.8),
+                    (-.9,4.9,2.4,3.5,2.3,1.0),
+                    (2.0,-.6,.9,-2.7,0,-4.0),'Z'],'4a5974',INK,.7)
+    else:
+        # Exact native8117 crop shows this tiny residual mark at(498,194).
+        # It was missed by the initial keypose table, which listed no sweat.
+        with _tx(p,-44.4,-26.9):
+            p.path([0,-2.0,(-.8,-.9,-1.2,.7,-.9,1.5),
+                    (-.4,2.7,1.3,2.2,1.1,.7),
+                    (.8,-.4,.3,-1.5,0,-2.0),'Z'],'756d7c',INK,.35)
+
+
+def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False):
+    """Draw the observed crouch head states with the caller's pose transform.
+
+    f8098 uses grit, no sweat. Pant/effort=False is the pained8058 face;
+    pant/effort=True is the weary8117 face with the persistent red vein.
+    Radius is the intended outer radius, including the thick outline.
     """
-    if expression not in ('grit','angry','stern'):
+    if expression not in ('grit','angry','stern','pant'):
         raise NotImplementedError('Head state must be authored against its source pose: '+str(expression))
     if r<=0:raise ValueError('Head radius must be positive')
     with _tx(p,cx,cy,r/56.5):
@@ -89,31 +163,38 @@ def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False):
                 (21.1,-62.8,14.5,-62.1,11.3,-65.1)],INK,6.5)
         p.path(_HEAD,'41455e',None)
         p.c.save();_trace(p.c,_HEAD);p.c.clip()
-        # Anisotropic source shading: brightest region is above/right of the
-        # face, while the left and lower face stay cool navy/lavender. Stops
-        # follow measured source colors instead of a generic sphere shader.
-        with _tx(p,36,-42,48,80):
-            p.box(-3,-3,6,6,p.grad((0,0,1),[
-                (0,'d1c4bf'),(.36,'c0b9ba'),(.48,'bcb4bd'),
-                (.64,'aea3a9'),(.70,'a49ea6'),(.82,'6a6b80'),
-                (.94,'4a4c63'),(1,'41455e')]))
-        p.box(-75,-70,150,50,p.grad((0,-59,0,-29),[
-            (0,'eed9bbff'),(.25,'dcc4b699'),(.65,'d6c2b73b'),(1,'c7b4b400')]))
+        # Broad top light plus soft side light reproduce the observed crescent
+        # shading. R02's single narrow ellipse created a false vertical dark
+        # boundary at x521,y185 and overlit x562,y213. These are procedural
+        # color fields from measured colors, not a reference image texture.
+        p.box(-75,-75,150,150,p.grad((18,-60,-16,53),[
+            (0,'d3c4b4'),(.10,'c8b5b0'),(.20,'d0c3bf'),
+            (.24,'b8adb4'),(.29,'a49da7'),(.34,'8c8796'),
+            (.37,'787583'),(.44,'575d73'),(.56,'4a4e67'),
+            (.72,'41455e'),(1,'41455e')]))
+        with _tx(p,58,-6,45,80):
+            p.box(-4,-3,8,6,p.grad((0,0,1),[
+                (0,'c9bbc4c0'),(.25,'d0c3bfcd'),(.40,'c0b3b5c4'),
+                (.55,'b9acb29a'),(.70,'b9acb24a'),
+                (.85,'b7aab224'),(.95,'b7aab20d'),(1,'b7aab200')]))
+        # The source has a quiet, clearly bounded cool crescent below the jaw.
+        p.path([-58,3,(-49,28,-28,44.3,-1.5,44.8),
+                (25,46,46,29,58,8),(65,65),(-65,65),'Z'],'3d415c',None)
         # Narrow warm edge, concentrated on the upper and right-facing arc.
-        p.line([-44,-34,(-33,-48,-15,-53.3,0,-53.7),
-                (23,-52.6,43,-34,50.9,-13.8),
-                (56.1,.4,54.6,15.0,48.5,28.2)],'dec59e',2.1)
-        p.line([-31,-46,(-18,-52.1,-6,-53.1,0,-53.1),
-                (20,-51.9,39,-37.3,47.6,-21.2)],'f1dcb5',.9)
+        p.line([-42.3,-32.4,(-31.8,-46.2,-15,-51.7,0,-52.1),
+                (23,-51.0,41.7,-33,49.5,-13.0),
+                (54.4,.4,52.9,14.5,47.2,27.3)],'dec59e',2.1)
+        p.line([-30,-44.4,(-18,-50.5,-6,-51.5,0,-51.5),
+                (20,-50.3,38,-35.8,46.2,-20.4)],'f1dcb5',.9)
         p.c.restore()
         p.path(_HEAD,None,INK,3.5)
-        _grit_eyes(p);_grit_mouth(p)
+        if expression=='pant':
+            if not effort:_pant_cheeks(p)
+            _pant_eyes(p,effort);_pant_mouth(p,effort)
+        else:
+            _grit_eyes(p);_grit_mouth(p)
         if expression in ('grit','angry') or effort:_anger_mark(p)
-        if sweat:
-            with _tx(p,-44,-29):
-                p.path([0,-6,(-4.8,.9,-4.0,5.8,.1,6.0),
-                        (4.3,5.8,4.4,1.2,0,-6),'Z'],'a9bad8',INK,.7)
-                p.line([-.7,-1.9,(-2.0,1.0,-2.0,2.0,-1.6,2.7)],'e1e5ee',.65)
+        if sweat:_sweat_marks(p,expression=='pant' and not effort)
 
 
 def _flatten(q,tolerance=.10):
