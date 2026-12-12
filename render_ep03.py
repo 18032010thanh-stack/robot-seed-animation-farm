@@ -41,25 +41,37 @@ class Episode03(ParkPreviewRenderer):
                 actor=next(a for a in f["actors"] if a["name"]==who)
                 hx,hy=scene_xy(*actor["points"]["head"])
                 cx=clamp(hx,174,906)
-                self.text(c,label,cx,hy-140,34,tracking=3,max_width=330,red_words=["TOMORROW.","STOP.","LIMITS.","GIVEN."],alpha=alpha,glow=7,reveal=clamp((t-start)/.18))
+                anchor_y=scene_xy(0,1120 if f["day"]==365 else 1170)[1]-72
+                self.text(c,label,cx,anchor_y,34,tracking=3,max_width=330,red_words=["TOMORROW.","STOP.","LIMITS.","GIVEN."],alpha=alpha,glow=7,reveal=clamp((t-start)/.18))
     def draw_frame(self,n,im,out):
         f=ep03.evaluate_frame(n);t=f["time"];surf=skia.Surface(1080,1920);c=surf.getCanvas();c.clear(skia.ColorBLACK)
         c.saveLayerAlpha(None,round(f["scene_alpha"]*255))
         c.save();c.translate(540,SCENE_GROUND);c.scale(SCENE_SCALE,SCENE_SCALE);c.translate(-540,-1570)
         c.drawImage(self.background(f["day"]==365),0,0)
-        if f["day"]==365:self.winter_surface(c,t)
+        if f["day"]==365:
+            self.winter_surface(c,t)
+            pulse=smooth(39.25,39.44,t)*(1-smooth(39.68,40.4,t))
+            self.radial(c,900,1320,325,(89,52,42),.12*pulse)
         # Modest ground shadows and original-style soft glow under Blender
         # shapes. The visible white core and the continuous rope are Blender.
         for a in f["actors"]:
             x=a["points"]["pelvis"][0];h=a.get("jump_height",0.)
-            c.drawOval(skia.Rect.MakeLTRB(x-53,1566,x+53,1576),paint((4,4,5),.30*(1-h/220),blur=3))
+            spread=40+min(24,h*.16)
+            c.drawOval(skia.Rect.MakeLTRB(x-spread,1568,x+spread,1576),paint((4,4,5),max(.09,.42*(1-h/245)),blur=3+h*.026))
+            if a.get("ground_contact"):
+                for side in ("l","r"):
+                    fx,fy=a["points"]["ankle_"+side]
+                    c.drawOval(skia.Rect.MakeLTRB(fx-16,1569,fx+16,1575),paint((6,6,7),.37,blur=2))
         for a in f["actors"]:
             strain=a.get("strain",0.)
             if strain>.01:
                 for side in ("l","r"):
-                    pts=[a["points"][k+"_"+side] for k in ("wrist","elbow","shoulder")]
-                    c.drawPath(line_path(pts),paint((151,18,34),.52*strain,31,12))
-        alpha=im.getchannel("A")
+                    w=a["points"]["wrist_"+side];el=a["points"]["elbow_"+side]
+                    pts=[w,(w[0]+.60*(el[0]-w[0]),w[1]+.60*(el[1]-w[1]))]
+                    c.drawPath(line_path(pts),paint((151,18,34),.35*strain,24,8))
+        pixels=np.asarray(im)
+        mask=np.minimum(pixels[:,:,:3].min(axis=2),pixels[:,:,3])
+        alpha=Image.fromarray(np.where(mask>190,pixels[:,:,3],0).astype(np.uint8))
         glow=Image.new("RGBA",im.size,(235,235,235,0))
         glow.putalpha(alpha.filter(ImageFilter.GaussianBlur(8)).point(lambda x:round(x*.13)))
         gl=skia.Image.fromarray(np.asarray(glow),colorType=skia.ColorType.kRGBA_8888_ColorType,alphaType=skia.AlphaType.kUnpremul_AlphaType)

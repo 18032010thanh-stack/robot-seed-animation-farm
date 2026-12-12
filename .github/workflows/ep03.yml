@@ -1,9 +1,11 @@
-name: WILLFORGE EP03 R05 structure repair preview only
+name: WILLFORGE EP03 R06 complete quality audit preview
 on:
   push:
-    branches: [willforge-ep03-structure-preview-r05]
+    branches: [willforge-ep03-quality-preview-r06]
     paths:
       - 'src/ep03.py'
+      - 'src/ep03_rope.py'
+      - 'tools/ep03_r06_audit.py'
       - 'src/ep03_geometry.py'
       - 'render_ep03.py'
       - 'data/ep03_timeline.json'
@@ -32,6 +34,7 @@ jobs:
           python -m src.motion > out/check/ep01.json
           python -m src.ep02 > out/check/ep02.json
           python -m src.ep03 > out/check/ep03.json
+          PYTHONPATH=. python tools/ep03_r06_audit.py > out/check/rope_audit.json
           python -c 'from src.ep03 import SCHEDULE; import json; print(json.dumps(SCHEDULE,indent=2))' > out/check/locked_schedule.json
       - id: mode
         run: python -c 'import json; m=json.load(open("ep03_request.json"))["mode"]; assert m == "proof"; print("mode="+m)' >> "$GITHUB_OUTPUT"
@@ -65,10 +68,10 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements-render.txt
           python tools/fetch_fonts.py
           blender --version
-      - name: Native Blender still proof all four chapters
+      - name: Native Blender still proof of repaired details
         run: |
-          python render_ep03.py --frames 50,230,520,640,1018,1024,1085,1230,1445,1530,1669,1680,1690,1710,1900,2280 --output out/proof --save-scene
-          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 16 --title 'EP03 R05 structure and climax'
+          python render_ep03.py --frames 50,180,181,230,294,318,516,522,640,1018,1024,1085,1230,1445,1530,1669,1680,1690,1710,1858,1900,2280 --output out/proof --save-scene
+          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 22 --title 'EP03 R06 arc rope and power poses'
       - name: Publish ep03-blender-proof-${{ github.run_id }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -83,14 +86,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
-      max-parallel: 4
+      max-parallel: 6
       fail-fast: false
       matrix:
         include:
-          - {label: day01, start: 24, end: 168}
+          - {label: day01, start: 120, end: 240}
+          - {label: snag, start: 252, end: 366}
           - {label: recovery, start: 480, end: 660}
-          - {label: day30, start: 1008, end: 1152}
+          - {label: day30, start: 990, end: 1158}
           - {label: day365, start: 1644, end: 1848}
+          - {label: ending, start: 2190, end: 2309}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
