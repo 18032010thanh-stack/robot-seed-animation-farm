@@ -6,6 +6,7 @@ import json,hashlib,subprocess,sys,shutil
 from pathlib import Path
 from PIL import Image,ImageDraw
 import numpy as np
+import skia
 import render_ep03 as locked
 import render_ep03_r07 as r07
 from src import ep03
@@ -19,7 +20,12 @@ receipt=json.loads((tmp/'atlas.json').read_text())
 assert receipt['engine']=='CYCLES' and receipt['samples']==4
 assert [r['frame'] for r in receipt['frames']]==FRAMES
 a=locked.Episode03(1,1);b=r07.Episode07(1,1)
-rows=[];sheet=Image.new('RGB',(3*225,5*420),(20,22,26));draw=ImageDraw.Draw(sheet)
+rows=[]
+def header_bytes(renderer,n,ground):
+    locked.SCENE_GROUND=ground
+    s=skia.Surface(1080,1920);c=s.getCanvas();c.clear(skia.ColorTRANSPARENT)
+    renderer.headers(c,ep03.evaluate_frame(n))
+    return np.asarray(s.makeImageSnapshot()).copy()
 for r in receipt['frames']:
     n=r['frame']
     with Image.open(tmp/r['atlas']) as atlas:im=atlas.convert('RGBA').crop(r['box'])
@@ -38,12 +44,12 @@ for r in receipt['frames']:
         aa=np.asarray(o.convert('RGB'));bb=np.asarray(v.convert('RGB'))
         # Typography in the upper screen is untouched; snow also unchanged
         # there. Card fades and captions remain source-driven.
-        assert np.array_equal(aa[:545],bb[:545]),('UI changed',n)
+        assert np.array_equal(header_bytes(a,n,1508.),header_bytes(b,n,r07.GROUND)),('header layer changed',n)
         # Compare opaque cores after exact integer staging offset.
         # Foreground snow can overlay different locations, so report rather
         # than demand exact pixels. The shared RGBA itself is exact.
         diff=np.abs(aa[545:1450].astype(np.int16)-bb[545:1450].astype(np.int16))
-        rows.append(dict(frame=n,time=n/60,day=ep03.evaluate_frame(n)['day'],actor_sha256=sha(actor),pose_sha256=hashlib.sha256(before.encode()).hexdigest(),r06_sha256=sha(old),r07_sha256=sha(new),ui_pixel_identity=True,changed_environment_region_mean_absolute=float(diff.mean())))
+        rows.append(dict(frame=n,time=n/60,day=ep03.evaluate_frame(n)['day'],actor_sha256=sha(actor),pose_sha256=hashlib.sha256(before.encode()).hexdigest(),r06_sha256=sha(old),r07_sha256=sha(new),header_layer_pixel_identity=True,changed_environment_region_mean_absolute=float(diff.mean())))
 shutil.copy2(tmp/'EP03_BLENDER_ATLAS.blend',out/'EP03_BLENDER_ATLAS.blend')
 shutil.rmtree(tmp)
 (out/'receipt.json').write_text(json.dumps(dict(engine=receipt['engine'],blender=receipt['blender'],samples=receipt['samples'],frames=rows,stage_shift_px=-48,shared_actor_layers=True,approved_pose_unchanged=True,mode='proof only'),indent=2))

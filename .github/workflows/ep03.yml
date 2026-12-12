@@ -12,7 +12,7 @@ permissions:
   actions: read
 concurrency:
   group: ep03-r07-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   proof:
     runs-on: ubuntu-24.04
