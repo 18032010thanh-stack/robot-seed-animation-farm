@@ -1,0 +1,90 @@
+"""Production composite: actual Blender actor and rope render + unchanged approved
+native Skia backdrop/UI/weather. No reference-video image pixels used."""
+import argparse,hashlib,json,sys,subprocess,time,shutil
+from pathlib import Path
+from PIL import Image,ImageFilter
+import numpy as np
+import skia
+import render as original
+from render import paint,line_path,rgba,smooth,clamp
+from render_ep02_park import ParkPreviewRenderer
+from src import ep03
+class Episode03(ParkPreviewRenderer):
+    def asset(self,c,name,rect_,tint=None,alpha=1.,src=None,**kw):
+        if getattr(self,"_park_background_active",False) and name=="bar":return
+        return super().asset(c,name,rect_,tint=tint,alpha=alpha,src=src,**kw)
+    def winter_surface(self,c,t):
+        q=smooth(38.,40.,t);top=round(72+104*q)
+        p=skia.Paint(AntiAlias=True)
+        p.setShader(skia.GradientShader.MakeLinear([(0,1570),(0,1620)],[rgba((top,top+1,top+3)),rgba((round(26+14*q),)*3),rgba((10,10,10))],[0,.6,1]))
+        c.drawRect(skia.Rect.MakeLTRB(0,1570,1080,1620),p)
+    def headers(self,c,f):
+        original.Renderer.headers(self,c,f)
+        self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,color=(184,187,192),glow=0)
+        lab={1:"SINGLE UNDER",30:"DOUBLE UNDER",100:"CROSSOVER DOUBLE",365:"TRIPLE UNDER"}[f["day"]]
+        if f["time"]>=ep03.DETACH:lab="ONE ARM"
+        self.text(c,lab,900,527,26,tracking=3,max_width=303,color=(212,75,85),glow=4)
+    def captions(self,c,f):
+        t=f["time"]
+        for start,end,who,label in ep03.CONFIG["captions"]:
+            if not start<=t<end:continue
+            alpha=min(smooth(start,start+.10,t),1-smooth(end-.12,end,t))
+            if end>=ep03.DURATION-1e-5:alpha=smooth(start,start+.12,t)
+            if who=="global":
+                self.text(c,label,540,635,44 if t<3 else 64,tracking=4,max_width=860,red_words=["YOU?"],alpha=alpha,glow=7,reveal=clamp((t-start)/.22))
+            else:
+                self.text(c,label,ep03.CENTRES[who],875,32,tracking=3,max_width=318,red_words=["TOMORROW.","LUCKY.","STANDARD.","LEVEL.","GIVEN."],alpha=alpha,glow=6,reveal=clamp((t-start)/.18))
+    def draw_frame(self,n,im,out):
+        f=ep03.evaluate_frame(n);t=f["time"];surf=skia.Surface(1080,1920);c=surf.getCanvas();c.clear(skia.ColorBLACK)
+        c.saveLayerAlpha(None,round(f["scene_alpha"]*255))
+        c.drawImage(self.background(f["day"]==365),0,0)
+        if f["day"]==365:self.winter_surface(c,t)
+        # Modest ground shadows and original-style soft glow under Blender
+        # shapes. The visible white core and the continuous rope are Blender.
+        for a in f["actors"]:
+            x=a["points"]["pelvis"][0];h=a.get("jump_height",0.)
+            c.drawOval(skia.Rect.MakeLTRB(x-53,1566,x+53,1576),paint((4,4,5),.30*(1-h/220),blur=3))
+        alpha=im.getchannel("A")
+        glow=Image.new("RGBA",im.size,(235,235,235,0))
+        glow.putalpha(alpha.filter(ImageFilter.GaussianBlur(8)).point(lambda x:round(x*.13)))
+        gl=skia.Image.fromarray(np.asarray(glow),colorType=skia.ColorType.kRGBA_8888_ColorType,alphaType=skia.AlphaType.kUnpremul_AlphaType)
+        fg=skia.Image.fromarray(np.asarray(im),colorType=skia.ColorType.kRGBA_8888_ColorType,alphaType=skia.AlphaType.kUnpremul_AlphaType)
+        c.drawImage(gl,0,920);c.drawImage(fg,0,920)
+        for a in f["actors"]:
+            ph=a.get("phone",{})
+            if ph.get("visible"):
+                c.save();c.translate(*ph["center"]);c.rotate(ph["angle"]);w,h=ph["size"]
+                self.asset(c,"phone",(-w/2,-h/2,w/2,h/2));c.restore()
+        self.headers(c,f);self.captions(c,f);self.weather(c,f)
+        for x,y,sx,sy in [(40,40,1,1),(1040,40,-1,1),(40,1880,1,-1),(1040,1880,-1,-1)]:
+            c.drawPath(line_path([(x,y+28*sy),(x,y),(x+28*sx,y)]),paint((48,48,48),.85,1))
+        c.restore();self.cards(c,f)
+        surf.makeImageSnapshot().save(str(out/f"{n:06d}.png"),skia.kPNG)
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--frames");p.add_argument("--start",type=int,default=0);p.add_argument("--end",type=int,default=2999);p.add_argument("--step",type=int,default=1);p.add_argument("--output",type=Path,required=True);p.add_argument("--save-scene",action="store_true");p.add_argument("--samples",type=int,default=4);a=p.parse_args()
+    ns=[int(x) for x in a.frames.split(",")] if a.frames else list(range(a.start,a.end,a.step))
+    assert ns and all(0<=n<2999 for n in ns)
+    a.output.mkdir(parents=True,exist_ok=True);temp=a.output/"blender_layers";temp.mkdir(exist_ok=True)
+    cmd=["blender","-b","-t","4","--python-exit-code","1","--python","tools/ep03_blender.py","--","--frames",",".join(map(str,ns)),"--out",str(temp),"--samples",str(a.samples)]
+    if a.save_scene:cmd+=["--save-scene"]
+    subprocess.run(cmd,check=True)
+    receipt=json.loads((temp/"atlas.json").read_text());assert [r["frame"] for r in receipt["frames"]]==ns
+    renderer=Episode03(1,1);current=None;atlas=None;records=[]
+    for r in receipt["frames"]:
+        if current!=r["atlas"]:
+            if atlas is not None:atlas.close()
+            current=r["atlas"];atlas=Image.open(temp/current).convert("RGBA")
+        n=r["frame"];im=atlas.crop(r["box"]);assert im.size==(1080,720)
+        # Actual Blender alpha must contain a substantial nonzero silhouette.
+        assert im.getchannel("A").getbbox(),("empty Blender tile",n)
+        renderer.draw_frame(n,im,a.output)
+        path=a.output/f"{n:06d}.png"
+        records.append({"frame":n,"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"bytes":path.stat().st_size})
+    if atlas:atlas.close()
+    if a.save_scene:shutil.copy2(temp/"EP03_BLENDER_ATLAS.blend",a.output/"EP03_BLENDER_ATLAS.blend")
+    del receipt["frames"]
+    (a.output/"blender_receipt.json").write_text(json.dumps(receipt,indent=2))
+    (a.output/"render_manifest.json").write_text(json.dumps({"fps":60,"width":1080,"height":1920,"frames":records,"engine":"Blender Cycles planar actors + Skia approved background"},indent=2))
+    shutil.rmtree(temp)
+    print("EP03_COMPOSITE_COMPLETE",len(ns),flush=True)
+if __name__=="__main__":main()
