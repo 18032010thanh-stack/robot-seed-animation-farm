@@ -1,0 +1,83 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "head_radius_px": 35.5,
+  "stroke_width_px": 22.0,
+  "upper_arm_px": 77.0,
+  "forearm_px": 78.0,
+  "bar_contact_y": 830.0,
+  "ground_y": 1570.0,
+  "centres": {
+    "motivation": 180.0,
+    "discipline": 540.0,
+    "obsession": 900.0
+  },
+  "body_rgb": [
+    242,
+    242,
+    242
+  ],
+  "text_rgb": [
+    214,
+    214,
+    214
+  ],
+  "accent_rgb": [
+    193,
+    47,
+    57
+  ],
+  "font_manifest": "runtime/assets_manifest.json#font",
+  "joint_names": [
+    "head",
+    "neck",
+    "chest",
+    "pelvis",
+    "shoulder_l",
+    "shoulder_r",
+    "elbow_l",
+    "elbow_r",
+    "wrist_l",
+    "wrist_r",
+    "hip_l",
+    "hip_r",
+    "knee_l",
+    "knee_r",
+    "ankle_l",
+    "ankle_r"
+  ],
+  "chains": [
+    [
+      "neck",
+      "chest",
+      "pelvis"
+    ],
+    [
+      "shoulder_l",
+      "chest",
+      "shoulder_r"
+    ],
+    [
+      "shoulder_l",
+      "elbow_l",
+      "wrist_l"
+    ],
+    [
+      "shoulder_r",
+      "elbow_r",
+      "wrist_r"
+    ],
+    [
+      "hip_l",
+      "knee_l",
+      "ankle_l"
+    ],
+    [
+      "hip_r",
+      "knee_r",
+      "ankle_r"
+    ]
+  ],
+  "camera": "fixed frontal 2D 1080x1920; no 3D camera/Blender scene"
+}

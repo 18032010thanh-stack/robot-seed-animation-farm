@@ -1,0 +1,55 @@
+name: WILLFORGE Production Master V4 clean takeover proof
+on:
+  push:
+    branches: [willforge-production-master-v4]
+    paths: ['.github/workflows/master-reproduce.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: willforge-master-proof-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with: {python-version: '3.12'}
+      - name: Verify exact source and regenerate banks in clean checkout
+        run: |
+          mkdir -p out
+          python -B tools/master.py verify --public --numeric > out/source_numeric.json
+          python -B tools/build_pose_banks.py > out/pose_regeneration.json
+          python -B tools/master.py segments EP03_R07 --actor obsession --state power --limit 2 > out/clip_query.json
+          python -B tools/master.py sample EP02 1131 1140 --speed 1.5 --out out/retimed_sample.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with: {name: 'master-v4-check-${{ github.run_id }}', path: out/, if-no-files-found: error, retention-days: 7}
+  reproduce:
+    runs-on: ubuntu-24.04
+    needs: check
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        episode: [EP01, EP02, EP03_R07, EP03_R08]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with: {python-version: '3.12'}
+      - name: Install locked dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r runtime/requirements-render.txt
+      - name: Reproduce one actual archived scene from clean workspace
+        env:
+          EPISODE: ${{ matrix.episode }}
+        run: python -B tools/master_reproduce.py --episode "$EPISODE" --output out/proof
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: 'master-v4-reproduce-${{ matrix.episode }}-${{ github.run_id }}', path: out/proof/, retention-days: 7, if-no-files-found: error}

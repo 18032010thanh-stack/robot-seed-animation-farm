@@ -1,0 +1,303 @@
+{
+  "statuses": {
+    "EXPERIMENTAL": "New or partial; no promotion",
+    "TECHNICAL_PASS": "Numeric/render/decode verified only",
+    "VISUAL_PASS": "Actual still/visual comparison evidence; not all motion",
+    "MOTION_PASS": "Motion/contacts plus rendered sequence evidence; not full video approval",
+    "VERIFIED_REUSABLE": "Existing scoped technique with source + actual evidence, not approval of every future use",
+    "REJECTED": "Superseded or not suitable default",
+    "BLOCKED": "Missing prerequisite or not implemented"
+  },
+  "techniques": [
+    {
+      "id": "base_rig",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Exact screen-space joint evaluator; frozen baseline",
+      "source": "runtime/src/motion.py",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48740616459",
+      "limitations": "No Blender bone armature; no arbitrary retargeter"
+    },
+    {
+      "id": "base_motion",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Actual pull-up, rest, drop, jump, seat and phone interaction; cadence",
+      "source": "runtime/src/motion.py",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48740616459",
+      "limitations": "No gait_pose/base_motion.py; no proven walk/run/stair library; _blend only after contact checks"
+    },
+    {
+      "id": "muscleup",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Muscle-up with advanced grips/L-sit/one-arm and continuous elbow branch",
+      "source": "episodes/EP02/source/src/ep02.py",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48964627383",
+      "limitations": "Virtual depth, not physical 3D full rig"
+    },
+    {
+      "id": "rope_pose",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Single/step/double/cross-triple/power-quad, recovery, snag, coiled rope",
+      "source": "episodes/EP03/revisions/R07/source/src/ep03.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Use valid event parameters; no exercise guidance"
+    },
+    {
+      "id": "smooth_rope",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Arc shape, held endpoints, virtual depth, soft floor, state-aware rope",
+      "source": "episodes/EP03/revisions/R07/source/src/ep03_rope.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Variable virtual length; modeled capsule not all contacts"
+    },
+    {
+      "id": "rain_quad",
+      "status": "TECHNICAL_PASS",
+      "scope": "Day100 quad switch and intermediate skills in rain",
+      "source": "episodes/EP03/revisions/R08/source/src/ep03.py",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49004938396",
+      "limitations": "Candidate technical only; not auto-promoted"
+    },
+    {
+      "id": "original_park",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Approved park, bar/fence/lamp/shrub/phone; cached background",
+      "source": "runtime/render.py",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48740616459",
+      "limitations": "Renderer Skia not Blender"
+    },
+    {
+      "id": "willforge_park",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "2D park detail modules, curved warm lamps, rails, tree/bench and wordmark",
+      "source": "episodes/EP02/source/render_ep02_park.py",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48964627383",
+      "limitations": "Override suitable bounds and recheck scene composition"
+    },
+    {
+      "id": "rooftop_r03",
+      "status": "REJECTED",
+      "scope": "Historical sparse rooftop, useful comparison, not default",
+      "source": "episodes/EP03/revisions/R03/source/rooftop_ep03.py",
+      "commit": "7e339cc2b870f0eb6bc93588a6285ab21e78bdf5",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48983815883",
+      "limitations": ""
+    },
+    {
+      "id": "rooftop_r07",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Three-depth city, warm lamps, rail, court; independently callable functions",
+      "source": "episodes/EP03/revisions/R07/source/rooftop_ep03_r07.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "R07 exact background parameters; changes need proof"
+    },
+    {
+      "id": "scene_weather",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "R07 environment-only; front weather inherited, cool packed snow, +48px elevation",
+      "source": "episodes/EP03/revisions/R07/source/render_ep03_r07.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "No physical scene lighting; layered 2D compositor"
+    },
+    {
+      "id": "wet_court",
+      "status": "TECHNICAL_PASS",
+      "scope": "R08 rain, wet floor and rings; exact source",
+      "source": "episodes/EP03/revisions/R08/source/render_ep03.py",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49004938396",
+      "limitations": "Not aesthetically accepted; keep R07 primary"
+    },
+    {
+      "id": "flat_materials",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Cycles emission, exact color conversion, orthographic planar atlas",
+      "source": "episodes/EP03/revisions/R07/source/tools/ep03_blender.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Script builds meshes at each frame; proof .blend is atlas not keyed character rig"
+    },
+    {
+      "id": "body_shapes",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Actual planar actor/rope/props/drop meshes; depth order",
+      "source": "episodes/EP03/revisions/R07/source/src/ep03_geometry.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Do not substitute AI image or bitmap character"
+    },
+    {
+      "id": "brand_compositor",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "2D scene transform; fixed UI; actor-linked captions, glow, contact shadow",
+      "source": "episodes/EP03/revisions/R07/source/render_ep03.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "R07 overlay overrides ground, no validated moving 3D camera/tracking"
+    },
+    {
+      "id": "weather_and_ui",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Rain/snow, fade cards, typography, symbolic injury; reusable source, not mandatory injury",
+      "source": "runtime/render.py",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48740616459",
+      "limitations": ""
+    },
+    {
+      "id": "audio_copy",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Retain exact AAC from reference for private review; compare packet hash",
+      "source": "episodes/EP02/source/tools/ep02_audio.py",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/48964627383",
+      "limitations": "Unverified music rights; no public upload"
+    },
+    {
+      "id": "render_native",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Blender Cycles actors plus Skia; absolute global frames; render_manifest",
+      "source": "episodes/EP03/revisions/R07/source/render_ep03.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Actual Blender engine for EP03 only; proof crops atlas-dependent"
+    },
+    {
+      "id": "render_chunks",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Resume successful chunks for same source/profile",
+      "source": "episodes/EP03/revisions/R07/source/tools/collect_chunks.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Mixed source commits blocked unless separate proven state/hash path"
+    },
+    {
+      "id": "render_manifest",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Frame dimensions, unique absolute id, SHA256, git and runtime provenance",
+      "source": "episodes/EP03/revisions/R07/source/tools/frame_manifest.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": ""
+    },
+    {
+      "id": "assembly",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Encode once after contiguous receipt coverage, exact resolution/fps; up to 3000 frames",
+      "source": "episodes/EP03/revisions/R07/source/tools/assemble.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": ""
+    },
+    {
+      "id": "seam_qa",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Source PNG/decode proxy, PTS, seams on full videos",
+      "source": "episodes/EP03/revisions/R07/source/tools/ep03_final_seams.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": ""
+    },
+    {
+      "id": "reuse_lock",
+      "status": "TECHNICAL_PASS",
+      "scope": "2126 R07 source PNG reused, 873 new R08 frames, all hash locked",
+      "source": "episodes/EP03/revisions/R08/source/tools/ep03_r08_reuse.py",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49004938396",
+      "limitations": "R08 proof-specific range/commit; adapt only with verified equivalent state and dependency; rerender when source PNG absent"
+    },
+    {
+      "id": "rope_audit",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "R06/07 numeric capsule checks, grip/sole, curve and floor checks",
+      "source": "episodes/EP03/revisions/R07/source/tools/ep03_r06_audit.py",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "proof": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49001314058",
+      "limitations": "Excludes grip/forearms and snag; not physical validation"
+    },
+    {
+      "id": "EP03_R02_as_default",
+      "status": "REJECTED",
+      "scope": "historical episode implementation, not default",
+      "source": "episodes/EP03/revisions/R02/source",
+      "commit": "654703b8b5400f4dba6e94a21dd69f6e729e5fc0",
+      "proof": "USER_RULES.md / LESSONS_LEARNED.md",
+      "limitations": "Some submodules remain in later revisions, but old overall timing/environment/amputation or rope shape superseded."
+    },
+    {
+      "id": "EP03_R03_as_default",
+      "status": "REJECTED",
+      "scope": "historical episode implementation, not default",
+      "source": "episodes/EP03/revisions/R03/source",
+      "commit": "7e339cc2b870f0eb6bc93588a6285ab21e78bdf5",
+      "proof": "USER_RULES.md / LESSONS_LEARNED.md",
+      "limitations": "Some submodules remain in later revisions, but old overall timing/environment/amputation or rope shape superseded."
+    },
+    {
+      "id": "EP03_R04_as_default",
+      "status": "REJECTED",
+      "scope": "historical episode implementation, not default",
+      "source": "episodes/EP03/revisions/R04/source",
+      "commit": "fe4831dafc6ba0b69bc4450d9fb9f64f563586a2",
+      "proof": "USER_RULES.md / LESSONS_LEARNED.md",
+      "limitations": "Some submodules remain in later revisions, but old overall timing/environment/amputation or rope shape superseded."
+    },
+    {
+      "id": "EP03_R05_as_default",
+      "status": "REJECTED",
+      "scope": "historical episode implementation, not default",
+      "source": "episodes/EP03/revisions/R05/source",
+      "commit": "639731f0d1db1cd8b2f6dd20d6c7aa3e44a9d148",
+      "proof": "USER_RULES.md / LESSONS_LEARNED.md",
+      "limitations": "Some submodules remain in later revisions, but old overall timing/environment/amputation or rope shape superseded."
+    },
+    {
+      "id": "new_episode_generic_workflow",
+      "status": "EXPERIMENTAL",
+      "scope": "manual-only safe workspace + proof/full template from tested components",
+      "source": "shared/render/episode_workflow.yml",
+      "proof": "qa/MASTER_VERIFICATION.json",
+      "limitations": "Generic full path not yet run end-to-end; historical exact production paths proven. No automatic full."
+    },
+    {
+      "id": "pose_library",
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Canonical EP01/02/R07 sampled pose queries, clip indices and actual evaluator sampling",
+      "source": "shared/library.py",
+      "proof": "qa/POSE_VERIFICATION.json",
+      "limitations": "Retimed clip output not newly validated; candidate opt-in R08."
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "gait_walk_run",
+      "status": "BLOCKED",
+      "reason": "No gait_pose/base_motion.py or verified walk/run library in this series; do not import another series."
+    },
+    {
+      "id": "stairs_climbing_challenges",
+      "status": "BLOCKED",
+      "reason": "No validated stairs/city-day level or obstacle library here; R07 architectural submodules available for adaptation."
+    },
+    {
+      "id": "madness",
+      "status": "BLOCKED",
+      "reason": "No validated separate Madness rig/state; story-specific future work."
+    },
+    {
+      "id": "full_3d_bone_rig",
+      "status": "BLOCKED",
+      "reason": "EP01/02 procedural Skia; EP03 native planar geometry with script builder, no full armature/Actions."
+    }
+  ]
+}

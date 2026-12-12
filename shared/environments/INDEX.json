@@ -1,0 +1,56 @@
+{
+  "canonical": "shared/MODULES.json",
+  "modules": [
+    {
+      "id": "original_park",
+      "path": "runtime/render.py",
+      "symbols": [
+        "Renderer.background",
+        "Renderer.asset",
+        "Renderer.radial",
+        "Renderer.winter_surface"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "willforge_park",
+      "path": "episodes/EP02/source/render_ep02_park.py",
+      "symbols": [
+        "park_details",
+        "lamp",
+        "railing",
+        "ParkPreviewRenderer"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "rooftop_r03",
+      "path": "episodes/EP03/revisions/R03/source/rooftop_ep03.py",
+      "symbols": [
+        "rooftop"
+      ],
+      "status": "REJECTED"
+    },
+    {
+      "id": "rooftop_r07",
+      "path": "episodes/EP03/revisions/R07/source/rooftop_ep03_r07.py",
+      "symbols": [
+        "architecture",
+        "lamp",
+        "rail",
+        "court",
+        "rooftop"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "wet_court",
+      "path": "episodes/EP03/revisions/R08/source/render_ep03.py",
+      "symbols": [
+        "Episode03.draw_frame",
+        "Episode03.weather"
+      ],
+      "status": "TECHNICAL_PASS"
+    }
+  ]
+}

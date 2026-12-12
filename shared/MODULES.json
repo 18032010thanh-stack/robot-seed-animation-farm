@@ -1,0 +1,403 @@
+{
+  "purpose": "Source routing; all paths are real bundled code, no duplicate refactor. Copy workspace before editing. Status scope matters.",
+  "modules": [
+    {
+      "id": "base_rig",
+      "group": "characters",
+      "episode": "EP01",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "path": "runtime/src/motion.py",
+      "symbols": [
+        "POINT_NAMES",
+        "CENTRES",
+        "HEAD_RADIUS",
+        "LINE_WIDTH",
+        "two_bone",
+        "_record"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Exact screen-space joint evaluator; frozen baseline",
+      "limitations": "No Blender bone armature; no arbitrary retargeter"
+    },
+    {
+      "id": "base_motion",
+      "group": "animation",
+      "episode": "EP01",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "path": "runtime/src/motion.py",
+      "symbols": [
+        "_cycle",
+        "_hanging",
+        "_rest",
+        "_seated",
+        "_blend",
+        "_drop",
+        "_jump",
+        "evaluate_frame"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Actual pull-up, rest, drop, jump, seat and phone interaction; cadence",
+      "limitations": "No gait_pose/base_motion.py; no proven walk/run/stair library; _blend only after contact checks"
+    },
+    {
+      "id": "muscleup",
+      "group": "animation",
+      "episode": "EP02",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "path": "episodes/EP02/source/src/ep02.py",
+      "symbols": [
+        "track",
+        "elbow_projected",
+        "hang",
+        "rep",
+        "advanced",
+        "idle",
+        "rep_pose",
+        "transfer",
+        "evaluate_frame"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Muscle-up with advanced grips/L-sit/one-arm and continuous elbow branch",
+      "limitations": "Virtual depth, not physical 3D full rig"
+    },
+    {
+      "id": "rope_pose",
+      "group": "animation",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/src/ep03.py",
+      "symbols": [
+        "cycle",
+        "standing",
+        "rope_for",
+        "dropped_rope",
+        "motivation",
+        "discipline",
+        "obsession",
+        "evaluate_frame"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Single/step/double/cross-triple/power-quad, recovery, snag, coiled rope",
+      "limitations": "Use valid event parameters; no exercise guidance"
+    },
+    {
+      "id": "smooth_rope",
+      "group": "props",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/src/ep03_rope.py",
+      "symbols": [
+        "curve",
+        "grip_points",
+        "coiled",
+        "soft_min",
+        "curvature"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Arc shape, held endpoints, virtual depth, soft floor, state-aware rope",
+      "limitations": "Variable virtual length; modeled capsule not all contacts"
+    },
+    {
+      "id": "rain_quad",
+      "group": "animation",
+      "episode": "EP03_R08",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "path": "episodes/EP03/revisions/R08/source/src/ep03.py",
+      "symbols": [
+        "SCHEDULE",
+        "standing",
+        "blood_particles",
+        "evaluate_frame"
+      ],
+      "status": "TECHNICAL_PASS",
+      "scope": "Day100 quad switch and intermediate skills in rain",
+      "limitations": "Candidate technical only; not auto-promoted"
+    },
+    {
+      "id": "original_park",
+      "group": "environments",
+      "episode": "EP01",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "path": "runtime/render.py",
+      "symbols": [
+        "Renderer.background",
+        "Renderer.asset",
+        "Renderer.radial",
+        "Renderer.winter_surface"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Approved park, bar/fence/lamp/shrub/phone; cached background",
+      "limitations": "Renderer Skia not Blender"
+    },
+    {
+      "id": "willforge_park",
+      "group": "environments",
+      "episode": "EP02",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "path": "episodes/EP02/source/render_ep02_park.py",
+      "symbols": [
+        "park_details",
+        "lamp",
+        "railing",
+        "ParkPreviewRenderer"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "2D park detail modules, curved warm lamps, rails, tree/bench and wordmark",
+      "limitations": "Override suitable bounds and recheck scene composition"
+    },
+    {
+      "id": "rooftop_r03",
+      "group": "environments",
+      "episode": "EP03_R03",
+      "commit": "7e339cc2b870f0eb6bc93588a6285ab21e78bdf5",
+      "path": "episodes/EP03/revisions/R03/source/rooftop_ep03.py",
+      "symbols": [
+        "rooftop"
+      ],
+      "status": "REJECTED",
+      "scope": "Historical sparse rooftop, useful comparison, not default",
+      "limitations": ""
+    },
+    {
+      "id": "rooftop_r07",
+      "group": "environments",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/rooftop_ep03_r07.py",
+      "symbols": [
+        "architecture",
+        "lamp",
+        "rail",
+        "court",
+        "rooftop"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Three-depth city, warm lamps, rail, court; independently callable functions",
+      "limitations": "R07 exact background parameters; changes need proof"
+    },
+    {
+      "id": "scene_weather",
+      "group": "lighting",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/render_ep03_r07.py",
+      "symbols": [
+        "Episode07.background",
+        "Episode07.winter_surface",
+        "GROUND"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "R07 environment-only; front weather inherited, cool packed snow, +48px elevation",
+      "limitations": "No physical scene lighting; layered 2D compositor"
+    },
+    {
+      "id": "wet_court",
+      "group": "environments",
+      "episode": "EP03_R08",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "path": "episodes/EP03/revisions/R08/source/render_ep03.py",
+      "symbols": [
+        "Episode03.draw_frame",
+        "Episode03.weather"
+      ],
+      "status": "TECHNICAL_PASS",
+      "scope": "R08 rain, wet floor and rings; exact source",
+      "limitations": "Not aesthetically accepted; keep R07 primary"
+    },
+    {
+      "id": "flat_materials",
+      "group": "materials",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/ep03_blender.py",
+      "symbols": [
+        "linear",
+        "material",
+        "shapes",
+        "native orthographic camera"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Cycles emission, exact color conversion, orthographic planar atlas",
+      "limitations": "Script builds meshes at each frame; proof .blend is atlas not keyed character rig"
+    },
+    {
+      "id": "body_shapes",
+      "group": "characters",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/src/ep03_geometry.py",
+      "symbols": [
+        "shapes"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Actual planar actor/rope/props/drop meshes; depth order",
+      "limitations": "Do not substitute AI image or bitmap character"
+    },
+    {
+      "id": "brand_compositor",
+      "group": "camera",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/render_ep03.py",
+      "symbols": [
+        "SCENE_SCALE",
+        "SCENE_GROUND",
+        "scene_xy",
+        "Episode03"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "2D scene transform; fixed UI; actor-linked captions, glow, contact shadow",
+      "limitations": "R07 overlay overrides ground, no validated moving 3D camera/tracking"
+    },
+    {
+      "id": "weather_and_ui",
+      "group": "lighting",
+      "episode": "EP01",
+      "commit": "977616a38a01e57d0a6fff349aad7917e3c59589",
+      "path": "runtime/render.py",
+      "symbols": [
+        "Renderer.weather",
+        "Renderer.cards",
+        "Renderer.text",
+        "Renderer.headers",
+        "Renderer.injury"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Rain/snow, fade cards, typography, symbolic injury; reusable source, not mandatory injury",
+      "limitations": ""
+    },
+    {
+      "id": "audio_copy",
+      "group": "audio",
+      "episode": "EP02",
+      "commit": "964b1b0ba536bc06674c00db8fb182dfa3349ee1",
+      "path": "episodes/EP02/source/tools/ep02_audio.py",
+      "symbols": [
+        "stream-copy mux"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Retain exact AAC from reference for private review; compare packet hash",
+      "limitations": "Unverified music rights; no public upload"
+    },
+    {
+      "id": "render_native",
+      "group": "render",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/render_ep03.py",
+      "symbols": [
+        "main",
+        "Episode03.draw_frame"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Blender Cycles actors plus Skia; absolute global frames; render_manifest",
+      "limitations": "Actual Blender engine for EP03 only; proof crops atlas-dependent"
+    },
+    {
+      "id": "render_chunks",
+      "group": "render",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/collect_chunks.py",
+      "symbols": [
+        "select_latest",
+        "main"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Resume successful chunks for same source/profile",
+      "limitations": "Mixed source commits blocked unless separate proven state/hash path"
+    },
+    {
+      "id": "render_manifest",
+      "group": "render",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/frame_manifest.py",
+      "symbols": [
+        "build_manifest",
+        "discover_frames",
+        "validate_coverage"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Frame dimensions, unique absolute id, SHA256, git and runtime provenance",
+      "limitations": ""
+    },
+    {
+      "id": "assembly",
+      "group": "render",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/assemble.py",
+      "symbols": [
+        "check_received_manifests",
+        "inspect_video",
+        "video_command"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Encode once after contiguous receipt coverage, exact resolution/fps; up to 3000 frames",
+      "limitations": ""
+    },
+    {
+      "id": "seam_qa",
+      "group": "render",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/ep03_final_seams.py",
+      "symbols": [
+        "main"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "Source PNG/decode proxy, PTS, seams on full videos",
+      "limitations": ""
+    },
+    {
+      "id": "reuse_lock",
+      "group": "render",
+      "episode": "EP03_R08",
+      "commit": "98dafa6b76a37f3e397b773fbad8bdbd6f6d64dd",
+      "path": "episodes/EP03/revisions/R08/source/tools/ep03_r08_reuse.py",
+      "symbols": [
+        "state_check",
+        "assemble"
+      ],
+      "status": "TECHNICAL_PASS",
+      "scope": "2126 R07 source PNG reused, 873 new R08 frames, all hash locked",
+      "limitations": "R08 proof-specific range/commit; adapt only with verified equivalent state and dependency; rerender when source PNG absent"
+    },
+    {
+      "id": "rope_audit",
+      "group": "animation",
+      "episode": "EP03_R07",
+      "commit": "3c67bcbfe663e556ba54b00bd83f637b258d33d6",
+      "path": "episodes/EP03/revisions/R07/source/tools/ep03_r06_audit.py",
+      "symbols": [
+        "audit"
+      ],
+      "status": "VERIFIED_REUSABLE",
+      "scope": "R06/07 numeric capsule checks, grip/sole, curve and floor checks",
+      "limitations": "Excludes grip/forearms and snag; not physical validation"
+    }
+  ],
+  "not_available": [
+    {
+      "id": "gait_walk_run",
+      "status": "BLOCKED",
+      "reason": "No gait_pose/base_motion.py or verified walk/run library in this series; do not import another series."
+    },
+    {
+      "id": "stairs_climbing_challenges",
+      "status": "BLOCKED",
+      "reason": "No validated stairs/city-day level or obstacle library here; R07 architectural submodules available for adaptation."
+    },
+    {
+      "id": "madness",
+      "status": "BLOCKED",
+      "reason": "No validated separate Madness rig/state; story-specific future work."
+    },
+    {
+      "id": "full_3d_bone_rig",
+      "status": "BLOCKED",
+      "reason": "EP01/02 procedural Skia; EP03 native planar geometry with script builder, no full armature/Actions."
+    }
+  ]
+}

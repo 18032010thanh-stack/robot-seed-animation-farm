@@ -1,0 +1,90 @@
+name: WILLFORGE new episode render (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: proof
+        options: [proof, full]
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: willforge-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with: {python-version: '3.12'}
+      - run: python tools/episode_runner.py check
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          python tools/episode_runner.py plan --mode "$MODE" > plan.json
+          python -c 'import json; p=json.load(open("plan.json")); print("matrix="+json.dumps({"include":p["include"]},separators=(",",":"))); print("count="+str(p["frame_count"]))' >> "$GITHUB_OUTPUT"
+  render:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with: {python-version: '3.12'}
+      - name: Install locked renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Render actual requested frames
+        env:
+          MODE: ${{ inputs.mode }}
+          FIRST: ${{ matrix.start }}
+          LAST: ${{ matrix.end }}
+        run: |
+          if [ "$MODE" = proof ]; then python tools/episode_runner.py proof --output out/chunk; else python tools/episode_runner.py chunk --start "$FIRST" --end "$LAST" --output out/chunk; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && hashFiles('out/chunk/manifest.json') != ''
+        with:
+          name: willforge-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}
+          path: out/chunk/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    if: inputs.mode == 'full' && needs.render.result == 'success'
+    needs: [check, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0 numpy==2.3.5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: {pattern: 'willforge-${{ github.run_id }}-a*-s*', path: received, merge-multiple: false}
+      - env:
+          COUNT: ${{ needs.check.outputs.count }}
+        run: |
+          python tools/collect_chunks.py --input received --output selected
+          python tools/assemble.py --frames selected --start 0 --end "$COUNT" --require-manifests --output out/final/visual.mp4
+          ffmpeg -v error -xerror -i out/final/visual.mp4 -f null -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: 'willforge-final-${{ github.run_id }}', path: out/final/, retention-days: 7, if-no-files-found: error}

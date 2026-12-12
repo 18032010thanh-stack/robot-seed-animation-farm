@@ -1,0 +1,60 @@
+{
+  "canonical": "shared/MODULES.json",
+  "modules": [
+    {
+      "id": "render_native",
+      "path": "episodes/EP03/revisions/R07/source/render_ep03.py",
+      "symbols": [
+        "main",
+        "Episode03.draw_frame"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "render_chunks",
+      "path": "episodes/EP03/revisions/R07/source/tools/collect_chunks.py",
+      "symbols": [
+        "select_latest",
+        "main"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "render_manifest",
+      "path": "episodes/EP03/revisions/R07/source/tools/frame_manifest.py",
+      "symbols": [
+        "build_manifest",
+        "discover_frames",
+        "validate_coverage"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "assembly",
+      "path": "episodes/EP03/revisions/R07/source/tools/assemble.py",
+      "symbols": [
+        "check_received_manifests",
+        "inspect_video",
+        "video_command"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "seam_qa",
+      "path": "episodes/EP03/revisions/R07/source/tools/ep03_final_seams.py",
+      "symbols": [
+        "main"
+      ],
+      "status": "VERIFIED_REUSABLE"
+    },
+    {
+      "id": "reuse_lock",
+      "path": "episodes/EP03/revisions/R08/source/tools/ep03_r08_reuse.py",
+      "symbols": [
+        "state_check",
+        "assemble"
+      ],
+      "status": "TECHNICAL_PASS"
+    }
+  ]
+}
