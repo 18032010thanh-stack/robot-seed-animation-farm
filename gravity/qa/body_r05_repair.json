@@ -1,0 +1,137 @@
+{
+  "schema": "body-pose-repair/1",
+  "status": "R05_IMPLEMENTED_AWAITING_NATIVE_SAME_FRAME_QA",
+  "scope_frames_inclusive": [
+    8058,
+    8117
+  ],
+  "body_file": "character_native.py",
+  "r04_snapshot": "outputs/source-snapshots/r04/character_native.py",
+  "r04_character_sha256": "5b03649eb9f7183fde1b2aeac9afed5ab61124d1c8109c57cb8f7eaa1a53d175",
+  "r05_character_sha256_at_handoff": "13376d08fb05683e32d11e12960a15c6cd0ce1044d0d14e3335502585703c72e",
+  "observed_native_evidence": [
+    "outputs/compare-r04/BODY_F8058_CROP.png",
+    "outputs/compare-r04/BODY_F8098_CROP.png"
+  ],
+  "reference_evidence": [
+    "outputs/compare-r03/REFERENCE_F008058.png",
+    "outputs/compare-r03/REFERENCE_F008098.png"
+  ],
+  "coordinate_system": "960x540, top-left, source native pixels divided by2; visual contour targets have about2–3design-pixel uncertainty",
+  "changes": [
+    {
+      "issue": "Loose U-shaped cloth below near sleeve missing; native looked like a straight strap.",
+      "source_targets": {
+        "8058_bbox": [
+          454,
+          239,
+          477,
+          266
+        ],
+        "8098_bbox": [
+          453,
+          264,
+          480,
+          293
+        ]
+      },
+      "fix": "Added one closed cubic fold behind the loaded arm/cuff, with source-specific8058 target blended to late shape. Removed the thin strap stroke. No unrelated cloth ornament."
+    },
+    {
+      "issue": "Far arm read as one long diagonal skin form instead of a folded shoulder/forearm.",
+      "source_targets": {
+        "8058_fold_curve": [
+          539,
+          266,
+          552,
+          264,
+          566,
+          263,
+          576,
+          265
+        ],
+        "8098_fold_curve": [
+          541,
+          284,
+          547,
+          282,
+          555,
+          283,
+          566,
+          289
+        ]
+      },
+      "fix": "Added the observed folded seam and reshaped the existing lower muscle crease. Outer arm contour retained."
+    },
+    {
+      "issue": "Exposed ankle was a pale triangular shoe-like shape.",
+      "source_targets": {
+        "right_contact_points_retained": [
+          [
+            472,
+            350
+          ],
+          [
+            496,
+            347
+          ]
+        ],
+        "left_contact_points_retained": [
+          [
+            419,
+            350
+          ],
+          [
+            428,
+            349
+          ]
+        ],
+        "source_8058_ankle_median_rgb_at_488_342": "#5b596e",
+        "source_8098_ankle_median_rgb_at_489_345": "#5d5b6d"
+      },
+      "fix": "Authored a narrower concave neck below the diagonal cuff and an S-shaped inner ankle boundary. Replaced broad warm fill with source-observed cool gray; warm light is confined to the inner edge. Narrowed the other ankle sliver. Floor endpoints retained; no reliance on extra masking."
+    },
+    {
+      "issue": "8098 narrow shirt exposed a separate U-shaped seat band.",
+      "source_targets": {
+        "late_shirt_lower_curve_endpoints": [
+          [
+            462,
+            329
+          ],
+          [
+            428,
+            326
+          ]
+        ],
+        "late_outer_hem_near": [
+          443,
+          332
+        ]
+      },
+      "fix": "Expanded the late shirt front into a single continuous garment bridging the unchanged trouser legs; removed all three separate seat-band draw calls. Kept the improved8058 garment target and elbow/cuff key contours. Replaced the long bright garment arc with the small dark source crease."
+    }
+  ],
+  "code_level_checks": {
+    "actual_source_frames_evaluated": [
+      8058,
+      8074,
+      8087,
+      8098,
+      8117
+    ],
+    "cubic_topology_and_finite_coordinates": true,
+    "body_path_calls": 32,
+    "both_trouser_leg_path_sets_unchanged": true,
+    "four_ground_contact_endpoints_unchanged": true,
+    "root_integrated_source_frame_head_call_unchanged": true,
+    "head_fx_camera_files_edited": false
+  },
+  "quality_gate": {
+    "render_by_this_agent": false,
+    "visual_status": "NOT_YET_REVIEWED_FOR_R05",
+    "motion_status": "NOT_YET_REVIEWED",
+    "scene_final": false
+  },
+  "next_check": "Root renders exact8058/8098/8117. Inspect fold layering, arm seam placement, broad shirt continuity, ankle contour/color and retained floor contacts. Compare R04 and R05 at the same source frame; no timestamp shift."
+}

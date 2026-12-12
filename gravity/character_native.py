@@ -90,8 +90,6 @@ def draw_character(p,frame,controls):
     early_weight=at(frame,(8058,1),(8074,.6),(8087,.18),(8098,0),(8117,0))[0]
     warp_group='torso'
     def upper(x,y):
-        if warp_group=='seat':
-            return x,y+min(0,hipdy)*early_weight
         if warp_group=='left':
             t=max(0,min(1,(x-406)/55))
             return (x+(hand[0]-398)*(1-t)+(left[0]-463)*t,
@@ -111,7 +109,6 @@ def draw_character(p,frame,controls):
             return x-1.75*(1-t)-4*t,y+10.75*(1-t)-24.5*t
         if warp_group=='right':
             return 531+(x-538)*65/52,248+(y-273)*46/40
-        if warp_group=='seat':return x,y
         t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
         return x+(-4*(1-mix)-9.75*mix)*t,y+(-24.5*(1-mix)-24.75*mix)*t-8*(1-t)
     def grad(xy,cols,early=None):
@@ -130,20 +127,19 @@ def draw_character(p,frame,controls):
         p.path(current,fill,stroke,width)
     def line(q,col,w=1.2,warp=False,early=None):
         path(q,None,col,w,warp,early)
-    def pose_color(late,early):
-        if early_weight<=0:return late
-        return ''.join(f'{round(int(late[i:i+2],16)*(1-early_weight)+int(early[i:i+2],16)*early_weight):02x}'
-                       for i in (0,2,4))
 
     # Feet are partly embedded in the depressed floor in this exact source
-    # shot. Only the exposed heel/ankle contours are visible.
-    path([493,329,(487,334,482,339,480,341),(475,342,474,346,472,350),
-          (484,351,492,351,496,347),(503,340,507,336,506,332),'Z'],
-         p.grad((480,332,499,351),['b9a798','8e8192','565166']),INK,2.3)
-    line([493,331,(485,338,477,340,476,347)],'dbbd91',2.6)
-    path([418,337,(416,344,418,347,419,350),(423,351,427,351,428,349),
-          (424,347,423,342,423,338),'Z'],'9b9298',INK,2.1)
-    line([419,338,(419,345,422,349,426,349)],'d7bd92',2)
+    # shot. The visible ankle is concave below the cuff, not a straight pale
+    # triangular shoe. Preserve the same floor endpoints; narrow the neck of
+    # the contour and put the source's warm light only on its inner edge.
+    path([493,329,(488,329,485,332,486,335),(486,338,480,340,477,342),
+          (474,344,473,347,472,350),(480,350,489,350,496,347),
+          (498,344,499,340,501,337),(498,333,496,330,493,329),'Z'],
+         p.grad((486,335,491,349),['8a8292','5d5b6f','48475e']),INK,2.3)
+    line([486,334,(487,338,480,340,477,342),(475,344,474,346,474,348)],'d5bd91',2.1)
+    path([420,338,(418.5,342,418.5,347,419,350),(423,351,427,351,428,349),
+          (424,347,423,343,423,338),'Z'],'676274',INK,1.9)
+    line([420,339,(420,344,422,347,425,349)],'cbb38e',1.5)
 
     # Rear/right trouser leg. The inner knee is an occluded boundary, not an
     # outlined self-crossing tube. This fixes the R01 black triangular spur.
@@ -166,39 +162,25 @@ def draw_character(p,frame,controls):
     line([418,315,(420,333,420,341,416,346)],'e4c298',2)
     line([399,342,(405,344),(412,343)],'171822',1.05)
 
-    # Bent pelvis/seat bridges the two separately authored legs.
-    # Only this covered cloth mass follows the measured early hip lift. Feet
-    # and both lower-leg contours above remain exactly as in the R03 baseline.
-    warp_group='seat'
-    path([401,285,(413,284,425,293,438,301),(458,302,479,296,500,291),
-          (517,285,528,284,535,289),(533,299,525,305,510,310),
-          (491,314,475,320,460,325),(448,329,437,330,425,324),
-          (413,319,409,311,405,300),(403,294,400,290,401,285),'Z'],
-         grad((435,290,466,325),['444251','383746','272938']),INK,2.5,True)
-    path([410,302,(425,320,439,323,453,322),(470,318,497,308,516,305),
-          (501,314,475,323,460,327),(441,333,423,326,417,317)],'222332',None,warp=True)
-    line([413,301,(417,312,421,314,426,316)],'191b2a',1.5,True)
-
-    # Torso and near collar are tilted into the crouch. Fold contours end
-    # within the garment rather than continuing across occluded limbs.
+    # One broad folded shirt front bridges the visible legs. A separately
+    # outlined pelvis band is not present in the source; it created the R04
+    # bag-like seam. Keep both trouser contours/contact positions above intact.
     warp_group='torso'
-    path([480,258,(490,261,503,266,513,268),(526,269,535,273,544,278),
-          (547,284,543,290,535,295),(523,303,504,312,486,315),
-          (473,318,461,317,450,311),(454,304,463,296,470,284),
-          (474,274,476,263,480,258),'Z'],
-         grad((488,263,483,311),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5,True,
+    path([477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
+          (542,296,536,301,527,305),(505,313,482,321,462,329),
+          (450,334,439,334,428,326),(419,319,414,310,412,299),
+          (417,281,450,270,477,264),'Z'],
+         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5,True,
          early=[475,238,(478,254,486,274,505,276),(517,275,529,269,537,268),
           (543,272,541,278,532,284),(508,294,484,305,464,315),
           (456,321,449,323,441,321),(428,319,419,313,416,305),
           (408,291,432,267,475,238),'Z'])
-    path([482,266,(480,277,477,287,469,295),(466,302,458,309,455,311),
-          (468,310,478,300,485,287),(489,277,490,270,482,266)],'292d43',None,warp=True,
+    path([425,286,(418,294,418,310,425,321),(432,327,440,330,449,329),
+          (434,326,429,317,429,306),(424,298,422,291,425,286)],'292d43',None,warp=True,
          early=[430,268,(421,275,416,289,418,301),(421,311,435,316,446,319),
           (430,315,426,309,425,299),(422,288,426,276,430,268)])
-    line([476,261,(482,265),(477,279),(471,289)],'151526',2.3,True,
-         early=[471,240,(477,244),(473,253),(471,262)])
-    line([483,304,(491,307,504,302,513,299)],pose_color('8b8290','3d4051'),1.6,True,
-         early=[477,284,(483,286,486,283,491,282)])
+    line([474,308,(481,308,490,304,497,301)],'313548',1.2,True,
+         early=[474,287,(480,285,484,284,488,283)])
 
     # Neck and collar opening: most of the right part is hidden by the head.
     path([497,252,(493,262,489,269,485,279),(489,289,503,296,518,289),
@@ -206,6 +188,17 @@ def draw_character(p,frame,controls):
          grad((504,257,508,290),['7c7b8b','40425b','363952']),INK,2.1,True)
     path([495,267,(493,276,496,282,506,285),(514,286,520,282,524,280),
           (519,290,501,296,489,284)],'3d435b',None,warp=True)
+
+    # Loose U-shaped cloth below the loaded sleeve, observed in both exact
+    # source poses. Draw before the arm/cuff so its upper part is occluded.
+    warp_group='left'
+    path([471,264,(478,268,480,271,478,277),(476,286,473,291,466,292),
+          (459,293,453,287,454,282),(459,279,462,272,464,266),
+          (467,266,469,265,471,264),'Z'],
+         grad((465,266,465,292),['86818c','777584','686c80'],early=(467,240,464,265)),INK,2.0,True,
+         early=[468,239,(474,240,477,243,474,250),(472,261,470,265,464,265),
+          (458,266,454,263,454,257),(458,254,461,246,462,240),
+          (465,241,466,240,468,239),'Z'])
 
     # Far arm is folded back toward the chest. It is one clean silhouette
     # with anatomical elbow and forearm shadow. The source has an exposed
@@ -218,7 +211,10 @@ def draw_character(p,frame,controls):
     path([533,285,(543,293,555,301,570,305),(576,307,581,308,585,308),
           (585,314,578,314,570,311),(551,306,540,301,529,295)],'7c7083',None,warp=True)
     line([539,280,(550,278,560,285,567,289),(579,300)],'f0d0a0',2.6,True)
-    line([548,291,(555,298,564,301,568,302)],'746f83',1.4,True)
+    line([541,284,(547,282,555,283,566,289)],'302b3d',1.7,True,
+         early=[539,266,(552,264,566,263,576,265)])
+    line([551,291,(557,297,568,302,580,303)],'746f83',1.4,True,
+         early=[553,278,(561,282,575,282,582,278)])
 
     # Loaded near hand / forearm, with explicit knuckle and finger lines.
     warp_group='left'
