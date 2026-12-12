@@ -1,0 +1,80 @@
+{
+  "status": "ACTUAL_GITHUB_NATIVE_ARTIFACT_PRESERVED_ALL60_REVIEWED_NOT_FINAL",
+  "run_id": 49035705925,
+  "source_commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
+  "native_source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+  "native_archive": {
+    "file": "GRAVITY_R11_GITHUB_NATIVE_FRAMES.zip",
+    "library_file_id": "libfile_2a01cda5f3608191a3393b08a1440a7c",
+    "sha256": "8c84a5522f3e5e282c753d7b71843cb5700d745fa3de5296b4bcd12317184253",
+    "bytes": 233114492,
+    "members": 184,
+    "github_artifact_id": 16643279088,
+    "contents": "60 PNGs,60controller receipts,60native receipts,first-frame blend,native W5 EXR+manifest and controller report."
+  },
+  "motion": {
+    "file": "GRAVITY_R11_GITHUB_MOTION.mp4",
+    "library_file_id": "libfile_fb14f25401008191ad25c0837c3f6648",
+    "sha256": "7d0d6a2ecd49cf2c0fa80cfcd83ae21598f1aa3b5633156e8299f0a864a03c24",
+    "bytes": 977914,
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 60,
+    "fps": 30,
+    "duration_seconds": 2,
+    "audio": false
+  },
+  "comparison": {
+    "file": "GRAVITY_R11_SIDE_BY_SIDE.mp4",
+    "library_file_id": "libfile_106a9d181cd48191b59aaaaf1e299a2e",
+    "sha256": "4f3b81c14ebd05c9746d293b0362f813228f4df7f3059d78dbd679840909213a",
+    "bytes": 1950986,
+    "size": [
+      3840,
+      1080
+    ],
+    "source_start_frame": 8058,
+    "count": 60,
+    "fps": 30,
+    "temporal_shift_frames": 0,
+    "audio": false
+  },
+  "github_artifacts": [
+    {
+      "id": 16643721019,
+      "name": "gravity-delivery-49035705925-1",
+      "bytes": 978756,
+      "sha256": "ac769cf2354f322a26f173b9df02db03aa2ca1934cec14e93ebf8039b453e14a",
+      "expires_at": "2027-01-11T23:02:21Z"
+    },
+    {
+      "id": 16643279088,
+      "name": "gravity-frames-49035705925-b001-1",
+      "bytes": 233114492,
+      "sha256": "8c84a5522f3e5e282c753d7b71843cb5700d745fa3de5296b4bcd12317184253",
+      "expires_at": "2026-12-26T23:01:35Z"
+    },
+    {
+      "id": 16642572847,
+      "name": "gravity-plan-49035705925-1",
+      "bytes": 2101,
+      "sha256": "8330161880c025818ab327883a4eb6faceb6023247a03d054d5575e504c43cff",
+      "expires_at": "2026-12-26T22:40:55Z"
+    }
+  ],
+  "technical_verification": "qa/github_motion_r11.json",
+  "visual_reviews": [
+    "qa/wide_r11_overall_actual_review.json",
+    "qa/wide_r11_body_motion_actual_review.json",
+    "qa/rise_r11_motion_actual_review.json"
+  ],
+  "restore": [
+    "Retrieve native ZIP by durable Library ID or unexpired Actions artifact, verify exact SHA and CRC once during restore.",
+    "Restore original render_frames and outputs paths beneath gravity. Controller receipt filenames map to frame IDs using the original render-lock.",
+    "Checkout source a1adb472145b183bcd09d53e55674460f772e8d0. Preserve outputs/native-b1947dd45b1cce46 and outputs/native-room-cache layout so saved8058 blend resolves its native EXR.",
+    "Keep original cache manifest/runtime provenance. If relocating cache paths, change only path in a separate manifest copy after verifying unchanged cache identity, producer blobs and EXR digest.",
+    "Rebuild any additional frame only from recorded source/runtime if needed. Artifact availability and successful restore are not visual approval."
+  ]
+}

@@ -1,0 +1,714 @@
+{
+  "status": "READ_ONLY_CAUSE_DOMAIN_IDENTIFIED_NO_NEW_RENDER_NO_SOURCE_CHANGE",
+  "G2_source_sha256": "ab1b62265dd50ddd5939e102b59856c0ecbc7621f8e84a6da752508e2c4d2e79",
+  "G2_character_sha256": "6e751c0899d6c5b75b9b2777793ce76836f815c6ec810ee5b11e628fd6e55537",
+  "prior_actual_review": "qa/front_garment_r11g2_actual_review.json",
+  "prior_actual_review_preserved": true,
+  "scope": "Existing actual PNG/receipt and saved .blend inspection only; neither render nor source was changed.",
+  "excluded_front_ROI_native_xyxy": [
+    810,
+    472,
+    1110,
+    690
+  ],
+  "observed_findings": [
+    "Large differences really lie outside the front, on the internal far-sleeve bent_fold. Enlarging the ROI would misclassify them.",
+    "At8098,98pixels on far sleeve account for maxRGB26;24contact/crack pixels have maxRGB3. At8117,114far-sleeve pixels account for maxRGB29;19contact/crack pixels have maxRGB3.",
+    "The saved scenes have identical XY geometry, topology, UV and shader node/link values for the affected sleeve and crack objects. Camera/render settings also match. Shared material mutation is not supported; only matched front-base material differs as intended in late R11-versusG2 pairs.",
+    "Adding front draw calls shifts later canvas_order by7 and their Z by about0.021 between R11 andG2. G-toG2 at8058 removes one draw call and shifts later Z byabout-0.003.",
+    "The affected soft far-sleeve stroke is the unchanged bent_fold stroke(color675b753e,width3.8,alpha62/255). At both maximum late pixel positions its projected mesh contains5coplanar overlapping triangles. The narrow opaque inner stroke lies beside the maximum and covers only one of four offset samples.",
+    "Contact crack strokes at maximum points also contain3\u20135coplanar overlapping triangles. Their material/XY/UV remain identical."
+  ],
+  "causal_interpretation": {
+    "supported": "The residuals expose a shared native-stroke overlap sensitivity rather than an accidental front colour applied to another material. A local paint edit changes the global draw-count-based depth/order of later overlapping transparent strokes.",
+    "inferred_not_isolated": "The precise Cycles ray/transparent intersection selection responsible for the observed pixel values has not been isolated by rerendering. Z/order/BVH sensitivity of coincident transparent triangles is the strong mechanism indicated by the saved scenes, not an asserted renderer trace.",
+    "not_accepted": "Do not dismiss max26/29 as harmless random noise or report off-front pixels unchanged."
+  },
+  "recommendation": "During the already planned far-sleeve correction, replace the bent_fold translucent self-overlapping stroke with a single bounded tonal surface or another non-overlapping native construction. Keep G2 immutable. Avoid changing the shared Canvas renderer without a separately scoped actual gate. The small contact-stroke residual remains recorded for contact/render reproducibility review.",
+  "records": [
+    {
+      "frame": 8058,
+      "baseline_blend": "outputs/source-snapshots/wide-r11-cloth-g/outputs/native-b085c6b6146d2b11/F008058.blend",
+      "baseline_blend_sha256": "d00f345aa60e96f602411abebe3914328fc5535319ad71d2bca86f431c64eac1",
+      "G2_blend": "outputs/source-snapshots/wide-r11-cloth-g2/outputs/native-ab1b62265dd50ddd/F008058.blend",
+      "G2_blend_sha256": "21875f47e18610646efab42812d21133191e485b676b9183d7b0d656711de50e",
+      "render_settings_equal": true,
+      "unique_xy_topology_matches": 117,
+      "changed_UV_among_matches": [],
+      "changed_material_among_matches": [],
+      "regions": [
+        {
+          "region": "contact",
+          "pixel_count": 18,
+          "bbox_native_xyxy": [
+            872,
+            705,
+            893,
+            727
+          ],
+          "maximum_example": {
+            "pixel": [
+              880,
+              717
+            ],
+            "absolute_delta_RGB": [
+              3,
+              2,
+              2
+            ],
+            "baseline_RGB": [
+              42,
+              40,
+              57
+            ],
+            "G2_RGB": [
+              39,
+              38,
+              55
+            ]
+          },
+          "objects_at_maximum": [
+            {
+              "baseline_object": "stroke_00111",
+              "G2_object": "stroke_00110",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "7d9dffc070b08e010877899e282a2d3c26e8a52df2a5239c49ddb52e07e6d3d0",
+              "uv_sha256": "7added5535eed22d618842526987193950383895900200dae67f747b8bd860cf",
+              "material_sha256": "ae080f2b14160d55c29dca083f9c5753a1dc2c7d522703e54e3175a8cb303f7b",
+              "matching_checks": {
+                "old_name": "stroke_00111",
+                "new_name": "stroke_00110",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.3300000429153442,
+                "new_z": 1.3270000219345093,
+                "z_delta": -0.003000020980834961,
+                "old_order": 111,
+                "new_order": 110,
+                "bbox_design": [
+                  422.80462646484375,
+                  348.2076416015625,
+                  448.5286865234375,
+                  384.19537353515625
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                3,
+                3,
+                3,
+                3,
+                5
+              ]
+            },
+            {
+              "baseline_object": "stroke_00112",
+              "G2_object": "stroke_00111",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "96d342675d649a6821bc5cc2b716d261354c45e36b70c257676a53a516dd7fd6",
+              "uv_sha256": "8a37d1669e6a6c6e5fcfa48031b4cb428b8a4c24b5af89948ebd88644ef68841",
+              "material_sha256": "d759ae25bcc39544f0a966a494712fbf0f68a8f183064ca3cd1fbb46ea693810",
+              "matching_checks": {
+                "old_name": "stroke_00112",
+                "new_name": "stroke_00111",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.3329999446868896,
+                "new_z": 1.3300000429153442,
+                "z_delta": -0.00299990177154541,
+                "old_order": 112,
+                "new_order": 111,
+                "bbox_design": [
+                  423.85260009765625,
+                  349.2543029785156,
+                  447.4790344238281,
+                  383.14739990234375
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                1,
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8098,
+      "baseline_blend": "outputs/source-snapshots/wide-r11-integrated-a/outputs/native-b1947dd45b1cce46/F008098.blend",
+      "baseline_blend_sha256": "9153eba66a4e4bb7bf26139f4ea3f85cc95875d2748976bf181bf0f6645fa08f",
+      "G2_blend": "outputs/source-snapshots/wide-r11-cloth-g2/outputs/native-ab1b62265dd50ddd/F008098.blend",
+      "G2_blend_sha256": "fbc78c6081c0449440a52914267b298d1cefb07e9c43d6ff2bd478abeb7c467a",
+      "render_settings_equal": true,
+      "unique_xy_topology_matches": 161,
+      "changed_UV_among_matches": [],
+      "changed_material_among_matches": [
+        "fill_00028"
+      ],
+      "regions": [
+        {
+          "region": "far_sleeve",
+          "pixel_count": 98,
+          "bbox_native_xyxy": [
+            1110,
+            583,
+            1135,
+            599
+          ],
+          "maximum_example": {
+            "pixel": [
+              1121,
+              589
+            ],
+            "absolute_delta_RGB": [
+              26,
+              25,
+              22
+            ],
+            "baseline_RGB": [
+              154,
+              143,
+              156
+            ],
+            "G2_RGB": [
+              128,
+              118,
+              134
+            ]
+          },
+          "objects_at_maximum": [
+            {
+              "baseline_object": "fill_00048",
+              "G2_object": "fill_00055",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "6e01badd84625353753ee0785d774945f61427a1f3f5fba06fc7c3dc28e1b6b6",
+              "uv_sha256": "dd80b5fb6f432a87c1a3912c466b59cb05f7186f2813ef52215a439f2589a883",
+              "material_sha256": "d5eaa8f607ff0cc72af71391945716fb8c3207c00fa69da52e6d57e20891bd11",
+              "matching_checks": {
+                "old_name": "fill_00048",
+                "new_name": "fill_00055",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.1410000324249268,
+                "new_z": 1.1619999408721924,
+                "z_delta": 0.020999908447265625,
+                "old_order": 48,
+                "new_order": 55,
+                "bbox_design": [
+                  542.0,
+                  269.748046875,
+                  587.875,
+                  311.5482482910156
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "baseline_object": "fill_00049",
+              "G2_object": "fill_00056",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "004190ac45e985510e0d9102d090c97217d38dd9c86da934608c749170e58b2a",
+              "uv_sha256": "e355ff8d0eb0f1847ecff5ed38637197317a8fb3c3bbc8fd633bb36a3216f245",
+              "material_sha256": "bbadd1672591284a9a5666e6e26cd4d19d009944a9378916dd4fe67913a4e2da",
+              "matching_checks": {
+                "old_name": "fill_00049",
+                "new_name": "fill_00056",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.1440000534057617,
+                "new_z": 1.1649999618530273,
+                "z_delta": 0.020999908447265625,
+                "old_order": 49,
+                "new_order": 56,
+                "bbox_design": [
+                  545.0,
+                  283.0,
+                  586.146484375,
+                  310.0
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "baseline_object": "stroke_00054",
+              "G2_object": "stroke_00061",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "9c8538ed460236c3508f55fd8e19e687973a5c3af0d61d5cc573fafe57e03613",
+              "uv_sha256": "7549b9af60d9630d32ad0eb5c50bd597424149b3baf70dc68aae4bb14bf1baa2",
+              "material_sha256": "e0e192e3f8f2f10d8db9ffc3e9259bc53ef64d5b2ba36fdf6f8dca0111d67bcc",
+              "matching_checks": {
+                "old_name": "stroke_00054",
+                "new_name": "stroke_00061",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.159000039100647,
+                "new_z": 1.1799999475479126,
+                "z_delta": 0.020999908447265625,
+                "old_order": 54,
+                "new_order": 61,
+                "bbox_design": [
+                  545.8949584960938,
+                  288.1003112792969,
+                  571.8970947265625,
+                  300.8984375
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                5,
+                4,
+                5,
+                5,
+                5
+              ]
+            },
+            {
+              "baseline_object": "stroke_00055",
+              "G2_object": "stroke_00062",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "800ab30317b88ef3d90c3689cdc7511c7e56412258b18981d11d1d338192f789",
+              "uv_sha256": "22c5d813baf832121006e9ff100f96f3456f8cd2b27b34c57d1def772a2c5aed",
+              "material_sha256": "8bf18c14a7e0f74bd0767eccf6fc6e7a1fc534324f1b9cab85ac05c21ed48348",
+              "matching_checks": {
+                "old_name": "stroke_00055",
+                "new_name": "stroke_00062",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.1619999408721924,
+                "new_z": 1.1829999685287476,
+                "z_delta": 0.021000027656555176,
+                "old_order": 55,
+                "new_order": 62,
+                "bbox_design": [
+                  549.275146484375,
+                  289.2751159667969,
+                  570.723876953125,
+                  299.7243957519531
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "region": "contact",
+          "pixel_count": 24,
+          "bbox_native_xyxy": [
+            871,
+            710,
+            896,
+            734
+          ],
+          "maximum_example": {
+            "pixel": [
+              881,
+              723
+            ],
+            "absolute_delta_RGB": [
+              3,
+              3,
+              2
+            ],
+            "baseline_RGB": [
+              41,
+              42,
+              59
+            ],
+            "G2_RGB": [
+              44,
+              45,
+              61
+            ]
+          },
+          "objects_at_maximum": [
+            {
+              "baseline_object": "stroke_00107",
+              "G2_object": "stroke_00114",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "521bfe555431e964c680127d96c65c4c0332154b305cba1c4ee1532a686e87fa",
+              "uv_sha256": "7added5535eed22d618842526987193950383895900200dae67f747b8bd860cf",
+              "material_sha256": "ae080f2b14160d55c29dca083f9c5753a1dc2c7d522703e54e3175a8cb303f7b",
+              "matching_checks": {
+                "old_name": "stroke_00107",
+                "new_name": "stroke_00114",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.3179999589920044,
+                "new_z": 1.3389999866485596,
+                "z_delta": 0.021000027656555176,
+                "old_order": 107,
+                "new_order": 114,
+                "bbox_design": [
+                  422.80462646484375,
+                  351.2076416015625,
+                  448.5286865234375,
+                  387.19537353515625
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                5,
+                5,
+                5,
+                5,
+                2
+              ]
+            },
+            {
+              "baseline_object": "stroke_00108",
+              "G2_object": "stroke_00115",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "cc8492825e37ec67ecdbdf5c28c9fd4cd667cd27f10c9255d41bb09a71b778a6",
+              "uv_sha256": "8a37d1669e6a6c6e5fcfa48031b4cb428b8a4c24b5af89948ebd88644ef68841",
+              "material_sha256": "d759ae25bcc39544f0a966a494712fbf0f68a8f183064ca3cd1fbb46ea693810",
+              "matching_checks": {
+                "old_name": "stroke_00108",
+                "new_name": "stroke_00115",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.3209999799728394,
+                "new_z": 1.3420000076293945,
+                "z_delta": 0.021000027656555176,
+                "old_order": 108,
+                "new_order": 115,
+                "bbox_design": [
+                  423.85260009765625,
+                  352.2543029785156,
+                  447.4790344238281,
+                  386.14739990234375
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8117,
+      "baseline_blend": "outputs/source-snapshots/wide-r11-integrated-a/outputs/native-b1947dd45b1cce46/F008117.blend",
+      "baseline_blend_sha256": "1521215893691ce8f54df84baf6038a58a4357e01cecef8dfba3ac721bbdfe84",
+      "G2_blend": "outputs/source-snapshots/wide-r11-cloth-g2/outputs/native-ab1b62265dd50ddd/F008117.blend",
+      "G2_blend_sha256": "173cd6c2f92dd5b689ae3587c87dc70a595ba9876f0770782bc20cebb7f9e064",
+      "render_settings_equal": true,
+      "unique_xy_topology_matches": 155,
+      "changed_UV_among_matches": [],
+      "changed_material_among_matches": [
+        "fill_00028"
+      ],
+      "regions": [
+        {
+          "region": "far_sleeve",
+          "pixel_count": 114,
+          "bbox_native_xyxy": [
+            1110,
+            595,
+            1144,
+            610
+          ],
+          "maximum_example": {
+            "pixel": [
+              1129,
+              601
+            ],
+            "absolute_delta_RGB": [
+              29,
+              29,
+              24
+            ],
+            "baseline_RGB": [
+              153,
+              143,
+              155
+            ],
+            "G2_RGB": [
+              124,
+              114,
+              131
+            ]
+          },
+          "objects_at_maximum": [
+            {
+              "baseline_object": "fill_00044",
+              "G2_object": "fill_00051",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "c8846899b26bc62d028de42f79e3f81a2b8ca2f6cd372d5cc2bf6246f871be1a",
+              "uv_sha256": "2d801e0414dd106b1e68283f436f12317f5e4e43fd7799d989eeb6db45842651",
+              "material_sha256": "38c98502ee90f5a5aa5c128b9029fbb5c38fd53f404da40428b8db711e9ab765",
+              "matching_checks": {
+                "old_name": "fill_00044",
+                "new_name": "fill_00051",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.128999948501587,
+                "new_z": 1.149999976158142,
+                "z_delta": 0.021000027656555176,
+                "old_order": 44,
+                "new_order": 51,
+                "bbox_design": [
+                  545.1538696289062,
+                  275.748046875,
+                  592.7932739257812,
+                  317.5482482910156
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "baseline_object": "fill_00045",
+              "G2_object": "fill_00052",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "0e5857660340daf70d0cbd990c38c05818f474ba326398b6bb4ca498b9a772a5",
+              "uv_sha256": "f70dcf190128838c951b5c3e31862e495c23439234044543f218dc27ba751603",
+              "material_sha256": "fb3dfe59f5f53ce4e8371734710d14a4c42e36e52a26613be8d9a4ff4362d395",
+              "matching_checks": {
+                "old_name": "fill_00045",
+                "new_name": "fill_00052",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.1319999694824219,
+                "new_z": 1.152999997138977,
+                "z_delta": 0.021000027656555176,
+                "old_order": 45,
+                "new_order": 52,
+                "bbox_design": [
+                  548.2692260742188,
+                  289.0,
+                  590.998291015625,
+                  316.0
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "baseline_object": "stroke_00050",
+              "G2_object": "stroke_00057",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "e6500f8079280285c50325be90cadb16cc14169b23ccfac2615e3046f914549b",
+              "uv_sha256": "03ab7b6c2b27cf2a9579fdd606bc91e4d26281413ad09b8b176130a8f522fa1d",
+              "material_sha256": "e0e192e3f8f2f10d8db9ffc3e9259bc53ef64d5b2ba36fdf6f8dca0111d67bcc",
+              "matching_checks": {
+                "old_name": "stroke_00050",
+                "new_name": "stroke_00057",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.1469999551773071,
+                "new_z": 1.1679999828338623,
+                "z_delta": 0.021000027656555176,
+                "old_order": 50,
+                "new_order": 57,
+                "bbox_design": [
+                  548.8294677734375,
+                  294.0616455078125,
+                  576.16455078125,
+                  306.9357604980469
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                5,
+                4,
+                5,
+                5,
+                5
+              ]
+            },
+            {
+              "baseline_object": "stroke_00051",
+              "G2_object": "stroke_00058",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "63ad6631580e600e1f8a49dc573285e7159f57e711997e833fc51edefca12680",
+              "uv_sha256": "d9b96682a8fa065d5f9b2d03fbabb55da9d8337a45531388625dc32fff022ae3",
+              "material_sha256": "8bf18c14a7e0f74bd0767eccf6fc6e7a1fc534324f1b9cab85ac05c21ed48348",
+              "matching_checks": {
+                "old_name": "stroke_00051",
+                "new_name": "stroke_00058",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.149999976158142,
+                "new_z": 1.1710000038146973,
+                "z_delta": 0.021000027656555176,
+                "old_order": 51,
+                "new_order": 58,
+                "bbox_design": [
+                  552.721923828125,
+                  295.2603759765625,
+                  574.9686279296875,
+                  305.7386474609375
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "region": "contact",
+          "pixel_count": 19,
+          "bbox_native_xyxy": [
+            877,
+            724,
+            896,
+            747
+          ],
+          "maximum_example": {
+            "pixel": [
+              891,
+              745
+            ],
+            "absolute_delta_RGB": [
+              2,
+              3,
+              2
+            ],
+            "baseline_RGB": [
+              31,
+              33,
+              52
+            ],
+            "G2_RGB": [
+              33,
+              36,
+              54
+            ]
+          },
+          "objects_at_maximum": [
+            {
+              "baseline_object": "stroke_00101",
+              "G2_object": "stroke_00108",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "a8a69b6ab109cc6d36fb00f0c028e25c2385f2ed8547d245dcebd6cecf1683bd",
+              "uv_sha256": "7added5535eed22d618842526987193950383895900200dae67f747b8bd860cf",
+              "material_sha256": "ae080f2b14160d55c29dca083f9c5753a1dc2c7d522703e54e3175a8cb303f7b",
+              "matching_checks": {
+                "old_name": "stroke_00101",
+                "new_name": "stroke_00108",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.2999999523162842,
+                "new_z": 1.3209999799728394,
+                "z_delta": 0.021000027656555176,
+                "old_order": 101,
+                "new_order": 108,
+                "bbox_design": [
+                  425.2204284667969,
+                  357.9482727050781,
+                  451.46392822265625,
+                  394.66265869140625
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                3,
+                5,
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "baseline_object": "stroke_00102",
+              "G2_object": "stroke_00109",
+              "source": "authored_vector_contour",
+              "xy_topology_sha256": "4f13a9c4232eb5b203ff729cb32503940921fab9932884758d1b0f04e76bb8c6",
+              "uv_sha256": "8a37d1669e6a6c6e5fcfa48031b4cb428b8a4c24b5af89948ebd88644ef68841",
+              "material_sha256": "d759ae25bcc39544f0a966a494712fbf0f68a8f183064ca3cd1fbb46ea693810",
+              "matching_checks": {
+                "old_name": "stroke_00102",
+                "new_name": "stroke_00109",
+                "xy_topology_equal": true,
+                "uv_equal": true,
+                "material_equal": true,
+                "old_z": 1.3029999732971191,
+                "new_z": 1.3240000009536743,
+                "z_delta": 0.021000027656555176,
+                "old_order": 102,
+                "new_order": 109,
+                "bbox_design": [
+                  426.2895812988281,
+                  359.0160827636719,
+                  450.39306640625,
+                  393.5935363769531
+                ]
+              },
+              "coplanar_triangle_hits_at_center_and_offsets": [
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "component_data": "qa/front_garment_r11g2_off_roi_components.json",
+  "component_data_sha256": "cd23f995b486f2b5a304901f5647b3571b0d29beb79d9ef17ac096e8cbe9fc48",
+  "full_read_only_blend_audit_private": "private_reference/body_qa/front_g/delta_audit/saved_blend_audit.json",
+  "full_audit_sha256": "e173e73fe8aef5416914026a51f59cda5a0ac3e8f27c51c19d866c2bb3a3a321",
+  "reproduction_script": "qa/reproposals/audit_front_g2_saved_blends.py",
+  "reproduction_script_sha256": "e92c4c44f6b360c22fe4c684c3dc3fee07cd3b4ee37d250c976c82246696f283",
+  "example_crop": "outputs/compare-r11-cloth-g2/OFF_FRONT_DELTA_F008098.png",
+  "example_crop_sha256": "7d15f8c98691b76dd884ccb664807d478a6404750952ddeb0d5e4e09a81e9ec6",
+  "source_evidence": [
+    "native_canvas.py Canvas._emit: Z=depth+draw_count*layer_step",
+    "native_canvas.py Canvas._stroke: per-join/segment/cap triangles emitted together",
+    "character_r11_cloth_g2.py bent_fold: soft3.8px alpha stroke then opaque1.45px stroke"
+  ],
+  "quality_status": "NO_VISUAL_OR_MOTION_PASS; G2 integration requires root assessment of this identified residual"
+}

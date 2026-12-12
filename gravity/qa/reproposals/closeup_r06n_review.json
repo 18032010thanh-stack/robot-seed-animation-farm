@@ -1,0 +1,66 @@
+{
+  "status": "FROZEN_READY_FIRST_ACTUAL8126",
+  "baseline": "qa/reproposals/closeup_r06m.py",
+  "candidate": "qa/reproposals/closeup_r06n.py",
+  "scope": "Source insert8118-8143; bounded change to left hand/forearm from8124 and real SEAT-left-leg overlap. Authorized actual gates8126 then8137 only after first review.",
+  "observed": [
+    {
+      "feature": "finger occlusion",
+      "evidence": [
+        "private_reference/qa/insert_n_hand_source/SOURCE_GRIP_ONSET_8123_8126.png",
+        "private_reference/qa/insert_n_hand_source/SOURCE_FINGER_GRID_F008126.png",
+        "private_reference/qa/insert_n_hand_source/SOURCE_FINGER_GRID_F008137.png"
+      ],
+      "finding": "Four-frame bulge8120-23 ends at8124. By8126 four small gray faces remain to the left of the forearm; by8137 a long side finger face and a separate returning palm are visible. The source does not show M large continuous frontal oval with long crossed divisions."
+    },
+    {
+      "feature": "forearm geometry",
+      "evidence": [
+        "private_reference/qa/insert_n_hand_source/SOURCE_M_GRID_F008126.png",
+        "private_reference/qa/insert_n_hand_source/SOURCE_M_GRID_F008137.png"
+      ],
+      "finding": "At8137 gray wrist lower edge near125, contour center near129.5designpx; M lower edge is about4-5px high. Source forearm is darker later; source sample180,60=[106,103,111] at8137."
+    },
+    {
+      "feature": "false lower loop",
+      "evidence": [
+        "private_reference/qa/insert_n_hand_source/M_HAND_BODY_ATTRIBUTION.json"
+      ],
+      "finding": "M black loop at252,208 and260,212 comes from SEAT return stroke, with genuine uncovered background between SEAT and LEFT_LEG. N extends SEAT real fill overlap and stops inking the hidden internal return."
+    },
+    {
+      "feature": "late underside",
+      "evidence": [
+        "private_reference/qa/insert_n_hand_source/SOURCE_UNDERARM_F008133.png",
+        "private_reference/qa/insert_n_hand_source/SOURCE_M_GRID_F008137.png"
+      ],
+      "finding": "Source dark connected return surrounds a narrow blue slot at8137; M whole opening is blue and its left turn is displaced. N authors dark surface and small source-visible slot with guarded warm field."
+    }
+  ],
+  "design_uncertainty": {
+    "hand_face_boundary_px": 2.5,
+    "arm_silhouette_px": 2.5,
+    "intermediate_motion": "8124->26 frame interpolation preserves observed occlusion onset; subsequent source keys follow measured seat progress. Intermediate frames have no actual native motion QA yet.",
+    "hidden_anatomy": "Not inferred. Faces and carrier denote only projected surfaces and occlusion.",
+    "source_technology": "Unknown; no claim that native mesh implementation matches original production method.",
+    "late8143": "Authored from already available source crop, not validated in an N actual render."
+  },
+  "preserved": [
+    "C guarded _surface_reflection AST",
+    "M right cap materials/creases/layering",
+    "head outer geometry and timeline and tonal field",
+    "all chalk paths and M early shaft correction",
+    "both feet and contact",
+    "legacy left branch8118-8123 including bulge"
+  ],
+  "method": "Actual native Blender meshes and scalar materials only; no source image or AI image input; no covering patch over an incorrect stroke.",
+  "not_claimed": [
+    "whole graphic PASS",
+    "motion PASS",
+    "all26 complete",
+    "final scene"
+  ],
+  "source_sha256": "3259cafafbad54d7039ab9a4f16a5fb4c141155a9f8864b8b190aae7b5e5bbda",
+  "candidate_sha256": "f7d8c3fc86466f76c03bf4dec6606373213aa04ca9eb9f5e7a77913ebd851dd3",
+  "snapshot": "outputs/source-snapshots/insert-r06n"
+}

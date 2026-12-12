@@ -1,0 +1,27 @@
+{
+  "status": "ROOT_REVIEW_OF_FROZEN_CANDIDATES_NOT_ACTIVE_OR_FINAL",
+  "front_G2": {
+    "review": "qa/front_garment_r11g2_actual_review.json",
+    "root_viewed": [
+      "outputs/compare-r11-cloth-g2/FRONT_F008058.png",
+      "outputs/compare-r11-cloth-g2/FRONT_F008098.png",
+      "outputs/compare-r11-cloth-g2/FRONT_F008117.png",
+      "outputs/compare-r11-cloth-g2/OFF_FRONT_DELTA_F008098.png"
+    ],
+    "finding": "Low front shade/crease closer than R11, pointed hem shadow from G removed. Outer hem remains too regular; late detail partly obscured by chalk. Off-front far-sleeve deltas are real and bound to unchanged coplanar alpha-stroke sensitivity; do not integrate without the planned scoped sleeve correction.",
+    "cause_review": "qa/front_garment_r11g2_off_roi_audit.json"
+  },
+  "insert_N3": {
+    "review": "qa/insert_r06n3_actual_review.json",
+    "root_viewed": "outputs/compare-closeup-r06n3/GRAVITY_INSERT_N3_HAND_COMPARE.png",
+    "board_sha256": "09fed193c3600a2458b07d5c7de1c0136ae2f802c5f5f5ed55d25e709d5895d5",
+    "library_file_id": "libfile_de8f74014e38819187164e9842f5b15f",
+    "finding": "Forearm projected silhouette and actual finger arrangement improve over M; N2 false bright filaments removed. Late palm return/wrist shape and flat pointed finger shading still differ. N4 is a separate in-progress geometry gate; N3 is retained unchanged."
+  },
+  "far_sleeve_H": {
+    "review": "qa/far_sleeve_r11h_actual_review.json",
+    "finding": "Split folds improve topology but upper rim regresses. Later H keys remain held. H2 will reposition bounded rim inside the native surface and remove self-overlapping translucent crease strokes."
+  },
+  "quality_pass": false,
+  "active_source_changed": false
+}

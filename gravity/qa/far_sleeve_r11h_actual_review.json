@@ -1,0 +1,62 @@
+{
+  "status": "ONE_ACTUAL_KEY_FOLD_TOPOLOGY_GAIN_UPPER_RIM_REGRESSION_HOLD_LATER_KEYS",
+  "source_sha256": "fc31679cf75f83020e647947ff5a58b35ce1befbe6d3130e0922f8accbece9d1",
+  "source_commit_baseline": "a1adb472145b183bcd09d53e55674460f772e8d0",
+  "candidate": "qa/reproposals/character_r11_sleeve_h.py",
+  "candidate_sha256": "908be152da50f7a4531826c0fd573776a11fc80211c4ab176420864ff0405970",
+  "records": [
+    {
+      "frame": 8058,
+      "png_sha256": "d70a882d8c70cc68958503205a0b205e7b288ebbeaa91e79e0ba84c674d895e1",
+      "receipt": "outputs/source-snapshots/wide-r11-sleeve-h/outputs/native-fc31679cf75f8302/F008058.json",
+      "receipt_sha256": "013922b7e3621cb5832f163dc8dd21eadf1cf8a6c614036e1c6bb45478f6d349",
+      "blend_sha256": "240b0aa078fcee266a737bd09522145fbcc6c793ba4acf66da038132950f9b49",
+      "build_seconds": 10.384546105997288,
+      "render_seconds": 4.450201334999292,
+      "mesh_objects": 114,
+      "external_reference_images": 0,
+      "native_cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "native_cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "comparison": "outputs/compare-r11-sleeve-h/SLEEVE_F008058.png",
+      "comparison_sha256": "987b89dde1f8f4f9b15f10ed5996c0b1ae8e20e8012c59419287f2240fc0b34d",
+      "roi": [
+        1040,
+        470,
+        1230,
+        620
+      ],
+      "outside_changed_rgb_pixels": 19,
+      "outside_max_rgb": [
+        2,
+        2,
+        1
+      ],
+      "outside_changed_bbox": [
+        872,
+        703,
+        895,
+        726
+      ]
+    }
+  ],
+  "temporal_shift_frames": 0,
+  "reference_scene_inputs": 0,
+  "visual_pass": false,
+  "visual_inspected": [
+    "outputs/compare-r11-sleeve-h/SLEEVE_F008058.png"
+  ],
+  "observed_gain": [
+    "Source-like separation between upper diagonal and lower curved fold replaces the chevron. Early black seam is lower, closer to source.",
+    "Warm reflection now continues around the outside elbow instead of ending abruptly."
+  ],
+  "regression": [
+    "Upper/top rim becomes too weak after the new bounded field and final ink pass; source has a brighter sustained upper highlight. The lower base/shadow field remains inherited and visibly different."
+  ],
+  "root_method_reassessment": "The field ridge is near/outside the existing black boundary at the upper edge and is partly hidden by the final outline; reposition the ridge/support on the actual source-visible surface. Also replace transparent self-overlapping crease strokes with bounded non-overlapping native surface fields, based on qa/front_garment_r11g2_off_roi_audit.json. Do not adjust global lighting or hide geometry with opaque patches.",
+  "next": "H2 scoped rim placement and crease-surface correction; actual8058 before late keys. H remains frozen.",
+  "active_source_changed": false,
+  "graphics_pass": false,
+  "motion_pass": false,
+  "final_scene_pass": false,
+  "outside_delta_limit": "19 contact-area pixels outside sleeve ROI differ by up toRGB2/2/1; no source-based dismissal as sampling noise. Related transparent-stroke sensitivity is under investigation."
+}

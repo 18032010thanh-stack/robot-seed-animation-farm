@@ -1,0 +1,46 @@
+{
+  "status": "HOLD_8137_REPAIR_LOCAL_THUMB_RIDGE_FIRST",
+  "source_sha256": "3259cafafbad54d7039ab9a4f16a5fb4c141155a9f8864b8b190aae7b5e5bbda",
+  "candidate_sha256": "f7d8c3fc86466f76c03bf4dec6606373213aa04ca9eb9f5e7a77913ebd851dd3",
+  "actual_frames": [
+    8126
+  ],
+  "unrendered_authorized_keys": [
+    8137
+  ],
+  "manifest": "outputs/compare-closeup-r06n/ARTIFACT_MANIFEST.json",
+  "gains": [
+    "Forearm gray edge y100..125 changes from M errors22.5..43designpx to N within1designpx; y95/130 retain3-3.5px error.",
+    "Source side-on gray finger faces replace M frontal oval and long crossed ink divisions.",
+    "Real SEAT/LEFT_LEG fill overlap removes false low black loop without covering geometry.",
+    "Main forearm tone closer at180123,210110,240105,27095.",
+    "Right cap ROI x625..865,y0..250 exactly pixel-identical M."
+  ],
+  "remaining_or_regressed": [
+    {
+      "severity": "HIGH_LOCAL_LAYER",
+      "finding": "Near-thumb reflection is drawn before the forearm outer stroke, so true warm source support18784 is incorrectly black. Source[200,175,140], N[8,7,18]. Keep correct forearm silhouette; repair actual thumb/field ordering only."
+    },
+    {
+      "severity": "MEDIUM_SHAPE",
+      "finding": "Small face silhouettes have sharper tips than source; individual finger warm spots at146100/16090 spill into source-dark gaps."
+    },
+    {
+      "severity": "MEDIUM_MATERIAL",
+      "finding": "Lower forearm plane at250130 is too light after shape correction: source[147,138,156], N[165,156,169]; sleeve stays~10RGB too bright."
+    },
+    {
+      "severity": "MEDIUM_SHAPE",
+      "finding": "Main forearm ridge is clipped sharply by thick outline; top turn/cuff remains less rounded than source."
+    }
+  ],
+  "diagnostics": "outputs/compare-closeup-r06n/N8126_SHAPE_DIAGNOSTICS.json",
+  "next": "Separate N2 from frozenN: repair visible thumb/finger contour and warm layer; preserve direct arm shape/seat connection and all M protected systems. Re-gate actual8126 before8137.",
+  "not_claimed": [
+    "scene graphics PASS",
+    "motion PASS",
+    "whole26 PASS"
+  ],
+  "zero_image_inputs": true,
+  "active_source_modified": false
+}

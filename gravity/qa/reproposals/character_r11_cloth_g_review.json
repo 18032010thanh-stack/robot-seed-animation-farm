@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_FRONT_PAINT_G_ACTUAL8058_PENDING",
+  "character_G_sha256": "e77d5a77c8753c114d9ba334a0b8c0f1e396581883ea26db23b6fbb3d82d9334",
+  "native_source_sha256": "b085c6b6146d2b11c854fe54fdb2bb029eeac8b6daf25da89df407e6534a80b8",
+  "parent_F_sha256": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+  "parent_active_R11_commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
+  "root_cause": "Front is too bright and regular. Its tall left side stripe differs from source lower gathered shading; one long line replaces three short directional creases, and a soft bent crease is missing.",
+  "observed_design_contribution": "Source shading and crease directions make the garment read as loose fabric compressed during the action; generic uniform banding loses that projected appearance. This is a visual interpretation, not a claim about original technology.",
+  "scope": [
+    "Only base palette, lower front pigment plane and observed crease/hatch paths",
+    "All new paint clipped to unchanged front_current silhouette",
+    "Existing armpit return field stays unchanged"
+  ],
+  "preserved": [
+    "F ankle/ridge and ContactD",
+    "HandF, forearm, far sleeve and all other body surfaces",
+    "Outline/hem control positions and ink width",
+    "Load/camera/head/FX",
+    "W5 cache producer and nativeEXR"
+  ],
+  "numerical_source_evidence": "qa/reproposals/character_r11_cloth_g_numeric_supports.json",
+  "numerical_source_evidence_sha256": "4405dc247bd168a9e0e50b6a8c7118e05cc627ac2b48fb8bbe689d1c7bf76022",
+  "geometry_proof": "qa/reproposals/character_r11_cloth_g_geometry.json",
+  "geometry_proof_sha256": "a5332c809540f5b3d94bc46e7e78b53ab5025500c8fe2787c4dc4cbecb41c69e",
+  "snapshot_manifest": "outputs/source-snapshots/wide-r11-cloth-g/SNAPSHOT_MANIFEST.json",
+  "snapshot_manifest_sha256": "3d631c9cb64b32595b3520359d0107d1cffed312651c91022425b5c542495737",
+  "gate_order": [
+    8058,
+    8098,
+    8117
+  ],
+  "gate_rule": "Inspect first actual8058 for gain/new paint artifacts before expanding to late keys. R11all60motion review takes priority when cloud artifacts arrive.",
+  "active_source_modified": false,
+  "quality_status": "NO_VISUAL_OR_MOTION_PASS"
+}

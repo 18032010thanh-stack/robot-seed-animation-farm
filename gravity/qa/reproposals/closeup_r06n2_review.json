@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN_READY_FIRST_ACTUAL8126",
+  "baseline": "qa/reproposals/closeup_r06n.py",
+  "scope": "Finger/palm projected faces and source-visible early thumb layer only. Preserve N arm outline, fields, sleeve, SEAT connection and all M protected systems.",
+  "observed_source_evidence": [
+    "private_reference/qa/insert_n_hand_source/SOURCE8126_GRAY_FACE_RUNS.json",
+    "private_reference/qa/insert_n_hand_source/SOURCE_N2_FACE_MEASUREMENTS.json",
+    "outputs/compare-closeup-r06n/N8126_SHAPE_DIAGNOSTICS.json"
+  ],
+  "correction": "N initial face anchors came from an imprecise visual grid read. Exact rows show8126 gray lower faces atx151..166/y94..110 andx145..161/y114..132; this supersedes earlier left-shifted coordinates. Outer arm is already accurate and is not moved.",
+  "layer": "Only early top thumb face and its continuous warm reflection are in front of the forearm return at8124..26. Other faces/palm remain behind. No global layer inversion.",
+  "colors": "Finger and palm base colors are taken from bounded source points at8126/8137; no raster data enters Blender. Late8137 warm ridge corrects3-4px offset discovered by exact source row probes.",
+  "uncertainty": [
+    "Exact source soft material can move threshold boundaries1-2px; anchors are not claimed to be hidden anatomy.",
+    "N2 actual8137 remains conditional on8126 with no critical new regression.",
+    "No all26 motion review has occurred."
+  ],
+  "preserved": [
+    "C guard byte-equivalent",
+    "M right cap/head/chalk/feet",
+    "N forearm geometry/material and source connection",
+    "N late underarm geometry/material"
+  ],
+  "actual_gate_order": [
+    8126,
+    8137
+  ],
+  "no_batch26": true,
+  "source_sha256": "69094c07f35fd421238157f2cee1cc986514eac373185f72ad719c757fa24aa8",
+  "candidate_sha256": "5281d7194a5e9147c0cbc63e308293c0fc0b15734e0097d82469c32ac97b6139",
+  "snapshot": "outputs/source-snapshots/insert-r06n2"
+}

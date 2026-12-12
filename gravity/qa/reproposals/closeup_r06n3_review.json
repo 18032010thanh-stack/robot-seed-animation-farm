@@ -1,0 +1,31 @@
+{
+  "status": "FROZEN_READY_FIRST_ACTUAL8126",
+  "baseline": "qa/reproposals/closeup_r06n2.py",
+  "scope": "Only material receiver geometry for small finger highlights and source-visible early thumb field. All opaque hand/arm/SEAT geometry and pigment unchanged N2.",
+  "cause_evidence": "outputs/compare-closeup-r06n2/N2_FIELD_DARK_SUPPORT_DIAGNOSTIC.json",
+  "cause": "Whole-hand carrier permits visible field fragments in source-dark gaps outside the observed finger/visible-thumb surfaces. Scalar guard remains unchanged; this fix narrows each receiver to its real source-visible surface.",
+  "changes": [
+    "Early three local highlights attach to their existing gray finger faces.",
+    "Late knuckle field attaches only to the four existing finger faces.",
+    "Early thumb field uses measured visible front domain; no opaque masking or draw-order inversion."
+  ],
+  "preserved": [
+    "All N2 opaque geometry and colors",
+    "N arm/SEAT and M right cap/head/chalk/feet",
+    "C guarded field implementation"
+  ],
+  "no_new_renderer": true,
+  "no_source_image_inputs": true,
+  "actual_gate_order": [
+    8126,
+    8137
+  ],
+  "no_batch26": true,
+  "limits": [
+    "This domain repair does not prove material matches source; native comparison required.",
+    "The initial threshold-derived domain has1-2px uncertainty from compressed source edges."
+  ],
+  "source_sha256": "522027246819b636813341c0e0e89c87780e01f7323966ccb5a3d94d3845d628",
+  "candidate_sha256": "f73570e485214f2224fda6bcf718803a7c1d3ea3ddf01eafdbea1e9f6910b7e0",
+  "snapshot": "outputs/source-snapshots/insert-r06n3"
+}

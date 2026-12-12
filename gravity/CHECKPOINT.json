@@ -9,32 +9,32 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R11_CLOUD60_RENDERING_FOUR_LOCAL_KEYS_REVIEWED_NOT_FINAL",
+    "gate": "R11_CLOUD60_DOWNLOADED_ALL60_REVIEWED_REPAIRS_REQUIRED",
     "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
-    "qa": "qa/wide_r11_integration_gate.json"
+    "qa": "qa/github_motion_r11.json"
   },
   "verified_milestones": {
     "controller": "Supplied MASTER read;18 supplied checksums verified; original toolkit retained in control.",
     "source": "analysis/source.json;34015frames30fps1920x1080, original reference kept private.",
-    "cloud": "R07,R08,R10 complete60-frame native runs downloaded and validated. R10 all60 pairs and body/feet/FX details reviewed; visual FAIL remains.",
+    "cloud": "R11 run49035705925 all3 jobsSUCCESS;60native PNGs/controller receipts/native receipts and MP4 downloaded, hashes/source/cache verified. All60 overview/body/feet/FX pairs reviewed; visual repairs remain. See qa/github_motion_r11.json.",
     "native_method": "Editable native contour meshes/materials. Direct mode has no image input; cached mode admits only verified Blender EXR, never reference pixels.",
     "source_analysis": "analysis/shotmap_index.json:16 frozen maps plus3 active-interval shots,892 editorial segments indexed over all34015frames with no gap/overlap.7563 explicit inspected source frames after dedup; sampling/blur/audio limitations remain. This is not production completion.",
-    "current_repairs": "AnkleF/contactD four actual keys improve loaded ridge and retain contact. W5/ankleF/contactD/HandF/FXK now integrated in four source-aligned actual keys8058/8089/8098/8117, including changed wall/FX interaction. No new missing layer, cache border or endpoint contact gap was observed; body/face/chalk/wear/floor details remain defects. InsertM preserves full8137 and corrects8126 lower bone/C occlusion; N is independently repairing hand/forearm/wrist geometry. No final approval.",
+    "current_repairs": "R11 retains HandF upper return through8082–8084, coupled load8099/8108 and ankleF/contactD continuity. FrontG2 three actual keys improves shade/crease; off-front alpha-stroke sensitivity isolated by saved-blend audit. HeadB3/FissureE2 gains remain separate. InsertN3 two actual keys improves forearm/finger projection and real seat connection; late palm/wrist and material remain open. No final approval.",
     "audio": "Original AAC packet/PCM/timestamp preservation technically verified. Active-model audio input is explicitly unsupported; no subjective listening PASS. See qa/audio_input_capability_probe.json.",
-    "preservation": "All closed repair evidence is durable. E4/L2/M2/W4/W5 archive10 binds source9b8053c; new F4 archive and integratedR11 four-key archive bind sourcea1adb472. R11 archive includes exact W5EXR/provenance; F4 links priorMcache. See native_outputs_checkpoint_ed_lm_w45.json, native_outputs_checkpoint_ankle_f.json and native_outputs_checkpoint_r11_integrated.json underqa. All prior native archives and fullR10 remain unchanged.",
-    "native_cache": "W5 has1274 background meshes and head_native.py in producer dependencies. One new local native EXR e87923b7\u2026/a727911e\u2026 baked96.835s; canonical direct/cache comparison and endpoint layout reviewed in qa/cache_room_w5_r11.json. Native cached edges are softer; this is not pixel identity or visual PASS.",
+    "preservation": "Full R11 cloud archive+motion+zero-offset comparison durably stored with exact retrieval bindings in qa/native_outputs_checkpoint_r11_github.json. HeadA1/HeadB3/FissureE2 archive6 preserved in qa/native_outputs_checkpoint_head_ab_fissure_e.json. Prior archives unchanged. Closed G/G2/H/N/N2/N3 source/actual preservation is being completed before integration.",
+    "native_cache": "W5 has1274 background meshes and head_native.py in producer dependencies. One new local native EXR e87923b7…/a727911e… baked96.835s; canonical direct/cache comparison and endpoint layout reviewed in qa/cache_room_w5_r11.json. Native cached edges are softer; this is not pixel identity or visual PASS.",
     "head_and_fissure": "HeadB lower crescent/right reflected field improves actual8058/8098/8117 with direct native renders; inherited head/features/stroke discrepancies remain. FissureE improves asymmetric contour at8098/8117 while preserving contactD/W5; tone/soft edge/tail remain. Neither is active in R11 cloud or finally approved. See qa/head_r11b_actual_review.json and qa/contact_r11_fissure_e_actual_review.json."
   },
   "in_progress": [
-    "R11 GitHub run49035705925 is rendering60frames. Downloaded plan digest/CRC and exactlock8d61d062 match current frozen manifest/source; no cloud frame artifact yet.",
-    "Front clothG actual8058 improved tone but introduced a pointed hem shadow; G2 is a local correction before later keys.",
-    "InsertN actual8126 improves forearm silhouette and seat connection; N2 fixes observed finger projection/thumb occlusion before8137. M remains byte-exact.",
-    "Preserve closed HeadA1/HeadB3/FissureE2 native artifacts and source bindings; do not rebake W5 for foreground-only experiments."
+    "H2 scoped far-sleeve rim/crease construction after H actual8058 exposed upper-rim regression; old coplanar translucent folds removed only within this component.",
+    "FX L separates coarse middle-wall fragment lifetime from window-weight return8091–8094; K stays immutable and circle/glyph timing preserved.",
+    "InsertN4 actual8137 geometry gate addresses late palm return and right wrist; N3 immutable.",
+    "Independent trouserI audit of visible folds/cloth ends at8058/8098/8117; ankleF, contactD, frontG2 and far-sleeveH untouched."
   ],
   "next": [
-    "Download R11 native60frames, receipts, scene, roomEXR and motionMP4; create exact zero-offset source comparison.",
-    "Review all60 pairs with FX8084\u20138092 and hand/body impacts8099/8108 checks; inspect unresolved visible detail without assuming workflow SUCCESS means PASS.",
-    "Continue real-scene repairs and normal-speed validation before dependent shots; retain all verified parts and native output/source bindings."
+    "Commit closed G/G2/H/N/N2/N3 source,QA and exact all60 R11 findings; archive their real PNG/blend/receipt bundles with linked W5 cache.",
+    "Review actual bounded repairs, combine retained component gains only after no visible regression; keep strict source/cache identity.",
+    "Render affected actual motion on GitHub once component gates justify it; continue the original full-video task with no dependent scene proliferation."
   ],
   "limitations": [
     "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",
@@ -45,10 +45,11 @@
   "run": {
     "id": 49035705925,
     "commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
-    "state_last_observed": "Plan SUCCESS; Blender/runtime/cache setup SUCCESS; exact60 rendering step in_progress. Native cloud artifact not downloaded yet.",
+    "state_last_observed": "All3 jobsSUCCESS; native60,roomEXR,scene and motion downloaded+verified; all60 pairs reviewed. Visual repairs required; no final pass.",
     "plan_job": 150829922974,
     "render_job": 150829967333,
-    "qa": "qa/wide_r11_integration_gate.json"
+    "qa": "qa/github_motion_r11.json",
+    "assemble_job": 150836413626
   },
   "new_request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
   "previous_run": {

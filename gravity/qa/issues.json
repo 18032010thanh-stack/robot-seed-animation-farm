@@ -29,12 +29,12 @@
     },
     {
       "id": "RISE-GRAPHICS-002",
-      "scope": "8058\u20138117 shared crouch",
+      "scope": "8058–8117 shared crouch",
       "severity": "blocking-scene",
-      "status": "HAND_F_ANKLE_F_CONTACT_D_INTEGRATED_R11_CLOUD60_PENDING",
-      "finding": "Four real integrated keys retain hand-return/ankle/contact gains. Front-garment shading/hem/creases, far sleeve, some head/face detail and residual ridge material still differ visibly.",
-      "repair": "Review complete R11 body/feet sequence; independently correct front-garment surface and directional creases while preserving coupled load, feet, hand and camera. Do not propagate to dependent scenes.",
-      "evidence": "qa/wide_r11_integration_gate.json;qa/near_ankle_r10fd_actual_review.json;qa/wide_r10_body_motion_actual_review.json"
+      "status": "R11_ALL60_REVIEWED_COMPONENT_REPAIRS_OPEN",
+      "finding": "R11 all60 preserves HandF/ankleF/contactD continuity and load timing. Front/far-sleeve/trouser/head graphic residuals remain; ankle peak still slightly too broad. G2 and HeadB retain local gains but are not active.",
+      "repair": "Use frozen G2 and HeadB evidence; repair sleeve bounded field/transparent overlap and trousers before integration, preserving body/hand/feet motion.",
+      "evidence": "qa/wide_r11_body_motion_actual_review.json;qa/r11_post_cloud_repair_decisions.json"
     },
     {
       "id": "CI-QUEUE-001",
@@ -54,30 +54,30 @@
     },
     {
       "id": "INSERT-GRAPHICS-001",
-      "scope": "8118\u20138143 feet insert",
+      "scope": "8118–8143 feet insert",
       "severity": "blocking-scene",
-      "status": "INSERT_M_TWO_ACTUAL_GAIN_HAND_FOREARM_WRIST_OPEN",
-      "finding": "M corrects early lower bone/C occlusion and retains all8137 pixels from L. Whole insert still has wrong fist/forearm/wrist/body occlusion and remaining cap/cloth/basin differences.",
-      "repair": "Separate N real projected hand/forearm and lower-wrist body geometry; retain M cap/material/chalk/head/feet. Actual8126 then8137 after no regression; full26 still required.",
-      "evidence": "qa/insert_r06m_actual_review.json;qa/insert_r06l_actual_review.json"
+      "status": "N3_TWO_ACTUAL_GAIN_N4_PALM_WRIST_GATE",
+      "finding": "N3 improves8126 forearm and fingers,8137 arm tone/shape and actual seat connection. Late palm/wrist contour and finger material still differ; all26 motion unverified.",
+      "repair": "Finish N4 actual8137 geometry gate, then source-aligned hand material/occlusion checks. Preserve cap/chalk/head/feet and prior archives.",
+      "evidence": "qa/insert_r06n3_actual_review.json;qa/r11_post_cloud_repair_decisions.json"
     },
     {
       "id": "RISE-FX-003",
-      "scope": "8058\u20138117chalk/pressure",
+      "scope": "8058–8117chalk/pressure",
       "severity": "blocking-scene",
-      "status": "FX_K_INTEGRATED_R11_CLOUD60_PENDING",
-      "finding": "Actual8089 native compound fragments and middle-wall coverage improve; full60 timing of additions/handback remains unverified for this revision.",
-      "repair": "Review R11 all60, especially8084\u20138087 emergence and8090\u20138092 return; keep stable IDs and exact source times. No midpoint changes without a visible sequence defect.",
-      "evidence": "qa/rise_r10k_actual_review.json;qa/wide_r11_integration_gate.json"
+      "status": "R11_ALL60_REVIEWED_WINDOW_RETURN_REPAIR",
+      "finding": "R11 keeps curved plume and middle-wall coverage. Coarse bright window fragments diminish too quickly8091–8094. Actual closure8092 and glyph sequence remain correct.",
+      "repair": "Separate child fragment lifecycle from window return in scoped L; actual8093 first, then affected temporal checks without changing circle/glyph timing.",
+      "evidence": "qa/rise_r11_motion_actual_review.json"
     },
     {
       "id": "RISE-ENV-004",
-      "scope": "8058\u20138117 room and ground",
+      "scope": "8058–8117 room and ground",
       "severity": "blocking-scene",
-      "status": "W5_NATIVE_CACHE_FOUR_KEYS_REVIEWED_GRAPHICS_OPEN",
-      "finding": "W5 retains corrected room props/tallies/sun/seam/scuff gains. Native abrasion distribution, some scuff contrast, floor lighting/marking and the clean rounded front crack still differ from source.",
-      "repair": "Retain W5 wall component gains; audit the exact remaining floor/contact geometry and material scope before a new bounded candidate. Evaluate camera on full60R11.",
-      "evidence": "qa/room_r10w5_actual_review.json;qa/cache_room_w5_r11.json;qa/wide_r11_integration_gate.json"
+      "status": "W5_ALL60_OVERVIEW_REVIEWED_FISSURE_E_LOCAL_GAIN",
+      "finding": "W5 stable with camera through60frames, while wear/floor marking/material distribution remain different. FissureE two real keys improves asymmetry; tone/softness/tail remain.",
+      "repair": "Retain W5 and E gains, continue only bounded visible residuals. Do not re-render accepted background without changed producer.",
+      "evidence": "qa/wide_r11_overall_actual_review.json;qa/contact_r11_fissure_e_actual_review.json"
     }
   ]
 }

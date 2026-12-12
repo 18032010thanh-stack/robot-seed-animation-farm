@@ -1,0 +1,27 @@
+{
+  "status": "HOLD8137_LOCAL_FIELD_METHOD_REASSESSMENT",
+  "source_sha256": "69094c07f35fd421238157f2cee1cc986514eac373185f72ad719c757fa24aa8",
+  "candidate_sha256": "5281d7194a5e9147c0cbc63e308293c0fc0b15734e0097d82469c32ac97b6139",
+  "actual_frames": [
+    8126
+  ],
+  "gain": [
+    "Finger gray faces now occupy source-observed row spans instead of8-12px left-shifted shapes.",
+    "Early palm moved left to source-visible region.",
+    "Source thumb region18784 is no longer fully black.",
+    "N forearm/seat gains and M cap/head/chalk stay unchanged outside bounded hand region."
+  ],
+  "regression": [
+    "Small warm fields on whole hand carrier produce thin bright extensions into dark gaps, visibly absent from source.",
+    "Post-forearm thumb field is too broad and forms a pointed light patch. Layer change alone is insufficient."
+  ],
+  "limits": [
+    "N2 thumb topology/field is not accepted as final.",
+    "8137 not rendered; no all26 motion check."
+  ],
+  "next": "Keep N2 immutable. Reassess material receiver geometry/field evaluation on actual finger faces, not broad carrier short open curves; retain C helper unchanged. No global brightness or blur iteration.",
+  "manifest": "outputs/compare-closeup-r06n2/ARTIFACT_MANIFEST.json",
+  "diagnostics": "outputs/compare-closeup-r06n2/N2_DIAGNOSTICS_F008126.json",
+  "zero_image_inputs": true,
+  "active_source_modified": false
+}

@@ -1,0 +1,71 @@
+{
+  "archive": "outputs/delivery/GRAVITY_HEAD_AB_FISSURE_E_NATIVE_6.zip",
+  "record": "qa/native_outputs_checkpoint_head_ab_fissure_e.json",
+  "source_commit": "deddf56174779dbe9431a62173600a8dc9f36f76",
+  "groups": [
+    {
+      "label": "head_A_partial_gain_right_regression",
+      "snapshot": "head-r11a",
+      "kind": "wide_direct",
+      "frames": [
+        8098
+      ],
+      "images": "outputs/local-head-r11a",
+      "receipts": "outputs/source-snapshots/head-r11a/outputs/native-5739d7e02fff51ae",
+      "source_sha256": "5739d7e02fff51ae729be7b1cf450919692c50c79cf40978f0f31161c863fcf7",
+      "overrides": {
+        "head_native.py": "qa/reproposals/head_r11a.py"
+      }
+    },
+    {
+      "label": "head_B_field_repair",
+      "snapshot": "head-r11b",
+      "kind": "wide_direct",
+      "frames": [
+        8058,
+        8098,
+        8117
+      ],
+      "images": "outputs/local-head-r11b",
+      "receipts": "outputs/source-snapshots/head-r11b/outputs/native-4624831b7bbd3870",
+      "source_sha256": "4624831b7bbd38707fcd6f4382a41a709014edb52083531079e5d643ae9a10f7",
+      "overrides": {
+        "head_native.py": "qa/reproposals/head_r11b.py"
+      }
+    },
+    {
+      "label": "foreground_fissure_E",
+      "snapshot": "wide-r11-fissure-e",
+      "kind": "wide_cached",
+      "frames": [
+        8098,
+        8117
+      ],
+      "images": "outputs/local-r11-fissure-e",
+      "receipts": "outputs/source-snapshots/wide-r11-fissure-e/outputs/native-22b1ac04cc1ba8d4",
+      "source_sha256": "22b1ac04cc1ba8d425a8062f614797e07afc8f56c2f40329a7bc94386f301618",
+      "overrides": {
+        "contact_native.py": "qa/reproposals/contact_r11_fissure_e.py"
+      }
+    }
+  ],
+  "cache_dependency": {
+    "include_in_archive": false,
+    "identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+    "exr_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+    "retrieval_record": "qa/native_outputs_checkpoint_r11_integrated.json",
+    "archive_library_file_id": "libfile_41ca66b0d5988191aa519251ce59051e",
+    "archive_sha256": "1ad9f8a640a0ee73a1bd3079d79b13da9d09d3e49937e891e1876ba993a3c504"
+  },
+  "bytes": 66466897,
+  "sha256": "c0c87a1c00cc8c65d0352e2af1874fccd2c6701250d720e1c4831b1a1a17f235",
+  "native_frames": 6,
+  "saved_blend_scenes": 6,
+  "files": 19,
+  "restore": "Extract relative to gravity project root, preserving paths. Restore the separately recorded native EXR for cached scenes. Source bindings use git show COMMIT:PATH. Original receipts retain their truthful local-uncommitted labels.",
+  "status": "DURABLY_PRESERVED_SOURCE_BOUND_UNAPPROVED_NATIVE_EVIDENCE",
+  "library_file_id": "libfile_85d89d7ebd088191869a4c8fef186784",
+  "library_version": 0,
+  "github_source_verified": true,
+  "library_retrieval": "Use the Library file ID to prepare/download the exact archive; verify recorded byte count and SHA256 before extracting paths. The linked integratedR11 archive supplies the unchanged W5cache for fissureE. HeadA/B are direct native scenes."
+}
