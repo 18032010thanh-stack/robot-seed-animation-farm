@@ -29,10 +29,10 @@
       "id": "RISE-GRAPHICS-002",
       "scope": "8058\u20138117 shared crouch",
       "severity": "blocking-scene",
-      "status": "R08_HAND_AND_SLEEVE_ACTUAL_REPAIRS_IMPROVED_STATIC_RESIDUALS_OPEN",
-      "finding": "Five actual hand/sleeve riskframes improve folded finger marks, dark knuckle boundary and soft sleeve shadow. Source wrist boundary needs specific review; room wear/contact-bank appearance remain different. Full R08 cloud motion run uses prior cloth version.",
-      "repair": "Validate measured hand/wrist correction; retain corrected foot/cloth/neck, review full cloud sequence without transferring approval across source revisions.",
-      "evidence": "qa/cloth_r08_gate.json; qa/reproposals/character_r08_hand_review.json; qa/github_motion_r08.json"
+      "status": "HAND_C_ACTUAL2_REVIEW_PENDING_BASIN_H_UNAPPROVED",
+      "finding": "Wrist band and lower-return improved; all6actualframes still show wrong forearm gray/shadow/innerelbow opening and latecap. Original head/farsleeve/feetROIs unchanged in5sharedframes. Roomwear and basin remain open.",
+      "repair": "Review frozen HandC2 keys, then bounded remaining4 if no critical defect. Basin needs discrete chipped side faces; active room unchanged.",
+      "evidence": "qa/hand_r08b_actual_review.json;qa/basin_r08_revision_review.json;qa/rise_r08_motion_actual_review.json"
     },
     {
       "id": "CI-QUEUE-001",
@@ -54,10 +54,19 @@
       "id": "INSERT-GRAPHICS-001",
       "scope": "8118\u20138143 feet insert",
       "severity": "blocking-scene",
-      "status": "R05_SEVEN_ACTUAL_RISKFRAMES_FAIL_NEW_JUNCTION_AND_HIGHLIGHTS",
-      "finding": "Worn bank caps, first-arm and late pose improved. R05 has a small-bone/circle gap after8137, overlapping wrist highlight and false outlined right light tube/endcap.",
-      "repair": "Restore actual distal curve-circle contact and repair highlight surface/occlusion construction in separate R06 candidate; preserve proximal cap/feet/circle events. No26framebatch yet.",
-      "evidence": "qa/insert_r05_gate.json"
+      "status": "R06C_ACTUAL_GUARD_FIXED_MATERIAL_OCCLUSION_OPEN",
+      "finding": "R06b8keys remove early detached stroke and close late bone-circle joins. R06c actual8130/8137 removes false gold field filament; right reveal remains too broad and material/occlusion still differ.",
+      "repair": "R06d source-specific width/carrier/occlusion, preserve corrected field helper and joints; no full26 until bounded checks.",
+      "evidence": "qa/insert_r06b_actual_review.json;qa/insert_r06c_actual_review.json"
+    },
+    {
+      "id": "RISE-FX-003",
+      "scope": "8058\u20138117chalk/pressure",
+      "severity": "blocking-scene",
+      "status": "R09B_ACTUAL5_PROFILE_FAIL_R09C_ACTUAL3_REVIEW_PENDING",
+      "finding": "R09b bottom circle gap improves. Flat grain profile, faint onset and premature axis clustering remain. R09c native UV core/fringe method rendered at3keys; actual QA pending.",
+      "repair": "Inspect8071/8077/8083 R09c actual before any motion batch.",
+      "evidence": "qa/rise_r09b_actual_review.json;qa/reproposals/rise_fx_r09c_review.json"
     }
   ]
 }

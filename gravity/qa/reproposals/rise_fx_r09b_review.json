@@ -1,0 +1,460 @@
+{
+  "schema": "gravity-fx-proposal/1",
+  "status": "FROZEN_SOURCE_BASED_PROPOSAL_AWAITING_ACTUAL_FIVE_FRAME_GATE",
+  "file": "qa/reproposals/rise_fx_r09b.py",
+  "sha256": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0",
+  "base": {
+    "file": "rise_fx.py",
+    "sha256": "5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df",
+    "snapshot_equivalent": "qa/reproposals/rise_fx_r09.py"
+  },
+  "review": {
+    "file": "qa/rise_r09_actual_review.json",
+    "sha256": "f8230a8538f8eed6c43bc6289bbdc87d559428172b93702e13c2445ab288d8da"
+  },
+  "source_frames": [
+    8058,
+    8117
+  ],
+  "rendered_proposal_frames": [],
+  "actual_evidence": {
+    "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "native_r09_source_hash": "4a6765bc84e42f664d02e8a0f7e19adbeba68afe6e3d0aa4e76cabcd9654dc30",
+    "manifest": {
+      "file": "outputs/compare-r09-fx/ARTIFACT_MANIFEST.json",
+      "sha256": "fe70f05b581dcece8a65e9b2d13e18aa965496475184581c4f9833368d05773b"
+    },
+    "frames_reviewed": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ],
+    "original_pixel_detail_frames": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ]
+  },
+  "changes": [
+    {
+      "fail": "EARLY_PARTICLE_FOOTPRINT",
+      "observed": "Original8071 has faint multi-pixel patches; R09 has mostly barely visible pinpoints. At8077 source has broader irregular clumps. Selected R09 peak pixels can already be brighter than source, so an indiscriminate opacity increase is not supported.",
+      "delta": "Keep218 grains,8071 onset and8097 end. Replace size collapse at onset/birth/death with a70%-to100% early size ramp and opacity-based fade.8071 stays faint but has a physical footprint. Keep mature size distribution and four base tones.",
+      "command_effect_not_rendered": {
+        "8071_median_native_geometry_bbox_before_after": [
+          [
+            0.302,
+            0.298
+          ],
+          [
+            1.91,
+            1.693
+          ]
+        ],
+        "8077_median_native_geometry_bbox_before_after": [
+          [
+            1.864,
+            1.567
+          ],
+          [
+            2.407,
+            2.014
+          ]
+        ],
+        "8077_total_active_before_after": [
+          89,
+          96
+        ]
+      },
+      "uncertainty": "Opacity32-step batching avoids hundreds of material objects but temporal visibility still requires actual renders. A footprint is geometry support, not the final thresholded raster support."
+    },
+    {
+      "fail": "UPPER_COLUMN_8083",
+      "observed": "Source8083 already has sparse grains in the left column and around the window/label; R09 leaves these areas almost empty.",
+      "delta": "Reroute14 of the existing42 arrow grains earlier; ten instead of six of the same30 label grains take the early route. Left/right arrow grain distribution2:1 reflects the visibly busier left column. No particles are added.",
+      "command_effect_not_rendered": {
+        "8083_native_grains_above_design_y250_before_after": [
+          6,
+          23
+        ],
+        "8083_native_grains_above_design_y215_before_after": [
+          6,
+          10
+        ],
+        "total_particle_budget_before_after": [
+          218,
+          218
+        ]
+      },
+      "uncertainty": "These are authored placements/counts from direct observation, not recovered exact source trajectories or measured source particle counts."
+    },
+    {
+      "fail": "CIRCLE_GAP_ANGLE_8090_8091",
+      "observed": "The remaining source opening is mainly at6o-clock; R09 leaves4–5o-clock open and prematurely connects its bottom to the adjacent bone.",
+      "delta": "Move the reveal gap to normalized contour~.18–.29 at8090 and.215–.285 at8091. Earlier8087–8089 intervals receive the necessary small adjustment so exposed arc windows do not retract. Full closure remains8092; mature path/pose unchanged.",
+      "uncertainty": "The source early circle radius/centre and chalk edge texture still differ. This proposal only repairs the gap orientation; it does not approve those retained residuals."
+    },
+    {
+      "fail": "LOWER_ARROW_FORMATION_8091_8093",
+      "observed": "Source lower columns are crooked, unequal clumps with open gaps near wrist/neck; R09 uses overly regular aligned dashes.",
+      "delta": "Keep the short upper shaft core, remove premature lower regular shaft windows8091–8093, and redistribute existing42 arrow grains into off-axis lower fragments. Transient offsets settle by8096; full shaft/head paths and8098+anchor motion are unchanged.",
+      "uncertainty": "Actual pixels must establish whether the authored scattered grains provide enough visible broken fragments without making a second excessive cloud."
+    }
+  ],
+  "preserved": [
+    "pressure tracks/widths/colors/opacity and their complete8100–8114 emission",
+    "body impacts8099/8108",
+    "camera",
+    "all mature bone/arrow paths and screen landmarks",
+    "left/right bone reveals and arrowhead schedule",
+    "shared head/chalk/label helpers",
+    "active production source"
+  ],
+  "native_pixel_support_diagnostic": {
+    "purpose": "Corroborate small early footprint; automatic component counts are not ground truth. Cloth edges and reference compression may remain in this diagnostic.",
+    "method": "Original PNG ROI[800,560,1060,655],9pixel median background, positive local-contrast threshold6 at8071 and18 at8077/8083, compact candidates<=9x9/aspect<=3; original selected patches visually checked.",
+    "results": {
+      "8071": {
+        "SOURCE": {
+          "median_bbox_native_pixels": [
+            3.0,
+            2.0
+          ],
+          "median_bright_support_pixels": 4.0,
+          "filtered_candidate_count_not_actual_particle_count": 48
+        },
+        "R09": {
+          "median_bbox_native_pixels": [
+            1.0,
+            1.0
+          ],
+          "median_bright_support_pixels": 1.0,
+          "filtered_candidate_count_not_actual_particle_count": 23
+        }
+      },
+      "8077": {
+        "SOURCE": {
+          "median_bbox_native_pixels": [
+            3.0,
+            3.0
+          ],
+          "median_bright_support_pixels": 9.0,
+          "filtered_candidate_count_not_actual_particle_count": 63
+        },
+        "R09": {
+          "median_bbox_native_pixels": [
+            3.0,
+            3.0
+          ],
+          "median_bright_support_pixels": 6.0,
+          "filtered_candidate_count_not_actual_particle_count": 62
+        }
+      },
+      "8083": {
+        "SOURCE": {
+          "median_bbox_native_pixels": [
+            4.0,
+            4.0
+          ],
+          "median_bright_support_pixels": 12.0,
+          "filtered_candidate_count_not_actual_particle_count": 95
+        },
+        "R09": {
+          "median_bbox_native_pixels": [
+            4.0,
+            4.0
+          ],
+          "median_bright_support_pixels": 12.0,
+          "filtered_candidate_count_not_actual_particle_count": 88
+        }
+      }
+    },
+    "file_private": "/workspace/scratch/44fca4c34926/r09-review-crops/particle_support_diagnostic.json",
+    "sha256": "ac2c629d8012e3f05ed8932fee3da8e5ca73aa9a9bc986babf0a71ad2b0c4a1f"
+  },
+  "source_command_filter": {
+    "status": "COMMAND_FILTER_ONLY_NOT_VISUAL_PASS",
+    "frame_range_inclusive": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "all_commands_finite": true,
+    "reveals_valid_and_nested": true,
+    "unchanged_constants": [
+      "LEFT_BONE",
+      "RIGHT_BONE",
+      "HIP_CIRCLE",
+      "SMALL_CIRCLE",
+      "ARROW_L",
+      "ARROW_R",
+      "_BONE_NAMES",
+      "_BONE_BASE",
+      "_BONE_SCREEN_KEYS",
+      "_ARROW_TIPS",
+      "_PRESSURE_TRACKS",
+      "_LEFT_REVEAL",
+      "_RIGHT_REVEAL",
+      "_ARROW_HEAD_REVEAL"
+    ],
+    "unchanged_functions": [
+      "_map_path",
+      "_lerp_point",
+      "_bone_targets",
+      "_posed_bones",
+      "_key_value",
+      "_pressure",
+      "_windows",
+      "draw_rise_fx"
+    ],
+    "exact_emission_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "particle_command_stats_not_source_counts": [
+      {
+        "frame": 8071,
+        "r09": {
+          "grains": 5,
+          "mesh_batches": 3,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_native_bbox_px": [
+            0.302,
+            0.298
+          ],
+          "alpha_range_and_median": [
+            0.612,
+            0.812,
+            1.0
+          ]
+        },
+        "r09b": {
+          "grains": 5,
+          "mesh_batches": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_native_bbox_px": [
+            1.91,
+            1.693
+          ],
+          "alpha_range_and_median": [
+            0.024,
+            0.051,
+            0.094
+          ]
+        }
+      },
+      {
+        "frame": 8077,
+        "r09": {
+          "grains": 89,
+          "mesh_batches": 4,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_native_bbox_px": [
+            1.864,
+            1.567
+          ],
+          "alpha_range_and_median": [
+            0.612,
+            0.812,
+            1.0
+          ]
+        },
+        "r09b": {
+          "grains": 96,
+          "mesh_batches": 19,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_native_bbox_px": [
+            2.407,
+            2.014
+          ],
+          "alpha_range_and_median": [
+            0.192,
+            0.812,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8083,
+        "r09": {
+          "grains": 218,
+          "mesh_batches": 4,
+          "above_design_y250": 6,
+          "above_design_y215": 6,
+          "median_native_bbox_px": [
+            2.908,
+            2.338
+          ],
+          "alpha_range_and_median": [
+            0.612,
+            0.812,
+            1.0
+          ]
+        },
+        "r09b": {
+          "grains": 218,
+          "mesh_batches": 7,
+          "above_design_y250": 23,
+          "above_design_y215": 10,
+          "median_native_bbox_px": [
+            2.912,
+            2.356
+          ],
+          "alpha_range_and_median": [
+            0.349,
+            0.812,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8091,
+        "r09": {
+          "grains": 160,
+          "mesh_batches": 4,
+          "above_design_y250": 60,
+          "above_design_y215": 30,
+          "median_native_bbox_px": [
+            2.661,
+            2.167
+          ],
+          "alpha_range_and_median": [
+            0.612,
+            0.812,
+            1.0
+          ]
+        },
+        "r09b": {
+          "grains": 158,
+          "mesh_batches": 34,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_native_bbox_px": [
+            2.897,
+            2.262
+          ],
+          "alpha_range_and_median": [
+            0.024,
+            0.812,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8093,
+        "r09": {
+          "grains": 91,
+          "mesh_batches": 4,
+          "above_design_y250": 60,
+          "above_design_y215": 30,
+          "median_native_bbox_px": [
+            2.409,
+            1.845
+          ],
+          "alpha_range_and_median": [
+            0.612,
+            0.812,
+            1.0
+          ]
+        },
+        "r09b": {
+          "grains": 91,
+          "mesh_batches": 27,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_native_bbox_px": [
+            2.866,
+            2.265
+          ],
+          "alpha_range_and_median": [
+            0.024,
+            0.686,
+            1.0
+          ]
+        }
+      }
+    ],
+    "base_sha256": "5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df",
+    "candidate_sha256": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0"
+  },
+  "reproduction_filter": {
+    "file_private": "/workspace/scratch/44fca4c34926/r09-review-crops/r09b_command_filter.py",
+    "sha256": "e48e8fb3d2673a671cc1b3ac0d12d72656610a294721db99e6ad1a00bd9534ca",
+    "purpose": "Finite coordinates, reveal interval nesting, exact retained mature emission. No rasterization, no visual approval."
+  },
+  "next_actual_gate": {
+    "frames": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ],
+    "required": [
+      "Compare original full1920x1080 images at identical globalframe with actual native render.",
+      "8071: visibly faint multi-pixel onset, no frame offset.8077: coarser support without an indiscriminate bright/dense field.",
+      "8083: sparse upper left/window grains with source-like gaps; no tall dense face spray.",
+      "8091: circle gap at bottom and irregular broken lower arrow column.8093: upper core plus crooked lower fragments, mature anchors unaffected.",
+      "After keyframe repair, inspect full60 actual sequence to assess opacity batching, trajectories and chalk continuity."
+    ],
+    "not_checked": [
+      "Actual R09b pixels",
+      "normal-speed playback",
+      "audio",
+      "full60 R09b motion",
+      "final scene quality"
+    ]
+  },
+  "scope_guard": {
+    "active_sha_unchanged": "5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df",
+    "no_production_edits": true,
+    "no_render": true,
+    "no_reference_input_to_production": true,
+    "no_shared_helper_edit": true
+  }
+}

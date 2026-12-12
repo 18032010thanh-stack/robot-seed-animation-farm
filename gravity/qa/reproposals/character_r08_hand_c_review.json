@@ -1,0 +1,166 @@
+{
+  "status": "FROZEN_PROPOSAL_NOT_RENDERED_NO_HAND_GRAPHICS_OR_MOTION_PASS",
+  "candidate": "qa/reproposals/character_r08_hand_c.py",
+  "candidate_sha256": "1e3effd6268c4a53807dea20bad024c320959a8d2ac14b121b937614d3f5249f",
+  "base_character_sha256": "6959bf95602475a2da2e71a3e75cbc2a06dbbd788c66661ca860c88c3c8120b9",
+  "actual_base_review": "qa/hand_r08b_actual_review.json",
+  "actual_base_source_sha256": "31b4d936c4d0ae6816677b299242ef8c9a40adce4233028afc9e0376cdd4e717",
+  "source_frames_inspected": [
+    8058,
+    8070,
+    8077,
+    8078,
+    8079,
+    8080,
+    8081,
+    8082,
+    8083,
+    8084,
+    8085,
+    8086,
+    8087,
+    8098,
+    8117
+  ],
+  "root_cause_findings": [
+    "The old forearm material is too gold/bright early and divided by an opaque diagonal shadow. At8058 source medianRGB near430,245 is171/163/168; actual HandB is212/193/174. Near432,251 source159/151/160 versus native204/187/175.",
+    "The upper forearm contour also flattens too early. At8077 x428 its native centerline is247.87 versus source dark-outline center about251.75; at8098 it is261.74 versus source267.5. Moving a light into that wrong gray area alone would conceal a geometric error.",
+    "The warm inner return lies on the boundary of the adjoining dark front surface. Its old recessed joining contour produces a larger triangular blue opening than the source.",
+    "Exact source8077..8087 crops show a warm glint at8077, a very weak trace8078 and no warm return from8079. The late wrist band shaft is aligned, but its top cap was too dark/high/right."
+  ],
+  "bounded_diff_hunks": [
+    {
+      "id": "C1_GRAY_FACE_AND_SOFT_TRANSITIONS",
+      "change": "Replace the old gold-to-purple face gradient and opaque9d94a6 polygon with measured pose-keyed gray material coordinates/colors plus a soft lower-edge field. Restore the dark hand outline once after the fields.",
+      "limit": "RGB targets are a source-derived proposal, not an already rendered color match."
+    },
+    {
+      "id": "C2_SOURCE_UPPER_FOREARM",
+      "change": "Correct the upper wrist-return endpoint and two upper cubics at the six observed keyframes. Dark-outline samples, not just gold peaks, constrain the curve. Keep the first two wrist controls, hand cap/finger geometry, lower-return correction and covered cuff endpoint.",
+      "controls": "All existing hand/shoulder controls, camera, body deformation and impact table remain unchanged. This is an authored projected contour correction, not a pose/time change.",
+      "fit_limit": "Fitted cubic controls are implementation parameters; the observed samples have about1px uncertainty and the cuff-covered endpoint is not an anatomical measurement."
+    },
+    {
+      "id": "C3_ADJOINING_INNER_RETURN",
+      "change": "Replace only the front garment upper-left joining edge with source-specific contours before8098, retaining every preceding lower/front curve. The8098 endpoint returns to the original curve via exact subdivision; all8098+ front contours are original. Apply the warm return only on that actual filled surface.",
+      "visibility_keys": {
+        "8058": 1.0,
+        "8070": 0.98,
+        "8077": 0.83,
+        "8078": 0.1,
+        "8079_plus": 0.0
+      },
+      "limit": "The projected opening and warm edge are observed. No hidden anatomical interpretation is assigned."
+    },
+    {
+      "id": "C4_CREASES_AND_FOREARM_RIDGE",
+      "change": "Add the observed forearm crease at all six source poses and the short early inner-elbow crease. Use source-visible warm-ridge paths instead of the old generic line that crossed the wrist notch. Scalar fields are restricted to the filled geometry.",
+      "timing_limit": "The short early elbow crease is observed8058/8070 and merged/absent8077. Its intervening fade is interpolated and still needs motion comparison."
+    },
+    {
+      "id": "C5_LATE_BAND_CAP",
+      "change": "Keep the opaque shaft and all its measured coordinates. Shorten/subdue only the upper turn, removing the uniformly black rounded hook. Early band through8081 remains identical; the existing rotation timing is retained."
+    },
+    {
+      "id": "C6_FROZEN_GUARDED_FIELD_REUSE",
+      "change": "Reuse the existing R06c helper verbatim as a local copy. No new renderer framework and no dynamic closeup_native import. The character file itself fingerprints the helper; required geometric imports come from the already hashed native_canvas."
+    }
+  ],
+  "guarded_helper_identity": {
+    "source_module": "qa/reproposals/closeup_r06c.py",
+    "source_module_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+    "local_functions": {
+      "_math_node": {
+        "sha256": "fb6c2d1b5fcb5b87b955f19c9dcdd040c6086fa9a45bc2ab091b22ee91b6f8cd",
+        "text_identical": true,
+        "ast_identical": true
+      },
+      "_surface_reflection": {
+        "sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+        "text_identical": true,
+        "ast_identical": true
+      }
+    },
+    "required_imports": [
+      "math.hypot",
+      "native_canvas._triangles",
+      "native_canvas._area"
+    ],
+    "actual_guard_evidence_reported_by_root": "outputs/compare-closeup-r06c/GRAVITY_INSERT_R06C_FIELD_FIX_F008130.png",
+    "actual_guard_source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+    "scope_of_prior_verification": "The unsigned support guard removed the false gold filament in actual insert8130. This does not approve HandC shading, its endpoint behavior or any whole hand/scene."
+  },
+  "geometry_checks": {
+    "method": "Coordinate-only recorder; the local guarded helper is replaced by a field recorder in this check. Native shader behavior needs actual Hand C renders.",
+    "frames": 60,
+    "syntax_compile": "passed",
+    "motion_helpers_and_load_table_identical": true,
+    "hand_cap_lower_return_and_covered_cuff_endpoint_preserved": true,
+    "body_front_prefix_identical_all60": true,
+    "full_front_identical8098_plus": true,
+    "feet_and_near_cuff_retained": true,
+    "band_shaft_identical_all60": true,
+    "max_front_crossings": 0,
+    "max_hand_crossings": 0,
+    "max_finger_outside_hand": 0,
+    "field_guide_outside_maxima": {
+      "302a40": 0.35583,
+      "5c526b": 0,
+      "655e73": 0.0,
+      "f0d2a6": 0.76044,
+      "ffd8a3": 0.24662
+    },
+    "outside_at_keys": [
+      {
+        "frame": 8070,
+        "color": "f0d2a6",
+        "base_crossings": 0,
+        "guide_max_outside_base": 0.6384,
+        "width": 3.2,
+        "strength": 0.95
+      }
+    ],
+    "candidate_sha256": "1e3effd6268c4a53807dea20bad024c320959a8d2ac14b121b937614d3f5249f"
+  },
+  "geometry_qualifications": [
+    "The60-frame check uses a coordinate recorder in place of the shader. It verifies sampled contour crossings, attachments, fields/parameters and exact retained geometry; it is not a native-render pass.",
+    "All newly visible forearm-ridge guides remain inside the hand fill. The maximum0.76044px guide excursion occurs at the end already covered by the unchanged near cuff; every outside guide point there is under that cuff.",
+    "The warm-return guide is at most0.24662px beyond its sampled fill boundary, within the existing ink edge; the rendered field itself is intrinsically restricted to the closed surface. The short dark crease touches its boundary by at most0.35583px. No free warm stroke or offset ribbon is emitted."
+  ],
+  "preserved": [
+    "Camera, layout and deformation helper ASTs; complete coupled impact table.",
+    "Fist/shoulder control motion, finger marks, hand cap and repaired lower return.",
+    "Near cuff, all feet/legs, far sleeve/shoulder and head call.",
+    "Room/cache/contact/FX source and active character file."
+  ],
+  "actual_gate": {
+    "frames": [
+      8058,
+      8070,
+      8077,
+      8087,
+      8098,
+      8117
+    ],
+    "priorities": [
+      "Check early gray-face values and source upper contour, without loss of the repaired wrist band/lower return.",
+      "Compare the compact inner opening and warm return at8058/8070/8077; no bright endpoint filament, overlap or extra form.",
+      "Check source crease placement and softness, avoiding a new opaque stripe.",
+      "Inspect8098/8117 cap against exact source rows while retaining the shaft.",
+      "Compare all unchanged body junctions and contact regions; then review the full60-frame motion before scene approval."
+    ]
+  },
+  "private_evidence": [
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008058.png",
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008070.png",
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008077.png",
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008087.png",
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008098.png",
+    "private_reference/body_qa/hand_c/FOREARM_GRID_F008117.png",
+    "private_reference/body_qa/hand_c/SOURCE_INNER_RETURN_8077_8087.png",
+    "private_reference/body_qa/hand_c/color_samples.json",
+    "private_reference/body_qa/hand_c/upper_source_landmarks.json",
+    "private_reference/body_qa/hand_c/upper_contour_fit.json",
+    "private_reference/body_qa/hand_c/geometry_checks.json"
+  ]
+}

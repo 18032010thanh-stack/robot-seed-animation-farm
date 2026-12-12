@@ -1,0 +1,257 @@
+{
+  "status": "FROZEN_BOUNDED_CANDIDATE_NO_R06B_RENDER",
+  "candidate_path": "qa/reproposals/closeup_r06b.py",
+  "candidate_sha256": "f0bb3b6b2a3017d47a62ca0184eb5501fc2d9d5a447f35a57d91e4051252cb02",
+  "active_R06_unchanged_sha256": "1863a8406ad8bae8390248bb297ee73b13369b8390692357630fc4604ee93a04",
+  "actual_R06_review": {
+    "frame": 8118,
+    "combined_source_sha256": "bafe57e2476483db8dc79f0b718049ab1f0467c2d5d25fa19d57e114e428aadb",
+    "png": "outputs/local-closeup-r06/frame_008118.png",
+    "png_sha256": "694a84237d01675e5413d64f029e2520491a6bd4bd85fcf42521cc43387b7de7",
+    "comparison": "outputs/compare-closeup-r06/RIGHT_F008118.png",
+    "result": "CRITICAL_GRAPHIC_REGRESSION: new isolated black10px crease extends to906,157 and terminates on the gray arm. Old luminous-hook defect is removed. No further actual keys rendered."
+  },
+  "source_observations": {
+    "full_original": "outputs/compare-closeup-r06/REFERENCE_F008118.png",
+    "early_layer_evidence": "private_reference/qa/insert_motion/r06_source_contours/R06B_SOURCE_EARLY_ARM_LAYER.png",
+    "real_cap_onset_evidence": "private_reference/qa/insert_motion/r06_source_contours/R06B_SOURCE_REAL_CAP_ONSET.png",
+    "source_profiles": "private_reference/qa/insert_motion/r06_source_contours/R06B_ARM_LAYER_SOURCE_PROFILES.json",
+    "early_black_region": "Source8118 has connected dark region under the lit upper edge through approximately850\u2013860, not an independent long line across the gray arm. Source minima below warm ridge are8\u201319luma at810\u2013850, versus153 at870. The fold becomes separated by a gray upper plane during8123\u201326.",
+    "later_endpoint": "Exact8133 source still merges the tapered line into the upper light. At8134 the rounded endpoint emerges;8135\u201337 confirm the real free cap. Preserve that late state and8139/8143."
+  },
+  "repair": {
+    "8118_8123": "Closed dark wedge shares the existing native outer arm boundary and tapers into the lit edge. No open stroke or round cap.",
+    "8124_8133": "Closed narrow fold follows the existing observed centerline, trimmed to the source merge position and narrowed at the far end.",
+    "8134_8143": "Original R06 black crease path and round cap are retained exactly.",
+    "projection_coupling": "Upper rim now follows the same _keyed_path timing as _right_arm_path. R06 had accidentally used a different linear clock. The six authored rim key states remain numerically unchanged.",
+    "unchanged": "Scalar-field helper, right reveal surfaces/caps, arm outlines, all bone-contact corrections, hands, feet, floor, source event tracks, shared dependencies and active R06 source."
+  },
+  "verification": {
+    "changed_existing_functions": [
+      "_right_arm_details"
+    ],
+    "new_helpers": [
+      "_trim_right_edge",
+      "_right_edge_shadow"
+    ],
+    "all26_real_state_dark_boundaries": "Zero self-crossings using native flattening. Late black crease equality asserted for every frame8134\u20138143. Six authored rim-key equality asserted.",
+    "samples": [
+      {
+        "frame": 8118,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 864,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8119,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 864.5,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8120,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 865.544,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8121,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 867.179,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8122,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 868.925,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8123,
+        "dark_mode": "connected_wedge",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 875.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8124,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 885.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8125,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 894.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8126,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 903.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8127,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 916.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8128,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 932.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8129,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 940.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8130,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 948.0,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8131,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 948.667,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8132,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 949.333,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8133,
+        "dark_mode": "tapered_connected_fold",
+        "closed_shape_crossings": [
+          0
+        ],
+        "rightmost_dark_geometry_x": 950.0,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8134,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 948.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8135,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 946.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8136,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 944.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8137,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 942.0,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8138,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 943.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8139,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 944.0,
+        "key_rim_unchanged": true
+      },
+      {
+        "frame": 8140,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 943.5,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8141,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 943.0,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8142,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 942.5,
+        "key_rim_unchanged": false
+      },
+      {
+        "frame": 8143,
+        "dark_mode": "observed_round_cap_unchanged",
+        "closed_shape_crossings": [],
+        "rightmost_dark_geometry_x": 942.0,
+        "key_rim_unchanged": true
+      }
+    ],
+    "limits": "Geometry/source checks only. No R06b Blender build or render; no G1/G2 pass. Intermediate pose fidelity remains an actual sequence review."
+  },
+  "next": "Root snapshots/integrates R06b and renders the same actual8118 first. If the critical regression is removed, review8122 and the original late risk keys;8126 is useful for the source fold separation before a26-frame batch."
+}

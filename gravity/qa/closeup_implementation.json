@@ -1,6 +1,6 @@
 {
-  "schema_version": 5,
-  "status": "R05_ACTUAL_SEVEN_KEYS_REVIEWED_G1_FAILED_R06_SEPARATE_CANDIDATE_NEXT",
+  "schema_version": 6,
+  "status": "R06C_ACTUAL_2_GUARD_FIXED_R06D_MATERIAL_OCCLUSION_REPAIR_PENDING",
   "scope": {
     "frames_inclusive": [
       8118,
@@ -1909,7 +1909,7 @@
     "source_edits_during_renders": false
   },
   "repair_r06_candidate": {
-    "status": "FROZEN_CANDIDATE_NOT_INTEGRATED_NOT_RENDERED",
+    "status": "INTEGRATED_ACTUAL_F8118_G1_BLOCKED",
     "candidate": {
       "path": "qa/reproposals/closeup_r06.py",
       "sha256": "1863a8406ad8bae8390248bb297ee73b13369b8390692357630fc4604ee93a04",
@@ -1918,6 +1918,58 @@
     "review_path": "qa/reproposals/closeup_r06_review.json",
     "review_sha256": "3a4965798b1ab9902012045cceab6e4f059962ebd611cca8a21ef9ff659688f1",
     "geometry_path": "qa/reproposals/closeup_r06_geometry.json",
-    "render_status": "No R06 render performed; R05 actual review remains frozen and not passed."
+    "render_status": "Actual8118 rendered; new black-line regression blocks additional keys."
+  },
+  "visual_review_r06": {
+    "frame": 8118,
+    "combined_source_sha256": "bafe57e2476483db8dc79f0b718049ab1f0467c2d5d25fa19d57e114e428aadb",
+    "png": "outputs/local-closeup-r06/frame_008118.png",
+    "png_sha256": "694a84237d01675e5413d64f029e2520491a6bd4bd85fcf42521cc43387b7de7",
+    "comparison": "outputs/compare-closeup-r06/RIGHT_F008118.png",
+    "result": "CRITICAL_GRAPHIC_REGRESSION: new isolated black10px crease extends to906,157 and terminates on the gray arm. Old luminous-hook defect is removed. No further actual keys rendered."
+  },
+  "repair_r06b_candidate": {
+    "status": "INTEGRATED_8_ACTUAL_KEYS_RENDERED_REVIEWED_NOT_FINAL",
+    "candidate_path": "qa/reproposals/closeup_r06b.py",
+    "candidate_sha256": "f0bb3b6b2a3017d47a62ca0184eb5501fc2d9d5a447f35a57d91e4051252cb02",
+    "review_path": "qa/reproposals/closeup_r06b_review.json",
+    "review_sha256": "72151a84ab5687405d57f05db813d553ae4a7db75c7bd4f6cb42cb2c2d19ea8d"
+  },
+  "current_revision": {
+    "module_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+    "combined_source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+    "actual_frames_reviewed": [
+      8130,
+      8137
+    ],
+    "review": "qa/insert_r06c_actual_review.json",
+    "next_candidate": "R06d proposal, not yet frozen",
+    "scene_final_pass": false
+  },
+  "visual_review_r06b": {
+    "path": "qa/insert_r06b_actual_review.json",
+    "frames": [
+      8118,
+      8122,
+      8126,
+      8130,
+      8133,
+      8137,
+      8139,
+      8143
+    ],
+    "G1": "NOT_PASSED",
+    "G2": "NOT_PASSED"
+  },
+  "repair_r06c_candidate": {
+    "status": "ACTIVE_ACTUAL_8130_8137_REVIEWED_BOUNDED_GUARD_TARGET_FIXED",
+    "candidate_path": "qa/reproposals/closeup_r06c.py",
+    "candidate_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+    "helper_source_sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+    "changed_existing_functions": [
+      "_surface_reflection"
+    ],
+    "next_gate": "R06d exact material/occlusion riskframes; see actual R06c review.",
+    "review_path": "qa/reproposals/closeup_r06c_review.json"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "status": "ACTUAL_E_SHADOW_IMPROVED_RIM_NOT_FINAL_UNADOPTED",
+  "status": "H_ACTUAL_8098_CHIPPED_RELIEF_STILL_FAIL_UNADOPTED",
   "source_frame": 8098,
   "baseline_source_commit": "124f8e7695c1ac6ac150c638c4a362cceab59d01",
   "prior_foreground_only_failure": "qa/contact_r08b_review.json",
@@ -86,7 +86,7 @@
     "No extra samples or quality reduction introduced. Native images remain render-only0fileimageinputs."
   ],
   "comparison_library_file_id": "libfile_20fe205aa7bc81918dc1a2b6bacb7c4d",
-  "next": "Independent full-crop source review before another appearance patch; do not bake cache or multiply imperfect bank into shots.",
+  "next": "Source-specific discrete side planes/inner cuts, not another universal smooth bank profile. Keep all existing evidence; no new cache until a real visual gain.",
   "F": {
     "room_proposal": "qa/reproposals/room_r08f.py",
     "room_sha256": "d3942285c0a13d5864adfe03592754523be4a367c35be7d7fb406583c4f71da9",
@@ -401,6 +401,87 @@
       "Overall bank still reads too smooth and uniform compared with source connected chipped ridge. G is a small local gain, not a bank graphics pass."
     ],
     "status": "ACTUAL_8098_LOCAL_GAIN_METHOD_REVIEW_REQUIRED_UNADOPTED",
-    "next": "Independent full-crop source review before another appearance patch; do not bake cache or multiply imperfect bank into shots."
+    "next": "Independent full-crop source review before another appearance patch; do not bake cache or multiply imperfect bank into shots.",
+    "comparison_library_file_id": "libfile_4b0d088869388191954d765dc5fadbc5"
+  },
+  "native_f_g_archive_record": "qa/native_outputs_checkpoint_basin_f_g.json",
+  "H": {
+    "room_proposal": "qa/reproposals/room_r08h.py",
+    "room_sha256": "fa7aa3471be62c08046e3fdb2264ace79bfb6c74d83de276cb5a2bd45dad5431",
+    "actual_receipt": {
+      "objects": 1273,
+      "triangles": 209970,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1273,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 10.922301147998951,
+      "source_sha256": "65a94c1a5a201ed3e8ab87db2fe153db08e789f1b646e3efdfacc93f52362874",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 25.834145778000675,
+      "png_sha256": "4c96b03f473fc70f79c6fef0032e24ae2e14c91333a16abf146036afb0882149",
+      "bytes": 2475859
+    },
+    "method": "Independent inner cut, crest and outer toe boundaries; simple face-polygon native triangulation avoids prior paired-quad folds. E opaque floor shadow retained.",
+    "observed": [
+      "Attached irregular crest increases the side relief; no detached fins or new alpha grain.",
+      "Actual source left bank contains discrete flat chipped planes and dark local cuts. H still reads as a broad rounded continuous bank with a smooth front face; the change is insufficient for a basin gate.",
+      "The full crop retains substantially different actor/contact/floor crack details. Do not infer basin PASS from centerline RGB or frequency RMS."
+    ],
+    "status": "ACTUAL_UNAPPROVED_NOT_ADOPTED",
+    "method_review": "Stop changing only continuous-bank crest amplitude. Specify observed side-plane contours, local occlusion and compact light/dark faces from exact source crops; keep established floor shadow and attached topology.",
+    "comparison": "outputs/compare-r08-contact/GRAVITY_R08_BASIN_H_COMPARE.png",
+    "diagnostic_only_frequency": [
+      {
+        "label": "SOURCE | frame8098",
+        "left": {
+          "fine_rms": 3.4281167026494486,
+          "middle_rms": 6.883382335810817,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        },
+        "inner": {
+          "fine_rms": 1.717094260200266,
+          "middle_rms": 5.638937758799883,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        }
+      },
+      {
+        "label": "NATIVE G | same frame / unapproved",
+        "left": {
+          "fine_rms": 3.380382245691177,
+          "middle_rms": 7.0383304297322695,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        },
+        "inner": {
+          "fine_rms": 1.5070381618141,
+          "middle_rms": 2.379086570525106,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        }
+      },
+      {
+        "label": "NATIVE H independent crest | same frame / unapproved",
+        "left": {
+          "fine_rms": 3.466391930505409,
+          "middle_rms": 6.949734493044287,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        },
+        "inner": {
+          "fine_rms": 2.70923367208277,
+          "middle_rms": 3.975786501672129,
+          "note": "Observed crop includes edge relief/compression; diagnostic only."
+        }
+      }
+    ]
   }
 }

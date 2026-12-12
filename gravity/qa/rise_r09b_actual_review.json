@@ -1,0 +1,384 @@
+{
+  "schema": "gravity-actual-risk-review/1",
+  "status": "ACTUAL_R09B_FIVE_FRAMES_REVIEWED_CIRCLE_DIRECTION_IMPROVED_PARTICLE_PROFILE_FAIL",
+  "source_sha256": "4ca6c5fceef0635a173ef934a0d1f60eff3e64e8bf5fa28663945afedd8aee05",
+  "native_module_sha256": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "artifact_manifest": {
+    "path": "outputs/compare-r09b-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "55186d4db3bc6cea94f9b10fc386005709d9f96cc3116c54cf3176b653ef94e1",
+    "original_visual_status": "NOT_REVIEWED"
+  },
+  "native_directory": "outputs/local-r09b-fx",
+  "comparison_directory": "outputs/compare-r09b-fx",
+  "frames_inspected": [
+    8071,
+    8077,
+    8083,
+    8091,
+    8093
+  ],
+  "coverage": "Five selected actual risk frames out of60; all five full pairs, body crops and FX crops inspected. No consecutive R09b video or normal-speed playback inspected.",
+  "inspection": {
+    "full_same_frame_pairs": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ],
+    "native_pixel_body_three_way_crops": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ],
+    "native_pixel_fx_three_way_crops": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ],
+    "original_pixel_enlargements": [
+      {
+        "frames": [
+          8071,
+          8077
+        ],
+        "feature": "onset and particle profile",
+        "scale": 2
+      },
+      {
+        "frames": [
+          8091
+        ],
+        "feature": "circle opening/end texture",
+        "scale": 4
+      }
+    ],
+    "order": "Full pairs SOURCE left / R09b right. Three-way crops SOURCE | actual local R09 | actual local R09b. Zero timestamp offset.",
+    "original_frame_resolution": [
+      1920,
+      1080
+    ]
+  },
+  "integrity": {
+    "native_receipt_sha256_all5_match": true,
+    "source_all5_RGB_identical_to_verified_R08_source_frames": true,
+    "source_comparison_baseline": "private_reference/qa/r08_motion/SOURCE_F008071..008093.png at the five listed frame IDs",
+    "temporal_shift_frames": 0,
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "native_cache_identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+    "native_cache_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+    "image_backed_inputs": 1,
+    "external_reference_images": 0,
+    "no_render_performed_by_reviewer": true,
+    "no_production_or_proposal_source_modified_during_review": true
+  },
+  "findings": [
+    {
+      "id": "R09B_PARTICLE_ONSET",
+      "frames": [
+        8071
+      ],
+      "result": "FAIL_UNDER_READABLE",
+      "observed_source": "Several faint broad cloudy flecks are visible across the lower torso. This is a subtle onset, not the later bright particle population.",
+      "observed_native": "The enlarged original crop remains nearly blank apart from a few extremely faint spots. R09b geometry has broader support than R09, but its perceptual onset is still too weak.",
+      "delta_from_R09": "Small footprint improvement; insufficient visual improvement at the intended first frame.",
+      "constraint": "Keep onset at8071. Do not retime to conceal weak visibility. Do not replace subtle onset with a fully bright population."
+    },
+    {
+      "id": "R09B_PARTICLE_PROFILE",
+      "frames": [
+        8077,
+        8083
+      ],
+      "result": "FAIL_CORE_FRINGE_SHAPE",
+      "observed_source": "Irregular clumps have coarser luminous areas and softer gray/low-opacity fringes. The grains occupy uneven clusters across the cloth and near wrist/neck.",
+      "observed_native": "R09b grains are visibly larger than R09 but still read as crisp small polygon/glyph shapes. The main cluster and neck diagonal remain too cleanly organized. Some native cores are already bright, so a global brightness increase does not address the appearance.",
+      "delta_from_R09": "Larger original-pixel footprint, but the missing fringe and uneven clump morphology remain.",
+      "constraint": "Do not increase population indiscriminately. No source image or AI image may be used as a particle texture."
+    },
+    {
+      "id": "R09B_UPPER_COLUMN",
+      "frames": [
+        8083
+      ],
+      "result": "PARTIAL_REGION_RESTORED_BUT_PREMATURE_ALIGNMENT_FAIL",
+      "observed_source": "Sparse particles extend into the left window/column region and around the label region, scattered across a wider area; the arrow shaft is not yet a settled dotted vertical line.",
+      "observed_native": "The previously missing upper region is populated. Several conspicuous particles now form a narrow near-vertical column above the left wrist, with a smaller ordered line beside the face. The early convergence is too regular.",
+      "delta_from_R09": "Restored occupied region, but introduced excessive alignment while the source remains dispersed.",
+      "constraint": "Maintain source-observed early upper presence while retaining lateral spread; do not substitute a complete shaft or add a broad uniform spray."
+    },
+    {
+      "id": "R09B_CIRCLE_GAP",
+      "frames": [
+        8091,
+        8093
+      ],
+      "result": "GAP_DIRECTION_IMPROVED_TEXTURE_STILL_FAIL",
+      "observed_source": "At8091 the large-circle opening is predominantly at the bottom. Its ends consist of visibly thick, uneven flakes. The circle is closed in the8093 sample.",
+      "observed_native": "R09b8091 now has its main opening at the bottom, correcting the former lower-right opening. The ends are cleaner and narrower; the right end joins a smoother neighboring contour. The circle is closed in the8093 sample.",
+      "delta_from_R09": "Accept the angular-direction correction as a local improvement. Do not declare full circle similarity or closure timing validated.",
+      "limits": "8090 and8092 were not included in this actual R09b set. Slight source/native size/placement differences remain visible, but mature anchors are outside this repair scope."
+    },
+    {
+      "id": "R09B_LOWER_ARROW_FORMATION",
+      "frames": [
+        8091,
+        8093
+      ],
+      "result": "PARTIAL_IRREGULARITY_IMPROVED_DISTRIBUTION_FAIL",
+      "observed_source": "Broken unequal grains/clumps descend toward the wrist and neck, separated by irregular gaps. A short upper chalk core is present at8093, while the lower column remains fragmentary.",
+      "observed_native": "R09b removes much of the earlier clean lower-dash pattern and introduces off-axis clumps. Those clumps bunch in a different vertical distribution; the right neck region remains sparse, and the same hard particle profile persists. The8093 short upper shaft broadly follows the sampled reveal state.",
+      "delta_from_R09": "Useful irregularity improvement, insufficient source match in spacing, occupied lower extent and grain shape.",
+      "constraint": "Preserve mature8098+ anchors and shaft geometry; do not draw the full lower shaft earlier."
+    },
+    {
+      "id": "R09B_PRESERVED_SCOPE",
+      "frames": [
+        8071,
+        8077,
+        8083,
+        8091,
+        8093
+      ],
+      "result": "NO_NEW_FULL_SCENE_APPROVAL",
+      "observed_native": "Full-frame and body comparisons show the same broad framing and posed character arrangement as R09; no new gross body detachment is apparent in the five stills. Existing body, face, clothing and environment differences remain visible.",
+      "limits": "Current set is entirely before8100. Pressure, impacts8099/8108, whole60-frame continuity, audio and normal-speed motion were not newly inspected. Prior command-level invariance is not a fresh rendered-motion validation."
+    }
+  ],
+  "method_reassessment": {
+    "trigger": "R09 and R09b actual iterations both leave the particle profile visibly wrong. Further global count/radius/opacity tuning alone would repeat the same inadequate representation.",
+    "production_code_evidence": [
+      {
+        "file": "qa/reproposals/rise_fx_r09b.py",
+        "function": "_particles",
+        "observed_code": "Each grain is a six-vertex triangle fan emitted with one uniform RGBA value. There is no independent soft fringe or bright core.",
+        "inference": "Changing the outer footprint cannot independently match both a softer edge and a coarse luminous clump."
+      },
+      {
+        "file": "qa/reproposals/rise_fx_r09b.py",
+        "function": "_particles",
+        "observed_code": "Fourteen early arrow grains arrive at8081.4–8083.4 on the exact arrow path. At arrival the interpolated scatter becomes zero; remaining offsets are small.",
+        "inference": "This explicitly favors an aligned upper column at8083, consistent with the actual premature dotted-shaft appearance."
+      },
+      {
+        "file": "qa/reproposals/rise_fx_r09b_review.json",
+        "observed_code": "At8071 the five existing grains have broader geometric support, but their emitted alpha is only approximately0.024–0.094 in the command inspection.",
+        "inference": "The weak visual onset is consistent with simultaneous small support and low opacity; an independent diffuse fringe/core birth envelope is needed, rather than merely adding grains."
+      }
+    ],
+    "proposed_next_method_not_implemented": [
+      "Use two or three source-observed footprint classes with a small irregular luminous core and an independently sized, low-opacity soft fringe, both made from native geometry. Nested annular geometry or controlled opacity rings can supply the fringe without any raster/reference texture.",
+      "Keep grain count and deterministic identities stable initially. Calibrate effective visible support and integrated contrast at8071/8077 from the existing original-pixel crops; do not optimize only peak white or numeric particle count.",
+      "Separate travel to a broad source-observed upper cluster from later settling onto the final arrow path. Retain lateral/vertical spread at8083, then converge uneven lower fragments through8091/8093.",
+      "Retain the corrected bottom gap; if changing its texture, adjust only the fragment ends in the observed8090/8091 opening region. Preserve mature paths, pressure and body impact timing."
+    ],
+    "authorization_status": "Diagnosis only. No new proposal, production edit or render was made during this review."
+  },
+  "decision": {
+    "scene_final_pass": false,
+    "full_motion_pass": false,
+    "audio_reviewed": false,
+    "normal_speed_playback_reviewed": false,
+    "retain": [
+      "R09b bottom-gap orientation at8091",
+      "off-axis fragmented lower-arrow approach",
+      "R09 pressure repair and mature anchors, untouched by this review"
+    ],
+    "repair_next": [
+      "native particle core/fringe representation and8071 readability",
+      "spread and delayed settling of the8083 upper particles",
+      "source-like lower-cluster distribution at8091/8093"
+    ],
+    "do_not_repeat": [
+      "another blind population or global radius/brightness increase",
+      "full60 cloud render before the specific particle still failures are addressed",
+      "room/cache rebuild for these local FX defects"
+    ],
+    "next_bounded_actual_gate": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ],
+    "next_gate_qualification": "Only after a concrete method change is authorized/integrated. If circle endpoints are edited, include8090/8092 to examine the actual opening/closure neighbors; no timing PASS from isolated stills."
+  },
+  "native_receipts": [
+    {
+      "frame": 8071,
+      "source_time_seconds": 269.03333333333336,
+      "png_sha256": "f6fa851b25fb93e3097195f69dd5e0f29af77dd6d37c1572c4a180f00a3646e2",
+      "bytes": 2359398,
+      "render_seconds": 3.941808519000915,
+      "build_seconds": 0.8184215370019956,
+      "commit": "local-uncommitted"
+    },
+    {
+      "frame": 8077,
+      "source_time_seconds": 269.23333333333335,
+      "png_sha256": "c4c37c525bbe2672c0669555121a6f616abafe1630ba68f4e637872ec163aec8",
+      "bytes": 2363638,
+      "render_seconds": 4.171975766999822,
+      "build_seconds": 0.693457347999356,
+      "commit": "local-uncommitted"
+    },
+    {
+      "frame": 8083,
+      "source_time_seconds": 269.43333333333334,
+      "png_sha256": "3b1fc008846664a1a57a511cc4cef342b9d932ec3ee50d707f06a9e0f8c15413",
+      "bytes": 2367799,
+      "render_seconds": 4.041968966997956,
+      "build_seconds": 0.7067173729992646,
+      "commit": "local-uncommitted"
+    },
+    {
+      "frame": 8091,
+      "source_time_seconds": 269.7,
+      "png_sha256": "4079cf5193f4fd25569de2a91571abcc45b9da53f3960535f89163ad656323b5",
+      "bytes": 2378070,
+      "render_seconds": 3.9528384410004946,
+      "build_seconds": 0.8136499939973874,
+      "commit": "local-uncommitted"
+    },
+    {
+      "frame": 8093,
+      "source_time_seconds": 269.76666666666665,
+      "png_sha256": "00f5b2c59b60411f0e6fd1b3577d5c6913133ad341882c072606e7e7f541e688",
+      "bytes": 2376484,
+      "render_seconds": 4.110405132996675,
+      "build_seconds": 0.7466578359999403,
+      "commit": "local-uncommitted"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "outputs/compare-r09b-fx/COMPARE_F008071.png",
+      "sha256": "dd36f0a806026b741dcb39b13ee39f2f2c8c13b328f1c279e5fcc9216cf3ba7c",
+      "frame": 8071,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/COMPARE_F008077.png",
+      "sha256": "4ff26e00d07c85e956006482ff87ff79ed2b7350191ae1c94020b3c9cacd62ce",
+      "frame": 8077,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/COMPARE_F008083.png",
+      "sha256": "cd671a1971c4f03b343fbaf8aad9219da31de022e9696b9c72f70251949e1669",
+      "frame": 8083,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/COMPARE_F008091.png",
+      "sha256": "91773cb48fa06777306a704742196bdd435dcefc56a9996a49b0a72be0df0c55",
+      "frame": 8091,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/COMPARE_F008093.png",
+      "sha256": "8e50fc4c49d91b558f01b06e67cc7301e45653f2c168b5613afe0399c5faba6c",
+      "frame": 8093,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/BODY_F008071.png",
+      "sha256": "f7d7a5745c5f167b3592b121c72bdfb97cd66013bc47e6c80d2c4554ba3e7ac5",
+      "frame": 8071,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/BODY_F008077.png",
+      "sha256": "a5b4c107ba82e15ca9764bb8bf69b61abd6b72fd8efecb137a40638a12e0bcbb",
+      "frame": 8077,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/BODY_F008083.png",
+      "sha256": "b7349d20407c95c72407405b0d62f5e7617f34bf680768f73c7c28ce26543879",
+      "frame": 8083,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/BODY_F008091.png",
+      "sha256": "c33a2083cd5c1a14b47180d94aca2f48ffdd073529a9b19a248bf8879df31d24",
+      "frame": 8091,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/BODY_F008093.png",
+      "sha256": "577522528575a6ec720238c1ec4f2a5a0f3607547f5e42ec0fc666a780496f31",
+      "frame": 8093,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/FX_F008071.png",
+      "sha256": "18b1e40463da53566344b3e3d4d953b4081eb1fd21db2e2b30243f7479b04d13",
+      "frame": 8071,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/FX_F008077.png",
+      "sha256": "f969bce4e223f9a21507a4efa93477edc246c1b362acf56bdbaad8acc3f121b5",
+      "frame": 8077,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/FX_F008083.png",
+      "sha256": "16fc8a9e925159b9ab53d1f0b7e8b96d9396368b44366e09d6c665ce1a8670de",
+      "frame": 8083,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/FX_F008091.png",
+      "sha256": "0422aad39916790bcf6a3e7aae11a8953bcc14c271d76a53fcb2b32ad461b196",
+      "frame": 8091,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/FX_F008093.png",
+      "sha256": "7c9924e8b2b1fb0cf4e399df9d6da87891da04c15ab0277ef852a904f7b72d02",
+      "frame": 8093,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/ONSET_F008071.png",
+      "sha256": "babf607ea7b940d8b8636db4b12e2e17bf2ff3de6377962569f3b4f1f598095f",
+      "frame": 8071,
+      "type": "original_pixel_enlargement",
+      "scale": 2,
+      "interpolation": "nearest"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/ONSET_F008077.png",
+      "sha256": "53edceb858db79b3fea2d74cdf634f9de559b6c361ffe116ca7f0b5d69bea00f",
+      "frame": 8077,
+      "type": "original_pixel_enlargement",
+      "scale": 2,
+      "interpolation": "nearest"
+    },
+    {
+      "path": "outputs/compare-r09b-fx/CIRCLE_F008091.png",
+      "sha256": "55e14469ba37b73f096b468d81e63ae96019a16da8876a1c23fa932d98ca88b9",
+      "frame": 8091,
+      "type": "original_pixel_enlargement",
+      "scale": 4,
+      "interpolation": "nearest"
+    }
+  ],
+  "limits": [
+    "Five risk stills were inspected, not every R09b frame or real-time playback.",
+    "Nearest-neighbor enlarged crops are QA evidence only; original frames retain1920x1080 resolution.",
+    "Receipt/hash/RGB checks establish provenance and alignment, not visual similarity.",
+    "Particle support statistics from prior command/pixel diagnostics are diagnostic estimates, not exact source particle counts or perceptual PASS.",
+    "No assertion is made about the original video production technology or unobserved audio.",
+    "Reference frame extracts are private QA inputs and are never native render inputs."
+  ]
+}

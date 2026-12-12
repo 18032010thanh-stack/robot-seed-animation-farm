@@ -206,8 +206,9 @@ def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
 
     The surface is triangulated once and subdivided for a scalar UV field.
     Closest distance to the observed contour is evaluated at native vertices;
-    Blender interpolates it through one material. No offset rows can fold or
-    stack alpha over the same part of a surface. There is no image or texture.
+    Blender interpolates it through one material. An independent unsigned
+    distance rejects false zero crossings beyond an open ridge endpoint.
+    No offset rows can fold or stack alpha. There is no image or texture.
     """
     if p.c.clips:raise ValueError('Surface field expects its explicit closed boundary')
     c=p.c
@@ -248,18 +249,22 @@ def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
                 best=d2;sign=1. if vx*dy-vy*dx>=0 else -1.
                 signed=sign*d2**.5;along=(start+t*length)/max(distance,1.)
         across=(signed/width+.35)/1.35 if surface_profile else (signed/width+1.)*.5
-        cache[key]=(along,across);return cache[key]
+        cache[key]=(along,across,best**.5/width);return cache[key]
     stops=([(0,0),(.08,80),(.25926,242),(.40,190),(.55,95),
             (.72,25),(.88,3),(1,0)] if surface_profile else
            [(0,0),(.12,8),(.24,40),(.36,125),(.5,242),
             (.64,125),(.76,40),(.88,8),(1,0)])
     fill=p.grad((0,0,0,1),[(x,color+f'{round(a*strength):02x}') for x,a in stops])
-    # Retain only triangles that can intersect the nonzero field. The extra
-    # one-edge margin is conservative for the Lipschitz distance function.
+    # Unsigned distance is continuous across an endpoint tangent. Signed
+    # distance alone changes from +far to -far there, and interpolation can
+    # falsely cross the bright zero ridge. Reject remote triangles regardless
+    # of that sign; the one-edge margin preserves real support intersections.
     margin=3.5/(width*(1.35 if surface_profile else 2.))
     visible=[]
     for tri in triangles:
-        values=[uv(v)[1] for v in tri]
+        fields=[uv(v) for v in tri]
+        if min(v[2] for v in fields)>1.+3.5/width:continue
+        values=[v[1] for v in fields]
         if min(values)>1+margin or max(values)<-margin:continue
         visible.append(tri)
     triangles=visible
@@ -271,11 +276,27 @@ def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
     obj=p._emit(triangles,fill,(1,0,0,1,0,0),[],'insert_surface_reflection')
     if obj:
         layer=obj.data.uv_layers['CanvasUV']
-        for loop in obj.data.loops:layer.data[loop.index].uv=uv_order[loop.vertex_index]
+        support=obj.data.uv_layers.new(name='FieldUnsignedDistance')
+        for loop in obj.data.loops:
+            along,across,unsigned=uv_order[loop.vertex_index]
+            layer.data[loop.index].uv=(along,across)
+            support.data[loop.index].uv=(unsigned,0.)
+        # Do not mutate Canvas's cached base material: each surface gets its
+        # own support mask and its optional existing along/start gain.
+        mat=obj.data.materials[0].copy();mat.name+='BoundedSurfaceField';obj.data.materials[0]=mat
+        nodes=mat.node_tree.nodes;links=mat.node_tree.links
+        surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+        previous=surface.inputs[0].links[0].from_socket
+        support_uv=nodes.new('ShaderNodeUVMap');support_uv.uv_map='FieldUnsignedDistance'
+        split=nodes.new('ShaderNodeSeparateXYZ');links.new(support_uv.outputs['UV'],split.inputs[0])
+        gate=nodes.new('ShaderNodeMapRange');gate.clamp=True;gate.interpolation_type='SMOOTHERSTEP'
+        gate.inputs['From Min'].default_value=.85;gate.inputs['From Max'].default_value=1.
+        gate.inputs['To Min'].default_value=1.;gate.inputs['To Max'].default_value=0.
+        links.new(split.outputs['X'],gate.inputs['Value'])
+        alpha=_math_node(nodes,links,'MULTIPLY',previous,gate.outputs['Result'])
+        links.new(alpha,surface.inputs[0])
         if start_gain:
-            mat=obj.data.materials[0].copy();mat.name+='ObservedRevealStart';obj.data.materials[0]=mat
-            nodes=mat.node_tree.nodes;links=mat.node_tree.links
-            uv_node=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap')
+            uv_node=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap' and n.uv_map=='CanvasUV')
             separate=nodes.new('ShaderNodeSeparateXYZ');links.new(uv_node.outputs['UV'],separate.inputs[0])
             ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='LINEAR'
             for i,(position,gain) in enumerate(((0,0),(.035,.75),(.1,1.),(1,1.))):
@@ -288,6 +309,7 @@ def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
             links.new(alpha,surface.inputs[0])
         obj['source']='authored_surface_scalar_distance_field_no_images'
         obj['field_vertices']=len(cache)
+        obj['field_support']='unsigned_distance_width_guard_0.85_to_1.0'
 
 
 
@@ -874,6 +896,68 @@ def _right_arm_path(frame):
        (832,72,842,58,851,49),(820,38,793,13,775,-49),'Z']])
 
 
+def _trim_right_edge(q,limit_x):
+    """Retain a monotone observed curve through its real merge point."""
+    result=q[:2];start=tuple(q[:2])
+    for part in q[2:]:
+        if part[4]<=limit_x:
+            result.append(part);start=tuple(part[4:])
+            if abs(part[4]-limit_x)<1.e-8:break
+            continue
+        low,high=0.,1.
+        for _ in range(28):
+            t=(low+high)*.5;u=1-t
+            x=u*u*u*start[0]+3*u*u*t*part[0]+3*u*t*t*part[2]+t*t*t*part[4]
+            if x<limit_x:low=t
+            else:high=t
+        t=(low+high)*.5
+        mix=lambda a,b:tuple(x+(y-x)*t for x,y in zip(a,b))
+        a,b,c=tuple(part[:2]),tuple(part[2:4]),tuple(part[4:])
+        ab,bc,cd=mix(start,a),mix(a,b),mix(b,c)
+        abc,bcd=mix(ab,bc),mix(bc,cd);end=mix(abc,bcd)
+        result.append((*ab,*abc,*end));break
+    return result
+
+
+def _right_edge_shadow(p,frame,crease):
+    # Source8118 has a connected dark wedge under the warm outer edge. Its
+    # black region ends nearx850--860; gray surface is uninterrupted after870.
+    # R06 incorrectly continued a round-capped stroke tox906 over that gray.
+    if frame<=8123:
+        join=_frame_path(frame,(8118,8122,8123),[[864,0],[866,0],[875,0]])[0]
+        arm=_right_arm_path(frame)
+        top=_trim_right_edge([*arm[:2],arm[2],arm[3]],join)
+        lower=_frame_path(frame,(8118,8123),[
+          [0,0,(862,128,861,130,858,131),(840,131,814,123,788,111),
+           (772,102,758,94,744,89)],
+          [0,0,(873,134,871,137,868,138),(846,133,819,122,790,111),
+           (775,102,759,94,744,89)]])[2:]
+        p.path(top+lower+['Z'],INK,None)
+        return
+    if frame>=8134:
+        # Exact8134--37 source crops show the rounded endpoint emerging on
+        # the gray arm. Preserve the genuine late crease, including8139/43.
+        p.line(crease,INK,10.)
+        return
+    # The intervening fold is a narrow connected band. Its far end tapers
+    # into the lit outer boundary, rather than leaving an independent cap.
+    limit=_frame_path(frame,(8124,8125,8126,8127,8128,8130,8133),[
+        [885,20],[894,20],[903,18],[916,16],[932,14],[948,12],[950,10]])
+    q=_trim_right_edge(crease,limit[0]);c=p.c;c.new_path();c.move_to(*q[:2])
+    for v in q[2:]:c.curve_to(*v)
+    inverse=_inverse(c.matrix)
+    points=[_affine_point(inverse,v) for v in c._paths[0]['points']]
+    c.new_path();upper=[];lower=[];end=points[-1][0]
+    for i,(x,y) in enumerate(points):
+        a=points[max(0,i-1)];b=points[min(len(points)-1,i+1)]
+        dx,dy=b[0]-a[0],b[1]-a[1];length=max(hypot(dx,dy),1.e-8)
+        half=5.*max(0.,min(1.,(end-x)/limit[1]))
+        upper.append((x+dy/length*half,y-dx/length*half))
+        lower.append((x-dy/length*half,y+dx/length*half))
+    polygon=upper+list(reversed(lower[:-1]))
+    p.path([*polygon[0],*polygon[1:],'Z'],INK,None)
+
+
 def _right_arm_details(p,frame):
     # The heavy inner edge joins the concave opening and continues into the
     # right arm. It is visible in the source, not a cap added to the light.
@@ -886,8 +970,11 @@ def _right_arm_details(p,frame):
       [839,81,(870,71,904,54,930,55),(935,55,940,55,942,55)],
       [846,68,(878,57,912,44,933,44),(938,44,942,44,944,45)],
       [849,49,(880,37,913,28,934,29),(938,29,941,29,942,29)]])
-    p.line(crease,INK,10.)
-    upper=_frame_path(frame,(8118,8130,8133,8137,8139,8143),[
+    _right_edge_shadow(p,frame,crease)
+    # Keep the upper light attached to the same measured lift interpolation
+    # as its arm contour; R06 accidentally used a different linear clock.
+    # The six authored key states are unchanged.
+    upper=_keyed_path(frame,(8118,8130,8133,8137,8139,8143),[
       [755,97,(798,89,825,108,854,124),(904,151,938,170,961,189)],
       [773,34,(814,28,851,48,885,68),(920,89,948,109,970,123)],
       [776,-2,(818,-8,857,7,892,28),(925,48,951,72,973,89)],

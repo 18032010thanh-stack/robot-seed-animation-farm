@@ -1,0 +1,46 @@
+{
+  "status": "FROZEN_BOUNDED_CANDIDATE_NATIVE_MESH_CHECKED_NO_R06C_RENDER",
+  "candidate_path": "qa/reproposals/closeup_r06c.py",
+  "candidate_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+  "helper_name": "_surface_reflection",
+  "helper_source_sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+  "API": "_surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,start_gain=True)",
+  "base_frozen_module": "qa/reproposals/closeup_r06b.py",
+  "base_sha256": "f0bb3b6b2a3017d47a62ca0184eb5501fc2d9d5a447f35a57d91e4051252cb02",
+  "actual_evidence": "qa/insert_r06b_actual_review.json",
+  "field_check": "qa/reproposals/closeup_r06c_field_check.json",
+  "changed_existing_functions": [
+    "_surface_reflection"
+  ],
+  "cause": "The sign of nearest-distance changes across an open endpoint tangent. Distant vertices on opposite sides interpolate through the bright signed-zero profile even when both lie far outside the authored ridge support. Mesh triangulation validity alone did not detect this material-coordinate discontinuity.",
+  "repair": [
+    "Retain along and signed profile UV; add FieldUnsignedDistance.x=closestDistance/width at actual vertices.",
+    "Multiply alpha by unsigned support:1 through0.85width; smooth falloff to0 at1.0width. This continuous magnitude does not flip sign at endpoints.",
+    "Prune remote triangles using unsigned distance plus the existing3.5px edge margin.",
+    "Copy the cached base material before adding the per-surface support and existing optional start gain; select CanvasUV explicitly so the new UV node cannot become the along input accidentally."
+  ],
+  "preserved": [
+    "Every authored contour, pose key, source event, circle/bone contact, band width, pigment, strength and profile stop.",
+    "B early connected dark wedge and observed late free-cap timing.",
+    "Active source and all shared helper/room/head/driver files."
+  ],
+  "verification": {
+    "rendered": false,
+    "actual_pose_fields": [
+      8130,
+      8137
+    ],
+    "blender": "4.3.2",
+    "image_backed_inputs": 0,
+    "B_8130_false_peak_edge_crossings": 668,
+    "C_8130_false_peak_edge_crossings_before_mask": 90,
+    "C_8130_unmasked_false_peaks": 0,
+    "note": "Edge counts include repeated shared edges, hidden and offscreen surfaces; they are not counts of bad image pixels. All668 B hits occur in the short5.8px knuckle field. Native material graph andUV support checks pass; no visual fidelity claim."
+  },
+  "limits": [
+    "Does not reduce the excessive right reveal width/brightness or correct hand/basin/cloth differences.",
+    "Support is vertex-interpolated on existing maximum3.5px triangles. Inside-radius endpoint appearance still needs the actual8130 render.",
+    "Do not propagate into HandC until parent verifies actual8130. Wide use requires a local frozen helper or explicit dependency fingerprint, not an untracked dynamic import."
+  ],
+  "next_gate": "Parent integrates this candidate and renders only actualF8130 first; compare exact wrist againstB and source. No full26-frame batch or scenePASS."
+}

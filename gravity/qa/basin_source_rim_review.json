@@ -266,5 +266,48 @@
     "Contours above are approximate source-visible anchors; two feet obscure part of the bank.",
     "Source-frame texture measures include relief edges and compression; they do not identify an original procedural noise model.",
     "Endpoint camera/shape agreement remains an actual-render check, not a claim based on source inspection alone."
-  ]
+  ],
+  "G_second_look": {
+    "status": "ACTUAL_G8098_READ_ONLY_METHOD_REVIEW_NO_PASS",
+    "evidence": "outputs/compare-r08-contact/GRAVITY_R08_BASIN_G_COMPARE.png",
+    "proposal_path": "qa/reproposals/room_r08g.py",
+    "proposal_sha256": "9946bab61bf86b0a942c82a3e6bd96a3187123add70228d3984e39be8590a919",
+    "actual_source_prefix_provided_by_root": "b666de",
+    "improvements_to_keep": [
+      "E opaque floor-color shadow",
+      "Opaque connected bank removes the alpha annulus, floating fins and spur",
+      "Attached relief gives a small improvement on the lateral/back crown"
+    ],
+    "three_remaining_causes": [
+      {
+        "cause": "The visible bank still inherits a smooth closed-ring cross section.",
+        "actual_image": "The native front reads as one broad inflated bar and the lateral turns remain rounded. The source has a thin broken crest, adjoining darker cut faces and an outer slope continuous with the floor. Centerline RGB agreement does not establish this shape.",
+        "code_evidence": "All vertices are still lerped between the two smooth Catmull-Rom boundaries. Atx450 the front spans inner347.8 to outer358.0; every u shares the same transverse v profile. No independent crest/undercut row defines the source visible changes of slope.",
+        "repair_target": "Add one independently authored irregular crest row to the same connected mesh and distinguish inner cut face, narrow crown and outer toe. Use source-local projected facets/creases, not a larger or darker smooth ring."
+      },
+      {
+        "cause": "G changes mostly the interior of the band, so it scarcely changes the contour that communicates chipped relief.",
+        "actual_image": "G adds gentle small humps but the outline and main tonal band remain close toF. The source contains grouped angular chips and broken attached crease segments at the lateral turns.",
+        "code_evidence": {
+          "gaussian_max_projected_y_shift_by_v": {
+            "0": 0.1773,
+            "0.5": 1.3783,
+            "1": 0.2029
+          },
+          "outer_sine_bound": 0.55,
+          "front_sine_bound": 0.154,
+          "interpretation": "The largest Gaussian lift is nearv=.5. Its contribution at the inner/outer boundaries is much smaller. y-=ridge is a projected coordinate deformation; with the emitter all vertices remain on the same depth plane. It does not create a new normal/crease-dependent shadow. This observation concerns the present implementation, not original production technology."
+        },
+        "repair_target": "Move source-visible crest/inner-cut vertices themselves, forming a few asymmetric2\u20136px-wide attached chip groups. Give each connected chip a short high-contrast plane boundary and adjoining muted trough; preserve broad shape and avoid scattered free objects. Raising the same Gaussian amplitude would exaggerate humps without introducing the missing edge structure."
+      },
+      {
+        "cause": "Pigment remains dominated by a universal smooth v gradient.",
+        "actual_image": "The pink/beige back band and long smooth front gradient remain visually dominant; source highlights and dark cuts are localized, broken and differ by bank sector.",
+        "code_evidence": "The back crown peaks near154/146/157 everywhere under a sinusoidal u blend; Gaussian pigment terms are only broad+.11/-.20 modulation. The source probes at373,341 and365,348 are136/136/148 and135/138/151, while450,337 is154/148/159: the same warm crown cannot describe all sectors.",
+        "repair_target": "Use source-sector vertex pigments on the actual planes, retain E shadow and the already close center-front values, and make the outer-toe material meet the local floor color. Add weak fine pigment variation last; do not use more alpha noise or uniform contrast as the repair."
+      }
+    ],
+    "bounded_next_method": "Keep the G mesh/emitter and E shadow. Author an independent crest plus a narrow inner cut on three actual visible sectors: left360\u2013395, front395\u2013515, right515\u2013538 (designx). Rebuild only those connected surface bands with source-observed uneven widths and paired light/dark planes. First compare8098 source/native at original pixels including the left turn and front crack; if improved, then endpoints8058/8117. Do not yet adopt a cached background or make a scene PASS.",
+    "limits": "This is a source/code/actual-image diagnosis. No proposal or active source was changed and no render was run. Source chip dimensions are visual estimates, not claims about hidden 3D shape or the original renderer."
+  }
 }

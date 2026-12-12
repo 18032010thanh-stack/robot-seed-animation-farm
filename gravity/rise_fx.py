@@ -1,10 +1,10 @@
-"""R09 FX proposal; actual-source8058–8117, NOT visually approved.
+"""R09b narrow FX proposal; actual source8058–8117, NOT visually approved.
 
-Base rise_fx.py SHA256:434b8b8c4fcb499c9103291d7f2285d56607e8bd2690a7d4432e70e2954bf01f.
-Targets only confirmed R08 dust density/distribution, premature chalk joins,
-and pressure streak positions/lengths/white tone. Mature paths/pose landmarks,
-body impacts/camera and shared head/chalk/label helpers are unchanged.
-Evidence:qa/rise_r08_motion_actual_review.json plus private original PNG crops.
+Base rise_fx.py SHA256:5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df.
+Targets the actual R09 native-pixel dust footprint/onset, sparse upper column,
+bottom circle gap and irregular lower arrow formation. Total grains, mature
+paths/pose landmarks, pressure, camera and shared helpers are preserved.
+Evidence:qa/rise_r09_actual_review.json plus private original PNG crops.
 No source image, pixel buffer or external artwork is used at render time.
 """
 import math
@@ -161,11 +161,12 @@ def _particles(p,frame):
     if not 8071<=frame<=8097:return
     rng=random.Random(8071)
     bone_points=_flatten(LEFT_BONE)[0]+_flatten(RIGHT_BONE)[0]
-    arrow_points=_flatten(ARROW_L)[0]+_flatten(ARROW_R)[0]
-    batches=[[],[],[],[]]
-    # R08 had310 nearly simultaneous, similarly bright specks. The source
-    # starts on8071 but builds the lower clusters in stages; only a few early
-    # scouts reach the future label before the main columns rise.
+    arrow_paths=(_flatten(ARROW_L)[0],_flatten(ARROW_R)[0])
+    arrow_points=arrow_paths[0]+arrow_paths[1]
+    batches={}
+    # The same218 grains and RNG draws as R09. Original-pixel comparison
+    # showed an undersized early footprint, not a shortage of peak white.
+    # Birth/death therefore fade opacity rather than shrinking to pinpoints.
     for i in range(218):
         if i<146:
             birth=8070.2+11*rng.random()**.72
@@ -175,11 +176,27 @@ def _particles(p,frame):
         elif i<188:
             birth=8076+rng.uniform(0,6.5)
             end=8093+rng.uniform(0,4.5)
-            arrival=8088+rng.uniform(0,5)
-            target=arrow_points[rng.randrange(len(arrow_points))]
-            ci=0 if target[0]<460 else 5
+            arrival_draw=rng.random()
+            point_draw=rng.randrange(len(arrow_points))
+            j=i-146;side=0 if j%3!=2 else 1
+            # Fourteen existing grains now reach the observed window/left
+            # column by8083. Remaining grains feed unequal lower clumps;
+            # they are not extra particles or complete chalk shafts.
+            early=j<14
+            if early:
+                birth=min(birth,8077.0+(j%5)*.37)
+                arrival=8081.4+arrival_draw*2.0
+                v=.08+.57*((point_draw%31)/30)
+            else:
+                arrival=8088+arrival_draw*5
+                v=.38+.62*((point_draw%37)/36)
+            q=ARROW_L if side==0 else ARROW_R
+            target=(q[0]+(q[-1][-2]-q[0])*v,q[1]+(q[-1][-1]-q[1])*v)
+            ci=0 if side==0 else 5
         else:
-            early=i<194
+            # Ten rather than six of the same30 label grains take the
+            # earlier route. Source8083 has sparse upper grains already.
+            early=i<198
             birth=(8074.5+rng.uniform(0,2)) if early else (8079+rng.uniform(0,4))
             end=8094+rng.uniform(0,3.8)
             arrival=(8083+rng.uniform(0,2)) if early else (8087+rng.uniform(0,4))
@@ -188,7 +205,6 @@ def _particles(p,frame):
         cx,cy,sx,sy=_DUST_CLUSTERS[ci]
         start=(cx+max(-2,min(2,rng.gauss(0,1)))*sx,
                cy+max(-2,min(2,rng.gauss(0,1)))*sy)
-        # Few broad flakes amongst fine grains, with uneven orientation/alpha.
         radius=rng.uniform(.28,1.20)*(1.38 if rng.random()<.12 else 1)
         phase=rng.uniform(0,2*math.pi);stretch=rng.uniform(.54,1.18)
         shape=[rng.uniform(.68,1.18) for _ in range(6)]
@@ -199,20 +215,34 @@ def _particles(p,frame):
         scatter=1-t
         x=start[0]*(1-t)+target[0]*t+scatter*math.sin(phase+u*4)*4
         y=start[1]*(1-t)+target[1]*t+scatter*math.cos(phase+u*3)*3
-        r=radius*(.22+.78*smooth((frame-8071)/10))
-        r*=min(1,(end-frame)*1.25)*min(1,(frame-birth)*1.1)
-        if r<=0:continue
+        if 146<=i<188:
+            # Source lower columns remain crooked, discontinuous clumps at
+            #8091/8093. Their offset settles before the mature8098 anchors.
+            loose=1-smooth((frame-8093)/3)
+            lower=clamp((target[1]-232)/35)
+            x+=loose*(1.3+2.9*lower)*math.sin(phase+u*1.7)
+            y+=loose*(.7+1.5*lower)*math.cos(phase*1.3)
+        r=radius*(.70+.30*smooth((frame-8071)/12))
+        # Global onset remains8071. Coarse, faint patches are physically
+        # present from birth; sampled opacity supplies the subtle firstframe.
+        visibility=.10+.90*smooth((frame-8071)/5)
+        visibility*=min(1,(end-frame)*1.25)*(.30+.70*smooth((frame-birth)*1.1))
+        level=max(0,min(32,round(visibility*32)))
+        if not level:continue
         contour=[]
         for j in range(6):
             theta=phase+j*math.pi/3
             contour.append(_world(frame,x+math.cos(theta)*r*shape[j],
                                   y+math.sin(theta)*r*shape[j]*stretch))
         centre=_world(frame,x,y)
-        batches[tone].extend([(centre,contour[j],contour[(j+1)%6]) for j in range(6)])
+        batches.setdefault((tone,level),[]).extend([(centre,contour[j],contour[(j+1)%6]) for j in range(6)])
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
-    for tri,col in zip(batches,('dbe1ed9c','e7edf5cf','f7faffed','ffffffff')):
-        if tri:p._emit([tuple(transform(v) for v in t) for t in tri],col,p.c.matrix,p.c.clips,'chalk_dust')
+    colors=('dbe1ed9c','e7edf5cf','f7faffed','ffffffff')
+    for (tone,level),tri in sorted(batches.items()):
+        base=colors[tone];alpha=round(int(base[6:],16)*level/32)
+        col=base[:6]+f'{alpha:02x}'
+        p._emit([tuple(transform(v) for v in t) for t in tri],col,p.c.matrix,p.c.clips,'chalk_dust')
 
 
 def _windows(frame,seeds,complete=8092):
@@ -288,7 +318,7 @@ def _pressure(p,frame):
 
 # Normalized arc-length windows of the unchanged full geometry. R08's
 # growing intervals overlapped before8092; these keep the actually visible
-# shaft/cap and lower-right circle gaps until the source joins them.
+# shaft/cap gaps. The circle opening lies at the bottom, not the right.
 _LEFT_REVEAL={
     8085:((.012,.06),),
     8086:((0,.13),(.24,.31),(.79,.88),(.96,1)),
@@ -307,14 +337,14 @@ _RIGHT_REVEAL={
     8091:((.02,.19),(.208,.45),(.456,.565),(.57,.68),(.684,.975)),
 }
 _CIRCLE_REVEAL={
-    8085:(),8086:((.43,.66),),8087:((.31,.82),),8088:((.28,.89),),
-    8089:((.27,1),(0,.015)),8090:((.22,1),(0,.035)),8091:((.18,1),(0,.06)),
+    8085:(),8086:((.43,.66),),8087:((.32,.82),),8088:((.31,.97),),
+    8089:((.30,1),(0,.10)),8090:((.29,1),(0,.18)),8091:((.285,1),(0,.215)),
 }
 _ARROW_SHAFT_REVEAL={
     8090:((.02,.035),),
-    8091:((0,.035),(.10,.12),(.28,.30),(.58,.59)),
-    8092:((0,.12),(.26,.31),(.43,.46),(.57,.60)),
-    8093:((0,.32),(.42,.46),(.56,.62),(.80,.82)),
+    8091:((0,.035),),
+    8092:((0,.12),),
+    8093:((0,.32),),
     8094:((0,.70),(.78,.83),(.90,.92)),
     8095:((0,.92),(.97,1)),
 }

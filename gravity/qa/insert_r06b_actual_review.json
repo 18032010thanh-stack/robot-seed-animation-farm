@@ -1,0 +1,147 @@
+{
+  "status": "ACTUAL_8_KEYS_REVIEWED_G1_BLOCKED_BY_ENDPOINT_FIELD_AND_MATERIAL_DIFFERENCES",
+  "source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+  "module_sha256": "f0bb3b6b2a3017d47a62ca0184eb5501fc2d9d5a447f35a57d91e4051252cb02",
+  "actual_first_receipt": {
+    "objects": 171,
+    "triangles": 28953,
+    "opacity_groups": 0,
+    "render_layers": 0,
+    "frame": 8118,
+    "source_time_seconds": 270.6,
+    "shot": "G_RISE_LEGS_CLOSE",
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "mesh_objects": 171,
+    "font_objects": 0,
+    "image_backed_inputs": 0,
+    "external_reference_images": 0,
+    "visual_status": "NOT_REVIEWED",
+    "build_seconds": 0.6977684590019635,
+    "source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+    "commit": "local-uncommitted",
+    "run_id": null,
+    "render_seconds": 8.974863163999544,
+    "png_sha256": "94537bf89d5ce6146ea3bfbe687dcd185966955cb31a43df2f628140bd9673d5",
+    "bytes": 2321350
+  },
+  "root_observed": [
+    "Long detached rounded black line removed from first-frame gray arm.",
+    "Dark wedge now joins the existing upper lit boundary; no extra free end on gray arm.",
+    "Source warm-edge width, overall gray shading, environmental texture and other components remain visually different; no overall graphics pass."
+  ],
+  "comparison_library_file_id": "libfile_351689ed9968819196f0587fbf088870",
+  "next_keys": [],
+  "scene_final_pass": false,
+  "full_motion_pass": false,
+  "actual_frames_reviewed": [
+    8118,
+    8122,
+    8126,
+    8130,
+    8133,
+    8137,
+    8139,
+    8143
+  ],
+  "independent_review": {
+    "reviewer": "analysis_end",
+    "coverage": "All8 exact synchronized frames reviewed at full-frame25% overview and native right crops. Additional native wrist crops8126/8130/8133/8143; native first-frame right source/R06/R06b crop; junction crops8137/8139/8143 at3x nearest. This is selected-frame QA, not a continuous26-frame review or normal-speed motion pass.",
+    "overview_paths": [
+      "private_reference/qa/insert_motion/r06b_actual_review/R06B_ALL8_OVERVIEW_1.png",
+      "private_reference/qa/insert_motion/r06b_actual_review/R06B_ALL8_OVERVIEW_2.png"
+    ],
+    "reference_resolution": [
+      1920,
+      1080
+    ],
+    "old_960_reference_upscaled": false,
+    "temporal_shift_frames": 0,
+    "observations_by_frame": {
+      "8118": {
+        "gain": "Detached black cap/line on gray arm is removed. Dark wedge connects to the existing lit upper boundary.",
+        "remaining": "Native warm edge is narrower/crisper than the source broad arm reflection; a small lit mound behind the ridge remains. Whole arm material and environment remain different.",
+        "evidence": "outputs/compare-closeup-r06b/RIGHT_F008118.png"
+      },
+      "8122": {
+        "gain": "The source arm-bulge state is present; early dark wedge remains connected rather than floating across the arm.",
+        "remaining": "Native arm rim is a sharp double-edge impression; source warmth is broader and merged into gray shading.",
+        "evidence": "outputs/compare-closeup-r06b/RIGHT_F008122.png"
+      },
+      "8126": {
+        "gain": "Actual source transition state is now rendered; no timing pass inferred from this one key.",
+        "remaining": "Native lit mound above the upper arm and weak/occluded left reveal differ from source. Dark fold starts too abruptly as a squared shape. The near hand remains more schematic than source finger lobes. These are not assumed to be corrected by the unsigned support guard.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/RIGHT_F008126.png",
+          "outputs/compare-closeup-r06b/WRIST_F008126.png"
+        ]
+      },
+      "8130": {
+        "gain": "Old broad, mottled wrist triangle is gone; right reveal has a filled dark surface instead of an unsupported hook on blue background.",
+        "critical_regression": "New thin gold zigzag runs around the knuckle and across the black lower-arm boundary, absent in source. This is a false signed-distance peak beyond the short facet endpoint; actual-pose field analysis isolates the5.8px knuckle field.",
+        "remaining": "Right warm band is substantially too thick/bright and pillow-like; source arm material shading is more varied.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/WRIST_F008130.png",
+          "outputs/compare-closeup-r06b/RIGHT_F008130.png"
+        ]
+      },
+      "8133": {
+        "gain": "Observed folded-down right reveal configuration and separate underside opening are present.",
+        "remaining": "Right warm band is too thick and uniform. Left wrist/underside reflection remains a smooth authored ribbon, unlike source broken local shading; it is unchanged byB.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/RIGHT_F008133.png",
+          "outputs/compare-closeup-r06b/WRIST_F008133.png"
+        ]
+      },
+      "8137": {
+        "gain": "Small-bone distal contour now meets the post-flip circle. Blue opening and actual free black crease endpoint are preserved.",
+        "remaining": "Right reveal stays too broad/bright; small upper lit fragment and sharp triangular sliver need further source-specific assessment.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/JUNCTION_F008137.png",
+          "outputs/compare-closeup-r06b/RIGHT_F008137.png"
+        ]
+      },
+      "8139": {
+        "gain": "Small-bone/circle junction is closed; second chalk-circle flip remains present. Native upper-right opening is blue and black crease has the real later endpoint.",
+        "remaining": "Warm reveal is thicker than source with a flat bright left start and oversized triangular sliver.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/JUNCTION_F008139.png",
+          "outputs/compare-closeup-r06b/RIGHT_F008139.png"
+        ]
+      },
+      "8143": {
+        "gain": "Distal junction is closed, opening is blue, late black crease follows source layering, and the old extra large gray cap is removed.",
+        "remaining": "Warm reveal remains roughly twice the source apparent band thickness by visual comparison, not a fittedFWHM; left fragment is large/flat. Native near hand/forearm and underneathU remain visibly schematic in shading and contours.",
+        "evidence": [
+          "outputs/compare-closeup-r06b/JUNCTION_F008143.png",
+          "outputs/compare-closeup-r06b/RIGHT_F008143.png",
+          "outputs/compare-closeup-r06b/WRIST_F008143.png"
+        ]
+      }
+    },
+    "persistent_outside_guard_scope": [
+      "Basin still has a smooth broad boundary compared with source irregular depressed slab and scuffed wear.",
+      "Source near calf/foot and material folds have stronger varied highlights than native.",
+      "No full body/material similarity pass, audio QA or normal-speed26-frame motion QA."
+    ],
+    "decision": {
+      "G1": "NOT_PASSED",
+      "G2": "NOT_PASSED",
+      "full26_batch": "HOLD",
+      "next": "Actual8130 render of bounded R06c unsigned-distance guard, preserving B geometry/widths/pigment. Then source-based material/width adjustment only after guard visual gate."
+    },
+    "render_receipt_manifest": "outputs/compare-closeup-r06b/ARTIFACT_MANIFEST.json",
+    "render_png_sha256": {
+      "8118": "94537bf89d5ce6146ea3bfbe687dcd185966955cb31a43df2f628140bd9673d5",
+      "8122": "24ab953a50d6dad248aed83ea8fa867cde88e496d3e9161e3d9c1389392d22ac",
+      "8126": "39927adb8992648bb7e26c3755ab0d9d2af7c38d0d20c62e836b369b297b937f",
+      "8130": "9baa27f7aa1ccaab79310e717f2f19ef2f1d8d640534e773a7631229a4f3be10",
+      "8133": "6dcb5fd1d55eade815129428e729e164f4f0a1e4cb1b8cbb7802dfd803559540",
+      "8137": "5c7bb68c14fe683bb2d30e07704592008790cf828d5a9083f8e3b58860b14284",
+      "8139": "fcc5d23ada24e4b8f6214970a6c978812c74df3b3a9509b3dc4fca81cc195140",
+      "8143": "0d4fe2d64ac69dea1428cec2ce3dfd64751dc5e7a5dabbcc80044fd678701a4b"
+    },
+    "source_edits_during_renders": false
+  }
+}

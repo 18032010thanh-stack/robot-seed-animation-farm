@@ -1,0 +1,396 @@
+{
+  "schema": "gravity-source-based-proposal/1",
+  "status": "FROZEN_R09C_NATIVE_UV_PARTICLE_METHOD_CHANGE_AWAITING_ACTUAL_GATE",
+  "proposal_path": "qa/reproposals/rise_fx_r09c.py",
+  "proposal_sha256": "b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5",
+  "base_path": "qa/reproposals/rise_fx_r09b.py",
+  "base_sha256": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0",
+  "actual_failure_review": {
+    "path": "qa/rise_r09b_actual_review.json",
+    "sha256": "b5f038f528d77154b0fd269531fe4216a3d6e20cd837cae545f7c67a7b7193bf"
+  },
+  "scope": {
+    "source_frames": [
+      8058,
+      8117
+    ],
+    "particle_frames": [
+      8071,
+      8097
+    ],
+    "first_actual_gate": [
+      8071,
+      8077,
+      8083
+    ]
+  },
+  "why_change_method": [
+    "R09 and R09b actual original-pixel crops retain a small hard-facet appearance after population/size corrections. Each prior grain had only one flat RGBA value, so core strength and soft irregular fringe could not be controlled independently.",
+    "R09b restores the upper region at8083 but its early arrow grains settle onto the final centreline as soon as their vertical arrival completes. The actual source remains laterally dispersed.",
+    "Further global density or radius changes would repeat those representation problems. This proposal changes the native shader profile and decouples lateral settling while retaining existing identities and completed nonparticle repairs."
+  ],
+  "implementation": {
+    "representation": "Existing six-triangle grain islands remain in tone/opacity/profile mesh batches. Each island receives local CanvasUV coordinates; native Canvas p.grad builds a radial color/alpha ramp with emission and transparent BSDF. Zero image textures, zero reference image inputs.",
+    "profile_class_counts": {
+      "compact": 40,
+      "core_with_fringe": 120,
+      "diffuse": 58
+    },
+    "profile_support_scale_by_class": [
+      1.0,
+      1.75,
+      2.05
+    ],
+    "support_qualification": "The larger outer support is transparent at the boundary and surrounds independent cores. It is not a uniform increase to every grain radius or brightness. Geometry bounds do not equal visible pixel support.",
+    "edge_handling": "Alpha reaches zero at local UV radius0.84. Unit-radius hexagon edge midpoints are at sqrt(3)/2, approximately0.866, outside the nonzero-alpha support, preventing a hard polygon rim.",
+    "irregularity": "The existing deterministic six corner radii and anisotropic stretch distort the local radial field into irregular physical fringes. No additional random draws are introduced.",
+    "onset": "First eligible source frame stays8071. Global appearance begins at0.22 and birth opacity at0.55 before their existing smooth ramps; actual8071 remains five grains. This is an unvalidated visibility calibration, not a visual PASS.",
+    "upper_motion": "An independent lateral envelope remains open at8083 and decays to zero at8089; vertical rise timing, births, deaths and targets remain. The existing lower off-axis offsets continue unchanged.",
+    "late_motion": "All particle centres match R09b exactly from8089 through8097 in the command comparison; all complete emission matches from8098 through8117.",
+    "native_api": "Uses existing p.grad, p._emit and returned mesh CanvasUV. Reverses per-face UV order when native_canvas reverses positive y-down triangle winding. Explicitly raises on clipped/omitted particle triangles instead of silently misassigning UVs.",
+    "no_shared_backend_change": true
+  },
+  "preserved": [
+    "218 deterministic grain identities and RNG call sequence; no added particles",
+    "particle birth/death and arrival values, original targets and lower-clump offsets",
+    "all base constants, including circle bottom opening, bone/arrow reveal windows, full mature paths and pressure tracks",
+    "all existing functions other than _particles; draw_rise_fx, _pressure and posed-bone functions are AST-identical",
+    "all nonparticle command emission across8058–8117; complete command emission at8058–8070 and8098–8117",
+    "production rise_fx.py, head_native.py, native_canvas.py, builder, camera, body, cache and render configuration were not modified by this proposal task"
+  ],
+  "verification": {
+    "status": "COMMAND_AST_FILTER_ONLY_NOT_BUILT_OR_RENDERED_NO_VISUAL_PASS",
+    "frame_range_inclusive": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "native_shader_not_built_by_this_filter": true,
+    "all_geometry_UV_and_alpha_values_finite_and_in_range": true,
+    "particle_id_budget": 218,
+    "random_call_AST_order_identical": true,
+    "profiles_by_identity": {
+      "0": 40,
+      "1": 120,
+      "2": 58
+    },
+    "all_nonparticle_command_emission_equal": true,
+    "reveals_valid_nested_and_unchanged": true,
+    "unchanged_constants": [
+      "LEFT_BONE",
+      "RIGHT_BONE",
+      "HIP_CIRCLE",
+      "SMALL_CIRCLE",
+      "ARROW_L",
+      "ARROW_R",
+      "_BONE_NAMES",
+      "_BONE_BASE",
+      "_BONE_SCREEN_KEYS",
+      "_ARROW_TIPS",
+      "_DUST_CLUSTERS",
+      "_PRESSURE_TRACKS",
+      "_LEFT_REVEAL",
+      "_RIGHT_REVEAL",
+      "_CIRCLE_REVEAL",
+      "_ARROW_SHAFT_REVEAL",
+      "_ARROW_HEAD_REVEAL"
+    ],
+    "unchanged_functions": [
+      "clamp",
+      "smooth",
+      "_map_path",
+      "_lerp_point",
+      "_bone_targets",
+      "_posed_bones",
+      "_windows",
+      "_key_value",
+      "_pressure",
+      "draw_rise_fx"
+    ],
+    "exact_complete_emission_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "particle_centres_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8089,
+      8090,
+      8091,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "particle_geometry_stats_NOT_VISIBLE_SUPPORT_OR_SOURCE_COUNTS": [
+      {
+        "frame": 8071,
+        "r09b": {
+          "active_grains": 5,
+          "mesh_batches": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            1.91,
+            1.693
+          ],
+          "peak_alpha_range_and_median": [
+            0.024,
+            0.051,
+            0.094
+          ]
+        },
+        "r09c": {
+          "active_grains": 5,
+          "mesh_batches": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            3.422,
+            2.437
+          ],
+          "peak_alpha_range_and_median": [
+            0.094,
+            0.101,
+            0.152
+          ]
+        }
+      },
+      {
+        "frame": 8077,
+        "r09b": {
+          "active_grains": 96,
+          "mesh_batches": 19,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            2.407,
+            2.014
+          ],
+          "peak_alpha_range_and_median": [
+            0.192,
+            0.812,
+            1.0
+          ]
+        },
+        "r09c": {
+          "active_grains": 96,
+          "mesh_batches": 29,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            4.361,
+            3.569
+          ],
+          "peak_alpha_range_and_median": [
+            0.213,
+            0.612,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8083,
+        "r09b": {
+          "active_grains": 218,
+          "mesh_batches": 7,
+          "above_design_y250": 23,
+          "above_design_y215": 10,
+          "median_geometry_bbox_native_px": [
+            2.912,
+            2.356
+          ],
+          "peak_alpha_range_and_median": [
+            0.349,
+            0.812,
+            1.0
+          ]
+        },
+        "r09c": {
+          "active_grains": 218,
+          "mesh_batches": 14,
+          "above_design_y250": 23,
+          "above_design_y215": 10,
+          "median_geometry_bbox_native_px": [
+            5.04,
+            4.008
+          ],
+          "peak_alpha_range_and_median": [
+            0.379,
+            0.812,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8091,
+        "r09b": {
+          "active_grains": 158,
+          "mesh_batches": 34,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            2.897,
+            2.262
+          ],
+          "peak_alpha_range_and_median": [
+            0.024,
+            0.812,
+            1.0
+          ]
+        },
+        "r09c": {
+          "active_grains": 158,
+          "mesh_batches": 42,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.89,
+            3.824
+          ],
+          "peak_alpha_range_and_median": [
+            0.016,
+            0.612,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8093,
+        "r09b": {
+          "active_grains": 91,
+          "mesh_batches": 27,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            2.866,
+            2.265
+          ],
+          "peak_alpha_range_and_median": [
+            0.024,
+            0.686,
+            1.0
+          ]
+        },
+        "r09c": {
+          "active_grains": 91,
+          "mesh_batches": 34,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.84,
+            3.865
+          ],
+          "peak_alpha_range_and_median": [
+            0.025,
+            0.612,
+            1.0
+          ]
+        }
+      }
+    ],
+    "base_sha256": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0",
+    "candidate_sha256": "b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5",
+    "limits": [
+      "Profile emission is captured before bpy mesh/UV assignment; Blender shader/render output remains unverified.",
+      "Geometry bbox is not visible particle support.",
+      "No unrelated fixture or render was generated."
+    ]
+  },
+  "native_shader_validation": {
+    "python_compilation": true,
+    "native_shader_build_or_render_performed": false,
+    "actual_canvas_API_read": "native_canvas.py Canvas.grad/_material/_emit inspected; existing native shader path supports per-face CanvasUV.",
+    "zero_image_claim_scope": "No image API, image buffers or textures are introduced by this code. Whole-scene image count still includes the already authorized native-rendered room cache when enabled.",
+    "remaining_gate": "Root must build/render actual frames8071/8077/8083 and compare original-pixel core/fringe, onset readability, upper spread and overlap. Numeric or AST checks do not establish visual similarity."
+  },
+  "decision": {
+    "ready_for_root_integration": true,
+    "scene_final_pass": false,
+    "motion_pass": false,
+    "first_actual_gate": [
+      8071,
+      8077,
+      8083
+    ],
+    "8091_8093_extra_path_gate_required_by_this_change": false,
+    "late_gate_reason": "No circle/arrow path, reveal or later particle centre was changed. Particle appearance still changes at late frames, so whole-motion validation remains necessary after the early method gate succeeds.",
+    "do_not_run_full60_before_profile_gate": true
+  },
+  "reproducibility": {
+    "command_filter_driver_scratch": "/workspace/scratch/44fca4c34926/r09-review-crops/r09c_command_filter.py",
+    "command_filter_driver_sha256": "c2a1670e01bf239effe5e63496d4d8001b07833bad701319df3e7361162afe12",
+    "command_filter_result_sha256": "759f47ba4ff00cbede6d6443098719000fe8c0a30b4cff037ba33947a7260a92",
+    "filter_limit": "Captures proposed profile emission before bpy mesh/UV assignment. It is a command/AST preservation filter on the actual source range, not a renderer test or a substitute for actual imagery."
+  }
+}

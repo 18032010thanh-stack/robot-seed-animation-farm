@@ -1,0 +1,446 @@
+"""R09c particle-profile proposal; source8058–8117, NOT visually approved.
+
+Base R09b SHA256:e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0.
+Actual R09/R09b crops show that changing uniform flat-facet sizes does not
+supply source-like luminous cores and soft, irregular fringes. This version
+maps one shared procedural radial profile onto each native particle island,
+inside the existing geometry batches. No images or external assets are used.
+The218 deterministic grain identities, births/deaths, circle/arrow reveals,
+pressure and mature anchors remain. A separate lateral-scatter envelope keeps
+the upper grains dispersed at8083, returning to R09b positions by8089.
+Evidence:qa/rise_r09b_actual_review.json. First actual gate8071/8077/8083.
+"""
+import math
+import random
+from head_native import draw_chalk_path,draw_force_label,_flatten
+from character_native import _world
+
+
+def clamp(x):return max(0,min(1,x))
+def smooth(x):x=clamp(x);return x*x*(3-2*x)
+
+LEFT_BONE=[405.8,283.5,(406.4,280.8,401.5,280.8,401.4,284.4),
+    (399.0,283.8,398.4,288.3,401.7,289.8),(403.3,291.0,405.2,289.4,405.6,289),
+    (422.9,304),(423.8,305,423.2,307.7,425.6,308.1),
+    (428.3,309.0,431.0,307.0,429,304.8),(432.5,304.5,431.2,300.5,428.8,301.5),
+    (426,302,426,302.3,424.7,301.6),(409.2,287.8),
+    (410.8,286,409.9,282.3,407.6,282.5),(406.7,282.4,406.2,282.8,405.8,283.5),'Z']
+RIGHT_BONE=[451,299,(448,294,445,294.5,446,303.5),
+    (445,309,449,317,455,316),(460,316,461,308,465,306.25),
+    (472,304.5,482,302.8,490,300.5),(499,298.5,508,296,515,294),
+    (519,292.5,522.6,291.1,526.8,289.5),(528.5,294,531.5,298,535,296),
+    (538.5,296,540.5,292.8,538,288.5),(537.2,286.2,535,285,535,282.5),
+    (537,279.5,535.6,271.3,531.2,271.4),(525.5,269.2,523,274.5,524.5,279.5),
+    (522,280,518,282.7,515,284),(508,285.8,498,288.8,490,290.75),
+    (483,293.2,472,296.2,465,298.5),(460,300.1,454,295.9,451,299),'Z']
+HIP_CIRCLE=[450.75,290,(450.75,293.73,447.73,296.75,444,296.75),
+    (440.27,296.75,437.25,293.73,437.25,290),
+    (437.25,286.27,440.27,283.25,444,283.25),(447.73,283.25,450.75,286.27,450.75,290),'Z']
+SMALL_CIRCLE=[436,301.5,(436,302.88,434.88,304,433.5,304),
+    (432.12,304,431,302.88,431,301.5),(431,300.12,432.12,299,433.5,299),
+    (434.88,299,436,300.12,436,301.5),'Z']
+ARROW_L=[416,216,(415,233,416,255,415,271.2)]
+ARROW_R=[494,216,(493,236,495,254,494,269)]
+
+
+# Source screen landmarks; raw measurements/uncertainty: qa/reproposals/bone_r08_targets.json.
+_BONE_NAMES=('large_circle', 'small_circle', 'left_near_cap_top', 'left_distal_tip', 'long_proximal_tip', 'far_cap_top', 'far_cap_bottom', 'shaft_near_upper', 'shaft_near_lower', 'shaft_mid_upper', 'shaft_mid_lower', 'shaft_far_upper', 'shaft_far_lower')
+_BONE_BASE={'large_circle': [444.0, 290.0], 'small_circle': [433.5, 301.5], 'left_near_cap_top': [405.75, 281.0], 'left_distal_tip': [426.75, 309.0], 'long_proximal_tip': [455.0, 317.0], 'far_cap_top': [531.0, 270.5], 'far_cap_bottom': [534.75, 297.0], 'shaft_near_upper': [465.0, 298.5], 'shaft_near_lower': [465.0, 306.25], 'shaft_mid_upper': [490.0, 290.75], 'shaft_mid_lower': [490.0, 300.5], 'shaft_far_upper': [515.0, 284.0], 'shaft_far_lower': [515.0, 294.0]}
+_BONE_SCREEN_KEYS={
+    8098: ((444.0, 290.0), (433.5, 301.5), (405.75, 281.0), (426.75, 309.0), (455.0, 317.0), (531.0, 270.5), (534.75, 297.0), (465.0, 298.5), (465.0, 306.25), (490.0, 290.75), (490.0, 300.5), (515.0, 284.0), (515.0, 294.0)),
+    8099: ((442.5, 296.0), (434.5, 308.0), (407.75, 280.0), (426.0, 313.5), (456.25, 322.0), (529.0, 269.0), (532.5, 295.0), (465.0, 302.75), (465.0, 310.25), (490.0, 292.5), (490.0, 302.5), (515.0, 283.5), (515.0, 293.75)),
+    8100: ((444.5, 294.5), (433.5, 306.0), (407.5, 280.5), (426.0, 312.5), (457.5, 321.0), (530.0, 270.0), (535.75, 294.5), (465.0, 302.5), (465.0, 311.5), (490.0, 292.75), (490.0, 302.25), (515.0, 284.75), (515.0, 294.75)),
+    8101: ((447.0, 292.5), (433.5, 304.5), (406.5, 281.5), (425.25, 312.0), (458.75, 318.5), (530.75, 271.0), (535.75, 295.0), (465.0, 301.25), (465.0, 312.0), (490.0, 292.5), (490.0, 302.0), (515.0, 285.5), (515.0, 294.75)),
+    8102: ((447.5, 292.5), (433.5, 304.0), (405.75, 281.5), (425.75, 311.0), (458.5, 319.0), (530.75, 271.0), (535.0, 296.5), (465.0, 301.5), (465.0, 308.75), (490.0, 292.75), (490.0, 302.5), (515.0, 285.25), (515.0, 294.75)),
+    8103: ((446.0, 293.5), (434.0, 305.0), (406.25, 281.5), (425.75, 311.5), (458.25, 319.0), (530.75, 271.0), (535.0, 296.5), (465.0, 302.0), (465.0, 309.25), (490.0, 293.25), (490.0, 303.0), (515.0, 285.5), (515.0, 295.0)),
+    8104: ((446.0, 294.0), (433.5, 305.5), (404.5, 281.0), (426.0, 312.5), (458.5, 320.0), (531.0, 271.5), (535.0, 297.5), (465.0, 302.25), (465.0, 310.25), (490.0, 293.5), (490.0, 303.0), (515.0, 285.25), (515.0, 295.75)),
+    8105: ((446.0, 294.0), (433.5, 305.5), (404.5, 281.5), (426.0, 313.0), (458.0, 320.5), (531.25, 271.5), (535.0, 298.0), (465.0, 302.75), (465.0, 310.25), (490.0, 293.75), (490.0, 303.0), (515.0, 285.5), (515.0, 296.25)),
+    8106: ((445.5, 293.0), (434.0, 304.0), (399.0, 277.5), (426.25, 312.0), (457.75, 319.0), (531.75, 272.0), (535.75, 297.5), (465.0, 301.75), (465.0, 311.0), (490.0, 293.5), (490.0, 302.75), (515.0, 286.25), (515.0, 296.0)),
+    8107: ((445.5, 292.5), (434.0, 303.5), (404.0, 282.5), (426.5, 312.0), (457.5, 319.0), (532.5, 273.0), (536.25, 297.5), (465.0, 301.75), (465.0, 310.75), (490.0, 293.5), (490.0, 302.75), (515.0, 286.5), (515.0, 296.5)),
+    8108: ((445.5, 295.0), (434.5, 306.0), (405.25, 283.0), (426.25, 314.0), (457.5, 321.5), (530.75, 272.0), (535.75, 298.0), (465.0, 303.5), (465.0, 312.25), (490.0, 294.25), (490.0, 304.25), (515.0, 286.25), (515.0, 296.5)),
+    8109: ((445.5, 295.0), (434.5, 306.0), (405.25, 283.5), (426.25, 314.0), (457.5, 321.5), (530.75, 272.5), (535.5, 298.5), (465.0, 303.5), (465.0, 312.5), (490.0, 294.5), (490.0, 304.75), (515.0, 286.5), (515.0, 296.75)),
+    8110: ((446.0, 294.5), (433.5, 306.0), (405.75, 284.0), (426.5, 313.0), (457.25, 321.0), (532.25, 273.0), (536.0, 299.5), (465.0, 303.25), (465.0, 312.0), (490.0, 294.5), (490.0, 304.5), (515.0, 287.5), (515.0, 297.75)),
+    8111: ((446.0, 294.5), (433.5, 306.0), (405.5, 284.0), (426.75, 313.0), (457.0, 321.0), (532.5, 273.5), (536.0, 300.0), (465.0, 303.25), (465.0, 310.75), (490.0, 295.0), (490.0, 304.75), (515.0, 287.75), (515.0, 298.0)),
+    8112: ((444.5, 295.0), (434.5, 306.5), (406.0, 285.0), (426.5, 314.5), (457.25, 321.5), (532.5, 273.5), (536.5, 299.5), (465.0, 303.75), (465.0, 312.75), (490.0, 295.5), (490.0, 304.75), (515.0, 288.0), (515.0, 298.25)),
+    8113: ((444.5, 295.0), (434.5, 307.0), (405.75, 285.0), (426.5, 314.5), (456.75, 322.0), (532.5, 274.0), (536.0, 299.5), (465.0, 303.75), (465.0, 312.75), (490.0, 296.0), (490.0, 304.75), (515.0, 288.5), (515.0, 298.75)),
+    8114: ((445.0, 293.5), (434.0, 305.5), (406.25, 286.0), (427.0, 312.0), (456.5, 321.0), (533.5, 274.5), (537.25, 301.0), (465.0, 303.0), (465.0, 311.5), (490.0, 295.5), (490.0, 305.25), (515.0, 288.75), (515.0, 299.25)),
+    8115: ((445.0, 294.0), (434.0, 305.5), (405.75, 286.5), (426.5, 312.5), (456.5, 321.5), (533.5, 275.0), (536.75, 301.5), (465.0, 303.25), (465.0, 311.75), (490.0, 296.0), (490.0, 305.5), (515.0, 289.0), (515.0, 299.75)),
+    8116: ((446.0, 294.5), (433.5, 306.0), (404.75, 286.5), (427.25, 312.5), (456.5, 321.5), (533.5, 275.5), (537.0, 303.0), (465.0, 304.25), (465.0, 312.5), (490.0, 296.0), (490.0, 306.0), (515.0, 289.5), (515.0, 300.0)),
+    8117: ((445.5, 294.5), (434.0, 306.0), (404.75, 286.5), (427.25, 314.0), (456.75, 322.0), (534.25, 275.5), (537.25, 303.5), (465.0, 304.25), (465.0, 312.5), (490.0, 296.5), (490.0, 306.25), (515.0, 289.75), (515.0, 300.25)),
+}
+
+_ARROW_TIPS={
+    8098: ((415.5, 271.3), (494.5, 268.3)),
+    8099: ((416.0, 270.8), (493.5, 267.3)),
+    8100: ((416.0, 272.8), (494.25, 270.3)),
+    8101: ((415.5, 274.8), (494.5, 272.3)),
+    8102: ((415.5, 273.3), (495.0, 272.3)),
+    8103: ((415.5, 273.3), (495.0, 272.3)),
+    8104: ((414.75, 273.8), (495.0, 271.3)),
+    8105: ((414.5, 273.8), (495.0, 271.3)),
+    8106: ((415.0, 274.3), (495.0, 272.3)),
+    8107: ((414.25, 274.8), (495.5, 272.3)),
+    8108: ((415.0, 273.8), (495.0, 272.3)),
+    8109: ((415.0, 273.8), (495.0, 272.3)),
+    8110: ((415.0, 274.8), (495.5, 272.3)),
+    8111: ((415.0, 274.8), (495.75, 272.3)),
+    8112: ((415.0, 275.3), (495.5, 272.8)),
+    8113: ((415.0, 275.8), (495.5, 273.3)),
+    8114: ((415.5, 275.3), (496.0, 274.3)),
+    8115: ((415.5, 275.8), (496.25, 274.8)),
+    8116: ((415.0, 276.8), (496.25, 274.3)),
+    8117: ((415.0, 277.3), (496.5, 274.8)),
+}
+
+def _map_path(q,fn):
+    out=list(fn(q[0],q[1]))
+    for part in q[2:]:
+        if part=='Z':out.append(part)
+        else:
+            v=[]
+            for i in range(0,len(part),2):v.extend(fn(part[i],part[i+1]))
+            out.append(tuple(v))
+    return out
+
+
+def _lerp_point(a,b,t):return tuple(x+(y-x)*t for x,y in zip(a,b))
+
+
+def _bone_targets(frame):
+    if frame>=8098:
+        target=dict(zip(_BONE_NAMES,_BONE_SCREEN_KEYS[frame]))
+        if frame==8106:
+            # A detached bright fleck was included by the source threshold
+            # at this one tip; keep the persistent cap between adjacent poses.
+            i=_BONE_NAMES.index('left_near_cap_top')
+            target['left_near_cap_top']=_lerp_point(_BONE_SCREEN_KEYS[8105][i],_BONE_SCREEN_KEYS[8107][i],.5)
+        return target
+    early=dict(_BONE_BASE)
+    early.update(large_circle=(442.5,288.5),small_circle=(431.5,303),
+                 left_near_cap_top=(405.25,278.5),left_distal_tip=(426,307.5),
+                 long_proximal_tip=(454.5,316),far_cap_top=(529.5,268.5),far_cap_bottom=(534,295),
+                 shaft_near_upper=(465,296.25),shaft_near_lower=(465,303.25),
+                 shaft_mid_upper=(490,290),shaft_mid_lower=(490,298.5),
+                 shaft_far_upper=(515,282),shaft_far_lower=(515,292.25))
+    t=smooth((frame-8087)/11)
+    return {k:_lerp_point(early[k],_BONE_BASE[k],t) for k in _BONE_NAMES}
+
+
+def _posed_bones(frame):
+    targets=_bone_targets(frame)
+    delta={k:tuple(targets[k][i]-_BONE_BASE[k][i] for i in (0,1)) for k in _BONE_NAMES}
+    def left(x,y):
+        t=clamp(((x-405.75)*21+(y-281)*28)/(21*21+28*28))
+        dx,dy=_lerp_point(delta['left_near_cap_top'],delta['left_distal_tip'],t)
+        return _world(frame,x+dx,y+dy)
+    def shaft_delta(x,y):
+        j=0 if x<490 else 1
+        names=('near','mid','far');a,b=names[j:j+2];t=clamp((x-(465+25*j))/25)
+        up=_lerp_point(_BONE_BASE['shaft_'+a+'_upper'],_BONE_BASE['shaft_'+b+'_upper'],t)[1]
+        low=_lerp_point(_BONE_BASE['shaft_'+a+'_lower'],_BONE_BASE['shaft_'+b+'_lower'],t)[1]
+        du=_lerp_point(delta['shaft_'+a+'_upper'],delta['shaft_'+b+'_upper'],t)
+        dl=_lerp_point(delta['shaft_'+a+'_lower'],delta['shaft_'+b+'_lower'],t)
+        return _lerp_point(du,dl,clamp((y-up)/(low-up)))
+    def right(x,y):
+        d=shaft_delta(x,y)
+        if x<465:d=_lerp_point(delta['long_proximal_tip'],d,clamp((x-455)/10))
+        if x>515:
+            cap=_lerp_point(delta['far_cap_top'],delta['far_cap_bottom'],clamp((y-270.5)/26.5))
+            d=_lerp_point(d,cap,clamp((x-515)/9))
+        return _world(frame,x+d[0],y+d[1])
+    def circle(q,name):
+        dx,dy=delta[name]
+        return _map_path(q,lambda x,y:_world(frame,x+dx,y+dy))
+    return _map_path(LEFT_BONE,left),_map_path(RIGHT_BONE,right),circle(HIP_CIRCLE,'large_circle'),circle(SMALL_CIRCLE,'small_circle')
+
+
+# Lower, unequal groups observed during8071–8083. These are authored centres,
+# not extracted pixels; jitter/trajectories remain deterministic for all frames.
+_DUST_CLUSTERS=((404,287,4.5,4),(426,298,5.5,5),(441,311,6,4),
+                (461,307,7,4.5),(486,299,8,3.5),(508,291,7,4),(529,282,4,6))
+
+
+# Profile coordinates are per-island CanvasUV, not scene coordinates. The
+# radial alpha reaches zero at.84: all hexagonal boundary edges lie outside
+# that radius, so the geometry itself cannot create a hard polygon rim.
+_DUST_PROFILE_STOPS=(
+    ((0,1),(.36,.97),(.60,.50),(.73,.12),(.84,0)),
+    ((0,1),(.36,1),(.50,.92),(.65,.38),(.77,.07),(.84,0)),
+    ((0,.62),(.22,.56),(.45,.31),(.66,.11),(.84,0)),
+)
+_DUST_PROFILE_SUPPORT=(1.0,1.75,2.05)
+_DUST_TONES=((219,225,237,156),(231,237,245,207),
+             (247,250,255,237),(255,255,255,255))
+
+
+def _particle_profile(p,tone,level,kind):
+    """One native UV shader per tone/opacity/profile batch; no image nodes."""
+    rgb=tuple(v/255 for v in _DUST_TONES[tone][:3])
+    opacity=_DUST_TONES[tone][3]/255*level/32
+    stops=[]
+    for radius,alpha in _DUST_PROFILE_STOPS[kind]:
+        # A low-opacity cooler fringe, independently sized from the core.
+        fringe=smooth((radius-.38)/.46)
+        color=tuple(v*(1-fringe*.10) for v in rgb)
+        stops.append((radius,(*color,opacity*alpha)))
+    return p.grad((0,0,1),stops)
+
+
+def _emit_particle_batch(p,triangles,uv_triangles,gradient):
+    """Attach each irregular grain's local UVs to the native mesh batch."""
+    if p.c.clips:
+        raise RuntimeError('R09c particle UV islands require the actual unclipped rise layer')
+    if len(triangles)!=len(uv_triangles):
+        raise ValueError('Particle geometry/UV triangle counts differ')
+    obj=p._emit(triangles,gradient,p.c.matrix,[], 'chalk_dust')
+    if obj is None or len(obj.data.polygons)!=len(triangles):
+        raise RuntimeError('Particle UV map cannot be assigned after omitted or clipped triangles')
+    layer=obj.data.uv_layers.get('CanvasUV')
+    if layer is None:raise RuntimeError('Native CanvasUV layer is missing')
+    for face,tri,uv in zip(obj.data.polygons,triangles,uv_triangles):
+        area=sum(tri[i][0]*tri[(i+1)%3][1]-tri[(i+1)%3][0]*tri[i][1] for i in range(3))
+        # native_canvas._emit reverses positive y-down winding for +Z.
+        if area>0:uv=tuple(reversed(uv))
+        if len(face.loop_indices)!=3:raise RuntimeError('Particle face is not a triangle')
+        for loop,value in zip(face.loop_indices,uv):layer.data[loop].uv=value
+    obj['particle_profile']='R09c_native_UV_core_fringe'
+    obj['particle_islands']=len(triangles)//6
+    return obj
+
+
+def _particles(p,frame):
+    if not 8071<=frame<=8097:return
+    rng=random.Random(8071)
+    bone_points=_flatten(LEFT_BONE)[0]+_flatten(RIGHT_BONE)[0]
+    arrow_paths=(_flatten(ARROW_L)[0],_flatten(ARROW_R)[0])
+    arrow_points=arrow_paths[0]+arrow_paths[1]
+    batches={}
+    # Same218 identities and RNG draws as R09b. Core/fringe support is
+    # assigned by stable identity; there is no global radius/count increase.
+    for i in range(218):
+        if i<146:
+            birth=8070.2+11*rng.random()**.72
+            end=8089.5+rng.uniform(0,4.2);arrival=end
+            target=bone_points[rng.randrange(len(bone_points))]
+            ci=rng.randrange(len(_DUST_CLUSTERS))
+        elif i<188:
+            birth=8076+rng.uniform(0,6.5)
+            end=8093+rng.uniform(0,4.5)
+            arrival_draw=rng.random()
+            point_draw=rng.randrange(len(arrow_points))
+            j=i-146;side=0 if j%3!=2 else 1
+            # Fourteen existing grains now reach the observed window/left
+            # column by8083. Remaining grains feed unequal lower clumps;
+            # they are not extra particles or complete chalk shafts.
+            early=j<14
+            if early:
+                birth=min(birth,8077.0+(j%5)*.37)
+                arrival=8081.4+arrival_draw*2.0
+                v=.08+.57*((point_draw%31)/30)
+            else:
+                arrival=8088+arrival_draw*5
+                v=.38+.62*((point_draw%37)/36)
+            q=ARROW_L if side==0 else ARROW_R
+            target=(q[0]+(q[-1][-2]-q[0])*v,q[1]+(q[-1][-1]-q[1])*v)
+            ci=0 if side==0 else 5
+        else:
+            # Ten rather than six of the same30 label grains take the
+            # earlier route. Source8083 has sparse upper grains already.
+            early=i<198
+            birth=(8074.5+rng.uniform(0,2)) if early else (8079+rng.uniform(0,4))
+            end=8094+rng.uniform(0,3.8)
+            arrival=(8083+rng.uniform(0,2)) if early else (8087+rng.uniform(0,4))
+            target=(rng.uniform(434,488),rng.uniform(178,202))
+            ci=rng.choice((1,2,4))
+        cx,cy,sx,sy=_DUST_CLUSTERS[ci]
+        start=(cx+max(-2,min(2,rng.gauss(0,1)))*sx,
+               cy+max(-2,min(2,rng.gauss(0,1)))*sy)
+        radius=rng.uniform(.28,1.20)*(1.38 if rng.random()<.12 else 1)
+        phase=rng.uniform(0,2*math.pi);stretch=rng.uniform(.54,1.18)
+        shape=[rng.uniform(.68,1.18) for _ in range(6)]
+        tone=rng.choices(range(4),weights=(.29,.34,.28,.09))[0]
+        if frame<birth or frame>end:continue
+        u=clamp((frame-birth)/(arrival-birth))
+        t=u**1.6 if i<146 else smooth(u)
+        scatter=1-t
+        x=start[0]*(1-t)+target[0]*t+scatter*math.sin(phase+u*4)*4
+        y=start[1]*(1-t)+target[1]*t+scatter*math.cos(phase+u*3)*3
+        if 146<=i<188:
+            # Source lower columns remain crooked, discontinuous clumps at
+            #8091/8093. Their offset settles before the mature8098 anchors.
+            loose=1-smooth((frame-8093)/3)
+            lower=clamp((target[1]-232)/35)
+            x+=loose*(1.3+2.9*lower)*math.sin(phase+u*1.7)
+            y+=loose*(.7+1.5*lower)*math.cos(phase*1.3)
+        if 146<=i<188:
+            # Vertical arrival is not lateral settling. Keep the same rise
+            # and lifetime, but retain an irregular upper cloud at8083.
+            # This extra dispersion is exactly zero from8089; R09b's later
+            # off-axis lower clumps and mature anchors remain unchanged.
+            lateral=1-smooth((frame-8083)/6)
+            rise_presence=smooth((frame-birth)/3)
+            x+=lateral*rise_presence*(7.5*math.sin(phase)+3.0*math.sin(phase*2.1+i))
+            y+=lateral*rise_presence*2.7*math.cos(phase*1.3)
+        kind=0 if i%11<2 else (1 if i%11<8 else 2)
+        r=radius*(.70+.30*smooth((frame-8071)/12))*_DUST_PROFILE_SUPPORT[kind]
+        # Source8071 remains faint; its support must nevertheless survive
+        # pixel integration. Birth/death alter opacity, not the grain radius.
+        visibility=.22+.78*smooth((frame-8071)/5)
+        visibility*=min(1,(end-frame)*1.25)*(.55+.45*smooth((frame-birth)*1.1))
+        level=max(0,min(32,round(visibility*32)))
+        if not level:continue
+        contour=[];uv=[]
+        for j in range(6):
+            theta=phase+j*math.pi/3
+            contour.append(_world(frame,x+math.cos(theta)*r*shape[j],
+                                  y+math.sin(theta)*r*shape[j]*stretch))
+            uv.append((math.cos(theta),math.sin(theta)))
+        centre=_world(frame,x,y)
+        tri,tex=batches.setdefault((tone,level,kind),([],[]))
+        tri.extend((centre,contour[j],contour[(j+1)%6]) for j in range(6))
+        tex.extend(((0,0),uv[j],uv[(j+1)%6]) for j in range(6))
+    a,b,c,d,e,f=p.c.matrix
+    def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
+    for (tone,level,kind),(tri,uv) in sorted(batches.items()):
+        gradient=_particle_profile(p,tone,level,kind)
+        _emit_particle_batch(p,[tuple(transform(v) for v in t) for t in tri],uv,gradient)
+
+
+def _windows(frame,seeds,complete=8092):
+    """Expand observed separated chalk fragments along a stable final path."""
+    if frame>=complete:return None
+    out=[]
+    for centre,onset,radius in seeds:
+        if frame<=onset:continue
+        r=radius*smooth((frame-onset)/(complete-onset))
+        lo,hi=centre-r,centre+r
+        if lo<0:out.append((1+lo,1));lo=0
+        if hi>1:out.append((0,hi-1));hi=1
+        out.append((lo,hi))
+    return out
+
+
+# Source-native pixel landmarks (1920x1080); y is the TOP of each streak.
+# Each key is(frame,x,top,length). Early thin marks partly overlap the bone:
+# unmeasurable intervals use adjacent trajectory interpolation, not an image.
+# Unequal arrivals replace the former common8107 stop at y350 design units.
+_PRESSURE_TRACKS=(
+    (.55,.93,((8100,1002.5,542,10),(8101,1003.9,550,14),(8103,1004,605,14),
+              (8104,1004.5,638,25),(8105,1004.5,692,27),(8106,1005.4,702,28),
+              (8107,1005.5,703,28),(8108,1004.4,705,26),(8110,1006.4,707,26),(8114,1007,710,26))),
+    (.53,.96,((8101,1033.1,522,12),(8102,1033.5,534,15),(8103,1033.6,556,12),
+              (8104,1033.9,595,26),(8105,1034,634,27),(8106,1035,687,29),
+              (8107,1035.4,704,27),(8108,1033.9,704,27),(8111,1036.4,707,27),(8114,1037,710,26))),
+    (.48,.88,((8102,1044.5,571,8),(8103,1044.5,589,10),(8104,1044.7,608,23),
+              (8105,1045,647,27),(8106,1045.5,698,28),(8107,1046.2,704,27),
+              (8108,1044.5,704,27),(8111,1046.8,707,27),(8114,1047,710,26))),
+    (.46,.80,((8102,1026.5,577,7),(8103,1026.5,580,7),(8104,1026.5,598,11),
+              (8105,1027.4,616,22),(8106,1028,672,29),(8107,1028.4,701,29),
+              (8108,1026.6,704,27),(8111,1029.5,707,27),(8114,1030,710,26))),
+    (.48,.92,((8102,776.5,572,7),(8103,776.8,574,11),(8104,774,587,8),
+              (8105,774.1,620,11),(8106,773.2,646,23),(8107,773.1,692,29),
+              (8108,775.7,704,27),(8110,777.2,706,27),(8114,776.5,710,25))),
+    (.51,.85,((8104,768,578,13),(8105,768,620,13),(8106,766.5,658,26),
+              (8107,766.5,704,27),(8108,769.7,707,24),(8110,771.3,708,25),(8114,771,711,24))),
+    (.49,.83,((8104,801.7,588,20),(8105,802,624,24),(8106,800.5,674,28),
+              (8107,800.5,704,27),(8108,803.9,704,28),(8110,805.4,706,27),(8114,805,710,25))),
+    (.55,.95,((8102,819,601,16),(8103,819.5,628,20),(8104,816.5,666,24),
+              (8105,816.5,703,26),(8106,815.6,704,26),(8107,815.5,705,26),
+              (8108,818,705,27),(8110,819.4,707,25),(8114,819.5,711,24))),
+    (.43,.77,((8103,839.6,586,6),(8104,838,603,10),(8105,836.5,627,20),
+              (8106,835.5,665,25),(8107,836,704,27),(8108,837.5,705,27),
+              (8110,839,707,27),(8114,839.5,711,24))),
+)
+
+
+def _key_value(frame,keys):
+    if frame<=keys[0][0]:return keys[0][1:]
+    for a,b in zip(keys,keys[1:]):
+        if frame<=b[0]:
+            t=(frame-a[0])/(b[0]-a[0])
+            return tuple(x+(y-x)*t for x,y in zip(a[1:],b[1:]))
+    return keys[-1][1:]
+
+
+def _pressure(p,frame):
+    if not 8100<=frame<=8114:return
+    opacity=_key_value(frame,((8100,.62),(8105,.69),(8106,.60),(8107,.40),
+                              (8109,.35),(8111,.27),(8112,.18),(8113,.10),(8114,.035)))[0]
+    for width,strength,keys in _PRESSURE_TRACKS:
+        if frame<keys[0][0]:continue
+        x,y,length=_key_value(frame,keys)
+        # White, unequal, narrow marks. Camera inverse uses measured SCREEN
+        # landmarks without changing the camera or following the impact body.
+        start=_world(frame,x*.5,y*.5)
+        end=_world(frame,(x+.15)*.5,(y+length)*.5)
+        alpha=round(255*opacity*strength)
+        p.line([*start,end],'f8faff'+f'{alpha:02x}',width)
+
+
+# Normalized arc-length windows of the unchanged full geometry. R08's
+# growing intervals overlapped before8092; these keep the actually visible
+# shaft/cap gaps. The circle opening lies at the bottom, not the right.
+_LEFT_REVEAL={
+    8085:((.012,.06),),
+    8086:((0,.13),(.24,.31),(.79,.88),(.96,1)),
+    8087:((0,.18),(.24,.34),(.49,.54),(.74,.90),(.96,1)),
+    8088:((0,.34),(.36,.44),(.47,.57),(.71,.92),(.96,1)),
+    8089:((0,.44),(.46,.62),(.69,1)),
+    8090:((0,.66),(.68,1)),
+}
+_RIGHT_REVEAL={
+    8085:((.39,.42),(.61,.64),(.70,.73)),
+    8086:((.125,.155),(.36,.43),(.60,.65),(.69,.76)),
+    8087:((.105,.16),(.33,.43),(.59,.65),(.69,.79)),
+    8088:((.075,.17),(.29,.44),(.47,.51),(.58,.67),(.69,.86)),
+    8089:((.055,.175),(.25,.445),(.47,.55),(.575,.675),(.69,.93)),
+    8090:((.035,.18),(.22,.447),(.46,.56),(.57,.675),(.688,.945)),
+    8091:((.02,.19),(.208,.45),(.456,.565),(.57,.68),(.684,.975)),
+}
+_CIRCLE_REVEAL={
+    8085:(),8086:((.43,.66),),8087:((.32,.82),),8088:((.31,.97),),
+    8089:((.30,1),(0,.10)),8090:((.29,1),(0,.18)),8091:((.285,1),(0,.215)),
+}
+_ARROW_SHAFT_REVEAL={
+    8090:((.02,.035),),
+    8091:((0,.035),),
+    8092:((0,.12),),
+    8093:((0,.32),),
+    8094:((0,.70),(.78,.83),(.90,.92)),
+    8095:((0,.92),(.97,1)),
+}
+_ARROW_HEAD_REVEAL={
+    8090:(),8091:(),8092:(),8093:(),8094:(),
+    8095:((.44,.46),(.53,.56)),
+    8096:((.26,.48),(.53,.63)),
+    8097:((.03,.495),(.51,.98)),
+}
+
+
+def draw_rise_fx(p,frame):
+    if not 8058<=frame<=8117:raise ValueError('Effect belongs to source8058–8117')
+    _particles(p,frame)
+    if frame>=8085:
+        bone_l,bone_r,hip,small_joint=_posed_bones(frame)
+        tones=('e2e7f0','fafcfd','bac5d9','dbe3f0')
+        left=_LEFT_REVEAL.get(frame)
+        right=_RIGHT_REVEAL.get(frame)
+        circle=_CIRCLE_REVEAL.get(frame)
+        small=_windows(frame,[(.56,8088,.52)],8092)
+        draw_chalk_path(p,bone_l,2.05,seed=118,reveal_windows=left,tones=tones)
+        draw_chalk_path(p,bone_r,2.15,seed=119,reveal_windows=right,tones=tones)
+        draw_chalk_path(p,hip,1.95,seed=120,reveal_windows=circle,tones=tones)
+        draw_chalk_path(p,small_joint,1.65,seed=121,reveal_windows=small,tones=tones)
+    if frame>=8090:
+        draw_force_label(p,432,202,'×50',34,source_frame=frame)
+        shaft=_ARROW_SHAFT_REVEAL.get(frame)
+        head=_ARROW_HEAD_REVEAL.get(frame)
+        def arrow(q,base,index):
+            if frame<8098:return q
+            x,y=_world(frame,*_ARROW_TIPS[frame][index]);dx=x-base[0];dy=y-base[1]
+            return _map_path(q,lambda a,b:(a+dx,b+dy))
+        draw_chalk_path(p,arrow(ARROW_L,(415,271.2),0),1.95,seed=125,reveal_windows=shaft)
+        draw_chalk_path(p,arrow(ARROW_R,(494,269),1),1.95,seed=126,reveal_windows=shaft)
+        draw_chalk_path(p,arrow([408,262.5,(415,271.2),(422,262.5)],(415,271.2),0),2.05,seed=127,reveal_windows=head)
+        draw_chalk_path(p,arrow([487,261,(494,269),(501,261)],(494,269),1),2.05,seed=128,reveal_windows=head)
+    _pressure(p,frame)
