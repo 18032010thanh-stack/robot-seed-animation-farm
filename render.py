@@ -130,6 +130,108 @@ def make(n,rev,scale):
  uv=np.column_stack(((pt[:,0]-220)/640,(370-pt[:,1])/86))
  ob=obj('Headline • yellow slug',v,ind,uv[ind],(2,),None);ob['ephemeral']=1
  return float(tracked.mean())
+def start_assets():
+ from catalog import load
+ import supply
+ global bank
+ bank={}
+ for p in sorted(Path('supply').iterdir()):
+  nm=p.stem
+  if nm not in ('building-type-b','building-c','car','old_tyre','rusted_wheel_rim_01','metal_toolbox','trashbag','can_rusted','rock_07','metal_office_desk','computerscreen','beddouble','chairdesk','computerkeyboard'):continue
+  ob,dim,ml=load(nm)
+  for z in ml:z.hide_render=True;z.hide_set(True)
+  bank[nm]=(ob,dim,ml)
+ ob,dim,ml=load("car")
+ for z in ml:z.hide_render=True;z.hide_set(True)
+ bank['car2']=(ob,dim,ml)
+ print('BANK',list(bank),flush=True)
+def collect(n):
+ spots=[]
+ def add(key,cx,cy,w,h,z,yaw=0,tilt=13):
+  spots.append((key,cx,cy,w,h,z,yaw,tilt))
+ if 2<=n<11 or 35<=n<41:add('building-type-b',146,220,138,100,14)
+ if 78<=n<85:add('building-c',132,223,143,112,12)
+ if 199<=n<248 or 262<=n<327:
+  f=(n-199)/49 if n<248 else (n-262)/64
+  if n<282:
+   add('rock_07',109,369+f*35,61,49,1.19,20)
+   add('trashbag',67,334+f*29,45,37,1.24)
+   add('can_rusted',153,378+f*66,16,19,1.04,39)
+   add('old_tyre',42,293+f*12,41,35,1.62,56)
+  if n<315:
+   add('metal_toolbox',199+f*14,261,43,23,3.29)
+   add('rusted_wheel_rim_01',194,252,22,25,3.22,26)
+   add('old_tyre',146,220,18,19,7.2,28)
+ if 459<=n<475:
+  a=(n-459)/15
+  add('car',137+9*a,250-6*a,91,15+37*a,5.45,189,10)
+ if 475<=n<505:add('car',58+(n-475)*.71,323,208,157,1.88,207,18)
+ if 505<=n<531:
+  add('car',3-(n-505)*.2,312,204,158,1.78,11,17)
+  add('car',243+(n-505)*.23,312,180,143,1.83,-13,17)
+ if 531<=n<548:add('car',-52,401,194,125,1.41,-37,22)
+ if 548<=n<564:add('beddouble',168,276,217,140,2.54,26,25)
+ if 564<=n<581:
+  dx=(564-n)*1.1
+  add('metal_office_desk',120+dx,296,157,118,3.1,24,16)
+  add('computerscreen',108+dx,208,78,61,2.95,22)
+  add('computerkeyboard',123+dx,242,47,14,2.25,20,32)
+  add('chairdesk',193+dx,279,78,143,2.24,46,16)
+ if 581<=n<=587 or n>=597:add('car',194,248,126,78,4.28,-32)
+ return spots
+def relief():
+ mat,node=material('Recovery • original paint + directional relief')
+ tree=mat.node_tree
+ coord=next(v for v in tree.nodes if v.type=='TEX_COORD')
+ tree.links.new(coord.outputs['Window'],node.inputs['Vector'])
+ emit=next(v for v in tree.nodes if v.type=='EMISSION')
+ N=tree.nodes.new('ShaderNodeNewGeometry');N.location=(-650,-240)
+ dot=tree.nodes.new('ShaderNodeVectorMath');dot.operation='DOT_PRODUCT'
+ dot.inputs[1].default_value=(-.42,-.3,.85);dot.location=(-420,-240)
+ tree.links.new(N.outputs['Normal'],dot.inputs[0])
+ norm=tree.nodes.new('ShaderNodeMath');norm.operation='MULTIPLY_ADD';norm.location=(-185,-240)
+ norm.inputs[1].default_value=.075;norm.inputs[2].default_value=.978
+ tree.links.new(dot.outputs[1],norm.inputs[0]);tree.links.new(norm.outputs[0],emit.inputs[1])
+ mats.append((mat,node))
+def populate(n,rev):
+ spots=collect(n)
+ for z in bank.values():
+  for o in z[2]:o.hide_render=True;o.hide_set(True)
+ if not spots:return
+ f=camob.data.lens*W/36
+ # Resample the same independently tracked UV field for wrapped objects. The underlying set remains modelled.
+ a=fixed.get(int(data['key'][n]))
+ fld=cv.resize(data['uv'][n].astype('f')/16,(W,H))
+ fld[:,:,0]+=np.arange(W,dtype='f')[None,:];fld[:,:,1]+=np.arange(H,dtype='f')[:,None]
+ view=cv.remap(a,fld,None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
+ dyn=cv.resize(((data['patch'][n]!=0)|(data['mask'][n]!=0)).astype('uint8'),(W,H),interpolation=cv.INTER_NEAREST)
+ cv.copyTo(ink.get(n),dyn,view)
+ bind(3,view,'Closest' if rev>=2 else 'Linear')
+ R=camob.matrix_world.copy()
+ carcount=0
+ for key,cx,cy,w,h,z,yaw,tilt in spots:
+  if key=='car':
+   carcount+=1
+   if carcount==2:key='car2'
+  parent,dimensions,ml=bank[key]
+  rot=M.Euler((math.radians(-90+tilt),0,math.radians(yaw)),'XYZ').to_matrix().to_4x4()
+  rot=M.Matrix.Rotation(math.radians(90-tilt),4,'X')@M.Matrix.Rotation(math.radians(yaw),4,'Z')
+  trans=M.Matrix.Translation(((cx*4-W*.5)*z/f,(H*.5-cy*4)*z/f,-z))
+  diag=rot.to_3x3()
+  sz=[sum(abs(diag[i][j])*dimensions[j] for j in range(3)) for i in range(3)]
+  scales=(w*4*z/(f*sz[0]),h*4*z/(f*sz[1]),min(.38*z/strz if (strz:=sz[2]) else .1,w*4*z/(f*sz[0])))
+  parent.matrix_world=R@trans@rot
+  # Object transforms decompose scale in local space. Fit largest width & target height.
+  parent.scale=(scales[0],min(scales[0],scales[2]),min(scales[1]*1.2,scales[0]*1.8))
+  for ob in ml:
+   ob.hide_render=False;ob.hide_set(False)
+   if not ob.get('wrapped'):
+    ob.data.materials.clear();ob.data.materials.append(mats[3][0])
+    ob.data.polygons.foreach_set('material_index',np.zeros(len(ob.data.polygons),'i'))
+    ob['wrapped']=True
+ B.context.view_layer.update()
+start_assets()
+relief()
 def render(n,rev,scale):
  start=time.monotonic()
  portion=make(n,rev,scale)
@@ -145,4 +247,5 @@ if __name__=='__main__':
  chosen=tests if len(sys.argv)<3 else list(map(int,sys.argv[2].split(',')))
  for n in chosen:
   im=render(n,rev,50 if rev==0 else 100)
-  cv.imwrite(str(O/('%03d.jpg'%n)),im,[cv.IMWRITE_JPEG_QUALITY,95])
+  cv.imwrite(str(O/('%03d.jpg'%n)),cv.resize(im,(540,960),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,96])
+  if n in [516,215,146,469,377]:cv.imwrite(str(O/('detail%03d.jpg'%n)),im,[cv.IMWRITE_JPEG_QUALITY,95])
