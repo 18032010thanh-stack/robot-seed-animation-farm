@@ -1,17 +1,25 @@
 {
-  "request": "G_RISE_WIDE_A_R08_MOTION_QA_8058_8117",
+  "request": "G_RISE_WIDE_A_R10_INTEGRATED_MOTION_8058_8117",
   "authorized": true,
-  "scope": "Complete actual sourcecut8058\u20138117,60frames at30fps,1920x1080",
-  "purpose": "Verify repaired coupledhead/shoulder/hem impacts, independentfist response, progressivechalk and pressurestreak timing afterR07FAIL; same actualtimeline, no demo",
-  "visual_status": "FIVE_ACTUAL_RISKFRAMES_REVIEWED_STATIC_RESIDUALS_OPEN_NOT_FINAL",
-  "risk_qa": "qa/cloth_r08_gate.json",
-  "native_cache_qa": "qa/cache_room_c_r08.json",
+  "scope": "Complete actual source cut8058-8117,60frames at30fps,1920x1080",
+  "purpose": "Verify integrated HandD, FXR09d, roomM and contactC after bounded actual repairs; exact source timeline, no demo",
+  "visual_status": "THREE_INTEGRATED_ACTUAL_KEYS_REVIEWED_GRAPHICS_RESIDUALS_OPEN_NOT_FINAL",
+  "risk_qa": "qa/wide_r10_integration_gate.json",
+  "native_cache_qa": "qa/cache_room_m_r10.json",
+  "source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+  "critical_motion_checks": [
+    "Hand crease/return/cap interpolation across all60frames",
+    "Dust onset and redistribution8071-8089 without sudden change when returning to the retained late field",
+    "Coupled body and independent fist responses at8099/8108",
+    "Foot/bank contact and native background projection through the observed camera path",
+    "Chalk and pressure effect timing, no endpoint filament or newly disconnected joint"
+  ],
   "known_static_residuals": [
-    "nearhand shape/finger controls",
-    "far sleeve shadow edge/tip",
-    "discrete roomwear and floor/basin appearance"
+    "Forearm crease and some sleeve/body contours",
+    "Head/face and chalk placement details",
+    "Discrete room wear, prop silhouettes and clean floor-bank/crack appearance"
   ],
   "reuse_run_ids": [],
-  "prior_native_run_verified": 49011259577,
-  "guard": "No known approved final frames are being replaced. This is a new necessary motion check of changedbody/FX; static graphic residuals are explicitly not cleared."
+  "prior_native_run_verified": 49018062680,
+  "guard": "No approved final frames are replaced. All60frames must be evaluated because foreground, material and static background dependencies changed. Workflow success is not visual PASS."
 }

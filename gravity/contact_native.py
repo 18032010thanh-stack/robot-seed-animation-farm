@@ -1,10 +1,9 @@
-"""R08 proposal: native, source-observed wide-foot foreground occlusion.
+"""Native foreground contact for real source frames8058--8117.
 
-Replace only room_native.draw_contact_foreground with the function below.
-No source image, foot contour, camera, or background geometry is consumed.
-The three actual source frames 8058/8098/8117 define the bounded support;
-this remains a proposal pending same-frame native renders.
+The continuous basin field shares its material construction with the native
+background. Existing near/far-foot occlusion patches remain unchanged.
 """
+from room_native import _basin_rim
 
 
 def draw_contact_foreground(p):
@@ -15,12 +14,8 @@ def draw_contact_foreground(p):
     upper ankle is intentionally not masked: its contour/rim discrepancy
     requires a separate geometric/material review, not a larger cover.
     """
-    # Retain the established basin lip and the near-foot patch exactly.
-    p.path([364,350.5,(373,352.5,394,354.4,415,354.5),
-            (438,355.5,463,356,484,354.5),(508,353.5,525,351.5,533,349.8),
-            (533,352.2),(523,355,508,356.5,485,357.5),
-            (462,359,435,359,414,358),(393,357.5,373,355,364,352.3),'Z'],
-           p.grad((375,354,530,354),['302c39e8','383342ec','6f6477d9']),None,0)
+    _basin_rim(p,foreground=True)
+    # Retain the established near-foot patch exactly.
     p.path([415,350.4,(420,348.8,425,349.1,429,351.8),
             (421,352.5),(415,351.8),'Z'],'5b4d59e8',None,0)
 

@@ -1,11 +1,19 @@
-"""R09b narrow FX proposal; actual source8058–8117, NOT visually approved.
+"""R09d sparse particle-field proposal; source8058–8117, NOT approved.
 
-Base rise_fx.py SHA256:5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df.
-Targets the actual R09 native-pixel dust footprint/onset, sparse upper column,
-bottom circle gap and irregular lower arrow formation. Total grains, mature
-paths/pose landmarks, pressure, camera and shared helpers are preserved.
-Evidence:qa/rise_r09_actual_review.json plus private original PNG crops.
-No source image, pixel buffer or external artwork is used at render time.
+Base frozen R09c SHA256:b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5.
+Actual C improved soft core/fringe rendering, but its end-target interpolation
+packs early dust into the middle cloth and makes a bright curved upper chain.
+Sparse manually selected QA areas confirm left-fold/right-leg undercoverage.
+This version authors a few screen-space cloud regions and five main onset
+landmarks. Random identities provide local variation, not the global path.
+Observed region extents guide positions; identity correspondence/interpolation
+are production assumptions, not recovered original particle simulation.
+
+Keep the218 C identities, all RNG calls, radii, shader profiles and lifetimes.
+Keep all nonparticle effects, body/camera and mature anchors. The new field
+blends back to exact C positions/opacity by8089. Reference pixels are QA only;
+this module loads no images or source-derived raster/mesh. Actual8077/8083
+are required next; geometry filters cannot establish visual/motion approval.
 """
 import math
 import random
@@ -157,6 +165,117 @@ _DUST_CLUSTERS=((404,287,4.5,4),(426,298,5.5,5),(441,311,6,4),
                 (461,307,7,4.5),(486,299,8,3.5),(508,291,7,4),(529,282,4,6))
 
 
+# Profile coordinates are per-island CanvasUV, not scene coordinates. The
+# radial alpha reaches zero at.84: all hexagonal boundary edges lie outside
+# that radius, so the geometry itself cannot create a hard polygon rim.
+_DUST_PROFILE_STOPS=(
+    ((0,1),(.36,.97),(.60,.50),(.73,.12),(.84,0)),
+    ((0,1),(.36,1),(.50,.92),(.65,.38),(.77,.07),(.84,0)),
+    ((0,.62),(.22,.56),(.45,.31),(.66,.11),(.84,0)),
+)
+_DUST_PROFILE_SUPPORT=(1.0,1.75,2.05)
+_DUST_TONES=((219,225,237,156),(231,237,245,207),
+             (247,250,255,237),(255,255,255,255))
+
+
+def _particle_profile(p,tone,level,kind):
+    """One native UV shader per tone/opacity/profile batch; no image nodes."""
+    rgb=tuple(v/255 for v in _DUST_TONES[tone][:3])
+    opacity=_DUST_TONES[tone][3]/255*level/32
+    stops=[]
+    for radius,alpha in _DUST_PROFILE_STOPS[kind]:
+        # A low-opacity cooler fringe, independently sized from the core.
+        fringe=smooth((radius-.38)/.46)
+        color=tuple(v*(1-fringe*.10) for v in rgb)
+        stops.append((radius,(*color,opacity*alpha)))
+    return p.grad((0,0,1),stops)
+
+
+def _emit_particle_batch(p,triangles,uv_triangles,gradient):
+    """Attach each irregular grain's local UVs to the native mesh batch."""
+    if p.c.clips:
+        raise RuntimeError('R09c particle UV islands require the actual unclipped rise layer')
+    if len(triangles)!=len(uv_triangles):
+        raise ValueError('Particle geometry/UV triangle counts differ')
+    obj=p._emit(triangles,gradient,p.c.matrix,[], 'chalk_dust')
+    if obj is None or len(obj.data.polygons)!=len(triangles):
+        raise RuntimeError('Particle UV map cannot be assigned after omitted or clipped triangles')
+    layer=obj.data.uv_layers.get('CanvasUV')
+    if layer is None:raise RuntimeError('Native CanvasUV layer is missing')
+    for face,tri,uv in zip(obj.data.polygons,triangles,uv_triangles):
+        area=sum(tri[i][0]*tri[(i+1)%3][1]-tri[(i+1)%3][0]*tri[i][1] for i in range(3))
+        # native_canvas._emit reverses positive y-down winding for +Z.
+        if area>0:uv=tuple(reversed(uv))
+        if len(face.loop_indices)!=3:raise RuntimeError('Particle face is not a triangle')
+        for loop,value in zip(face.loop_indices,uv):layer.data[loop].uv=value
+    obj['particle_profile']='R09c_native_UV_core_fringe'
+    obj['particle_islands']=len(triangles)//6
+    return obj
+
+
+
+# Coarse authored screen-space regions: centre x/y plus two spread scales.
+# They are not a per-pixel trace or a source component/centroid point cloud.
+# Source8077/8083 dark-cloth QA shows unequal patches from left fold to hem
+# and right leg. Existing C radius/profile controls are deliberately separate.
+_DUST_FIELD_8077=((404.5,294.0,5.6,7.0),(430.5,300.8,6.0,7.0),
+                  (449.0,313.7,6.5,4.3),(465.0,299.0,7.0,7.4),
+                  (489.5,301.0,8.5,7.3),(517.0,302.0,7.2,7.0),
+                  (529.0,286.7,4.0,6.5))
+_DUST_FIELD_8083=((405.5,294.0,5.7,7.3),(430.5,301.0,6.3,7.5),
+                  (452.0,313.0,6.7,4.8),(468.0,304.0,8.4,7.4),
+                  (493.5,298.0,8.5,7.3),(518.0,298.0,8.3,7.3),
+                  (531.0,279.8,3.8,8.4))
+# Five strongest faint onset marks observed at8071. Their correspondence to
+# these existing native IDs is an authored assumption, not observed tracking.
+_DUST_ONSET={1:(432.5,307.5),56:(402.5,318.5),61:(434.0,316.5),
+             63:(446.0,325.5),85:(443.0,338.0)}
+# Early column grains become an off-axis cloud, not points on a shaft.
+# The third region crosses the dark face edge; its size/opacity is authored
+# from visual inspection, excluded from automatic skin-free QA measurements.
+_DUST_UPPER_AREAS=((398.5,234.8,6.2,8.0,.46),
+                   (415.0,242.5,8.0,6.4,.39),
+                   (492.5,234.5,7.0,9.5,.34))
+_DUST_UPPER_GROUP=(0,0,2,0,1,2,1,0,2,1,0,2,1,0)
+# Three loose groups span the dark monitor and wall gap. This supplies the
+# source's separated window-side specks; the original x>=434 label targets
+# could not place them there before convergence.
+_DUST_LABEL_AREAS=((422.0,194.5,3.5,3.7,.62),
+                   (440.5,190.5,4.0,5.8,.52),
+                   (463.0,180.0,7.8,8.0,.40))
+_DUST_LABEL_GROUP=(0,1,2,1,0,2,0,1,2,2)
+
+
+def _particle_field(frame,i,ci,start,phase):
+    """Return authored early position/opacity and a bounded C blend weight."""
+    weight=1-smooth((frame-8083)/6)
+    if weight<=0:return 0.0,0.0,1.0,0.0
+    old_x,old_y,old_sx,old_sy=_DUST_CLUSTERS[ci]
+    nx=(start[0]-old_x)/old_sx;ny=(start[1]-old_y)/old_sy
+    t=smooth((frame-8077)/6)
+    a,b=_DUST_FIELD_8077[ci],_DUST_FIELD_8083[ci]
+    cx,cy,sx,sy=(v+(w-v)*t for v,w in zip(a,b))
+    x=cx+nx*sx+.7*math.sin(phase+(frame-8071)*.14)
+    y=cy+ny*sy+.6*math.cos(phase*1.3+(frame-8071)*.11)
+    opacity=1.0
+    if i in _DUST_ONSET:
+        onset_x,onset_y=_DUST_ONSET[i];release=smooth((frame-8071)/6)
+        x=onset_x+(x-onset_x)*release
+        y=onset_y+(y-onset_y)*release
+    cloud=None
+    if 146<=i<160:cloud=_DUST_UPPER_AREAS[_DUST_UPPER_GROUP[i-146]]
+    elif 188<=i<198:cloud=_DUST_LABEL_AREAS[_DUST_LABEL_GROUP[i-188]]
+    if cloud is not None:
+        qx,qy,qw,qh,cloud_alpha=cloud
+        # Vertical and lateral goals come from different cloud areas; there
+        # is no common curve/shaft x coordinate before the chalk formation.
+        gx=qx+nx*qw+.8*math.sin(phase*1.7)
+        gy=qy+ny*qh+.8*math.cos(phase*.7)
+        release=smooth((frame-8077)/6)
+        x+=(gx-x)*release;y+=(gy-y)*release
+        opacity+= (cloud_alpha-opacity)*release
+    return x,y,opacity,weight
+
 def _particles(p,frame):
     if not 8071<=frame<=8097:return
     rng=random.Random(8071)
@@ -164,9 +283,8 @@ def _particles(p,frame):
     arrow_paths=(_flatten(ARROW_L)[0],_flatten(ARROW_R)[0])
     arrow_points=arrow_paths[0]+arrow_paths[1]
     batches={}
-    # The same218 grains and RNG draws as R09. Original-pixel comparison
-    # showed an undersized early footprint, not a shortage of peak white.
-    # Birth/death therefore fade opacity rather than shrinking to pinpoints.
+    # Same218 identities and RNG draws as R09b. Core/fringe support is
+    # assigned by stable identity; there is no global radius/count increase.
     for i in range(218):
         if i<146:
             birth=8070.2+11*rng.random()**.72
@@ -222,27 +340,42 @@ def _particles(p,frame):
             lower=clamp((target[1]-232)/35)
             x+=loose*(1.3+2.9*lower)*math.sin(phase+u*1.7)
             y+=loose*(.7+1.5*lower)*math.cos(phase*1.3)
-        r=radius*(.70+.30*smooth((frame-8071)/12))
-        # Global onset remains8071. Coarse, faint patches are physically
-        # present from birth; sampled opacity supplies the subtle firstframe.
-        visibility=.10+.90*smooth((frame-8071)/5)
-        visibility*=min(1,(end-frame)*1.25)*(.30+.70*smooth((frame-birth)*1.1))
+        if 146<=i<188:
+            # Vertical arrival is not lateral settling. Keep the same rise
+            # and lifetime, but retain an irregular upper cloud at8083.
+            # This extra dispersion is exactly zero from8089; R09b's later
+            # off-axis lower clumps and mature anchors remain unchanged.
+            lateral=1-smooth((frame-8083)/6)
+            rise_presence=smooth((frame-birth)/3)
+            x+=lateral*rise_presence*(7.5*math.sin(phase)+3.0*math.sin(phase*2.1+i))
+            y+=lateral*rise_presence*2.7*math.cos(phase*1.3)
+        field_x,field_y,field_alpha,field_weight=_particle_field(frame,i,ci,start,phase)
+        if field_weight:
+            x+=(field_x-x)*field_weight;y+=(field_y-y)*field_weight
+        kind=0 if i%11<2 else (1 if i%11<8 else 2)
+        r=radius*(.70+.30*smooth((frame-8071)/12))*_DUST_PROFILE_SUPPORT[kind]
+        # Source8071 remains faint; its support must nevertheless survive
+        # pixel integration. Birth/death alter opacity, not the grain radius.
+        visibility=.22+.78*smooth((frame-8071)/5)
+        visibility*=min(1,(end-frame)*1.25)*(.55+.45*smooth((frame-birth)*1.1))
+        visibility*=1+(field_alpha-1)*field_weight
         level=max(0,min(32,round(visibility*32)))
         if not level:continue
-        contour=[]
+        contour=[];uv=[]
         for j in range(6):
             theta=phase+j*math.pi/3
             contour.append(_world(frame,x+math.cos(theta)*r*shape[j],
                                   y+math.sin(theta)*r*shape[j]*stretch))
+            uv.append((math.cos(theta),math.sin(theta)))
         centre=_world(frame,x,y)
-        batches.setdefault((tone,level),[]).extend([(centre,contour[j],contour[(j+1)%6]) for j in range(6)])
+        tri,tex=batches.setdefault((tone,level,kind),([],[]))
+        tri.extend((centre,contour[j],contour[(j+1)%6]) for j in range(6))
+        tex.extend(((0,0),uv[j],uv[(j+1)%6]) for j in range(6))
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
-    colors=('dbe1ed9c','e7edf5cf','f7faffed','ffffffff')
-    for (tone,level),tri in sorted(batches.items()):
-        base=colors[tone];alpha=round(int(base[6:],16)*level/32)
-        col=base[:6]+f'{alpha:02x}'
-        p._emit([tuple(transform(v) for v in t) for t in tri],col,p.c.matrix,p.c.clips,'chalk_dust')
+    for (tone,level,kind),(tri,uv) in sorted(batches.items()):
+        gradient=_particle_profile(p,tone,level,kind)
+        _emit_particle_batch(p,[tuple(transform(v) for v in t) for t in tri],uv,gradient)
 
 
 def _windows(frame,seeds,complete=8092):

@@ -604,6 +604,7 @@ def draw_room(p):
     _poly(p,[(358,295),(416,295),(416,302),(357,302)],'9a7140','242538',1.5)
     _poly(p,[(354,303),(416,302),(416,310),(354,310)],'735137','242538',1.5)
     p.line([358,295,(416,295)],'b091636e',1.1)
+    floor_first=p._draw_count if hasattr(p,'_draw_count') else 0
     floor_poly=[(-400,330),(536,306),(1360,319),(1360,900),(-400,900)]
     floor_fill=p.grad((0,320,0,550),[
         ((y-320)/230,_encode_linear_rgb(rgb))
@@ -649,29 +650,21 @@ def draw_room(p):
             (406,363,369,359,360,350),'Z'],
            basin_fill,None,0)
     _material_wear(p,basin_fill,.20,.7,.3)
-    p.path([365,350,(373,344,391,342,405,342)],None,'d4c3c356',1.15)
-    p.path([367,352,(384,359,416,360,443,359),
-            (480,361,515,358,531,353)],None,'3f3c518c',1.1)
-    p.path([482,341,(505,341,525,346,531,349)],None,'c7b8bf43',.85)
     # Small basin irregularities; the front lip partly hides the loaded feet.
     p.el(413,351,14,2.2,'13162967',None)
     p.el(490,351,17,2.2,'14182b67',None)
-    rimchips=[]
+    # Preserve the RNG position of later unrelated floor details. The former
+    # isolated rim-chip stroke is replaced by the continuous field below.
     for _ in range(42):
-        a=r.random()*2*pi
-        x=449+88*cos(a);y=350+11*sin(a)
-        rimchips.append([(x,y),(x+r.uniform(-3,3),y+r.uniform(-2,2)),
-                         (x+r.uniform(1,5),y+r.uniform(-1.5,1.5))])
-    _batch_lines(p,rimchips,'b8a9b32b',.6)
+        r.random();r.uniform(-3,3);r.uniform(-2,2)
+        r.uniform(1,5);r.uniform(-1.5,1.5)
     # Observed cracks branch asymmetrically out of the contact patch.
-    _batch_lines(p,[[(443,355),(437,360),(444,364),(433,371),(427,380),(425,385)],
-                    [(438,356),(406,359),(381,366),(339,377),(292,388),
+    _batch_lines(p,[[(438,356),(406,359),(381,366),(339,377),(292,388),
                      (228,398),(196,414),(113,435)],
                     [(497,354),(526,360),(550,369),(588,375),(659,383)],
-                    [(406,350),(389,349),(373,353),(358,353)],
+                    [(406,350),(391,349.5),(380,351.5)],
                     [(425,349),(422,345),(411,342)],
                     [(485,347),(496,344),(512,346)]], '101c35bf',1.15)
-    p.line([443,355,(437,360),(444,364),(433,371),(427,380),(425,385)],'111b31b8',1.65)
     scuffs=[]
     for _ in range(96):
         a=r.random()*2*pi;u=r.random()**.5
@@ -707,6 +700,322 @@ def draw_room(p):
     p.c.restore()
     p.box(-400,-400,1760,1300,p.grad((486,269,657),
           [(0,'07091d00'),(.42,'07091d00'),(.73,'070b232c'),(1,'0409208c')]))
+    # Source8098 medians at center-front y349..364 require a broad local
+    # shadow, beyond the thin foreground lip. It belongs behind the actor.
+    _basin_floor_shadow(p,floor_first)
+    _basin_rim(p,foreground=False)
+
+
+def _basin_floor_shadow(p,first_order):
+    """Apply the measured local falloff to floor pigment, without alpha fog.
+
+    D's transparent dark ellipse approximated values but introduced visible
+    Monte Carlo grain over a broad area. This acts on existing native floor
+    emission colors, leaves their opacity unchanged, and adds no geometry.
+    """
+    if not hasattr(p,'_materials'):return
+    import bpy
+    from native_canvas import _inverse, _affine_point
+    group=bpy.data.node_groups.get('GravityBasinFloorShadowR08E')
+    if group is None:
+        group=bpy.data.node_groups.new('GravityBasinFloorShadowR08E','ShaderNodeTree')
+        group.interface.new_socket(name='Factor',in_out='OUTPUT',socket_type='NodeSocketColor')
+        nodes=group.nodes;links=group.links;output=nodes.new('NodeGroupOutput')
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='BasinFloorDesignUV'
+        center=nodes.new('ShaderNodeVectorMath');center.operation='SUBTRACT'
+        center.inputs[1].default_value=(449,365,0);links.new(uv.outputs['UV'],center.inputs[0])
+        norm=nodes.new('ShaderNodeVectorMath');norm.operation='MULTIPLY'
+        norm.inputs[1].default_value=(1/85.,1/22.,0);links.new(center.outputs[0],norm.inputs[0])
+        length=nodes.new('ShaderNodeVectorMath');length.operation='LENGTH';links.new(norm.outputs[0],length.inputs[0])
+        profile=nodes.new('ShaderNodeValToRGB');profile.color_ramp.interpolation='EASE'
+        for i,(pos,brightness) in enumerate([(0,.25),(.40,.25),(.58,.33),(.73,.60),(.85,.93),(1,1)]):
+            el=profile.color_ramp.elements[i] if i<2 else profile.color_ramp.elements.new(pos)
+            el.position=pos;el.color=(brightness,brightness,brightness,1)
+        links.new(length.outputs['Value'],profile.inputs[0]);links.new(profile.outputs['Color'],output.inputs['Factor'])
+    copies={};inverse_canvas=_inverse(p.c.matrix)
+    for obj in list(p.collection.all_objects):
+        if obj.type!='MESH' or obj.get('canvas_order',0)<=first_order:continue
+        layer=obj.data.uv_layers.new(name='BasinFloorDesignUV')
+        for loop in obj.data.loops:
+            vertex=obj.data.vertices[loop.vertex_index].co
+            layer.data[loop.index].uv=_affine_point(inverse_canvas,(vertex.x,-vertex.y))
+        old=obj.data.materials[0]
+        if old.name not in copies:
+            new=old.copy();new.name=old.name+'_basin_shadow'
+            nodes=new.node_tree.nodes;links=new.node_tree.links
+            emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+            correction=nodes.new('ShaderNodeGroup');correction.node_tree=group
+            multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
+            if emission.inputs['Color'].is_linked:
+                link=emission.inputs['Color'].links[0];source=link.from_socket;links.remove(link)
+                links.new(source,multiply.inputs[1])
+            else:multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+            links.new(correction.outputs['Factor'],multiply.inputs[2]);links.new(multiply.outputs[0],emission.inputs['Color'])
+            new['native_basin_floor_shadow']=True;copies[old.name]=new
+        obj.data.materials[0]=copies[old.name]
+
+
+# Paired source-visible inner edge / outer toe anchors. These are authored
+# world/design coordinates, not a texture, image mask or inferred hidden mesh.
+_BANK_INNER=((375,348.2),(377,347.2),(386,344.7),(400,342.1),
+ (422,342.2),(449,342.2),(477,342.7),(503,343.7),(511.5,346.4),
+ (516,348.1),(513.5,349.6),(503,349.4),(483,348.6),(450,348.1),
+ (418,348.2),(395,349.3),(382,348.5))
+_BANK_OUTER=((360.5,348.5),(366,343.3),(378,339.1),(397,337.3),
+ (421,336.5),(449,336.3),(478,336.6),(505,338.2),(522.5,342.6),
+ (525,349.3),(520.5,352.9),(507,354.5),(486,355.3),(450,355.8),
+ (415,355.9),(390,354.0),(373,352.8))
+
+
+# A distinct irregular crest/inner-cut boundary: source-local observed relief,
+# not a Gaussian lift of the same smoothed two-row annulus.
+_BANK_CREST=((0,366.5,348),(.33,367.3,346.8),(.62,369.5,347.2),
+ (.85,371,344.8),(1,372,345.4),(1.2,371.7,343.5),(1.5,376,343.3),
+ (1.75,375.6,341.8),(2,381.5,342.2),(2.2,384,340.5),(2.55,387.5,341),
+ (3,397,339.7),(4,422,338.8),(5,449,338),(6,478,338.7),(7,505,339.6),
+ (7.3,512,341.5),(7.6,515,343.0),(7.9,518,342.7),(8,519,344.0),
+ (8.2,518.4,345.3),(8.5,521,346.5),(8.7,520.5,347.2),(9,520.5,349.1),
+ (9.2,519.5,350.0),(9.5,517.5,350.8),(10,516,351.5),
+ (11,505,351.9),(12,486,351),(13,450,350.2),(14,415,350.9),
+ (15,390,352),(15.3,385,350.6),(15.7,380.5,351),(16,373.8,350.4),
+ (16.2,373.1,348.9),(16.5,369.5,349.1),(16.8,368.5,348.4),(17,366.5,348))
+
+
+def _bank_crest_point(u):
+    for a,b in zip(_BANK_CREST,_BANK_CREST[1:]):
+        if u<=b[0]:
+            t=(u-a[0])/(b[0]-a[0])
+            return tuple(x+(y-x)*t for x,y in zip(a[1:],b[1:]))
+    return _BANK_CREST[-1][1:]
+
+
+def _bank_point(anchors,u):
+    i=int(u);t=u-i;n=len(anchors)
+    q=[anchors[(i+j)%n] for j in (-1,0,1,2)]
+    return tuple(.5*((2*q[1][k])+(-q[0][k]+q[2][k])*t+
+        (2*q[0][k]-5*q[1][k]+4*q[2][k]-q[3][k])*t*t+
+        (-q[0][k]+3*q[1][k]-3*q[2][k]+q[3][k])*t*t*t)
+        for k in (0,1))
+
+
+def _bank_profile(v,stops):
+    if v<=stops[0][0]:return stops[0][1]
+    for (a,ca),(b,cb) in zip(stops,stops[1:]):
+        if v<=b:
+            t=(v-a)/(b-a)
+            return tuple(x+(y-x)*t for x,y in zip(ca,cb))
+    return stops[-1][1]
+
+
+def _basin_side_planes(p, foreground):
+    """Source8098 side cut/facet silhouettes, attached to the existing bank.
+
+    Coordinates are hand-authored observed design-space edges. Their anatomical
+    or physical origin is not assumed. No image/reference pixel arrays loaded.
+    The small rear planes precede the actor; front planes meet the same crest.
+    """
+    if not foreground:
+        # Left cut: dark upper slab, lighter broken crest and interior facet.
+        p.path([372.4,345.1,(375.9,343.3),(380.0,343.4),(384.1,342.7),
+                (388.4,342.5),(391.5,343.2),(395.0,344.3),(391.2,345.7),
+                (384.0,346.4),(380.6,348.0),(376.4,348.4),(373.4,347.0),'Z'],
+               p.grad((380,342,380,348.5),['827b8c','6e6576','686170']),None,0)
+        p.path([371.8,344.9,(375.1,343.3),(379.4,343.0),(383.8,343.2),
+                (388.0,342.0),(391.0,342.3),(394.6,344.0),(392.9,344.1),
+                (388.1,343.1),(384.4,344.0),(379.3,343.9),(375.1,344.6),
+                (373.2,346.1),'Z'],
+               p.grad((379,342,379,346),['aaa4b0','8f8e9f']),None,0)
+        p.path([378.8,347.5,(382.0,346.8),(389.6,346.4),(395.8,346.8),
+                (399.0,349.0),(391.1,350.5),(387.3,350.2),(383.0,348.6),'Z'],
+               p.grad((385,346.4,385,350.5),['85818f','898a99','777585']),None,0)
+        p.path([374.0,345.9,(377.0,345.1),(379.0,345.5),(376.9,347.4),
+                (375.2,348.3),(373.3,347.1),'Z'],
+               p.grad((374,345.5,377,348.3),['777180','605968']),None,0)
+        # Right crest has a small bright folded plane and a dark inner cut.
+        p.path([512.9,343.8,(516.2,342.4),(519.1,342.9),(521.9,344.2),
+                (522.0,345.0),(518.7,344.0),(516.7,343.8),(513.8,345.3),'Z'],
+               p.grad((516,342.5,519,345),['aaa0ab','948794']),None,0)
+        p.path([514.2,345.0,(518.8,344.4),(521.9,345.8),(522.0,348.0),
+                (518.5,350.4),(513.2,351.0),(514.5,348.7),'Z'],
+               p.grad((515.5,344.5,520,350.4),['807180','635460','80717e']),None,0)
+    else:
+        # Sloping front-facing strips share the rear cuts, without free fins.
+        p.path([371.7,347.8,(374.1,348.4),(377.4,350.1),(381.2,350.9),
+                (386.9,351.8),(391.7,351.7),(392.2,353.5),(386.5,353.1),
+                (380.1,352.8),(375.2,351.3),(372.0,349.6),'Z'],
+               p.grad((376,348,376,353.5),['797281','585263']),None,0)
+        # Two observed interrupted facets; no continuous C/Z highlight.
+        p.path([377.8,348.9,(380.0,349.5),(381.2,350.6),(380.3,350.9),
+                (378.6,350.0),'Z'],
+               p.grad((378,349,381,351),['8b8795','7d798b']),None,0)
+        p.path([384.2,351.0,(386.5,351.5),(389.0,351.6),(389.4,352.4),
+                (387.4,352.2),(385.0,351.8),'Z'],'777383',None,0)
+        p.path([511.0,350.4,(514.7,349.9),(518.7,348.9),(521.1,347.8),
+                (520.1,350.4),(517.3,351.5),(513.1,352.0),(509.5,352.4),'Z'],
+               p.grad((514,349,515,352.3),['817380','655a6b']),None,0)
+        p.path([513.2,351.2,(517.1,350.5),(520.6,349.4),(522.5,350.0),
+                (518.5,351.3),(514.1,352.1),(510.8,352.2),'Z'],
+               p.grad((513,350,519,352),['958995','777080']),None,0)
+
+
+# Low-order source-measured front-face pigment controls. This is a sparse
+# material profile, not an image texture. Vertex colors use their actual world
+# position; interpolated triangulation metadata distorted the prior v-slope.
+_FRONT_PIGMENT_PROFILES = ((430, ((346, (129, 128, 137)), (348, (110, 109, 118)), (349, (98, 96, 108)), (350, (76, 74, 86)), (352, (69, 67, 79)), (354, (70, 70, 83)), (355, (66, 66, 79)), (356, (45, 43, 57)))), (450, ((346, (136, 133, 143)), (348, (112, 109, 119)), (349, (102, 99, 109)), (350, (81, 78, 88)), (352, (75, 72, 82)), (354, (63, 59, 72)), (355, (60, 56, 69)), (356, (59, 55, 68)))), (470, ((346, (139, 135, 148)), (348, (126, 122, 135)), (349, (110, 106, 119)), (350, (95, 91, 104)), (352, (73, 71, 83)), (354, (73, 69, 84)), (355, (68, 64, 79)), (356, (62, 58, 75)))))
+
+
+def _bank_front_pigment(x,y):
+    def row(values):
+        if y<=values[0][0]:return values[0][1]
+        for (ya,a),(yb,b) in zip(values,values[1:]):
+            if y<=yb:
+                t=(y-ya)/(yb-ya)
+                return tuple(c+(d-c)*t for c,d in zip(a,b))
+        return values[-1][1]
+    values=[(xx,row(r)) for xx,r in _FRONT_PIGMENT_PROFILES]
+    if x<=values[0][0]:return values[0][1]
+    for (xa,a),(xb,b) in zip(values,values[1:]):
+        if x<=xb:
+            t=(x-xa)/(xb-xa)
+            return tuple(c+(d-c)*t for c,d in zip(a,b))
+    return values[-1][1]
+
+
+def _basin_rim(p, foreground=False):
+    """Connected opaque bank with an observed crest-to-toe cross section.
+
+    The geometry splits at the left/right bank turns: the back is behind
+    the actor and the front is in front. There is no horizontal alpha mask.
+    Existing separate local sole-contact shapes are preserved by the caller.
+    E's broad opaque-floor color shadow remains unchanged beneath this bank.
+    """
+    import bpy,math
+    from native_canvas import _affine_point,_area,_lc
+    if p.c.clips:raise ValueError('Bank surface uses its own closed boundaries')
+    side=((0,(118,112,125)),(.25,(126,119,131)),(.40,(144,140,151)),
+          (.45,(151,148,158)),(.55,(143,141,153)),(.75,(136,135,147)),(1,(129,130,144)))
+    back=((0,(126,119,131)),(.25,(138,128,141)),(.40,(149,140,152)),
+          (.45,(157,148,159)),(.60,(151,145,157)),(1,(141,139,153)))
+    front=((0,(113,109,120)),(.25,(107,103,116)),(.40,(103,99,113)),
+           (.45,(98,93,107)),(.60,(84,79,92)),(.75,(73,68,83)),(1,(62,59,75)))
+    n=len(_BANK_INNER);start,end=(9,n) if foreground else (0,9)
+    # The broad side crowns are chipped in attached2--6design-pixel groups.
+    # The front remains a shallow continuous face, not a necklace of fins.
+    transverse=(0,.06,.12,.20,.30,.45,.60,.75,.90,1.)
+    def vertex(u,v):
+        inner=_bank_point(_BANK_INNER,u);outer=_bank_point(_BANK_OUTER,u)
+        frontward=u>=9
+        amount=math.sin(math.pi*((u-9)/(n-9) if frontward else u/9))
+        amount=max(0.,amount)**.65
+        if frontward:
+            t=(u-9)/(n-9)
+            ease=lambda x:max(0.,min(1.,x))**2*(3-2*max(0.,min(1.,x)))
+            amount=ease(t/.32)*ease((1-t)/.18)
+        crest=_bank_crest_point(u)
+        a,b,t=(inner,crest,v/.45) if v<=.45 else (crest,outer,(v-.45)/.55)
+        x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t
+        base=_bank_profile(v,side)
+        target=_bank_profile(v,front if frontward else back)
+        pigment=[a+(b-a)*amount for a,b in zip(base,target)]
+        patch=1+.018*math.sin(u*5.7+.4)+.010*math.sin(u*17.3+v*2)
+        # Attached paint planes follow the actual crest segments. Their
+        # contrast is concentrated on the inner cut, not spread as pink fog.
+        side_gain=(1-amount) if frontward else 1.
+        patch+=side_gain*(.05*math.sin(u*13.1)+.025*math.sin(u*28.3))*math.sin(math.pi*v)
+        if x>523 and y<352:
+            amount_right=min(1.,(x-523)/8.)
+            floor_side=(117,115,128)
+            pigment=[a+(b-a)*amount_right*.85 for a,b in zip(pigment,floor_side)]
+        color=tuple(max(0.,min(1.,c*patch/255.)) for c in pigment)
+        return (x,y),_lc(color)
+    # Each connected face is triangulated as its actual simple polygon.
+    # Pairing equally numbered samples created folded quads at jagged crests.
+    # Boundary triangulation preserves the observed independent row shapes.
+    from native_canvas import _triangles,_cross
+    triangles=[];colors=[]
+    us=sorted(set([start+(end-start)*j/((end-start)*10) for j in range((end-start)*10+1)]+
+                  [r[0] for r in _BANK_CREST if start<=r[0]<=end]))
+    def boundary(u,v):
+        inner=_bank_point(_BANK_INNER,u);outer=_bank_point(_BANK_OUTER,u);crest=_bank_crest_point(u)
+        if v==0:return inner
+        if v==.45:return crest
+        return outer
+    for va,vb in ((0.,.45),(.45,1.)):
+        top=[(*boundary(u,va),u,va) for u in us]
+        bottom=[(*boundary(u,vb),u,vb) for u in reversed(us)]
+        points=top+bottom;poly=[q[:2] for q in points]
+        # Refuse intersecting face outlines instead of silently resolving a
+        # source contour error via winding fill.
+        for i,(a,b) in enumerate(zip(poly,poly[1:]+poly[:1])):
+            for j in range(i+2,len(poly)):
+                if i==0 and j==len(poly)-1:continue
+                c,d=poly[j],poly[(j+1)%len(poly)]
+                if _cross(a,b,c)*_cross(a,b,d)<-1.e-8 and _cross(c,d,a)*_cross(c,d,b)<-1.e-8:
+                    raise ValueError(f'BankH face boundary crossing front={foreground} row={va}:{vb} edges={i},{j}')
+        def meta(v):
+            match=min(points,key=lambda q:(q[0]-v[0])**2+(q[1]-v[1])**2)
+            if math.hypot(match[0]-v[0],match[1]-v[1])>.001:raise ValueError('Unexpected interior tessellation vertex')
+            return (v[0],v[1],match[2],match[3])
+        pending=[tuple(meta(v) for v in tri) for tri in _triangles(poly)]
+        while pending:
+            tri=pending.pop();dist=[math.dist(tri[i][:2],tri[(i+1)%3][:2]) for i in range(3)];k=max(range(3),key=dist.__getitem__)
+            if dist[k]>2.5:
+                a,b,c=tri[k],tri[(k+1)%3],tri[(k+2)%3];m=tuple((x+y)*.5 for x,y in zip(a,b));pending.extend([(a,m,c),(m,b,c)]);continue
+            world=tuple(_affine_point(p.c.matrix,v[:2]) for v in tri)
+            if abs(_area(list(world)))<1.e-8:continue
+            col=[]
+            for v in tri:
+                base_color=vertex(v[2],v[3])[1]
+                if foreground:
+                    ease=lambda z:max(0.,min(1.,z))**2*(3-2*max(0.,min(1.,z)))
+                    blend=ease((v[0]-395)/30)*ease((514-v[0])/29)
+                    measured=_bank_front_pigment(v[0],v[1])
+                    target=_lc(tuple(min(1.,channel*1.01/255) for channel in measured))
+                    base_color=tuple(c+(d-c)*blend for c,d in zip(base_color,target))
+                col.append(base_color)
+            col=tuple(col)
+            triangles.append(world);colors.extend(tuple(reversed(col)) if _area(list(world))>0 else col)
+    obj=p._emit(triangles,'ffffff',p.c.matrix,[],
+                'basin_front_connected' if foreground else 'basin_rear_connected')
+    assert obj and len(obj.data.vertices)==len(colors)
+    attr=obj.data.color_attributes.new(name='BasinPigment',type='FLOAT_COLOR',domain='CORNER')
+    for loop in obj.data.loops:attr.data[loop.index].color=colors[loop.vertex_index]
+    mat=obj.data.materials[0].copy();mat.name='BasinOpaqueFront' if foreground else 'BasinOpaqueRear'
+    obj.data.materials[0]=mat;nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    pigment=nodes.new('ShaderNodeVertexColor');pigment.layer_name='BasinPigment'
+    uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    scale=nodes.new('ShaderNodeVectorMath');scale.operation='MULTIPLY'
+    scale.inputs[1].default_value=(.27,.50,0);links.new(uv.outputs['UV'],scale.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='2D'
+    noise.inputs['Scale'].default_value=1;noise.inputs['Detail'].default_value=1.2
+    noise.inputs['Roughness'].default_value=.52;links.new(scale.outputs[0],noise.inputs['Vector'])
+    range_node=nodes.new('ShaderNodeMapRange')
+    range_node.inputs['From Min'].default_value=0;range_node.inputs['From Max'].default_value=1
+    range_node.inputs['To Min'].default_value=.92;range_node.inputs['To Max'].default_value=1.06
+    links.new(noise.outputs['Fac'],range_node.inputs['Value'])
+    mult=nodes.new('ShaderNodeMixRGB');mult.blend_type='MULTIPLY';mult.inputs[0].default_value=1
+    links.new(pigment.outputs['Color'],mult.inputs[1]);links.new(range_node.outputs[0],mult.inputs[2])
+    em=next(node for node in nodes if node.bl_idname=='ShaderNodeEmission')
+    links.new(mult.outputs[0],em.inputs['Color'])
+    mix=next(node for node in nodes if node.bl_idname=='ShaderNodeMixShader')
+    for link in list(mix.inputs[0].links):links.remove(link)
+    mix.inputs[0].default_value=1.
+    obj['source']='authored_connected_bank_opaque_vertex_pigment_no_images'
+    obj['native_basin_revision']='M';mat['native_basin_opaque']=True
+    _basin_side_planes(p,foreground)
+    if foreground:
+        # Observed curved, wider main fissure. It crosses the front lip once;
+        # no unsupported diagonal spur above it and no duplicate floor line.
+        crack=[443.0,353.6,(444.4,354.0,446.7,355.2,446.0,356.3),
+               (446.1,358.1,439.7,360.0,437.3,361.7),
+               (438.2,363.1,443.7,363.7,444.3,365.2),
+               (445.0,367.8,442.6,369.4,431.3,372.1),
+               (431.4,376.7,427.8,380.8,425.2,384.8)]
+        p.path(crack,None,p.grad((0,353.6,0,384.8),
+               [(0,'3c344819'),(.25,'20253c35'),(.82,'14213d3b'),(1,'1e2c5010')]),4.8)
+        p.path(crack,None,p.grad((0,353.6,0,384.8),
+               [(0,'312a3aff'),(.18,'2f2b3cff'),(.38,'191a2cff'),
+                (.70,'1b2140ff'),(.94,'162243f8'),(1,'1e2c51b0')]),2.7)
 
 
 def draw_contact_foreground(p):

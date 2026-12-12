@@ -1,0 +1,96 @@
+{
+  "snapshot": "outputs/source-snapshots/wide-r10-integrated",
+  "source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+  "files": {
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+    "room_native.py": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+    "contact_native.py": "9deacd007bf6286be8f6aec4f6442520ee6c3139d73bada945302fd88997b5d5",
+    "character_native.py": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+    "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+    "rise_fx.py": "648f776e0eda579d1e3abbf156ba36ee602c8fb87a23964bb4f76e5a515ebd58",
+    "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+    "native_room_cache.py": "b3223dd3e1a6946ee748378ab461206a1c0562e4984f81a73b2856728eb7a091"
+  },
+  "scope": [
+    8058,
+    8117
+  ],
+  "native_cache_scope": [
+    8058,
+    8117
+  ],
+  "status": "THREE_ACTUAL_KEYS_REVIEWED_READY_FOR_SAME_SCENE_MOTION_GATE_NOT_FINAL",
+  "external_reference_inputs": [],
+  "approved_final_scenes": 0,
+  "actual_frames": [
+    {
+      "frame": 8058,
+      "png_sha256": "7f70648ee2eecc0470f7cc3d8be16035a5ae168d5d2c2cff97e38af1a888ccbc",
+      "build_seconds": 8.09509983299722,
+      "render_seconds": 4.135596253003314,
+      "mesh_objects": 104,
+      "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+      "native_cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+      "external_reference_images": 0
+    },
+    {
+      "frame": 8098,
+      "png_sha256": "4a7f44bfed6694d263ba1b9dcba3e665572ae3df483866844eeb7dabb1ef5af6",
+      "build_seconds": 7.814160393998463,
+      "render_seconds": 4.082797270999436,
+      "mesh_objects": 154,
+      "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+      "native_cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+      "external_reference_images": 0
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "9afc6b77b4d0f5afe885eb620946fa498b81a61d95036680ec709d2787d7e515",
+      "build_seconds": 7.990518243001134,
+      "render_seconds": 4.0818054880001,
+      "mesh_objects": 148,
+      "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+      "native_cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+      "external_reference_images": 0
+    }
+  ],
+  "comparison": {
+    "method": "tools/compare.py; native1920 images; exact zero-based frame; no retiming or rescale",
+    "output": "outputs/compare-r10-integrated",
+    "inspected": [
+      "full8058",
+      "full8098",
+      "full8117",
+      "CONTACT8058",
+      "CONTACT8117",
+      "BODY8117",
+      "CACHE_M_MAX_DIFFERENCE"
+    ],
+    "temporal_shift_frames": 0
+  },
+  "observations": [
+    "Combined HandD, FXR09d, roomM and contactC render without a new missing layer, opaque cache border or shifted room plane at the checked endpoints.",
+    "Contact-bank and crack contours remain below the feet at both endpoint camera states; no new floating-foot gap is observed.",
+    "The old flat bank/front pigment cliff is reduced; tiny chips and clean fissure differ from the source.",
+    "Hand/body silhouette, sleeve folds and several chalk/text placements still differ; the room wear and prop details remain visibly cleaner or differently placed than source.",
+    "Three stills do not verify intermediate hand return, particle redistribution8077-8089, body impacts or camera motion."
+  ],
+  "remaining_gates": [
+    "Full60 exact-frame cloud motion including source8077-8089 particle blend and body8099/8108 impacts.",
+    "Open graphics details remain defects; no scene final PASS or dependent scene expansion."
+  ],
+  "profile_budget": {
+    "observed_build_plus_render_seconds": [
+      12.231,
+      11.897,
+      12.072
+    ],
+    "manifest_seconds_per_frame": 16,
+    "startup_seconds": 180,
+    "batch_seconds": 1500,
+    "chunk_timeout_seconds": 1800,
+    "runners": 1,
+    "reason": "Worst observed12.231s with runtime headroom; whole60 maintains one cache producer and avoids duplicate room bakes."
+  }
+}

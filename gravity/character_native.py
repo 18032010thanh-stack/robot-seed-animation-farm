@@ -4,11 +4,136 @@ The first shot is source frames 8058–8117. Coordinates are observed in the
 960-wide reference view. Closed silhouettes are authored per visible limb;
 there is no generic tube around a sharply bent skeleton and no image input.
 """
-from math import sin, cos, pi
+from math import sin, cos, pi, hypot
 from tools2 import tx, ease, at
 from head_native import draw_head
+from native_canvas import _triangles, _area
 
 INK='090817'
+
+
+# Frozen local reuse of the R06c unsigned-distance guarded field.
+# The exact helper AST is recorded in the proposal review; no hidden
+# import of the separately versioned insert module enters this wide scene.
+def _math_node(nodes,links,operation,a,b=None):
+    node=nodes.new('ShaderNodeMath');node.operation=operation
+    for value,socket in ((a,node.inputs[0]),(b,node.inputs[1])):
+        if value is None:continue
+        if isinstance(value,(int,float)):socket.default_value=value
+        else:links.new(value,socket)
+    return node.outputs[0]
+
+
+def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
+                        start_gain=True):
+    """An authored distance field on one filled native mesh, never a strip.
+
+    The surface is triangulated once and subdivided for a scalar UV field.
+    Closest distance to the observed contour is evaluated at native vertices;
+    Blender interpolates it through one material. An independent unsigned
+    distance rejects false zero crossings beyond an open ridge endpoint.
+    No offset rows can fold or stack alpha. There is no image or texture.
+    """
+    if p.c.clips:raise ValueError('Surface field expects its explicit closed boundary')
+    c=p.c
+    def points(path):
+        c.new_path();c.move_to(*path[:2])
+        for item in path[2:]:
+            if item=='Z':c.close_path()
+            elif len(item)==6:c.curve_to(*item)
+            else:c.line_to(*item)
+        result=c._paths[0]['points'][:];c.new_path();return result
+    boundary=points(base);ridge=points(q)
+    pending=list(_triangles(boundary));triangles=[]
+    while pending:
+        a,b,d=pending.pop()
+        lengths=((a[0]-b[0])**2+(a[1]-b[1])**2,
+                 (b[0]-d[0])**2+(b[1]-d[1])**2,
+                 (d[0]-a[0])**2+(d[1]-a[1])**2)
+        k=max(range(3),key=lengths.__getitem__)
+        if lengths[k]<=3.5**2:triangles.append((a,b,d));continue
+        u,v,w=((a,b,d),(b,d,a),(d,a,b))[k]
+        mid=((u[0]+v[0])*.5,(u[1]+v[1])*.5)
+        pending.extend([(u,mid,w),(mid,v,w)])
+    segments=[];distance=0.
+    for a,b in zip(ridge,ridge[1:]):
+        dx,dy=b[0]-a[0],b[1]-a[1];length=hypot(dx,dy)
+        if length<1.e-8:continue
+        segments.append((a,dx,dy,length,length*length,distance));distance+=length
+    cache={}
+    def uv(point):
+        key=(round(point[0],8),round(point[1],8))
+        if key in cache:return cache[key]
+        best=float('inf');signed=0.;along=0.
+        for a,dx,dy,length,square,start in segments:
+            t=max(0.,min(1.,((point[0]-a[0])*dx+(point[1]-a[1])*dy)/square))
+            vx,vy=point[0]-a[0]-t*dx,point[1]-a[1]-t*dy
+            d2=vx*vx+vy*vy
+            if d2<best:
+                best=d2;sign=1. if vx*dy-vy*dx>=0 else -1.
+                signed=sign*d2**.5;along=(start+t*length)/max(distance,1.)
+        across=(signed/width+.35)/1.35 if surface_profile else (signed/width+1.)*.5
+        cache[key]=(along,across,best**.5/width);return cache[key]
+    stops=([(0,0),(.08,80),(.25926,242),(.40,190),(.55,95),
+            (.72,25),(.88,3),(1,0)] if surface_profile else
+           [(0,0),(.12,8),(.24,40),(.36,125),(.5,242),
+            (.64,125),(.76,40),(.88,8),(1,0)])
+    fill=p.grad((0,0,0,1),[(x,color+f'{round(a*strength):02x}') for x,a in stops])
+    # Unsigned distance is continuous across an endpoint tangent. Signed
+    # distance alone changes from +far to -far there, and interpolation can
+    # falsely cross the bright zero ridge. Reject remote triangles regardless
+    # of that sign; the one-edge margin preserves real support intersections.
+    margin=3.5/(width*(1.35 if surface_profile else 2.))
+    visible=[]
+    for tri in triangles:
+        fields=[uv(v) for v in tri]
+        if min(v[2] for v in fields)>1.+3.5/width:continue
+        values=[v[1] for v in fields]
+        if min(values)>1+margin or max(values)<-margin:continue
+        visible.append(tri)
+    triangles=visible
+    uv_order=[]
+    for tri in triangles:
+        if abs(_area(list(tri)))<1.e-8:continue
+        ordered=tuple(reversed(tri)) if _area(list(tri))>0 else tri
+        uv_order.extend(uv(v) for v in ordered)
+    obj=p._emit(triangles,fill,(1,0,0,1,0,0),[],'insert_surface_reflection')
+    if obj:
+        layer=obj.data.uv_layers['CanvasUV']
+        support=obj.data.uv_layers.new(name='FieldUnsignedDistance')
+        for loop in obj.data.loops:
+            along,across,unsigned=uv_order[loop.vertex_index]
+            layer.data[loop.index].uv=(along,across)
+            support.data[loop.index].uv=(unsigned,0.)
+        # Do not mutate Canvas's cached base material: each surface gets its
+        # own support mask and its optional existing along/start gain.
+        mat=obj.data.materials[0].copy();mat.name+='BoundedSurfaceField';obj.data.materials[0]=mat
+        nodes=mat.node_tree.nodes;links=mat.node_tree.links
+        surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+        previous=surface.inputs[0].links[0].from_socket
+        support_uv=nodes.new('ShaderNodeUVMap');support_uv.uv_map='FieldUnsignedDistance'
+        split=nodes.new('ShaderNodeSeparateXYZ');links.new(support_uv.outputs['UV'],split.inputs[0])
+        gate=nodes.new('ShaderNodeMapRange');gate.clamp=True;gate.interpolation_type='SMOOTHERSTEP'
+        gate.inputs['From Min'].default_value=.85;gate.inputs['From Max'].default_value=1.
+        gate.inputs['To Min'].default_value=1.;gate.inputs['To Max'].default_value=0.
+        links.new(split.outputs['X'],gate.inputs['Value'])
+        alpha=_math_node(nodes,links,'MULTIPLY',previous,gate.outputs['Result'])
+        links.new(alpha,surface.inputs[0])
+        if start_gain:
+            uv_node=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap' and n.uv_map=='CanvasUV')
+            separate=nodes.new('ShaderNodeSeparateXYZ');links.new(uv_node.outputs['UV'],separate.inputs[0])
+            ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='LINEAR'
+            for i,(position,gain) in enumerate(((0,0),(.035,.75),(.1,1.),(1,1.))):
+                e=ramp.color_ramp.elements[i] if i<2 else ramp.color_ramp.elements.new(position)
+                e.position=position;e.color=(1,1,1,gain)
+            links.new(separate.outputs['X'],ramp.inputs[0])
+            surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+            previous=surface.inputs[0].links[0].from_socket
+            alpha=_math_node(nodes,links,'MULTIPLY',previous,ramp.outputs['Alpha'])
+            links.new(alpha,surface.inputs[0])
+        obj['source']='authored_surface_scalar_distance_field_no_images'
+        obj['field_vertices']=len(cache)
+        obj['field_support']='unsigned_distance_width_guard_0.85_to_1.0'
 
 
 def wide_camera(frame):
@@ -106,6 +231,14 @@ def _keyshape_delta(current, initial, target, weight):
     return result
 
 
+def _contour_keys(frame, keys):
+    """Interpolate observed projected contours with their existing topology."""
+    for (a,qa),(b,qb) in zip(keys,keys[1:]):
+        if frame<=b:
+            return _keyshape_delta(qa,qa,qb,ease((frame-a)/(b-a)))
+    return keys[-1][1]
+
+
 def draw_character(p,frame,controls):
     if not 8058<=frame<=8117:
         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
@@ -189,6 +322,18 @@ def draw_character(p,frame,controls):
         p.path(current,fill,stroke,width)
     def line(q,col,w=1.2,warp=False,early=None):
         path(q,None,col,w,warp,early)
+    def posed(q,early=None):
+        current=_deform(q,upper)
+        if early is not None and early_weight>0:
+            current=_keyshape_delta(current,_deform(q,initial_upper),
+                _deform(early,lambda x,y:_world(8058,x,y)),early_weight)
+        return current
+    def arm_world(x,y):
+        t=max(0,min(1,(x-406)/55))
+        return _world(frame,x,y+load['near_fist_y']*(1-t)
+                      +load['near_shoulder_y']*t)
+    def arm_shape(keys):
+        return _deform(_contour_keys(frame,keys),arm_world)
 
     # The far foot is observed between the trouser cuff and foreground bank.
     # Preserve its planted toe anchor (472,350); the wide dark left edge is
@@ -261,19 +406,61 @@ def draw_character(p,frame,controls):
     # outlined pelvis band is not present in the source; it created the R04
     # bag-like seam. Keep both trouser contours/contact positions above intact.
     warp_group='torso'
-    path([477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
+    front_outline=[477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
           (542,296,536,301,527,305),(505,313,482,321,462,329),
           (450,334,439,334,428,326),(419,319,414,310,412,299),
-          (417,281,450,270,477,264),'Z'],
-         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5,True,
-         early=[475,238,(478,254,486,274,505,276),(517,275,529,269,537,268),
+          (417,281,450,270,477,264),'Z']
+    front_early=[475,238,(478,254,486,274,505,276),(517,275,529,269,537,268),
           (543,272,541,278,532,284),(508,294,484,305,464,315),
           (456,321,449,323,441,321),(428,319,419,313,416,305),
-          (408,291,432,267,475,238),'Z'])
+          (408,291,432,267,475,238),'Z']
+    front_current=posed(front_outline,front_early)
+    if frame<8098:
+        # The source warm return bounds the adjacent dark front surface.
+        # Its former recessed contour made an unsupported triangular blue
+        # opening. Change only this joining edge; lower body/controls stay.
+        # The8098 row is an exact three-way subdivision of the original edge.
+        edge=at(frame,
+            (8058,409,296,413,280,417.5,269.5,
+                  417,272,421,271.8,424,271.6,433,268.7,451,252,475,238),
+            (8070,408,297,413,283,418,274.2,
+                  418,276.5,423,276.7,426,276.5,436,274.1,451,259.4,475,246),
+            (8077,408,297,412,286,418,279.5,
+                  420,276.9,424,276.7,427,275.3,438,271.9,452,263.5,476,253),
+            (8080,408,297,413,288,419,282.3,
+                  424,279.4,429,278,435,276.7,444,272.8,456,268,476,257),
+            (8087,409,297,415,288.8,423,284.8,
+                  430,281.4,439,278.5,447,275.7,457,271.4,468,267,477,261),
+            (8098,413.666667,293,418.444444,287.777778,425.074074,283.259259,
+                  431.703704,278.740741,440.185185,274.925926,449.259259,271.740741,
+                  458.333333,268.555556,468,266,477,264))
+        edge_world=[]
+        for i in range(0,len(edge),2):edge_world.extend(_world(frame,edge[i],edge[i+1]))
+        edge_world[-2:]=front_current[:2]
+        front_current=front_current[:8]+[tuple(edge_world[i:i+6]) for i in (0,6,12)]+['Z']
+    p.path(front_current,
+         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5)
     path([425,286,(418,294,418,310,425,321),(432,327,440,330,449,329),
           (434,326,429,317,429,306),(424,298,422,291,425,286)],'292d43',None,warp=True,
          early=[430,268,(421,275,416,289,418,301),(421,311,435,316,446,319),
           (430,315,426,309,425,299),(422,288,426,276,430,268)])
+    # Actual8077..8087 source inspection: a warm glint remains at8077,
+    # is very weak8078 and is absent from8079. No invented hidden return.
+    return_gain=at(frame,(8058,1),(8070,.98),(8077,.83),(8078,.10),(8079,0),(8117,0))[0]
+    if return_gain>0:
+        return_ridge=_deform(_contour_keys(frame,[
+            (8058,[419.5,272.2,(420.2,273.8,422.4,274,425.5,273.2),
+                    (429.9,272,434.5,268.2,438.5,265)]),
+            (8070,[420,277.1,(420.6,278.8,423.5,279.1,427.3,278.6),
+                    (431.6,277.2,436,274,438.6,272.4)]),
+            (8077,[422.4,277.1,(423.2,278,425.6,278.5,427.3,277.5),
+                    (427.5,277.4,427.8,277.2,428,277.1)]),
+            (8079,[423,277.7,(424,278.6,425.8,279,427.6,278.2),
+                    (427.8,278,428,277.8,428.2,277.7)])]),
+                lambda x,y:_world(frame,x,y))
+        return_width=at(frame,(8058,3.8),(8070,4),(8077,2.7),(8079,2))[0]
+        _surface_reflection(p,front_current,return_ridge,return_width,'ffd8a3',
+                            strength=return_gain,surface_profile=False,start_gain=True)
     line([474,308,(481,308,490,304,497,301)],'313548',1.2,True,
          early=[474,287,(480,285,484,284,488,283)])
 
@@ -452,24 +639,118 @@ def draw_character(p,frame,controls):
         hand_current[7]=(*hand_current[7][:4],*lower_world[:2])
         hand_current[8]=tuple(lower_world[2:8])
         hand_current[9]=tuple(lower_world[8:14])
-    p.path(hand_current,
-         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f'],early=(423,242,413,276)),INK,2.3)
-    path([399,276,(411,282,427,276,445,273),(449,271,452,270,452,270),
-          (452,279,429,284,411,288),(404,289,401,284,399,281)],'9d94a6',None,warp=True,
-         early=[397.25,283.75,(410,276,410,264,421,260),(433,255,445,253,447,253),
-          (445,257,425,260,418,270),(410,282,403,287,397.25,288.75)])
-    # Keep the existing forearm light segment. The hand's light is inset
-    # separately so it no longer replaces the dark knuckle silhouette.
+    # The same actual frames reveal a shallow, prematurely flattened upper
+    # contour. Merely moving the light into that wrong gray area would hide
+    # the error. Correct the wrist return and two upper cubics, keeping the
+    # hand/shoulder controls and the covered cuff endpoint unchanged.
+    upper_edge=at(frame,
+        (8058,400.5,269.2,399,264,400.2,254.2,407.8,248.8,
+              411.5,245.55569,433.5,230.30707,443,234.5),
+        (8070,403.7,266.4,405,261,409,255.6,415,251.5,
+              424.5,247.37437,436,237.38181,443.7947,242.3346),
+        (8077,405,264.5,406,261,410.5,259,416,256.75,
+              425,254.41674,437,245.74166,444.3167,245.2945),
+        (8087,404.5,262,408,262.8,413.5,268.3,420,266.5,
+              430,261.53621,439,256.64215,446.7153,254.9484),
+        (8098,405,263,410,272.2,416,273,420,270.5,
+              430,267.81382,440,260.64455,449,260),
+        (8117,404.2,268.2,410.8,277.8,416.8,278.2,420,275.25,
+              430,272.02814,441,262.6011,450.3491,265.1317))
+    upper_world=[]
+    for i in range(0,len(upper_edge),2):
+        upper_world.extend(arm_world(upper_edge[i],upper_edge[i+1]))
+    upper_world[-2:]=hand_current[6][-2:]
+    hand_current[4]=(*hand_current[4][:4],*upper_world[:2])
+    hand_current[5]=tuple(upper_world[2:8])
+    hand_current[6]=tuple(upper_world[8:14])
+    # Actual C/source dark-edge probes show missing lower forearm area at
+    # 8058/8098/8117. Move only these two cubic control-Y values. Both
+    # endpoints, the following wrist return and every motion control stay.
+    # Numbers are screen-space control offsets, not joint displacement.
+    lower_sag=at(frame,(8058,4.49018,1.11214),(8070,0,0),
+        (8077,0,0),(8087,0,0),(8098,6.07418,4.17097),
+        (8117,4.91250,2.64965))
+    lower_scale=wide_camera(frame)[2]/960
+    q8=hand_current[8]
+    hand_current[8]=(q8[0],q8[1]+lower_sag[0]*lower_scale,
+        q8[2],q8[3]+lower_sag[1]*lower_scale,q8[4],q8[5])
+    # Actual source medians show a gray face, not the old pale gold field
+    # plus an opaque diagonal9d94a6 polygon. Pose-keyed material coordinates
+    # follow the existing arm response; they do not change its silhouette.
+    face_xy=at(frame,(8058,440,245,403,276),(8070,438,247,411,277),
+        (8077,438,250,412,281),(8087,428,262,435,285),
+        (8098,428,267,435,290),(8117,428,273,435,296))
+    face_rgb=at(frame,(8058,180,170,172,128,123,140),
+        (8070,183,174,174,144,136,151),(8077,184,174,169,144,135,151),
+        (8087,184,174,176,155,147,162),(8098,187,176,176,158,150,164),
+        (8117,182,173,176,162,154,164))
+    face_gradient=p.grad((*arm_world(*face_xy[:2]),*arm_world(*face_xy[2:])),
+        [tuple(v/255 for v in face_rgb[:3]),tuple(v/255 for v in face_rgb[3:])])
+    p.path(hand_current,face_gradient,None,0)
+    lower_edge=[*hand_current[7][-2:],hand_current[8],hand_current[9]]
+    # These existing native scalar fields are evaluated only on the filled
+    # surface. There are no overlapping offset ribbons or out-of-fill strokes.
+    _surface_reflection(p,hand_current,lower_edge,4.2,'655e73',strength=.34,
+                        surface_profile=False,start_gain=False)
+    # The source has a second soft gray plane just above the ink return,
+    # separated from the main crease by a lighter narrow transition. Its
+    # guide is an inset of the actual lower cubic, restricted to this fill;
+    # it never paints missing area or an independent shadow polygon.
+    plane_offset,plane_width,plane_gain=at(frame,
+        (8058,3.1,3.0,.72),(8070,2.6,4.8,.95),
+        (8077,3.2,4.2,.88),(8087,2.5,4.8,.93),
+        (8098,2.6,4.8,.82),(8117,2.6,4.8,.82))
+    lower_plane=[*hand_current[7][-2:],hand_current[8]]
+    lower_plane=_deform(lower_plane,
+        lambda x,y:(x,y-plane_offset*lower_scale))
+    _surface_reflection(p,hand_current,lower_plane,plane_width*lower_scale,
+        '61586d',strength=plane_gain,surface_profile=False,start_gain=False)
+    forearm_crease=arm_shape([
+        (8058,[425.1,253.4,(430,252.5,434.5,250.5,437.8,248)]),
+        (8070,[425.4,261.2,(430,260.4,434.5,258.4,438.2,255.4)]),
+        (8077,[426.4,266.7,(432,265.5,436.2,263.8,439.8,261.5)]),
+        (8087,[425.8,277.6,(432,276.3,438.1,273.5,441,271.3)]),
+        (8098,[426.1,282.3,(431.6,281.1,437.6,278.8,441.8,275.8)]),
+        (8117,[425.2,287.1,(431.7,285.9,437.4,283.7,440.4,280.8)])])
+    # C's actual gray minimum is about one design pixel above the source
+    # minimum. Correct material coordinates before deepening it; merely
+    # increasing opacity at the old position would darken the wrong row.
+    crease_dy=at(frame,(8058,1.0),(8070,.7),(8077,1.25),
+                 (8087,1.0),(8098,1.2),(8117,1.0))[0]
+    forearm_crease=_deform(forearm_crease,
+        lambda x,y:(x,y+crease_dy*lower_scale))
+    crease_gain=at(frame,(8058,.82),(8070,.84),(8077,.85),
+                    (8087,.84),(8098,.82),(8117,.86))[0]
+    _surface_reflection(p,hand_current,forearm_crease,2.8*lower_scale,'5c526b',
+                        strength=crease_gain,surface_profile=False,start_gain=True)
+    elbow_crease_gain=at(frame,(8058,.86),(8070,.84),(8074,.40),(8077,0),(8117,0))[0]
+    if elbow_crease_gain>0:
+        elbow_crease=arm_shape([
+            (8058,[418.2,254.7,(419.5,256.2,420.8,258,422.4,258.8)]),
+            (8070,[418.8,262,(420.2,264,421.2,265.5,423,266.4)]),
+            (8077,[421.7,271.8,(422.1,272.4,422.7,273.1,423.3,273.3)])])
+        _surface_reflection(p,hand_current,elbow_crease,1.9,'302a40',
+            strength=elbow_crease_gain,surface_profile=False,start_gain=False)
+    # Only source-visible warm ridges are included. The old generic line
+    # crossed the wrist notch in early poses where no such light is observed.
+    forearm_rim=arm_shape([
+        (8058,[408,251.5,(411,248,417,246,424,242.5),(430,239.5,435,236,439,234.5)]),
+        (8070,[415,254.1,(421,251,429,247.3,434,244.8),(438,243,440,241.5,442,240.8)]),
+        (8077,[411.5,261.5,(419,260,428,255,433,252.7),(437,250.8,439,249.4,441,248)]),
+        (8087,[405.5,265.5,(411,269,417,270.5,423,268.3),(430,265.1,437,261.2,443,258.3)]),
+        (8098,[408,269.5,(412,273.6,416,275.6,422,274.1),(429,270.5,437,267,443,264.1)]),
+        (8117,[407,274.5,(411.5,279.8,416,280.4,422,278.3),(429,274.2,436.6,271.3,443,267.5)])])
+    _surface_reflection(p,hand_current,forearm_rim,3.2,'f0d2a6',strength=.95,
+                        surface_profile=False,start_gain=True)
+    # Ink is drawn once after the surface fields, retaining a dark outer edge.
+    p.path(hand_current,None,INK,2.3)
+    # The reviewed hand-only light remains inset inside its knuckle silhouette.
     hand_rim=[388.8,265.2,(391.0,263.5,392.4,264.0,394.8,261.4),
               (396.5,260.0,398.6,261.6,400,263)]
     hand_rim_early=[386.4,275.5,(389.1,274.3,389.2,268.8,392.0,268.8),
                     (394.7,268.9,397.0,270.0,398.25,270.75)]
     line(hand_rim,'dfc4a64d',3.7,True,early=hand_rim_early)
     line(hand_rim,'e9d1b1',1.8,True,early=hand_rim_early)
-    line([400,263,(405,268,411,268,418,266),(437,259),(444,259)],
-         'edd0a0',2.6,True,
-         early=[398.25,270.75,(401,271,397.5,257,406,247),
-                (438,235.5),(443,234.5)])
 
     # Internal folded marks receive their own observed8058 target, matching
     # the outer hand's pose correction rather than only its generic arm warp.
@@ -511,10 +792,12 @@ def draw_character(p,frame,controls):
         (8084,407.0,269.7,405.1,272.4,406.7,280.8),
         (8085,407.5,270.0,405.3,272.5,406.5,280.3),
         (8086,407.0,269.9,405.1,272.5,406.0,279.0),
-        (8087,407.2,270.0,405.1,272.2,405.8,279.5),
-        (8098,409.5,271.4,406.4,273.3,405.8,279.5),
-        (8117,408.5,276.3,405.6,278.6,404.8,285.7))
-    wrist_band=[sx,sy,(sx-.35,sy+.75,txw-.25,tyw-1.3,txw,tyw),
+        (8087,406.5,271.4,405.1,272.2,405.8,279.5),
+        (8098,407.8,272.5,406.4,273.3,405.8,279.5),
+        (8117,407.0,277.6,405.6,278.6,404.8,285.7))
+    cap_mix=at(frame,(8058,0),(8081,0),(8087,1),(8117,1))[0]
+    wrist_band=[sx,sy,(sx-.35-.25*cap_mix,sy+.75-.55*cap_mix,
+        txw-.25+.35*cap_mix,tyw-1.3+.75*cap_mix,txw,tyw),
         (txw+(ex-txw)*.2,tyw+(ey-tyw)*.25,
          txw+(ex-txw)*.75,tyw+(ey-tyw)*.85,ex,ey)]
     def wrist_world(x,y):
@@ -527,8 +810,21 @@ def draw_character(p,frame,controls):
     wrist_scale=wide_camera(frame)[2]/960
     wrist_width=at(frame,(8058,2.7),(8077,2.6),(8083,2.4),
                    (8098,2.9),(8117,2.8))[0]*wrist_scale
-    line(wrist_band,'18132270',wrist_width+.75*wrist_scale)
-    line(wrist_band,INK,wrist_width)
+    if cap_mix==0:
+        line(wrist_band,'18132270',wrist_width+.75*wrist_scale)
+        line(wrist_band,INK,wrist_width)
+    else:
+        # Retain C's shortened thin turn and the unchanged source shaft.
+        # Actual C over-faded this small cap; restore its ink darkness
+        # without the old wide/high projecting geometry or broad halo.
+        turn=[*wrist_band[:2],wrist_band[2]]
+        shaft=[*wrist_band[2][-2:],wrist_band[3]]
+        line(shaft,'18132270',wrist_width+.75*wrist_scale)
+        line(shaft,INK,wrist_width)
+        if cap_mix<1:
+            line(turn,(24/255,19/255,34/255,.44*(1-cap_mix)),wrist_width+.75*wrist_scale)
+            line(turn,(9/255,8/255,23/255,1-cap_mix),wrist_width)
+        line(turn,(30/255,24/255,39/255,.98*cap_mix),1.4*wrist_scale)
 
     # Near short sleeve, deliberately layered over the arm at its correct seam.
     path([440,257,(448,258,450,254,457,255),(463,256,469,255,475,261),

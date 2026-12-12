@@ -1,0 +1,816 @@
+{
+  "status": "F_HEAD_GEOMETRY_AND_TIMING_CANDIDATE_NOT_RENDERED_NOT_GRAPHICS_PASS",
+  "scope": "Only source-visible round-head boundary and independent26frame head track in actual8118–8143 insert. Preserve E reveal material/layers and C unsigned field guard. No active edit, new scene, image input or render.",
+  "candidate": {
+    "path": "qa/reproposals/closeup_r06f.py",
+    "sha256": "9f33b52d6600675cf243eb814bfc6e3ca5cc61771e8af7809e1cf816597865c8"
+  },
+  "parent_E": {
+    "path": "qa/reproposals/closeup_r06e.py",
+    "sha256": "a12923edfe97386415b7c0db22e02b9ae10948d6468c33c21d1a67017c5c2e7f",
+    "actual_8130_review": "qa/insert_r06e_actual_review.json"
+  },
+  "active_at_creation": {
+    "path": "closeup_native.py",
+    "sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+    "changed": false
+  },
+  "source_measurements": {
+    "coordinate_space": "960x540 design; measurements from original1920x1080 sources with no resizing for numeric QA",
+    "source_interval_ffv1": "private_reference/qa/source_8118_8143.mkv",
+    "source_interval_sha256": "28925cd7e866d8e521d52a6c6032ccfc942ea42ce5a2e3696ca076acae680a55",
+    "independent_audit": "qa/insert_head_boundary_r06_review.json",
+    "private_evidence_directory": "private_reference/qa/head_insert_boundary_f",
+    "threshold_method": "Visually identified gray-head region; median3originalpixelcolumns; first downward luma30 transition. This locates gray-to-ink, not the entire dark run. Native pixel uncertainty0.5–1designpx.",
+    "baseline_fit": {
+      "points": 14,
+      "columns": "525–850 at25px",
+      "inner_circle": [
+        677.4876347201856,
+        -107.24468534593584,
+        204.94183144870672
+      ],
+      "max_residual_design_px": 0.28267342098632753,
+      "rms_residual_design_px": 0.14020133258058703,
+      "inference": "A native circular projected contour is adequate within source sampling uncertainty. This does not identify original technology or hidden anatomy."
+    },
+    "gray_edge_frames": [
+      {
+        "frame": 8118,
+        "cx": 677.359,
+        "cy": -107.23,
+        "bottom_gray": 97.712,
+        "dx_baseline": -0.129,
+        "dy_baseline": 0.015,
+        "points": [
+          [
+            525,
+            29.5
+          ],
+          [
+            550,
+            53.5
+          ],
+          [
+            575,
+            70.0
+          ],
+          [
+            600,
+            82.5
+          ],
+          [
+            625,
+            91.0
+          ],
+          [
+            650,
+            96.0
+          ],
+          [
+            675,
+            97.5
+          ],
+          [
+            700,
+            96.5
+          ],
+          [
+            725,
+            92.0
+          ],
+          [
+            750,
+            84.5
+          ],
+          [
+            775,
+            73.0
+          ],
+          [
+            800,
+            57.0
+          ],
+          [
+            825,
+            35.0
+          ],
+          [
+            850,
+            3.5
+          ]
+        ],
+        "max_error": 0.199,
+        "rms_error": 0.11,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8119,
+        "cx": 677.339,
+        "cy": -107.444,
+        "bottom_gray": 97.498,
+        "dx_baseline": -0.149,
+        "dy_baseline": -0.2,
+        "points": [
+          [
+            600,
+            82.5
+          ],
+          [
+            625,
+            90.5
+          ],
+          [
+            650,
+            95.5
+          ],
+          [
+            675,
+            97.5
+          ],
+          [
+            700,
+            96.5
+          ],
+          [
+            725,
+            92.0
+          ],
+          [
+            750,
+            84.0
+          ]
+        ],
+        "max_error": 0.259,
+        "rms_error": 0.173,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8120,
+        "cx": 677.36,
+        "cy": -104.158,
+        "bottom_gray": 100.784,
+        "dx_baseline": -0.128,
+        "dy_baseline": 3.086,
+        "points": [
+          [
+            600,
+            85.5
+          ],
+          [
+            625,
+            94.0
+          ],
+          [
+            650,
+            99.0
+          ],
+          [
+            675,
+            101.0
+          ],
+          [
+            700,
+            99.5
+          ],
+          [
+            725,
+            95.0
+          ],
+          [
+            750,
+            87.5
+          ]
+        ],
+        "max_error": 0.23,
+        "rms_error": 0.12,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8121,
+        "cx": 677.359,
+        "cy": -104.23,
+        "bottom_gray": 100.712,
+        "dx_baseline": -0.129,
+        "dy_baseline": 3.015,
+        "points": [
+          [
+            600,
+            85.5
+          ],
+          [
+            625,
+            94.0
+          ],
+          [
+            650,
+            99.0
+          ],
+          [
+            675,
+            100.5
+          ],
+          [
+            700,
+            99.5
+          ],
+          [
+            725,
+            95.0
+          ],
+          [
+            750,
+            87.5
+          ]
+        ],
+        "max_error": 0.199,
+        "rms_error": 0.11,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8122,
+        "cx": 677.359,
+        "cy": -108.23,
+        "bottom_gray": 96.712,
+        "dx_baseline": -0.129,
+        "dy_baseline": -0.985,
+        "points": [
+          [
+            600,
+            81.5
+          ],
+          [
+            625,
+            90.0
+          ],
+          [
+            650,
+            95.0
+          ],
+          [
+            675,
+            96.5
+          ],
+          [
+            700,
+            95.5
+          ],
+          [
+            725,
+            91.0
+          ],
+          [
+            750,
+            83.5
+          ]
+        ],
+        "max_error": 0.199,
+        "rms_error": 0.11,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8123,
+        "cx": 678.029,
+        "cy": -110.291,
+        "bottom_gray": 94.65,
+        "dx_baseline": 0.541,
+        "dy_baseline": -3.047,
+        "points": [
+          [
+            600,
+            79.5
+          ],
+          [
+            625,
+            87.5
+          ],
+          [
+            650,
+            92.5
+          ],
+          [
+            675,
+            94.5
+          ],
+          [
+            700,
+            93.5
+          ],
+          [
+            725,
+            89.5
+          ],
+          [
+            750,
+            81.5
+          ]
+        ],
+        "max_error": 0.305,
+        "rms_error": 0.2,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8124,
+        "cx": 677.745,
+        "cy": -116.375,
+        "bottom_gray": 88.567,
+        "dx_baseline": 0.257,
+        "dy_baseline": -9.13,
+        "points": [
+          [
+            600,
+            73.5
+          ],
+          [
+            625,
+            81.5
+          ],
+          [
+            650,
+            86.5
+          ],
+          [
+            750,
+            75.5
+          ]
+        ],
+        "max_error": 0.252,
+        "rms_error": 0.181,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method",
+        "excluded_columns": {
+          "675,700,725": "luma30 first crossings hit lower features; visible head edge is lighter here, so only unambiguous columns used"
+        }
+      },
+      {
+        "frame": 8125,
+        "cx": 678.162,
+        "cy": -124.718,
+        "bottom_gray": 80.224,
+        "dx_baseline": 0.674,
+        "dy_baseline": -17.473,
+        "points": [
+          [
+            600,
+            65.0
+          ],
+          [
+            625,
+            73.0
+          ],
+          [
+            650,
+            78.0
+          ],
+          [
+            675,
+            80.0
+          ],
+          [
+            700,
+            79.5
+          ],
+          [
+            725,
+            75.0
+          ],
+          [
+            750,
+            67.0
+          ]
+        ],
+        "max_error": 0.443,
+        "rms_error": 0.272,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8126,
+        "cx": 678.581,
+        "cy": -125.639,
+        "bottom_gray": 79.303,
+        "dx_baseline": 1.093,
+        "dy_baseline": -18.394,
+        "points": [
+          [
+            600,
+            64.0
+          ],
+          [
+            625,
+            72.0
+          ],
+          [
+            650,
+            77.0
+          ],
+          [
+            675,
+            79.0
+          ],
+          [
+            700,
+            78.5
+          ],
+          [
+            725,
+            74.0
+          ],
+          [
+            750,
+            66.5
+          ]
+        ],
+        "max_error": 0.361,
+        "rms_error": 0.248,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8127,
+        "cx": 678.738,
+        "cy": -140.993,
+        "bottom_gray": 63.949,
+        "dx_baseline": 1.25,
+        "dy_baseline": -33.748,
+        "points": [
+          [
+            600,
+            48.5
+          ],
+          [
+            625,
+            56.5
+          ],
+          [
+            650,
+            62.0
+          ],
+          [
+            675,
+            64.0
+          ],
+          [
+            700,
+            62.5
+          ],
+          [
+            725,
+            58.5
+          ],
+          [
+            750,
+            51.5
+          ]
+        ],
+        "max_error": 0.343,
+        "rms_error": 0.247,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8128,
+        "cx": 678.602,
+        "cy": -170.353,
+        "bottom_gray": 34.589,
+        "dx_baseline": 1.114,
+        "dy_baseline": -63.108,
+        "points": [
+          [
+            600,
+            19.0
+          ],
+          [
+            625,
+            27.5
+          ],
+          [
+            650,
+            32.5
+          ],
+          [
+            675,
+            34.5
+          ],
+          [
+            700,
+            33.5
+          ],
+          [
+            725,
+            29.0
+          ],
+          [
+            750,
+            22.0
+          ]
+        ],
+        "max_error": 0.268,
+        "rms_error": 0.149,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8129,
+        "cx": 680.113,
+        "cy": -172.889,
+        "bottom_gray": 32.053,
+        "dx_baseline": 2.625,
+        "dy_baseline": -65.644,
+        "points": [
+          [
+            600,
+            16.0
+          ],
+          [
+            625,
+            24.5
+          ],
+          [
+            650,
+            29.5
+          ],
+          [
+            675,
+            32.0
+          ],
+          [
+            700,
+            31.0
+          ],
+          [
+            725,
+            27.0
+          ],
+          [
+            750,
+            20.0
+          ]
+        ],
+        "max_error": 0.329,
+        "rms_error": 0.185,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8130,
+        "cx": 682.042,
+        "cy": -175.183,
+        "bottom_gray": 29.759,
+        "dx_baseline": 4.555,
+        "dy_baseline": -67.938,
+        "points": [
+          [
+            600,
+            13.0
+          ],
+          [
+            625,
+            21.5
+          ],
+          [
+            650,
+            27.0
+          ],
+          [
+            675,
+            29.5
+          ],
+          [
+            700,
+            29.0
+          ],
+          [
+            725,
+            25.0
+          ],
+          [
+            750,
+            18.5
+          ]
+        ],
+        "max_error": 0.379,
+        "rms_error": 0.24,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8131,
+        "cx": 683.281,
+        "cy": -181.774,
+        "bottom_gray": 23.167,
+        "dx_baseline": 5.793,
+        "dy_baseline": -74.53,
+        "points": [
+          [
+            600,
+            6.0
+          ],
+          [
+            625,
+            14.5
+          ],
+          [
+            650,
+            20.5
+          ],
+          [
+            675,
+            22.5
+          ],
+          [
+            700,
+            22.0
+          ],
+          [
+            725,
+            19.0
+          ],
+          [
+            750,
+            12.5
+          ]
+        ],
+        "max_error": 0.517,
+        "rms_error": 0.389,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method"
+      },
+      {
+        "frame": 8132,
+        "cx": 684.57,
+        "cy": -191.218,
+        "bottom_gray": 13.724,
+        "dx_baseline": 7.082,
+        "dy_baseline": -83.973,
+        "points": [
+          [
+            625,
+            5.0
+          ],
+          [
+            650,
+            11.0
+          ],
+          [
+            675,
+            13.0
+          ],
+          [
+            700,
+            13.0
+          ],
+          [
+            725,
+            10.0
+          ],
+          [
+            750,
+            3.0
+          ]
+        ],
+        "max_error": 0.5,
+        "rms_error": 0.266,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method",
+        "excluded_columns": {
+          "600": "no gray head at this column"
+        }
+      },
+      {
+        "frame": 8133,
+        "cx": 686.686,
+        "cy": -200.269,
+        "bottom_gray": 4.672,
+        "dx_baseline": 9.198,
+        "dy_baseline": -93.025,
+        "points": [
+          [
+            650,
+            1.5
+          ],
+          [
+            675,
+            4.0
+          ],
+          [
+            700,
+            4.5
+          ],
+          [
+            725,
+            1.0
+          ]
+        ],
+        "max_error": 0.339,
+        "rms_error": 0.227,
+        "interpretation": "observed_gray_to_ink_boundary; fitted_circle_is_reconstruction_method",
+        "excluded_columns": {
+          "600,625,750": "no gray head at these columns"
+        }
+      }
+    ]
+  },
+  "verified_exit": {
+    "8133": "Thin gray cap still visible atx650/675/700/725:y1.5/4/4.5/1.",
+    "8134": {
+      "observed": "No gray cap. A small ink arc can be separated from underlying chest on the left. The middle/right dark run joins other contours and cannot identify head thickness.",
+      "columns_x": [
+        650,
+        655,
+        660,
+        665
+      ],
+      "outer_ink_to_cloth_luma25_y": [
+        1.0,
+        2.0,
+        2.5,
+        3.5
+      ],
+      "uncertainty_design_px": "About0.5–1; ink center is not directly observable.",
+      "authored_fit": {
+        "cx": 689.0,
+        "gray_bottom": -5.6,
+        "inner_radius": 205.0,
+        "stroke_width": 10.0
+      },
+      "inference": "Fit the visible left ink arc and continue the modest right drift measured8130–8133; do not use merged middle/right black features as head targets."
+    },
+    "8135": "Source crop has no visible round head. Hold candidate fully offscreen from here; this makes no claim about its hidden subsequent motion."
+  },
+  "method_changes": [
+    "Replace asymmetric hand-authored lower-head cubic with native circle: path center677.5,-107.25 andradius210; keep10pxstroke and existing gradient/pigment.",
+    "Use per-frame observed projected x/y rather than SEAT_BOTTOM_TRACK. Retain true8119hold,8120/21compression,8122recovery,8124–26lift, sharp8127→8128step and late small horizontal drift.",
+    "Keep E/C layer arrangement and all non-head shapes/events byte-identical; separate CHEST return at8137 is unchanged."
+  ],
+  "source_identity_correction": "The y14–20 arc at8137 is the CHEST upper return. Independent code bounds show the previous round head already fully outside frame. Earlier head-at8137 hypothesis was rejected beforeF; F does not move head to hide that contour.",
+  "evidence_images": [
+    {
+      "path": "private_reference/qa/head_insert_boundary_f/HEAD_BASE_FULL_VISIBLE_SOURCE_NATIVE.png",
+      "sha256": "a426762f4d64140f4f0fbf88c83cd88c1497fecd96b13e92ba58f55ea6744049",
+      "kind": "private_exact_source_crop_or_labeled_QA_comparison_not_render_input"
+    },
+    {
+      "path": "private_reference/qa/head_insert_boundary_f/HEAD_TEMPORAL_8118_8135_NATIVE_CONTACT.png",
+      "sha256": "8bf7b5a3f63f09c7b7f9f099c38ba3c6b14f3e6320b15e7e0a4c0ad47e585811",
+      "kind": "private_exact_source_crop_or_labeled_QA_comparison_not_render_input"
+    },
+    {
+      "path": "private_reference/qa/head_insert_boundary_f/HEAD_EXIT_SOURCE_8131_8134_NATIVE.png",
+      "sha256": "54b07682fa95df06a7f9cd61f6f2240209250140c3d1973c59bf305fbe2d733b",
+      "kind": "private_exact_source_crop_or_labeled_QA_comparison_not_render_input"
+    },
+    {
+      "path": "private_reference/qa/head_insert_boundary_f/HEAD_INK_EXIT_8133_8134_MAGNIFIED_QA.png",
+      "sha256": "e49ce85acf92f30cced9960a70e8f60bb79422fd5e53f0ace7cb040a6f104ca7",
+      "kind": "private_exact_source_crop_or_labeled_QA_comparison_not_render_input"
+    },
+    {
+      "path": "private_reference/qa/head_insert_boundary_f/SOURCE_HEAD_CROP_F008135.png",
+      "sha256": "e73cf7ee0a6198ea3e7fe99732514f8692ba99e7a4186e606467cff8e7773759",
+      "kind": "private_exact_source_crop_or_labeled_QA_comparison_not_render_input"
+    }
+  ],
+  "limits": [
+    "Geometry/numeric agreement is only preflight; actual native raster comparison is still required.",
+    "Existing head fill/shading and source inner tonal arc are not redesigned or approved byF.",
+    "8124center columns censored rather than fitting lower overlapping features;8134merged dark regions unmeasurable.",
+    "E early8126material has not had an actual render; its first actualFgate must evaluate both localcarrier and correctedhead occlusion.",
+    "WholeinsertG1/G2 and26framevideo remain unapproved; CHEST contour and other material residuals remain separate."
+  ],
+  "proposed_actual_gate": [
+    8118,
+    8122,
+    8126,
+    8130
+  ],
+  "conditional_next_actual_gate": {
+    "8137": "Only after the first4actuals show no regression; assess late band without mistaking CHEST contour for head."
+  },
+  "preflight": {
+    "report": "qa/reproposals/closeup_r06f_geometry.json",
+    "sha256": "89cd555737f73220cf583e1731feeb3b40dffa85513fcc9762c1d9b4e3087311",
+    "checker": "qa/reproposals/check_closeup_r06f.py",
+    "checker_sha256": "540e5ab3efb49a39371edf6a83350dfef9eb276704b21e922ff554a44eeef818",
+    "blender": "4.3.2",
+    "rendered": false,
+    "max_native_mesh_gray_edge_error_design_px": 0.5735580263648856,
+    "rms_native_mesh_gray_edge_error_design_px": 0.2516994891643499,
+    "unchanged_existing_functions": 58,
+    "only_existing_function_modified": "_upper_crop tail replaced by _round_head call; preceding body byte-identical E",
+    "C_guard_AST_source_exact": true,
+    "native_builds": [
+      {
+        "frame": 8118,
+        "objects": 171,
+        "triangles": 28969,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8126,
+        "objects": 178,
+        "triangles": 28364,
+        "image_backed_inputs": 0
+      }
+    ],
+    "actual_gate_must_check": "All measured head columns plus source-visible warm/reflection occlusion; changed contours can expose existing E material residuals."
+  },
+  "freeze": {
+    "candidate_sha256": "9f33b52d6600675cf243eb814bfc6e3ca5cc61771e8af7809e1cf816597865c8",
+    "active_sha256_after_preflight": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+    "frozen_E_sha256_after_preflight": "a12923edfe97386415b7c0db22e02b9ae10948d6468c33c21d1a67017c5c2e7f",
+    "source_edit_during_preflight": false,
+    "ready_for_root_actual_gate": true
+  }
+}

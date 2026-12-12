@@ -28,10 +28,10 @@ CACHE_ROOT=ROOT/'outputs'/'native-room-cache'
 DEPENDENCIES=('room_native.py','native_canvas.py','render_config.json',
               'native_room_cache.py','build_scene.py','legacy_contours/tools2.py')
 SCHEMA='native-room-cache-v1'
-# Current Room C native background, independently counted at the actual
-# canonical source frame. See qa/room_c_background_geometry.json. Preserve
+# Current Room M native background, independently counted at the actual
+# canonical source frame. See qa/room_m_background_geometry.json. Preserve
 # the strict count/order gate when the authored producer gains detail.
-EXPECTED_ROOM_MESH_COUNT=1133
+EXPECTED_ROOM_MESH_COUNT=1135
 TRANSITION_ORIGIN='0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d'
 TRANSITION_PROOF=ROOT/'qa'/'native_room_cache_transition.json'
 ORIGIN_HELPER=ROOT/'qa'/'repro_native_cache'/'origin_helper_0fc122.py'
