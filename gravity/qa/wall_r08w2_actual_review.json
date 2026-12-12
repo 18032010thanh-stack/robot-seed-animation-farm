@@ -1,0 +1,50 @@
+{
+  "status": "ACTUAL_REVIEWED_COMPONENT_GAIN_WITH_VISIBLE_RESIDUALS_NOT_FINAL",
+  "frame": 8098,
+  "source_candidate": "qa/reproposals/room_r08w2.py",
+  "candidate_sha256": "8e62f8c056946f5fdb1fec988aa80227532f0652a92f0bd2c80ee6e94f36fb18",
+  "source_sha256": "b663ebe28be9565bc583061a866f264e00a63101211a933ac946acfe15336c9a",
+  "native_png_sha256": "bc273944911bf99e7260876df2384cc81ba970b4196c2fc901e286497cdfd155",
+  "receipt": "outputs/source-snapshots/room-r10w2/outputs/native-b663ebe28be9565b/F008098.json",
+  "render_seconds": 24.756816921999416,
+  "build_seconds": 12.739349147999746,
+  "mesh_objects": 1230,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "comparison_manifest": "outputs/compare-r10-w2/COMPARISON_MANIFEST.json",
+  "comparison_manifest_sha256": "19e18ed3820a372b04c942ee1eca83df96a6fe19e8b872abdabdb641bf6e5651",
+  "viewed_crops": [
+    {
+      "file": "outputs/compare-r10-w2/GRAVITY_WALL_LEFT_W2_F008098.png",
+      "crop_original_pixels": [
+        440,
+        0,
+        1000,
+        640
+      ],
+      "sha256": "897c24e3a912271158ca93e727f31bade686a23066bf4d803729d11c8511316d"
+    },
+    {
+      "file": "outputs/compare-r10-w2/GRAVITY_WALL_RIGHT_W2_F008098.png",
+      "crop_original_pixels": [
+        1240,
+        0,
+        1920,
+        660
+      ],
+      "sha256": "9d8f4385080983024b8669ea37e1424f5f337462ee80dd71a722b0e15c5758c6"
+    }
+  ],
+  "gains": [
+    "Sparse authored paint contours replace repeated radial star fields.",
+    "Long directional scratches and darker lost-paint clusters improve material organization against W1 fractured-noise failure.",
+    "No displaced door/window/tally/props seen in same-index crops."
+  ],
+  "remaining": [
+    "Some flakes remain too angular/bright and resemble symbols; source has smaller fragmented edge loss.",
+    "Source seam wear is denser and more broken; native repeated triangular seam chips still read regular.",
+    "Observed rust streaks, darker right-wall mass and window geometry remain mismatched and are not solved by W2."
+  ],
+  "decision": "Preserve component gains for next same-scene integration; do not replicate to other scenes or mark scene approved.",
+  "comparison_limit": "M baseline in board is GitHub native cache; direct candidate has known different antialias filtering. Spatial crop and source frame unchanged."
+}

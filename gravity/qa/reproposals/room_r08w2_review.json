@@ -1,0 +1,137 @@
+{
+  "status": "FROZEN_W2_CANDIDATE_NOT_RENDERED",
+  "source_frame_zero_based": 8098,
+  "source_timestamp_rational": "4049/15",
+  "coordinate_space": [
+    960,
+    540
+  ],
+  "parent": {
+    "path": "room_native.py",
+    "sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3"
+  },
+  "candidate": {
+    "path": "qa/reproposals/room_r08w2.py",
+    "sha256": "8e62f8c056946f5fdb1fec988aa80227532f0652a92f0bd2c80ee6e94f36fb18"
+  },
+  "source_reference": {
+    "path": "outputs/compare-r10-wall-w1/REFERENCE_F008098.png",
+    "sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "role": "private QA only; never a Blender asset"
+  },
+  "inspected_actual_evidence": [
+    "outputs/compare-r10-wall-w1/WALL_LEFT_W1_COMPARE_F008098.png",
+    "outputs/compare-r10-wall-w1/WALL_RIGHT_W1_COMPARE_F008098.png",
+    "outputs/compare-r10-wall-w1/REFERENCE_F008098.png"
+  ],
+  "observed_problems": [
+    "M has isolated radial/angular paint islands that look like separate emblems. Its fine short scratches do not supply the longer directional abrasion visible in source.",
+    "W1 adds continuous high-frequency fractured pigment throughout quiet panel areas. Actual W1 reads as dense plaster rather than the source mixture of quiet paint, local losses, long faint scuffs and retained seam wear.",
+    "Source has unequal local pigment contrasts; visible projected outlines are not symmetric and often narrow into torn returns. Left-panel traces generally descend toward the room corner; right-panel traces generally rise to the right. These are visual observations, not a claim about the original texture/renderer."
+  ],
+  "observed_anchor_regions_design_px": [
+    {
+      "region": "left long pale peel",
+      "bounds": [
+        277,
+        75,
+        292,
+        99
+      ]
+    },
+    {
+      "region": "left dark hooked loss",
+      "bounds": [
+        298,
+        123,
+        315,
+        140
+      ]
+    },
+    {
+      "region": "lit lower-window paint loss",
+      "bounds": [
+        371,
+        246,
+        388,
+        264
+      ]
+    },
+    {
+      "region": "right mauve loss",
+      "bounds": [
+        645,
+        109,
+        661,
+        124
+      ]
+    },
+    {
+      "region": "right dark branching loss",
+      "bounds": [
+        659,
+        135,
+        678,
+        154
+      ]
+    },
+    {
+      "region": "right under-picture dark loss",
+      "bounds": [
+        780,
+        115,
+        802,
+        128
+      ]
+    }
+  ],
+  "proposed_change": {
+    "surface_method": "32 manually authored projected irregular loss contours plus41 open directional scuffs. Native polygon/curve geometry and local alpha gradients only; M broad pigment and illumination shaders unchanged.",
+    "omitted": "The old125-iteration radial island drawing and8 fixed flat flake shapes. Their RNG calls are still consumed in exactly the same order.",
+    "retained": "M micro-scratches, rust trails, seam paint loss, base wall gradient, broad pigment, corner structure, lighting correction, rivets, vault/door, observation window, tally, picture/slats, floor/basin and contact method.",
+    "w1_reuse": false,
+    "approximation": "Coordinates describe visible groups, with roughly1–3 design-pixel edge uncertainty and wider uncertainty for faint low-contrast traces. Pigment alpha ramps are proposed shading, not measured original materials.",
+    "image_backed_inputs_added": 0
+  },
+  "verification": {
+    "syntax": "OK",
+    "changed_existing_function_names": [
+      "draw_room"
+    ],
+    "added_function_names": [
+      "_observed_wall_wear_w2"
+    ],
+    "unchanged_common_functions": 18,
+    "draw_room_prefix_before_surface": "byte_identical",
+    "draw_room_suffix_from_rust_to_return": "byte_identical",
+    "rng_state_at_pre_rivets_equal": true,
+    "rng_state_sha256": "58ea1f8a02e2db0ae7e997a78e90b48dd2ab4f803df34a03e4d828c52de3bb47",
+    "authored_loss_groups": 32,
+    "authored_open_scuffs": 41,
+    "self_crossing_loss_contours": [],
+    "minimum_loss_area_design_px2": 45.0,
+    "total_loss_contour_area_design_px2": 2702.5,
+    "prefix_recorded_pad_commands_M": 2650,
+    "prefix_recorded_pad_commands_W2": 2592,
+    "image_inputs_in_candidate": false,
+    "render_called": false,
+    "limits": "Source/syntax/closed-poly and preserved RNG checks only; native tessellation, visible material result and exact downstream pixel invariance await actual8098."
+  },
+  "review_gate": {
+    "next_frame": 8098,
+    "compare": "Use the exact full-resolution source/M/W2 frame and the same two wall crops. No temporal or camera shift.",
+    "check": [
+      "Paint contours no longer read as isolated radial emblems.",
+      "Quiet panel areas remain quiet; reject any continuous plaster/noise result.",
+      "Long faint strokes follow source directions without becoming bright decorative linework.",
+      "Local patch contrast remains subordinate to existing illumination and seam structure.",
+      "Door/window/tally/floor/basin and actor remain unchanged in source and later actual-image comparison."
+    ],
+    "pass_claim": false,
+    "limits": "Syntax, simple-polygon and deterministic RNG checks are not native tessellation or image-quality proof. No W2 render, motion review or production approval has occurred."
+  }
+}

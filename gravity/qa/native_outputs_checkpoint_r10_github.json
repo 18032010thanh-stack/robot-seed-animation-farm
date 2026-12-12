@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL_GITHUB_NATIVE_ARTIFACT_PRESERVED_VISUAL_QA_OPEN",
+  "run_id": 49026649120,
+  "source_commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
+  "native_source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+  "native_archive": {
+    "file": "GRAVITY_R10_GITHUB_NATIVE_FRAMES.zip",
+    "library_file_id": "libfile_0ed5752d3b7081919dca4a28d52400b7",
+    "sha256": "4432cccebdeb8346c6de0d999025d674d9fe75e2cad00c0be90cf3170fef47a3",
+    "bytes": 231295308,
+    "members": 184,
+    "github_artifact_id": 16640190838,
+    "contents": "60 PNGs and60controllerreceipts,60native receipts,first-frame blend,native room EXR+manifest,controller report."
+  },
+  "motion": {
+    "file": "GRAVITY_R10_GITHUB_MOTION.mp4",
+    "library_file_id": "libfile_aadea28d7ae081919ed8b442050e5b4b",
+    "sha256": "6e948fdac10a5320bb44a5a7afbd505a5cc1775272f0a10772dd59b2d1cb5036",
+    "frames": 60,
+    "fps": 30,
+    "audio": false
+  },
+  "comparison": {
+    "file": "GRAVITY_R10_MOTION_COMPARE.mp4",
+    "library_file_id": "libfile_6428866fcf8c81919319be178cb0921e",
+    "sha256": "0e50e78c51fedaf218cd76636f0b9963ad80dc510be6142c603ddf66b0b9ae8c",
+    "source_start_frame": 8058,
+    "count": 60,
+    "temporal_shift_frames": 0,
+    "size": [
+      3840,
+      1080
+    ],
+    "audio": false
+  },
+  "technical_verification": "qa/github_motion_r10.json",
+  "restore": [
+    "Download Library archive by ID or available Actions artifact; verify exact ZIP SHA and CRC.",
+    "Restore artifact paths render_frames and outputs beneath gravity. Receipt filename keys map frames via original render-lock.",
+    "Checkout source commit1e70c5a. Saved frame8058 blend uses relative EXR path preserving outputs/native-* and outputs/native-room-cache hierarchy.",
+    "Cache manifest retains original runner cache_path. When relocating cache, retain original manifest and only update path in a copy; verify unchanged provenance/cache_identity/EXR digest.",
+    "Rebuild other frames only from recorded source and runtime when needed; a successful restore is not visual approval."
+  ]
+}

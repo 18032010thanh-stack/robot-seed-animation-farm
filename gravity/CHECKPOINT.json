@@ -9,30 +9,30 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R10_INTEGRATED_THREE_ACTUAL_KEYS_REVIEWED_FULL_MOTION_REQUESTED_NOT_FINAL",
+    "gate": "R10_ALL60_ACTUAL_PAIRS_REVIEWED_VISUAL_FAIL_TARGETED_REPAIRS",
     "source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
-    "qa": "qa/wide_r10_integration_gate.json"
+    "qa": "qa/wide_r10_overall_actual_review.json"
   },
   "verified_milestones": {
     "controller": "Supplied MASTER read;18 supplied checksums verified; original toolkit retained in control.",
     "source": "analysis/source.json;34015frames30fps1920x1080, original reference kept private.",
-    "cloud": "R07 and R08 complete60-frame native runs downloaded with source/receipt/cache/coverage validation; both remain visual FAIL.",
+    "cloud": "R07,R08,R10 complete60-frame native runs downloaded and validated. R10 all60 pairs and body/feet/FX details reviewed; visual FAIL remains.",
     "native_method": "Editable native contour meshes/materials. Direct mode has no image input; cached mode admits only verified Blender EXR, never reference pixels.",
     "source_analysis": "analysis/shotmap_index.json:16 frozen maps plus3 active-interval shots,892 editorial segments indexed over all34015frames with no gap/overlap.7563 explicit inspected source frames after dedup; sampling/blur/audio limitations remain. This is not production completion.",
     "current_repairs": "HandD five actual keys, FXR09d three actual keys and roomM canonical actual were reviewed before integration. R10 actual8058/8098/8117 verifies integration and cache layout.",
     "audio": "Original AAC packet/PCM/timestamp preservation technically verified. No subjective listening PASS.",
-    "preservation": "README indexes all native archives. New R10 three key scenes plus native M cache and four F head keys are durably preserved with source bindings."
+    "preservation": "README indexes native archives including R10 complete GitHub artifact and exact60-frame comparison. O/W2/G actual files verified; their durable combined archive is next."
   },
   "in_progress": [
-    "R10 full60-frame GitHub motion gate; source1e70c5a stays frozen with open graphics defects.",
-    "Insert G from F actual findings: retain corrected head contour/timing; repair tonal arc, visible CHEST closure and early L-shaped surface. F remains frozen and preserved.",
-    "Vault N actual8098 improves hazard placement but globally transforms beam/plate/hardware incorrectly; rejected as an active replacement. Independent source diagnosis for O is in progress.",
-    "Wall W1 actual rejected: dense procedural mottling differs from painted steel. W2 uses sparse observed native contours and directional scuffs; no active replacement yet."
+    "Hand E: repair projected wrist-cap/return disconnect8082–8084 while retaining HandD material/lower boundary gains.",
+    "FX E: repair narrow regular plume8083–8089; preserve correct skeleton/circle/label timing.",
+    "Insert H from G: repair ARM_R/SEAT/RIGHT_LEG exposed internal strokes and late warm-band occlusion; G4 actual keys frozen.",
+    "Room P integration: preserve O independent vault geometry and W2 sparse painted contours, correct observed window projection/material; no other scene propagation."
   ],
   "next": [
-    "Download R10 outputs, verify every frame/source/receipt/cache hash, assemble exact same-timeline comparison and inspect all60 frames.",
-    "Finish F actual gate; correct observed head shading and chest/occlusion root causes before full26-frame insert motion.",
-    "Continue remaining visual defects within the real interval before reusing its foundation in dependent scenes."
+    "Finish isolated HandE/FXE/insertH actual gates using frozen source and reusable native cache where applicable.",
+    "Preserve O/W2/G native scenes and receipts with committed source bindings.",
+    "Render same-scene room integration at actual8098, compare directly, correct remaining defects before a new cloud affected-interval run."
   ],
   "limitations": [
     "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",
@@ -43,10 +43,11 @@
   "run": {
     "id": 49026649120,
     "commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
-    "state_last_observed": "plan completed SUCCESS; render step in progress; no cloud R10 frame downloaded yet",
+    "state_last_observed": "All3 jobsSUCCESS;60native frames and exact comparison downloaded, hash/source/cache verified; all60 visually reviewed, FAIL with targeted fixes.",
     "plan_job": 150800642071,
     "render_job": 150800706536,
-    "qa": "qa/wide_r10_integration_gate.json"
+    "qa": "qa/github_motion_r10.json",
+    "assemble_job": 150806981061
   },
   "new_request": "G_RISE_WIDE_A_R10_INTEGRATED_MOTION_8058_8117",
   "previous_run": {

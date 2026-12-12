@@ -1,0 +1,840 @@
+{
+  "status": "INDEPENDENT_ACTUAL_N_REJECTED_SOURCE_GEOMETRY_RESOLVED_FOR_O_PENDING_NATIVE",
+  "source_frame_zero_based": 8098,
+  "timestamp_rational": "4049/15",
+  "source_fps": 30,
+  "coordinate_system": "960x540 design pixels, origin top-left, x right/y down; original image1920x1080, coordinates divide native pixels by2.",
+  "provenance": {
+    "reference_png": "outputs/compare-r10-vault-n/REFERENCE_F008098.png",
+    "reference_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+    "native_N_png": "outputs/local-r10-vault-n/frame_008098.png",
+    "native_N_sha256": "d750426f65a468b40b22a6ad622965fb8f3d01efa6cab755d3c9bcc44ffd9fc3",
+    "native_N_source_sha256": "5b15f426cbe70148fbbd287221cb56029cf116040a53fb17ac9b982b00692283",
+    "N_proposal": "qa/reproposals/room_r08n.py",
+    "N_proposal_sha256": "c51f9346e32a89e493984b21fe01ac5e72ebff8d8beebd5c4840af0046c075b2",
+    "M_proposal": "qa/reproposals/room_r08m.py",
+    "M_proposal_sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+    "comparison": "outputs/compare-r10-vault-n/GRAVITY_VAULT_N_COMPARE_F008098.png",
+    "zero_timestamp_shift": true
+  },
+  "inspected_artifacts": [
+    "Original source/oldM/N actual8098 paired vault crop at native scale.",
+    "Source design-coordinate grid in outputs/compare-r10-integrated/SOURCE_VAULT_GRID_F008098.png.",
+    "Private source upper/center/lower crops,4plate crops, utility and bar details; brightness2.5 QA view only to distinguish dark lines.",
+    "Sparse manually authored arc/quad/bolt overlay on source, checked visually after correcting lower contour locations with sparse1D contrast cross-sections."
+  ],
+  "actual_findings": [
+    {
+      "part": "rim_vs_face",
+      "finding": "N hazard sequence and lower-right extent improve but fitting5paint centroids cannot determine inner disk/flange curves. At source y150, face edge is nearx148, inner-flange edge167.5, outer-flange edge197.5 and exterior230. M face right edge near179 is materially too wide; N projected face also remains too wide.",
+      "consequence": "Use4independent native contours with observed thickness; do not apply a common affine to inherited whole prop."
+    },
+    {
+      "part": "upper_brace",
+      "finding": "Source visible top edge starts near(0,71) and meets the inner arc around(133,98); bottom edge runs near(0,91) to(158,118). Its left vertical join is nearx66. M beam is lower/longer; N turns it into a steeper diagonal across the disk.",
+      "consequence": "Author observed band and endpoints independently of rim."
+    },
+    {
+      "part": "unsupported_lower_brace",
+      "finding": "The source lower quadrant is formed by curved face/flange boundaries and wear, with no evidence of M straight beam acrossy260–290.",
+      "consequence": "Remove that inherited beam rather than transform it."
+    },
+    {
+      "part": "utility_plate",
+      "finding": "Source inset is clipped at left, right edge nearx45, upper edge aroundy146–150 and bottomy192–196; inner right edge nearx37 and short dark slot ends nearx24,y169.5. N moves this prop out of the visible crop.",
+      "consequence": "Preserve separate directly observed quadrilateral and slot projection."
+    },
+    {
+      "part": "plates",
+      "finding": "Four plates are evidenced: top partly cropped, upper right, lower right and low-left. Each contains one large bolt, not6small tangent-aligned two-bolt boxes.",
+      "consequence": "Use the recorded independent quadrilaterals/one-bolt centers. Hidden top edge stays an explicit inference."
+    },
+    {
+      "part": "bolts",
+      "finding": "Visible bolt positions follow an inner flange sequence, intermediate plate/exposed-bolt sequence and outer carrier sequence. One regular24-bolt circle does not explain these landmarks.",
+      "consequence": "Place sparse explicit heads with differing radii and preserve source occlusions."
+    },
+    {
+      "part": "hazard_shapes",
+      "finding": "All5source ochre patches have oblique ends with varying footprint. Matching centroids alone does not match their silhouettes; source rim width varies with projection.",
+      "consequence": "Keep N source centroid/color evidence but replace constant-angle sector shapes with the recorded slanted quads."
+    },
+    {
+      "part": "surface",
+      "finding": "Both native variants still look cleaner/more uniformly shaded than the source, which includes broad cool paint loss, seam wear and vertical rust.",
+      "consequence": "Geometry O does not approve material detail; actual O comparison must retain this visible limitation."
+    }
+  ],
+  "observed_sparse_landmarks": {
+    "arcs": {
+      "face": {
+        "points_xy": [
+          [
+            -90,
+            -30
+          ],
+          [
+            -15,
+            0
+          ],
+          [
+            53,
+            25
+          ],
+          [
+            90.5,
+            50
+          ],
+          [
+            116.5,
+            75
+          ],
+          [
+            133,
+            100
+          ],
+          [
+            144,
+            125
+          ],
+          [
+            148,
+            150
+          ],
+          [
+            147,
+            175
+          ],
+          [
+            138.5,
+            200
+          ],
+          [
+            121.5,
+            225
+          ],
+          [
+            88.5,
+            250
+          ],
+          [
+            67,
+            260
+          ],
+          [
+            36,
+            268
+          ],
+          [
+            0,
+            271
+          ],
+          [
+            -150,
+            290
+          ]
+        ],
+        "classification": "Visible anchors with x>=0 and0<=y<=315 are source observations, manually assisted by sparse local line-contrast checks. Negative-x/y anchors and offscreen tail are authoring extrapolation only."
+      },
+      "inner_flange": {
+        "points_xy": [
+          [
+            0,
+            -30
+          ],
+          [
+            49,
+            0
+          ],
+          [
+            89,
+            25
+          ],
+          [
+            118,
+            50
+          ],
+          [
+            140,
+            75
+          ],
+          [
+            155,
+            100
+          ],
+          [
+            163.5,
+            125
+          ],
+          [
+            167.5,
+            150
+          ],
+          [
+            167,
+            175
+          ],
+          [
+            160.5,
+            200
+          ],
+          [
+            147,
+            225
+          ],
+          [
+            124.5,
+            250
+          ],
+          [
+            82,
+            275
+          ],
+          [
+            52,
+            285
+          ],
+          [
+            0,
+            291
+          ],
+          [
+            -100,
+            315
+          ]
+        ],
+        "classification": "Visible anchors with x>=0 and0<=y<=315 are source observations, manually assisted by sparse local line-contrast checks. Negative-x/y anchors and offscreen tail are authoring extrapolation only."
+      },
+      "outer_flange": {
+        "points_xy": [
+          [
+            61,
+            -30
+          ],
+          [
+            101,
+            0
+          ],
+          [
+            131.5,
+            25
+          ],
+          [
+            154.5,
+            50
+          ],
+          [
+            172.5,
+            75
+          ],
+          [
+            184,
+            100
+          ],
+          [
+            193.5,
+            125
+          ],
+          [
+            197.5,
+            150
+          ],
+          [
+            197.5,
+            175
+          ],
+          [
+            193,
+            200
+          ],
+          [
+            182.5,
+            225
+          ],
+          [
+            168,
+            250
+          ],
+          [
+            144,
+            275
+          ],
+          [
+            107.5,
+            300
+          ],
+          [
+            83,
+            310
+          ],
+          [
+            48,
+            320
+          ],
+          [
+            0,
+            330
+          ]
+        ],
+        "classification": "Visible anchors with x>=0 and0<=y<=315 are source observations, manually assisted by sparse local line-contrast checks. Negative-x/y anchors and offscreen tail are authoring extrapolation only."
+      },
+      "outer_rim": {
+        "points_xy": [
+          [
+            108,
+            -30
+          ],
+          [
+            146,
+            0
+          ],
+          [
+            172,
+            25
+          ],
+          [
+            189.5,
+            50
+          ],
+          [
+            205.5,
+            75
+          ],
+          [
+            216,
+            100
+          ],
+          [
+            224,
+            125
+          ],
+          [
+            230,
+            150
+          ],
+          [
+            231,
+            175
+          ],
+          [
+            229,
+            200
+          ],
+          [
+            221,
+            225
+          ],
+          [
+            211.5,
+            250
+          ],
+          [
+            194,
+            275
+          ],
+          [
+            149,
+            300
+          ],
+          [
+            133.5,
+            310
+          ],
+          [
+            110,
+            320
+          ],
+          [
+            80,
+            330
+          ]
+        ],
+        "classification": "Visible anchors with x>=0 and0<=y<=315 are source observations, manually assisted by sparse local line-contrast checks. Negative-x/y anchors and offscreen tail are authoring extrapolation only."
+      }
+    },
+    "upper_brace": {
+      "polygon": [
+        [
+          -100,
+          50
+        ],
+        [
+          133,
+          98
+        ],
+        [
+          151,
+          101
+        ],
+        [
+          158,
+          118
+        ],
+        [
+          -100,
+          74
+        ]
+      ],
+      "visible_top_edge": [
+        [
+          0,
+          70.6
+        ],
+        [
+          133,
+          98
+        ]
+      ],
+      "visible_lower_edge": [
+        [
+          0,
+          91.1
+        ],
+        [
+          158,
+          118
+        ]
+      ],
+      "join": [
+        [
+          66,
+          85
+        ],
+        [
+          66,
+          102.5
+        ]
+      ]
+    },
+    "utility_plate": {
+      "outer": [
+        [
+          -46,
+          140
+        ],
+        [
+          45,
+          150
+        ],
+        [
+          45,
+          196
+        ],
+        [
+          -46,
+          188
+        ]
+      ],
+      "inner": [
+        [
+          -37,
+          151
+        ],
+        [
+          37,
+          157
+        ],
+        [
+          37,
+          188
+        ],
+        [
+          -37,
+          182
+        ]
+      ],
+      "slot": [
+        [
+          -25,
+          166
+        ],
+        [
+          24,
+          169.5
+        ]
+      ]
+    },
+    "plates": [
+      {
+        "label": "top_cropped",
+        "quad": [
+          [
+            71,
+            -8
+          ],
+          [
+            97,
+            3
+          ],
+          [
+            87,
+            20
+          ],
+          [
+            62,
+            7
+          ]
+        ],
+        "bolt": [
+          83,
+          5,
+          5.2
+        ],
+        "confidence": "low for top hidden edge; visible lower outline only"
+      },
+      {
+        "label": "upper_right",
+        "quad": [
+          [
+            155.5,
+            96
+          ],
+          [
+            180,
+            91
+          ],
+          [
+            190,
+            111
+          ],
+          [
+            164,
+            118
+          ]
+        ],
+        "bolt": [
+          173,
+          104,
+          5.1
+        ],
+        "confidence": "high for visible outer contour/one central bolt"
+      },
+      {
+        "label": "lower_right",
+        "quad": [
+          [
+            164,
+            201
+          ],
+          [
+            190,
+            211
+          ],
+          [
+            180,
+            231
+          ],
+          [
+            154,
+            220
+          ]
+        ],
+        "bolt": [
+          170.5,
+          213,
+          5.3
+        ],
+        "confidence": "high for visible contour/one central bolt"
+      },
+      {
+        "label": "bottom",
+        "quad": [
+          [
+            60,
+            287
+          ],
+          [
+            85,
+            279
+          ],
+          [
+            96,
+            301
+          ],
+          [
+            70,
+            311
+          ]
+        ],
+        "bolt": [
+          77,
+          293,
+          5.9
+        ],
+        "confidence": "high for visible contour/one central bolt"
+      }
+    ],
+    "bolt_groups": {
+      "inner_flange": [
+        [
+          49,
+          11,
+          3.6
+        ],
+        [
+          88,
+          32,
+          3.6
+        ],
+        [
+          119,
+          61,
+          3.5
+        ],
+        [
+          142,
+          93,
+          3.7
+        ],
+        [
+          154,
+          124,
+          3.8
+        ],
+        [
+          158.8,
+          155.5,
+          3.7
+        ],
+        [
+          154.3,
+          187.8,
+          3.7
+        ],
+        [
+          140,
+          216.5,
+          3.7
+        ],
+        [
+          116.9,
+          240.7,
+          3.7
+        ],
+        [
+          84.7,
+          261.5,
+          3.8
+        ],
+        [
+          44.6,
+          274.8,
+          3.6
+        ],
+        [
+          1,
+          278,
+          3.6
+        ]
+      ],
+      "between_plates": [
+        [
+          142,
+          48,
+          4.3
+        ],
+        [
+          189,
+          159,
+          4.3
+        ],
+        [
+          140,
+          263,
+          4.5
+        ]
+      ],
+      "outer_carrier": [
+        [
+          163.5,
+          52,
+          4.5
+        ],
+        [
+          192.2,
+          103.5,
+          4.4
+        ],
+        [
+          205,
+          150.5,
+          4.6
+        ],
+        [
+          199,
+          200.3,
+          4.5
+        ],
+        [
+          177.5,
+          245.7,
+          4.7
+        ],
+        [
+          140,
+          286,
+          4.6
+        ]
+      ]
+    },
+    "hazard_quads": [
+      {
+        "polygon": [
+          [
+            152,
+            9
+          ],
+          [
+            173.5,
+            29
+          ],
+          [
+            173.5,
+            41
+          ],
+          [
+            152.5,
+            20
+          ]
+        ],
+        "color": "2d1b13",
+        "target_centroid": [
+          163.22927461139898,
+          24.41580310880829
+        ]
+      },
+      {
+        "polygon": [
+          [
+            197,
+            66
+          ],
+          [
+            212,
+            91
+          ],
+          [
+            207.5,
+            102
+          ],
+          [
+            195.5,
+            79
+          ]
+        ],
+        "color": "4b301d",
+        "target_centroid": [
+          203.82584269662922,
+          84.58539325842696
+        ]
+      },
+      {
+        "polygon": [
+          [
+            225,
+            128
+          ],
+          [
+            229,
+            152
+          ],
+          [
+            218,
+            164.5
+          ],
+          [
+            217,
+            142
+          ]
+        ],
+        "color": "6d541f",
+        "target_centroid": [
+          222.41828621908127,
+          146.8595406360424
+        ]
+      },
+      {
+        "polygon": [
+          [
+            228.5,
+            190
+          ],
+          [
+            223,
+            217
+          ],
+          [
+            209,
+            222.5
+          ],
+          [
+            213,
+            201
+          ]
+        ],
+        "color": "71591f",
+        "target_centroid": [
+          219.1615508885299,
+          207.07148626817448
+        ]
+      },
+      {
+        "polygon": [
+          [
+            208.5,
+            249
+          ],
+          [
+            195.5,
+            272
+          ],
+          [
+            178,
+            275.5
+          ],
+          [
+            190.5,
+            254
+          ]
+        ],
+        "color": "634d1c",
+        "target_centroid": [
+          193.6408345752608,
+          263.3099850968703
+        ]
+      }
+    ],
+    "geometry_uncertainty_design_pixels": {
+      "clear_curves": "approximately1–3; sampled line centers, no entire-edge accuracy claim",
+      "bolt_centers": "approximately1–2",
+      "plate_corners": "approximately1.5–3",
+      "top_cropped_plate_hidden_edges": "unobserved/inferred",
+      "hazard_centroid_colors": "Reuse existing threshold-derived source measurements from N review; threshold excludes some dim edge pixels."
+    }
+  },
+  "method_separation": {
+    "observed": "Visible contours/landmarks, actual native failures, source colors and slanted paint edges.",
+    "inferred": "Offscreen closure and smooth cubic interpolation between sparse points; true original 3D construction is unknown.",
+    "not_used": "No source raster, AI image, pixel mesh or texture enters O; QA images are never render input."
+  },
+  "O_proposal": "qa/reproposals/room_r08o.py",
+  "O_proposal_sha256": "76ffa3f7097af7638b954130aef686481616a5be5717f219610f454474c1d59c",
+  "O_geometry_check": "qa/reproposals/room_r08o_review.json",
+  "private_evidence": {
+    "directory": "/workspace/scratch/44fca4c34926/private-qa-vault-8098",
+    "overlay": {
+      "path": "/workspace/scratch/44fca4c34926/private-qa-vault-8098/SOURCE_SPARSE_LANDMARK_OVERLAY_QA.png",
+      "sha256": "3a2e92e437adbf106bcdd9d688fce04b9b2d4e8146dbdd93e66a1f603868277b"
+    },
+    "landmarks_script_sha256": "c63c8142f48e114bb04b136ece8e2ec83f17b9cc8306b7fa253d915a6f01a60c",
+    "overlay_script_sha256": "a740ade50f7720be9f0ebda99b029d6af677d15f1d65601c74f8410d64f2faa0",
+    "reproduction": "Use the recorded exact source8098 PNG only for QA and the private scripts; the candidate embeds scalar geometry, not these images."
+  },
+  "limits": [
+    "This task inspects one actual frozen frame8098 and source-only crops; no animation or normal-speed playback is claimed.",
+    "O has not rendered. Geometry intersection checks only filter path errors, never prove visual similarity.",
+    "Only visible source projection is constrained; new camera angles or hidden rear construction are not validated.",
+    "Original source software/material technique remains unknown."
+  ],
+  "next_gate": "Parent renders O once in the same complete8098scene, then checks source/M/O contours, hardware, patches, utility, material residuals and whole-frame consistency. Do not adopt until actual evidence supports it."
+}

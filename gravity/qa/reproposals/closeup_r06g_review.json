@@ -1,0 +1,546 @@
+{
+  "status": "G_FROZEN_NATIVE_BUILD_READY_FOR_ACTUAL_GATES_NOT_GRAPHICS_PASS",
+  "candidate": {
+    "path": "qa/reproposals/closeup_r06g.py",
+    "sha256": "d52933ebd2e28448e7d8298aaa66a35268bb3cff6fbede9913a8d1436e307bc9"
+  },
+  "parent_F": {
+    "path": "qa/reproposals/closeup_r06f.py",
+    "sha256": "9f33b52d6600675cf243eb814bfc6e3ca5cc61771e8af7809e1cf816597865c8",
+    "actual_review": "qa/insert_r06f_actual_review.json",
+    "actual_source_sha256": "dc066402188ef9d4e5c06b407207e59f01b725f9764fb1e6ee446ebe0de9795d"
+  },
+  "scope": "Actual source8118–8143 insert only: inner head tonal surface, wrong CHEST closing contour, and early connected slanted surface/L-light. Preserve F outer head/track, actual lower/front chest contour, C field guard and all other parts. No active edit.",
+  "observed_causes": [
+    {
+      "component": "head tone",
+      "observation": "A clearly bounded curved tonal change remains inside the round head. At baseline its luma drop is about8–12. It travels with head geometry but its color/contrast changes through the actual motion.",
+      "method": "Two native filled analytic surfaces clipped to the exact F head circle, with source-measured circular separator and a small temporal color/contrast track. No image or texture input. Reuses the native crescent construction principle already present in head_native; shared helper remains frozen."
+    },
+    {
+      "component": "CHEST return",
+      "observation": "The former closing curve created an unsupported loop under the head and a visible arc aroundy14–20 at8137, when the round head is already absent.",
+      "method": "Keep measured front-outline prefix; return via the hidden head region early and above the frame late. Preserve C drawing order; do not repeat D global inversion."
+    },
+    {
+      "component": "early slanted surface / L edge",
+      "observation": "Source8118 contains a broad gray slanted surface with a dark lower edge, not the old thin loop. Source8126 left light remains near-vertical until its low corner; F/E curves early into a rounded C on a small isolated dark cap.",
+      "method": "Native connected dark surface and gray side plane, plus the source-visible turning facets. Attach the existing guarded light field to that full surface and give it the observed sharper L path; no separate rounded opaque cap and no wider blur."
+    }
+  ],
+  "head_tonal_targets": {
+    "circle": [
+      700.3113388002238,
+      -157.26365733416344,
+      213.5419756919285
+    ],
+    "baseline_circle_max_residual_design_px": 0.7669297380589626,
+    "baseline_circle_rms_residual_design_px": 0.3744036376098971,
+    "source_8126_transported_boundary": [
+      {
+        "x": 601.0,
+        "source_tonal_y": 12.5,
+        "F_transported_baseline_y": 12.5,
+        "difference": 0.0
+      },
+      {
+        "x": 626.0,
+        "source_tonal_y": 23.5,
+        "F_transported_baseline_y": 24.0,
+        "difference": -0.5
+      },
+      {
+        "x": 651.0,
+        "source_tonal_y": 31.5,
+        "F_transported_baseline_y": 31.0,
+        "difference": 0.5
+      },
+      {
+        "x": 676.0,
+        "source_tonal_y": 35.5,
+        "F_transported_baseline_y": 36.5,
+        "difference": -1.0
+      },
+      {
+        "x": 701.0,
+        "source_tonal_y": 37.0,
+        "F_transported_baseline_y": 38.0,
+        "difference": -1.0
+      },
+      {
+        "x": 726.0,
+        "source_tonal_y": 36.0,
+        "F_transported_baseline_y": 37.0,
+        "difference": -1.0
+      },
+      {
+        "x": 751.0,
+        "source_tonal_y": 31.5,
+        "F_transported_baseline_y": 31.5,
+        "difference": 0.0
+      },
+      {
+        "x": 776.0,
+        "source_tonal_y": 24.5,
+        "F_transported_baseline_y": 24.5,
+        "difference": 0.0
+      },
+      {
+        "x": 801.0,
+        "source_tonal_y": 13.5,
+        "F_transported_baseline_y": 13.0,
+        "difference": 0.5
+      }
+    ],
+    "tracked_actual_colors": [
+      {
+        "frame": 8118,
+        "points": [
+          {
+            "baseline_local": [
+              625,
+              60
+            ],
+            "actual_design": [
+              625.0,
+              60.0
+            ],
+            "rgb": [
+              46,
+              48,
+              73
+            ]
+          },
+          {
+            "baseline_local": [
+              650,
+              70
+            ],
+            "actual_design": [
+              650.0,
+              70.0
+            ],
+            "rgb": [
+              47,
+              49,
+              74
+            ]
+          },
+          {
+            "baseline_local": [
+              675,
+              80
+            ],
+            "actual_design": [
+              675.0,
+              80.0
+            ],
+            "rgb": [
+              49,
+              51,
+              76
+            ]
+          },
+          {
+            "baseline_local": [
+              700,
+              85
+            ],
+            "actual_design": [
+              700.0,
+              85.0
+            ],
+            "rgb": [
+              51,
+              50,
+              76
+            ]
+          },
+          {
+            "baseline_local": [
+              750,
+              70
+            ],
+            "actual_design": [
+              750.0,
+              70.0
+            ],
+            "rgb": [
+              52,
+              52,
+              73
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 8122,
+        "points": [
+          {
+            "baseline_local": [
+              625,
+              60
+            ],
+            "actual_design": [
+              624.75,
+              59.0
+            ],
+            "rgb": [
+              46,
+              48,
+              73
+            ]
+          },
+          {
+            "baseline_local": [
+              650,
+              70
+            ],
+            "actual_design": [
+              649.75,
+              69.0
+            ],
+            "rgb": [
+              47,
+              49,
+              74
+            ]
+          },
+          {
+            "baseline_local": [
+              675,
+              80
+            ],
+            "actual_design": [
+              674.75,
+              79.0
+            ],
+            "rgb": [
+              49,
+              51,
+              76
+            ]
+          },
+          {
+            "baseline_local": [
+              700,
+              85
+            ],
+            "actual_design": [
+              699.75,
+              84.0
+            ],
+            "rgb": [
+              50,
+              52,
+              77
+            ]
+          },
+          {
+            "baseline_local": [
+              750,
+              70
+            ],
+            "actual_design": [
+              749.75,
+              69.0
+            ],
+            "rgb": [
+              52,
+              51,
+              73
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 8126,
+        "points": [
+          {
+            "baseline_local": [
+              625,
+              60
+            ],
+            "actual_design": [
+              626.0,
+              41.5
+            ],
+            "rgb": [
+              42,
+              44,
+              67
+            ]
+          },
+          {
+            "baseline_local": [
+              650,
+              70
+            ],
+            "actual_design": [
+              651.0,
+              51.5
+            ],
+            "rgb": [
+              43,
+              45,
+              70
+            ]
+          },
+          {
+            "baseline_local": [
+              675,
+              80
+            ],
+            "actual_design": [
+              676.0,
+              61.5
+            ],
+            "rgb": [
+              46,
+              48,
+              71
+            ]
+          },
+          {
+            "baseline_local": [
+              700,
+              85
+            ],
+            "actual_design": [
+              701.0,
+              66.5
+            ],
+            "rgb": [
+              48,
+              47,
+              71
+            ]
+          },
+          {
+            "baseline_local": [
+              750,
+              70
+            ],
+            "actual_design": [
+              751.0,
+              51.5
+            ],
+            "rgb": [
+              48,
+              48,
+              69
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 8130,
+        "points": [
+          {
+            "baseline_local": [
+              650,
+              70
+            ],
+            "actual_design": [
+              654.5,
+              2.0
+            ],
+            "rgb": [
+              38,
+              38,
+              59
+            ]
+          },
+          {
+            "baseline_local": [
+              675,
+              80
+            ],
+            "actual_design": [
+              679.5,
+              12.0
+            ],
+            "rgb": [
+              38,
+              38,
+              59
+            ]
+          },
+          {
+            "baseline_local": [
+              700,
+              85
+            ],
+            "actual_design": [
+              704.5,
+              17.0
+            ],
+            "rgb": [
+              38,
+              38,
+              59
+            ]
+          },
+          {
+            "baseline_local": [
+              750,
+              70
+            ],
+            "actual_design": [
+              754.5,
+              2.0
+            ],
+            "rgb": [
+              38,
+              38,
+              56
+            ]
+          }
+        ]
+      }
+    ],
+    "baseline_analytic_RGB_fit": {
+      "cool": {
+        "points": 1145,
+        "mae_rgb": [
+          0.8838446176364843,
+          1.2863353476304313,
+          1.7133380431525163
+        ],
+        "p95_channel_abs_error": 3.1990554814823917
+      },
+      "light": {
+        "points": 1089,
+        "mae_rgb": [
+          0.9269401653871163,
+          0.8464001833905551,
+          1.2186643238600188
+        ],
+        "p95_channel_abs_error": 2.3801677474528957
+      }
+    },
+    "temporal_data_fit": "Exact source clip,8118–8132; common contrast plusRGBoffset fitted to identified head interior. At8133 onward the last fitted material state holds while the head exits; no hidden head movement/material claim."
+  },
+  "early_plate_targets": {
+    "8118_gray_to_ink_lower_edge": [
+      [
+        655,
+        131.0
+      ],
+      [
+        660,
+        133.0
+      ],
+      [
+        675,
+        134.5
+      ],
+      [
+        690,
+        136.0
+      ],
+      [
+        705,
+        137.0
+      ]
+    ],
+    "8126_lit_footprint": "See private EARLY_LIT_EDGE_ROWS_F008126.json; source left stem appears atx646–651/y105, while F lights fromy100/x649–658. Source broad lower corner persists throughy125.",
+    "uncertainty": "Approximately1–3designpx for partly covered slab/facets; thin goldL marks and arm/chalk occluders remain separately authored and unchanged."
+  },
+  "geometry_preflight": {
+    "report": "qa/reproposals/closeup_r06g_geometry.json",
+    "sha256": "cf884a72b576570d791e52649b62ef0731296ab8e0b56a7ff58527c09d7ecd40",
+    "checker": "qa/reproposals/check_closeup_r06g.py",
+    "checker_sha256": "700e4b190d0259c699690817f3036f43223256d1a464921255f4b156b527e428",
+    "result": "G_NATIVE_GEOMETRY_PREFLIGHT_NOT_RENDERED",
+    "F_G_outer_head_mesh_vertices_exact_at": [
+      8118,
+      8126,
+      8130,
+      8137
+    ],
+    "changed_existing_functions": [
+      "_right_reveal_surface",
+      "_round_head"
+    ],
+    "preserved_existing_functions": 58,
+    "native_builds": [
+      {
+        "frame": 8118,
+        "objects": 174,
+        "triangles": 29475,
+        "analytic_head_surfaces": 2,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8126,
+        "objects": 182,
+        "triangles": 29482,
+        "analytic_head_surfaces": 2,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8130,
+        "objects": 181,
+        "triangles": 46543,
+        "analytic_head_surfaces": 2,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8137,
+        "objects": 185,
+        "triangles": 42379,
+        "analytic_head_surfaces": 2,
+        "image_backed_inputs": 0
+      }
+    ]
+  },
+  "preservation": {
+    "F_head_tracks_exact": true,
+    "C_guard_exact": true,
+    "front_chest_silhouette_prefix_exact": true,
+    "shared_deps_changed": false,
+    "active_closeup_sha256_at_freeze": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5"
+  },
+  "evidence_directory": "private_reference/qa/insert_upper_surface_g",
+  "source_evidence": [
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/TONAL_ARC_SOURCE_PROBES_F008118.png",
+      "sha256": "ed54a84e68ae4d3c0d2d54bdd6ad7664b34b36ab803d916f05f2f34f80d12008"
+    },
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/CHEST_RETURN_SOURCE_C_F008137.png",
+      "sha256": "1b5029f91035b22ef869124eca1c62f0811e39cefa8edb608c971916474b4056"
+    },
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/SOURCE_EARLY_CARRIER_8118_8126_8127_QA.png",
+      "sha256": "51987f7d871315ae079a3a9fa1950ab6dce0b2ec3d61a2178fdc127ac67b8cdf"
+    },
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/HEAD_ANALYTIC_TONE_FIT.json",
+      "sha256": "f8da3ae6311a4ed7cbd11b2557a54b9c6d5d215d743a9ea77097a98bb0148328"
+    },
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/HEAD_TONAL_GEOMETRY_TEMPORAL.json",
+      "sha256": "a8fc95d86ee1572cbdc345923ac1210e7719972d39b2bdb7f1b23798c05249b3"
+    },
+    {
+      "path": "private_reference/qa/insert_upper_surface_g/EARLY_PLATE_VERTICAL_PROFILES.json",
+      "sha256": "1bf2addb473699baf1efaf71ef1799131cc17d74c4a7988092d602f59cca3cfb"
+    }
+  ],
+  "limits": [
+    "Native actuals are required; geometry and photometric fits are not graphics approval.",
+    "The8137existing comparison is actualC, not an unrenderedF/E image. G8137 is the authorized later gate if preceding actuals hold.",
+    "Source8123 tone-fit has larger local residuals (95th-percentile channel error about10/255); do not claim intermediate tone fidelity before actual continuous QA.",
+    "Facet emergence at8124–8127 and the leftL material softness remain unverified in motion.",
+    "Other source differences in body/cloth/basin, thin marks and shading remain outside this bounded patch."
+  ],
+  "sequential_actual_gates": [
+    8118,
+    8126,
+    8130,
+    8137
+  ],
+  "render_policy": "16samples/3CPUthreads; each actual key saved as blend+receipt, same frozen6-file old-room/config producer. Stop expanding gates on a serious new regression."
+}

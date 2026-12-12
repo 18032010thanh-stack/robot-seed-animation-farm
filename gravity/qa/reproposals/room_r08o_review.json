@@ -1,0 +1,55 @@
+{
+  "status": "FROZEN_SOURCE_BASED_NATIVE_GEOMETRY_PROPOSAL_PENDING_ACTUAL_F8098",
+  "parent": "qa/reproposals/room_r08m.py",
+  "parent_sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+  "candidate": "qa/reproposals/room_r08o.py",
+  "candidate_sha256": "76ffa3f7097af7638b954130aef686481616a5be5717f219610f454474c1d59c",
+  "source_landmarks": "qa/vault_r08n_independent_review.json",
+  "changes": [
+    "Replace one axis-aligned ellipse stack with4independently observed projected right contours.",
+    "Replace regular hazard sectors with5slanted sparse quads using N source-color values.",
+    "Independently place one observed upper brace and utility plate; remove unsupported lower straight brace.",
+    "Replace6small two-bolt tangent plates/regular bolt circle with4observed one-bolt plates and3explicit hardware groups."
+  ],
+  "preservation": {
+    "outside_vault_geometry_block_byte_identical": true,
+    "prefix_sha256": "b43b3b10e4b163f85fc0efe4adad6a7ed031287e6a377ecdef0bb32f2df0ace1",
+    "suffix_from_vaultscratches_sha256": "5972ca0fe667c86f2dd3ebb5a8a92a6836aee3fe3b235c907048c8d9cfe98463",
+    "original_wear_random_sampling_byte_identical": true,
+    "additional_random_calls": 0,
+    "wall_window_tally_floor_basin_code_unchanged": true,
+    "active_source_unchanged": true,
+    "legacy_REFERENCE_ROOM_vault_center_radii": "Unused M metadata retained under outside-block preservation; O geometry uses four explicit local contours."
+  },
+  "geometry_only_checks": {
+    "python_ast_valid": true,
+    "visible_arc_min_separation_design": {
+      "face__inner_flange": 19.436797695999985,
+      "inner_flange__outer_flange": 28.98606515047618,
+      "outer_flange__outer_rim": 30.42877196739593
+    },
+    "all12simple_polygons_no_nonadjacent_edge_crossing": true,
+    "samples_are_actual8098_geometry_only": true,
+    "rendered": false
+  },
+  "limits": [
+    "Sparse points are manually observed with local contrast assistance, not exact full-edge segmentation. Visible curve uncertainty generally1–3design pixels; glare, compression and plate occlusions increase it.",
+    "Top plate upper extent and offscreen closures are inferred and must remain outside the visible crop.",
+    "Door face/wear palette remains M and may still differ strongly; this candidate resolves geometry before expanding material work.",
+    "No native render, visual approval, animation approval or final-scene completion is claimed."
+  ],
+  "next_actual_gate": {
+    "frames": [
+      8098
+    ],
+    "render": "Parent renders the candidate in the existing full actual scene, then compares source/M/O at zero shift.",
+    "checks": [
+      "Four rim/face contours and left-edge exits",
+      "single brace slope/ends and utility visibility",
+      "all4single-bolt plates and3hardware paths",
+      "slanted5patches at observed centroids",
+      "outside-vault pixels unchanged apart from coverage changes",
+      "full-frame silhouette and floor contact; no false lower beam"
+    ]
+  }
+}

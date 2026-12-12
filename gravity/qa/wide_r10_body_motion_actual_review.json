@@ -1,0 +1,243 @@
+{
+  "schema": "gravity-motion-review/3",
+  "status": "ACTUAL_R10_ALL60_BODY_REVIEWED_WRIST_CAP_RETURN_FAIL_GRAPHICS_OPEN",
+  "run_id": 49026649120,
+  "source_commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
+  "native_source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+  "character_sha256": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+  "source_mp4_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reviewed_frame_indices": [
+    8058,
+    8059,
+    8060,
+    8061,
+    8062,
+    8063,
+    8064,
+    8065,
+    8066,
+    8067,
+    8068,
+    8069,
+    8070,
+    8071,
+    8072,
+    8073,
+    8074,
+    8075,
+    8076,
+    8077,
+    8078,
+    8079,
+    8080,
+    8081,
+    8082,
+    8083,
+    8084,
+    8085,
+    8086,
+    8087,
+    8088,
+    8089,
+    8090,
+    8091,
+    8092,
+    8093,
+    8094,
+    8095,
+    8096,
+    8097,
+    8098,
+    8099,
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117
+  ],
+  "fps": 30,
+  "frame_count": 60,
+  "duration_seconds": 2,
+  "temporal_shift_frames": 0,
+  "native_frames": "outputs/github-r10/frames",
+  "source_frames_reused": "private_reference/qa/r08_motion",
+  "native_video": "outputs/github-r10/GRAVITY_R10_GITHUB_MOTION.mp4",
+  "verification": {
+    "technical_record": "outputs/github-r10/TECHNICAL_VERIFICATION.json",
+    "technical_record_sha256": "6601e212c48d5d6bcbf1fc553b842b56530de948aa29f7fcb79ab4c36d2d4a91",
+    "all60_native_png_sha_match_R10_technical_record": true,
+    "all60_source_png_sha_match_previous_exact_R08_extraction_manifest": true,
+    "source_extracts_redecoded": false,
+    "native_external_reference_inputs": 0,
+    "evidence_manifest": "private_reference/qa/r10_body_motion/manifest.json",
+    "evidence_manifest_sha256": "cd9503b5645fad78442e04dfca89801c40fd43c74ac39b98f4ec88214530b4a8"
+  },
+  "inspection_method": {
+    "body": "All60 exact source/native pairs, chronological15 pages of4 frames; identical original-pixel crop[748,430,1218,735],1:1. This covers near hand, both shoulders/neck junction, garment, legs and feet; not the whole face or whole room.",
+    "feet": "All60 exact source/native pairs,5 pages of12 frames; crop[772,664,1054,722],2x nearest-neighbor.",
+    "hand_transition": "Every frame8077–8086 additionally inspected in crop[760,470,940,620],2x nearest. Keys8058/8070/8098/8117 inspected in[760,460,940,620],2x nearest.",
+    "critical_cap": "8081/8082/8084/8098 examined at4x nearest in[772,500,832,574], with original-pixel dark-run probes. No geometric registration, rescale alignment or timestamp shift.",
+    "pages_visually_inspected": 24,
+    "normal_speed_subjective_playback": false,
+    "audio_listening": false
+  },
+  "findings": [
+    {
+      "id": "R10_WRIST_CAP_RETURN_MID_TRANSITION",
+      "status": "FAIL_VISIBLE_LOCAL_STROKE_RELATION",
+      "priority": "repair_before_body_graphics_approval",
+      "frames": [
+        8081,
+        8082,
+        8083,
+        8084
+      ],
+      "observed": "At8081 the native cap still touches the outer finger-return stroke. At8082–8084 the native cap separates into a short independent mark on the forearm, while the source upper dark cap remains joined to the finger-return at the clearly inspected8082/8084 positions. This is a projected ink/shape-relationship mismatch, not a detached anatomical limb.",
+      "evidence": "private_reference/qa/r10_body_motion/WRIST_CAP_008081_008098.png",
+      "diagnostic_design_px": {
+        "8082_row271": {
+          "source_dark_run": [
+            398.5,
+            403.5
+          ],
+          "native_finger_run": [
+            398.5,
+            400.0
+          ],
+          "native_cap_run": [
+            402.0,
+            404.0
+          ]
+        },
+        "8084_row271": {
+          "source_dark_run": [
+            401.5,
+            406.5
+          ],
+          "native_finger_run": [
+            399.0,
+            400.5
+          ],
+          "native_cap_run": [
+            404.5,
+            405.5
+          ]
+        },
+        "threshold": "maxRGB<85 at original-pixel row; approximate0.5–1designpx edge uncertainty. Adjacent rows and4x original crops confirm the gap."
+      },
+      "cause_scope": "Cap anchors are close to the source locally; the return stroke does not reach the same intermediate position. Reassess their shared projected connection through8077–8086 instead of translating the whole wrist or adding an unrelated black patch.",
+      "limits": "Lower band/hand contact is partly chalk-occluded during formation. Do not infer hidden anatomy or claim an exact source detachment frame from these crops. Late8098 is a separate shorter-cap configuration and must stay intact."
+    },
+    {
+      "id": "R10_COUPLED_LOAD_EVENTS",
+      "status": "CONFIRMED_AT_CORRESPONDING_FRAMES",
+      "frames": [
+        8097,
+        8098,
+        8099,
+        8100,
+        8101,
+        8102,
+        8107,
+        8108,
+        8109,
+        8110
+      ],
+      "observed": "The near shoulder and central hem drop together at8099 and8108; the near fist responds in the opposite direction by a smaller amount. Both impacts and subsequent holds/rebounds occur on the source frames. The planted foot geometry does not translate rigidly with the upper body.",
+      "diagnostics_design_px": {
+        "8098_to8099": {
+          "source_near_shoulder_dy": 4.5,
+          "native_near_shoulder_dy": 4.75,
+          "source_hem_at_x430_dy": 4.5,
+          "native_hem_at_x430_dy": 5.0,
+          "source_near_fist_dy": -2.0,
+          "native_near_fist_dy": -1.5
+        },
+        "8107_to8108": {
+          "source_near_shoulder_dy": 3.25,
+          "native_near_shoulder_dy": 3.5,
+          "source_hem_at_x430_dy": 2.0,
+          "native_hem_at_x430_dy": 2.0,
+          "source_near_fist_dy": -0.5,
+          "native_near_fist_dy": -0.75
+        },
+        "method": "Visible warm-rim/ink-edge probes; not anatomical joint coordinates or a physical-force solve. Approximately0.5–1designpx uncertainty."
+      },
+      "action": "Preserve established coupled-body controls, contact anchors and beat timing during the cap/return repair."
+    },
+    {
+      "id": "R10_BODY_TOPOLOGY_CONTINUITY",
+      "status": "NO_NEW_CRITICAL_BODY_DETACH_OBSERVED",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "Across all60 body pairs, the near wrist/forearm filled surface, near sleeve/U fold, neck/far-shoulder junction, central garment and both legs stay connected. No newly detached gray lobe, background slit through the body, exposed self-crossing, remote warm filament or added limb is visible. The new wrist ink gap above is a separate visible defect and is not waived by this finding.",
+      "limits": "This is chronological image continuity, not a normal-speed perception or final graphic approval."
+    },
+    {
+      "id": "R10_FEET_CONTACT",
+      "status": "TEMPORAL_PLANTING_RETAINED_STATIC_APPEARANCE_OPEN",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "The all60 enlarged foot pairs show no new lift, skate, one-frame bank pop or toe exposure jump during the upper-body impacts or late camera advance. Far toe/sole concealment remains substantially better than the older exposed-wedge version.",
+      "residual": "The near trouser cuff and ankle retain overly clean/angular dark edges. Two separated gold/cream traces read more like a fork at the near ankle, whereas the source has a narrower, shaded warm return and softer cuff/contact. The foreground bank remains cleaner and more planar locally. The far ankle/arch gray and warm strip also remain simplified.",
+      "action": "Keep planted-contact coordinates. Any future near-ankle/cuff correction must address visible contour/shading, not hide a wrong upper shape with more foreground cover."
+    },
+    {
+      "id": "R10_HAND_D_PLANES_AND_RETURN",
+      "status": "IMPROVEMENTS_RETAINED_WITH_STATIC_RESIDUALS",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "The restored lower forearm gray area and darker mature cap survive the full sequence. No recurrence of the old outside-fill gold filament or long black cap hook was seen. Early crease/lower-plane transitions still look too regular and can read as a second line; the hand/finger block differs from the source.",
+      "additional_local_residual": "At8082 the gray lower return aroundx414–418 is approximately1.5–2designpx above the source gray extent. By8084 the discrepancy is about0.5–1.5px. This is a small local contour/material residual, not proof of a whole-arm timing failure. Some threshold outliers are chalk occlusion and were excluded.",
+      "action": "Do not change D lower forearm/materials incidentally during the cap-to-return attachment repair."
+    },
+    {
+      "id": "R10_GARMENT_AND_SLEEVE_STYLE",
+      "status": "FAIL_REMAINING_GRAPHIC_SIMILARITY",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "The front garment is smoother and has fewer directional creases/scuffs than the source. Its broad shading strip and hem are too regular. The far sleeve still has a cleaner, more triangular silhouette/seam treatment and uniform shading. These differences remain visible before the chalk overlay and are not justified by matched motion timing.",
+      "action": "Record for separate bounded cloth-contour/shading work; do not conflate them with the wrist or re-time a correct load event."
+    }
+  ],
+  "scope_limits": [
+    "Only this60-frame,2-second source shot is reviewed here; it does not approve the rest of the1133.833-second picture timeline.",
+    "Normal-speed perceptual playback and audio listening are not established. The reviewed native QA clip has no audio.",
+    "Root owns FX, camera, wall/room and full-composition review. Their visible differences are not independently approved by these body crops.",
+    "All observations apply to frozenR10 commit1e70c5a/native source0aaf006b, not later W2/window/local source edits.",
+    "Chronological PNG review and scalar probes support diagnosis but cannot grant physical rig or final production quality."
+  ],
+  "decision": {
+    "all60_body_and_foot_images_reviewed": true,
+    "coupled_impact_timing_retain": true,
+    "new_critical_body_gap_or_foot_lift": false,
+    "wrist_transition_source_similarity": "FAIL8082–8084 cap-to-finger-return relation",
+    "graphics_pass": false,
+    "full_scene_motion_pass": false,
+    "final_scene_pass": false,
+    "next_bounded_candidate": "Hand E cap/return connection through actual8077–8086, preserving mature D contour/materials, body timing, feet and camera. Gate8082 first, then8084 after no regression.",
+    "production_source_modified": false,
+    "render_performed_by_reviewer": false
+  }
+}
