@@ -55,4 +55,7 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 
 - `qa/native_outputs_checkpoint_d_e_basin_m.json`:17native R06d/R06e/basinI–M/HandD/FXR09d frames with17editable scenes; exact source bindings are preserved, including rejected methods.
 
+- `qa/native_outputs_checkpoint_r10_integrated.json`:three integrated R10 actual keys, three editable scenes and the new native room M EXR, with producer provenance.
+- `qa/native_outputs_checkpoint_insert_f_head.json`:four insert F actual keys and editable scenes; corrected head contour/timing retained, other defects remain open.
+
 Local key-frame archives are created by `tools/archive_native_keys.py --spec PATH`. It verifies every PNG receipt, saved scene, committed source bundle and native-cache dependency before packaging. The supplied `control/tools/artifact_manager.py` remains responsible for Actions downloads. An archive is evidence preservation, never visual approval.

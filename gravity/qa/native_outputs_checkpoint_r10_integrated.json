@@ -1,0 +1,34 @@
+{
+  "archive": "outputs/delivery/GRAVITY_R10_INTEGRATED_NATIVE_KEYS.zip",
+  "record": "qa/native_outputs_checkpoint_r10_integrated.json",
+  "source_commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
+  "groups": [
+    {
+      "label": "wide_R10_integrated",
+      "snapshot": "wide-r10-integrated",
+      "kind": "wide_cached",
+      "frames": [
+        8058,
+        8098,
+        8117
+      ],
+      "source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+      "images": "outputs/local-r10-integrated",
+      "receipts": "outputs/source-snapshots/wide-r10-integrated/outputs/native-0aaf006bde29411f",
+      "overrides": {}
+    }
+  ],
+  "cache_dependency": {
+    "include_in_archive": true,
+    "identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "exr_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0"
+  },
+  "bytes": 104095147,
+  "sha256": "275de80414a499cad14c0d7010fe4fa4f0f064231f81be76bc8b0da701894b31",
+  "native_frames": 3,
+  "saved_blend_scenes": 3,
+  "files": 12,
+  "restore": "Extract relative to gravity project root, preserving paths. The included native EXR resolves the saved scenes' relative image paths. If the project root changes, preserve the original manifest and record its hash before changing only cache_path to the extracted EXR absolute path; reverify EXR SHA and unchanged provenance. Source bindings use git show COMMIT:PATH. Original receipts retain their truthful local-uncommitted labels.",
+  "status": "PERSISTED_SOURCE_SHA_CRC_CACHE_PROVENANCE_VERIFIED",
+  "library_file_id": "libfile_ce7d285ab8608191a6932aae8fe30dab"
+}

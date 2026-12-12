@@ -1,0 +1,216 @@
+{
+  "status": "FROZEN_NATIVE_VAULT_PROJECTION_PENDING_ACTUAL",
+  "parent_room_sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+  "candidate_sha256": "c51f9346e32a89e493984b21fe01ac5e72ebff8d8beebd5c4840af0046c075b2",
+  "source_frame": 8098,
+  "source_evidence": [
+    "outputs/compare-r10-integrated/VAULT_F008098.png",
+    "outputs/compare-r10-integrated/SOURCE_VAULT_GRID_F008098.png"
+  ],
+  "problem": "The old axis-aligned vault basis puts its lower ochre mark aroundx142,y277 while the source mark centers aroundx194,y263; appearance differs in structure as well as wear. Old regular sector spacing and uniform bright ochre also differ.",
+  "method": "Apply one native affine basis only around existing vault geometry, preserving its editable parts. Replace regular hazard sectors with five observed angle/radius ranges and sparse median color parameters. No raster or AI image input.",
+  "fit": {
+    "center": [
+      -65.56209252364307,
+      131.97762277091073
+    ],
+    "axes": [
+      294.54341076476857,
+      218.63061864368146
+    ],
+    "angle": 0.2842546020675288,
+    "scale_from_prior_midband": [
+      1.2121128015011051,
+      1.194702834118478
+    ],
+    "band_center_angles": [
+      -0.8721482880907997,
+      -0.5867040777149418,
+      -0.3089527998649458,
+      -0.03553800887784565,
+      0.24660560387279262
+    ],
+    "basis": "Five observed connected ochre regions reduce to five centroids; ellipse conic through them. Constrained all-pixel fit hit bound and was discarded; exact shape still needs native rendered comparison."
+  },
+  "observed_band_components": [
+    {
+      "count": 772,
+      "bbox_design": [
+        152.0,
+        9.0,
+        173.5,
+        40.5
+      ],
+      "centroid_design": [
+        163.22927461139898,
+        24.41580310880829
+      ]
+    },
+    {
+      "count": 890,
+      "bbox_design": [
+        196.0,
+        67.0,
+        211.5,
+        101.5
+      ],
+      "centroid_design": [
+        203.82584269662922,
+        84.58539325842696
+      ]
+    },
+    {
+      "count": 1132,
+      "bbox_design": [
+        217.0,
+        128.0,
+        228.5,
+        164.5
+      ],
+      "centroid_design": [
+        222.41828621908127,
+        146.8595406360424
+      ]
+    },
+    {
+      "count": 1238,
+      "bbox_design": [
+        209.0,
+        190.0,
+        228.5,
+        222.5
+      ],
+      "centroid_design": [
+        219.1615508885299,
+        207.07148626817448
+      ]
+    },
+    {
+      "count": 1342,
+      "bbox_design": [
+        178.0,
+        249.0,
+        208.5,
+        275.5
+      ],
+      "centroid_design": [
+        193.6408345752608,
+        263.3099850968703
+      ]
+    }
+  ],
+  "band_shape_diagnostics": [
+    {
+      "theta_quantiles": [
+        -0.9392735200218021,
+        -0.9295044504666257,
+        -0.8721790256277109,
+        -0.8141037499098353,
+        -0.8029229273803273
+      ],
+      "radius_quantiles": [
+        0.9859506238996438,
+        0.9883604127980311,
+        1.0005983539163008,
+        1.0127935152699776,
+        1.0147506875050674
+      ],
+      "rgb_median": [
+        45.0,
+        27.0,
+        19.0
+      ]
+    },
+    {
+      "theta_quantiles": [
+        -0.6552671673084312,
+        -0.6445673882988026,
+        -0.5863815117252758,
+        -0.52966888914974,
+        -0.5184784781287115
+      ],
+      "radius_quantiles": [
+        0.9854871171065154,
+        0.9873768529430017,
+        1.000701935370301,
+        1.0135393836840196,
+        1.015544682118326
+      ],
+      "rgb_median": [
+        75.0,
+        48.0,
+        29.0
+      ]
+    },
+    {
+      "theta_quantiles": [
+        -0.3836773711283193,
+        -0.37048655662986335,
+        -0.3078148327369514,
+        -0.24897778570720788,
+        -0.23366283310598407
+      ],
+      "radius_quantiles": [
+        0.982244384292905,
+        0.9844000219116799,
+        1.0007677374400288,
+        1.0168690365497708,
+        1.0191053665906948
+      ],
+      "rgb_median": [
+        109.0,
+        84.0,
+        31.0
+      ]
+    },
+    {
+      "theta_quantiles": [
+        -0.11393625120830465,
+        -0.0998317711426693,
+        -0.034430389218177676,
+        0.02776095827096969,
+        0.04025528741865467
+      ],
+      "radius_quantiles": [
+        0.980612046485486,
+        0.9829501883415414,
+        1.0008152542771378,
+        1.018214113150069,
+        1.0204853851426183
+      ],
+      "rgb_median": [
+        113.0,
+        89.0,
+        31.0
+      ]
+    },
+    {
+      "theta_quantiles": [
+        0.16844959640715104,
+        0.1816581478151872,
+        0.24767320656070219,
+        0.3095545444307053,
+        0.3227039026092315
+      ],
+      "radius_quantiles": [
+        0.9798910931480126,
+        0.9821242070527215,
+        1.00089348934357,
+        1.0189890287291132,
+        1.0211575790807101
+      ],
+      "rgb_median": [
+        99.0,
+        77.0,
+        28.0
+      ]
+    }
+  ],
+  "changes_limited_to": "Vault block. All wall, window, tally, floor, basin, character, FX, camera and animation code remains byte-identical. Native cache not rebuilt or adopted.",
+  "limits": [
+    "Five connected hue regions constrain a visible projected arc, not the unknown original construction.",
+    "Color threshold and centroid fitting are diagnostics; no graphics PASS until actual render.",
+    "Unchanged hinges, wear and door palette may still differ and require rendered inspection."
+  ],
+  "combined_source_sha256_direct": "5b15f426cbe70148fbbd287221cb56029cf116040a53fb17ac9b982b00692283"
+}

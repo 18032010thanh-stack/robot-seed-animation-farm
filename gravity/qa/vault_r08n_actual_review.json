@@ -1,0 +1,80 @@
+{
+  "status": "ACTUAL_VAULT_N_REVIEWED_PARTIAL_ARC_GAIN_PROP_TRANSFORM_REGRESSION_NOT_ADOPTED",
+  "frame": 8098,
+  "source_sha256": "5b15f426cbe70148fbbd287221cb56029cf116040a53fb17ac9b982b00692283",
+  "png_sha256": "d750426f65a468b40b22a6ad622965fb8f3d01efa6cab755d3c9bcc44ffd9fc3",
+  "receipt": "outputs/source-snapshots/room-r10n/outputs/native-5b15f426cbe70148/F008098.json",
+  "native_images": 0,
+  "actual_stats": {
+    "build_seconds": 12.22885265700097,
+    "render_seconds": 25.437358510000195,
+    "mesh_objects": 1278,
+    "triangles": 215080
+  },
+  "comparison": "outputs/compare-r10-vault-n/GRAVITY_VAULT_N_COMPARE_F008098.png",
+  "paired_full": "outputs/compare-r10-vault-n/COMPARE_F008098.png",
+  "source_frame_shift": 0,
+  "native_hazard_components_diagnostic": [
+    {
+      "area_px": 1216,
+      "centroid_design": [
+        203.42557565789474,
+        84.31332236842105
+      ],
+      "bbox_design": [
+        191.5,
+        67.5,
+        214.5,
+        100.5
+      ]
+    },
+    {
+      "area_px": 1679,
+      "centroid_design": [
+        222.0437760571769,
+        146.71143537820132
+      ],
+      "bbox_design": [
+        213.5,
+        129.0,
+        229.5,
+        165.0
+      ]
+    },
+    {
+      "area_px": 1862,
+      "centroid_design": [
+        218.78061224489795,
+        206.48872180451127
+      ],
+      "bbox_design": [
+        208.0,
+        188.0,
+        228.5,
+        225.5
+      ]
+    },
+    {
+      "area_px": 1912,
+      "centroid_design": [
+        193.34649581589957,
+        262.79419456066944
+      ],
+      "bbox_design": [
+        177.0,
+        245.0,
+        209.0,
+        280.5
+      ]
+    }
+  ],
+  "observations": [
+    "Five ochre regions now occupy approximately the observed vertical sequence, and the lower ring reaches farther right as in source. The old extra low yellow sector is removed.",
+    "Global affine treatment also rotated and moved the old raised beam, utility plate and hinges; their source placements are not explained by the hazard ellipse. This is a visible regression and must not be adopted.",
+    "Hazard patches remain rectangular sectors; source patch ends are diagonally slanted and vary across the rim. Native median colors reduce the old overbright ochre but individual patches remain flat.",
+    "Door face and annulus wear remain much too clean; the source contains larger cool paint losses, dark scuffs and rust streaks.",
+    "RoomM/bank/contact/character/FX active sources and running R10 cloud commit remain unchanged."
+  ],
+  "decision": "Keep N as rejected partial-method evidence. O must separate projected rim contours from independently observed beam/plate/hardware placement and validate source geometry; do not globally transform the whole old prop.",
+  "next": "Independent same-frame source diagnosis assigned to render_audit after its final source map; no second N render."
+}

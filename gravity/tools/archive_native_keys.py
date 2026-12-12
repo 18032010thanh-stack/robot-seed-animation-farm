@@ -102,6 +102,40 @@ def archive(spec):
             rows.append({'frame': frame, 'paths': paths, 'png_sha256': actual['png_sha256']})
             count += 1
         manifest['groups'].append({**group, 'source_bindings': bindings, 'actual_frames': rows})
+    cache = spec.get('cache_dependency')
+    if cache and cache.get('include_in_archive'):
+        identity = cache['identity']
+        if len(identity) != 64 or any(c not in '0123456789abcdef' for c in identity):
+            raise ValueError('Invalid native cache identity')
+        directory = PROJECT / 'outputs/native-room-cache' / identity
+        cache_manifest = directory / 'manifest.json'
+        cache_image = directory / 'room_linear.exr'
+        data = json.loads(cache_manifest.read_text())
+        provenance = json.dumps(data['provenance'], sort_keys=True,
+                                separators=(',', ':'), allow_nan=False)
+        if (data.get('cache_identity') != identity
+                or hashlib.sha256(provenance.encode()).hexdigest() != identity
+                or data.get('native_only') is not True
+                or data.get('external_reference_inputs') != []
+                or data.get('cache_sha256') != cache['exr_sha256']
+                or digest(cache_image) != cache['exr_sha256']):
+            raise ValueError('Included native cache lacks verified provenance')
+        for group in manifest['groups']:
+            if group['kind'] != 'wide_cached':
+                continue
+            for name, value in data['provenance']['files'].items():
+                if group['source_bindings'].get(name, {}).get('sha256') != value:
+                    raise ValueError('Included cache producer differs from committed source: ' + name)
+        for path in (cache_manifest, cache_image):
+            manifest['files'][relative(path)] = {
+                'sha256': digest(path), 'bytes': path.stat().st_size}
+        manifest['restore'] = (
+            'Extract relative to gravity project root, preserving paths. The included '
+            'native EXR resolves the saved scenes\' relative image paths. If the project '
+            'root changes, preserve the original manifest and record its hash before '
+            'changing only cache_path to the extracted EXR absolute path; reverify '
+            'EXR SHA and unchanged provenance. Source bindings use git show COMMIT:PATH. '
+            'Original receipts retain their truthful local-uncommitted labels.')
     manifest['native_frames'] = manifest['saved_blend_scenes'] = count
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix('.partial.zip')
