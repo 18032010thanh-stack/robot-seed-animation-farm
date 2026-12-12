@@ -1,0 +1,64 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 official Linux x64; Cycles CPU; software geometry emission",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "native-geometry-r01-cycles-cpu-16spp-Standard-1920x1080",
+  "shared_dependencies": [
+    "native_canvas.py",
+    "build_scene.py",
+    "room_native.py",
+    "legacy_contours/*.py",
+    "render_config.json"
+  ],
+  "limits": {
+    "runners": 1,
+    "batch_seconds": 600,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "gravity-rise-canary",
+      "frames": [
+        8098,
+        8098
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "render_config.json"
+      ],
+      "seconds_per_frame": 90,
+      "startup_seconds": 60,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_scene.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ]
+}

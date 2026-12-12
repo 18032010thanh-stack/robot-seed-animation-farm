@@ -1,0 +1,144 @@
+name: Gravity native render control
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/render-request.json, .github/workflows/gravity-native.yml]
+  workflow_dispatch:
+    inputs:
+      reuse_run_ids:
+        description: 'Optional comma-separated earlier run IDs from this repository; verified frame artifacts only'
+        default: ''
+        type: string
+      authorize:
+        description: 'Confirm the current manifest and workload are authorized'
+        required: true
+        type: boolean
+defaults:
+  run:
+    working-directory: gravity
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gravity-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event_name == 'push' || inputs.authorize == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      runtime_kind: ${{ steps.plan.outputs.runtime_kind }}
+      runtime_sha: ${{ steps.plan.outputs.runtime_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Fetch only explicitly selected historical runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.reuse_run_ids }}
+        run: bash control/runtime/fetch_prior.sh prior
+      - id: plan
+        run: |
+          python control/renderctl.py freeze
+          python control/renderctl.py plan --cache prior --github-output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gravity-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            gravity/render-lock.json
+            gravity/render-plan.json
+          if-no-files-found: error
+          retention-days: 14
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gravity-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: needs.plan.outputs.runtime_kind == 'blender'
+        with:
+          path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
+          key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}
+      - name: Install verified Blender only when needed
+        if: needs.plan.outputs.runtime_kind == 'blender'
+        timeout-minutes: 20
+        run: bash control/runtime/setup_blender.sh
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Runtime identity and native Blender
+        run: |
+          blender --version | head -1
+          ffmpeg -version | head -1
+      - name: Render exact missing ranges; preserve valid partial outputs
+        env:
+          BATCH_ID: ${{ matrix.id }}
+        run: python control/renderctl.py run --batch "$BATCH_ID" --out render_frames
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-frames-${{ github.run_id }}-${{ matrix.id }}-${{ github.run_attempt }}
+          path: |
+            gravity/render_frames
+            gravity/outputs
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+  assemble:
+    needs: [plan,render]
+    if: always() && needs.plan.result == 'success' && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gravity-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.plan.outputs.count != '0'
+        continue-on-error: true
+        with:
+          pattern: gravity-frames-${{ github.run_id }}-*
+          path: gravity/rendered
+      - name: Recover previously verified frames for exact assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.reuse_run_ids }}
+        run: bash control/runtime/fetch_prior.sh prior
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Verify assembly tools
+        run: |
+          command -v ffmpeg
+          command -v ffprobe
+      - name: Technical coverage, encode, mux and decode
+        run: python control/renderctl.py assemble --cache prior --cache rendered --out delivery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/delivery
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
