@@ -1,0 +1,120 @@
+{
+  "status": "H_TWO_REQUESTED_GATES_COMPLETE_TOPOLOGY_GAIN_LATE_MATERIAL_FAIL",
+  "source_sha256": "abdc3d0b9f7aff5709d93ceb2e19278e2a29498fe5fd59ec09734cbac19f42a5",
+  "candidate": "qa/reproposals/closeup_r06h.py",
+  "snapshot": "outputs/source-snapshots/insert-r06h",
+  "frames": [
+    {
+      "frame": 8126,
+      "visually_viewed": [
+        "outputs/compare-closeup-r06h/CAP_F008126.png",
+        "outputs/compare-closeup-r06h/RIGHT_F008126.png",
+        "outputs/compare-closeup-r06h/COMPARE_F008126.png"
+      ],
+      "result": "LARGE_LOCAL_TOPOLOGY_IMPROVEMENT_NOT_GRAPHICS_PASS",
+      "improved": [
+        "The three proven wrong black boundaries/triangles through the right gray cap are removed; the source continuous gray surface is now represented.",
+        "The corrected forearm closing edge lies to the right of the chalk cap, close to the observed source interface, rather than diagonally crossing the cap.",
+        "The cap is closer in material tone and contains the source-visible softer cloth crease directions."
+      ],
+      "measured_examples": [
+        {
+          "point": [
+            747,
+            146
+          ],
+          "source": [
+            62,
+            62,
+            74
+          ],
+          "G": [
+            9,
+            8,
+            19
+          ],
+          "H": [
+            64,
+            63,
+            75
+          ]
+        },
+        {
+          "point": [
+            770,
+            125
+          ],
+          "source": [
+            68,
+            67,
+            76
+          ],
+          "G": [
+            9,
+            8,
+            19
+          ],
+          "H": [
+            63,
+            62,
+            74
+          ]
+        }
+      ],
+      "remaining": [
+        "The upper rear-carrier turn immediately left of the gray cap remains too angular compared with the source rounded inward turn.",
+        "The new background detail rectangle has a small exposed right boundary/bright band outside the intended opening nearx830,above the right forearm. This is a new bounded background defect and must be clipped before adoption.",
+        "The new cloth creases are slightly too straight/strong in places; one samplex750,y170 is darker than source.",
+        "Other previously recorded whole-scene errors remain."
+      ],
+      "decision": "Continue the one authorized8137 diagnostic on frozen H to evaluate the independent late material/occlusion phase. No actor corruption severe enough to make that diagnostic uninformative was observed. No scene approval or26frame batch."
+    },
+    {
+      "frame": 8137,
+      "visually_viewed": [
+        "outputs/compare-closeup-r06h/RIGHT_F008137.png",
+        "outputs/compare-closeup-r06h/CAP_F008137.png",
+        "outputs/compare-closeup-r06h/COMPARE_F008137.png"
+      ],
+      "result": "TOPOLOGY_GAIN_WITH_LATE_MATERIAL_REGRESSION_NOT_PASS",
+      "improved": [
+        "The large wrong internal black seat/leg outlines through the gray cap remain removed.",
+        "The smaller/dimmer crest cap is closer to the observed source fragment.",
+        "A horizontal blue background band is now visible through the opening."
+      ],
+      "new_or_exposed_defects": [
+        {
+          "severity": "major",
+          "observation": "The late field first stem becomes a broad bright vertical column with a flat exposed top; source has a thin gold L and gradual warm return.",
+          "cause": "H disabled the helper start_gain while widening the field support to model the lower reflected tail. The thin marker and broad field must have separate visibility/falloff."
+        },
+        {
+          "severity": "moderate",
+          "observation": "The visible blue opening is too wide to the right and the background band is too continuous there.",
+          "cause": "The source dark carrier roof lies higher/rightward around the source blue aperture; G/H roof leaves extra background visible. The earlyx830rectangle leak is a related bounded backdrop-exposure error."
+        },
+        {
+          "severity": "moderate",
+          "observation": "A blue/material triangle persists directly below the warm return instead of the source connected gray surface.",
+          "cause": "The new right-body fill is still too low along its upper-left return at this late phase; the solution is to connect that actual filled surface, not overlay the gap."
+        },
+        {
+          "severity": "moderate",
+          "observation": "A small rounded black stroke cap is visible near the lower end of the chalk cap.",
+          "cause": "The visible outside leg outline currently starts at the former leg-top endpoint. It needs to join the source-visible upper outside edge rather than start as an open stroke inside the visible surface."
+        }
+      ],
+      "remaining": [
+        "Rear-carrier/cloth turns remain too angular and the new creases too straight/heavy.",
+        "The late reflected-light profile is not approved; it must be reassessed after the correct supporting surface/occlusion is present.",
+        "All previously recorded whole-scene/material/contact issues remain."
+      ],
+      "decision": "Freeze H and stop renders. Prepare only bounded I repairs from the observed causes; no26frame batch or graphics/motion pass."
+    }
+  ],
+  "limits": [
+    "H rendered/reviewed only8126and8137; this is not full motion coverage.",
+    "H is immutable and not ready for active adoption. Preserve its strong gray-cap topology gain in the next bounded candidate.",
+    "No source images, AI images or raster scene inputs; original source technology not inferred."
+  ]
+}

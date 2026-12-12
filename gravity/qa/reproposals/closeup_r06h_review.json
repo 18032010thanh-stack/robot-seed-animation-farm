@@ -1,0 +1,127 @@
+{
+  "status": "H_FROZEN_READY_FOR_ACTUAL_8126_THEN_8137_GATE_NOT_PASS",
+  "candidate": {
+    "path": "qa/reproposals/closeup_r06h.py",
+    "sha256": "50ac69870bb0b21c8d1065314a76e985acc0110a5234537e64c4dabfedfabc20"
+  },
+  "snapshot": "outputs/source-snapshots/insert-r06h",
+  "source_sha256": "abdc3d0b9f7aff5709d93ceb2e19278e2a29498fe5fd59ec09734cbac19f42a5",
+  "parent_G_source_sha256": "c58078bfb08806f0a3323708308104cbe9566d96dc8ad7d1dbf9c29578a4bed7",
+  "scope": "Only observed insert8118–8143: repair right-body/forearm topology and rear-carrier occlusion; local late light/material/background opening. No active edit.",
+  "confirmed_geometry_causes": [
+    {
+      "at_frame": 8126,
+      "design_point": [
+        770,
+        125
+      ],
+      "source_rgb": [
+        68,
+        67,
+        76
+      ],
+      "G_rgb": [
+        9,
+        8,
+        19
+      ],
+      "native_cause": "ARM_R closing stroke from _upper_crop, far left of source interface. Source row140 interface center approximately811; G return crosses roughly780."
+    },
+    {
+      "at_frame": 8126,
+      "design_point": [
+        747,
+        146
+      ],
+      "source_rgb": [
+        62,
+        62,
+        74
+      ],
+      "G_rgb": [
+        9,
+        8,
+        19
+      ],
+      "native_cause": "SEAT closed outer stroke, inappropriate internal edge over a continuous gray surface."
+    },
+    {
+      "at_frame": 8126,
+      "design_point": [
+        760,
+        153
+      ],
+      "source_rgb": [
+        31,
+        31,
+        43
+      ],
+      "G_rgb": [
+        9,
+        8,
+        19
+      ],
+      "native_cause": "RIGHT_LEG upper closed stroke. Source has a softer cloth crease; it is not a leg-surface boundary."
+    },
+    {
+      "at_frame": 8118,
+      "design_point": [
+        747,
+        146
+      ],
+      "source_rgb": [
+        60,
+        60,
+        72
+      ],
+      "G_rgb": [
+        9,
+        8,
+        19
+      ],
+      "native_cause": "G early slanted surface dark fill extended across the observed front gray cap."
+    }
+  ],
+  "changes": [
+    "Extend the right-body fill to its actual visible upper region; retain exact lower-leg fill controls and cuff/feet geometry. Draw only the real outside leg/seat outlines, removing the proven internal closing edges.",
+    "Replace the early ARM_R left return with source-measured dark-row interface; retain upper/right forearm silhouette and retain the old8137-and-later return.",
+    "Trim the early rear carrier to its observed boundary left of the front gray region. Add the source-visible soft cloth creases and one native analytic gray material field on the connected body surface.",
+    "Keep C field helper/unsigned endpoint support byte-identical. For the late right field only, use its full support domain with a source-shaped plateau and lower reflected tail, separately from the opaque dark carrier. Local along-path exposure/peak variation replaces the uniform highlight.",
+    "Dim/reduce the overlarge gray crest fragments; add the source-visible thin8135–8137stem and the blue horizontal background band behind actual occluders.",
+    "Preserve G outer head, exact head tracks/tonal field and CHEST geometry/closure. Preserve bone timing/joins, left arm/hand, feet/contact and room dependency."
+  ],
+  "material_method_reassessment": {
+    "evidence": "private_reference/qa/insert_h_shape_audit/WARM_BAND_SOURCE_G_PROFILES.json",
+    "finding": "At8137/x778 source/G half-chroma widths are11/10.5designpx, so blanket narrowing is not supported. Source has a flatter bright section and softer lower tail, whereas G clips below the ridge onto an incorrect blue gap. Peaks elsewhere are partly censored by chalk/gray caps; no global path translation is applied."
+  },
+  "evidence": [
+    "private_reference/qa/insert_h_shape_audit/G_EARLY_BLACK_SHAPE_ATTRIBUTION.json",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_RIGHT_DARK_ROW_RUNS.json",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_G_GRID_F008118.png",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_G_GRID_F008126.png",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_LATE_OPENING_NATIVE.png",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_LATE_STEM_8134_8136.png"
+  ],
+  "preflight": {
+    "path": "qa/reproposals/closeup_r06h_geometry.json",
+    "sha256": "cb734c57d84a9ac6c1b5e91361d2aac8d03c927b6ee8458c7e97c260ce656234",
+    "all26_changed_path_self_crossings": 0,
+    "actual_pose_builds": [
+      8118,
+      8126,
+      8137
+    ],
+    "unchanged_functions": 55,
+    "images": 0
+  },
+  "gate_order": [
+    8126,
+    8137
+  ],
+  "limits": [
+    "No actual H frame reviewed yet. Stop after8126 if a serious new regression appears.",
+    "Late lower-tail profile and local occlusion must be evaluated on the actual render; numeric profile fitting alone is not approval.",
+    "Source crease/gray-fragment/stem outlines have approximately2–3designpx uncertainty; intermediate motion remains unapproved.",
+    "No26frame batch, graphics pass, motion pass or source-technology claim."
+  ]
+}

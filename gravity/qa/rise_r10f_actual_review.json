@@ -1,0 +1,196 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "TWO_GATES_IMPROVED_WINDOW_FRAGMENT_RESIDUAL_NO_FINAL_PASS",
+  "proposal": "qa/reproposals/rise_r10f.py",
+  "proposal_sha256": "1f683f9620950d34065cec0041cb147c74a75e9d52b1999afbbee98be316ca36",
+  "source_sha256": "db326de337cb06aa4a45a6347ca1fb245a1d8d731bf1ea6f925fa024d86eb171",
+  "baseline": {
+    "proposal": "qa/reproposals/rise_r10e.py",
+    "proposal_sha256": "7193df2f7b4076cd6b612c10dcb65fd99ceaf7da77091eb0e3b5679a11d08f13",
+    "source_sha256": "e869e9776d4f131dbb03dac391d1e4117088fa36efe095e2a5e7d8222577f5cc",
+    "actual_review": "qa/rise_r10e_actual_review.json"
+  },
+  "render_provenance": {
+    "snapshot": "outputs/source-snapshots/wide-r10f-fx",
+    "freeze_record_sha256": "ddef9d772823668ae9bf5155c6700c8c276b62d9a6646f9c0c76701d24464ebe",
+    "only_changed_source_dependency": "rise_fx.py",
+    "engine": "CYCLES CPU",
+    "blender": "4.3.2",
+    "samples": 16,
+    "threads": 3,
+    "renders_sequential": true,
+    "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "native_cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+    "cache_background_rerendered": false,
+    "native_image_cache_inputs": 1,
+    "external_reference_image_inputs": 0,
+    "actual_frames": [
+      {
+        "frame": 8083,
+        "png": "outputs/local-r10f-fx/frame_008083.png",
+        "png_sha256": "dc5b090a840c55f1938d81d831157b843e21d6e1f1d5aeb60a2fb4051f04def3",
+        "receipt": "outputs/source-snapshots/wide-r10f-fx/outputs/native-db326de337cb06aa/F008083.json",
+        "receipt_sha256": "75d51950519bd986dc83fae7ff4eb1a1eb804b4c6103c23e0134dfca540d57b3",
+        "blend": "outputs/source-snapshots/wide-r10f-fx/outputs/native-db326de337cb06aa/F008083.blend",
+        "blend_sha256": "3c941955fa4897ad2977b5e7c0e8175612fad8ffde0dd79b770df464e32aeb51",
+        "build_seconds": 8.629268278000382,
+        "render_seconds": 4.30454396800269,
+        "mesh_objects": 173,
+        "triangles": 82483
+      },
+      {
+        "frame": 8089,
+        "png": "outputs/local-r10f-fx/frame_008089.png",
+        "png_sha256": "018ca9f793c6b423d72bed70a28f4487479ab02acdbb6d2b638d7ce763ed8710",
+        "receipt": "outputs/source-snapshots/wide-r10f-fx/outputs/native-db326de337cb06aa/F008089.json",
+        "receipt_sha256": "03f289fe520d4680e55365e483692d725ee38bf15c318fd707b828806dd80246",
+        "blend": "outputs/source-snapshots/wide-r10f-fx/outputs/native-db326de337cb06aa/F008089.blend",
+        "blend_sha256": "ef92896c165d01736b487b64a506a32917774e37b596bf70447c754df8e9b02f",
+        "build_seconds": 8.089926421998825,
+        "render_seconds": 4.332774350001273,
+        "mesh_objects": 187,
+        "triangles": 83721
+      }
+    ]
+  },
+  "comparison": {
+    "manifest": "outputs/compare-r10f-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "d7ac531f57a6f19a1265e7ca3cd385cffa994e7e7b41226905d60a6f302d2d9d",
+    "frames_inspected": [
+      8083,
+      8089
+    ],
+    "offset_frames": 0,
+    "boards_actually_viewed": [
+      "COMPARE_F008083.png",
+      "UPPER_F008083.png",
+      "BODY_F008083.png",
+      "COMPARE_F008089.png",
+      "UPPER_F008089.png",
+      "BODY_F008089.png"
+    ],
+    "upper_crop_native_pixels": [
+      760,
+      320,
+      1040,
+      580
+    ],
+    "upper_zoom": "3x nearest from original1920 PNG",
+    "body_crop_native_pixels": [
+      660,
+      430,
+      1190,
+      760
+    ],
+    "body_zoom": "2x nearest",
+    "full_boards_displayed_at_fit_scale": true,
+    "normal_speed_playback_reviewed": false,
+    "all60_F_frames_rendered_or_reviewed": false
+  },
+  "findings": [
+    {
+      "id": "F_EARLY_PROFILE",
+      "frames": [
+        8083
+      ],
+      "status": "CONFIRMED_LOCAL_IMPROVEMENT",
+      "observed": "Long early slivers are reduced to shorter grains, and the lower upper-plume span no longer visibly stretches down to the wrist as in E. Source remains weaker and more irregular than several concentrated F clumps. One window-edge core remains conspicuously large.",
+      "scope": "E early-profile regression reduced; not a final source-match approval."
+    },
+    {
+      "id": "F_LATE_GUIDE",
+      "frames": [
+        8089
+      ],
+      "status": "CONFIRMED_PRESERVED_GAIN",
+      "observed": "The useful E bend remains. Strong slivers are shorter/less thin than E, and the cloud does not collapse back to the original D/C straight bead column. A few repeated paired/round cores remain."
+    },
+    {
+      "id": "F_WINDOW",
+      "frames": [
+        8083,
+        8089
+      ],
+      "status": "SPATIAL_GAIN_RESIDUAL_FRAGMENT_MORPHOLOGY_FAIL",
+      "observed": "Window-side grains are more concentrated and selectively brighter than E, with less high stray spread. Source8089 still contains visibly more detached tiny fragments and irregular compound clumps across the monitor-edge/wall gap. A single softened radial island per parent does not represent that morphology well.",
+      "next_method": "Retain F paths/parent timing. Examine a small compound native fragment footprint per selected window parent, with deterministic sub-fragment IDs and source-observed cluster sizes. Do not raise global field count or radius."
+    },
+    {
+      "id": "F_SCOPE",
+      "frames": [
+        8083,
+        8089
+      ],
+      "status": "BOUNDED_ACTUAL_DIFFERENCE",
+      "observed": "Same-local-renderer E/F changed-pixel bounds are confined to the upper FX region and a few still-rising parent grains:8083[793,342,1027,632],8089[808,333,1020,593]. Alpha unchanged. There are25changed pixels below nativey600 at8083 from the transition region, so no claim of whole-body pixel identity is made.",
+      "evidence": "outputs/compare-r10f-fx/ACTUAL_CHANGED_REGION.json"
+    }
+  ],
+  "preservation": {
+    "particle_loop_byte_identical_to_E": true,
+    "all_nonparticle_commands_equal_60_frames": true,
+    "full_commands_equal_to_E_ranges": [
+      [
+        8058,
+        8080
+      ],
+      [
+        8092,
+        8117
+      ]
+    ],
+    "birth_end_arrival_RNG_parent_budget_unchanged": true,
+    "late_left_and_right_guide_keys_8087_8089_8092_unchanged": true,
+    "active_source_modified": false,
+    "E_source_or_review_modified": false,
+    "limits": "Command checks prove source preservation, not full motion/output similarity."
+  },
+  "actual_changed_region": {
+    "path": "outputs/compare-r10f-fx/ACTUAL_CHANGED_REGION.json",
+    "sha256": "e25078f7369830259719afd54463db43b41ac1fa028ec31a81a94742b0d087bc",
+    "measurements": [
+      {
+        "frame": 8083,
+        "changed_pixels": 2632,
+        "changed_bbox_native": [
+          793,
+          342,
+          1027,
+          632
+        ],
+        "max_rgba_difference": 163,
+        "changed_below_y600": 25,
+        "changed_outside_x740_1080_y300_590": 25,
+        "alpha_changed_pixels": 0,
+        "scope": "Same local renderer/cache/seed comparison E to F, not source similarity."
+      },
+      {
+        "frame": 8089,
+        "changed_pixels": 2403,
+        "changed_bbox_native": [
+          808,
+          333,
+          1020,
+          593
+        ],
+        "max_rgba_difference": 206,
+        "changed_below_y600": 0,
+        "changed_outside_x740_1080_y300_590": 7,
+        "alpha_changed_pixels": 0,
+        "scope": "Same local renderer/cache/seed comparison E to F, not source similarity."
+      }
+    ]
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_render_started": false,
+    "extra8087_render_performed": false,
+    "reason_no8087_render": "Known residual is already spatially visible at8089; another midpoint render would not resolve the compound-footprint limitation. Preserve the successful late guide and early-profile repairs.",
+    "next": "Parent-authorized G isolated to window-group footprint, retaining parent timing/arrival/RNG, body and left plume. Freeze F unchanged."
+  },
+  "limits": [
+    "Only actual8083 and8089 were rendered/reviewed. No real-time/full60 motion approval.",
+    "No reference pixels were loaded by Blender; source images appear only in QA boards.",
+    "Body/face/room and remaining nonparticle source differences are outside this bounded FX proposal."
+  ]
+}

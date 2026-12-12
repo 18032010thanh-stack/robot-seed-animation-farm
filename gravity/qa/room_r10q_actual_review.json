@@ -1,0 +1,55 @@
+{
+  "status": "ACTUAL8098_COMPONENT_COLOR_GAIN_WITH_VISIBLE_RESIDUALS_NOT_ADOPTED",
+  "frame": 8098,
+  "proposal": "qa/reproposals/room_r10q.py",
+  "proposal_sha256": "0524f24466417814bce455c31f71094c3a5237a681f76a8b51db7bc1ad63e215",
+  "source_sha256": "8c57570fd8a7325be59ad80bd0d9b2ab1e794040c18c73e706468d2e8b597800",
+  "native_png_sha256": "a6457a9582e355f5726e2022ddc80332c2533a68e5ba0956cbdcefcdca251fa5",
+  "receipt": "outputs/source-snapshots/room-r10q/outputs/native-8c57570fd8a7325b/F008098.json",
+  "actual_objects": 1007,
+  "actual_triangles": 215539,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "build_seconds": 12.739867266001966,
+  "render_seconds": 25.90929826000138,
+  "actual_viewed": [
+    "outputs/compare-r10-q/GRAVITY_VAULT_Q_F008098.png",
+    "outputs/compare-r10-q/GRAVITY_WINDOW_Q_F008098.png",
+    "outputs/compare-r10-q/GRAVITY_WALL_LEFT_Q_F008098.png",
+    "outputs/compare-r10-q/COMPARE_F008098.png"
+  ],
+  "gains": [
+    "Dark upper vault face and cool lower/right falloff are closer to source than flat P.",
+    "The two blue flange planes carry a more plausible source-like tonal distinction.",
+    "Window joint/depth strokes now survive native draw order; lower bevel tint is closer.",
+    "Original radial vault-chip icons are removed; source-positioned paint groups preserve downstream layout."
+  ],
+  "remaining": [
+    "Door paint losses remain too large, angular and graphic; need broken irregular opacity within each observed group, not just extra polygons.",
+    "Directional face variation is too smooth/repetitive; source has broken short horizontal scratches and irregular vertical discoloration.",
+    "Seam paint is still too sparse and fine; larger source-positioned flaking differs from regular generated strips.",
+    "Window recess still needs stronger selectively thick purple shadow edges; current thin uniform border remains too flat.",
+    "Tallies, vent, picture, pipes, floor and body material details remain unapproved."
+  ],
+  "unrelated_actual_pixel_check": {
+    "crop": [
+      0,
+      670,
+      1920,
+      1080
+    ],
+    "p_q_max_rgb_difference": 7,
+    "p_q_changed_channels": 408,
+    "interpretation": "Sparse low amplitude changes recorded; unchanged-code region is not claimed pixel-identical. No visible displacement observed in actual full pair.",
+    "changed_pixel_bbox": [
+      128,
+      672,
+      1836,
+      734
+    ],
+    "changed_pixels": 166,
+    "max_after_native_y700": 7,
+    "mean_after_y670": 0.0003218157181571816
+  },
+  "decision": "Retain Q color organization and geometry, repair paint opacity/edge character and selective window depth in the same shot. No final PASS or propagation."
+}

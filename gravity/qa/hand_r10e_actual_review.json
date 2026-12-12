@@ -1,0 +1,299 @@
+{
+  "status": "TWO_ACTUAL_HAND_E_KEYS_REVIEWED_CONNECTION_IMPROVED_GRAPHICS_RESIDUALS_OPEN",
+  "native_source_sha256": "f5ac70a5abf8c088814c4e01788d684a4fd9ba6c692e49e06cd36e838bc38fc3",
+  "candidate_sha256": "6588edd206428921737dfc5e40e0272281d9d7d778ce1a1f937cf97e181dda59",
+  "baseline": "R10 GitHub49026649120 source1e70c5a / 0aaf006b",
+  "reviewed_frames": [
+    8082,
+    8084
+  ],
+  "frames": [
+    {
+      "frame": 8082,
+      "png_sha256": "c3afa39c741cb02ce985c862a9b45dea910d123920427630078c7fbe50a3a245",
+      "receipt": "outputs/source-snapshots/wide-r10-hand-e/outputs/native-f5ac70a5abf8c088/F008082.json",
+      "blend": "outputs/source-snapshots/wide-r10-hand-e/outputs/native-f5ac70a5abf8c088/F008082.blend",
+      "comparisons": [
+        "outputs/compare-r10-hand-e/CAP_F008082.png",
+        "outputs/compare-r10-hand-e/HAND_F008082.png",
+        "outputs/compare-r10-hand-e/BODY_F008082.png"
+      ],
+      "observed": "Actual E restores the upper cap/return connection without adding a bridging stroke or detached region. Source-positioned outer crease is wider than D; source-row probes confirm this is a positional correction, not a new outside contour. No new body/cuff/contact defect is visible.",
+      "residual": "Inner finger marks still use D and remain compact/misaligned relative to the now-corrected outer crease; full finger spacing/roundness is not a graphics pass. The source lower band remains partly chalk-occluded."
+    },
+    {
+      "frame": 8084,
+      "png_sha256": "760b1b24f0e56f713ec10850d880cee9ed0b10010d0e3c2b9ddff4278f3eaec1",
+      "receipt": "outputs/source-snapshots/wide-r10-hand-e/outputs/native-f5ac70a5abf8c088/F008084.json",
+      "blend": "outputs/source-snapshots/wide-r10-hand-e/outputs/native-f5ac70a5abf8c088/F008084.blend",
+      "comparisons": [
+        "outputs/compare-r10-hand-e/CAP_F008084.png",
+        "outputs/compare-r10-hand-e/HAND_F008084.png",
+        "outputs/compare-r10-hand-e/BODY_F008084.png"
+      ],
+      "observed": "The larger source wrist translation still produces a continuous upper cap/return relation in actual E. Outside crease positions are closer to source, without an added line, projecting hook, detached field or new body/cuff/contact gap. The outer hand and forearm silhouette/shading remain D.",
+      "residual": "Inner marks retain D and still sit too compact/left relative to the corrected outer crease, making the outer finger region read too broad/box-like as a group. Cap edge softness/darkness and the partly chalk-obscured lower band are not a complete source match. This is a retained spacing/material residual, not proof of an anatomical joint."
+    }
+  ],
+  "decision": {
+    "first_two_actual_gate_complete": true,
+    "connection_repair_observed_at_both_frames": true,
+    "new_critical_body_gap_or_outside_field": false,
+    "retain_frozen_candidate_for_parent_review": true,
+    "no_more_source_edits_or_renders_in_this_handoff": true,
+    "reason": "Actual E connects the shared projected return at both source poses and moves the outside crease fromD offsets~4.5–7designpx to residual~0–0.75px at the inspected rows. Inner-finger spacing and lower return remain open; this is not whole-hand approval.",
+    "graphics_pass": false,
+    "normal_speed_motion_pass": false,
+    "final_scene_pass": false
+  },
+  "limits": [
+    "Only two actual E keys are reviewed. Geometry-only all60 checks prove a bounded change, not a full E motion review or interpolation-quality PASS.",
+    "D comparison is cloud/nativecache1bcb; E is sameproducer verified localcache513768. Minor platform/cache sampling differences are not the changed-stroke metric.",
+    "No normal-speed playback or audio listening."
+  ],
+  "active_source_modified": false,
+  "pixel_diagnostics": {
+    "8082": {
+      "method": "Rightmost maxRGB<85 run inside designx392..402 at stated rows. Selection excludes the separately located wrist cap. Approx0.5–1designpx uncertainty; actualsource/E crops confirm identity.",
+      "rows": [
+        {
+          "y_design": 265,
+          "source": {
+            "range": [
+              398.0,
+              399.0
+            ],
+            "mid": 398.5
+          },
+          "D": {
+            "range": [
+              393.5,
+              394.5
+            ],
+            "mid": 394.0
+          },
+          "E": {
+            "range": [
+              398.0,
+              399.0
+            ],
+            "mid": 398.5
+          }
+        },
+        {
+          "y_design": 266,
+          "source": {
+            "range": [
+              400.0,
+              400.5
+            ],
+            "mid": 400.25
+          },
+          "D": {
+            "range": [
+              395.0,
+              395.5
+            ],
+            "mid": 395.25
+          },
+          "E": {
+            "range": [
+              399.5,
+              400.0
+            ],
+            "mid": 399.75
+          }
+        },
+        {
+          "y_design": 267,
+          "source": {
+            "range": [
+              401.0,
+              401.5
+            ],
+            "mid": 401.25
+          },
+          "D": {
+            "range": [
+              395.5,
+              396.5
+            ],
+            "mid": 396.0
+          },
+          "E": {
+            "range": [
+              400.0,
+              401.0
+            ],
+            "mid": 400.5
+          }
+        },
+        {
+          "y_design": 268,
+          "source": {
+            "range": [
+              401.0,
+              401.5
+            ],
+            "mid": 401.25
+          },
+          "D": {
+            "range": [
+              396.5,
+              397.0
+            ],
+            "mid": 396.75
+          },
+          "E": {
+            "range": [
+              400.5,
+              401.0
+            ],
+            "mid": 400.75
+          }
+        }
+      ]
+    },
+    "8084": {
+      "method": "Rightmost maxRGB<85 run inside designx392..405 at stated rows, excluding separate cap.0.5–1designpx uncertainty.",
+      "rows": [
+        {
+          "y_design": 265,
+          "source": {
+            "range": [
+              400.5,
+              401.5
+            ],
+            "mid": 401.0
+          },
+          "D": {
+            "range": [
+              394.5,
+              395.5
+            ],
+            "mid": 395.0
+          },
+          "E": {
+            "range": [
+              400.0,
+              401.5
+            ],
+            "mid": 400.75
+          }
+        },
+        {
+          "y_design": 266,
+          "source": {
+            "range": [
+              402.0,
+              403.0
+            ],
+            "mid": 402.5
+          },
+          "D": {
+            "range": [
+              395.5,
+              396.0
+            ],
+            "mid": 395.75
+          },
+          "E": {
+            "range": [
+              401.5,
+              402.5
+            ],
+            "mid": 402.0
+          }
+        },
+        {
+          "y_design": 267,
+          "source": {
+            "range": [
+              403.5,
+              404.0
+            ],
+            "mid": 403.75
+          },
+          "D": {
+            "range": [
+              396.5,
+              397.0
+            ],
+            "mid": 396.75
+          },
+          "E": {
+            "range": [
+              402.5,
+              403.5
+            ],
+            "mid": 403.0
+          }
+        },
+        {
+          "y_design": 268,
+          "source": {
+            "range": [
+              404.0,
+              404.0
+            ],
+            "mid": 404.0
+          },
+          "D": {
+            "range": [
+              397.0,
+              397.5
+            ],
+            "mid": 397.25
+          },
+          "E": {
+            "range": [
+              403.5,
+              403.5
+            ],
+            "mid": 403.5
+          }
+        }
+      ]
+    }
+  },
+  "preserved_source_scope": {
+    "all_non_target_draw_calls_identical_all60": true,
+    "only_two_internal_finger_strokes_change_frames": [
+      8078,
+      8097
+    ],
+    "all_shared_helpers_unchanged": true,
+    "active_character_sha256_at_handoff": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+    "snapshot_source_sha256": "f5ac70a5abf8c088814c4e01788d684a4fd9ba6c692e49e06cd36e838bc38fc3",
+    "local_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "exactly_identical_draw_commands_at_ranges": [
+      [
+        8058,
+        8077
+      ],
+      [
+        8098,
+        8117
+      ]
+    ]
+  },
+  "render_profile": {
+    "threads": 3,
+    "samples": 16,
+    "native_reference_image_inputs": 0,
+    "frames": [
+      {
+        "frame": 8082,
+        "build_seconds": 8.120166034001159,
+        "render_seconds": 4.594221449999168,
+        "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c"
+      },
+      {
+        "frame": 8084,
+        "build_seconds": 8.244058825999673,
+        "render_seconds": 4.302885893001076,
+        "native_cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c"
+      }
+    ]
+  }
+}
