@@ -1,0 +1,444 @@
+name: Stickman EP02 - Evolution
+on:
+  push:
+    branches: [stickman-ep02-muscleups]
+    paths:
+      - 'src/ep02.py'
+      - 'render_ep02.py'
+      - 'data/ep02_timeline.json'
+      - 'ep02_request.json'
+      - 'tools/ep02_audio.py'
+      - '.github/workflows/ep02.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ep02-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '2'
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Numeric regression and episode checks
+        run: |
+          mkdir -p out/check
+          python -m src.motion > out/check/ep01-regression.json
+          python -m src.ep02 > out/check/ep02-numeric.json
+          git archive --format=zip --output=out/check/ep02-source.zip HEAD
+      - id: mode
+        run: |
+          python -c 'import json; m=json.load(open("ep02_request.json"))["mode"]; assert m in ("proof","full"); print("mode="+m)' >> "$GITHUB_OUTPUT"
+      - name: Publish ep02-source-check-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-source-check-${{ github.run_id }}
+          path: out/check/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  proof:
+    needs: check
+    if: needs.check.outputs.mode == 'proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - name: Render proof 000047
+        run: |
+          python render_ep02.py --frames '47' --output out/proof/f000047
+          python tools/frame_manifest.py --input out/proof/f000047 --frames '47' --output out/proof/f000047/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000047
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f000047
+          path: out/proof/f000047/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 000214
+        run: |
+          python render_ep02.py --frames '214' --output out/proof/f000214
+          python tools/frame_manifest.py --input out/proof/f000214 --frames '214' --output out/proof/f000214/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000214
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f000214
+          path: out/proof/f000214/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 000430
+        run: |
+          python render_ep02.py --frames '430' --output out/proof/f000430
+          python tools/frame_manifest.py --input out/proof/f000430 --frames '430' --output out/proof/f000430/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000430
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f000430
+          path: out/proof/f000430/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 000720
+        run: |
+          python render_ep02.py --frames '720' --output out/proof/f000720
+          python tools/frame_manifest.py --input out/proof/f000720 --frames '720' --output out/proof/f000720/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000720
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f000720
+          path: out/proof/f000720/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 001020
+        run: |
+          python render_ep02.py --frames '1020' --output out/proof/f001020
+          python tools/frame_manifest.py --input out/proof/f001020 --frames '1020' --output out/proof/f001020/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f001020
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f001020
+          path: out/proof/f001020/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 001060
+        run: |
+          python render_ep02.py --frames '1060' --output out/proof/f001060
+          python tools/frame_manifest.py --input out/proof/f001060 --frames '1060' --output out/proof/f001060/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f001060
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f001060
+          path: out/proof/f001060/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 001562
+        run: |
+          python render_ep02.py --frames '1562' --output out/proof/f001562
+          python tools/frame_manifest.py --input out/proof/f001562 --frames '1562' --output out/proof/f001562/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f001562
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f001562
+          path: out/proof/f001562/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 001590
+        run: |
+          python render_ep02.py --frames '1590' --output out/proof/f001590
+          python tools/frame_manifest.py --input out/proof/f001590 --frames '1590' --output out/proof/f001590/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f001590
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f001590
+          path: out/proof/f001590/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002048
+        run: |
+          python render_ep02.py --frames '2048' --output out/proof/f002048
+          python tools/frame_manifest.py --input out/proof/f002048 --frames '2048' --output out/proof/f002048/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002048
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002048
+          path: out/proof/f002048/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002256
+        run: |
+          python render_ep02.py --frames '2256' --output out/proof/f002256
+          python tools/frame_manifest.py --input out/proof/f002256 --frames '2256' --output out/proof/f002256/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002256
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002256
+          path: out/proof/f002256/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002325
+        run: |
+          python render_ep02.py --frames '2325' --output out/proof/f002325
+          python tools/frame_manifest.py --input out/proof/f002325 --frames '2325' --output out/proof/f002325/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002325
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002325
+          path: out/proof/f002325/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002376
+        run: |
+          python render_ep02.py --frames '2376' --output out/proof/f002376
+          python tools/frame_manifest.py --input out/proof/f002376 --frames '2376' --output out/proof/f002376/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002376
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002376
+          path: out/proof/f002376/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002436
+        run: |
+          python render_ep02.py --frames '2436' --output out/proof/f002436
+          python tools/frame_manifest.py --input out/proof/f002436 --frames '2436' --output out/proof/f002436/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002436
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002436
+          path: out/proof/f002436/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002575
+        run: |
+          python render_ep02.py --frames '2575' --output out/proof/f002575
+          python tools/frame_manifest.py --input out/proof/f002575 --frames '2575' --output out/proof/f002575/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002575
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002575
+          path: out/proof/f002575/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render proof 002964
+        run: |
+          python render_ep02.py --frames '2964' --output out/proof/f002964
+          python tools/frame_manifest.py --input out/proof/f002964 --frames '2964' --output out/proof/f002964/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f002964
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-${{ github.run_id }}-f002964
+          path: out/proof/f002964/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Overview
+        run: python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 15 --title 'EP02 - proof frames'
+      - name: Publish ep02-proof-overview-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-proof-overview-${{ github.run_id }}
+          path: out/proof/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  motion:
+    needs: check
+    if: needs.check.outputs.mode == 'proof'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - name: Motion proof wide
+        run: |
+          python render_ep02.py --start 1000 --end 1150 --output out/motion-wide
+          python tools/assemble.py --frames out/motion-wide --start 1000 --end 1150 --output out/clip-wide/wide.mp4 --preset fast
+      - name: Publish ep02-motion-wide-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-motion-wide-${{ github.run_id }}
+          path: out/clip-wide/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Motion proof lsit
+        run: |
+          python render_ep02.py --start 1530 --end 1685 --output out/motion-lsit
+          python tools/assemble.py --frames out/motion-lsit --start 1530 --end 1685 --output out/clip-lsit/lsit.mp4 --preset fast
+      - name: Publish ep02-motion-lsit-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-motion-lsit-${{ github.run_id }}
+          path: out/clip-lsit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Motion proof onearm
+        run: |
+          python render_ep02.py --start 2280 --end 2640 --output out/motion-onearm
+          python tools/assemble.py --frames out/motion-onearm --start 2280 --end 2640 --output out/clip-onearm/onearm.mp4 --preset fast
+      - name: Publish ep02-motion-onearm-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-motion-onearm-${{ github.run_id }}
+          path: out/clip-onearm/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  full:
+    needs: check
+    if: needs.check.outputs.mode == 'full'
+    name: EP02 Frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - start: 0
+            end: 750
+          - start: 750
+            end: 1500
+          - start: 1500
+            end: 2250
+          - start: 2250
+            end: 2999
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - name: Render chunk 0
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 0 --chunk-size 150 --output out/chunk-0
+      - name: Publish ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+        if: always() && hashFiles('out/chunk-0/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+          path: out/chunk-0/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 1
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 1 --chunk-size 150 --output out/chunk-1
+      - name: Publish ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+        if: always() && hashFiles('out/chunk-1/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+          path: out/chunk-1/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 2
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 2 --chunk-size 150 --output out/chunk-2
+      - name: Publish ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
+        if: always() && hashFiles('out/chunk-2/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
+          path: out/chunk-2/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 3
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 3 --chunk-size 150 --output out/chunk-3
+      - name: Publish ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c3
+        if: always() && hashFiles('out/chunk-3/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c3
+          path: out/chunk-3/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 4
+        run: python tools/render_chunk.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 4 --chunk-size 150 --output out/chunk-4
+      - name: Publish ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c4
+        if: always() && hashFiles('out/chunk-4/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c4
+          path: out/chunk-4/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    needs: [check, full]
+    if: needs.check.outputs.mode == 'full' && needs.full.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep02-full-${{ github.run_id }}-a*-*
+          path: received
+          merge-multiple: false
+      - name: Verify and assemble silent visual
+        run: |
+          python tools/collect_chunks.py --input received --output selected
+          python tools/assemble.py --frames selected --start 0 --end 2999 --require-manifests --output out/final/STICKMAN_EP02_EVOLUTION_VISUAL.mp4
+      - name: Publish ep02-final-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep02-final-${{ github.run_id }}
+          path: out/final/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
