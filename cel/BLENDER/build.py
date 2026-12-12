@@ -7,6 +7,7 @@ import city,nova
 argv=sys.argv[sys.argv.index('--')+1:]
 ap=argparse.ArgumentParser()
 ap.add_argument('--shot',default='portrait');ap.add_argument('--out',default='out');ap.add_argument('--start',type=int,default=1);ap.add_argument('--end',type=int,default=1);ap.add_argument('--blend',action='store_true');ap.add_argument('--samples',type=int,default=4);ap.add_argument('--config');ap.add_argument('--fast',action='store_true')
+ap.add_argument('--pick',nargs='+',type=int)
 args=ap.parse_args(argv)
 out=Path(args.out).resolve();out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.engine='CYCLES'
@@ -80,10 +81,10 @@ def hero(x,y,s,tilt,look,expression,wrists,ankles=((-45,548),(51,548)),style='st
  flip('Face',art(mood+eye,nova.face,mood,eye),'Pivot',look,0,2,0,1-abs(look)*.005,1)
  for i,side in enumerate([-1,1]):
   for leg in [False,True]:
-   start=(side*35,292) if leg else (side*66*spread,133)
+   start=(side*(13 if footturn==(1,1) else 35),292) if leg else (side*66*spread,133)
    end=ankles[i] if leg else wrists[i]
    length=133 if leg else 75
-   j=solve(start,end,length,-1 if leg else -side)
+   j=solve(start,end,length,-1 if leg else (1 if i and (footturn==(1,1) or end[0]>120) else -side))
    if not leg and i==0 and reach:
     elbow=(-120,165)
     j=tuple(mix(m,n,reach) for m,n in zip(j,elbow))
@@ -125,6 +126,15 @@ def portrait_anim():
  setp('Torso',0,4,0,0,1.16,1);setcam(480,270,960)
 flips={};sc.frame_start=args.start;sc.frame_end=args.end
 dispatch={'portrait':portrait_anim,'impact':impact}
+if args.shot=='reaction':
+ exec(compile((ROOT/'BLENDER/reaction.py').read_text(),'reaction.py','exec'));dispatch['reaction']=reaction
+if args.shot=='load':
+ exec(compile((ROOT/'BLENDER/load_test.py').read_text(),'load_test.py','exec'));dispatch['load']=compression
+if args.config and 'takes' in json.loads(Path(args.config).read_text()):
+ exec(compile((ROOT/'BLENDER/custom.py').read_text(),'custom.py','exec'));dispatch[args.shot]=custom
+if args.shot not in dispatch:
+ exec(compile((ROOT/'BLENDER/episode.py').read_text(),'episode.py','exec'))
+ dispatch[args.shot]=episode
 for F in range(args.start,args.end+1):
  dispatch[args.shot]()
 for action in bpy.data.actions:
@@ -135,4 +145,4 @@ if args.blend:bpy.ops.wm.save_as_mainfile(filepath=str(out/(args.shot+'.blend'))
 if args.fast:
  import stage
  stage.enable(sc)
-for f in range(args.start,args.end+1):render(f)
+for f in (args.pick or range(args.start,args.end+1)):render(f)

@@ -1,7 +1,7 @@
 from ink import *
 def skull(theme='ember',tuft='curl'):
  p=Pad((-100,-134,200,236),5)
- fill,shadow,rim={'ember':(['e0cece','bab8ca','b3b5c5'],'928ead','ffb564'),'steel':(['eccdb4','949eab','939cab'],'656b86','ffb557'),'lilac':(['fff4d9','d7d6ef','b5b4d6'],'8786b5','ffd380'),'night':(['c6eeff','9aaecd','8893bd'],'666492','84ecff')}[theme]
+ fill,shadow,rim={'amber':(['f9dfc2','d6cfdb','c2bed0'],'9995b4','ffc07c'),'ember':(['e0cece','bab8ca','b3b5c5'],'928ead','ffb564'),'steel':(['eccdb4','949eab','939cab'],'656b86','ffb557'),'lilac':(['fff4d9','d7d6ef','b5b4d6'],'8786b5','ffd380'),'night':(['c6eeff','9aaecd','8893bd'],'666492','84ecff')}[theme]
  p.el(0,0,90,89,p.grad((-75,-55,60,59),[shadow,'9b94b2' if theme=='ember' else shadow]))
  # Intersect two circles analytically in paint space
  c=p.c;c.save();c.scale(1,.989);c.arc(0,0,89,0,2*pi);c.clip();c.scale(1,1/.989)

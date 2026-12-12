@@ -6,7 +6,7 @@ assert req['canary'] is True and len(shots) in range(1,5)
 # Includes setup/upload reserve. Never split a stateful take to fit.
 sec=0
 for shot,frame,cost in shots:
- assert shot in ['portrait','impact','lift','signal','bridge','shelter','turn','rain'] and type(frame)==int and 0<frame<1000 and 0<cost*1.35<120
+ assert shot in ['portrait','impact','load','reaction','still','touch','conduct','wilt','release','bloom','walk'] and type(frame)==int and 0<frame<1000 and 0<cost*1.35<120
  sec+=cost
 assert 350+sec*1.35<900
 p=P('result');p.mkdir(exist_ok=True);proof=[]
