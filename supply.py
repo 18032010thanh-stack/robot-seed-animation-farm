@@ -11,7 +11,22 @@ def acquire(name):
  if name=='car':
   raw=get("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept/GLB/CarConcept.glb")
   assert raw[:4]==b'glTF'
-  (root/'car.glb').write_bytes(raw)
+  # Keep only geometry. Basis Universal textures are replaced with shot-specific steel/glass radiance.
+  import struct
+  assert hashlib.sha256(raw).hexdigest()=='659c592e20aba7afa920db7d14ad767874741384c215ee1df23a5e1c5e1c411c'
+  size=struct.unpack_from('<I',raw,12)[0]
+  doc=json.loads(raw[20:20+size]);body=raw[20+size:]
+  for k in ['images','textures','samplers','materials','extensions']:doc.pop(k,None)
+  for k in ['extensionsRequired','extensionsUsed']:
+   doc[k]=[x for x in doc.get(k,[]) if x.startswith('KHR_draco') or x=='KHR_mesh_quantization']
+   if not doc[k]:doc.pop(k,None)
+  for m in doc['meshes']:
+   for p in m['primitives']:
+    p.pop('material',None)
+    p.get('extensions',{}).pop('KHR_materials_variants',None)
+  hdr=json.dumps(doc).encode()
+  hdr+=b' '*((-len(hdr))%4)
+  (root/'car.glb').write_bytes(struct.pack('<4sIII4s',b'glTF',2,20+len(hdr)+len(body),len(hdr),b'JSON')+hdr+body)
   print('SPORT',len(raw),hashlib.sha256(raw).hexdigest())
   return
  if name in ken:
