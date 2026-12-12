@@ -1,0 +1,305 @@
+{
+  "status": "N6_TWO_ACTUAL_KEYS_REVIEWED_LATE_BAND_GAIN_EARLY_PRESERVED_NOT_FINAL_NO26",
+  "source_sha256": "558017cddbb0bdd1289e103e0fdfaef7277da78428c128faab54062ef1a3be89",
+  "candidate": "qa/reproposals/closeup_r06n6.py",
+  "candidate_sha256": "4ae56b6939be38d8f0c991139e3eeed229072f354cedcf7fdc1cfd3d8e730188",
+  "snapshot": "outputs/source-snapshots/insert-r06n6",
+  "actual_frames": [
+    8126,
+    8137
+  ],
+  "actual_manifest": "outputs/compare-closeup-r06n6/ARTIFACT_MANIFEST.json",
+  "boards": [
+    "outputs/compare-closeup-r06n6/HAND_F008137.png",
+    "outputs/compare-closeup-r06n6/FOREARM_F008137.png",
+    "outputs/compare-closeup-r06n6/RETURN_F008137.png",
+    "outputs/compare-closeup-r06n6/RIGHT_RETURN_F008137.png",
+    "outputs/compare-closeup-r06n6/COMPARE_F008137.png",
+    "outputs/compare-closeup-r06n6/HAND_F008126.png",
+    "outputs/compare-closeup-r06n6/FOREARM_F008126.png",
+    "outputs/compare-closeup-r06n6/COMPARE_F008126.png"
+  ],
+  "gains": [
+    {
+      "feature": "two distinct source boundaries",
+      "finding": "At y158 source inner gray thresholdx199.5,N5203.5,N6199.0. Contiguous dark band sourcex199.5..209.5,N5absent,N6199.5..209.0. At y145 source darkspan208..213,N6208.5..213.5. At y154 source205..211.5,N6204..211. Source reading uncertainty approximately1–2designpx."
+    },
+    {
+      "feature": "dark band material on real carrier",
+      "finding": "At202158 sourceRGB293249,N599102117,N6313448. At210145 source424556,N58718,N6414457. At205156 source313647,N58718,N6323650. At203166 source202340,N58718,N6202340. A broad dark side surface replaces the squeezed black cusp without extra geometry or stroke widening."
+    },
+    {
+      "feature": "preserved gray gap",
+      "finding": "At210160 source636879,N5andN6566081. N4 black triangle has not returned; the actual rear surface remains exposed."
+    },
+    {
+      "feature": "preserved successful components",
+      "finding": "Measured rightcap/head/wrist/finger-face/feet/leftpalm-tone ROIs are pixel-identicalN5. N5 lower return/palm gradient and N4 wrist correction retained. No new bright filament or long false loop observed."
+    }
+  ],
+  "residuals": [
+    {
+      "severity": "SMALL_BAND_EDGE_TONE",
+      "finding": "Some shaded/antialiased edge samples still differ:209158 source172233,N6293347;208145 source444762,N6606377. Most core band samples now differ about1–6RGB; the remaining edge differences and source grain do not justify another blind scalar loop on this singleframe."
+    },
+    {
+      "severity": "PRIOR_GLYPH_ADJACENT_DETAIL",
+      "finding": "Point167179 source192441,N6656386 remains. Additional source row/grid evidence shows it beside/inside the chalk cap, separated from outer return by white glyph pixels. The prior possible-silhouette-notch interpretation is unsupported; N6 correctly leaves that palm contour alone. Chalk alignment/style still needs separate source-based assessment."
+    },
+    {
+      "severity": "PRIOR_HAND_STYLE",
+      "finding": "Other finger faces/tips and separators are still sharper/flatter than source; source carries softer curved gray transitions and more irregular slender separations. The dark underhand return/short crease remains cleaner than source. N6 does not claim whole-handG1PASS."
+    },
+    {
+      "severity": "PRIOR_SCENE_DIFFERENCES",
+      "finding": "Full synchronized pair still shows inherited underarm lighting, cloth crease, chalk texture/alignment and floor/contact differences. No whole-scenePASS is claimed from the bounded hand repair."
+    },
+    {
+      "severity": "MOTION_UNVERIFIED",
+      "finding": "Only8137 actualN6. Geometry and tone transitions toward8130/8143 require real-action risk-key checks, then continuous review only after visible component faults are addressed. No26framebatch orG2PASS."
+    }
+  ],
+  "diagnostics": {
+    "path": "outputs/compare-closeup-r06n6/N6_ACTUAL_DIAGNOSTICS.json",
+    "preservation": {
+      "RIGHT": {
+        "design_box": [
+          625,
+          0,
+          865,
+          250
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FEET_LEFT": {
+        "design_box": [
+          170,
+          340,
+          370,
+          465
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FEET_RIGHT": {
+        "design_box": [
+          520,
+          330,
+          720,
+          460
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "HEAD": {
+        "design_box": [
+          560,
+          0,
+          820,
+          40
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "WRIST": {
+        "design_box": [
+          145,
+          70,
+          230,
+          130
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FINGERS": {
+        "design_box": [
+          90,
+          103,
+          134,
+          180
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "PALM_LEFT_TONE": {
+        "design_box": [
+          140,
+          145,
+          160,
+          180
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      }
+    },
+    "method": "Threshold profiles report contiguous runs, not the aggregate of separate dark regions. At y158 source also has an unrelated215.5..220 run; it is explicitly excluded from the first band width."
+  },
+  "render_record": {
+    "frame": 8137,
+    "source_sha256": "558017cddbb0bdd1289e103e0fdfaef7277da78428c128faab54062ef1a3be89",
+    "reference": {
+      "path": "outputs/compare-closeup-r06n6/REFERENCE_F008137.png",
+      "sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d"
+    },
+    "native": {
+      "path": "outputs/local-closeup-r06n6/frame_008137.png",
+      "sha256": "0746afa60baeb277a6317d4f281864e489092361d8e7ad3b48f139098944cd99"
+    },
+    "receipt": {
+      "path": "outputs/source-snapshots/insert-r06n6/outputs/native-insert-558017cddbb0bdd1/F008137.json",
+      "sha256": "d4ef51c40cee06c8ea121c9cdefcf05e706d2eb993d118687bc355c86133f3b5"
+    },
+    "blend": {
+      "path": "outputs/source-snapshots/insert-r06n6/outputs/native-insert-558017cddbb0bdd1/F008137.blend",
+      "sha256": "3d73b3a5a985878089a360ac58d1804973575736007e1e36de1b2bb6e91f34c8"
+    },
+    "log": {
+      "path": "outputs/logs/insert-r06n6/F008137.log",
+      "sha256": "53fa9ffb3ad3c94062d8bf06d2f138eaf7be2ca3a77cef3aadd111a4905faf9d"
+    },
+    "comparison": {
+      "path": "outputs/compare-closeup-r06n6/COMPARE_F008137.png",
+      "sha256": "320583610c490ce1111e30e6277d2f15eeaa8697094deb29df8812a96b6f4d46"
+    },
+    "native_pixel_crops": {
+      "HAND": {
+        "path": "outputs/compare-closeup-r06n6/HAND_F008137.png",
+        "sha256": "e4f139265aa3b74174f875d614728293bf230e364ccc80a422cea627c8647247",
+        "design_box": [
+          90,
+          40,
+          285,
+          225
+        ],
+        "rescaled": false
+      },
+      "FOREARM": {
+        "path": "outputs/compare-closeup-r06n6/FOREARM_F008137.png",
+        "sha256": "8cc8c275d0a789ddbae3448bec0b867082840415108637eeff089575f3100318",
+        "design_box": [
+          90,
+          0,
+          445,
+          230
+        ],
+        "rescaled": false
+      },
+      "RIGHT_PRESERVED": {
+        "path": "outputs/compare-closeup-r06n6/RIGHT_PRESERVED_F008137.png",
+        "sha256": "9bff2a6e3bfc2918e2aa260e18e02917273bba60ff6bf40330b72fd87fe8d4f3",
+        "design_box": [
+          625,
+          0,
+          865,
+          250
+        ],
+        "rescaled": false
+      }
+    },
+    "diagnostic_points": {
+      "path": "outputs/compare-closeup-r06n6/POINTS_F008137.json",
+      "sha256": "b8ed2ff55ac5b3ea47976e9a01bfe0b6aa65f7b007155a7b47954aa1c1e80918"
+    },
+    "render_seconds": 12.147801352999522,
+    "mesh_objects": 199,
+    "image_backed_inputs": 0,
+    "status": "REVIEWED_BOUNDED_BAND_STRUCTURALLY_CLOSE_NO_WHOLE_HAND_PASS_NO26"
+  },
+  "limits": "Exact1920x1080 source and native8137, same timestamp271.233333s; nativepixel comparison crops. Actual199meshes/0image-backed inputs. No inference about original technology or hidden anatomy.",
+  "next_recommended_scope": "Freeze this reviewed source/QA checkpoint. Subsequent risk gates must use separate added QA/collection files while parent snapshots it. Prioritize unrendered actual endpoint8143, then sleeve-return onset8124 and unreviewed interpolated/discrete states; no full26 or another small scalar-loop on the late palm.",
+  "additional_actual_reviews": [
+    {
+      "frame": 8126,
+      "baseline": "ActualN3 same source timestamp",
+      "evidence": "outputs/compare-closeup-r06n6/HAND_F008126.png",
+      "full_frame_rgb_comparison": {
+        "path": "outputs/compare-closeup-r06n6/N6_PRESERVATION_F008126.json",
+        "max_channel_delta": 0,
+        "changed_pixels": 0
+      },
+      "finding": "ActualN6 entire1920x1080 RGB image is pixel-identicalN3. N4/N5/N6 late geometry/material work has no early-pose regression. PNG bytes differ due nonpixel encoding/metadata; exact cause of byte difference is not used to claim fidelity.",
+      "remaining_source_differences": [
+        "Finger faces/tips/separators remain sharper and flatter than source.",
+        "Early palm visible below wrist remains simplified; source layering/creases differ.",
+        "At250130 source147138156,native165156169: lower forearm plane is still too light; sleeve panels are also lighter than source.",
+        "No wholehand or fullscenePASS follows from preservation."
+      ],
+      "render_record": {
+        "frame": 8126,
+        "source_sha256": "558017cddbb0bdd1289e103e0fdfaef7277da78428c128faab54062ef1a3be89",
+        "reference": {
+          "path": "outputs/compare-closeup-r06n6/REFERENCE_F008126.png",
+          "sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7"
+        },
+        "native": {
+          "path": "outputs/local-closeup-r06n6/frame_008126.png",
+          "sha256": "58c0acb900d805d579e384cae2b2f3d0ed505496d28e940ad363be370d824bea"
+        },
+        "receipt": {
+          "path": "outputs/source-snapshots/insert-r06n6/outputs/native-insert-558017cddbb0bdd1/F008126.json",
+          "sha256": "f10500586652a76e47b84ae06f08535cc90ccce10595a1683f0a57a70e4af408"
+        },
+        "blend": {
+          "path": "outputs/source-snapshots/insert-r06n6/outputs/native-insert-558017cddbb0bdd1/F008126.blend",
+          "sha256": "a20b3bf1a107c6043bd767b18fae28dd9cb9804097529f54e7e8520829495bbc"
+        },
+        "log": {
+          "path": "outputs/logs/insert-r06n6/F008126.log",
+          "sha256": "c428376997ba9b9170f63e2667c23488c48cc956c56f4e8484e177058b7b3ff0"
+        },
+        "comparison": {
+          "path": "outputs/compare-closeup-r06n6/COMPARE_F008126.png",
+          "sha256": "26f57a52c371d19437dd44ab9f87ac373f3eef680a8a70896639374e582c73e9"
+        },
+        "native_pixel_crops": {
+          "HAND": {
+            "path": "outputs/compare-closeup-r06n6/HAND_F008126.png",
+            "sha256": "a754951ebf55200b3ebc0e435c0af59967d0bdeda6b08b85b7bd86f151032c79",
+            "design_box": [
+              90,
+              40,
+              285,
+              225
+            ],
+            "rescaled": false
+          },
+          "FOREARM": {
+            "path": "outputs/compare-closeup-r06n6/FOREARM_F008126.png",
+            "sha256": "07ed33d51da997a43ae368f7eefa39ba515a33f79c78464039e8def410e95f2d",
+            "design_box": [
+              90,
+              0,
+              445,
+              230
+            ],
+            "rescaled": false
+          },
+          "RIGHT_PRESERVED": {
+            "path": "outputs/compare-closeup-r06n6/RIGHT_PRESERVED_F008126.png",
+            "sha256": "3858d78d7edcb8e7a251549e71a561bbe200438f389c1f6bb54ea7f108115152",
+            "design_box": [
+              625,
+              0,
+              865,
+              250
+            ],
+            "rescaled": false
+          }
+        },
+        "diagnostic_points": {
+          "path": "outputs/compare-closeup-r06n6/POINTS_F008126.json",
+          "sha256": "726c26e850f033efcebf80e6e3ff8539a215f47e8e01c76a4212cf6a0f2c1d8d"
+        },
+        "render_seconds": 8.955847200006247,
+        "mesh_objects": 191,
+        "image_backed_inputs": 0,
+        "status": "VISUALLY_REVIEWED_PIXEL_IDENTICAL_N3_NO_NEW_REGRESSION_PRIOR_RESIDUALS_NOT_PASS",
+        "preservation_diagnostic": {
+          "path": "outputs/compare-closeup-r06n6/N6_PRESERVATION_F008126.json",
+          "sha256": "2f9523f7a39acd2a38ccbeb0502b14cfc1c5124911b047ce9fb9c11b81870e5e"
+        }
+      }
+    }
+  ]
+}

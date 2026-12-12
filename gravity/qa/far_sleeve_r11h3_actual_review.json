@@ -1,0 +1,113 @@
+{
+  "status": "ACTUAL8058_REVIEWED_LOWER_PAINT_RECEIVER_REGRESSION_LATE_GATES_HELD",
+  "source_sha256": "902a7ed9f746bdb6dc63e8cae306fe038236bda735100d42b63842f93e7f269d",
+  "candidate_sha256": "b50684456f27e90cc846ff1aa687f1ab50fda12177d75a71f2b44e802db79c87",
+  "actual_records": [
+    {
+      "frame": 8058,
+      "png_sha256": "9ffe2de5ed75a26bbf496d89498c9e609de68cdfe5d08d03a551bf3223ca16fa",
+      "receipt": "outputs/source-snapshots/wide-r11-sleeve-h3/outputs/native-902a7ed9f746bdb6/F008058.json",
+      "receipt_sha256": "3dca0e446a07599f8f108852c0160ce20b394a355187bb467143ca89eb33b07a",
+      "blend_sha256": "6b7d8e9c53976c6798c623ede8d574ec69be8982f15cd5dc44b743c4ff8074aa",
+      "build_seconds": 9.944584192002367,
+      "render_seconds": 4.365741164998326,
+      "mesh_objects": 112,
+      "external_reference_images": 0,
+      "native_cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "native_cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "comparison": "outputs/compare-r11-sleeve-h3/SLEEVE_F008058.png",
+      "comparison_sha256": "aa066fab5ea5cf372036900bf1ba74a50e2f6d19927cc6d084a7524ac910e6e3",
+      "roi": [
+        1040,
+        470,
+        1230,
+        620
+      ],
+      "outside_changed_rgb_pixels": 21,
+      "outside_max_rgb": [
+        4,
+        4,
+        4
+      ],
+      "outside_changed_bbox": [
+        871,
+        705,
+        892,
+        727
+      ]
+    }
+  ],
+  "root_visual_review": {
+    "frames": [
+      8058
+    ],
+    "comparison": "outputs/compare-r11-sleeve-h3/SLEEVE_F008058.png",
+    "gains": [
+      "Upper silhouette raised toward source; complete outer warm rim and separated H2 folds remain."
+    ],
+    "regressions": [
+      "New lower contour extends beyond the old separately bounded shadow polygon, exposing a bright triangular strip. It is visible in the actual original-resolution crop and is not a lighting/cache artefact."
+    ],
+    "residuals": [
+      "Early lower shading too light in several gray-face regions.",
+      "Outline/rim alignment and lower boundary still require later pose inspection after fixing the receiver."
+    ],
+    "action": "Hold8098/8117. Replace the independent shadow receiver with the actual full sleeve, retaining one continuous gradient and guarded folds. Do not repaint an extra cover patch."
+  },
+  "sparse_source_probes": [
+    {
+      "xy_design": [
+        566,
+        287
+      ],
+      "source_rgb": [
+        117,
+        108,
+        126
+      ],
+      "h3_rgb": [
+        202,
+        192,
+        193
+      ],
+      "interpretation": "uncovered base material at new lower strip"
+    },
+    {
+      "xy_design": [
+        558,
+        284
+      ],
+      "source_rgb": [
+        109,
+        105,
+        122
+      ],
+      "h3_rgb": [
+        150,
+        142,
+        152
+      ],
+      "interpretation": "lower shadow too light"
+    },
+    {
+      "xy_design": [
+        574,
+        286
+      ],
+      "source_rgb": [
+        130,
+        121,
+        135
+      ],
+      "h3_rgb": [
+        145,
+        136,
+        145
+      ],
+      "interpretation": "smaller lower-shadow residual"
+    }
+  ],
+  "normal_speed_motion_reviewed": false,
+  "scene_pass": false,
+  "reference_image_scene_inputs": 0
+}

@@ -1,0 +1,790 @@
+{
+  "schema": "gravity-native-particle-overlap-diagnosis/1",
+  "status": "SAVED_BLEND_CONFIRMS_COPLANAR_UV_ISLAND_OVERLAP_NO_REPAIR_YET",
+  "frame": 8093,
+  "same_cache_control": {
+    "path": "outputs/compare-r11l-fx/LOCAL_CONTROL_F008093.json",
+    "sha256": "a2b3158b267258095330da445055eadc74fdc9de50930de696b1a73b6801dd19",
+    "K_local_vs_L_local": {
+      "changed_RGB_pixels": 331,
+      "changed_RGB_pixels_inside_window": 303,
+      "changed_RGB_pixels_outside_window": 28,
+      "outside_max_RGB_delta": 62,
+      "outside_pixels_delta_gt8": 16,
+      "changed_alpha_pixels": 0,
+      "outside_bbox_xyxy": [
+        828,
+        471,
+        837,
+        509
+      ],
+      "outside_gt8_pixels_xy_deltaRGB": [
+        {
+          "xy": [
+            832,
+            504
+          ],
+          "delta_RGB": [
+            62,
+            59,
+            50
+          ]
+        },
+        {
+          "xy": [
+            833,
+            504
+          ],
+          "delta_RGB": [
+            61,
+            59,
+            52
+          ]
+        },
+        {
+          "xy": [
+            834,
+            507
+          ],
+          "delta_RGB": [
+            57,
+            56,
+            48
+          ]
+        },
+        {
+          "xy": [
+            831,
+            505
+          ],
+          "delta_RGB": [
+            51,
+            48,
+            38
+          ]
+        },
+        {
+          "xy": [
+            832,
+            505
+          ],
+          "delta_RGB": [
+            49,
+            48,
+            43
+          ]
+        },
+        {
+          "xy": [
+            834,
+            504
+          ],
+          "delta_RGB": [
+            43,
+            42,
+            36
+          ]
+        },
+        {
+          "xy": [
+            833,
+            503
+          ],
+          "delta_RGB": [
+            32,
+            32,
+            28
+          ]
+        },
+        {
+          "xy": [
+            835,
+            504
+          ],
+          "delta_RGB": [
+            30,
+            29,
+            26
+          ]
+        },
+        {
+          "xy": [
+            835,
+            507
+          ],
+          "delta_RGB": [
+            27,
+            26,
+            23
+          ]
+        },
+        {
+          "xy": [
+            832,
+            506
+          ],
+          "delta_RGB": [
+            19,
+            18,
+            17
+          ]
+        },
+        {
+          "xy": [
+            833,
+            507
+          ],
+          "delta_RGB": [
+            16,
+            16,
+            14
+          ]
+        },
+        {
+          "xy": [
+            834,
+            503
+          ],
+          "delta_RGB": [
+            14,
+            14,
+            12
+          ]
+        },
+        {
+          "xy": [
+            831,
+            504
+          ],
+          "delta_RGB": [
+            11,
+            10,
+            6
+          ]
+        },
+        {
+          "xy": [
+            831,
+            506
+          ],
+          "delta_RGB": [
+            10,
+            9,
+            8
+          ]
+        },
+        {
+          "xy": [
+            833,
+            505
+          ],
+          "delta_RGB": [
+            10,
+            9,
+            8
+          ]
+        },
+        {
+          "xy": [
+            833,
+            508
+          ],
+          "delta_RGB": [
+            9,
+            9,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  "inspection": {
+    "path": "outputs/compare-r11l-fx/PLUME_SAVED_BLEND_INSPECTION_F008093.json",
+    "sha256": "564058bd576d78ea96161d0a7a0b3967097a3a0baf6ac45e96c4e0c2c2cb8f47",
+    "script": "qa/reproposals/inspect_r11l_plume_overlap.py",
+    "script_sha256": "897267e4fc0a9b1d66e4ef47c4cc49dbbaf228849b4aad71a2b941fc8e0b731e",
+    "saved_blends": {
+      "K": {
+        "blend": "outputs/source-snapshots/wide-r11-integrated-a/outputs/native-b1947dd45b1cce46/F008093.blend",
+        "blend_sha256": "667dd374eeb3f235f3fc409ef21c173ec4793515d6845d9b5335c7064da68477"
+      },
+      "L": {
+        "blend": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008093.blend",
+        "blend_sha256": "4de0d262a6f68926537d51ce06dc3a5d6e796722d541988d509fb95208c84aeb"
+      }
+    }
+  },
+  "observed": {
+    "max_delta_region_original_pixels": [
+      828,
+      471,
+      837,
+      509
+    ],
+    "native_stroke_objects_in_region": 0,
+    "same_batch_coplanar_positive_area_overlaps": [
+      {
+        "variant": "K",
+        "object": "chalk_dust_00133",
+        "canvas_order": 133,
+        "z": 1.3960000276565552,
+        "areas_pixels2": {
+          "164:0 + 173:0": 5.107511368521955
+        }
+      },
+      {
+        "variant": "K",
+        "object": "chalk_dust_00151",
+        "canvas_order": 151,
+        "z": 1.4500000476837158,
+        "areas_pixels2": {
+          "159:0 + 171:0": 3.4335446036129724,
+          "159:0 + 182:0": 2.831134017993463,
+          "171:0 + 182:0": 16.796924191934522
+        }
+      },
+      {
+        "variant": "K",
+        "object": "chalk_dust_00159",
+        "canvas_order": 159,
+        "z": 1.4739999771118164,
+        "areas_pixels2": {
+          "150:0 + 180:0": 17.827876181690954
+        }
+      },
+      {
+        "variant": "L",
+        "object": "chalk_dust_00133",
+        "canvas_order": 133,
+        "z": 1.3960000276565552,
+        "areas_pixels2": {
+          "164:0 + 173:0": 5.107511368521955
+        }
+      },
+      {
+        "variant": "L",
+        "object": "chalk_dust_00151",
+        "canvas_order": 151,
+        "z": 1.4500000476837158,
+        "areas_pixels2": {
+          "159:0 + 171:0": 3.4335446036129724,
+          "159:0 + 182:0": 2.831134017993463,
+          "171:0 + 182:0": 16.796924191934522
+        }
+      },
+      {
+        "variant": "L",
+        "object": "chalk_dust_00162",
+        "canvas_order": 162,
+        "z": 1.4830000400543213,
+        "areas_pixels2": {
+          "150:0 + 180:0": 17.827876181690954
+        }
+      }
+    ],
+    "all_25_nearby_parent_XY_topology_UV_and_material_equal_K_L": true,
+    "representative_identities": [
+      {
+        "identity": "150:0",
+        "present_both": true,
+        "XY_topology_UV_equal": true,
+        "material_graph_equal": true,
+        "K_order_Z": [
+          159,
+          1.4739999771118164
+        ],
+        "L_order_Z": [
+          162,
+          1.4830000400543213
+        ]
+      },
+      {
+        "identity": "171:0",
+        "present_both": true,
+        "XY_topology_UV_equal": true,
+        "material_graph_equal": true,
+        "K_order_Z": [
+          151,
+          1.4500000476837158
+        ],
+        "L_order_Z": [
+          151,
+          1.4500000476837158
+        ]
+      },
+      {
+        "identity": "180:0",
+        "present_both": true,
+        "XY_topology_UV_equal": true,
+        "material_graph_equal": true,
+        "K_order_Z": [
+          159,
+          1.4739999771118164
+        ],
+        "L_order_Z": [
+          162,
+          1.4830000400543213
+        ]
+      },
+      {
+        "identity": "182:0",
+        "present_both": true,
+        "XY_topology_UV_equal": true,
+        "material_graph_equal": true,
+        "K_order_Z": [
+          151,
+          1.4500000476837158
+        ],
+        "L_order_Z": [
+          151,
+          1.4500000476837158
+        ]
+      }
+    ],
+    "point_hits": {
+      "K": {
+        "(832.5, 504.5)": [
+          {
+            "polygon": 4,
+            "island": "150:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.050811417948900796,
+              0.5442396036851684,
+              0.4049489783659308
+            ],
+            "uv_at_pixel": [
+              -0.5416800063651922,
+              -0.18170002038825697
+            ]
+          },
+          {
+            "polygon": 29,
+            "island": "180:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.5986141483889921,
+              0.23907612615514487,
+              0.16230972545586303
+            ],
+            "uv_at_pixel": [
+              0.09217537312157939,
+              -0.7416969221091921
+            ]
+          }
+        ],
+        "(833.5, 504.5)": [
+          {
+            "polygon": 4,
+            "island": "150:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.05095529100662795,
+              0.28483458753656316,
+              0.6642101214568089
+            ],
+            "uv_at_pixel": [
+              -0.29015861065956056,
+              -0.11852844535515335
+            ]
+          },
+          {
+            "polygon": 24,
+            "island": "180:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.14229363389550187,
+              0.5736596492479461,
+              0.284046716856552
+            ],
+            "uv_at_pixel": [
+              0.3669645564776478,
+              -0.5443326015471875
+            ]
+          },
+          {
+            "polygon": 2,
+            "island": "177:0",
+            "z_world": [
+              1.3899999856948853,
+              1.3899999856948853,
+              1.3899999856948853
+            ],
+            "material_graph_sha256": "bb0a589892b34b542d82adac16486da215c9b0562196bdfb989353d7ecef06b5",
+            "object": "chalk_dust_00131",
+            "canvas_order": 131,
+            "weights": [
+              0.7051552272583967,
+              0.27331787327750107,
+              0.02152689946410215
+            ],
+            "uv_at_pixel": [
+              -0.8705212095453074,
+              -0.08289081208701951
+            ]
+          }
+        ],
+        "(834.5, 507.5)": [
+          {
+            "polygon": 2,
+            "island": "150:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.3651790661669611,
+              0.16922533866994113,
+              0.46559559516309773
+            ],
+            "uv_at_pixel": [
+              -0.2079662081632339,
+              0.4249006536774076
+            ]
+          },
+          {
+            "polygon": 26,
+            "island": "180:0",
+            "z_world": [
+              1.4739999771118164,
+              1.4739999771118164,
+              1.4739999771118164
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00159",
+            "canvas_order": 159,
+            "weights": [
+              0.17322897349609362,
+              0.6231625947693058,
+              0.20360843173460064
+            ],
+            "uv_at_pixel": [
+              0.3054299129250262,
+              0.6580290938026808
+            ]
+          }
+        ],
+        "(828.5, 473.5)": [
+          {
+            "polygon": 11,
+            "island": "170:0",
+            "z_world": [
+              1.4950000047683716,
+              1.4950000047683716,
+              1.4950000047683716
+            ],
+            "material_graph_sha256": "f1cdb6e2a6dce31ca242131c5793bc4358cacaf5748077cd75b799b008f8eb4e",
+            "object": "chalk_dust_00166",
+            "canvas_order": 166,
+            "weights": [
+              0.35976913897909424,
+              0.27345896629747896,
+              0.36677189472342686
+            ],
+            "uv_at_pixel": [
+              0.03134372720427983,
+              0.5491933195174177
+            ]
+          },
+          {
+            "polygon": 8,
+            "island": "171:0",
+            "z_world": [
+              1.4500000476837158,
+              1.4500000476837158,
+              1.4500000476837158
+            ],
+            "material_graph_sha256": "002bf8b8c9b4d0e0c9bcca96657fe3458bc66f43ff4186ebc488fbb9767fc3d0",
+            "object": "chalk_dust_00151",
+            "canvas_order": 151,
+            "weights": [
+              0.030797071013022204,
+              0.20510572219686074,
+              0.7640972067901171
+            ],
+            "uv_at_pixel": [
+              0.2183075101223081,
+              -0.04093044342308477
+            ]
+          },
+          {
+            "polygon": 15,
+            "island": "182:0",
+            "z_world": [
+              1.4500000476837158,
+              1.4500000476837158,
+              1.4500000476837158
+            ],
+            "material_graph_sha256": "002bf8b8c9b4d0e0c9bcca96657fe3458bc66f43ff4186ebc488fbb9767fc3d0",
+            "object": "chalk_dust_00151",
+            "canvas_order": 151,
+            "weights": [
+              0.053334122001497224,
+              0.6449000423322886,
+              0.3017658356662142
+            ],
+            "uv_at_pixel": [
+              -0.11983000086354978,
+              -0.6624021094618506
+            ]
+          }
+        ]
+      },
+      "L": {
+        "(832.5, 504.5)": [
+          {
+            "polygon": 4,
+            "island": "150:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.050811417948900796,
+              0.5442396036851684,
+              0.4049489783659308
+            ],
+            "uv_at_pixel": [
+              -0.5416800063651922,
+              -0.18170002038825697
+            ]
+          },
+          {
+            "polygon": 29,
+            "island": "180:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.5986141483889921,
+              0.23907612615514487,
+              0.16230972545586303
+            ],
+            "uv_at_pixel": [
+              0.09217537312157939,
+              -0.7416969221091921
+            ]
+          }
+        ],
+        "(833.5, 504.5)": [
+          {
+            "polygon": 4,
+            "island": "150:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.05095529100662795,
+              0.28483458753656316,
+              0.6642101214568089
+            ],
+            "uv_at_pixel": [
+              -0.29015861065956056,
+              -0.11852844535515335
+            ]
+          },
+          {
+            "polygon": 24,
+            "island": "180:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.14229363389550187,
+              0.5736596492479461,
+              0.284046716856552
+            ],
+            "uv_at_pixel": [
+              0.3669645564776478,
+              -0.5443326015471875
+            ]
+          },
+          {
+            "polygon": 2,
+            "island": "177:0",
+            "z_world": [
+              1.3899999856948853,
+              1.3899999856948853,
+              1.3899999856948853
+            ],
+            "material_graph_sha256": "bb0a589892b34b542d82adac16486da215c9b0562196bdfb989353d7ecef06b5",
+            "object": "chalk_dust_00131",
+            "canvas_order": 131,
+            "weights": [
+              0.7051552272583967,
+              0.27331787327750107,
+              0.02152689946410215
+            ],
+            "uv_at_pixel": [
+              -0.8705212095453074,
+              -0.08289081208701951
+            ]
+          }
+        ],
+        "(834.5, 507.5)": [
+          {
+            "polygon": 2,
+            "island": "150:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.3651790661669611,
+              0.16922533866994113,
+              0.46559559516309773
+            ],
+            "uv_at_pixel": [
+              -0.2079662081632339,
+              0.4249006536774076
+            ]
+          },
+          {
+            "polygon": 26,
+            "island": "180:0",
+            "z_world": [
+              1.4830000400543213,
+              1.4830000400543213,
+              1.4830000400543213
+            ],
+            "material_graph_sha256": "bc0b10a07cdae3d22cc2acc644c21c7040b7f6754f3d2e20b402ab72bc204228",
+            "object": "chalk_dust_00162",
+            "canvas_order": 162,
+            "weights": [
+              0.17322897349609362,
+              0.6231625947693058,
+              0.20360843173460064
+            ],
+            "uv_at_pixel": [
+              0.3054299129250262,
+              0.6580290938026808
+            ]
+          }
+        ],
+        "(828.5, 473.5)": [
+          {
+            "polygon": 11,
+            "island": "170:0",
+            "z_world": [
+              1.503999948501587,
+              1.503999948501587,
+              1.503999948501587
+            ],
+            "material_graph_sha256": "f1cdb6e2a6dce31ca242131c5793bc4358cacaf5748077cd75b799b008f8eb4e",
+            "object": "chalk_dust_00169",
+            "canvas_order": 169,
+            "weights": [
+              0.35976913897909424,
+              0.27345896629747896,
+              0.36677189472342686
+            ],
+            "uv_at_pixel": [
+              0.03134372720427983,
+              0.5491933195174177
+            ]
+          },
+          {
+            "polygon": 8,
+            "island": "171:0",
+            "z_world": [
+              1.4500000476837158,
+              1.4500000476837158,
+              1.4500000476837158
+            ],
+            "material_graph_sha256": "002bf8b8c9b4d0e0c9bcca96657fe3458bc66f43ff4186ebc488fbb9767fc3d0",
+            "object": "chalk_dust_00151",
+            "canvas_order": 151,
+            "weights": [
+              0.030797071013022204,
+              0.20510572219686074,
+              0.7640972067901171
+            ],
+            "uv_at_pixel": [
+              0.2183075101223081,
+              -0.04093044342308477
+            ]
+          },
+          {
+            "polygon": 15,
+            "island": "182:0",
+            "z_world": [
+              1.4500000476837158,
+              1.4500000476837158,
+              1.4500000476837158
+            ],
+            "material_graph_sha256": "002bf8b8c9b4d0e0c9bcca96657fe3458bc66f43ff4186ebc488fbb9767fc3d0",
+            "object": "chalk_dust_00151",
+            "canvas_order": 151,
+            "weights": [
+              0.053334122001497224,
+              0.6449000423322886,
+              0.3017658356662142
+            ],
+            "uv_at_pixel": [
+              -0.11983000086354978,
+              -0.6624021094618506
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "conclusion": "The observed outside-window change lies on existing overlapping particle UV islands, not a native stroke. Two same-depth faces have different radial UV/profile values at the same pixel. The batch representation is structurally ambiguous and must be repaired before claiming visual preservation.",
+  "inference_limit": "Exact Cycles traversal was not instrumented. The same-cache image delta and saved-scene coplanarity establish a concrete defect; they are not dismissed as sampling noise. No repair render has been done in this record.",
+  "required_scope": "Fix stable per-island depth/geometry inside the particle batch; no evidence requires changing shared native_canvas._stroke."
+}

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "status": "ACTUAL8058_GAIN_WITH_FAR_INK_LAYER_FAILURE_REQUIRES_I2",
+  "candidate_sha256": "e0c4aa09ffbbc3062dbb7efbd90a66503b194c7a118518a6474d433e63fb112b",
+  "native_source_sha256": "e3de03274661598a41c321e76f8200b79e411d8d10cfff2fa8f21b67e2ec417e",
+  "snapshot": "outputs/source-snapshots/wide-r11-trouser-i",
+  "snapshot_manifest_sha256": "1ad70358bc051f728183383ea80874f4cd0a0e2974c8d0a0e8a5ec27ceb396e2",
+  "frame8058": {
+    "native_png": "outputs/local-r11-trouser-i/frame_008058.png",
+    "native_png_sha256": "94886b16fbeaf1051665fd77e8feed658e6be753579212b76e8cf43c8c0a7edd",
+    "native_receipt": "outputs/source-snapshots/wide-r11-trouser-i/outputs/native-e3de03274661598a/F008058.json",
+    "native_receipt_sha256": "0fe1f97a199b1a2ec7b7917c7de29f523ecae09e78eb7a3359bf4259dc5a2b48",
+    "comparisons": [
+      {
+        "path": "outputs/compare-r11-trouser-i/NEAR_F008058.png",
+        "sha256": "70119826f35b7f083f053f77a510cbf52696004e296cfa1fb15eb440b5ba57b5",
+        "crop_native_xyxy": [
+          766,
+          550,
+          870,
+          719
+        ],
+        "scale": 3
+      },
+      {
+        "path": "outputs/compare-r11-trouser-i/FAR_F008058.png",
+        "sha256": "2a52b1bf4ea96bb4e59c88450ac64c9ddeda8ecbd4401da4e4909fba1543e647",
+        "crop_native_xyxy": [
+          943,
+          566,
+          1098,
+          727
+        ],
+        "scale": 3
+      },
+      {
+        "path": "outputs/compare-r11-trouser-i/BODY_F008058.png",
+        "sha256": "229e9be9c5fd3e611594abebb840ed78cef9a6e25d33a8a3f93351a3e6563f36",
+        "crop_native_xyxy": [
+          748,
+          430,
+          1218,
+          735
+        ],
+        "scale": 1
+      },
+      {
+        "path": "outputs/compare-r11-trouser-i/ANKLES_F008058.png",
+        "sha256": "08c757395e6a92c23a1dc927aaabc730a84a4bcaf20f617da428f58496edd0bb",
+        "crop_native_xyxy": [
+          820,
+          646,
+          1054,
+          729
+        ],
+        "scale": 3
+      }
+    ],
+    "actual_scope": {
+      "expected_mask": "union of original/new trouser filled polygons and authored ink plus3 native pixel AA margin; no post-render widening",
+      "outside_changed_pixels": 15,
+      "outside_max_RGB_delta": 4,
+      "outside_bbox_native_xyxy": [
+        871,
+        705,
+        891,
+        727
+      ],
+      "inside_changed_pixels": 14203,
+      "near_bare_ankle": {
+        "changed_pixels_in_original_foot_polygon": 80,
+        "max_RGB_delta": 8,
+        "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+      },
+      "far_bare_foot": {
+        "changed_pixels_in_original_foot_polygon": 576,
+        "max_RGB_delta": 102,
+        "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+      }
+    },
+    "source_frame": 8058,
+    "temporal_shift_frames": 0,
+    "native_cached_background": true,
+    "external_reference_images": 0,
+    "reviewed": [
+      "NEAR",
+      "FAR",
+      "BODY",
+      "ANKLES"
+    ],
+    "gain": [
+      "Near left trouser edge is substantially closer. At world y340 source/I dark core is x395.5–398.5; oldR11 is x392.5–394.5. At y310 source x390.5–394; I391–394; oldR11388.5–390.5.",
+      "Far inner diagonal no longer has the old vertical inset; hard diagonal slab is removed. Central far cloth at(512,316) source/I medianRGB52/52/66; oldR1163/62/77. Lower far cloth at(502,337) source55/55/69,I56/56/70,oldR1151/52/66.",
+      "Near lower paint is closer in value: world(407,339) source56/56/69,I50/51/64,oldR1144/44/57."
+    ],
+    "failure": [
+      "Far field and creases are drawn after the far outline, so light covers the inside half of ink. At world(529,310), sourceRGB8/9/16 but I37/34/37. This is a confirmed draw-order fault within I, not unsigned-distance support escape.",
+      "Near top crease is placed about1–2design px too high and is too weak/thin. Source visible peaks at(405,295),(410,293) are much darker than I. Near hem marks also lie too high at their right end and are too small/weak.",
+      "Far rim still too uniform and somewhat warm relative to source; only reviewed appearance, no material approval."
+    ],
+    "protected_foot_interpretation": {
+      "near_polygon_delta": "All80 changed pixels within the original bare-ankle polygon lie in its overlying cloth region at worldy338–343.5, maxRGB8; no change in the visible low glint belowy344.5. F ridge controls/material and ankle draw records are exact, but the owned trouser base palette affects its underlying gray at the top.",
+      "far_polygon_delta": "576pixels, maxRGB102, includes newly thicker cloth ink over the original foot polygon; this is not foot geometry movement. Largest point(496,345): source38/37/46, oldR11112/104/107, I10/9/24. New ink is still darker than source; do not label all576pixels preserved or passed.",
+      "off_mask": "15pixels maxRGB4 on foreground crack atnative x871–890,y705–726. Outside the immutable expected trouser mask. Same spatial region as prior diagnosed depth-sensitive contact strokes; causal attribution for I is an inference from changed draw order, not a new controlled render. Retain open."
+    }
+  },
+  "source_occlusion_dependency": {
+    "point_world": [
+      414,
+      292
+    ],
+    "frame": 8058,
+    "source_meanRGB": 29,
+    "I_meanRGB": 69,
+    "existing_front_contains_point": true,
+    "near_surface_contains_point": true,
+    "observation": "The right tip of the source under-hand trouser crease lies under the current native front silhouette. I paint cannot appear there without changing front coverage. Do not draw an overlay on top of the shirt to disguise this.",
+    "scope_decision": "Retain as an explicit front-contour dependency outside I/I2; do not alter frozen G2/front under this task."
+  },
+  "failed8098": {
+    "frame": 8098,
+    "status": "FAILED_DISK_FULL_ARTIFACT_NOT_VALID",
+    "render_log": "outputs/local-r11-trouser-i/render_F008098.log",
+    "error": "OSError errno28 No space left on device while writing receipt; PNG is only57344 bytes and is not accepted as an actual result.",
+    "source_sha256": "e3de03274661598a41c321e76f8200b79e411d8d10cfff2fa8f21b67e2ec417e",
+    "partial_png": "outputs/local-r11-trouser-i/frame_008098.png",
+    "partial_png_bytes": 57344,
+    "partial_png_sha256": "533a3fdfb9b72999a4a254cb8c3e1a78ce9e63619ddc723bf304677202a33db1",
+    "empty_receipt": "outputs/source-snapshots/wide-r11-trouser-i/outputs/native-e3de03274661598a/F008098.json",
+    "empty_receipt_bytes": 0,
+    "saved_blend": "outputs/source-snapshots/wide-r11-trouser-i/outputs/native-e3de03274661598a/F008098.blend",
+    "saved_blend_bytes": 3820644,
+    "saved_blend_sha256": "9dc8f6b2fbcb034122f103bfa37154c449682b48efe8d1142fcac1c1c8a5a244",
+    "blend_open_validation": "not performed",
+    "frame8117": "not started; batch stopped at8098 exit1",
+    "decision": "Do not restore old I late gates because8058 exposed a known layer fault. Preserve partial files/log and continue isolated I2 after storage restoration."
+  },
+  "frame8117": "not started",
+  "next": "I2 only reorders far outline after paint, reauthors the visible narrow crease/hatch contours and makes the far reflected tone less yellow. Keep I contours, protected F ankle/ContactD and all other body/control/cache code frozen. Gate8058 before latekeys.",
+  "limits": [
+    "No normal-speed playback or audio claim.",
+    "Not a scene/character final approval.",
+    "8058 is the only valid actual I frame; partial8098 is never a visual proof."
+  ]
+}

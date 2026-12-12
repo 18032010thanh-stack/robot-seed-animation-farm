@@ -41,7 +41,9 @@ The current room uses 36 low-order illumination coefficients fitted to QA measur
 
 R11 (`49035705925`, source `a1adb472`) is downloaded, technically verified and visually reviewed over all60 exact frame pairs8058–8117. HandF return, coupled load and ankle/contact continuity are retained. Graphic defects in cloth, local head fields, particles and ground detail remain; no scene is approved. See `qa/github_motion_r11.json` and its three linked visual reviews. The comparison has zero time offset; subjective normal-speed playback and listening remain unverified.
 
-Separate frozen repairs retain visible gains: HeadB at three keys, FissureE at two, frontG2 at three and insertN3 at two. G2 exposed a pre-existing coplanar transparent-stroke sensitivity in the far sleeve; H2 is correcting that construction together with the observed fold/rim shape. FX L addresses the specific window return8091–8094. N4 addresses the insert palm/wrist contour. These candidates are not present in R11 cloud footage and are not finally approved. `CHECKPOINT.json` and `qa/r11_post_cloud_repair_decisions.json` identify current work without changing earlier evidence.
+Separate frozen repairs retain visible gains: HeadB3, FissureE2 and frontG2. SleeveH4 removes the inherited lower-paint seam and improves the contour/rim at three real keys after H2 repaired coplanar fold joins. ParticleL2 removes five coplanar overlap pairs at actual8093, with no change outside the diagnosed region; morphology and window handback remain open. InsertN6 improves the actual8137 palm/wrist band and preserves8126. TrouserI2 corrects reflection ordering and fold marks. These candidates are separate from R11 cloud footage and are not final approvals. `CHECKPOINT.json` links the next integration work; each closed actual review records its own residuals.
+
+The shared workspace filled during QA. Only local ZIP wrappers with matching durable archive hashes were evicted; native source, PNGs, saved scenes and room caches remain. `qa/storage_recovery_20261213.json` records recovery and partial-output handling.
 
 ## Retrieving native checkpoints
 
@@ -86,3 +88,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 
 - `qa/native_outputs_checkpoint_r11_github.json`:complete R11 cloud60 native frames/receipts, scene/W5EXR, 2-second MP4 and exact synchronized comparison, all durably stored and reviewed.
 - `qa/native_outputs_checkpoint_head_ab_fissure_e.json`:six native HeadA1/HeadB3/FissureE2 scenes, exact source bindings and W5 cache retrieval.
+
+- `qa/native_outputs_checkpoint_g_h_n123.json`:nine native G/G2/H and N/N2/N3 scenes, exact source bindings and linked W5 cache.

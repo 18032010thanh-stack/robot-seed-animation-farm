@@ -1,0 +1,58 @@
+{
+  "status": "N6_FROZEN_READY_ACTUAL8137",
+  "candidate_sha256": "4ae56b6939be38d8f0c991139e3eeed229072f354cedcf7fdc1cfd3d8e730188",
+  "source_sha256": "558017cddbb0bdd1289e103e0fdfaef7277da78428c128faab54062ef1a3be89",
+  "baseline": "qa/reproposals/closeup_r06n5.py",
+  "snapshot": "outputs/source-snapshots/insert-r06n6",
+  "scope": "Two source-visible boundaries of late palm-side dark band and color of that existing carrier surface. Preserve N5 lower return/palm tone, corrected wrist and all unrelated components.",
+  "observed": [
+    {
+      "evidence": "private_reference/qa/insert_n5_palm/N5_RESIDUAL_BOUNDARIES.json",
+      "finding": "At8137 source outer band isx~213.5 at145..150 then209.5at158. Source inner gray boundary isx~199.5at158. N5 cuts outer edge early while gray inner edge stays right, losing band area."
+    },
+    {
+      "evidence": "private_reference/qa/insert_n6_band/BOUNDARY_FIT_F8137.json",
+      "finding": "Separate two-control cubic fits preserve the observed band width; maximum source-anchor fitting error0.83designpx, below approximately1–2px source reading uncertainty. These are authored mesh contours, never source textures."
+    },
+    {
+      "evidence": "private_reference/qa/insert_n5_palm/RESIDUALS_SOURCE_N5_GRID.png",
+      "finding": "Source right band is a broad dark surface with RGB around40/43/55 at145..150 and20..30/23..35/37..50 at158..160. N5 uses near-blackINK8/7/18, causing a thin hard boundary appearance."
+    },
+    {
+      "evidence": "private_reference/qa/insert_n5_palm/N5_RESIDUAL_BOUNDARIES.json",
+      "finding": "Dark sample167179 lies beside/inside the source chalk cap, separated from the outside return by white glyph pixels. Treating it as an outer silhouette notch is unsupported; N6 does not cut the palm there."
+    }
+  ],
+  "implementation": [
+    "Update only8137 key contribution in existing carrierc11/c12 and graypalmp5/p6 via the same seat interpolation. Keep210160 exposed cloth, recover real band205158.",
+    "Attach source-observed color ramps to the existing opaque carrier material, with bounded right-side support. No new mesh, no widened stroke, no opaque covering patch.",
+    "N5 gray palm material and all fingers/forearm/SEAT/Cguard/chalk/cap/feet remain unchanged. Endpoints8130/8143 remain exact."
+  ],
+  "preflight": {
+    "path": "qa/reproposals/closeup_r06n6_geometry.json",
+    "unchanged_function_count": 89,
+    "changed_functions": [
+      "_n_hand_paths",
+      "_left_hand_n"
+    ],
+    "new_functions": [
+      "_n6_late_hand_paths",
+      "_n6_dark_band_material"
+    ],
+    "meshes": 199,
+    "image_inputs": 0,
+    "self_crossing_paths": 0
+  },
+  "gate": {
+    "frame": 8137,
+    "samples": 16,
+    "threads": 3,
+    "save_scene": true
+  },
+  "limits": [
+    "Only8137 measured material; neighboring key interpolation still unverified in actual motion.",
+    "No claim about original anatomy, software or hidden surfaces.",
+    "NoG1/G2PASS from geometry fit or render success.",
+    "Storage restored by parent before snapshot/render; no duplicate N5 render."
+  ]
+}

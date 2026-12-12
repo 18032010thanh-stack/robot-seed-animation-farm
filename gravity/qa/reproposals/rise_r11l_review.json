@@ -1,0 +1,858 @@
+{
+  "schema": "gravity-particle-proposal/1",
+  "status": "FROZEN_ACTUAL3_AND_LOCAL_CONTROL_REVIEWED_NOT_APPROVED",
+  "proposal": {
+    "status": "FROZEN_BEFORE_FIRST_ACTUAL_RENDER",
+    "snapshot": "outputs/source-snapshots/wide-r11l-fx",
+    "base_snapshot": "outputs/source-snapshots/wide-r11-integrated-a",
+    "base_source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+    "files": {
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+      "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+      "character_native.py": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+      "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+      "rise_fx.py": "0c977c8f7a390d78afe493db14967bdadbeda5e64cac914c09298b937b73fbb0",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "native_room_cache.py": "0621f6ac1247cb6a5a3a42a70603c3fcbe634f6225bab9373a42ac77851767c2",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28"
+    },
+    "source_sha256": "bfbfc44046f0c1d8e55ffe0c76bf5e64848230d8403316c7be9a04e3a99e413d",
+    "proposal": "qa/reproposals/rise_r11l.py",
+    "proposal_sha256": "0c977c8f7a390d78afe493db14967bdadbeda5e64cac914c09298b937b73fbb0",
+    "only_changed_dependency_vs_baseline": "rise_fx.py",
+    "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+    "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+    "cache_background_dependencies_verified_equal": true,
+    "background_rerender_required": false,
+    "first_actual_gate": [
+      8093
+    ],
+    "conditional_actual_gates": [
+      8091,
+      8094
+    ],
+    "render_engine": "CYCLES",
+    "samples": 16,
+    "threads": 3,
+    "source_reference_inputs": 0
+  },
+  "base_proposal": "qa/reproposals/rise_r10k.py",
+  "base_proposal_sha256": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+  "actual_evidence": "qa/rise_r11_motion_actual_review.json",
+  "actual_evidence_sha256": "444f5595d66ffe72c54097352e8a0a3e587325c49fe9971142c6b014ac94608c",
+  "observed_problem": "Source retains coarse bright window fragments at8091\u20138094 while K loses compound children as its layout-support weight goes to zero by8092.",
+  "method": "Separate middle-wall child support from parent layout return, reusing the existing G/K child identity, offsets, native UV core/fringe and bounded J child-profile helper. Parent geometry/trajectory/lifetime and RNG remain exactly K. No source raster/centroid is an input.",
+  "affected_scope": {
+    "frames_inclusive": [
+      8091,
+      8094
+    ],
+    "subgroup": "middle-wall children only",
+    "all218parents_unchanged": true,
+    "monitor_head_children_unchanged": true,
+    "plume_body_nonparticle_unchanged": true,
+    "middle_wall_support_knots": [
+      [
+        8090,
+        0.7407407407407407
+      ],
+      [
+        8091,
+        0.82
+      ],
+      [
+        8092,
+        0.88
+      ],
+      [
+        8093,
+        0.84
+      ],
+      [
+        8094,
+        0.36
+      ],
+      [
+        8095,
+        0
+      ]
+    ],
+    "normalised_interpolation": "smoothstep between manually authored frame values",
+    "new_identity_count": 0,
+    "new_global_radius_or_density_scale": false,
+    "return_to_exact_K_from_frame": 8095
+  },
+  "preservation": {
+    "status": "ACTUAL_FRAME_COMMAND_AST_PRESERVATION_ONLY_NOT_VISUAL_PASS",
+    "frames_checked": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8084,
+      8085,
+      8086,
+      8087,
+      8088,
+      8089,
+      8090,
+      8091,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "base_sha256": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+    "candidate_sha256": "0c977c8f7a390d78afe493db14967bdadbeda5e64cac914c09298b937b73fbb0",
+    "all218_parent_geometry_material_equal_K": true,
+    "all_body_plume_monitor_head_islands_equal_K": true,
+    "all_nonparticle_commands_equal_K": true,
+    "particle_rng_birth_end_arrival_parent_code_AST_equal_K": true,
+    "no_new_identity_beyond_K_existing_semantic_children": true,
+    "only_changed_functions": [
+      "_j_window_fragment",
+      "_k_window_subfragments",
+      "_window_subfragments"
+    ],
+    "added_support_helper": "_l_window_child_support",
+    "exact_complete_command_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8084,
+      8085,
+      8086,
+      8087,
+      8088,
+      8089,
+      8090,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "actual_changed_frame_rows": [
+      {
+        "frame": 8091,
+        "base_child_count": 34,
+        "candidate_child_count": 34,
+        "changed_child_ids": [
+          [
+            188,
+            1
+          ],
+          [
+            188,
+            2
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            1
+          ],
+          [
+            193,
+            2
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            1
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            198,
+            1
+          ],
+          [
+            198,
+            2
+          ],
+          [
+            201,
+            1
+          ],
+          [
+            204,
+            1
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            206,
+            1
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            1
+          ],
+          [
+            208,
+            2
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            209,
+            1
+          ],
+          [
+            211,
+            1
+          ],
+          [
+            213,
+            1
+          ],
+          [
+            213,
+            2
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_geometry_bbox_design": [
+          446.2234658558786,
+          179.5403327350075,
+          484.77669545798926,
+          203.92390262364836
+        ],
+        "support": 0.82
+      },
+      {
+        "frame": 8092,
+        "base_child_count": 0,
+        "candidate_child_count": 27,
+        "changed_child_ids": [
+          [
+            188,
+            1
+          ],
+          [
+            188,
+            2
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            1
+          ],
+          [
+            193,
+            2
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            196,
+            1
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            198,
+            1
+          ],
+          [
+            198,
+            2
+          ],
+          [
+            201,
+            1
+          ],
+          [
+            204,
+            1
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            206,
+            1
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            1
+          ],
+          [
+            208,
+            2
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            209,
+            1
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            211,
+            1
+          ],
+          [
+            213,
+            1
+          ],
+          [
+            213,
+            2
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_geometry_bbox_design": [
+          441.69910821524303,
+          178.7225325730978,
+          483.26239947535186,
+          205.78719094576664
+        ],
+        "support": 0.88
+      },
+      {
+        "frame": 8093,
+        "base_child_count": 0,
+        "candidate_child_count": 27,
+        "changed_child_ids": [
+          [
+            188,
+            1
+          ],
+          [
+            188,
+            2
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            1
+          ],
+          [
+            193,
+            2
+          ],
+          [
+            196,
+            1
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            198,
+            1
+          ],
+          [
+            198,
+            2
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            201,
+            1
+          ],
+          [
+            204,
+            1
+          ],
+          [
+            206,
+            1
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            1
+          ],
+          [
+            208,
+            2
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            209,
+            1
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            211,
+            1
+          ],
+          [
+            213,
+            1
+          ],
+          [
+            213,
+            2
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_geometry_bbox_design": [
+          442.2219329649511,
+          181.55806859450016,
+          486.10213633570976,
+          203.44295492539217
+        ],
+        "support": 0.84
+      },
+      {
+        "frame": 8094,
+        "base_child_count": 0,
+        "candidate_child_count": 25,
+        "changed_child_ids": [
+          [
+            188,
+            1
+          ],
+          [
+            188,
+            2
+          ],
+          [
+            191,
+            1
+          ],
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            1
+          ],
+          [
+            193,
+            2
+          ],
+          [
+            196,
+            1
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            198,
+            1
+          ],
+          [
+            198,
+            2
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            201,
+            1
+          ],
+          [
+            204,
+            1
+          ],
+          [
+            206,
+            1
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            1
+          ],
+          [
+            208,
+            2
+          ],
+          [
+            209,
+            1
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            211,
+            1
+          ],
+          [
+            213,
+            1
+          ],
+          [
+            213,
+            2
+          ],
+          [
+            216,
+            1
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_geometry_bbox_design": [
+          437.69965521333603,
+          183.16411946478337,
+          488.4169500769976,
+          202.12085266585512
+        ],
+        "support": 0.36
+      }
+    ],
+    "changed_middle_wall_child_ids": [
+      [
+        188,
+        1
+      ],
+      [
+        188,
+        2
+      ],
+      [
+        191,
+        1
+      ],
+      [
+        191,
+        4
+      ],
+      [
+        192,
+        3
+      ],
+      [
+        193,
+        1
+      ],
+      [
+        193,
+        2
+      ],
+      [
+        193,
+        4
+      ],
+      [
+        195,
+        3
+      ],
+      [
+        196,
+        1
+      ],
+      [
+        196,
+        4
+      ],
+      [
+        198,
+        1
+      ],
+      [
+        198,
+        2
+      ],
+      [
+        200,
+        3
+      ],
+      [
+        201,
+        1
+      ],
+      [
+        204,
+        1
+      ],
+      [
+        204,
+        4
+      ],
+      [
+        206,
+        1
+      ],
+      [
+        207,
+        3
+      ],
+      [
+        208,
+        1
+      ],
+      [
+        208,
+        2
+      ],
+      [
+        208,
+        4
+      ],
+      [
+        209,
+        1
+      ],
+      [
+        210,
+        3
+      ],
+      [
+        211,
+        1
+      ],
+      [
+        213,
+        1
+      ],
+      [
+        213,
+        2
+      ],
+      [
+        213,
+        4
+      ],
+      [
+        216,
+        1
+      ],
+      [
+        217,
+        3
+      ]
+    ],
+    "limits": [
+      "No native visual approval follows from command equality.",
+      "L extends existing middle-wall child support only during8091\u20138094; actual8093 is the first gate.",
+      "Return to exact K at8095 needs sequence judgement; no normal-speed claim.",
+      "Changed batches may alter pixels beyond the edited island; inspect actual deltas."
+    ]
+  },
+  "preservation_sha256": "b34eafde3973f96b8c28fd3d3dfdc47b2305fb022b211a9afbeea120eb9bac79",
+  "first_actual_gate": [
+    8093
+  ],
+  "conditional_followup": "Render8091/8094 only after actual8093 gives meaningful local improvement without visible regression. No full60 run.",
+  "limits": [
+    "Command checks filter unintended edits but do not establish appearance or motion quality.",
+    "The fade back to exact K at8095 remains a sequence risk; no temporal PASS from the8093 still.",
+    "Native batching can cause small outside-window pixel differences; current actual deltas must be recorded.",
+    "Cloud R11 baseline uses a different runtime cache hash; comparisons must distinguish that from FX-only local deltas."
+  ],
+  "actual_review": {
+    "path": "qa/rise_r11l_actual_review.json",
+    "sha256": "d6c2adf599a91aadf0b77c264a7f13235b80220b717d8f49b91ec54212f35424"
+  },
+  "particle_foundation_blocker": {
+    "path": "qa/rise_r11l_particle_overlap_diagnosis.json",
+    "sha256": "d0f8b2987bd6c27bd603cf32655dc12ff3016992cd09db883812fcf95c7ec9f8"
+  }
+}

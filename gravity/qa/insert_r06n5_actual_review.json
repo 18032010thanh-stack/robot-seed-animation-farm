@@ -1,0 +1,203 @@
+{
+  "status": "N5_ACTUAL8137_REVIEWED_PALM_RETURN_GAIN_LOCAL_DARK_BOUNDARY_RESIDUAL_NOT_FINAL_NO26",
+  "source_sha256": "f785a7d53b93ff6b333a06db3aed4bdda9b4ffc105d3b9f3d67bf0ca08a588bc",
+  "candidate": "qa/reproposals/closeup_r06n5.py",
+  "candidate_sha256": "2df71dede6f2532160b93fda3715f3a44ee99fa15c20934523e653bf3acc4d57",
+  "snapshot": "outputs/source-snapshots/insert-r06n5",
+  "actual_frames": [
+    8137
+  ],
+  "actual_manifest": "outputs/compare-closeup-r06n5/ARTIFACT_MANIFEST.json",
+  "boards": [
+    "outputs/compare-closeup-r06n5/HAND_F008137.png",
+    "outputs/compare-closeup-r06n5/FOREARM_F008137.png",
+    "outputs/compare-closeup-r06n5/RETURN_F008137.png",
+    "outputs/compare-closeup-r06n5/RIGHT_RETURN_F008137.png",
+    "outputs/compare-closeup-r06n5/COMPARE_F008137.png"
+  ],
+  "gains": [
+    {
+      "feature": "right return occlusion",
+      "finding": "N4 black triangular wedge removed by a concave outer carrier contour. At210160 sourceRGB636879,N4RGB8718,N5RGB566081. Existing rear cloth is exposed without an overlay or a dark covering patch."
+    },
+    {
+      "feature": "lower gray palm boundary",
+      "finding": "Atx180/185 gray-to-dark source boundary175/173,N4178.5/175.5,N5174.5/173. Geometry now agrees within0.5designpx there; surrounding preserved return remains connected."
+    },
+    {
+      "feature": "gray palm material",
+      "finding": "Tone varies on the existing opaque palm mesh, with no extra surface. At140160 source7877101,N49095115,N57980102. At148184 source606081,N49095115,N5616082. Upper-right206147 source105108123,N5105108126. The source-like upper/low distinction is visible in actual comparison."
+    },
+    {
+      "feature": "preservation",
+      "finding": "Rightcap,head,wrist,finger-face ROI and bothfeet are pixel-identicalN4 in measured regions. No new bright filament or false long blackloop observed."
+    }
+  ],
+  "remaining_errors": [
+    {
+      "severity": "LOCAL_SOURCE_DARK_BOUNDARY",
+      "finding": "At202158 source293249 vsN49095115 andN599102117. Existing palm gray face still crosses a dark source band; the new material brightens this already-wrong domain. Must correct visible face/black carrier relationship rather than lower the whole palm brightness."
+    },
+    {
+      "severity": "LOCAL_LOWER_NOTCH",
+      "finding": "At167179 source192441 vsN49095115,N5656386. Source has a dark interruption/return near the lower chalk-cap edge; its relation to the palm contour still needs bounded source identification. Do not invent anatomy or call all lower contour matched."
+    },
+    {
+      "severity": "PRIOR_CHALK_ALIGNMENT",
+      "finding": "At215160 source is whitechalk211214227 whereasN5 is underlyingcloth566081. Chalk was preserved, so this point is not a palm pigment fitting target; source/native chalk-path difference remains outsideN5 changes."
+    },
+    {
+      "severity": "PRIOR_STYLE",
+      "finding": "Finger tips/separators remain sharper and flatter than source; underarm rim still too even, and short below-hand crease remains cleaner/lighter. These untouched differences prevent whole-hand/scene finalPASS."
+    },
+    {
+      "severity": "MOTION_UNVERIFIED",
+      "finding": "Only8137 actualN5. Its interpolated palm boundary and material phase between8130/8143 still require real-key/continuous verification. No26batch,G2PASS or fullscenePASS."
+    }
+  ],
+  "diagnostics": {
+    "path": "outputs/compare-closeup-r06n5/N5_ACTUAL_DIAGNOSTICS.json",
+    "selected_palm_color_summary": {
+      "sample_count": 83,
+      "N4_mean_rgb_mae": 14.55421686746988,
+      "N5_mean_rgb_mae": 5.971887550200803,
+      "diagnostic_scope": "Only saved selected palm color points remaininggrayN5; excludes obvious source chalk/ink, not whole frame quality score."
+    },
+    "scope": "83 selected source-palm points remaining gray in N5: meanRGBerror14.5542->5.9719. Diagnostic only, cannot supersede visible local errors.",
+    "preservation": {
+      "RIGHT": {
+        "design_box": [
+          625,
+          0,
+          865,
+          250
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FEET_LEFT": {
+        "design_box": [
+          170,
+          340,
+          370,
+          465
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FEET_RIGHT": {
+        "design_box": [
+          520,
+          330,
+          720,
+          460
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "HEAD": {
+        "design_box": [
+          560,
+          0,
+          820,
+          40
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "WRIST": {
+        "design_box": [
+          145,
+          70,
+          230,
+          130
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      },
+      "FINGERS": {
+        "design_box": [
+          90,
+          103,
+          134,
+          180
+        ],
+        "max_channel_delta": 0,
+        "pixels_any_channel_delta_gt1": 0
+      }
+    }
+  },
+  "render_record": {
+    "frame": 8137,
+    "source_sha256": "f785a7d53b93ff6b333a06db3aed4bdda9b4ffc105d3b9f3d67bf0ca08a588bc",
+    "reference": {
+      "path": "outputs/compare-closeup-r06n5/REFERENCE_F008137.png",
+      "sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d"
+    },
+    "native": {
+      "path": "outputs/local-closeup-r06n5/frame_008137.png",
+      "sha256": "f5bd5f875afb1913a376397a4915ed407ab77d4af76d41020cb1737c76d693d9"
+    },
+    "receipt": {
+      "path": "outputs/source-snapshots/insert-r06n5/outputs/native-insert-f785a7d53b93ff6b/F008137.json",
+      "sha256": "de0cbec6581db62a50336704aa31bfa8155407fe0875caf73a7b449589238d9f"
+    },
+    "blend": {
+      "path": "outputs/source-snapshots/insert-r06n5/outputs/native-insert-f785a7d53b93ff6b/F008137.blend",
+      "sha256": "fef942d8b008154bcbea5a12a76517c5713d427dcdd908a2be58540fb790eae0"
+    },
+    "log": {
+      "path": "outputs/logs/insert-r06n5/F008137.log",
+      "sha256": "0e08636eca1096993706817e4e86f7473cfb75b0acc25a2cc3e05fc1651ce86f"
+    },
+    "comparison": {
+      "path": "outputs/compare-closeup-r06n5/COMPARE_F008137.png",
+      "sha256": "d30884ca01b66b7a1f6b786f2fc083065e3e66db10046ded65698874377f6365"
+    },
+    "native_pixel_crops": {
+      "HAND": {
+        "path": "outputs/compare-closeup-r06n5/HAND_F008137.png",
+        "sha256": "f8b15bccf23a0d877b4520b198069ff89fcf4b544d9a16e3ca2cccdc0077967c",
+        "design_box": [
+          90,
+          40,
+          285,
+          225
+        ],
+        "rescaled": false
+      },
+      "FOREARM": {
+        "path": "outputs/compare-closeup-r06n5/FOREARM_F008137.png",
+        "sha256": "058b322180bc1637240aaa5db5193d39285bd71fe12112a5ef336b944d4eb968",
+        "design_box": [
+          90,
+          0,
+          445,
+          230
+        ],
+        "rescaled": false
+      },
+      "RIGHT_PRESERVED": {
+        "path": "outputs/compare-closeup-r06n5/RIGHT_PRESERVED_F008137.png",
+        "sha256": "21a37d9ec08479d38603f8754339143d7d131ad157c7490949b2168ca3527062",
+        "design_box": [
+          625,
+          0,
+          865,
+          250
+        ],
+        "rescaled": false
+      }
+    },
+    "diagnostic_points": {
+      "path": "outputs/compare-closeup-r06n5/POINTS_F008137.json",
+      "sha256": "a3fbf55b2a082e80c1e0d4db633f109da2436c0592fef7bfdc0af078c031eb6b"
+    },
+    "render_seconds": 11.730330839003727,
+    "mesh_objects": 199,
+    "image_backed_inputs": 0,
+    "status": "REVIEWED_GAIN_LOCAL_CONTOUR_RESIDUAL_NOT_FINAL_NO26"
+  },
+  "limits": "Exact1920x1080 synchronized source8137. Cropped comparisons retain nativepixels; 4x private source research views are labeled displayonly. No reference images or AI-generated images used in Blender. No inference about original renderer or hidden anatomy.",
+  "next_scope": "Preserve N5 gain and fixed wrist. Inspect only source dark band near202158 and connected lower notch near167179 to determine the true palm face boundary before any bounded geometry refinement. Keep material/fingers/Cguard/chalk/cap/feet/SEAT unchanged unless actual evidence warrants a specific correction."
+}

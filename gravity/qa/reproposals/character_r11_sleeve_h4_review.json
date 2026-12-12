@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_FOR_ACTUAL8058_GATE",
+  "candidate": "qa/reproposals/character_r11_sleeve_h4.py",
+  "candidate_sha256": "475af2d8221e4293a9a2cdf00f597dce616c7d4411ac83c368af238b80b75d2f",
+  "base_candidate_sha256": "b50684456f27e90cc846ff1aa687f1ab50fda12177d75a71f2b44e802db79c87",
+  "reason": "ActualH3 has a bright lower triangular band: its old independently bounded paint does not cover the newly corrected sleeve. Sparse source medians also show the lower shadow is too light.",
+  "scope": "Replace only the lower-paint receiver with the existing actual closed sleeve; deepen early scalar stops. H3 contour/rim and H2 guarded fold fields are unchanged. No pose/camera/head/hand/feet/front-cloth mutation.",
+  "observed_evidence": [
+    "qa/far_sleeve_r11h3_actual_review.json"
+  ],
+  "method": "One native filled receiver with a continuous material gradient; no reference image, no separate patch and no added stroke stacks.",
+  "field_guard_preserved": true,
+  "reference_image_inputs": 0,
+  "quality_pass": false,
+  "gate": "Actual8058 first; inspect lower silhouette continuity before later keys."
+}

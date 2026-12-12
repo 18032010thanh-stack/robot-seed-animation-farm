@@ -1,0 +1,2271 @@
+{
+  "status": "SOURCE_AND_ACTUAL_R11_CONTOUR_AUDIT_BEFORE_I",
+  "parent_character_sha256": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+  "parent_source_commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
+  "parent_native_source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+  "observed_main_frames": [
+    8058,
+    8098,
+    8117
+  ],
+  "extra_numeric_source_frames": [
+    8077,
+    8108
+  ],
+  "method": "Exact cached source and actual R11 PNGs. Coordinates below are source image observations projected through existing wide_camera into its world-design coordinates; uncertainty about0.5–1 design px. No camera compensation or retiming. The extra source rows support existing cuff_dx deformation, not new action keys.",
+  "observations": {
+    "near_shape": "Source left ink center is approximately3 design px right of native at y310–340 in8058/8098, decreasing near the late endpoint; the native shaft is too wide on the left. Source left cloth hem also curves more tightly at y344–346. This cannot be fixed by dark paint on the wrong outline.",
+    "near_material": "Source has two short converging creases just below the near hand, a soft darker left plane, and several broken short fabric marks above the hem. Native has one continuous smooth low curve and a tall uniform plain surface.",
+    "far_shape": "Source outer-right edge in8058/8098 is close to native within about1 design px, though the ink is wider/softer. The inner upper diagonal at y317 lies roughly2 px right of native in8058. The late cloth edges move about1.5–2 design px left relative to the current camera; feet remain a separate fixed support.",
+    "far_material": "Native broad diagonal slab has a hard triangular end and does not match the source. Source has a narrow soft warm right-edge plane, a short inner-left cuff light and broken dark creases along the diagonal hem. Source upper folds become increasingly occluded by the unchanged shirt/arm/chalk."
+  },
+  "protected_scope": [
+    "near ankle_outer and draw_near_ankle",
+    "near right cuff return cubics and F ridge controls/material",
+    "fixed sole/toe and ContactD",
+    "body/load/hand/head/camera controls",
+    "front garment and far sleeve",
+    "room/cache/FX/native helpers"
+  ],
+  "allowed_candidate_scope": "Only visible trouser contours/material. The left cloth shaft/hem may change while its right cuff/ankle anchors stay fixed. Far cloth upper-inner contour may change and late cloth shift can reuse existing cuff_dx; no new pose keys or whole-foot translation. All source-hidden continuations remain inferred and naturally occluded.",
+  "source_native_probes": [
+    {
+      "frame": 8058,
+      "camera": [
+        480,
+        273,
+        960
+      ],
+      "colors": {
+        "near_upper_plain": {
+          "world_xy": [
+            405,
+            306
+          ],
+          "source": {
+            "screen_design_xy": [
+              405.0,
+              303.0
+            ],
+            "median_3x3": [
+              44,
+              47,
+              60
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              405.0,
+              303.0
+            ],
+            "median_3x3": [
+              57,
+              55,
+              67
+            ]
+          }
+        },
+        "near_middle": {
+          "world_xy": [
+            407,
+            323
+          ],
+          "source": {
+            "screen_design_xy": [
+              407.0,
+              320.0
+            ],
+            "median_3x3": [
+              44,
+              44,
+              58
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              407.0,
+              320.0
+            ],
+            "median_3x3": [
+              49,
+              49,
+              61
+            ]
+          }
+        },
+        "near_low": {
+          "world_xy": [
+            407,
+            339
+          ],
+          "source": {
+            "screen_design_xy": [
+              407.0,
+              336.0
+            ],
+            "median_3x3": [
+              56,
+              56,
+              69
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              407.0,
+              336.0
+            ],
+            "median_3x3": [
+              44,
+              44,
+              57
+            ]
+          }
+        },
+        "near_left_edge_plane": {
+          "world_xy": [
+            395,
+            329
+          ],
+          "source": {
+            "screen_design_xy": [
+              395.0,
+              326.0
+            ],
+            "median_3x3": [
+              8,
+              9,
+              18
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              395.0,
+              326.0
+            ],
+            "median_3x3": [
+              41,
+              42,
+              56
+            ]
+          }
+        },
+        "far_middle": {
+          "world_xy": [
+            512,
+            316
+          ],
+          "source": {
+            "screen_design_xy": [
+              512.0,
+              313.0
+            ],
+            "median_3x3": [
+              52,
+              52,
+              66
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              512.0,
+              313.0
+            ],
+            "median_3x3": [
+              63,
+              62,
+              77
+            ]
+          }
+        },
+        "far_right_plane": {
+          "world_xy": [
+            520,
+            314
+          ],
+          "source": {
+            "screen_design_xy": [
+              520.0,
+              311.0
+            ],
+            "median_3x3": [
+              56,
+              56,
+              68
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              520.0,
+              311.0
+            ],
+            "median_3x3": [
+              63,
+              62,
+              77
+            ]
+          }
+        },
+        "far_lower": {
+          "world_xy": [
+            502,
+            337
+          ],
+          "source": {
+            "screen_design_xy": [
+              502.0,
+              334.0
+            ],
+            "median_3x3": [
+              55,
+              55,
+              69
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              502.0,
+              334.0
+            ],
+            "median_3x3": [
+              51,
+              52,
+              66
+            ]
+          }
+        },
+        "far_upper_plain": {
+          "world_xy": [
+            529,
+            298
+          ],
+          "source": {
+            "screen_design_xy": [
+              529.0,
+              295.0
+            ],
+            "median_3x3": [
+              38,
+              38,
+              50
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              529.0,
+              295.0
+            ],
+            "median_3x3": [
+              68,
+              67,
+              83
+            ]
+          }
+        }
+      },
+      "ink_runs": [
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              390.5,
+              394.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              393.0,
+              395.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              394.0,
+              397.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              395.5,
+              398.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              397.5,
+              400.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              529.0,
+              532.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              523.0,
+              526.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              517.5,
+              521.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              512.0,
+              515.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              507.0,
+              510.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              488.0,
+              495.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              487.5,
+              490.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              482.0,
+              485.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              479.5,
+              483.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              388.5,
+              390.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              389.5,
+              391.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              391.0,
+              392.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              392.5,
+              394.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              394.0,
+              396.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              529.5,
+              531.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              524.0,
+              526.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              518.5,
+              520.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              513.0,
+              515.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              508.0,
+              509.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              477.5,
+              481.5
+            ],
+            [
+              488.0,
+              489.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              486.0,
+              487.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              482.5,
+              484.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              480.0,
+              482.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8098,
+      "camera": [
+        480,
+        270.0,
+        960
+      ],
+      "colors": {
+        "near_upper_plain": {
+          "world_xy": [
+            405,
+            306
+          ],
+          "source": {
+            "screen_design_xy": [
+              405.0,
+              306.0
+            ],
+            "median_3x3": [
+              53,
+              53,
+              65
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              405.0,
+              306.0
+            ],
+            "median_3x3": [
+              57,
+              55,
+              67
+            ]
+          }
+        },
+        "near_middle": {
+          "world_xy": [
+            407,
+            323
+          ],
+          "source": {
+            "screen_design_xy": [
+              407.0,
+              323.0
+            ],
+            "median_3x3": [
+              41,
+              44,
+              57
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              407.0,
+              323.0
+            ],
+            "median_3x3": [
+              49,
+              49,
+              61
+            ]
+          }
+        },
+        "near_low": {
+          "world_xy": [
+            407,
+            339
+          ],
+          "source": {
+            "screen_design_xy": [
+              407.0,
+              339.0
+            ],
+            "median_3x3": [
+              48,
+              48,
+              60
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              407.0,
+              339.0
+            ],
+            "median_3x3": [
+              44,
+              44,
+              57
+            ]
+          }
+        },
+        "near_left_edge_plane": {
+          "world_xy": [
+            395,
+            329
+          ],
+          "source": {
+            "screen_design_xy": [
+              395.0,
+              329.0
+            ],
+            "median_3x3": [
+              8,
+              6,
+              20
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              395.0,
+              329.0
+            ],
+            "median_3x3": [
+              41,
+              42,
+              56
+            ]
+          }
+        },
+        "far_middle": {
+          "world_xy": [
+            512,
+            316
+          ],
+          "source": {
+            "screen_design_xy": [
+              512.0,
+              316.0
+            ],
+            "median_3x3": [
+              49,
+              51,
+              65
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              512.0,
+              316.0
+            ],
+            "median_3x3": [
+              63,
+              62,
+              77
+            ]
+          }
+        },
+        "far_right_plane": {
+          "world_xy": [
+            520,
+            314
+          ],
+          "source": {
+            "screen_design_xy": [
+              520.0,
+              314.0
+            ],
+            "median_3x3": [
+              54,
+              52,
+              66
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              520.0,
+              314.0
+            ],
+            "median_3x3": [
+              63,
+              62,
+              77
+            ]
+          }
+        },
+        "far_lower": {
+          "world_xy": [
+            502,
+            337
+          ],
+          "source": {
+            "screen_design_xy": [
+              502.0,
+              337.0
+            ],
+            "median_3x3": [
+              44,
+              44,
+              58
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              502.0,
+              337.0
+            ],
+            "median_3x3": [
+              51,
+              51,
+              66
+            ]
+          }
+        },
+        "far_upper_plain": {
+          "world_xy": [
+            529,
+            298
+          ],
+          "source": {
+            "screen_design_xy": [
+              529.0,
+              298.0
+            ],
+            "median_3x3": [
+              11,
+              14,
+              29
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              529.0,
+              298.0
+            ],
+            "median_3x3": [
+              85,
+              85,
+              106
+            ]
+          }
+        }
+      },
+      "ink_runs": [
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              391.0,
+              394.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              392.5,
+              396.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              394.0,
+              397.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              395.5,
+              398.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              398.0,
+              400.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              500.0,
+              512.0
+            ],
+            [
+              528.0,
+              531.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              523.0,
+              525.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              517.5,
+              520.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              512.0,
+              515.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              507.0,
+              510.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              500.5,
+              504.5
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              477.0,
+              491.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              482.0,
+              485.0
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              479.5,
+              483.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              388.5,
+              390.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              389.5,
+              391.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              391.0,
+              392.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              392.5,
+              394.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              394.0,
+              396.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              512.5,
+              518.0
+            ],
+            [
+              529.5,
+              531.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              524.5,
+              526.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              518.5,
+              520.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              513.0,
+              515.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              508.0,
+              509.5
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": []
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              490.0,
+              495.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              482.5,
+              484.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              480.5,
+              482.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8117,
+      "camera": [
+        476.5,
+        265,
+        941
+      ],
+      "colors": {
+        "near_upper_plain": {
+          "world_xy": [
+            405,
+            306
+          ],
+          "source": {
+            "screen_design_xy": [
+              407.05632306057385,
+              311.8278427205101
+            ],
+            "median_3x3": [
+              54,
+              52,
+              64
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              407.05632306057385,
+              311.8278427205101
+            ],
+            "median_3x3": [
+              57,
+              55,
+              67
+            ]
+          }
+        },
+        "near_middle": {
+          "world_xy": [
+            407,
+            323
+          ],
+          "source": {
+            "screen_design_xy": [
+              409.09670563230605,
+              329.1710945802338
+            ],
+            "median_3x3": [
+              41,
+              44,
+              57
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              409.09670563230605,
+              329.1710945802338
+            ],
+            "median_3x3": [
+              49,
+              48,
+              61
+            ]
+          }
+        },
+        "near_low": {
+          "world_xy": [
+            407,
+            339
+          ],
+          "source": {
+            "screen_design_xy": [
+              409.09670563230605,
+              345.4941551540914
+            ],
+            "median_3x3": [
+              46,
+              46,
+              60
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              409.09670563230605,
+              345.4941551540914
+            ],
+            "median_3x3": [
+              44,
+              44,
+              57
+            ]
+          }
+        },
+        "near_left_edge_plane": {
+          "world_xy": [
+            395,
+            329
+          ],
+          "source": {
+            "screen_design_xy": [
+              396.85441020191286,
+              335.2922422954304
+            ],
+            "median_3x3": [
+              27,
+              27,
+              43
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              396.85441020191286,
+              335.2922422954304
+            ],
+            "median_3x3": [
+              41,
+              42,
+              56
+            ]
+          }
+        },
+        "far_middle": {
+          "world_xy": [
+            512,
+            316
+          ],
+          "source": {
+            "screen_design_xy": [
+              516.2167906482465,
+              322.0297555791711
+            ],
+            "median_3x3": [
+              50,
+              50,
+              64
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              516.2167906482465,
+              322.0297555791711
+            ],
+            "median_3x3": [
+              62,
+              62,
+              77
+            ]
+          }
+        },
+        "far_right_plane": {
+          "world_xy": [
+            520,
+            314
+          ],
+          "source": {
+            "screen_design_xy": [
+              524.3783209351753,
+              319.98937300743887
+            ],
+            "median_3x3": [
+              66,
+              65,
+              72
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              524.3783209351753,
+              319.98937300743887
+            ],
+            "median_3x3": [
+              63,
+              62,
+              77
+            ]
+          }
+        },
+        "far_lower": {
+          "world_xy": [
+            502,
+            337
+          ],
+          "source": {
+            "screen_design_xy": [
+              506.01487778958557,
+              343.4537725823592
+            ],
+            "median_3x3": [
+              62,
+              60,
+              74
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              506.01487778958557,
+              343.4537725823592
+            ],
+            "median_3x3": [
+              52,
+              52,
+              66
+            ]
+          }
+        },
+        "far_upper_plain": {
+          "world_xy": [
+            529,
+            298
+          ],
+          "source": {
+            "screen_design_xy": [
+              533.5600425079703,
+              303.6663124335813
+            ],
+            "median_3x3": [
+              38,
+              38,
+              52
+            ]
+          },
+          "R11": {
+            "screen_design_xy": [
+              533.5600425079703,
+              303.6663124335813
+            ],
+            "median_3x3": [
+              122,
+              125,
+              140
+            ]
+          }
+        }
+      },
+      "ink_runs": [
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              388.77,
+              391.71
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              390.24,
+              393.18
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              392.2,
+              394.65
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              393.18,
+              396.12
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              395.63,
+              400.04
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              500.02,
+              502.97
+            ],
+            [
+              526.49,
+              529.43
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              521.1,
+              524.53
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              515.71,
+              518.65
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              510.32,
+              513.26
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              505.42,
+              508.36
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              487.77,
+              498.55
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              476.99,
+              488.75
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              480.42,
+              483.36
+            ]
+          ]
+        },
+        {
+          "tag": "source",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              477.97,
+              480.91
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 310,
+          "world_x_runs": [
+            [
+              388.77,
+              390.24
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 320,
+          "world_x_runs": [
+            [
+              389.75,
+              391.22
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              390.73,
+              392.69
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 339,
+          "world_x_runs": [
+            [
+              392.69,
+              394.16
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "near_left",
+          "world_y": 344,
+          "world_x_runs": [
+            [
+              394.16,
+              396.12
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 309,
+          "world_x_runs": [
+            [
+              510.32,
+              515.71
+            ],
+            [
+              529.43,
+              531.39
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              524.04,
+              526.0
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              518.65,
+              520.61
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 333,
+          "world_x_runs": [
+            [
+              512.77,
+              514.73
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_right",
+          "world_y": 340,
+          "world_x_runs": [
+            [
+              507.87,
+              509.34
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 310,
+          "world_x_runs": []
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 317,
+          "world_x_runs": [
+            [
+              488.26,
+              493.65
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 325,
+          "world_x_runs": [
+            [
+              482.38,
+              484.34
+            ]
+          ]
+        },
+        {
+          "tag": "R11",
+          "region": "far_left",
+          "world_y": 330,
+          "world_x_runs": [
+            [
+              480.42,
+              482.38
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "additional_left_edge_source": [
+    {
+      "frame": 8058,
+      "near_left_dark_core_world_runs": [
+        [
+          295,
+          [
+            [
+              388.5,
+              391.5
+            ],
+            [
+              395.0,
+              399.0
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            [
+              389.5,
+              392.5
+            ]
+          ]
+        ],
+        [
+          305,
+          [
+            [
+              390.0,
+              393.0
+            ]
+          ]
+        ],
+        [
+          310,
+          [
+            [
+              390.5,
+              394.0
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            [
+              391.5,
+              394.5
+            ]
+          ]
+        ],
+        [
+          320,
+          [
+            [
+              393.0,
+              395.5
+            ]
+          ]
+        ],
+        [
+          325,
+          [
+            [
+              393.0,
+              396.5
+            ]
+          ]
+        ],
+        [
+          330,
+          [
+            [
+              394.0,
+              397.0
+            ]
+          ]
+        ],
+        [
+          335,
+          [
+            [
+              395.0,
+              398.0
+            ]
+          ]
+        ],
+        [
+          340,
+          [
+            [
+              395.5,
+              398.5
+            ]
+          ]
+        ],
+        [
+          344,
+          [
+            [
+              397.5,
+              401.5
+            ]
+          ]
+        ],
+        [
+          346,
+          [
+            [
+              399.0,
+              402.5
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 8077,
+      "near_left_dark_core_world_runs": [
+        [
+          295,
+          [
+            [
+              389.0,
+              392.0
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            [
+              390.0,
+              392.5
+            ]
+          ]
+        ],
+        [
+          305,
+          [
+            [
+              390.5,
+              393.5
+            ]
+          ]
+        ],
+        [
+          310,
+          [
+            [
+              391.0,
+              394.0
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            [
+              392.0,
+              395.0
+            ]
+          ]
+        ],
+        [
+          320,
+          [
+            [
+              392.5,
+              395.5
+            ]
+          ]
+        ],
+        [
+          325,
+          [
+            [
+              393.5,
+              396.5
+            ]
+          ]
+        ],
+        [
+          330,
+          [
+            [
+              394.5,
+              397.5
+            ]
+          ]
+        ],
+        [
+          335,
+          [
+            [
+              395.0,
+              398.5
+            ]
+          ]
+        ],
+        [
+          340,
+          [
+            [
+              396.0,
+              399.5
+            ]
+          ]
+        ],
+        [
+          344,
+          [
+            [
+              398.5,
+              402.5
+            ]
+          ]
+        ],
+        [
+          346,
+          [
+            [
+              399.5,
+              402.5
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 8098,
+      "near_left_dark_core_world_runs": [
+        [
+          295,
+          [
+            [
+              389.5,
+              392.0
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            [
+              390.0,
+              392.5
+            ]
+          ]
+        ],
+        [
+          305,
+          [
+            [
+              391.0,
+              393.5
+            ]
+          ]
+        ],
+        [
+          310,
+          [
+            [
+              391.0,
+              394.0
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            [
+              392.0,
+              395.0
+            ]
+          ]
+        ],
+        [
+          320,
+          [
+            [
+              392.5,
+              396.0
+            ]
+          ]
+        ],
+        [
+          325,
+          [
+            [
+              393.5,
+              396.5
+            ]
+          ]
+        ],
+        [
+          330,
+          [
+            [
+              394.0,
+              397.0
+            ]
+          ]
+        ],
+        [
+          335,
+          [
+            [
+              395.0,
+              398.0
+            ]
+          ]
+        ],
+        [
+          340,
+          [
+            [
+              396.0,
+              399.0
+            ]
+          ]
+        ],
+        [
+          344,
+          [
+            [
+              398.0,
+              402.0
+            ]
+          ]
+        ],
+        [
+          346,
+          [
+            [
+              399.5,
+              402.5
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 8108,
+      "near_left_dark_core_world_runs": [
+        [
+          295,
+          [
+            [
+              387.59,
+              390.56
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            [
+              388.58,
+              391.55
+            ]
+          ]
+        ],
+        [
+          305,
+          [
+            [
+              389.57,
+              392.04
+            ]
+          ]
+        ],
+        [
+          310,
+          [
+            [
+              390.06,
+              393.03
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            [
+              391.55,
+              394.02
+            ]
+          ]
+        ],
+        [
+          320,
+          [
+            [
+              392.04,
+              394.51
+            ]
+          ]
+        ],
+        [
+          325,
+          [
+            [
+              392.54,
+              395.5
+            ]
+          ]
+        ],
+        [
+          330,
+          [
+            [
+              393.03,
+              396.0
+            ]
+          ]
+        ],
+        [
+          335,
+          [
+            [
+              394.02,
+              396.99
+            ]
+          ]
+        ],
+        [
+          340,
+          [
+            [
+              395.01,
+              398.47
+            ]
+          ]
+        ],
+        [
+          344,
+          [
+            [
+              397.48,
+              402.43
+            ]
+          ]
+        ],
+        [
+          346,
+          [
+            [
+              398.47,
+              402.43
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "frame": 8117,
+      "near_left_dark_core_world_runs": [
+        [
+          295,
+          [
+            [
+              386.32,
+              389.26
+            ]
+          ]
+        ],
+        [
+          300,
+          [
+            [
+              387.3,
+              390.24
+            ]
+          ]
+        ],
+        [
+          305,
+          [
+            [
+              387.79,
+              390.73
+            ]
+          ]
+        ],
+        [
+          310,
+          [
+            [
+              388.77,
+              391.71
+            ]
+          ]
+        ],
+        [
+          315,
+          [
+            [
+              389.75,
+              392.2
+            ]
+          ]
+        ],
+        [
+          320,
+          [
+            [
+              390.24,
+              393.18
+            ]
+          ]
+        ],
+        [
+          325,
+          [
+            [
+              391.22,
+              394.16
+            ]
+          ]
+        ],
+        [
+          330,
+          [
+            [
+              392.2,
+              394.65
+            ]
+          ]
+        ],
+        [
+          335,
+          [
+            [
+              392.69,
+              395.63
+            ]
+          ]
+        ],
+        [
+          340,
+          [
+            [
+              393.67,
+              396.61
+            ]
+          ]
+        ],
+        [
+          344,
+          [
+            [
+              395.63,
+              400.04
+            ]
+          ]
+        ],
+        [
+          346,
+          [
+            [
+              397.1,
+              402.49
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "native_roi_before_candidate": {
+    "near": [
+      766,
+      550,
+      870,
+      704
+    ],
+    "far": [
+      943,
+      566,
+      1098,
+      706
+    ]
+  },
+  "off_roi_policy": "Do not enlarge ROI after rendering to hide changes. Inspect any outside differences and preserve protected leg/ankle regions. Additional draw order can expose the already diagnosed transparent-overlap depth sensitivity; report it rather than calling it harmless noise.",
+  "actual_gate_order": [
+    8058,
+    8098,
+    8117
+  ],
+  "limits": [
+    "Threshold ink core is not exact silhouette or anatomy.",
+    "Source H264 softness and overlay occlusion limit small edge measurements.",
+    "No final graphics or motion approval."
+  ]
+}

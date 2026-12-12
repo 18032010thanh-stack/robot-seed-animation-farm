@@ -1,0 +1,56 @@
+{
+  "status": "FROZEN_READY_ACTUAL8137",
+  "baseline": "qa/reproposals/closeup_r06n3.py",
+  "scope": "Only source-observed late palm/underhand return and right wrist contour at8137; prior keys8130/8143 retained, interval correction follows existing measured seat timing.",
+  "observations": [
+    {
+      "feature": "right wrist",
+      "evidence": "private_reference/qa/insert_n4_hand_source/WRIST_RIGHT_RGB_ROWS.json",
+      "finding": "Both gray-to-ink and ink-to-cloth edges shift together. Dark starts source203/199.5/198.5 vsN3205.5/203/201.5 at y100/110/115. This is a projected contour displacement, not only pigment."
+    },
+    {
+      "feature": "palm left/lower",
+      "evidence": "private_reference/qa/insert_n4_hand_source/RETURN_PROFILES_F008137.json",
+      "finding": "Source gray surface occupiesx138..145/y155..180 where N3 is black. At140160 source7877101 vsN39819. Source return extends under chalk towardx190170; N3 gray wedge ends much too early."
+    },
+    {
+      "feature": "underhand return",
+      "evidence": "private_reference/qa/insert_n4_hand_source/RETURN_SOURCE_N3_UNGRIDDED.png",
+      "finding": "Source dark region includes a small outward turn below the chalk near223164 and curves back through~193177 to~151193. N3 simple convex diagonal omitted this region. Visible projection only; no anatomical identity inferred."
+    },
+    {
+      "feature": "short crease",
+      "evidence": "private_reference/qa/insert_n4_hand_source/RETURN_PROFILES_F008137.json",
+      "finding": "Source short line ends near187194 rather than N3204189. Its color and width retained while location is corrected."
+    }
+  ],
+  "rejected_hypothesis": {
+    "idea": "Increase underside wrist stroke width",
+    "evidence": "private_reference/qa/insert_n4_hand_source/WRIST_UNDERSIDE_EDGES.json",
+    "result": "Rejected: source central dark span is about7-9px vsN3about10. Do not thicken or move head/whole arm."
+  },
+  "changes": [
+    "Right wrist control2x209->204.3 and endpointx202->199.5 at8137; y coordinates and upper control unchanged.",
+    "Late palm and connected dark return contours corrected at8137; top finger-side contour retained.",
+    "Short crease late key repositioned below hand."
+  ],
+  "preserved": [
+    "C guard and all field receivers/pigments fromN3",
+    "Chalk including M shaft correction",
+    "Head/cap/feet",
+    "SEAT real fill overlap and removal of false loop",
+    "Early hand source keys through8130",
+    "8143 existing key geometry"
+  ],
+  "uncertainty": [
+    "Source boundaries softened/compressed; coordinate uncertainty~1-2px.",
+    "Material remains too flat in places; this candidate deliberately tests geometry, not a scalar tone loop.",
+    "Only8137 actual authorized first. Intermediate revised interpolation is not motion-verified."
+  ],
+  "zero_image_inputs_required": true,
+  "active_source_modified": false,
+  "no_batch26": true,
+  "source_sha256": "13740f4140b2e95991c966f42b9101716da8a318c73f9d152b6f154ac6d9414d",
+  "candidate_sha256": "fb40cac298bad82b6759ff8266528bb31ac662381eedb39c57f9178a4a0179e6",
+  "snapshot": "outputs/source-snapshots/insert-r06n4"
+}

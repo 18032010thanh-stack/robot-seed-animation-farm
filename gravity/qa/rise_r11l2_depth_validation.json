@@ -1,0 +1,143 @@
+{
+  "schema": "gravity-native-particle-depth-validation/1",
+  "status": "ACTUAL8093_SAVED_GEOMETRY_REPAIR_VERIFIED_NOT_VISUAL_FINAL",
+  "source_sha256": "db4e57bc1e6837bc07b3086a83b669f81d380f798c70f8a2b3223309b59da071",
+  "proposal_sha256": "16cf6bdee53322093d21b9a4abbe80a837ccf425614d305158b1f61f7659bc57",
+  "raw_record": {
+    "path": "outputs/compare-r11l2-fx/SAVED_DEPTH_VALIDATION_F008093.json",
+    "sha256": "f5080d5c3b71976adb606c829b48e39c6e0b14419e36f44e6afa93e7f03c46cb"
+  },
+  "inspection_script": {
+    "path": "qa/reproposals/inspect_r11l2_particle_depth.py",
+    "sha256": "40418d254d935ca82bba6c6a947f2523cfe02043a02b3dd89e057cfcc62af652"
+  },
+  "independent_helper": {
+    "path": "qa/reproposals/inspect_r11l_plume_overlap.py",
+    "sha256": "897267e4fc0a9b1d66e4ef47c4cc49dbbaf228849b4aad71a2b941fc8e0b731e"
+  },
+  "validation": {
+    "same_particle_identity_count": 118,
+    "same_material_batch_count": 55,
+    "all_XY_topology_UV_material_equal_L": true,
+    "all_object_names_and_canvas_base_order_equal_L": true,
+    "mesh_and_triangle_count_equal_L": true,
+    "old_same_depth_overlap_pairs": 5,
+    "L2_same_depth_overlap_pairs": 0,
+    "all_overlaps_have_stable_ID_depth_order": true,
+    "minimum_actual_depth_separation_world": 0.00037491321563720703,
+    "maximum_actual_depth_separation_world": 0.0007499456405639648,
+    "all_depth_offsets_remain_below_next_canvas_layer": true,
+    "limits": "This validates actual8093 saved geometry only; visual alpha compositing and full sequence remain separate gates."
+  },
+  "L2_separated_overlap_pairs": [
+    {
+      "object": "chalk_dust_00133",
+      "identities": [
+        "164:0",
+        "173:0"
+      ],
+      "overlap_area_pixels2": 5.107511368521955,
+      "Z_world": [
+        1.3960000276565552,
+        1.396375060081482
+      ],
+      "depth_separation_world": 0.0003750324249267578
+    },
+    {
+      "object": "chalk_dust_00151",
+      "identities": [
+        "159:0",
+        "171:0"
+      ],
+      "overlap_area_pixels2": 3.4335446036129724,
+      "Z_world": [
+        1.4500000476837158,
+        1.4503750801086426
+      ],
+      "depth_separation_world": 0.0003750324249267578
+    },
+    {
+      "object": "chalk_dust_00151",
+      "identities": [
+        "159:0",
+        "182:0"
+      ],
+      "overlap_area_pixels2": 2.831134017993463,
+      "Z_world": [
+        1.4500000476837158,
+        1.4507499933242798
+      ],
+      "depth_separation_world": 0.0007499456405639648
+    },
+    {
+      "object": "chalk_dust_00151",
+      "identities": [
+        "171:0",
+        "182:0"
+      ],
+      "overlap_area_pixels2": 16.796924191934522,
+      "Z_world": [
+        1.4503750801086426,
+        1.4507499933242798
+      ],
+      "depth_separation_world": 0.00037491321563720703
+    },
+    {
+      "object": "chalk_dust_00162",
+      "identities": [
+        "150:0",
+        "180:0"
+      ],
+      "overlap_area_pixels2": 17.827876181690954,
+      "Z_world": [
+        1.4830000400543213,
+        1.483375072479248
+      ],
+      "depth_separation_world": 0.0003750324249267578
+    }
+  ],
+  "actual_inputs": {
+    "L": {
+      "blend": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008093.blend",
+      "blend_sha256": "4de0d262a6f68926537d51ce06dc3a5d6e796722d541988d509fb95208c84aeb"
+    },
+    "L2": {
+      "blend": "outputs/source-snapshots/wide-r11l2-fx/outputs/native-db4e57bc1e6837bc/F008093.blend",
+      "blend_sha256": "e2e19262dce84cf9e8da186b3ee0b312c2991bdc7d3ea10ee6dd7a3e3a8614f9"
+    }
+  },
+  "source_all60_budget": {
+    "path": "qa/reproposals/rise_r11l2_geometry.json",
+    "sha256": "5e0598f9188d26c0f9d988dd09d9510c65ef64b1e4298bf95fdb382fc5e89951",
+    "max_layer": 2,
+    "max_world_offset": 0.00075,
+    "remaining_canvas_gap": 0.00225
+  },
+  "image_difference": {
+    "L_to_L2_changed_RGB_pixels": 47,
+    "max_RGB_delta": 56,
+    "changed_alpha_pixels": 0,
+    "changed_bbox_original_xyxy": [
+      826,
+      471,
+      837,
+      509
+    ],
+    "diagnosed_plume_roi_xyxy": [
+      820,
+      458,
+      844,
+      516
+    ],
+    "outside_diagnosed_roi_changed_RGB_pixels": 0,
+    "outside_diagnosed_roi_max_RGB_delta": 0,
+    "outside_diagnosed_roi_bbox": null,
+    "window_848_340_1010_455_changed_RGB_pixels": 0,
+    "limit": "Old ambiguous coplanar pixels can change under valid alpha compositing. Metrics do not replace source/native visual judgement."
+  },
+  "limits": [
+    "Saved-scene validation is for actual8093 only.",
+    "Source geometry planning was checked for all60 reference frames; it does not establish rendered appearance or normal-speed motion at other frames.",
+    "L2 removes an existing ambiguous surface selection. Alpha compositing of overlapping old grains can legitimately change and still needs visual assessment."
+  ]
+}

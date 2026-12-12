@@ -1,0 +1,168 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "ACTUAL8093_PARTICLE_DEPTH_REPAIR_VERIFIED_WINDOW_RETURN_AND_MOTION_OPEN",
+  "proposal": "qa/reproposals/rise_r11l2.py",
+  "proposal_sha256": "16cf6bdee53322093d21b9a4abbe80a837ccf425614d305158b1f61f7659bc57",
+  "source_sha256": "db4e57bc1e6837bc07b3086a83b669f81d380f798c70f8a2b3223309b59da071",
+  "base_L_source_sha256": "bfbfc44046f0c1d8e55ffe0c76bf5e64848230d8403316c7be9a04e3a99e413d",
+  "actual_frame": {
+    "variant": "L2",
+    "png": "outputs/local-r11l2-fx/frame_008093.png",
+    "png_sha256": "e5ff85dbedd3fc4447b87a3b757d16696662af21a481b72db416b8b2bf15a21d",
+    "receipt": "outputs/source-snapshots/wide-r11l2-fx/outputs/native-db4e57bc1e6837bc/F008093.json",
+    "receipt_sha256": "baaf73d32e1cc3a03f306178c60e5add6c652439bbb0051aa1ffee19ab3bb7c4",
+    "blend": "outputs/source-snapshots/wide-r11l2-fx/outputs/native-db4e57bc1e6837bc/F008093.blend",
+    "blend_sha256": "e2e19262dce84cf9e8da186b3ee0b312c2991bdc7d3ea10ee6dd7a3e3a8614f9",
+    "source_sha256": "db4e57bc1e6837bc07b3086a83b669f81d380f798c70f8a2b3223309b59da071",
+    "build_seconds": 9.950200450999546,
+    "render_seconds": 4.955783454999619,
+    "mesh_objects": 206,
+    "triangles": 78061
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+  "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "comparison": {
+    "manifest": "outputs/compare-r11l2-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "2e1cfa86fce3736a283a972b62104f632adcd3f143f83bac928c2cd9de7061c4",
+    "inputs": [
+      "private_reference/qa/r08_motion/SOURCE_F008093.png",
+      "outputs/local-r11-k-control/frame_008093.png",
+      "outputs/local-r11l-fx/frame_008093.png",
+      "outputs/local-r11l2-fx/frame_008093.png"
+    ],
+    "input_sha256": [
+      "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1",
+      "221b29494ee71d23104a451bf10f1163141f5e7d0417516a9795e4dc0a6a08e0",
+      "13519334ceaf275546b25aca997b88343cba714154dd0c9c7d4656cf9ed37784",
+      "e5ff85dbedd3fc4447b87a3b757d16696662af21a481b72db416b8b2bf15a21d"
+    ],
+    "source_time_shift_frames": 0,
+    "order": "SOURCE / K LOCAL / L LOCAL / L2 LOCAL",
+    "boards": [
+      {
+        "path": "outputs/compare-r11l2-fx/COMPARE_F008093.png",
+        "sha256": "28cbdad13bd57bcca817d14d4188d5406a52aa628b6db89c66bfc801c66af003",
+        "crop_original_xyxy": null,
+        "scale": 1,
+        "interpolation": "none"
+      },
+      {
+        "path": "outputs/compare-r11l2-fx/UPPER_F008093.png",
+        "sha256": "a997c6158bc4e87abb1f9c404a4ac4cc7a788d2efff2b9ce4af91a5f55bae6dc",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11l2-fx/WINDOW_F008093.png",
+        "sha256": "bfd970949eb0185ede9dd86419444319e98c5296004214310f2f8ae15cf74b06",
+        "crop_original_xyxy": [
+          848,
+          340,
+          1010,
+          455
+        ],
+        "scale": 4,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11l2-fx/PLUME_OVERLAP_F008093.png",
+        "sha256": "18c2ceed37055d436572db6376bb7be8b836303ce06d5d973744d6b073e422bd",
+        "crop_original_xyxy": [
+          816,
+          460,
+          850,
+          520
+        ],
+        "scale": 8,
+        "interpolation": "NEAREST"
+      }
+    ],
+    "viewed_boards": [
+      "PLUME_OVERLAP_F008093.png",
+      "WINDOW_F008093.png"
+    ],
+    "full_board_viewed_again": false,
+    "whole_image_context": "Reuse the already-viewed L/source full8093 comparison; exact L\u2192L2 pixel comparison shows no change outside the diagnosed plume ROI. The changed ROI itself was directly reviewed at8x native pixels.",
+    "normal_speed_playback": false
+  },
+  "depth_validation": {
+    "path": "qa/rise_r11l2_depth_validation.json",
+    "sha256": "83506c149288cc176b27ce948a22b0e0628d62c8d5c547b6444223c0d9038d2b"
+  },
+  "findings": [
+    {
+      "id": "L2_ACTUAL_STRUCTURE",
+      "status": "VERIFIED_AT8093",
+      "observed": "Independent clipping on the actual saved .blend finds five same-batch positive-area overlap pairs in L and zero same-depth overlap pairs in L2. All118 semantic islands and55 material batches retain identical XY/topology/UV/material and canvas base order. Actual depth gaps are0.000374913\u20130.000749946 world units and stay below the next canvas layer.",
+      "meaning": "The original structural ambiguity is removed at the actual target frame without changing particle trajectories or their profiles."
+    },
+    {
+      "id": "L2_ACTUAL_ALPHA_COMPOSITION",
+      "status": "LOCAL_EXPECTED_CHANGE_VISIBLE",
+      "observed": "L2 changes47 RGB pixels, max56, within bbox[826,471,837,509]. Alpha is unchanged. The overlapping lower white grain becomes more consistently filled rather than selecting one of two UV profiles on coincident faces. The source still has different fragment shapes, spacing and a less round appearance.",
+      "meaning": "This is a geometry/compositing correction, not a claim of perfect source likeness or temporal stability from one image."
+    },
+    {
+      "id": "L2_OUTSIDE_REGION",
+      "status": "EXACTLY_UNCHANGED_AT_THIS_LOCAL_PAIR",
+      "observed": "L\u2192L2 has zero changed RGB pixels outside the declared diagnosed plume ROI[820,458,844,516], and zero in the window crop[848,340,1010,455]. Both use the same frozen cache/config/runtime.",
+      "limit": "This bounded measured pixel identity applies to this L/L2 pair only; it is not extrapolated to K/cloud or to other frames."
+    },
+    {
+      "id": "L2_WINDOW_LIFECYCLE",
+      "status": "L_GAIN_RETAINED_SEPARATE_FAILURE_OPEN",
+      "observed": "The actual8093 window gain from L is pixel-identical in L2. This structural change does not repair L8094, where the coarse support taper remains weak, nor verify the handback to K commands at8095.",
+      "decision": "Keep8094 and8095 lifecycle concerns open. Do not approve the whole field from the repaired8093 image."
+    },
+    {
+      "id": "L2_COST",
+      "status": "NO_GEOMETRY_COUNT_GROWTH_SINGLE_TIMING_SAMPLE",
+      "observed": "L2 retains206 mesh objects and78061 triangles, exactly L. Build9.950s versus L10.075s; render4.956s versus L4.303s. No room rebake.",
+      "limit": "These are single measurements under concurrent workspace activity; no statistically established runtime equivalence or performance regression claim."
+    },
+    {
+      "id": "L2_SCOPE_AND_REUSE",
+      "status": "CANDIDATE_FROZEN_NOT_INTEGRATED",
+      "observed": "The fix is confined to particle-batch Z emission. Shared native_canvas, room, character, contact, shaders, RNG, parent IDs, XY, sizes, UVs and lifetimes remain unchanged. Source checks across60frames need at most three depth layers; source frames with existing coplanar pairs may now render with different valid alpha composition.",
+      "decision": "Retain K/L/control evidence and L2 separately. Parent can plan integration/relevant motion gates from this proven repair; this review does not mark the scene final."
+    }
+  ],
+  "source_preservation": {
+    "path": "qa/reproposals/rise_r11l2_geometry.json",
+    "sha256": "5e0598f9188d26c0f9d988dd09d9510c65ef64b1e4298bf95fdb382fc5e89951"
+  },
+  "decision": {
+    "structural_repair_verified_at_actual8093": true,
+    "current_changed_region_visual_review_complete": true,
+    "active_source_modified": false,
+    "shared_canvas_modified": false,
+    "full60_render_started": false,
+    "final_graphics_pass": false,
+    "final_motion_pass": false,
+    "scene_complete": false,
+    "keep_candidate_immutable": true,
+    "no_additional_render_scheduled": true,
+    "next_concrete_risks": [
+      "Window coarse support remains inadequate at8094;8095 handback is unverified.",
+      "Depth repair affects existing particle overlaps in other real frames; their alpha composition must be included in a later meaningful sequence gate."
+    ]
+  },
+  "limits": [
+    "One actual L2 frame. No normal-speed, full60 L2 or audio approval.",
+    "No source raster is a production input; source imagery is only in labeled QA comparison boards.",
+    "Numeric geometry and pixel differences support the bounded observation, not a visual-match score.",
+    "The independent saved-scene reader does not modify or resave any input blend."
+  ]
+}

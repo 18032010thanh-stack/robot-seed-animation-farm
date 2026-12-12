@@ -1,0 +1,174 @@
+{
+  "status": "N4_ACTUAL8137_REVIEWED_GEOMETRY_GAINS_WITH_LOCAL_RESIDUAL_NO26_NOT_FINAL",
+  "source_sha256": "13740f4140b2e95991c966f42b9101716da8a318c73f9d152b6f154ac6d9414d",
+  "candidate": "qa/reproposals/closeup_r06n4.py",
+  "candidate_sha256": "fb40cac298bad82b6759ff8266528bb31ac662381eedb39c57f9178a4a0179e6",
+  "snapshot": "outputs/source-snapshots/insert-r06n4",
+  "actual_frames": [
+    8137
+  ],
+  "actual_manifest": "outputs/compare-closeup-r06n4/ARTIFACT_MANIFEST.json",
+  "comparison_boards": [
+    "outputs/compare-closeup-r06n4/HAND_F008137.png",
+    "outputs/compare-closeup-r06n4/FOREARM_F008137.png",
+    "outputs/compare-closeup-r06n4/RETURN_F008137.png",
+    "outputs/compare-closeup-r06n4/COMPARE_F008137.png"
+  ],
+  "gains": [
+    {
+      "feature": "right wrist projected contour",
+      "evidence": "outputs/compare-closeup-r06n4/N4_ACTUAL_DIAGNOSTICS.json",
+      "finding": "Source/N4 dark-start differences at y95,100,105,110,115,120 are0,0,0,+0.5,0,-0.5designpx. N3 was2.5–3.5px right. Gray-to-ink and ink-to-cloth both moved; source-supported geometry correction validated on actual8137."
+    },
+    {
+      "feature": "palm and connected underhand return",
+      "finding": "Atx140/145/150/160/170 lower gray-to-dark boundary is within1designpx of source. N3 had missing gray surface and an early diagonal return. Actual N4 now joins the lower visible palm and bends under chalk. At140160 sourceRGB7877101/N3RGB9819/N4RGB9095115: real surface restored; color still differs."
+    },
+    {
+      "feature": "short underhand crease",
+      "finding": "Relocated line now ends near the observedx187194 rather than oldx204189. No new long black loop or bright endpoint filament observed. Stroke remains cleaner and somewhat lighter than source."
+    }
+  ],
+  "residuals_and_regression": [
+    {
+      "severity": "LOCAL_NEW_DARK_SHAPE",
+      "finding": "At210160 sourceRGB636879, N3RGB566081, N4RGB8718. New connected dark carrier covers a middle-tone source region. This is not accepted as matching; source visible-surface/occlusion must be identified before changing that boundary or pigment. Do not fix via a patch or global brightness."
+    },
+    {
+      "severity": "LOCAL_CONTOUR_RESIDUAL",
+      "finding": "Atx180 lower dark-start is y175 source vs178.5N4 (166.5N3);x185 is173source vs175.5N4. N4 smooth return is closer overall but still extends gray3.5/2.5px low locally. Source boundary is irregular; a uniform smooth sweep does not fully match."
+    },
+    {
+      "severity": "MEDIUM_PALM_MATERIAL",
+      "finding": "Source gray palm darkens toward lower/left surface; preserved native flat gray remains too light. At142180 source696785/N49095115;148184 source606081/N49095115. Local source dark feature167179 is192441 vsN49095115 and needs source-informed separation of shading/contour, not a single global gain."
+    },
+    {
+      "severity": "PRIOR_FINGER_STYLE_AND_UNDERARM",
+      "finding": "Unchanged N3 finger faces are still sharper/flatter than source and late underarm rim too even/clean. N4 did not claim to solve them."
+    },
+    {
+      "severity": "UNVERIFIED_MOTION",
+      "finding": "N4 actual only8137. Earlier through8130 and final8143 controls preserved by source, but interpolation toward8137 changed. No continuous26frame review, noG2 or whole-sceneG1PASS."
+    }
+  ],
+  "preserved_actual_regions_vs_N3": {
+    "RIGHT": {
+      "design_box": [
+        625,
+        0,
+        865,
+        250
+      ],
+      "max_channel_delta": 0,
+      "pixels_any_channel_delta_gt1": 0
+    },
+    "FEET_LEFT": {
+      "design_box": [
+        170,
+        340,
+        370,
+        465
+      ],
+      "max_channel_delta": 0,
+      "pixels_any_channel_delta_gt1": 0
+    },
+    "FEET_RIGHT": {
+      "design_box": [
+        520,
+        330,
+        720,
+        460
+      ],
+      "max_channel_delta": 0,
+      "pixels_any_channel_delta_gt1": 0
+    },
+    "HEAD": {
+      "design_box": [
+        560,
+        0,
+        820,
+        40
+      ],
+      "max_channel_delta": 0,
+      "pixels_any_channel_delta_gt1": 0
+    }
+  },
+  "method_limits": {
+    "source_observed": "Exact1920x1080 FFV1-derived source frame8137; all boards use native pixels, no retiming. No claimed hidden anatomy/original production technology.",
+    "measurement_uncertainty": "Threshold boundary approximately1–2designpx due to source antialiasing/shading; all reported thresholds identical across source/N3/N4.",
+    "quality_scope": "Render success and geometry preflight are not fidelityPASS. Local gains and local new error both recorded.",
+    "source_inputs": "Actual Blender199meshes,0image-backed inputs; no reference image used by renderer."
+  },
+  "render_record": {
+    "frame": 8137,
+    "source_sha256": "13740f4140b2e95991c966f42b9101716da8a318c73f9d152b6f154ac6d9414d",
+    "reference": {
+      "path": "outputs/compare-closeup-r06n4/REFERENCE_F008137.png",
+      "sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d"
+    },
+    "native": {
+      "path": "outputs/local-closeup-r06n4/frame_008137.png",
+      "sha256": "320ecaa45ffff2ce58f469594555fb374f73a33f47602ff2aa5e41154eae4330"
+    },
+    "receipt": {
+      "path": "outputs/source-snapshots/insert-r06n4/outputs/native-insert-13740f4140b2e959/F008137.json",
+      "sha256": "cd5240c1fa9b91a01e314b21beebb3ea404b8010cb82093dab9cee15add54382"
+    },
+    "blend": {
+      "path": "outputs/source-snapshots/insert-r06n4/outputs/native-insert-13740f4140b2e959/F008137.blend",
+      "sha256": "a12d5a201fcd55f3b9f0446474d26a3748914304193e4ee05f3f1a7d13b80870"
+    },
+    "log": {
+      "path": "outputs/logs/insert-r06n4/F008137.log",
+      "sha256": "60f19d562ae8166afb2041a431fba3e2624eae166dc059aa472bfc97210b216a"
+    },
+    "comparison": {
+      "path": "outputs/compare-closeup-r06n4/COMPARE_F008137.png",
+      "sha256": "8f27ca55b92c473028eb43e8524c926e0d6945a744200cf6d659c84cc7e0dc3d"
+    },
+    "native_pixel_crops": {
+      "HAND": {
+        "path": "outputs/compare-closeup-r06n4/HAND_F008137.png",
+        "sha256": "415350ff4bc6e5ebbb53e2036b9fc206887339a36747c1f20dd31ba725b316e3",
+        "design_box": [
+          90,
+          40,
+          285,
+          225
+        ],
+        "rescaled": false
+      },
+      "FOREARM": {
+        "path": "outputs/compare-closeup-r06n4/FOREARM_F008137.png",
+        "sha256": "cbaf88857fe3b9bf9de78f9309669a985953dbf56423c6b47015a6d90f943bda",
+        "design_box": [
+          90,
+          0,
+          445,
+          230
+        ],
+        "rescaled": false
+      },
+      "RIGHT_PRESERVED": {
+        "path": "outputs/compare-closeup-r06n4/RIGHT_PRESERVED_F008137.png",
+        "sha256": "51c57375db8706b41350ab2a2fc5344d85c8f4e75de18adb7b5dbe667f5c935e",
+        "design_box": [
+          625,
+          0,
+          865,
+          250
+        ],
+        "rescaled": false
+      }
+    },
+    "diagnostic_points": {
+      "path": "outputs/compare-closeup-r06n4/POINTS_F008137.json",
+      "sha256": "c9011f786f5bbfd30e4a789ae22c55ad470af29d9177263f77ff65354e08e15b"
+    },
+    "render_seconds": 11.489132763003,
+    "mesh_objects": 199,
+    "image_backed_inputs": 0,
+    "status": "VISUALLY_REVIEWED_GEOMETRY_GAIN_LOCAL_NEW_DARK_AREA_NO_PASS"
+  },
+  "next_bounded_scope": "Keep N4 immutable. Address actual visible lower palm/return local topology and attached gray shading only after source identification; preserve corrected wrist and Cguard/chalk/cap/feet/SEAT. No full26 batch."
+}

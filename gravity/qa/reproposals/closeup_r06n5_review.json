@@ -1,0 +1,52 @@
+{
+  "status": "N5_FROZEN_READY_ACTUAL8137",
+  "baseline": "qa/reproposals/closeup_r06n4.py",
+  "candidate_sha256": "2df71dede6f2532160b93fda3715f3a44ee99fa15c20934523e653bf3acc4d57",
+  "source_sha256": "f785a7d53b93ff6b333a06db3aed4bdda9b4ffc105d3b9f3d67bf0ca08a588bc",
+  "snapshot": "outputs/source-snapshots/insert-r06n5",
+  "scope": "Only actual8137 late palm and connected dark return contours plus an attached soft tone on the existing opaque palm. N4 corrected wrist, all fingers/thumb and protected components remain unchanged.",
+  "observed_evidence": [
+    {
+      "path": "private_reference/qa/insert_n5_palm/RIGHT_RETURN_SOURCE_N4.png",
+      "finding": "N4 carrier fills a triangular wedge above the lower chalk line. Source contains middle-tone visible surface there. At210160 source636879,N48718. Curve must turn inward before joining the observed dark lower return."
+    },
+    {
+      "path": "outputs/compare-closeup-r06n4/N4_LOWER_EDGE_PROFILES.json",
+      "finding": "Atx180/185 source gray-to-dark boundaries175/173 versus N4178.5/175.5. The return needs a local turn rather than a longer uniformly smooth sweep."
+    },
+    {
+      "path": "private_reference/qa/insert_n5_palm/PALM_COLOR_SAMPLES.json",
+      "finding": "Source palm upper/middle gray is approximately90..110R, while lower region is60..70R. Right upper surface is brighter than left; at bottom that lateral difference largely disappears. N4 flat595e72 cannot represent this."
+    }
+  ],
+  "implementation": [
+    "Change existing carrier return c11/c12 into a concave contour so the source-gray area is uncovered; no covering polygon or black patch.",
+    "Split only one palm cubic consistently across keys. At8137 authored turn180174.5 retracts the observed overextension; endpoint key curves are mathematically preserved and actual8130/8143 paths remain unchanged.",
+    "Existing palm mesh receives one copied material with two smoothly blended native color ramps. No added surface, no global brightness adjustment, no image input. Other fingers retain exact N4 geometry/material functions.",
+    "Tone variation is measured at8137 and blended to unchanged8130/8143 endpoint materials with existing seat timing. Intermediate appearance remains unverified."
+  ],
+  "preservation": {
+    "unchanged_function_count": 87,
+    "changed_functions": [
+      "_n_hand_paths",
+      "_left_hand_n"
+    ],
+    "new_functions": [
+      "_n5_late_hand_paths",
+      "_n5_palm_material"
+    ],
+    "protected": "Cguard, arm/wrist controls, head, all thumb/fingers, chalk/cap/feet/SEAT. Five renderer dependencies copied byte-for-byte from frozenN4."
+  },
+  "limits": [
+    "Source observations describe projected visible surfaces, not hidden anatomy or original software.",
+    "Only8137 actual authorized first; no26frame batch and noG1/G2PASS from preflight.",
+    "Color profiles exclude obvious chalk/ink in chosen points but do not reproduce source grain or every tiny reflected variation."
+  ],
+  "gate": {
+    "frame": 8137,
+    "samples": 16,
+    "threads": 3,
+    "save_scene": true,
+    "preflight": "qa/reproposals/closeup_r06n5_geometry.json"
+  }
+}

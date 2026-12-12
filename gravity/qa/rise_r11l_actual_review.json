@@ -1,0 +1,771 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "LOCAL_8093_GAIN_PARTIAL_RETURN_REPAIR_WITH_PARTICLE_COPLANAR_BLOCKER",
+  "proposal": "qa/reproposals/rise_r11l.py",
+  "proposal_sha256": "0c977c8f7a390d78afe493db14967bdadbeda5e64cac914c09298b937b73fbb0",
+  "source_sha256": "bfbfc44046f0c1d8e55ffe0c76bf5e64848230d8403316c7be9a04e3a99e413d",
+  "base_source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+  "rendered_frames": [
+    8091,
+    8093,
+    8094
+  ],
+  "render_sequence": [
+    8093,
+    8091,
+    8094
+  ],
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "actual_frames": [
+    {
+      "frame": 8091,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008091.png",
+        "outputs/github-r11/frames/frame_008091.png",
+        "outputs/local-r11l-fx/frame_008091.png"
+      ],
+      "input_sha256": [
+        "745ad080f14ac0dbc5d188ee2741027ae3bf50d538c277d49cdfa8e0a0e6390e",
+        "c25ea7b20a8934933e563d1bfa321e9ac53ccc7c11c45c5f4764ad7048269331",
+        "962f36f21ec4c406cac88da3ca48a97c9cdc1e3f8f9573bef3e87815e2bf0745"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008091.json",
+      "receipt_sha256": "faf59ed2e49a188fdd1d47a9e820983b75034032d6c1a5f87d1c9dc597629189",
+      "blend": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008091.blend",
+      "blend_sha256": "9f5674918695d7dd1bcb7845480915d1ce33570f7fdf5e2a7af98ca735a14eea",
+      "build_seconds": 9.82509045900224,
+      "render_seconds": 4.271013691999542,
+      "mesh_objects": 246,
+      "triangles": 77967,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11l-fx/COMPARE_F008091.png",
+          "sha256": "792c3d494612452424b8a5c44c95740f137dd1f0f943963315cd8f3beccb4e63",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/UPPER_F008091.png",
+          "sha256": "51e67ef7212ddf8fc9080e9c0de1dd8b02c55d6b0983433c304e1e2c59d92fcd",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/WINDOW_F008091.png",
+          "sha256": "4d20e137048f5fa07736d82e1f084166ac2182928e4e7f285ad7eaa154bc7a12",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_window_roi_original_xyxy": [
+          866,
+          346,
+          994,
+          428
+        ],
+        "changed_RGB_pixels": 9852,
+        "changed_RGB_pixels_inside_window": 307,
+        "changed_RGB_pixels_outside_window": 9545,
+        "outside_max_RGB_delta": 38,
+        "outside_pixels_delta_gt8": 16,
+        "changed_alpha_pixels": 0,
+        "limit": "Cloud/local cache/runtime differ. No pixel-identity or causal attribution outside the changed FX is asserted."
+      }
+    },
+    {
+      "frame": 8093,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008093.png",
+        "outputs/github-r11/frames/frame_008093.png",
+        "outputs/local-r11l-fx/frame_008093.png"
+      ],
+      "input_sha256": [
+        "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1",
+        "1bd45fde0acd652db9250c95ef21f8bf812b4825eabe714717245c598920c900",
+        "13519334ceaf275546b25aca997b88343cba714154dd0c9c7d4656cf9ed37784"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008093.json",
+      "receipt_sha256": "96fe7acdd59e888ec615640d04775bae507f8b3fab7a412a87371fd09b6e2dc7",
+      "blend": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008093.blend",
+      "blend_sha256": "4de0d262a6f68926537d51ce06dc3a5d6e796722d541988d509fb95208c84aeb",
+      "build_seconds": 10.075467394999578,
+      "render_seconds": 4.302747129004274,
+      "mesh_objects": 206,
+      "triangles": 78061,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11l-fx/COMPARE_F008093.png",
+          "sha256": "1fe829f63af1b5167e9ad2ef3d6efe2bcad339a312249919b92f4acff49f43fa",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/UPPER_F008093.png",
+          "sha256": "9bab3e57e5adbeef86b62c0c926d4391de34f1ae5834a60cb1bd88410b415049",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/WINDOW_F008093.png",
+          "sha256": "d22bace1175de084fb636bcd495ebae54e3f89b52370252bad1b94dfd8940679",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_window_roi_original_xyxy": [
+          866,
+          346,
+          994,
+          428
+        ],
+        "changed_RGB_pixels": 9866,
+        "changed_RGB_pixels_inside_window": 309,
+        "changed_RGB_pixels_outside_window": 9557,
+        "outside_max_RGB_delta": 57,
+        "outside_pixels_delta_gt8": 18,
+        "changed_alpha_pixels": 0,
+        "limit": "Cloud/local cache/runtime differ. No pixel-identity or causal attribution outside the changed FX is asserted."
+      }
+    },
+    {
+      "frame": 8094,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008094.png",
+        "outputs/github-r11/frames/frame_008094.png",
+        "outputs/local-r11l-fx/frame_008094.png"
+      ],
+      "input_sha256": [
+        "e98cb651e784b7c5b33b52b4caa8cb62fd61bed9d6980f2c2c63ee0796569755",
+        "8ebd2dd7b0c0ee96c3a2f1e9c4e89584296034f8b8991ef44059254b05b1fccd",
+        "c823539bb8a456f8ba81d008d28e05e018784e5ef1031f4e88f43087118cc036"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008094.json",
+      "receipt_sha256": "112907c548466c0011b891d990574871cf1487afbdfd97f7f81dbae2a129e95d",
+      "blend": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008094.blend",
+      "blend_sha256": "d950e9809c40742c24955828a3c4630de16477b47f96d52950cc2aef09aac1ad",
+      "build_seconds": 9.84547424500488,
+      "render_seconds": 4.156786066996574,
+      "mesh_objects": 184,
+      "triangles": 78590,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11l-fx/COMPARE_F008094.png",
+          "sha256": "a34c5e1cfd32e2d7e6537c99b52ef5e96fd771a080569233078edaab24fe83f2",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/UPPER_F008094.png",
+          "sha256": "5f77a817998ef495cb0eeeb48e6aea917f55902207083b561fe79992ccba9400",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11l-fx/WINDOW_F008094.png",
+          "sha256": "0dbdd4bdec017440b5d738b53b7ea72de01f20a4db82c8217bd3c13c5420ab9b",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_window_roi_original_xyxy": [
+          866,
+          346,
+          994,
+          428
+        ],
+        "changed_RGB_pixels": 9695,
+        "changed_RGB_pixels_inside_window": 246,
+        "changed_RGB_pixels_outside_window": 9449,
+        "outside_max_RGB_delta": 19,
+        "outside_pixels_delta_gt8": 14,
+        "changed_alpha_pixels": 0,
+        "limit": "Cloud/local cache/runtime differ. No pixel-identity or causal attribution outside the changed FX is asserted."
+      }
+    }
+  ],
+  "same_cache_control": {
+    "status": "LOCAL_CONTROL_MEASURED_NOT_VISUAL_PASS",
+    "frame": 8093,
+    "declared_window_roi_original_xyxy": [
+      866,
+      346,
+      994,
+      428
+    ],
+    "K_local": {
+      "png": "outputs/local-r11-k-control/frame_008093.png",
+      "png_sha256": "221b29494ee71d23104a451bf10f1163141f5e7d0417516a9795e4dc0a6a08e0",
+      "receipt": "outputs/source-snapshots/wide-r11-integrated-a/outputs/native-b1947dd45b1cce46/F008093.json",
+      "receipt_sha256": "3e19c1c2800b3bd9059d1a2d656d46e52af4c4e1fb71b80d5e5ae7993729381c",
+      "blend": "outputs/source-snapshots/wide-r11-integrated-a/outputs/native-b1947dd45b1cce46/F008093.blend",
+      "blend_sha256": "667dd374eeb3f235f3fc409ef21c173ec4793515d6845d9b5335c7064da68477",
+      "build_seconds": 9.901574691997666,
+      "render_seconds": 4.346766343995114,
+      "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3"
+    },
+    "L_local": {
+      "png": "outputs/local-r11l-fx/frame_008093.png",
+      "png_sha256": "13519334ceaf275546b25aca997b88343cba714154dd0c9c7d4656cf9ed37784",
+      "receipt": "outputs/source-snapshots/wide-r11l-fx/outputs/native-bfbfc44046f0c1d8/F008093.json",
+      "receipt_sha256": "96fe7acdd59e888ec615640d04775bae507f8b3fab7a412a87371fd09b6e2dc7",
+      "source_sha256": "bfbfc44046f0c1d8e55ffe0c76bf5e64848230d8403316c7be9a04e3a99e413d"
+    },
+    "same_native_cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+    "same_native_cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "threads": 3,
+    "K_cloud_vs_K_local": {
+      "changed_RGB_pixels": 9556,
+      "changed_RGB_pixels_inside_window": 6,
+      "changed_RGB_pixels_outside_window": 9550,
+      "outside_max_RGB_delta": 61,
+      "outside_pixels_delta_gt8": 16,
+      "changed_alpha_pixels": 0,
+      "outside_bbox_xyxy": [
+        2,
+        0,
+        1917,
+        1079
+      ],
+      "outside_gt8_pixels_xy_deltaRGB": [
+        {
+          "xy": [
+            833,
+            504
+          ],
+          "delta_RGB": [
+            61,
+            59,
+            53
+          ]
+        },
+        {
+          "xy": [
+            832,
+            504
+          ],
+          "delta_RGB": [
+            56,
+            53,
+            45
+          ]
+        },
+        {
+          "xy": [
+            834,
+            504
+          ],
+          "delta_RGB": [
+            45,
+            43,
+            38
+          ]
+        },
+        {
+          "xy": [
+            833,
+            503
+          ],
+          "delta_RGB": [
+            33,
+            32,
+            28
+          ]
+        },
+        {
+          "xy": [
+            835,
+            504
+          ],
+          "delta_RGB": [
+            30,
+            30,
+            26
+          ]
+        },
+        {
+          "xy": [
+            828,
+            474
+          ],
+          "delta_RGB": [
+            19,
+            19,
+            17
+          ]
+        },
+        {
+          "xy": [
+            1133,
+            587
+          ],
+          "delta_RGB": [
+            17,
+            16,
+            14
+          ]
+        },
+        {
+          "xy": [
+            1131,
+            586
+          ],
+          "delta_RGB": [
+            15,
+            14,
+            13
+          ]
+        },
+        {
+          "xy": [
+            834,
+            503
+          ],
+          "delta_RGB": [
+            14,
+            14,
+            12
+          ]
+        },
+        {
+          "xy": [
+            1120,
+            584
+          ],
+          "delta_RGB": [
+            11,
+            11,
+            10
+          ]
+        },
+        {
+          "xy": [
+            1124,
+            585
+          ],
+          "delta_RGB": [
+            10,
+            10,
+            9
+          ]
+        },
+        {
+          "xy": [
+            829,
+            472
+          ],
+          "delta_RGB": [
+            10,
+            10,
+            9
+          ]
+        },
+        {
+          "xy": [
+            906,
+            467
+          ],
+          "delta_RGB": [
+            10,
+            8,
+            7
+          ]
+        },
+        {
+          "xy": [
+            1128,
+            588
+          ],
+          "delta_RGB": [
+            9,
+            9,
+            8
+          ]
+        },
+        {
+          "xy": [
+            490,
+            554
+          ],
+          "delta_RGB": [
+            9,
+            9,
+            7
+          ]
+        },
+        {
+          "xy": [
+            512,
+            417
+          ],
+          "delta_RGB": [
+            9,
+            9,
+            7
+          ]
+        }
+      ]
+    },
+    "K_local_vs_L_local": {
+      "changed_RGB_pixels": 331,
+      "changed_RGB_pixels_inside_window": 303,
+      "changed_RGB_pixels_outside_window": 28,
+      "outside_max_RGB_delta": 62,
+      "outside_pixels_delta_gt8": 16,
+      "changed_alpha_pixels": 0,
+      "outside_bbox_xyxy": [
+        828,
+        471,
+        837,
+        509
+      ],
+      "outside_gt8_pixels_xy_deltaRGB": [
+        {
+          "xy": [
+            832,
+            504
+          ],
+          "delta_RGB": [
+            62,
+            59,
+            50
+          ]
+        },
+        {
+          "xy": [
+            833,
+            504
+          ],
+          "delta_RGB": [
+            61,
+            59,
+            52
+          ]
+        },
+        {
+          "xy": [
+            834,
+            507
+          ],
+          "delta_RGB": [
+            57,
+            56,
+            48
+          ]
+        },
+        {
+          "xy": [
+            831,
+            505
+          ],
+          "delta_RGB": [
+            51,
+            48,
+            38
+          ]
+        },
+        {
+          "xy": [
+            832,
+            505
+          ],
+          "delta_RGB": [
+            49,
+            48,
+            43
+          ]
+        },
+        {
+          "xy": [
+            834,
+            504
+          ],
+          "delta_RGB": [
+            43,
+            42,
+            36
+          ]
+        },
+        {
+          "xy": [
+            833,
+            503
+          ],
+          "delta_RGB": [
+            32,
+            32,
+            28
+          ]
+        },
+        {
+          "xy": [
+            835,
+            504
+          ],
+          "delta_RGB": [
+            30,
+            29,
+            26
+          ]
+        },
+        {
+          "xy": [
+            835,
+            507
+          ],
+          "delta_RGB": [
+            27,
+            26,
+            23
+          ]
+        },
+        {
+          "xy": [
+            832,
+            506
+          ],
+          "delta_RGB": [
+            19,
+            18,
+            17
+          ]
+        },
+        {
+          "xy": [
+            833,
+            507
+          ],
+          "delta_RGB": [
+            16,
+            16,
+            14
+          ]
+        },
+        {
+          "xy": [
+            834,
+            503
+          ],
+          "delta_RGB": [
+            14,
+            14,
+            12
+          ]
+        },
+        {
+          "xy": [
+            831,
+            504
+          ],
+          "delta_RGB": [
+            11,
+            10,
+            6
+          ]
+        },
+        {
+          "xy": [
+            831,
+            506
+          ],
+          "delta_RGB": [
+            10,
+            9,
+            8
+          ]
+        },
+        {
+          "xy": [
+            833,
+            505
+          ],
+          "delta_RGB": [
+            10,
+            9,
+            8
+          ]
+        },
+        {
+          "xy": [
+            833,
+            508
+          ],
+          "delta_RGB": [
+            9,
+            9,
+            6
+          ]
+        }
+      ]
+    },
+    "boards": [
+      {
+        "path": "outputs/compare-r11l-fx/WINDOW_LOCAL_CONTROL_F008093.png",
+        "sha256": "c4fd671419777b708c6288dd311323f06b5605ed5a28ecaaba4796f1722c035e",
+        "crop_original_xyxy": [
+          848,
+          340,
+          1010,
+          455
+        ],
+        "scale": 4,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11l-fx/UPPER_LOCAL_CONTROL_F008093.png",
+        "sha256": "03f1fda2a136ad20510af811b32d1afa03f894c0e94a80d1dbbc2403ff4a6ad8",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      }
+    ],
+    "limits": [
+      "This control isolates the candidate from cloud/local cache variation at8093 only.",
+      "Any remaining outside-window delta is retained as evidence; it is not automatically called noise or approved.",
+      "No other K baseline or new background render was made."
+    ]
+  },
+  "particle_overlap_diagnosis": {
+    "path": "qa/rise_r11l_particle_overlap_diagnosis.json",
+    "sha256": "d0f8b2987bd6c27bd603cf32655dc12ff3016992cd09db883812fcf95c7ec9f8"
+  },
+  "comparison_manifest": {
+    "path": "outputs/compare-r11l-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "77165f75b5066d8c09d5fb0ca63495c15d253a427dcd43272e44ccb5353c28c7"
+  },
+  "actual_inspection": {
+    "source_time_shift_frames": 0,
+    "main_board_order": "SOURCE / existing GitHub K / local L",
+    "all_9_main_full_upper_window_boards_viewed": true,
+    "full_board_limit": "Full boards supply overview; native-pixel crops carry detail judgement.",
+    "local_control_WINDOW_board_viewed": true,
+    "local_control_UPPER_board_viewed": false,
+    "outside_plume_4way_crop_viewed": true,
+    "normal_speed_playback": false,
+    "full60_L_review": false,
+    "source_8095_new_inspection": false
+  },
+  "findings": [
+    {
+      "id": "L_8093_GAIN",
+      "status": "CONFIRMED_LOCAL_GAIN",
+      "observed": "Existing middle-wall fragments now retain visible coarse support at8093. The window/label gap has more distinct broken white pieces than K, including in the same-cache local control. The actual candidate changes303 pixels inside the declared window ROI relative to local K. Pixel count is not a resemblance score.",
+      "remaining": "Some native pieces are still rounder/finer and the source has brighter, larger uneven fragments. Existing glyph5 outline/reveal fragments also differ; those are not cured by adding cloud particles."
+    },
+    {
+      "id": "L_8091_ENTRY",
+      "status": "PARTIAL_GAIN_COARSE_MASS_STILL_LOW",
+      "observed": "The late window field is brighter/fuller than K at8091, particularly lower-left compounds, but source upper and middle fragments remain larger and more uneven. L does not yet match the coarse cloud."
+    },
+    {
+      "id": "L_8094_EXIT",
+      "status": "FAIL_REMAINING_UNDERWEIGHT_EXIT",
+      "observed": "The candidate adds some pieces at8094, but its support taper(.36) leaves most additions small/dim. Source still has conspicuous bright coarse pieces around the future0. The improvement is weaker than at8093 and does not close the return defect."
+    },
+    {
+      "id": "L_8095_RISK",
+      "status": "UNVERIFIED_TRANSITION",
+      "observed": "L returns to exactly K commands from8095. That boundary has not been rendered/reviewed as an L sequence; the weak8094 exit makes abrupt loss of useful support a concrete risk. Parent IDs/lifetimes and x\u21925\u21920 timing are unchanged in source, but this is not temporal visual proof."
+    },
+    {
+      "id": "L_SAME_CACHE_CONTROL",
+      "status": "REAL_OUTSIDE_DELTA_NOT_EXPLAINED_AWAY",
+      "observed": "Cloud K\u2192local K changes9550 outside-window RGB pixels. Local K\u2192local L still changes28 outside pixels(max62;16 above8), all in x828\u2013837/y471\u2013509. Alpha stays unchanged. The same-cache comparison rules out attributing all candidate differences to cloud/cache variation."
+    },
+    {
+      "id": "L_PARTICLE_FOUNDATION",
+      "status": "COPLANAR_UV_OVERLAP_CONFIRMED",
+      "observed": "At max-delta pixels, parents150:0 and180:0 overlap at exactly the same Z within one UV-gradient batch; overlap area17.82788px\u00b2. Their UV radii differ strongly at the same pixel. Additional same-depth pairs171:0/182:0 overlap16.79692px\u00b2. All25 nearby protected islands retain identical XY/topology/UV/material between K/L, but affected batch Z/order changes. No native stroke exists in this measured region.",
+      "decision": "Fix particle batch depth/geometry before integration. Do not call the delta noise or claim unchanged rendered plumes from source-command equality."
+    },
+    {
+      "id": "L_NONPARTICLE_SCOPE",
+      "status": "SOURCE_PRESERVED_NOT_GLOBAL_PIXEL_PASS",
+      "observed": "All218 parent source commands, monitor/head children, body/plume paths and nonparticle commands remain K. Full/upper boards retain the same broad pose, glyph and circle event states, but the confirmed particle overlap invalidates a blanket pixel-preservation claim."
+    }
+  ],
+  "decision": {
+    "keep_L_and_all_actuals_immutable": true,
+    "active_adoption": false,
+    "final_pass": false,
+    "motion_pass": false,
+    "full60_render_started": false,
+    "next_step": "L2 is separately authorized to repair stable depth ordering of overlapping native particle UV islands. Do not edit L, K or their saved scenes. Preserve trajectories/XY/UV/colors and inspect the same real8093 before further temporal work.",
+    "lifetime_followup": "The8094 underweight cloud and8095 handback remain open after the foundation repair; do not silently mark them passed."
+  },
+  "limits": [
+    "Three L stills and one same-cache K control; no normal-speed or complete L sequence approval.",
+    "All source crops are QA only, never Blender input.",
+    "No new room cache, reference image input, active source edit or shared canvas edit.",
+    "The raw saved-blend diagnosis is read-only; neither input blend was saved or modified."
+  ]
+}
