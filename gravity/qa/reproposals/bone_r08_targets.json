@@ -1,0 +1,3520 @@
+{
+  "schema": "observed-chalk-controls/1",
+  "status": "SOURCE_MEASUREMENTS_FOR_R08_NOT_RENDER_APPROVAL",
+  "coordinate_system": "960x540 top-left; native source pixels/2; all timestamps source frame/30",
+  "source_frames_inclusive": [
+    8098,
+    8117
+  ],
+  "evidence": [
+    "private_reference/body_qa/cloud_r07_motion/SOURCE_BONE_IMPACT_GRID.png",
+    "private_reference/qa/source_8058_8117.mkv"
+  ],
+  "baseline_8098": {
+    "anchors": {
+      "large_circle": [
+        444.0,
+        290.0
+      ],
+      "small_circle": [
+        433.5,
+        301.5
+      ],
+      "left_near_cap_top": [
+        405.75,
+        281.0
+      ],
+      "left_distal_tip": [
+        426.75,
+        309.0
+      ],
+      "long_proximal_tip": [
+        455.0,
+        317.0
+      ],
+      "far_cap_top": [
+        531.0,
+        270.5
+      ],
+      "far_cap_bottom": [
+        534.75,
+        297.0
+      ],
+      "shaft_near_upper": [
+        465.0,
+        298.5
+      ],
+      "shaft_near_lower": [
+        465.0,
+        306.25
+      ],
+      "shaft_mid_upper": [
+        490.0,
+        290.75
+      ],
+      "shaft_mid_lower": [
+        490.0,
+        300.5
+      ],
+      "shaft_far_upper": [
+        515.0,
+        284.0
+      ],
+      "shaft_far_lower": [
+        515.0,
+        294.0
+      ]
+    },
+    "large_circle": {
+      "center": [
+        444,
+        290
+      ],
+      "white_ring_mid_radius_estimate": 6.75,
+      "outer_radius_approx": 8,
+      "uncertainty_px": 0.75
+    },
+    "small_circle": {
+      "center": [
+        433.5,
+        301.5
+      ],
+      "white_core_ring_fit_radius": 2.0,
+      "outer_radius_approx": 3.5,
+      "uncertainty_px": 1.0,
+      "note": "The thick porous white band makes an exact geometric centerline radius ambiguous; do not confuse this small ring with the distal cap."
+    },
+    "near_cap_outer_left_approx": [
+      398.5,
+      288.25
+    ],
+    "far_cap_outer_right_approx": [
+      540.5,
+      291.75
+    ],
+    "component_roi_white_core_bboxes": {
+      "left_near_cap": [
+        398.5,
+        280.5,
+        411.5,
+        294.5
+      ],
+      "left_distal_cap": [
+        418.0,
+        297.0,
+        431.0,
+        309.5
+      ],
+      "long_left_bulb": [
+        444.0,
+        294.0,
+        466.0,
+        317.0
+      ],
+      "long_right_cap": [
+        522.0,
+        270.0,
+        540.5,
+        297.5
+      ]
+    }
+  },
+  "measurement_method": "Bright neutral source pixels identify completed chalk. Circles use72-angle annular-white coverage with a dark-interior penalty; measured circle fits have94–100% ring coverage. Cap tips are median x near robust top/bottom white-core rows. Shaft sections are white row clusters at fixed screen x465,490,515. Source grid and actual paired frames visually confirm the impacts. This is graphic geometry, not an anatomical joint solve.",
+  "uncertainty_design_px": 1.0,
+  "interpretation": [
+    "Large circle and long proximal tip move downward at8099 while the far cap rises slightly. Mid-shaft movement is smaller. The left near cap responds separately, near the loaded fist.",
+    "Use the corrected8098 baseline before residual deformation. Old HIP_CIRCLE center438/290 and far cap533/274 are not accurate source anchors.",
+    "world_residuals_from_8098_baseline use the existing camera inverse, not a smooth-endpoint detrending. They can be applied to the corrected baseline shape.",
+    "Do not apply one head/body delta to all bones or the x50 label.",
+    "The fixed-x shaft samples describe curve cross-sections; they are not material points to translate horizontally. Prefer their vertical displacement when constructing a local deformation field."
+  ],
+  "quality_flags": [
+    "left_near_cap_top at8106 includes a higher white fragment than neighboring frames; inspect this local contour before treating it as the persistent cap anchor.",
+    "Small-circle fitted radius is an approximate white-band fit; pose deformation and porous texture can change it.",
+    "Additional low-density clusters at near-shaft x465 on8102–8105/8111 are retained as unassigned; they are not automatically another bone boundary.",
+    "Component bbox sides can include connected shaft pixels and ROI truncation; use listed tips/circle/shaft anchors rather than treating each bbox as a complete cap silhouette."
+  ],
+  "frames": [
+    {
+      "frame": 8098,
+      "screen_targets": {
+        "large_circle": [
+          444.0,
+          290.0
+        ],
+        "small_circle": [
+          433.5,
+          301.5
+        ],
+        "left_near_cap_top": [
+          405.75,
+          281.0
+        ],
+        "left_distal_tip": [
+          426.75,
+          309.0
+        ],
+        "long_proximal_tip": [
+          455.0,
+          317.0
+        ],
+        "far_cap_top": [
+          531.0,
+          270.5
+        ],
+        "far_cap_bottom": [
+          534.75,
+          297.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          298.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          306.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          290.75
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          300.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          284.0
+        ],
+        "shaft_far_lower": [
+          515.0,
+          294.0
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          444.0,
+          290.0
+        ],
+        "small_circle": [
+          433.5,
+          301.5
+        ],
+        "left_near_cap_top": [
+          405.75,
+          281.0
+        ],
+        "left_distal_tip": [
+          426.75,
+          309.0
+        ],
+        "long_proximal_tip": [
+          455.0,
+          317.0
+        ],
+        "far_cap_top": [
+          531.0,
+          270.5
+        ],
+        "far_cap_bottom": [
+          534.75,
+          297.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          298.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          306.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          290.75
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          300.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          284.0
+        ],
+        "shaft_far_lower": [
+          515.0,
+          294.0
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          0.0,
+          0.0
+        ],
+        "small_circle": [
+          0.0,
+          0.0
+        ],
+        "left_near_cap_top": [
+          0.0,
+          0.0
+        ],
+        "left_distal_tip": [
+          0.0,
+          0.0
+        ],
+        "long_proximal_tip": [
+          0.0,
+          0.0
+        ],
+        "far_cap_top": [
+          0.0,
+          0.0
+        ],
+        "far_cap_bottom": [
+          0.0,
+          0.0
+        ],
+        "shaft_near_upper": [
+          0.0,
+          0.0
+        ],
+        "shaft_near_lower": [
+          0.0,
+          0.0
+        ],
+        "shaft_mid_upper": [
+          0.0,
+          0.0
+        ],
+        "shaft_mid_lower": [
+          0.0,
+          0.0
+        ],
+        "shaft_far_upper": [
+          0.0,
+          0.0
+        ],
+        "shaft_far_lower": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 8099,
+      "screen_targets": {
+        "large_circle": [
+          442.5,
+          296.0
+        ],
+        "small_circle": [
+          434.5,
+          308.0
+        ],
+        "left_near_cap_top": [
+          407.75,
+          280.0
+        ],
+        "left_distal_tip": [
+          426.0,
+          313.5
+        ],
+        "long_proximal_tip": [
+          456.25,
+          322.0
+        ],
+        "far_cap_top": [
+          529.0,
+          269.0
+        ],
+        "far_cap_bottom": [
+          532.5,
+          295.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          302.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          310.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          292.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          283.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          293.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.25,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.478,
+          295.956
+        ],
+        "small_circle": [
+          434.479,
+          307.954
+        ],
+        "left_near_cap_top": [
+          407.733,
+          279.958
+        ],
+        "left_distal_tip": [
+          425.981,
+          313.453
+        ],
+        "long_proximal_tip": [
+          456.226,
+          321.952
+        ],
+        "far_cap_top": [
+          528.964,
+          268.96
+        ],
+        "far_cap_bottom": [
+          532.464,
+          294.956
+        ],
+        "shaft_near_upper": [
+          464.974,
+          302.705
+        ],
+        "shaft_near_lower": [
+          464.974,
+          310.204
+        ],
+        "shaft_mid_upper": [
+          489.97,
+          292.456
+        ],
+        "shaft_mid_lower": [
+          489.97,
+          302.455
+        ],
+        "shaft_far_upper": [
+          514.966,
+          283.458
+        ],
+        "shaft_far_lower": [
+          514.966,
+          293.706
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.522,
+          5.956
+        ],
+        "small_circle": [
+          0.979,
+          6.454
+        ],
+        "left_near_cap_top": [
+          1.983,
+          -1.042
+        ],
+        "left_distal_tip": [
+          -0.769,
+          4.453
+        ],
+        "long_proximal_tip": [
+          1.226,
+          4.952
+        ],
+        "far_cap_top": [
+          -2.036,
+          -1.54
+        ],
+        "far_cap_bottom": [
+          -2.286,
+          -2.044
+        ],
+        "shaft_near_upper": [
+          -0.026,
+          4.205
+        ],
+        "shaft_near_lower": [
+          -0.026,
+          3.954
+        ],
+        "shaft_mid_upper": [
+          -0.03,
+          1.706
+        ],
+        "shaft_mid_lower": [
+          -0.03,
+          1.955
+        ],
+        "shaft_far_upper": [
+          -0.034,
+          -0.542
+        ],
+        "shaft_far_lower": [
+          -0.034,
+          -0.294
+        ]
+      }
+    },
+    {
+      "frame": 8100,
+      "screen_targets": {
+        "large_circle": [
+          444.5,
+          294.5
+        ],
+        "small_circle": [
+          433.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          407.5,
+          280.5
+        ],
+        "left_distal_tip": [
+          426.0,
+          312.5
+        ],
+        "long_proximal_tip": [
+          457.5,
+          321.0
+        ],
+        "far_cap_top": [
+          530.0,
+          270.0
+        ],
+        "far_cap_bottom": [
+          535.75,
+          294.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          302.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          311.5
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          292.75
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.25
+        ],
+        "shaft_far_upper": [
+          515.0,
+          284.75
+        ],
+        "shaft_far_lower": [
+          515.0,
+          294.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.5,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          444.414,
+          294.33
+        ],
+        "small_circle": [
+          433.42,
+          305.823
+        ],
+        "left_near_cap_top": [
+          407.436,
+          280.339
+        ],
+        "left_distal_tip": [
+          425.925,
+          312.319
+        ],
+        "long_proximal_tip": [
+          457.406,
+          320.814
+        ],
+        "far_cap_top": [
+          529.861,
+          269.845
+        ],
+        "far_cap_bottom": [
+          535.608,
+          294.33
+        ],
+        "shaft_near_upper": [
+          464.901,
+          302.326
+        ],
+        "shaft_near_lower": [
+          464.901,
+          311.32
+        ],
+        "shaft_mid_upper": [
+          489.886,
+          292.582
+        ],
+        "shaft_mid_lower": [
+          489.886,
+          302.076
+        ],
+        "shaft_far_upper": [
+          514.87,
+          284.586
+        ],
+        "shaft_far_lower": [
+          514.87,
+          294.58
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          0.414,
+          4.33
+        ],
+        "small_circle": [
+          -0.08,
+          4.323
+        ],
+        "left_near_cap_top": [
+          1.686,
+          -0.661
+        ],
+        "left_distal_tip": [
+          -0.825,
+          3.319
+        ],
+        "long_proximal_tip": [
+          2.406,
+          3.814
+        ],
+        "far_cap_top": [
+          -1.139,
+          -0.655
+        ],
+        "far_cap_bottom": [
+          0.858,
+          -2.67
+        ],
+        "shaft_near_upper": [
+          -0.099,
+          3.826
+        ],
+        "shaft_near_lower": [
+          -0.099,
+          5.07
+        ],
+        "shaft_mid_upper": [
+          -0.114,
+          1.832
+        ],
+        "shaft_mid_lower": [
+          -0.114,
+          1.576
+        ],
+        "shaft_far_upper": [
+          -0.13,
+          0.586
+        ],
+        "shaft_far_lower": [
+          -0.13,
+          0.58
+        ]
+      }
+    },
+    {
+      "frame": 8101,
+      "screen_targets": {
+        "large_circle": [
+          447.0,
+          292.5
+        ],
+        "small_circle": [
+          433.5,
+          304.5
+        ],
+        "left_near_cap_top": [
+          406.5,
+          281.5
+        ],
+        "left_distal_tip": [
+          425.25,
+          312.0
+        ],
+        "long_proximal_tip": [
+          458.75,
+          318.5
+        ],
+        "far_cap_top": [
+          530.75,
+          271.0
+        ],
+        "far_cap_bottom": [
+          535.75,
+          295.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          301.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.0
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          292.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.0
+        ],
+        "shaft_far_upper": [
+          515.0,
+          285.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          294.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.5,
+      "small_circle_white_ring_fit_radius": 2.25,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          446.809,
+          292.136
+        ],
+        "small_circle": [
+          433.327,
+          304.12
+        ],
+        "left_near_cap_top": [
+          406.363,
+          281.15
+        ],
+        "left_distal_tip": [
+          425.088,
+          311.61
+        ],
+        "long_proximal_tip": [
+          458.544,
+          318.101
+        ],
+        "far_cap_top": [
+          530.449,
+          270.664
+        ],
+        "far_cap_bottom": [
+          535.442,
+          294.632
+        ],
+        "shaft_near_upper": [
+          464.786,
+          300.874
+        ],
+        "shaft_near_lower": [
+          464.786,
+          311.61
+        ],
+        "shaft_mid_upper": [
+          489.753,
+          292.136
+        ],
+        "shaft_mid_lower": [
+          489.753,
+          301.623
+        ],
+        "shaft_far_upper": [
+          514.719,
+          285.145
+        ],
+        "shaft_far_lower": [
+          514.719,
+          294.383
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          2.809,
+          2.136
+        ],
+        "small_circle": [
+          -0.173,
+          2.62
+        ],
+        "left_near_cap_top": [
+          0.613,
+          0.15
+        ],
+        "left_distal_tip": [
+          -1.662,
+          2.61
+        ],
+        "long_proximal_tip": [
+          3.544,
+          1.101
+        ],
+        "far_cap_top": [
+          -0.551,
+          0.164
+        ],
+        "far_cap_bottom": [
+          0.692,
+          -2.368
+        ],
+        "shaft_near_upper": [
+          -0.214,
+          2.374
+        ],
+        "shaft_near_lower": [
+          -0.214,
+          5.36
+        ],
+        "shaft_mid_upper": [
+          -0.247,
+          1.386
+        ],
+        "shaft_mid_lower": [
+          -0.247,
+          1.123
+        ],
+        "shaft_far_upper": [
+          -0.281,
+          1.145
+        ],
+        "shaft_far_lower": [
+          -0.281,
+          0.383
+        ]
+      }
+    },
+    {
+      "frame": 8102,
+      "screen_targets": {
+        "large_circle": [
+          447.5,
+          292.5
+        ],
+        "small_circle": [
+          433.5,
+          304.0
+        ],
+        "left_near_cap_top": [
+          405.75,
+          281.5
+        ],
+        "left_distal_tip": [
+          425.75,
+          311.0
+        ],
+        "long_proximal_tip": [
+          458.5,
+          319.0
+        ],
+        "far_cap_top": [
+          530.75,
+          271.0
+        ],
+        "far_cap_bottom": [
+          535.0,
+          296.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          301.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          308.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          292.75
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          285.25
+        ],
+        "shaft_far_lower": [
+          515.0,
+          294.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.0,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {
+        "x465": [
+          312.0
+        ]
+      },
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          447.173,
+          291.878
+        ],
+        "small_circle": [
+          433.205,
+          303.352
+        ],
+        "left_near_cap_top": [
+          405.518,
+          280.902
+        ],
+        "left_distal_tip": [
+          425.473,
+          310.336
+        ],
+        "long_proximal_tip": [
+          458.149,
+          318.318
+        ],
+        "far_cap_top": [
+          530.235,
+          270.426
+        ],
+        "far_cap_bottom": [
+          534.476,
+          295.869
+        ],
+        "shaft_near_upper": [
+          464.634,
+          300.857
+        ],
+        "shaft_near_lower": [
+          464.634,
+          308.091
+        ],
+        "shaft_mid_upper": [
+          489.577,
+          292.127
+        ],
+        "shaft_mid_lower": [
+          489.577,
+          301.855
+        ],
+        "shaft_far_upper": [
+          514.521,
+          284.644
+        ],
+        "shaft_far_lower": [
+          514.521,
+          294.122
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          3.173,
+          1.878
+        ],
+        "small_circle": [
+          -0.295,
+          1.852
+        ],
+        "left_near_cap_top": [
+          -0.232,
+          -0.098
+        ],
+        "left_distal_tip": [
+          -1.277,
+          1.336
+        ],
+        "long_proximal_tip": [
+          3.149,
+          1.318
+        ],
+        "far_cap_top": [
+          -0.765,
+          -0.074
+        ],
+        "far_cap_bottom": [
+          -0.274,
+          -1.131
+        ],
+        "shaft_near_upper": [
+          -0.366,
+          2.357
+        ],
+        "shaft_near_lower": [
+          -0.366,
+          1.841
+        ],
+        "shaft_mid_upper": [
+          -0.423,
+          1.377
+        ],
+        "shaft_mid_lower": [
+          -0.423,
+          1.355
+        ],
+        "shaft_far_upper": [
+          -0.479,
+          0.644
+        ],
+        "shaft_far_lower": [
+          -0.479,
+          0.122
+        ]
+      }
+    },
+    {
+      "frame": 8103,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          293.5
+        ],
+        "small_circle": [
+          434.0,
+          305.0
+        ],
+        "left_near_cap_top": [
+          406.25,
+          281.5
+        ],
+        "left_distal_tip": [
+          425.75,
+          311.5
+        ],
+        "long_proximal_tip": [
+          458.25,
+          319.0
+        ],
+        "far_cap_top": [
+          530.75,
+          271.0
+        ],
+        "far_cap_bottom": [
+          535.0,
+          296.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          302.0
+        ],
+        "shaft_near_lower": [
+          465.0,
+          309.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          293.25
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          303.0
+        ],
+        "shaft_far_upper": [
+          515.0,
+          285.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          295.0
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.25,
+      "shaft_extra_clusters_unassigned": {
+        "x465": [
+          312.5
+        ]
+      },
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          445.516,
+          292.564
+        ],
+        "small_circle": [
+          433.556,
+          304.025
+        ],
+        "left_near_cap_top": [
+          405.9,
+          280.604
+        ],
+        "left_distal_tip": [
+          425.334,
+          310.503
+        ],
+        "long_proximal_tip": [
+          457.724,
+          317.977
+        ],
+        "far_cap_top": [
+          529.978,
+          270.14
+        ],
+        "far_cap_bottom": [
+          534.214,
+          295.554
+        ],
+        "shaft_near_upper": [
+          464.451,
+          301.035
+        ],
+        "shaft_near_lower": [
+          464.451,
+          308.26
+        ],
+        "shaft_mid_upper": [
+          489.367,
+          292.315
+        ],
+        "shaft_mid_lower": [
+          489.367,
+          302.032
+        ],
+        "shaft_far_upper": [
+          514.282,
+          284.591
+        ],
+        "shaft_far_lower": [
+          514.282,
+          294.059
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          1.516,
+          2.564
+        ],
+        "small_circle": [
+          0.056,
+          2.525
+        ],
+        "left_near_cap_top": [
+          0.15,
+          -0.396
+        ],
+        "left_distal_tip": [
+          -1.416,
+          1.503
+        ],
+        "long_proximal_tip": [
+          2.724,
+          0.977
+        ],
+        "far_cap_top": [
+          -1.022,
+          -0.36
+        ],
+        "far_cap_bottom": [
+          -0.536,
+          -1.446
+        ],
+        "shaft_near_upper": [
+          -0.549,
+          2.535
+        ],
+        "shaft_near_lower": [
+          -0.549,
+          2.01
+        ],
+        "shaft_mid_upper": [
+          -0.633,
+          1.565
+        ],
+        "shaft_mid_lower": [
+          -0.633,
+          1.532
+        ],
+        "shaft_far_upper": [
+          -0.718,
+          0.591
+        ],
+        "shaft_far_lower": [
+          -0.718,
+          0.059
+        ]
+      }
+    },
+    {
+      "frame": 8104,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          294.0
+        ],
+        "small_circle": [
+          433.5,
+          305.5
+        ],
+        "left_near_cap_top": [
+          404.5,
+          281.0
+        ],
+        "left_distal_tip": [
+          426.0,
+          312.5
+        ],
+        "long_proximal_tip": [
+          458.5,
+          320.0
+        ],
+        "far_cap_top": [
+          531.0,
+          271.5
+        ],
+        "far_cap_bottom": [
+          535.0,
+          297.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          302.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          310.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          293.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          303.0
+        ],
+        "shaft_far_upper": [
+          515.0,
+          285.25
+        ],
+        "shaft_far_lower": [
+          515.0,
+          295.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.25,
+      "shaft_extra_clusters_unassigned": {
+        "x465": [
+          313.5
+        ]
+      },
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          445.332,
+          292.707
+        ],
+        "small_circle": [
+          432.891,
+          304.153
+        ],
+        "left_near_cap_top": [
+          404.026,
+          279.768
+        ],
+        "left_distal_tip": [
+          425.426,
+          311.12
+        ],
+        "long_proximal_tip": [
+          457.774,
+          318.585
+        ],
+        "far_cap_top": [
+          529.935,
+          270.312
+        ],
+        "far_cap_bottom": [
+          533.916,
+          296.191
+        ],
+        "shaft_near_upper": [
+          464.243,
+          300.918
+        ],
+        "shaft_near_lower": [
+          464.243,
+          308.881
+        ],
+        "shaft_mid_upper": [
+          489.127,
+          292.209
+        ],
+        "shaft_mid_lower": [
+          489.127,
+          301.665
+        ],
+        "shaft_far_upper": [
+          514.01,
+          283.998
+        ],
+        "shaft_far_lower": [
+          514.01,
+          294.449
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          1.332,
+          2.707
+        ],
+        "small_circle": [
+          -0.609,
+          2.653
+        ],
+        "left_near_cap_top": [
+          -1.724,
+          -1.232
+        ],
+        "left_distal_tip": [
+          -1.324,
+          2.12
+        ],
+        "long_proximal_tip": [
+          2.774,
+          1.585
+        ],
+        "far_cap_top": [
+          -1.065,
+          -0.188
+        ],
+        "far_cap_bottom": [
+          -0.834,
+          -0.809
+        ],
+        "shaft_near_upper": [
+          -0.757,
+          2.418
+        ],
+        "shaft_near_lower": [
+          -0.757,
+          2.631
+        ],
+        "shaft_mid_upper": [
+          -0.873,
+          1.459
+        ],
+        "shaft_mid_lower": [
+          -0.873,
+          1.165
+        ],
+        "shaft_far_upper": [
+          -0.99,
+          -0.002
+        ],
+        "shaft_far_lower": [
+          -0.99,
+          0.449
+        ]
+      }
+    },
+    {
+      "frame": 8105,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          294.0
+        ],
+        "small_circle": [
+          433.5,
+          305.5
+        ],
+        "left_near_cap_top": [
+          404.5,
+          281.5
+        ],
+        "left_distal_tip": [
+          426.0,
+          313.0
+        ],
+        "long_proximal_tip": [
+          458.0,
+          320.5
+        ],
+        "far_cap_top": [
+          531.25,
+          271.5
+        ],
+        "far_cap_bottom": [
+          535.0,
+          298.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          302.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          310.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          293.75
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          303.0
+        ],
+        "shaft_far_upper": [
+          515.0,
+          285.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          296.25
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {
+        "x465": [
+          313.5
+        ]
+      },
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          445.132,
+          292.318
+        ],
+        "small_circle": [
+          432.708,
+          303.748
+        ],
+        "left_near_cap_top": [
+          403.884,
+          279.894
+        ],
+        "left_distal_tip": [
+          425.253,
+          311.203
+        ],
+        "long_proximal_tip": [
+          457.059,
+          318.657
+        ],
+        "far_cap_top": [
+          529.863,
+          269.955
+        ],
+        "far_cap_bottom": [
+          533.59,
+          296.294
+        ],
+        "shaft_near_upper": [
+          464.016,
+          301.015
+        ],
+        "shaft_near_lower": [
+          464.016,
+          308.469
+        ],
+        "shaft_mid_upper": [
+          488.864,
+          292.07
+        ],
+        "shaft_mid_lower": [
+          488.864,
+          301.263
+        ],
+        "shaft_far_upper": [
+          513.712,
+          283.87
+        ],
+        "shaft_far_lower": [
+          513.712,
+          294.554
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          1.132,
+          2.318
+        ],
+        "small_circle": [
+          -0.792,
+          2.248
+        ],
+        "left_near_cap_top": [
+          -1.866,
+          -1.106
+        ],
+        "left_distal_tip": [
+          -1.497,
+          2.203
+        ],
+        "long_proximal_tip": [
+          2.059,
+          1.657
+        ],
+        "far_cap_top": [
+          -1.137,
+          -0.545
+        ],
+        "far_cap_bottom": [
+          -1.16,
+          -0.706
+        ],
+        "shaft_near_upper": [
+          -0.984,
+          2.515
+        ],
+        "shaft_near_lower": [
+          -0.984,
+          2.219
+        ],
+        "shaft_mid_upper": [
+          -1.136,
+          1.32
+        ],
+        "shaft_mid_lower": [
+          -1.136,
+          0.763
+        ],
+        "shaft_far_upper": [
+          -1.288,
+          -0.13
+        ],
+        "shaft_far_lower": [
+          -1.288,
+          0.554
+        ]
+      }
+    },
+    {
+      "frame": 8106,
+      "screen_targets": {
+        "large_circle": [
+          445.5,
+          293.0
+        ],
+        "small_circle": [
+          434.0,
+          304.0
+        ],
+        "left_near_cap_top": [
+          399.0,
+          277.5
+        ],
+        "left_distal_tip": [
+          426.25,
+          312.0
+        ],
+        "long_proximal_tip": [
+          457.75,
+          319.0
+        ],
+        "far_cap_top": [
+          531.75,
+          272.0
+        ],
+        "far_cap_bottom": [
+          535.75,
+          297.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          301.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          311.0
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          293.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          286.25
+        ],
+        "shaft_far_lower": [
+          515.0,
+          296.0
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.75,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          444.422,
+          290.913
+        ],
+        "small_circle": [
+          433.009,
+          301.83
+        ],
+        "left_near_cap_top": [
+          398.274,
+          275.53
+        ],
+        "left_distal_tip": [
+          425.318,
+          309.769
+        ],
+        "long_proximal_tip": [
+          456.579,
+          316.716
+        ],
+        "far_cap_top": [
+          530.019,
+          270.072
+        ],
+        "far_cap_bottom": [
+          533.989,
+          295.379
+        ],
+        "shaft_near_upper": [
+          463.775,
+          299.597
+        ],
+        "shaft_near_lower": [
+          463.775,
+          308.777
+        ],
+        "shaft_mid_upper": [
+          488.585,
+          291.409
+        ],
+        "shaft_mid_lower": [
+          488.585,
+          300.589
+        ],
+        "shaft_far_upper": [
+          513.396,
+          284.214
+        ],
+        "shaft_far_lower": [
+          513.396,
+          293.89
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          0.422,
+          0.913
+        ],
+        "small_circle": [
+          -0.491,
+          0.33
+        ],
+        "left_near_cap_top": [
+          -7.476,
+          -5.47
+        ],
+        "left_distal_tip": [
+          -1.432,
+          0.769
+        ],
+        "long_proximal_tip": [
+          1.579,
+          -0.284
+        ],
+        "far_cap_top": [
+          -0.981,
+          -0.428
+        ],
+        "far_cap_bottom": [
+          -0.761,
+          -1.621
+        ],
+        "shaft_near_upper": [
+          -1.225,
+          1.097
+        ],
+        "shaft_near_lower": [
+          -1.225,
+          2.527
+        ],
+        "shaft_mid_upper": [
+          -1.415,
+          0.659
+        ],
+        "shaft_mid_lower": [
+          -1.415,
+          0.089
+        ],
+        "shaft_far_upper": [
+          -1.604,
+          0.214
+        ],
+        "shaft_far_lower": [
+          -1.604,
+          -0.11
+        ]
+      }
+    },
+    {
+      "frame": 8107,
+      "screen_targets": {
+        "large_circle": [
+          445.5,
+          292.5
+        ],
+        "small_circle": [
+          434.0,
+          303.5
+        ],
+        "left_near_cap_top": [
+          404.0,
+          282.5
+        ],
+        "left_distal_tip": [
+          426.5,
+          312.0
+        ],
+        "long_proximal_tip": [
+          457.5,
+          319.0
+        ],
+        "far_cap_top": [
+          532.5,
+          273.0
+        ],
+        "far_cap_bottom": [
+          536.25,
+          297.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          301.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          310.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          293.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          302.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          286.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          296.5
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.5,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          444.203,
+          289.992
+        ],
+        "small_circle": [
+          432.807,
+          300.892
+        ],
+        "left_near_cap_top": [
+          403.081,
+          280.083
+        ],
+        "left_distal_tip": [
+          425.376,
+          309.314
+        ],
+        "long_proximal_tip": [
+          456.093,
+          316.251
+        ],
+        "far_cap_top": [
+          530.409,
+          270.67
+        ],
+        "far_cap_bottom": [
+          534.125,
+          294.947
+        ],
+        "shaft_near_upper": [
+          463.525,
+          299.158
+        ],
+        "shaft_near_lower": [
+          463.525,
+          308.076
+        ],
+        "shaft_mid_upper": [
+          488.297,
+          290.983
+        ],
+        "shaft_mid_lower": [
+          488.297,
+          300.149
+        ],
+        "shaft_far_upper": [
+          513.069,
+          284.047
+        ],
+        "shaft_far_lower": [
+          513.069,
+          293.956
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          0.203,
+          -0.008
+        ],
+        "small_circle": [
+          -0.693,
+          -0.608
+        ],
+        "left_near_cap_top": [
+          -2.669,
+          -0.917
+        ],
+        "left_distal_tip": [
+          -1.374,
+          0.314
+        ],
+        "long_proximal_tip": [
+          1.093,
+          -0.749
+        ],
+        "far_cap_top": [
+          -0.591,
+          0.17
+        ],
+        "far_cap_bottom": [
+          -0.625,
+          -2.053
+        ],
+        "shaft_near_upper": [
+          -1.475,
+          0.658
+        ],
+        "shaft_near_lower": [
+          -1.475,
+          1.826
+        ],
+        "shaft_mid_upper": [
+          -1.703,
+          0.233
+        ],
+        "shaft_mid_lower": [
+          -1.703,
+          -0.351
+        ],
+        "shaft_far_upper": [
+          -1.931,
+          0.047
+        ],
+        "shaft_far_lower": [
+          -1.931,
+          -0.044
+        ]
+      }
+    },
+    {
+      "frame": 8108,
+      "screen_targets": {
+        "large_circle": [
+          445.5,
+          295.0
+        ],
+        "small_circle": [
+          434.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          405.25,
+          283.0
+        ],
+        "left_distal_tip": [
+          426.25,
+          314.0
+        ],
+        "long_proximal_tip": [
+          457.5,
+          321.5
+        ],
+        "far_cap_top": [
+          530.75,
+          272.0
+        ],
+        "far_cap_bottom": [
+          535.75,
+          298.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.25
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          294.25
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.25
+        ],
+        "shaft_far_upper": [
+          515.0,
+          286.25
+        ],
+        "shaft_far_lower": [
+          515.0,
+          296.5
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.5,
+      "small_circle_white_ring_fit_radius": 2.75,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          443.98,
+          292.036
+        ],
+        "small_circle": [
+          433.098,
+          302.918
+        ],
+        "left_near_cap_top": [
+          404.16,
+          280.164
+        ],
+        "left_distal_tip": [
+          424.936,
+          310.833
+        ],
+        "long_proximal_tip": [
+          455.852,
+          318.253
+        ],
+        "far_cap_top": [
+          528.32,
+          269.281
+        ],
+        "far_cap_bottom": [
+          533.267,
+          295.004
+        ],
+        "shaft_near_upper": [
+          463.272,
+          300.445
+        ],
+        "shaft_near_lower": [
+          463.272,
+          309.102
+        ],
+        "shaft_mid_upper": [
+          488.005,
+          291.294
+        ],
+        "shaft_mid_lower": [
+          488.005,
+          301.187
+        ],
+        "shaft_far_upper": [
+          512.738,
+          283.379
+        ],
+        "shaft_far_lower": [
+          512.738,
+          293.52
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -0.02,
+          2.036
+        ],
+        "small_circle": [
+          -0.402,
+          1.418
+        ],
+        "left_near_cap_top": [
+          -1.59,
+          -0.836
+        ],
+        "left_distal_tip": [
+          -1.814,
+          1.833
+        ],
+        "long_proximal_tip": [
+          0.852,
+          1.253
+        ],
+        "far_cap_top": [
+          -2.68,
+          -1.219
+        ],
+        "far_cap_bottom": [
+          -1.483,
+          -1.996
+        ],
+        "shaft_near_upper": [
+          -1.728,
+          1.945
+        ],
+        "shaft_near_lower": [
+          -1.728,
+          2.852
+        ],
+        "shaft_mid_upper": [
+          -1.995,
+          0.544
+        ],
+        "shaft_mid_lower": [
+          -1.995,
+          0.687
+        ],
+        "shaft_far_upper": [
+          -2.262,
+          -0.621
+        ],
+        "shaft_far_lower": [
+          -2.262,
+          -0.48
+        ]
+      }
+    },
+    {
+      "frame": 8109,
+      "screen_targets": {
+        "large_circle": [
+          445.5,
+          295.0
+        ],
+        "small_circle": [
+          434.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          405.25,
+          283.5
+        ],
+        "left_distal_tip": [
+          426.25,
+          314.0
+        ],
+        "long_proximal_tip": [
+          457.5,
+          321.5
+        ],
+        "far_cap_top": [
+          530.75,
+          272.5
+        ],
+        "far_cap_bottom": [
+          535.5,
+          298.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.5
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.5
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          294.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          286.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          296.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.5,
+      "small_circle_white_ring_fit_radius": 2.75,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          443.761,
+          291.607
+        ],
+        "small_circle": [
+          432.895,
+          302.473
+        ],
+        "left_near_cap_top": [
+          404.002,
+          280.248
+        ],
+        "left_distal_tip": [
+          424.746,
+          310.375
+        ],
+        "long_proximal_tip": [
+          455.614,
+          317.783
+        ],
+        "far_cap_top": [
+          527.969,
+          269.382
+        ],
+        "far_cap_bottom": [
+          532.661,
+          295.065
+        ],
+        "shaft_near_upper": [
+          463.022,
+          300.003
+        ],
+        "shaft_near_lower": [
+          463.022,
+          308.893
+        ],
+        "shaft_mid_upper": [
+          487.717,
+          291.113
+        ],
+        "shaft_mid_lower": [
+          487.717,
+          301.238
+        ],
+        "shaft_far_upper": [
+          512.411,
+          283.211
+        ],
+        "shaft_far_lower": [
+          512.411,
+          293.336
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -0.239,
+          1.607
+        ],
+        "small_circle": [
+          -0.605,
+          0.973
+        ],
+        "left_near_cap_top": [
+          -1.748,
+          -0.752
+        ],
+        "left_distal_tip": [
+          -2.004,
+          1.375
+        ],
+        "long_proximal_tip": [
+          0.614,
+          0.783
+        ],
+        "far_cap_top": [
+          -3.031,
+          -1.118
+        ],
+        "far_cap_bottom": [
+          -2.089,
+          -1.935
+        ],
+        "shaft_near_upper": [
+          -1.978,
+          1.503
+        ],
+        "shaft_near_lower": [
+          -1.978,
+          2.643
+        ],
+        "shaft_mid_upper": [
+          -2.283,
+          0.363
+        ],
+        "shaft_mid_lower": [
+          -2.283,
+          0.738
+        ],
+        "shaft_far_upper": [
+          -2.589,
+          -0.789
+        ],
+        "shaft_far_lower": [
+          -2.589,
+          -0.664
+        ]
+      }
+    },
+    {
+      "frame": 8110,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          294.5
+        ],
+        "small_circle": [
+          433.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          405.75,
+          284.0
+        ],
+        "left_distal_tip": [
+          426.5,
+          313.0
+        ],
+        "long_proximal_tip": [
+          457.25,
+          321.0
+        ],
+        "far_cap_top": [
+          532.25,
+          273.0
+        ],
+        "far_cap_bottom": [
+          536.0,
+          299.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.0
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          294.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          287.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          297.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          444.041,
+          290.7
+        ],
+        "small_circle": [
+          431.713,
+          302.042
+        ],
+        "left_near_cap_top": [
+          404.343,
+          280.344
+        ],
+        "left_distal_tip": [
+          424.809,
+          308.946
+        ],
+        "long_proximal_tip": [
+          455.137,
+          316.837
+        ],
+        "far_cap_top": [
+          529.109,
+          269.495
+        ],
+        "far_cap_bottom": [
+          532.807,
+          295.631
+        ],
+        "shaft_near_upper": [
+          462.781,
+          299.33
+        ],
+        "shaft_near_lower": [
+          462.781,
+          307.96
+        ],
+        "shaft_mid_upper": [
+          487.438,
+          290.7
+        ],
+        "shaft_mid_lower": [
+          487.438,
+          300.563
+        ],
+        "shaft_far_upper": [
+          512.095,
+          283.796
+        ],
+        "shaft_far_lower": [
+          512.095,
+          293.905
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          0.041,
+          0.7
+        ],
+        "small_circle": [
+          -1.787,
+          0.542
+        ],
+        "left_near_cap_top": [
+          -1.407,
+          -0.656
+        ],
+        "left_distal_tip": [
+          -1.941,
+          -0.054
+        ],
+        "long_proximal_tip": [
+          0.137,
+          -0.163
+        ],
+        "far_cap_top": [
+          -1.891,
+          -1.005
+        ],
+        "far_cap_bottom": [
+          -1.943,
+          -1.369
+        ],
+        "shaft_near_upper": [
+          -2.219,
+          0.83
+        ],
+        "shaft_near_lower": [
+          -2.219,
+          1.71
+        ],
+        "shaft_mid_upper": [
+          -2.562,
+          -0.05
+        ],
+        "shaft_mid_lower": [
+          -2.562,
+          0.063
+        ],
+        "shaft_far_upper": [
+          -2.905,
+          -0.204
+        ],
+        "shaft_far_lower": [
+          -2.905,
+          -0.095
+        ]
+      }
+    },
+    {
+      "frame": 8111,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          294.5
+        ],
+        "small_circle": [
+          433.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          405.5,
+          284.0
+        ],
+        "left_distal_tip": [
+          426.75,
+          313.0
+        ],
+        "long_proximal_tip": [
+          457.0,
+          321.0
+        ],
+        "far_cap_top": [
+          532.5,
+          273.5
+        ],
+        "far_cap_bottom": [
+          536.0,
+          300.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          310.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          295.0
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          287.75
+        ],
+        "shaft_far_lower": [
+          515.0,
+          298.0
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {
+        "x465": [
+          313.25
+        ]
+      },
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          443.841,
+          290.311
+        ],
+        "small_circle": [
+          431.53,
+          301.637
+        ],
+        "left_near_cap_top": [
+          403.953,
+          279.969
+        ],
+        "left_distal_tip": [
+          424.882,
+          308.531
+        ],
+        "long_proximal_tip": [
+          454.674,
+          316.41
+        ],
+        "far_cap_top": [
+          529.033,
+          269.628
+        ],
+        "far_cap_bottom": [
+          532.48,
+          295.727
+        ],
+        "shaft_near_upper": [
+          462.553,
+          298.928
+        ],
+        "shaft_near_lower": [
+          462.553,
+          306.315
+        ],
+        "shaft_mid_upper": [
+          487.175,
+          290.803
+        ],
+        "shaft_mid_lower": [
+          487.175,
+          300.406
+        ],
+        "shaft_far_upper": [
+          511.798,
+          283.663
+        ],
+        "shaft_far_lower": [
+          511.798,
+          293.758
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -0.159,
+          0.311
+        ],
+        "small_circle": [
+          -1.97,
+          0.137
+        ],
+        "left_near_cap_top": [
+          -1.797,
+          -1.031
+        ],
+        "left_distal_tip": [
+          -1.868,
+          -0.469
+        ],
+        "long_proximal_tip": [
+          -0.326,
+          -0.59
+        ],
+        "far_cap_top": [
+          -1.967,
+          -0.872
+        ],
+        "far_cap_bottom": [
+          -2.27,
+          -1.273
+        ],
+        "shaft_near_upper": [
+          -2.447,
+          0.428
+        ],
+        "shaft_near_lower": [
+          -2.447,
+          0.065
+        ],
+        "shaft_mid_upper": [
+          -2.825,
+          0.053
+        ],
+        "shaft_mid_lower": [
+          -2.825,
+          -0.094
+        ],
+        "shaft_far_upper": [
+          -3.202,
+          -0.337
+        ],
+        "shaft_far_lower": [
+          -3.202,
+          -0.242
+        ]
+      }
+    },
+    {
+      "frame": 8112,
+      "screen_targets": {
+        "large_circle": [
+          444.5,
+          295.0
+        ],
+        "small_circle": [
+          434.5,
+          306.5
+        ],
+        "left_near_cap_top": [
+          406.0,
+          285.0
+        ],
+        "left_distal_tip": [
+          426.5,
+          314.5
+        ],
+        "long_proximal_tip": [
+          457.25,
+          321.5
+        ],
+        "far_cap_top": [
+          532.5,
+          273.5
+        ],
+        "far_cap_bottom": [
+          536.5,
+          299.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          295.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          288.0
+        ],
+        "shaft_far_lower": [
+          515.0,
+          298.25
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.0,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.182,
+          290.447
+        ],
+        "small_circle": [
+          432.346,
+          301.758
+        ],
+        "left_near_cap_top": [
+          404.313,
+          280.611
+        ],
+        "left_distal_tip": [
+          424.477,
+          309.627
+        ],
+        "long_proximal_tip": [
+          454.723,
+          316.512
+        ],
+        "far_cap_top": [
+          528.739,
+          269.299
+        ],
+        "far_cap_bottom": [
+          532.673,
+          294.873
+        ],
+        "shaft_near_upper": [
+          462.346,
+          299.053
+        ],
+        "shaft_near_lower": [
+          462.346,
+          307.905
+        ],
+        "shaft_mid_upper": [
+          486.936,
+          290.938
+        ],
+        "shaft_mid_lower": [
+          486.936,
+          300.037
+        ],
+        "shaft_far_upper": [
+          511.526,
+          283.561
+        ],
+        "shaft_far_lower": [
+          511.526,
+          293.643
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.818,
+          0.447
+        ],
+        "small_circle": [
+          -1.154,
+          0.258
+        ],
+        "left_near_cap_top": [
+          -1.437,
+          -0.389
+        ],
+        "left_distal_tip": [
+          -2.273,
+          0.627
+        ],
+        "long_proximal_tip": [
+          -0.277,
+          -0.488
+        ],
+        "far_cap_top": [
+          -2.261,
+          -1.201
+        ],
+        "far_cap_bottom": [
+          -2.077,
+          -2.127
+        ],
+        "shaft_near_upper": [
+          -2.654,
+          0.553
+        ],
+        "shaft_near_lower": [
+          -2.654,
+          1.655
+        ],
+        "shaft_mid_upper": [
+          -3.064,
+          0.188
+        ],
+        "shaft_mid_lower": [
+          -3.064,
+          -0.463
+        ],
+        "shaft_far_upper": [
+          -3.474,
+          -0.439
+        ],
+        "shaft_far_lower": [
+          -3.474,
+          -0.357
+        ]
+      }
+    },
+    {
+      "frame": 8113,
+      "screen_targets": {
+        "large_circle": [
+          444.5,
+          295.0
+        ],
+        "small_circle": [
+          434.5,
+          307.0
+        ],
+        "left_near_cap_top": [
+          405.75,
+          285.0
+        ],
+        "left_distal_tip": [
+          426.5,
+          314.5
+        ],
+        "long_proximal_tip": [
+          456.75,
+          322.0
+        ],
+        "far_cap_top": [
+          532.5,
+          274.0
+        ],
+        "far_cap_bottom": [
+          536.0,
+          299.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.75
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          296.0
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          304.75
+        ],
+        "shaft_far_upper": [
+          515.0,
+          288.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          298.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.0,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.022,
+          290.133
+        ],
+        "small_circle": [
+          432.198,
+          301.923
+        ],
+        "left_near_cap_top": [
+          403.952,
+          280.309
+        ],
+        "left_distal_tip": [
+          424.338,
+          309.291
+        ],
+        "long_proximal_tip": [
+          454.058,
+          316.66
+        ],
+        "far_cap_top": [
+          528.48,
+          269.501
+        ],
+        "far_cap_bottom": [
+          531.918,
+          294.554
+        ],
+        "shaft_near_upper": [
+          462.163,
+          298.73
+        ],
+        "shaft_near_lower": [
+          462.163,
+          307.572
+        ],
+        "shaft_mid_upper": [
+          486.725,
+          291.116
+        ],
+        "shaft_mid_lower": [
+          486.725,
+          299.712
+        ],
+        "shaft_far_upper": [
+          511.287,
+          283.747
+        ],
+        "shaft_far_lower": [
+          511.287,
+          293.818
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.978,
+          0.133
+        ],
+        "small_circle": [
+          -1.302,
+          0.423
+        ],
+        "left_near_cap_top": [
+          -1.798,
+          -0.691
+        ],
+        "left_distal_tip": [
+          -2.412,
+          0.291
+        ],
+        "long_proximal_tip": [
+          -0.942,
+          -0.34
+        ],
+        "far_cap_top": [
+          -2.52,
+          -0.999
+        ],
+        "far_cap_bottom": [
+          -2.832,
+          -2.446
+        ],
+        "shaft_near_upper": [
+          -2.837,
+          0.23
+        ],
+        "shaft_near_lower": [
+          -2.837,
+          1.322
+        ],
+        "shaft_mid_upper": [
+          -3.275,
+          0.366
+        ],
+        "shaft_mid_lower": [
+          -3.275,
+          -0.788
+        ],
+        "shaft_far_upper": [
+          -3.713,
+          -0.253
+        ],
+        "shaft_far_lower": [
+          -3.713,
+          -0.182
+        ]
+      }
+    },
+    {
+      "frame": 8114,
+      "screen_targets": {
+        "large_circle": [
+          445.0,
+          293.5
+        ],
+        "small_circle": [
+          434.0,
+          305.5
+        ],
+        "left_near_cap_top": [
+          406.25,
+          286.0
+        ],
+        "left_distal_tip": [
+          427.0,
+          312.0
+        ],
+        "long_proximal_tip": [
+          456.5,
+          321.0
+        ],
+        "far_cap_top": [
+          533.5,
+          274.5
+        ],
+        "far_cap_bottom": [
+          537.25,
+          301.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.0
+        ],
+        "shaft_near_lower": [
+          465.0,
+          311.5
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          295.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          305.25
+        ],
+        "shaft_far_upper": [
+          515.0,
+          288.75
+        ],
+        "shaft_far_lower": [
+          515.0,
+          299.25
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 7.0,
+      "small_circle_white_ring_fit_radius": 2.5,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.381,
+          288.401
+        ],
+        "small_circle": [
+          431.584,
+          300.179
+        ],
+        "left_near_cap_top": [
+          404.346,
+          281.039
+        ],
+        "left_distal_tip": [
+          424.713,
+          306.559
+        ],
+        "long_proximal_tip": [
+          453.668,
+          315.393
+        ],
+        "far_cap_top": [
+          529.246,
+          269.751
+        ],
+        "far_cap_bottom": [
+          532.927,
+          295.762
+        ],
+        "shaft_near_upper": [
+          462.011,
+          297.725
+        ],
+        "shaft_near_lower": [
+          462.011,
+          306.068
+        ],
+        "shaft_mid_upper": [
+          486.55,
+          290.364
+        ],
+        "shaft_mid_lower": [
+          486.55,
+          299.934
+        ],
+        "shaft_far_upper": [
+          511.088,
+          283.738
+        ],
+        "shaft_far_lower": [
+          511.088,
+          294.044
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.619,
+          -1.599
+        ],
+        "small_circle": [
+          -1.916,
+          -1.321
+        ],
+        "left_near_cap_top": [
+          -1.404,
+          0.039
+        ],
+        "left_distal_tip": [
+          -2.037,
+          -2.441
+        ],
+        "long_proximal_tip": [
+          -1.332,
+          -1.607
+        ],
+        "far_cap_top": [
+          -1.754,
+          -0.749
+        ],
+        "far_cap_bottom": [
+          -1.823,
+          -1.238
+        ],
+        "shaft_near_upper": [
+          -2.989,
+          -0.775
+        ],
+        "shaft_near_lower": [
+          -2.989,
+          -0.182
+        ],
+        "shaft_mid_upper": [
+          -3.45,
+          -0.386
+        ],
+        "shaft_mid_lower": [
+          -3.45,
+          -0.566
+        ],
+        "shaft_far_upper": [
+          -3.912,
+          -0.262
+        ],
+        "shaft_far_lower": [
+          -3.912,
+          0.044
+        ]
+      }
+    },
+    {
+      "frame": 8115,
+      "screen_targets": {
+        "large_circle": [
+          445.0,
+          294.0
+        ],
+        "small_circle": [
+          434.0,
+          305.5
+        ],
+        "left_near_cap_top": [
+          405.75,
+          286.5
+        ],
+        "left_distal_tip": [
+          426.5,
+          312.5
+        ],
+        "long_proximal_tip": [
+          456.5,
+          321.5
+        ],
+        "far_cap_top": [
+          533.5,
+          275.0
+        ],
+        "far_cap_bottom": [
+          536.75,
+          301.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          303.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          311.75
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          296.0
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          305.5
+        ],
+        "shaft_far_upper": [
+          515.0,
+          289.0
+        ],
+        "shaft_far_lower": [
+          515.0,
+          299.75
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.5,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.279,
+          288.694
+        ],
+        "small_circle": [
+          431.49,
+          299.974
+        ],
+        "left_near_cap_top": [
+          403.782,
+          281.338
+        ],
+        "left_distal_tip": [
+          424.134,
+          306.839
+        ],
+        "long_proximal_tip": [
+          453.559,
+          315.667
+        ],
+        "far_cap_top": [
+          529.082,
+          270.059
+        ],
+        "far_cap_bottom": [
+          532.27,
+          296.05
+        ],
+        "shaft_near_upper": [
+          461.896,
+          297.767
+        ],
+        "shaft_near_lower": [
+          461.896,
+          306.104
+        ],
+        "shaft_mid_upper": [
+          486.416,
+          290.656
+        ],
+        "shaft_mid_lower": [
+          486.416,
+          299.974
+        ],
+        "shaft_far_upper": [
+          510.937,
+          283.79
+        ],
+        "shaft_far_lower": [
+          510.937,
+          294.334
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.721,
+          -1.306
+        ],
+        "small_circle": [
+          -2.01,
+          -1.526
+        ],
+        "left_near_cap_top": [
+          -1.968,
+          0.338
+        ],
+        "left_distal_tip": [
+          -2.616,
+          -2.161
+        ],
+        "long_proximal_tip": [
+          -1.441,
+          -1.333
+        ],
+        "far_cap_top": [
+          -1.918,
+          -0.441
+        ],
+        "far_cap_bottom": [
+          -2.48,
+          -0.95
+        ],
+        "shaft_near_upper": [
+          -3.104,
+          -0.733
+        ],
+        "shaft_near_lower": [
+          -3.104,
+          -0.146
+        ],
+        "shaft_mid_upper": [
+          -3.584,
+          -0.094
+        ],
+        "shaft_mid_lower": [
+          -3.584,
+          -0.526
+        ],
+        "shaft_far_upper": [
+          -4.063,
+          -0.21
+        ],
+        "shaft_far_lower": [
+          -4.063,
+          0.334
+        ]
+      }
+    },
+    {
+      "frame": 8116,
+      "screen_targets": {
+        "large_circle": [
+          446.0,
+          294.5
+        ],
+        "small_circle": [
+          433.5,
+          306.0
+        ],
+        "left_near_cap_top": [
+          404.75,
+          286.5
+        ],
+        "left_distal_tip": [
+          427.25,
+          312.5
+        ],
+        "long_proximal_tip": [
+          456.5,
+          321.5
+        ],
+        "far_cap_top": [
+          533.5,
+          275.5
+        ],
+        "far_cap_bottom": [
+          537.0,
+          303.0
+        ],
+        "shaft_near_upper": [
+          465.0,
+          304.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.5
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          296.0
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          306.0
+        ],
+        "shaft_far_upper": [
+          515.0,
+          289.5
+        ],
+        "shaft_far_lower": [
+          515.0,
+          300.0
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.75,
+      "small_circle_white_ring_fit_radius": 2.25,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          443.196,
+          289.059
+        ],
+        "small_circle": [
+          430.941,
+          300.333
+        ],
+        "left_near_cap_top": [
+          402.755,
+          281.216
+        ],
+        "left_distal_tip": [
+          424.814,
+          306.706
+        ],
+        "long_proximal_tip": [
+          453.489,
+          315.529
+        ],
+        "far_cap_top": [
+          528.978,
+          270.432
+        ],
+        "far_cap_bottom": [
+          532.409,
+          297.392
+        ],
+        "shaft_near_upper": [
+          461.823,
+          298.618
+        ],
+        "shaft_near_lower": [
+          461.823,
+          306.706
+        ],
+        "shaft_mid_upper": [
+          486.332,
+          290.53
+        ],
+        "shaft_mid_lower": [
+          486.332,
+          300.333
+        ],
+        "shaft_far_upper": [
+          510.841,
+          284.157
+        ],
+        "shaft_far_lower": [
+          510.841,
+          294.451
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -0.804,
+          -0.941
+        ],
+        "small_circle": [
+          -2.559,
+          -1.167
+        ],
+        "left_near_cap_top": [
+          -2.995,
+          0.216
+        ],
+        "left_distal_tip": [
+          -1.936,
+          -2.294
+        ],
+        "long_proximal_tip": [
+          -1.511,
+          -1.471
+        ],
+        "far_cap_top": [
+          -2.022,
+          -0.068
+        ],
+        "far_cap_bottom": [
+          -2.341,
+          0.392
+        ],
+        "shaft_near_upper": [
+          -3.177,
+          0.118
+        ],
+        "shaft_near_lower": [
+          -3.177,
+          0.456
+        ],
+        "shaft_mid_upper": [
+          -3.668,
+          -0.22
+        ],
+        "shaft_mid_lower": [
+          -3.668,
+          -0.167
+        ],
+        "shaft_far_upper": [
+          -4.159,
+          0.157
+        ],
+        "shaft_far_lower": [
+          -4.159,
+          0.451
+        ]
+      }
+    },
+    {
+      "frame": 8117,
+      "screen_targets": {
+        "large_circle": [
+          445.5,
+          294.5
+        ],
+        "small_circle": [
+          434.0,
+          306.0
+        ],
+        "left_near_cap_top": [
+          404.75,
+          286.5
+        ],
+        "left_distal_tip": [
+          427.25,
+          314.0
+        ],
+        "long_proximal_tip": [
+          456.75,
+          322.0
+        ],
+        "far_cap_top": [
+          534.25,
+          275.5
+        ],
+        "far_cap_bottom": [
+          537.25,
+          303.5
+        ],
+        "shaft_near_upper": [
+          465.0,
+          304.25
+        ],
+        "shaft_near_lower": [
+          465.0,
+          312.5
+        ],
+        "shaft_mid_upper": [
+          490.0,
+          296.5
+        ],
+        "shaft_mid_lower": [
+          490.0,
+          306.25
+        ],
+        "shaft_far_upper": [
+          515.0,
+          289.75
+        ],
+        "shaft_far_lower": [
+          515.0,
+          300.25
+        ]
+      },
+      "large_circle_white_ring_fit_radius": 6.5,
+      "small_circle_white_ring_fit_radius": 2.0,
+      "shaft_extra_clusters_unassigned": {},
+      "world_targets_with_current_camera": {
+        "large_circle": [
+          442.683,
+          289.015
+        ],
+        "small_circle": [
+          431.41,
+          300.288
+        ],
+        "left_near_cap_top": [
+          402.739,
+          281.173
+        ],
+        "left_distal_tip": [
+          424.794,
+          308.129
+        ],
+        "long_proximal_tip": [
+          453.71,
+          315.971
+        ],
+        "far_cap_top": [
+          529.676,
+          270.391
+        ],
+        "far_cap_bottom": [
+          532.617,
+          297.837
+        ],
+        "shaft_near_upper": [
+          461.797,
+          298.572
+        ],
+        "shaft_near_lower": [
+          461.797,
+          306.659
+        ],
+        "shaft_mid_upper": [
+          486.302,
+          290.976
+        ],
+        "shaft_mid_lower": [
+          486.302,
+          300.533
+        ],
+        "shaft_far_upper": [
+          510.807,
+          284.359
+        ],
+        "shaft_far_lower": [
+          510.807,
+          294.651
+        ]
+      },
+      "world_residuals_from_8098_baseline": {
+        "large_circle": [
+          -1.317,
+          -0.985
+        ],
+        "small_circle": [
+          -2.09,
+          -1.212
+        ],
+        "left_near_cap_top": [
+          -3.011,
+          0.173
+        ],
+        "left_distal_tip": [
+          -1.956,
+          -0.871
+        ],
+        "long_proximal_tip": [
+          -1.29,
+          -1.029
+        ],
+        "far_cap_top": [
+          -1.324,
+          -0.109
+        ],
+        "far_cap_bottom": [
+          -2.133,
+          0.837
+        ],
+        "shaft_near_upper": [
+          -3.203,
+          0.072
+        ],
+        "shaft_near_lower": [
+          -3.203,
+          0.409
+        ],
+        "shaft_mid_upper": [
+          -3.698,
+          0.226
+        ],
+        "shaft_mid_lower": [
+          -3.698,
+          0.033
+        ],
+        "shaft_far_upper": [
+          -4.193,
+          0.359
+        ],
+        "shaft_far_lower": [
+          -4.193,
+          0.651
+        ]
+      }
+    }
+  ],
+  "active_production_files_changed": false
+}

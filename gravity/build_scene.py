@@ -21,7 +21,8 @@ import native_canvas
 sys.modules['ink']=native_canvas
 import tools2
 import weight
-from room_native import draw_room, draw_contact_foreground
+from room_native import draw_room
+from contact_native import draw_contact_foreground
 from character_native import draw_character, wide_layout
 from rise_fx import draw_rise_fx
 
@@ -47,7 +48,7 @@ weight.lettering=chalk_label
 
 
 def source_id(use_room_cache=False):
-    files=[ROOT/n for n in ('native_canvas.py','build_scene.py','room_native.py','character_native.py','head_native.py','rise_fx.py','render_config.json')]
+    files=[ROOT/n for n in ('native_canvas.py','build_scene.py','room_native.py','contact_native.py','character_native.py','head_native.py','rise_fx.py','render_config.json')]
     if use_room_cache:files.append(ROOT/'native_room_cache.py')
     files+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()

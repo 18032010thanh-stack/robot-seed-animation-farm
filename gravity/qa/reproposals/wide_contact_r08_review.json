@@ -1,0 +1,263 @@
+{
+  "status": "PROPOSED_NOT_RENDERED_PENDING_ACTUAL_SAME_FRAME_QA",
+  "scope": "Replacement draw_contact_foreground function only; original draw_room, active room_native.py, foot geometry, camera, coupled body, and bone table are unchanged.",
+  "reference_frames": [
+    8058,
+    8098,
+    8117
+  ],
+  "actual_native_baseline": {
+    "github_run": 49011259577,
+    "ordered_frames": "outputs/github-49011259577/ordered/frame_008058.png .. frame_008117.png",
+    "comparison": "outputs/compare-github-r07/FEET_DETAIL_TRIO.png"
+  },
+  "private_measurement_image": "private_reference/body_qa/contact_r08/FAR_CONTACT_SOURCE_NATIVE_GRID.png",
+  "coordinate_system": "960x540 design/world coordinates. Camera transform applied for source probes: 8058=(480,273,960),8098=(480,270,960),8117=(476.5,265,941). Support is fixed in world space.",
+  "observed": [
+    "Source far foot retains a dark descending left toe contour near world x472 through y349.5; this must remain exposed.",
+    "Source bank interrupts/hides the horizontal black sole across approximately x475..495 at world y349..351. The R07 render leaves a continuous long black sole and reads as a wedge/shoe.",
+    "Source lower scuffed bank around world y352 is darker than its top crest; source front bank values around x480 are RGB81/77/90 at frame8098.",
+    "The source also has a differently placed/thicker upper ankle contour and warm rim. Foreground-only work cannot repair that static appearance discrepancy."
+  ],
+  "rgb_probe_method": "5x5 original-resolution pixel channel medians, same source timestamp and current camera inverse; values are observations, not claimed render targets achieved.",
+  "frame8098_rgb_probes": [
+    {
+      "world_xy": [
+        472,
+        349.5
+      ],
+      "source": [
+        16,
+        13,
+        25
+      ],
+      "r07_native": [
+        10,
+        9,
+        24
+      ]
+    },
+    {
+      "world_xy": [
+        480,
+        349.5
+      ],
+      "source": [
+        86,
+        82,
+        104
+      ],
+      "r07_native": [
+        10,
+        9,
+        24
+      ]
+    },
+    {
+      "world_xy": [
+        490,
+        349
+      ],
+      "source": [
+        110,
+        106,
+        125
+      ],
+      "r07_native": [
+        94,
+        87,
+        104
+      ]
+    },
+    {
+      "world_xy": [
+        500,
+        348.5
+      ],
+      "source": [
+        101,
+        99,
+        111
+      ],
+      "r07_native": [
+        132,
+        131,
+        146
+      ]
+    },
+    {
+      "world_xy": [
+        480,
+        352
+      ],
+      "source": [
+        81,
+        77,
+        90
+      ],
+      "r07_native": [
+        102,
+        101,
+        116
+      ]
+    }
+  ],
+  "implementation": {
+    "preserved": "Established wide basin lip, near-foot patch, and left scuff are copied exactly from R07 function.",
+    "replacement": "Old far-foot patch x484..499 replaced by four native radial-alpha bank meshes bounded by one irregular cubic clip, with two low-contrast short scuffs. No image texture, source pixels, new raster asset, or AI image is used.",
+    "support_bounds_before_clip": [
+      473.3,
+      347.5,
+      497.6,
+      354.2
+    ],
+    "coverage_intent": "Strong occlusion around x478..492,y349..351; fade toward x474 and497; no new bank at x472 or x500 and none above y347.5. Darker lower lobe blends into existing bank.",
+    "inference": "The hidden source sole cannot be measured anatomically. This proposal interprets the observed scuffed strip as foreground bank occlusion; it deliberately does not infer/rebuild an unseen foot.",
+    "risk": "Soft lobe gradients are an authored approximation of the source edge. Actual compositing, crest continuity, color, local scuffs and temporal camera behaviour require actual native-render comparison."
+  },
+  "analytic_alpha_probes": [
+    {
+      "world_xy": [
+        472,
+        349.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.0,
+      "per_lobe_alpha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        474,
+        349.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.1354,
+      "per_lobe_alpha": [
+        0.1354,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        476,
+        349.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.8618,
+      "per_lobe_alpha": [
+        0.8618,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        480,
+        349.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.9897,
+      "per_lobe_alpha": [
+        0.9734,
+        0.6144,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        490,
+        349
+      ],
+      "combined_alpha_before_irregular_clip": 0.9794,
+      "per_lobe_alpha": [
+        0.0,
+        0.8825,
+        0.8244,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        496,
+        348.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.0861,
+      "per_lobe_alpha": [
+        0.0,
+        0.0,
+        0.0861,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        500,
+        348.5
+      ],
+      "combined_alpha_before_irregular_clip": 0.0,
+      "per_lobe_alpha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        480,
+        352
+      ],
+      "combined_alpha_before_irregular_clip": 0.9875,
+      "per_lobe_alpha": [
+        0.937,
+        0.1455,
+        0.0,
+        0.767
+      ]
+    },
+    {
+      "world_xy": [
+        490,
+        354
+      ],
+      "combined_alpha_before_irregular_clip": 0.0,
+      "per_lobe_alpha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "world_xy": [
+        484,
+        346.99
+      ],
+      "combined_alpha_before_irregular_clip": 0.0,
+      "per_lobe_alpha": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "validation": {
+    "syntax": "Python compile succeeded",
+    "new_bank_only_alpha_limit": "Computed before clip. Clip can only reduce it; this is not rendered RGB or visual PASS. Existing near/basin patches are unchanged.",
+    "no_render_performed": true,
+    "active_room_unchanged": true
+  },
+  "source_hashes": {
+    "active_room_sha256": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+    "background_prefix_sha256": "afaeeabdc6026bb6adcf8ae3c9b6985c4f6e7b37910b54503366e7795f30027f",
+    "background_prefix_bytes": 24900,
+    "candidate_sha256": "cf57f6251653ac37f76a20ea6b881e7d7daf6b8147d02f3c5af87da89861c1bb"
+  },
+  "next_gate": "Parent integrates only this function then inspects actual source-matched 8058/8098/8117, especially retained x472 toe edge, no ankle cover above347.5, broken central sole, dark lower bank and no bright patch/cuff obstruction. No visual or scene final approval asserted."
+}

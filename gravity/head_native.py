@@ -319,7 +319,7 @@ def _flatten(q,tolerance=.10):
     return samples,closed
 
 
-def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
+def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1,reveal_windows=None,tones=None):
     """Rough, hollow-capable chalk strokes made of native triangle ribbons.
 
     Every pore is omitted geometry, not a dark overlay or image texture, so
@@ -328,6 +328,9 @@ def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
     progress reveals an arc-length prefix of the unchanged full stroke. Its
     normals, jitter and pore samples are seeded from the entire original path,
     so already exposed chalk does not resample or flicker as the prefix grows.
+    Optional normalized reveal_windows expose several intervals of that same
+    full stroke. They are used for the observed dust-to-bone assembly, not for
+    a different final shape. Default calls retain the previous geometry.
     """
     if not math.isfinite(progress) or not 0<=progress<=1:
         raise ValueError('Chalk progress must be between0 and1')
@@ -335,7 +338,17 @@ def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
     points,closed=_flatten(q)
     if len(points)<2:return
     lengths=[math.dist(a,b) for a,b in zip(points,points[1:])]
-    limit=sum(lengths)*progress;travelled=0.0;segment_fraction=1.0
+    total=sum(lengths);limit=total*progress;travelled=0.0;segment_fraction=1.0
+    windows=None
+    if reveal_windows is not None:
+        windows=[]
+        for lo,hi in sorted(reveal_windows):
+            if not 0<=lo<=hi<=1:raise ValueError('Invalid chalk reveal interval')
+            if hi==lo:continue
+            lo*=total;hi*=total
+            if windows and lo<=windows[-1][1]:windows[-1]=(windows[-1][0],max(hi,windows[-1][1]))
+            else:windows.append((lo,hi))
+    fractions=[(0,1)]
     rng=random.Random(seed);batches=[[],[],[],[]]
     # A normal for every sample makes adjoining ribbons continuous; lateral
     # jitter and variable width create the irregular source chalk edges.
@@ -350,6 +363,12 @@ def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
         return centres[i][0]+normals[i][0]*radii[i]*t,centres[i][1]+normals[i][1]*radii[i]*t
     def strip(i,lo,hi,batch):
         a,b,c,d=pt(i,lo),pt(i,hi),pt(i+1,hi),pt(i+1,lo)
+        if windows is not None:
+            for begin,end in fractions:
+                aa=tuple(v+begin*(w-v) for v,w in zip(a,d));bb=tuple(v+begin*(w-v) for v,w in zip(b,c))
+                cc=tuple(v+end*(w-v) for v,w in zip(b,c));dd=tuple(v+end*(w-v) for v,w in zip(a,d))
+                batches[batch].extend([(aa,bb,cc),(aa,cc,dd)])
+            return
         if segment_fraction<1:
             c=tuple(v+segment_fraction*(w-v) for v,w in zip(b,c))
             d=tuple(v+segment_fraction*(w-v) for v,w in zip(a,d))
@@ -359,6 +378,10 @@ def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
             remaining=limit-travelled
             if remaining<=0:break
             segment_fraction=min(1,remaining/lengths[i]) if lengths[i]>0 else 1
+        if windows is not None:
+            length=max(.00001,lengths[i]);end=min(travelled+length,limit)
+            fractions=[((max(lo,travelled)-travelled)/length,(min(hi,end)-travelled)/length)
+                       for lo,hi in windows if min(hi,end)>max(lo,travelled)]
         roll=rng.random();batch=0 if roll<.53 else 1 if roll<.94 else 2
         if rng.random()<.23:
             hole=rng.uniform(-.50,.50);half=rng.uniform(.12,.30)
@@ -368,9 +391,11 @@ def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
         # Small chalk fragments beside the contour are native triangles.
         if i%3==0 and rng.random()<.55:
             x,y=pt(i,rng.choice((-1,1))*rng.uniform(1.0,1.40));r=rng.uniform(.10,.24)
-            batches[3].append(((x-r,y-r*.5),(x+r*.8,y-r),(x+r*.4,y+r)))
+            if windows is None or any(lo<=0<=hi for lo,hi in fractions):
+                batches[3].append(((x-r,y-r*.5),(x+r*.8,y-r),(x+r*.4,y+r)))
         travelled+=lengths[i]
-    colors=('d0d5e9','edf0f5','aab4ce','cad2e5')
+    colors=tones or ('d0d5e9','edf0f5','aab4ce','cad2e5')
+    if len(colors)!=4:raise ValueError('Chalk needs four tone batches')
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
     for triangles,color in zip(batches,colors):
@@ -403,8 +428,8 @@ def _label_progress(char,source_frame):
     f=int(source_frame)
     if f!=source_frame:raise ValueError('Label source_frame must be an integer')
     if char=='x':return 0 if f<8090 else .25 if f==8090 else .55 if f==8091 else 1
-    if char=='5':return 0 if f<8093 else .18 if f==8093 else .55 if f==8094 else 1
-    if char=='0':return max(0,min(1,(f-8094)/4))
+    if char=='5':return 0 if f<8093 else .18 if f==8093 else .68 if f==8094 else 1
+    if char=='0':return 0 if f<8095 else .28 if f==8095 else .62 if f==8096 else .96 if f==8097 else 1
     raise ValueError('Only the observed x50 label has source-frame timing')
 
 

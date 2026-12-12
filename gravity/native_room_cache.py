@@ -142,6 +142,13 @@ def _compatible_existing_cache(provenance):
     """Only the documented original cache can cross the consumer change."""
     _,_,manifest=_paths(TRANSITION_ORIGIN)
     if not manifest.is_file():return None
+    # A genuinely changed producer is a cache miss. Do not attempt the old
+    # consumer-only transition (and abort) when an updated scene needs its
+    # own newly rendered cache. No pixels from this stale entry are reused.
+    origin=json.loads(manifest.read_text())
+    expected=json.loads(_json(origin['provenance']))
+    expected['files']['native_room_cache.py']=provenance['files']['native_room_cache.py']
+    if expected!=provenance:return None
     data=_verify({'cache_identity':TRANSITION_ORIGIN})
     expected=json.loads(_json(data['provenance']))
     expected['files']['native_room_cache.py']=provenance['files']['native_room_cache.py']

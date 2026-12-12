@@ -1,0 +1,93 @@
+{
+  "schema": "gravity-fx-review/1",
+  "scope_frames": [
+    8058,
+    8117
+  ],
+  "source_base_commit": "2662ee0d9bd0b9cea080baf13c5bc37964092c58",
+  "actual_riskframe": 8087,
+  "revisions": [
+    {
+      "objects": 90,
+      "triangles": 6576,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8087,
+      "source_time_seconds": 269.56666666666666,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 91,
+      "font_objects": 0,
+      "image_backed_inputs": 1,
+      "native_cached_background": true,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "native_cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "native_cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "build_seconds": 0.7954737850013771,
+      "source_sha256": "abcf28a111bbac7520ff2334a55539d577d8fcff0d1f9e5562525775d965aa78",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 4.2258206660008,
+      "png_sha256": "f57fc22ab8c59c3e90722f4f9577008d1abea5684db62f856d0978863e1115c5",
+      "bytes": 2343330,
+      "variant": "R08a",
+      "comparison_library_file_id": "libfile_23ca1bbcfbfc8191868fe53966b0ea20",
+      "visual_result": "IMPROVED_STILL_NOT_FULL_SCENE_PASS"
+    },
+    {
+      "objects": 90,
+      "triangles": 7801,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8087,
+      "source_time_seconds": 269.56666666666666,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 91,
+      "font_objects": 0,
+      "image_backed_inputs": 1,
+      "native_cached_background": true,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "native_cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "native_cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "build_seconds": 0.7303928619985527,
+      "source_sha256": "95b49c5b4f99d33fef174087cda4d814a3b3c4df52fe0c2da200c8b8ec1bffaf",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 4.167139552999288,
+      "png_sha256": "b9614c0dfd52837ce161ced1d7ca2ae0211ca42b2ba372c442832901b897ac0a",
+      "bytes": 2343452,
+      "variant": "R08b",
+      "comparison_library_file_id": "libfile_8619a284d3c88191a7bc0c32d8af7e08",
+      "visual_result": "IMPROVED_STILL_NOT_FULL_SCENE_PASS"
+    }
+  ],
+  "observed_r07_failure": [
+    "Sparse faint dust",
+    "Single arc-prefix bone growth",
+    "Four static pressure ticks"
+  ],
+  "r08a_actual_review": [
+    "Denser/brighter cloud improves source resemblance",
+    "Parallel fragmented bone emergence visible",
+    "Upper cloud remains about30\u201345designpx too low"
+  ],
+  "r08b_actual_review": [
+    "Independent early arrival of label/arrow populations puts upper cloud in observed region",
+    "Body cloud remains broader until assembly; specks use irregular six-sided geometry",
+    "Far-end partial long bone better matches source than a long near-side prefix",
+    "Large C-shaped joint remains too short at8087; reveal timing adjusted after this render, not yet re-rendered"
+  ],
+  "structural_preservation": "Existing full chalk helper emits exactly identical default geometry on the four actual R07 bone/circle paths. Optional interval reveal and tone inputs added; source pictures never used as shader input. Native room producer/cache unchanged.",
+  "unverified_changes": [
+    "Descending pressure streak motion8100\u20138114",
+    "Coupled head/body impacts, separate bone deformation and revised circle reveal need actual riskframes and full clip"
+  ],
+  "reproduction": "R08a/b use the unchanged body at source_base_commit, current head_native.py and qa/repro_fx_r08a.py or repro_fx_r08b.py as rise_fx.py; native snapshot source hashes above identify exact outputs."
+}

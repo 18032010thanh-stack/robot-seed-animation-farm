@@ -24,10 +24,49 @@ def _world(frame,x,y):
     return cx+(x-480)/scale,cy+(y-270)/scale
 
 
+# Source8098–8117 screen-y residuals after removing the R07 smooth endpoint
+# trend. Channels: head, near shoulder, near fist, far arm, garment hem.
+# The fist responds separately; feet/legs must not receive a whole-body shake.
+_LATE_LOAD_KEYS=(
+    (8098,0,0,0,0,0),
+    (8099,5.25,4.5,-1.5,4.5,5),
+    (8100,5.5,5,-1,5,4.5),
+    (8101,4.25,3.5,-1,3,2.5),
+    (8102,3.25,2.5,-0.5,2.5,2.5),
+    (8103,3.5,3,-1,2.5,3),
+    (8104,4,3.5,-1.5,3,3),
+    (8105,3.75,3.5,-1.5,3,2.5),
+    (8106,1,1,-1,0.5,1),
+    (8107,0.5,0,-1,-0.5,0.5),
+    (8108,3.25,3,-2,2.5,2),
+    (8109,3,2.5,-2,2,2),
+    (8110,1.25,1,-1.5,0.5,1),
+    (8111,1,0.5,-1.5,0.5,0.5),
+    (8112,0.25,0.5,-1,0,0.5),
+    (8113,0,0,-1.5,-0.5,0.5),
+    (8114,-1,-1,-0.5,-1,-0.5),
+    (8115,-1,-1,-0.5,-1.5,-1),
+    (8116,-0.25,0,-1,-0.5,-0.5),
+    (8117,0,0,0,0,0),
+ )
+
+
+def late_load_offsets(frame):
+    """Observed load/settle beats, not a synthetic periodic shake.
+
+    The table is source2D motion, not hidden anatomical joint measurements.
+    Zero endpoints retain the reviewed R07 poses and source camera trajectory.
+    """
+    values=at(frame,*_LATE_LOAD_KEYS)
+    return dict(zip(('head_y','near_shoulder_y','near_fist_y','far_arm_y','hem_y'),values))
+
+
 def wide_layout(frame):
     """Measured screen landmarks converted to the shared chamber camera."""
     h=at(frame,(8058,526.5,181.5,57),(8074,534.75,198,56.88),(8087,537.5,211.25,56.88),
          (8098,539.5,217.5,57.5),(8117,543.5,221.75,58.12))
+    load=late_load_offsets(frame)
+    h=(h[0],h[1]+load['head_y'],h[2])
     camera=wide_camera(frame)
     h=(*_world(frame,*h[:2]),h[2]*camera[2]/960)
     return camera,{'Skull':h,'Hip':(449,313,1),
@@ -71,6 +110,7 @@ def draw_character(p,frame,controls):
     if not 8058<=frame<=8117:
         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
     hx,hy,r=controls['Skull'];dx=hx-539.5;dy=hy-217.5
+    load=late_load_offsets(frame)
     # Observed silhouette anchors: the loaded fist moves differently from the
     # descending shoulder. Hidden anatomical joint positions are not assumed.
     left=at(frame,(8058,459,228),(8074,459,238.5),(8087,461,250),
@@ -79,10 +119,17 @@ def draw_character(p,frame,controls):
             (8098,398,271),(8117,397,276.5))
     right=at(frame,(8058,531,245,596,291),(8074,533,255,594,302),
              (8087,535,267,592,308.5),(8098,538,273,590,313),(8117,541,279,595,319))
+    # Source load impacts couple the front/shoulders but change the near
+    # elbow bend around a separately responding fist. Both far-arm endpoints
+    # share their measured translation. Lower legs and feet below stay fixed.
+    left=(left[0],left[1]+load['near_shoulder_y'])
+    hand=(hand[0],hand[1]+load['near_fist_y'])
+    right=(right[0],right[1]+load['far_arm_y'],right[2],right[3]+load['far_arm_y'])
     left=_world(frame,*left);hand=_world(frame,*hand)
     right=(*_world(frame,*right[:2]),*_world(frame,*right[2:]))
     hip_screen=at(frame,(8058,449,321),(8074,450,328.5),(8087,450,330.5),
                   (8098,450,332),(8117,451,337.5))
+    hip_screen=(hip_screen[0],hip_screen[1]+load['hem_y'])
     hipdy=_world(frame,*hip_screen)[1]-332
     # The first frame has a visibly bent elbow and a broad loose shirt front.
     # Keep the already established late pose instead of straightening the
@@ -215,9 +262,10 @@ def draw_character(p,frame,controls):
           (481,228,478,231,475,233),'Z'])
     # Only the visible U contour is inked. The upper-right surface reaches
     # the shared shoulder point without an invented closing capsule edge.
-    line([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+    # Start the visible ink below the sleeve; preserve the covering fill.
+    line([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
           (491,305,497,309,505,306),(519,304,532,296,538,287)],INK,2.1,True,
-         early=[475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+         early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
           (490,277,498,281,506,277),(514,275,522,272,526,267)])
     # These are the two short source surface creases, not an invented muscle
     # test. The right crease passes under the descending head in the late pose.

@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "status": "NATIVE_GEOMETRY_BUILT_NOT_RENDERED_NOT_VISUALLY_APPROVED",
+  "schema_version": 4,
+  "status": "R04_ACTUAL_RISK_GATE_FAIL_R05_REPAIR_IN_PROGRESS",
   "scope": {
     "frames_inclusive": [
       8118,
@@ -26,7 +26,7 @@
       "exact-frame comparison"
     ],
     "dependencies": [
-      "gravity/native_canvas.py:Canvas",
+      "gravity/native_canvas.py:Canvas,_affine_point,_inverse (read-only existing helpers)",
       "gravity/head_native.py:draw_chalk_path",
       "gravity/room_native.py:_batch_lines,_material_wear"
     ],
@@ -100,14 +100,14 @@
     ],
     "chalk_circles": [
       [
-        376,
-        181,
-        15
+        375,
+        179,
+        15.5
       ],
       [
-        436,
-        151,
-        29
+        435,
+        150,
+        27
       ]
     ],
     "details": [
@@ -116,7 +116,8 @@
       "Layered violet-gray ankle/foot shadows, concave ankles, warm inner rim and irregular stitched hems are visible.",
       "Right forefoot is partly occluded by the near basin slope; left bare outline stays visible.",
       "Basin has a broad muted gray interior, separate dark loaded contact pockets and asymmetric slab cracks.",
-      "White bone diagrams are hollow rough strokes; circles move independently of the shaft contours."
+      "White bone diagrams are hollow rough strokes; circles move independently of the shaft contours.",
+      "Dense exact-frame review refines the first chalk centers/radii to(375,179,r15.5) and(435,150,r27), with about1–2px uncertainty; earlier sparse manual values were approximate."
     ]
   },
   "implemented_from_observation": [
@@ -128,11 +129,11 @@
     "Separate foreground lip covers only observed right-foot overlap."
   ],
   "inferred_or_provisional": {
-    "motion": "Piecewise linear interpolation between8118,8130,8143, with no overshoot or unrelated poses. Intermediate timing needs actual source/native motion comparison.",
+    "motion": "Seat-bottom silhouette timing is measured for all26 source frames. Three-key contours are interpolated against that measured progress; the arm bulge8120–8123 and diagram flips8137/8139 are explicit states. This improves the authored timing model but is not native motion approval.",
     "camera": "Floor scale/translation and foot bbox transforms are projected fits, not recovered original 3D camera parameters.",
-    "upper_crop": "Only the visible crop is authored; no new complete head/shoulder rig is introduced.",
-    "small_ring": "Small bright ground ring seen near(733,451) at8130 is included with bounded key interpolation. Its physical origin is unknown.",
-    "lighting": "A few observed RGB palette anchors guide native gradients and soft stroke rims; no reference pixel field or texture is used."
+    "upper_crop": "The pointed folded form is the front/chest surface below the separate round head. Its three source outlines and8138 tip are observed; unobserved 3D joints are not claimed.",
+    "small_ring": "Exact source shows a small mark8130, expanding ellipse8131–8134 with four flecks, then a fade through8140 and absence by8141. Physical cause remains unspecified; no extra incoming stream is invented.",
+    "lighting": "R02 uses one native feathered UV ribbon per warm highlight; a three-Gaussian floor light field fitted to sparse clear source anchors; and a y-gradient with analytic lateral basin falloff. No reference image/pixel array is loaded by the scene."
   },
   "verification_performed": {
     "python_compile": "PASS",
@@ -159,17 +160,1525 @@
       "opacity_groups": 0,
       "file_movie_sequence_image_inputs": 0
     },
-    "meaning": "These checks establish executable native geometry/topology only, not visual similarity."
+    "meaning": "These checks establish executable native geometry/topology only, not visual similarity.",
+    "r02_geometry_only": {
+      "blender": "4.3.2",
+      "python_compile": "PASS",
+      "frame": 8118,
+      "objects": 128,
+      "triangles": 22737,
+      "opacity_groups": 0,
+      "image_inputs": 0,
+      "render_called": false,
+      "meaning": "Native mesh/shader build only. No visual pass claimed."
+    },
+    "r03_geometry_only": {
+      "blender": "4.3.2",
+      "python_compile": "PASS",
+      "render_called": false,
+      "keys": [
+        {
+          "frame": 8118,
+          "objects": 156,
+          "triangles": 26278
+        },
+        {
+          "frame": 8122,
+          "objects": 154,
+          "triangles": 26337
+        },
+        {
+          "frame": 8130,
+          "objects": 157,
+          "triangles": 26494
+        },
+        {
+          "frame": 8137,
+          "objects": 161,
+          "triangles": 27274
+        },
+        {
+          "frame": 8139,
+          "objects": 161,
+          "triangles": 27324
+        },
+        {
+          "frame": 8143,
+          "objects": 156,
+          "triangles": 27470
+        }
+      ],
+      "opacity_groups": 0,
+      "image_inputs": 0,
+      "meaning": "Build checks exercise real source pose/event branches only. They do not establish visual quality or correct motion."
+    },
+    "r04_geometry_only": {
+      "blender": "4.3.2",
+      "python_compile": "PASS",
+      "render_called": false,
+      "keys": [
+        {
+          "frame": 8118,
+          "objects": 165,
+          "triangles": 25754
+        },
+        {
+          "frame": 8143,
+          "objects": 165,
+          "triangles": 26658
+        }
+      ],
+      "opacity_groups": 0,
+      "file_movie_sequence_image_inputs": 0,
+      "meaning": "The actual first/changed late source poses build successfully. No image, motion or similarity PASS follows from this check."
+    }
   },
   "required_next_step": {
-    "action": "Root integrates and renders actual source frame8118 first; compare to exact source at same timestamp.",
+    "action": "Finish actual risk-key comparisons from the frozenR04 source. Do not edit active scene code until root releases the freeze; targeted repair is required for the confirmed bank artifact before final graphic acceptance.",
     "priority_checks": [
-      "Foot and hem contours at full resolution, especially the right toe/lip overlap.",
-      "Relative sizes/positions of basin, calves, seat bottom and cropped arms/chin.",
-      "Muted floor palette and bowl falloff without a bright smooth additive blob.",
-      "Bone outline geometry, circle anchors and grain at render resolution."
+      "Irregular depressed slab edge and local worn banks must replace the smooth-oval impression without restoring a complete bright halo.",
+      "Right-foot ink contour must disappear under the pressure lip at the observed positions while preserving foot size and asymmetry.",
+      "Forearm underplane, cuff fold and broad warm reflection must match the source crop; assess both shape and width.",
+      "Actual late poses still need graphic and temporal comparison, including the arm bulge, staggered chalk flips and ring."
     ],
     "batch_gate": "Do not render all26frames until8118 visual gate is assessed. Then inspect8130/8143 and a synchronized real-interval clip to refine interpolation.",
-    "quality_gate": "PENDING; no PASS or scene completion claimed."
-  }
+    "quality_gate": "R04 first key inspected with real artifact: improvements confirmed, G1 not passed; risk-key and motion gates pending."
+  },
+  "visual_review_r01": {
+    "frame": 8118,
+    "timestamp_seconds": 270.6,
+    "native": "gravity/outputs/local-closeup-r01/frame_008118.png",
+    "comparison": "gravity/outputs/compare-closeup-r01/GRAVITY_INSERT_R01_F008118_COMPARE.png",
+    "review_status": "ACTUAL_COMPARISON_VIEWED_NOT_PASSED",
+    "observed_failures": [
+      "Four nested warm stroke meshes appear as distinct bright bands, particularly on calves, insteps and forearms.",
+      "Complete bright halo ellipse is conspicuous; source has local slope shadows and diffuse floor light, without that isolated ring.",
+      "Basin center at y350–380 is already close in color, but its side slopes are 48–64 RGB units too bright at selected clear points and near half is too warm/bright.",
+      "Sharp pale floor strokes and parallel crack highlights overstate the ground pattern.",
+      "Right scuff pattern remains too regular/polygonal; arm/cloth contour and shading differences remain visible."
+    ],
+    "selected_source_native_rgb": [
+      {
+        "xy": [
+          450,
+          380
+        ],
+        "source": [
+          153,
+          150,
+          158
+        ],
+        "r01": [
+          152,
+          151,
+          158
+        ]
+      },
+      {
+        "xy": [
+          170,
+          385
+        ],
+        "source": [
+          90,
+          86,
+          94
+        ],
+        "r01": [
+          150,
+          149,
+          158
+        ]
+      },
+      {
+        "xy": [
+          710,
+          410
+        ],
+        "source": [
+          97,
+          91,
+          102
+        ],
+        "r01": [
+          145,
+          144,
+          155
+        ]
+      },
+      {
+        "xy": [
+          400,
+          440
+        ],
+        "source": [
+          117,
+          116,
+          132
+        ],
+        "r01": [
+          139,
+          138,
+          151
+        ]
+      },
+      {
+        "xy": [
+          450,
+          470
+        ],
+        "source": [
+          108,
+          112,
+          137
+        ],
+        "r01": [
+          127,
+          126,
+          140
+        ]
+      },
+      {
+        "xy": [
+          450,
+          520
+        ],
+        "source": [
+          91,
+          101,
+          135
+        ],
+        "r01": [
+          56,
+          66,
+          94
+        ]
+      }
+    ],
+    "measurement": "5x5 medians at normalized960x540, except broad floor fit below; source values are analysis observations only."
+  },
+  "r02_changes": {
+    "scope": "closeup_native.py only; foot silhouettes/key bboxes and pose contours preserved",
+    "native_source_sha256": "5fc0d6b0fb0d2c2f1f64c46e6de669d2b08141025e4f87e59cb6c305f97844fc",
+    "changes": [
+      "Replace each four-layer hard warm stroke with a single native triangle ribbon carrying continuous transverse alpha and tapered ends.",
+      "Remove full elliptical halo. Replace uniform floor gradient with three broad analytic light lobes in the existing floor material.",
+      "Retain already-close central basin palette; cool/darken foreground and add independent lateral slope falloff.",
+      "Replace bright rear rim with a soft local recess shadow; keep a restrained near contour and local side shadows.",
+      "Reduce six sharp floor grid strokes to four low-alpha feathered arcs; remove three unsupported inner cracks and soften parallel crack highlights."
+    ],
+    "floor_light_fit": {
+      "point_count": 31,
+      "sample_patch": "7x7 median RGB on manually selected clear floor points",
+      "coordinates": [
+        [
+          30,
+          180
+        ],
+        [
+          80,
+          200
+        ],
+        [
+          30,
+          250
+        ],
+        [
+          90,
+          255
+        ],
+        [
+          30,
+          295
+        ],
+        [
+          10,
+          385
+        ],
+        [
+          65,
+          390
+        ],
+        [
+          100,
+          400
+        ],
+        [
+          35,
+          450
+        ],
+        [
+          100,
+          470
+        ],
+        [
+          40,
+          510
+        ],
+        [
+          90,
+          525
+        ],
+        [
+          175,
+          510
+        ],
+        [
+          275,
+          510
+        ],
+        [
+          385,
+          520
+        ],
+        [
+          470,
+          520
+        ],
+        [
+          575,
+          520
+        ],
+        [
+          675,
+          515
+        ],
+        [
+          780,
+          515
+        ],
+        [
+          850,
+          525
+        ],
+        [
+          935,
+          530
+        ],
+        [
+          930,
+          310
+        ],
+        [
+          880,
+          315
+        ],
+        [
+          820,
+          320
+        ],
+        [
+          810,
+          355
+        ],
+        [
+          850,
+          360
+        ],
+        [
+          925,
+          345
+        ],
+        [
+          785,
+          385
+        ],
+        [
+          790,
+          405
+        ],
+        [
+          800,
+          420
+        ],
+        [
+          750,
+          485
+        ]
+      ],
+      "model": "Nonnegative linear RGB sum: constant plus three broad Gaussian lobes.",
+      "gaussians_cx_cy_sx_sy": [
+        [
+          450,
+          260,
+          1100,
+          105
+        ],
+        [
+          450,
+          395,
+          455,
+          76
+        ],
+        [
+          450,
+          518,
+          330,
+          95
+        ]
+      ],
+      "linear_rgb_coefficients": [
+        [
+          0,
+          0.00439353,
+          0.03788998
+        ],
+        [
+          0.06241414,
+          0.08745731,
+          0.1423334
+        ],
+        [
+          0.23140739,
+          0.22263371,
+          0.247566
+        ],
+        [
+          0.09928001,
+          0.11962509,
+          0.19106793
+        ]
+      ],
+      "source_anchor_fit_mae_rgb255": 5.71,
+      "limitation": "This is an analytic fit to low-frequency lighting anchors, not an R02 render measurement or similarity score. It does not reproduce texture, scuffs or crack shading."
+    },
+    "visual_status": "ACTUAL_R02_CROP_COMPARISON_VIEWED; banding/complete halo improved, but structural graphic gate not passed."
+  },
+  "visual_review_r02": {
+    "frame": 8118,
+    "native": "gravity/outputs/local-closeup-r02/frame_008118.png",
+    "comparison": "gravity/outputs/compare-closeup-r02/GRAVITY_INSERT_R01_R02_COMPARE.png",
+    "private_full_resolution_comparisons": [
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R02_ARM_CONNECTOR.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R02_PRESSURE_LIP.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R02_GROUND_SCUFF.png"
+    ],
+    "status": "ACTUAL_CROPS_VIEWED_NOT_PASSED",
+    "observed": [
+      "Warm stroke bands and complete bright halo are removed.",
+      "Folded arm/front connector is missing; the rounded arm cap and exposed thin bar are incorrect.",
+      "Front/chest contour is too high and lacks the observed lower point and two long folds.",
+      "Right pressure lip uses an independent old bright material and reads as a solid crescent.",
+      "Source slab gaps have varying width and irregular banks; native uniform strokes are too fine.",
+      "Source lower-right wear contains two isolated impressions and a connected curved cluster; native diamond tiles are wrong."
+    ]
+  },
+  "dense_source_motion_review": {
+    "coverage": {
+      "frames_inclusive": [
+        8118,
+        8143
+      ],
+      "decoded_frames": 26,
+      "all_circle_crops_visually_checked": true
+    },
+    "private_source_clip": "gravity/private_reference/qa/source_8118_8143.mkv",
+    "private_frame_pattern": "gravity/private_reference/qa/insert_motion/SOURCE_F%06d.png",
+    "evidence_panels": [
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_ARMS_8118_8128.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_ARMS_8119_8125.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_CHALK_MEASURED_8118_8143.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_RING_8130_8143.png"
+    ],
+    "observed_events": [
+      {
+        "frames": [
+          8118,
+          8119
+        ],
+        "event": "Normal sleeved arm; seam visible."
+      },
+      {
+        "frames": [
+          8120,
+          8123
+        ],
+        "event": "Rounded expanded forearm; sleeve seam absent; arm covers part of the palm."
+      },
+      {
+        "frame": 8124,
+        "event": "Normal sleeved contour returns."
+      },
+      {
+        "frame": 8137,
+        "event": "Left diagram end/circle flips across shaft in one frame."
+      },
+      {
+        "frame": 8139,
+        "event": "Right diagram end/circle flips across shaft in one frame."
+      },
+      {
+        "frames": [
+          8130,
+          8140
+        ],
+        "event": "Observed impact mark becomes an expanding oval with four flecks; fades by8141."
+      }
+    ],
+    "seat_bottom_track": {
+      "frames_start": 8118,
+      "y_values": [
+        320,
+        320,
+        322,
+        322,
+        322,
+        321,
+        319.5,
+        316,
+        316,
+        309,
+        297,
+        297,
+        293,
+        291,
+        287,
+        284,
+        278.5,
+        274,
+        272.5,
+        268,
+        266,
+        261,
+        251,
+        248,
+        246,
+        244
+      ],
+      "method": "Median of lowest dark silhouette pixel per column over x370–419 in y180–344; normalized960x540; checked against source panels. Contour interpolation using this track is an inference."
+    },
+    "circle_track": [
+      {
+        "frame": 8118,
+        "left": [
+          375,
+          179,
+          15.5
+        ],
+        "right": [
+          435,
+          150,
+          27
+        ],
+        "search_scores": [
+          0.761,
+          0.735
+        ]
+      },
+      {
+        "frame": 8119,
+        "left": [
+          375,
+          179,
+          15.5
+        ],
+        "right": [
+          435,
+          149,
+          27.5
+        ],
+        "search_scores": [
+          0.753,
+          0.718
+        ]
+      },
+      {
+        "frame": 8120,
+        "left": [
+          375,
+          182,
+          15
+        ],
+        "right": [
+          434,
+          152,
+          27
+        ],
+        "search_scores": [
+          0.768,
+          0.736
+        ]
+      },
+      {
+        "frame": 8121,
+        "left": [
+          375,
+          182,
+          15
+        ],
+        "right": [
+          434,
+          152,
+          27.5
+        ],
+        "search_scores": [
+          0.762,
+          0.686
+        ]
+      },
+      {
+        "frame": 8122,
+        "left": [
+          375,
+          182,
+          15
+        ],
+        "right": [
+          434,
+          152,
+          27
+        ],
+        "search_scores": [
+          0.774,
+          0.733
+        ]
+      },
+      {
+        "frame": 8123,
+        "left": [
+          374,
+          181,
+          15
+        ],
+        "right": [
+          434,
+          151,
+          27.5
+        ],
+        "search_scores": [
+          0.73,
+          0.737
+        ]
+      },
+      {
+        "frame": 8124,
+        "left": [
+          374,
+          179,
+          15
+        ],
+        "right": [
+          434,
+          149,
+          27.5
+        ],
+        "search_scores": [
+          0.779,
+          0.752
+        ]
+      },
+      {
+        "frame": 8125,
+        "left": [
+          373,
+          175,
+          15
+        ],
+        "right": [
+          435,
+          144,
+          27.5
+        ],
+        "search_scores": [
+          0.715,
+          0.722
+        ]
+      },
+      {
+        "frame": 8126,
+        "left": [
+          371,
+          175,
+          14.5
+        ],
+        "right": [
+          434,
+          144,
+          27.5
+        ],
+        "search_scores": [
+          0.683,
+          0.701
+        ]
+      },
+      {
+        "frame": 8127,
+        "left": [
+          369,
+          167,
+          14.5
+        ],
+        "right": [
+          436,
+          135,
+          28
+        ],
+        "search_scores": [
+          0.742,
+          0.721
+        ]
+      },
+      {
+        "frame": 8128,
+        "left": [
+          368,
+          151,
+          15.5
+        ],
+        "right": [
+          439,
+          121,
+          28
+        ],
+        "search_scores": [
+          0.739,
+          0.738
+        ]
+      },
+      {
+        "frame": 8129,
+        "left": [
+          367,
+          149,
+          16
+        ],
+        "right": [
+          438,
+          119,
+          28
+        ],
+        "search_scores": [
+          0.705,
+          0.719
+        ]
+      },
+      {
+        "frame": 8130,
+        "left": [
+          363,
+          146,
+          14.5
+        ],
+        "right": [
+          439,
+          113,
+          28.5
+        ],
+        "search_scores": [
+          0.744,
+          0.726
+        ]
+      },
+      {
+        "frame": 8131,
+        "left": [
+          362,
+          143,
+          14.5
+        ],
+        "right": [
+          439,
+          109,
+          28.5
+        ],
+        "search_scores": [
+          0.704,
+          0.773
+        ]
+      },
+      {
+        "frame": 8132,
+        "left": [
+          359,
+          136,
+          15
+        ],
+        "right": [
+          439,
+          102,
+          29
+        ],
+        "search_scores": [
+          0.707,
+          0.704
+        ]
+      },
+      {
+        "frame": 8133,
+        "left": [
+          358,
+          131,
+          15
+        ],
+        "right": [
+          440,
+          97,
+          29
+        ],
+        "search_scores": [
+          0.728,
+          0.714
+        ]
+      },
+      {
+        "frame": 8134,
+        "left": [
+          357,
+          122,
+          16
+        ],
+        "right": [
+          441,
+          90,
+          29.5
+        ],
+        "search_scores": [
+          0.744,
+          0.696
+        ]
+      },
+      {
+        "frame": 8135,
+        "left": [
+          356,
+          117,
+          16
+        ],
+        "right": [
+          442,
+          84,
+          29.5
+        ],
+        "search_scores": [
+          0.724,
+          0.689
+        ]
+      },
+      {
+        "frame": 8136,
+        "left": [
+          354,
+          116,
+          15.5
+        ],
+        "right": [
+          442,
+          82,
+          29.5
+        ],
+        "search_scores": [
+          0.759,
+          0.669
+        ]
+      },
+      {
+        "frame": 8137,
+        "left": [
+          353,
+          189,
+          16
+        ],
+        "right": [
+          443,
+          76,
+          30
+        ],
+        "search_scores": [
+          0.771,
+          0.622
+        ]
+      },
+      {
+        "frame": 8138,
+        "left": [
+          354,
+          189,
+          16.5
+        ],
+        "right": [
+          443,
+          74,
+          30
+        ],
+        "search_scores": [
+          0.703,
+          0.601
+        ]
+      },
+      {
+        "frame": 8139,
+        "left": [
+          355,
+          184,
+          16.5
+        ],
+        "right": [
+          443,
+          218,
+          30
+        ],
+        "search_scores": [
+          0.727,
+          0.744
+        ]
+      },
+      {
+        "frame": 8140,
+        "left": [
+          357,
+          173,
+          16.5
+        ],
+        "right": [
+          440,
+          206,
+          30
+        ],
+        "search_scores": [
+          0.738,
+          0.769
+        ]
+      },
+      {
+        "frame": 8141,
+        "left": [
+          358,
+          169,
+          16.5
+        ],
+        "right": [
+          439,
+          203,
+          30
+        ],
+        "search_scores": [
+          0.766,
+          0.705
+        ]
+      },
+      {
+        "frame": 8142,
+        "left": [
+          358,
+          167,
+          16.5
+        ],
+        "right": [
+          439,
+          201,
+          30
+        ],
+        "search_scores": [
+          0.756,
+          0.737
+        ]
+      },
+      {
+        "frame": 8143,
+        "left": [
+          358,
+          165,
+          16.5
+        ],
+        "right": [
+          439,
+          199,
+          30
+        ],
+        "search_scores": [
+          0.779,
+          0.723
+        ]
+      }
+    ],
+    "circle_method": "Bright neutral chalk mask and ring-kernel search generated candidate centers/radii, then all26 annotated source crops were visually inspected. Center/radius uncertainty approximately1–2px; search score is not a similarity metric.",
+    "upper_crop_observed": {
+      "reviewer": "analysis_middle independently inspected8118,8130,8143 source frames",
+      "front_chest_tip": {
+        "8118": [
+          574,
+          226
+        ],
+        "8130": [
+          588,
+          171
+        ],
+        "8138": [
+          592,
+          112
+        ],
+        "8143": [
+          593,
+          80
+        ]
+      },
+      "head_distinction": "Round head lower arc is separate; visible at top in8118/8130 and above crop by8143. Early chat identification of pointed chest as chin was corrected after full-frame inspection.",
+      "uncertainty_pixels": "3–5 for manually read contour points; hidden anatomy not specified."
+    }
+  },
+  "r03_changes": {
+    "source_sha256": "48b8c923cfd16d97f978950056e802948154bf6d808ac037ba12ebb2427a1710",
+    "scope": "Onlycloseup_native.py and this QA file. Shared canvas, driver, room, wide character and head helpers remain frozen.",
+    "structural_repairs": [
+      "Authored folded arm/front connector and narrowed the first forearm end instead of connecting through a thin bar.",
+      "Authored observed front/chest outlines, independent flexion timing and two long folds; retained the separately occluding round head.",
+      "Pressure lip shares the basin color field and uses a native continuous alpha edge, replacing the independent pale crescent.",
+      "Replaced uniform floor crack strokes with variable-width slab gaps and local edge highlights; restored the two existing rear cracks revealed as the seat rises.",
+      "Replaced separated diamonds with two isolated curved impressions and a connected native scuff patch."
+    ],
+    "motion_repairs": [
+      "Replaced evenly spaced pose timing with the measured seat-bottom track.",
+      "Added explicit arm bulge8120–8123, including seam disappearance and palm occlusion.",
+      "Added per-frame observed chalk circle anchors, left flip8137 and right flip8139; right bone has a dedicated preflip contour.",
+      "Added observed impact-ring expansion/fade and four visible flecks without inferring an unseen cause."
+    ],
+    "preserved": [
+      "Foot silhouettes and asymmetric foot bbox tracks",
+      "Native feathered warm highlights",
+      "Native analytic floor and basin fields",
+      "No image, raster surface, AI image or source texture inputs"
+    ],
+    "visual_status": "ACTUAL_R03_SAME_FRAME_AND_FULL_RESOLUTION_CROPS_VIEWED; connector and separate pale crescent improved, but graphic gate not passed."
+  },
+  "visual_review_r03": {
+    "frame": 8118,
+    "timestamp_seconds": 270.6,
+    "native": "gravity/outputs/local-closeup-r03/frame_008118.png",
+    "native_sha256": "5cc5f0bebdd73ab6193f96c4b4a84fd2e8e64dabd767617b62ee65456e83dbf3",
+    "comparison": "gravity/outputs/compare-closeup-r03/COMPARE_F008118.png",
+    "threeway": "gravity/outputs/compare-closeup-r03/GRAVITY_INSERT_R02_R03_COMPARE.png",
+    "comparison_library_file_id": "libfile_17f01067259081919a384af08fdfc6ed",
+    "source_combined_sha256_from_root": "7909b3c0f665a0fb7fbfb8c214f5e53032a978bfc21b445f28aea7ca4b617087",
+    "preserved_snapshot": "gravity/outputs/source-snapshots/insert-r03",
+    "private_crop_pairs": [
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R03_ARM_FOLDS.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R03_RIGHT_CONTACT.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R03_LEFT_CONTACT.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R03_FLOOR_NEAR.png"
+    ],
+    "assessment_sent_before_edits": true,
+    "status": "ACTUAL_COMPARISONS_VIEWED_NOT_PASSED",
+    "improved": [
+      "Folded connector exists instead of a thin attachment bar.",
+      "The independent bright pressure crescent is gone.",
+      "Connected scuff forms and variable slab gaps are closer in structural category than the earlier tiles/uniform strokes."
+    ],
+    "remaining_root_causes": [
+      "Basin remains a clean hard closed oval. Source near edge has irregular slab corners, broader compressed banks and localized pale worn strips.",
+      "Right toe/sole outline remains exposed where the source pressure lip occludes it.",
+      "Forearm has a too-smooth underside and lacks source shadow planes, cuff-end notch and top fold.",
+      "Warm arm highlight is narrower and brighter at its core than source.",
+      "Scuff edges remain too clean; pants/hand/foot shading and fine textures still differ."
+    ],
+    "limits": "Only the actual8118 still/crops are assessed here. No native temporal or full-insert PASS is claimed."
+  },
+  "r04_source_measurements": {
+    "coordinates": "960x540 normalized design units, sampled from actual1920x1080 source and R03 PNG",
+    "warm_arm_profiles": [
+      {
+        "x": 250,
+        "source_peak_y": 92,
+        "r03_peak_y": 87.5,
+        "source_fwhm": 8,
+        "r03_fwhm": 5,
+        "source_peak_rgb": [
+          219,
+          191,
+          139
+        ],
+        "r03_peak_rgb": [
+          235,
+          203,
+          163
+        ]
+      },
+      {
+        "x": 270,
+        "source_peak_y": 83,
+        "r03_peak_y": 78,
+        "source_fwhm": 10,
+        "r03_fwhm": 5,
+        "source_peak_rgb": [
+          223,
+          187,
+          144
+        ],
+        "r03_peak_rgb": [
+          235,
+          203,
+          163
+        ]
+      },
+      {
+        "x": 370,
+        "source_peak_y": 47,
+        "r03_peak_y": 44.5,
+        "source_fwhm": 11,
+        "r03_fwhm": 4,
+        "source_peak_rgb": [
+          206,
+          176,
+          133
+        ],
+        "r03_peak_rgb": [
+          233,
+          202,
+          161
+        ]
+      },
+      {
+        "x": 173,
+        "source_peak_y": 59,
+        "r03_peak_y": 55,
+        "source_fwhm": 10,
+        "r03_fwhm": 4,
+        "source_peak_rgb": [
+          177,
+          151,
+          111
+        ],
+        "r03_peak_rgb": [
+          235,
+          203,
+          162
+        ]
+      }
+    ],
+    "warm_profile_method": "Median of3 original pixel columns; peak and contiguous FWHM of R minus B after a local baseline. This is a local width/position observation, not a similarity score.",
+    "right_visible_dark_foot_columns": [
+      {
+        "x": 600,
+        "source_y_ranges": [
+          [
+            432.5,
+            446
+          ]
+        ],
+        "r03_y_ranges": [
+          [
+            444,
+            447.5
+          ]
+        ]
+      },
+      {
+        "x": 620,
+        "source_y_ranges": [
+          [
+            438,
+            441.5
+          ]
+        ],
+        "r03_y_ranges": [
+          [
+            447,
+            447.5
+          ]
+        ]
+      },
+      {
+        "x": 625,
+        "source_y_ranges": [
+          [
+            439.5,
+            440.5
+          ]
+        ],
+        "r03_y_ranges": []
+      },
+      {
+        "x": 630,
+        "source_y_ranges": [],
+        "r03_y_ranges": []
+      },
+      {
+        "x": 650,
+        "source_y_ranges": [],
+        "r03_y_ranges": [
+          [
+            444.5,
+            445.5
+          ]
+        ]
+      },
+      {
+        "x": 670,
+        "source_y_ranges": [],
+        "r03_y_ranges": [
+          [
+            430,
+            432.5
+          ],
+          [
+            437,
+            439.5
+          ]
+        ]
+      },
+      {
+        "x": 680,
+        "source_y_ranges": [
+          [
+            410,
+            414.5
+          ]
+        ],
+        "r03_y_ranges": [
+          [
+            410,
+            415
+          ],
+          [
+            425,
+            428
+          ],
+          [
+            432.5,
+            434.5
+          ]
+        ]
+      },
+      {
+        "x": 690,
+        "source_y_ranges": [],
+        "r03_y_ranges": [
+          [
+            411.5,
+            422.5
+          ]
+        ]
+      }
+    ],
+    "foot_column_method": "Median of3 original columns, maxRGB below33 within y410–457; actual source/native crop inspected. Empty ranges mean no near-black pixels under this diagnostic threshold, not absence of the foot.",
+    "forearm_shadow_anchor_rgb": [
+      {
+        "xy": [
+          235,
+          140
+        ],
+        "source": [
+          122,
+          113,
+          132
+        ],
+        "r03": [
+          170,
+          162,
+          169
+        ]
+      },
+      {
+        "xy": [
+          270,
+          145
+        ],
+        "source": [
+          129,
+          120,
+          137
+        ],
+        "r03": [
+          174,
+          168,
+          173
+        ]
+      },
+      {
+        "xy": [
+          345,
+          135
+        ],
+        "source": [
+          97,
+          95,
+          105
+        ],
+        "r03": [
+          151,
+          147,
+          157
+        ]
+      },
+      {
+        "xy": [
+          380,
+          85
+        ],
+        "source": [
+          124,
+          121,
+          125
+        ],
+        "r03": [
+          145,
+          141,
+          152
+        ]
+      },
+      {
+        "xy": [
+          335,
+          80
+        ],
+        "source": [
+          69,
+          66,
+          80
+        ],
+        "r03": [
+          169,
+          163,
+          170
+        ]
+      }
+    ],
+    "near_edge_targets": [
+      [
+        200,
+        448.5
+      ],
+      [
+        225,
+        455
+      ],
+      [
+        250,
+        465
+      ],
+      [
+        275,
+        470.5
+      ],
+      [
+        300,
+        474
+      ],
+      [
+        325,
+        478
+      ],
+      [
+        350,
+        483.5
+      ],
+      [
+        400,
+        486
+      ],
+      [
+        425,
+        487
+      ],
+      [
+        450,
+        488
+      ],
+      [
+        475,
+        488
+      ],
+      [
+        500,
+        486.5
+      ],
+      [
+        525,
+        486
+      ],
+      [
+        550,
+        485.5
+      ],
+      [
+        575,
+        481.5
+      ],
+      [
+        600,
+        477
+      ],
+      [
+        625,
+        467.5
+      ],
+      [
+        650,
+        461.5
+      ],
+      [
+        675,
+        454
+      ]
+    ],
+    "edge_target_limits": "Localized thin dark-edge candidates were checked against the near-floor crop. Footprint-contaminated candidates atx375 andx700 were excluded; connecting contours are authored, not recovered 3D geometry."
+  },
+  "r04_changes": {
+    "source_sha256": "95b5597102314626c87a8dc189a0d0d72bfa59cf4d037ebd0acb3625a6b30be4",
+    "scope": "Only gravity/closeup_native.py and this QA file. No shared dependency edits and no new renderer or framework.",
+    "method_reassessment": "R02/R03 improved palette and separate contact fill, but retained the visible hard oval boundary. R04 changes boundary construction instead of repeating the global light-field fit.",
+    "repairs": [
+      "Use the existing native Canvas triangulator to create inner polygon geometry plus a continuous alpha bank in a separate UV channel. No raster mask, image field or stacked halo is used.",
+      "Replace smooth near basin curve with source-observed edge positions; add five localized pale worn bank shapes at observed left/near/right positions. Existing broad floor light coefficients remain unchanged.",
+      "Feather slab-gap boundaries and broaden their pale banks; preserve actual crack paths and late-revealed rear cracks.",
+      "Raise and reshape the right pressure lip from measured dark-foot overlap, and restore the dark loaded underside inside the existing outer foot silhouette.",
+      "Flatten/segment the first forearm underside, add its lower shadow plane, darker sleeve face, seam-side shadow, cuff-end notch and short upper fold.",
+      "Broaden and reduce the left-arm highlight core, with a dimmer knuckle segment and the measured early centerline offset; retain one continuous ribbon.",
+      "Use the same feathered native boundary method on the existing scuff forms; no new random marks/noise are added."
+    ],
+    "preserved": [
+      "Outer foot proportions, asymmetry and bbox tracks",
+      "Discrete arm-bulge frames8120–8123",
+      "Exact left/right chalk flips8137/8139 and all26 circle anchors",
+      "Observed impact-ring expansion/fade",
+      "Frozen driver, native canvas, room, wide character and head source"
+    ],
+    "limits": [
+      "R04 is not rendered or visually approved by this agent.",
+      "Left-arm plane transfer to later poses is an authored projected fit and needs actual late-key validation.",
+      "R04 does not claim to resolve all remaining hand, pants, foot shading or fine surface texture differences.",
+      "The original production technique and hidden3D anatomy remain unknown."
+    ],
+    "visual_status": "ACTUAL8118_PAIR_AND_NATIVE_PIXEL_CROPS_VIEWED; targeted improvements confirmed, graphic gate still not passed."
+  },
+  "visual_review_r04": {
+    "frame": 8118,
+    "timestamp_seconds": 270.6,
+    "native": "gravity/outputs/local-closeup-r04/frame_008118.png",
+    "native_sha256": "061e0f1fe8421b79dabda2e25fb5802d68e1c85fd5b27f7ed70f5df1e449ab3a",
+    "comparison": "gravity/outputs/compare-closeup-r04/COMPARE_F008118.png",
+    "threeway": "gravity/outputs/compare-closeup-r04/GRAVITY_INSERT_R03_R04_COMPARE.png",
+    "source_combined_sha256_from_root": "bf0f158c295c7ae018de9806d5d4525f968a35a357b3031ee8b9749417abe362",
+    "preserved_snapshot": "gravity/outputs/source-snapshots/insert-r04",
+    "private_crop_pairs": [
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_NEAR_BANK.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_SIDE_BANK.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_RIGHT_CONTACT.png",
+      "gravity/private_reference/qa/insert_motion/QA_ONLY_R04_ARM.png"
+    ],
+    "source_file_frozen_sha256": "95b5597102314626c87a8dc189a0d0d72bfa59cf4d037ebd0acb3625a6b30be4",
+    "active_code_edited_during_review": false,
+    "confirmed_improvements": [
+      "Source-disallowed continuous dark toe/sole line is now covered by the right pressure lip. This confirms overlap improvement, not a final foot-material pass.",
+      "Depression has more visible bank depth and an irregular near edge.",
+      "Forearm lower shadow, cuff structure and top fold are present.",
+      "Warm-arm profile location/width/peak improved substantially at independently measured columns, especiallyx250,x270 andknucklex173."
+    ],
+    "remaining_severity": [
+      {
+        "severity": "HIGH_GRAPHIC_GATE_BLOCKER",
+        "region": "Pale worn banks at near and lateral depression edges",
+        "observed": "They appear as separate pale ribbon-like strips with straight/faceted ends and locally hard edges. Source wear is diffuse and irregular without these distinct strip caps. Brightness alone does not explain the difference.",
+        "root_cause_inference": "The offset/feather construction on narrow bank polygons may create collapsed or inverted insets/visible facets. This is an inference; geometry has not been diagnosed or edited during the frozen review."
+      },
+      {
+        "severity": "MEDIUM_GRAPHIC_MISMATCH",
+        "region": "Right pressure bank and foot shading",
+        "observed": "Toe overlap is improved, but the slope still reads as a smooth uniform band. Source contact edge and skin shading are more varied and less geometrically clean."
+      },
+      {
+        "severity": "MEDIUM_GRAPHIC_MISMATCH",
+        "region": "Fist, cuff and forearm surfaces",
+        "observed": "Source hand/palm contour, crease termination and cloth shadows remain more irregular; native cuff termination is conspicuously rounded/deep and some planes still look simplified. Retain the measured warm-ribbon improvement."
+      },
+      {
+        "severity": "MEDIUM_GRAPHIC_MISMATCH",
+        "region": "Upper sleeve highlight aroundx370",
+        "observed": "Its profile remains narrower and brighter than source, despite the wider lower-arm/knuckle improvement."
+      },
+      {
+        "severity": "UNASSESSED_TEMPORAL_GATE",
+        "region": "Whole8118–8143 insert",
+        "observed": "Root is rendering8122/8130/8137/8139/8143 of this same frozen source. No native motion or whole-insert pass follows from8118."
+      }
+    ],
+    "warm_profiles_source_vs_r04": [
+      {
+        "x": 250,
+        "source": [
+          92,
+          8,
+          [
+            219,
+            191,
+            139
+          ]
+        ],
+        "r04": [
+          91.5,
+          9,
+          [
+            223,
+            190,
+            147
+          ]
+        ]
+      },
+      {
+        "x": 270,
+        "source": [
+          83,
+          10,
+          [
+            223,
+            187,
+            144
+          ]
+        ],
+        "r04": [
+          82,
+          8.5,
+          [
+            223,
+            190,
+            146
+          ]
+        ]
+      },
+      {
+        "x": 370,
+        "source": [
+          47,
+          11,
+          [
+            206,
+            176,
+            133
+          ]
+        ],
+        "r04": [
+          47.5,
+          7.5,
+          [
+            220,
+            187,
+            142
+          ]
+        ]
+      },
+      {
+        "x": 173,
+        "source": [
+          59,
+          10,
+          [
+            177,
+            151,
+            111
+          ]
+        ],
+        "r04": [
+          59,
+          7,
+          [
+            178,
+            150,
+            113
+          ]
+        ]
+      }
+    ],
+    "profile_format": "[peak_y,FWHM,peak_RGB], normalized960x540; same method as r04_source_measurements.",
+    "decision": "G1_NOT_PASSED. Preserve R04 gains, finish read-only risk-key review, then target the bank defect and any verified deformation faults. No26-frame final batch yet."
+  },
+  "authoritative_latest_actual_render_gate": "qa/insert_r04_gate.json"
 }

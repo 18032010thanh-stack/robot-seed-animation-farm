@@ -1,0 +1,29 @@
+{
+  "schema": "native-cache-foreground-split/1",
+  "old_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+  "new_identity": "9fdaca15392679e4552ee723fbc1b877d414d2ea16fa7dc1c20dacfd4abfe9d0",
+  "new_exr_sha256": "f75d30bf41309bd671997b21c5c41856742fdfd301b0a243257e4e253dd7ac3b",
+  "fresh_native_bake_seconds": 51.79329512500044,
+  "background_file_sha256_unchanged": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+  "architecture": "contact_native.py now owns the changing foreground bank. It is hashed by native source_id/renderctl but excluded from background dependencies. The room function and background-only branch are preserved. Future contact-only changes reuse the new room cache.",
+  "cache_miss_repair": "The legacy original-cache fallback previously attempted its consumer-only transition even when producer dependencies had changed. Compare provenance before reuse: incompatible producer now returns a cache miss and produces a fresh fully checked native cache, without accepting stale pixels.",
+  "pixel_validation": {
+    "method": "FFmpeg decode each3840x2160EXR to gbrapf32le framemd5;132710400bytes each",
+    "old_and_new_decoded_frame_md5": "ec1b7d573b57b2b94a0e8b86ed243625",
+    "decoded_pixels_exactly_equal": true,
+    "binary_exr_sha256_equal": false,
+    "same_frame8098_outside_actor_contact_rgba_mae": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "same_frame8098_outside_actor_contact_rgba_max_difference": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "meaning": "Producer/runtime metadata creates a new cache identity; decoded background pixels are unchanged. No claim of source-video graphic approval."
+}
