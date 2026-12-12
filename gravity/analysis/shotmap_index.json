@@ -1,0 +1,470 @@
+{
+  "schema": "source-shotmap-index/1",
+  "status": "COMPLETE_SOURCE_TIMELINE_INDEX_WITH_SAMPLING_LIMITS",
+  "source": {
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "fps": 30,
+    "frame_indexing": "zero-based CFR",
+    "picture_frames_inclusive": [
+      0,
+      34014
+    ],
+    "picture_frame_count": 34015,
+    "picture_end_exclusive_seconds": 1133.8333333333333
+  },
+  "coverage": {
+    "entry_count": 17,
+    "frozen_map_count": 16,
+    "verified_bridge_count": 1,
+    "indexed_segment_count": 892,
+    "covered_frames": 34015,
+    "gap_frames": 0,
+    "overlap_frames": 0,
+    "partition_seams": {
+      "continuation": 12,
+      "cut": 4
+    },
+    "explicit_observed_unique_source_frames": 7563,
+    "inspection_count_is_conservative": true,
+    "all_entry_ranges_and_underlying_segment_ranges_checked": true,
+    "all_partition_seams_have_two_sided_recorded_evidence": true
+  },
+  "interpretation": [
+    "Index coverage means each source picture frame belongs to exactly one recorded interval; it does not mean every frame was watched or recreated.",
+    "Segment counts include graphic inserts, returns, wipes and other source transitions. Partition continuations join the adjacent existing segment and are not new editorial cuts.",
+    "Observed counts are deduplicated frame IDs explicitly named in frozen maps and bridge source records. Bridge count is a lower bound; separate full-motion reviews are not included.",
+    "No Blender graphics, motion, audio, scene-completion or final-video PASS is granted by this index. Individual maps retain their sampling and boundary uncertainties.",
+    "Paths are relative to gravity/. SHA256 values identify this source-index snapshot. Future production-status edits may change timeline.json without changing its three source intervals; update its recorded hash when refreshing the index."
+  ],
+  "entries": [
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_00000_02099.json",
+      "sha256": "9bb96d631923fb141307165134cb43bc078639eeabf1ced645f04927a8cebd65",
+      "frames_inclusive": [
+        0,
+        2099
+      ],
+      "segments": 86,
+      "observed_source_frames_in_scope": 328,
+      "first_segment": "OPEN_001",
+      "last_segment": "OPEN_086",
+      "incoming_boundary": {
+        "kind": "source_start",
+        "adjacent_evidence_frames": [
+          0
+        ]
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_02100_04199.json",
+      "sha256": "46ee4012e209516639b0cae66c892dd768a5855a8b3f0dfe2d5abe53992e0afc",
+      "frames_inclusive": [
+        2100,
+        4199
+      ],
+      "segments": 47,
+      "observed_source_frames_in_scope": 392,
+      "first_segment": "PART02_001",
+      "last_segment": "PART02_047",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          2099,
+          2100
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_04200_06299.json",
+      "sha256": "62a27060fa2fabe642cbf37c6b3b67043c4156131ae075c4bcf97efae1f321c4",
+      "frames_inclusive": [
+        4200,
+        6299
+      ],
+      "segments": 47,
+      "observed_source_frames_in_scope": 512,
+      "first_segment": "PART03_001",
+      "last_segment": "PART03_047",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          4199,
+          4200
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_06300_08057.json",
+      "sha256": "d5c8105ed04b93f6cf1390a49e9228a35c278947fc8fbb92c01629fc8f32cefe",
+      "frames_inclusive": [
+        6300,
+        8057
+      ],
+      "segments": 33,
+      "observed_source_frames_in_scope": 419,
+      "first_segment": "PART04_001",
+      "last_segment": "PART04_033",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          6299,
+          6300
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "verified_chamber_bridge",
+      "paths_and_sha256": [
+        {
+          "path": "timeline.json",
+          "sha256": "a54b5b1ae5d9a793305700003aabe24f9762dd972171307cdc6ea7c6cb970ea1",
+          "git_object": "a8abce8bd26529623a74acf43e127989ce99ab71:gravity/timeline.json",
+          "binding": "Immutable source interval record; current timeline status is maintained separately."
+        },
+        {
+          "path": "analysis/verified_cuts.json",
+          "sha256": "5e40e08eca69dc71e9c48783d26196d986561dcb1733ac69b43e87e437ebd5f0"
+        },
+        {
+          "path": "qa/next_chamber_shots.json",
+          "sha256": "524fa86f1767fced798ed6aad13a61ec0235c886d83611530cd9d9b41acf87a9"
+        }
+      ],
+      "frames_inclusive": [
+        8058,
+        8265
+      ],
+      "segments": 3,
+      "observed_source_frames_in_scope": 8,
+      "observed_count_is_lower_bound": true,
+      "explicit_source_frames": [
+        8058,
+        8117,
+        8118,
+        8130,
+        8143,
+        8144,
+        8190,
+        8265
+      ],
+      "count_limit": "Only frames explicitly named in these three source records are counted here. Additional source/motion reviews exist separately; their counts and production states are not imported.",
+      "first_segment": "G_RISE_WIDE_A",
+      "last_segment": "G_RISE_WIDE_B",
+      "incoming_boundary": {
+        "kind": "cut",
+        "adjacent_evidence_frames": [
+          8057,
+          8058
+        ],
+        "joins_previous_segment": false,
+        "two_sided_source_evidence": true
+      },
+      "intervals": [
+        {
+          "id": "G_RISE_WIDE_A",
+          "frames_inclusive": [
+            8058,
+            8117
+          ],
+          "incoming_cut": 8058
+        },
+        {
+          "id": "G_RISE_LEGS_CLOSE",
+          "frames_inclusive": [
+            8118,
+            8143
+          ],
+          "incoming_cut": 8118
+        },
+        {
+          "id": "G_RISE_WIDE_B",
+          "frames_inclusive": [
+            8144,
+            8265
+          ],
+          "incoming_cut": 8144
+        }
+      ]
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_08266_10499.json",
+      "sha256": "b085fd17f6341f84e2040f75ec1084f8954f3a392746f8943fb7d91c37b9213f",
+      "frames_inclusive": [
+        8266,
+        10499
+      ],
+      "segments": 52,
+      "observed_source_frames_in_scope": 439,
+      "first_segment": "PART05_001",
+      "last_segment": "PART05_052",
+      "incoming_boundary": {
+        "kind": "cut",
+        "adjacent_evidence_frames": [
+          8265,
+          8266
+        ],
+        "joins_previous_segment": false,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_10500_12599.json",
+      "sha256": "5568bf99165244921c8f5c1b24012ebb4d132ccba6a62a7103f21f04a2393486",
+      "frames_inclusive": [
+        10500,
+        12599
+      ],
+      "segments": 56,
+      "observed_source_frames_in_scope": 459,
+      "first_segment": "PART06_001",
+      "last_segment": "PART06_056",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          10499,
+          10500
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_12600_14699.json",
+      "sha256": "376c85cd3cc2d67faff836b920388a1f5849a888883bb79aa082a2ea4b70a5dd",
+      "frames_inclusive": [
+        12600,
+        14699
+      ],
+      "segments": 46,
+      "observed_source_frames_in_scope": 453,
+      "first_segment": "PART07_001",
+      "last_segment": "PART07_046",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          12599,
+          12600
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_14700_16799.json",
+      "sha256": "7aa2b0d7584ffda27cc1d11eca14f09529ca40823ed9afc549497b01b24a164f",
+      "frames_inclusive": [
+        14700,
+        16799
+      ],
+      "segments": 53,
+      "observed_source_frames_in_scope": 469,
+      "first_segment": "PART08_001",
+      "last_segment": "PART08_053",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          14699,
+          14700
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_16800_18899.json",
+      "sha256": "79fe2e12ae595c9d9deee936e1eb460190fcc29b09823357503cecba6064e080",
+      "frames_inclusive": [
+        16800,
+        18899
+      ],
+      "segments": 52,
+      "observed_source_frames_in_scope": 550,
+      "first_segment": "PART09_001",
+      "last_segment": "PART09_052",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          16799,
+          16800
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_18900_20999.json",
+      "sha256": "1f2fd6ae39604cb1364cce0005a2c3a08639c2a3e69d1e2933c98d3b2579b35e",
+      "frames_inclusive": [
+        18900,
+        20999
+      ],
+      "segments": 50,
+      "observed_source_frames_in_scope": 486,
+      "first_segment": "PART10_001",
+      "last_segment": "PART10_050",
+      "incoming_boundary": {
+        "kind": "cut",
+        "adjacent_evidence_frames": [
+          18899,
+          18900
+        ],
+        "joins_previous_segment": false,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_21000_23099.json",
+      "sha256": "29e031c2279b44d3c049c5c4eb4eee3202b14fac543277f9aeb395e12b7b90c7",
+      "frames_inclusive": [
+        21000,
+        23099
+      ],
+      "segments": 46,
+      "observed_source_frames_in_scope": 362,
+      "first_segment": "PART11_001",
+      "last_segment": "PART11_046",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          20999,
+          21000
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_23100_25199.json",
+      "sha256": "953b967cfc75935c0af54ea38c7d522243d84c7513d33469fb998cf527a6d08b",
+      "frames_inclusive": [
+        23100,
+        25199
+      ],
+      "segments": 55,
+      "observed_source_frames_in_scope": 440,
+      "first_segment": "PART12_001",
+      "last_segment": "PART12_055",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          23099,
+          23100
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_25200_27299.json",
+      "sha256": "2c44a58361936fd6c2f2155d0e7eef49001314b9a2e3bca4315fc96602eca4d4",
+      "frames_inclusive": [
+        25200,
+        27299
+      ],
+      "segments": 80,
+      "observed_source_frames_in_scope": 494,
+      "first_segment": "PART13_001",
+      "last_segment": "PART13_080",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          25199,
+          25200
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_27300_29399.json",
+      "sha256": "48bcaf8abe0b24a3bfb4cb3d9b5b5e9e62317ad0549936f56acfcf4ba18dc369",
+      "frames_inclusive": [
+        27300,
+        29399
+      ],
+      "segments": 89,
+      "observed_source_frames_in_scope": 707,
+      "first_segment": "PART14_001",
+      "last_segment": "PART14_089",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          27299,
+          27300
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_29400_31499.json",
+      "sha256": "138252fad909860500b8dcf6af417046dbb9c63fd0828d4a63495845f5085f19",
+      "frames_inclusive": [
+        29400,
+        31499
+      ],
+      "segments": 49,
+      "observed_source_frames_in_scope": 509,
+      "first_segment": "PART15_001",
+      "last_segment": "PART15_049",
+      "incoming_boundary": {
+        "kind": "cut",
+        "adjacent_evidence_frames": [
+          29399,
+          29400
+        ],
+        "joins_previous_segment": false,
+        "two_sided_source_evidence": true
+      }
+    },
+    {
+      "kind": "frozen_source_map",
+      "path": "analysis/shotmap_31500_34014.json",
+      "sha256": "8ac2d4b4e46fd55a3f17087e31d840830f020290127645abdb4936b00bf62fec",
+      "frames_inclusive": [
+        31500,
+        34014
+      ],
+      "segments": 48,
+      "observed_source_frames_in_scope": 536,
+      "first_segment": "PART16_001",
+      "last_segment": "PART16_048",
+      "incoming_boundary": {
+        "kind": "continuation",
+        "adjacent_evidence_frames": [
+          31499,
+          31500
+        ],
+        "joins_previous_segment": true,
+        "two_sided_source_evidence": true
+      }
+    }
+  ],
+  "verification": {
+    "method": "Read frozen JSON records only. Checked source identity, exact range coverage, all underlying segment ranges, explicit observation counts, and adjacent evidence on both sides of each partition. No new video review or research.",
+    "production_status_imported": false,
+    "source_files_modified": false,
+    "timeline_or_checkpoint_modified": false
+  }
+}

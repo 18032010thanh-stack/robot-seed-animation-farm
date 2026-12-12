@@ -1,0 +1,28 @@
+{
+  "status": "ACTUAL_W1_REVIEWED_REJECTED_WRONG_PAINT_TEXTURE",
+  "frame": 8098,
+  "source_sha256": "08ffaa430f34f9083c43fddc50c6ff1d2f52a978eb88bfd30181eb8ae659628f",
+  "png_sha256": "dc89a1798c73cdbc3845a8a8c6e74d61dff13e520330036561f4f32bf490be2d",
+  "receipt": "outputs/source-snapshots/room-r10w1/outputs/native-08ffaa430f34f908/F008098.json",
+  "native_stats": {
+    "build_seconds": 12.587237159001234,
+    "render_seconds": 27.176327368000784,
+    "mesh_objects": 1197,
+    "triangles": 213818,
+    "image_backed_inputs": 0,
+    "external_reference_images": 0
+  },
+  "comparison": [
+    "outputs/compare-r10-wall-w1/WALL_LEFT_W1_COMPARE_F008098.png",
+    "outputs/compare-r10-wall-w1/WALL_RIGHT_W1_COMPARE_F008098.png"
+  ],
+  "temporal_shift_frames": 0,
+  "observed": [
+    "Opaque noise field renders successfully without image inputs, but covers large panel areas with dense, fine connected mottling.",
+    "Source paint loss is a combination of sparse flat irregular flakes, directional scuffs and worn seams; the W1 result reads as rough plaster rather than the source painted steel.",
+    "Reducing isolated old flakes alone does not provide the source layout; simply lowering noise amplitude would preserve the wrong distribution.",
+    "Active roomM and R10 cloud source are unchanged."
+  ],
+  "decision": "Reject W1 as a working replacement. W2 returns to M broad pigment and uses sparse source-directed native contours/scuffs, preserving downstream RNG and untouched assets.",
+  "graphics_pass": false
+}

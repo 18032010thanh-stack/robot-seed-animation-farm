@@ -1,0 +1,3957 @@
+{
+  "schema_version": 2,
+  "status": "SOURCE_BOUNDARIES_VERIFIED_WITH_EXPLICIT_SAMPLING_LIMITS",
+  "source": {
+    "source_ref": "sediment://file_00000000930881f5a09d639e9b853288",
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frame_indexing": "zero-indexed decoded frames; CFR",
+    "privacy": "User-provided reference and QA extracts remain private. No reference raster is a production asset."
+  },
+  "scope": {
+    "frames_inclusive": [
+      31500,
+      34014
+    ],
+    "time_seconds_half_open": [
+      1050.0,
+      1133.8333333333333
+    ],
+    "last_frame_timestamp_seconds": 1133.8,
+    "purpose": "Final source range, from incoming palm insert through the actual last picture frame; bounded editorial/action map, not a final production approval."
+  },
+  "verification": {
+    "reused_inputs": [
+      "analysis/candidate_cuts.json",
+      "analysis/shotmap_25200_27299.json (schema/extraction method)",
+      "analysis/analysis_end.json (prior sparse context only)"
+    ],
+    "method": "Exact global FFmpeg select(n), no input seeking. Viewed all 46 candidate adjacent triplets, every 15-frame grid sample, incoming endpoint pair and terminal 34014, 13 dense windows totaling 286 frame positions, and 15 original 1920 x 1080 details. Prior extraction scripts/schema were reused and adapted.",
+    "tool_resolution": [
+      480,
+      270
+    ],
+    "full_resolution_detail_frames": [
+      31515,
+      31685,
+      31815,
+      31980,
+      32050,
+      32145,
+      32415,
+      32520,
+      32550,
+      32600,
+      32850,
+      32940,
+      33345,
+      33375,
+      34014
+    ],
+    "full_resolution_detail_size": [
+      1920,
+      1080
+    ],
+    "new_full_resolution_detail_count": 15,
+    "candidate_total": 46,
+    "candidates_reviewed": 46,
+    "extra_boundaries_not_in_candidates": [
+      31508,
+      32041,
+      32103,
+      32427
+    ],
+    "boundary_counts": {
+      "continuation": 1,
+      "wipe_insert": 3,
+      "wipe_return": 3,
+      "cut": 39,
+      "style_insert": 1,
+      "style_return": 1
+    },
+    "segment_count": 48,
+    "inspected_unique_frames_inside_range": 536,
+    "additional_boundary_evidence_frames": [
+      31499
+    ],
+    "exact_inspected_source_frames": [
+      31499,
+      31500,
+      31501,
+      31502,
+      31503,
+      31504,
+      31505,
+      31506,
+      31507,
+      31508,
+      31509,
+      31510,
+      31511,
+      31512,
+      31513,
+      31514,
+      31515,
+      31516,
+      31517,
+      31518,
+      31519,
+      31520,
+      31521,
+      31522,
+      31523,
+      31524,
+      31525,
+      31526,
+      31527,
+      31528,
+      31529,
+      31530,
+      31545,
+      31560,
+      31575,
+      31590,
+      31605,
+      31620,
+      31635,
+      31638,
+      31639,
+      31640,
+      31650,
+      31665,
+      31672,
+      31673,
+      31674,
+      31679,
+      31680,
+      31681,
+      31682,
+      31683,
+      31684,
+      31685,
+      31686,
+      31687,
+      31688,
+      31689,
+      31690,
+      31691,
+      31692,
+      31693,
+      31694,
+      31695,
+      31696,
+      31710,
+      31724,
+      31725,
+      31726,
+      31740,
+      31755,
+      31770,
+      31785,
+      31800,
+      31815,
+      31830,
+      31845,
+      31860,
+      31875,
+      31890,
+      31905,
+      31920,
+      31934,
+      31935,
+      31936,
+      31937,
+      31938,
+      31939,
+      31940,
+      31941,
+      31942,
+      31943,
+      31944,
+      31945,
+      31946,
+      31947,
+      31948,
+      31949,
+      31950,
+      31951,
+      31952,
+      31953,
+      31954,
+      31955,
+      31956,
+      31957,
+      31958,
+      31959,
+      31960,
+      31961,
+      31962,
+      31963,
+      31964,
+      31965,
+      31966,
+      31980,
+      31995,
+      31996,
+      31997,
+      31998,
+      32010,
+      32025,
+      32040,
+      32041,
+      32042,
+      32043,
+      32044,
+      32045,
+      32046,
+      32047,
+      32048,
+      32049,
+      32050,
+      32051,
+      32052,
+      32053,
+      32054,
+      32055,
+      32056,
+      32057,
+      32058,
+      32070,
+      32085,
+      32100,
+      32101,
+      32102,
+      32103,
+      32104,
+      32105,
+      32106,
+      32107,
+      32108,
+      32115,
+      32128,
+      32129,
+      32130,
+      32131,
+      32132,
+      32133,
+      32134,
+      32135,
+      32136,
+      32137,
+      32138,
+      32139,
+      32140,
+      32141,
+      32142,
+      32143,
+      32144,
+      32145,
+      32160,
+      32162,
+      32163,
+      32164,
+      32175,
+      32190,
+      32199,
+      32200,
+      32201,
+      32205,
+      32210,
+      32211,
+      32212,
+      32218,
+      32219,
+      32220,
+      32221,
+      32222,
+      32223,
+      32224,
+      32225,
+      32226,
+      32227,
+      32228,
+      32229,
+      32230,
+      32235,
+      32246,
+      32247,
+      32248,
+      32250,
+      32265,
+      32280,
+      32285,
+      32286,
+      32287,
+      32295,
+      32310,
+      32325,
+      32340,
+      32355,
+      32370,
+      32385,
+      32400,
+      32401,
+      32402,
+      32415,
+      32422,
+      32423,
+      32424,
+      32425,
+      32426,
+      32427,
+      32428,
+      32429,
+      32430,
+      32445,
+      32453,
+      32454,
+      32455,
+      32460,
+      32473,
+      32474,
+      32475,
+      32490,
+      32502,
+      32503,
+      32504,
+      32505,
+      32506,
+      32507,
+      32508,
+      32509,
+      32510,
+      32511,
+      32512,
+      32513,
+      32514,
+      32515,
+      32516,
+      32517,
+      32518,
+      32519,
+      32520,
+      32521,
+      32522,
+      32533,
+      32534,
+      32535,
+      32550,
+      32553,
+      32554,
+      32555,
+      32565,
+      32580,
+      32584,
+      32585,
+      32586,
+      32595,
+      32600,
+      32601,
+      32602,
+      32610,
+      32625,
+      32640,
+      32655,
+      32666,
+      32667,
+      32668,
+      32670,
+      32684,
+      32685,
+      32686,
+      32700,
+      32704,
+      32705,
+      32706,
+      32707,
+      32708,
+      32709,
+      32710,
+      32711,
+      32712,
+      32713,
+      32714,
+      32715,
+      32716,
+      32717,
+      32718,
+      32719,
+      32720,
+      32721,
+      32722,
+      32723,
+      32724,
+      32725,
+      32726,
+      32727,
+      32728,
+      32729,
+      32730,
+      32731,
+      32732,
+      32745,
+      32760,
+      32762,
+      32763,
+      32764,
+      32775,
+      32790,
+      32805,
+      32820,
+      32835,
+      32836,
+      32837,
+      32838,
+      32850,
+      32865,
+      32867,
+      32868,
+      32869,
+      32880,
+      32895,
+      32910,
+      32925,
+      32926,
+      32927,
+      32940,
+      32948,
+      32949,
+      32950,
+      32951,
+      32952,
+      32953,
+      32954,
+      32955,
+      32956,
+      32957,
+      32958,
+      32959,
+      32960,
+      32961,
+      32962,
+      32963,
+      32964,
+      32965,
+      32966,
+      32967,
+      32968,
+      32969,
+      32970,
+      32971,
+      32972,
+      32985,
+      33000,
+      33008,
+      33009,
+      33010,
+      33015,
+      33030,
+      33045,
+      33060,
+      33075,
+      33089,
+      33090,
+      33091,
+      33105,
+      33120,
+      33125,
+      33126,
+      33127,
+      33128,
+      33129,
+      33130,
+      33131,
+      33132,
+      33133,
+      33134,
+      33135,
+      33136,
+      33137,
+      33138,
+      33139,
+      33140,
+      33141,
+      33142,
+      33143,
+      33144,
+      33145,
+      33146,
+      33147,
+      33148,
+      33149,
+      33150,
+      33151,
+      33152,
+      33153,
+      33154,
+      33155,
+      33156,
+      33157,
+      33158,
+      33159,
+      33160,
+      33161,
+      33162,
+      33163,
+      33164,
+      33165,
+      33180,
+      33195,
+      33210,
+      33213,
+      33214,
+      33215,
+      33225,
+      33240,
+      33243,
+      33244,
+      33245,
+      33255,
+      33267,
+      33268,
+      33269,
+      33270,
+      33285,
+      33288,
+      33289,
+      33290,
+      33300,
+      33303,
+      33304,
+      33305,
+      33315,
+      33330,
+      33345,
+      33353,
+      33354,
+      33355,
+      33360,
+      33375,
+      33390,
+      33405,
+      33420,
+      33433,
+      33434,
+      33435,
+      33450,
+      33465,
+      33480,
+      33495,
+      33510,
+      33525,
+      33540,
+      33541,
+      33542,
+      33543,
+      33555,
+      33570,
+      33585,
+      33600,
+      33615,
+      33625,
+      33626,
+      33627,
+      33630,
+      33645,
+      33651,
+      33652,
+      33653,
+      33660,
+      33675,
+      33690,
+      33705,
+      33720,
+      33735,
+      33750,
+      33765,
+      33773,
+      33774,
+      33775,
+      33780,
+      33795,
+      33810,
+      33825,
+      33840,
+      33853,
+      33854,
+      33855,
+      33870,
+      33885,
+      33893,
+      33894,
+      33895,
+      33900,
+      33915,
+      33928,
+      33929,
+      33930,
+      33931,
+      33932,
+      33933,
+      33934,
+      33935,
+      33936,
+      33937,
+      33938,
+      33939,
+      33940,
+      33941,
+      33942,
+      33943,
+      33944,
+      33945,
+      33946,
+      33947,
+      33948,
+      33949,
+      33950,
+      33951,
+      33952,
+      33960,
+      33975,
+      33990,
+      34005,
+      34014
+    ],
+    "coverage_check": {
+      "timeline_frames": 2515,
+      "contiguous": true,
+      "regular_grid_interval_frames": 15,
+      "dense_window_count": 13,
+      "candidate_pages_viewed": 8,
+      "regular_pages_viewed": 9,
+      "dense_pages_viewed": 20,
+      "all_candidates_have_exact_adjacent_evidence": true
+    },
+    "endpoint": {
+      "incoming": "31499→31500 is continuation of the purple-lit open palm and white glint. Neighbor map 29400–31499 owns the prior shot start; no new cut is invented at 31500.",
+      "outgoing": "34014 at 1133.8 s is the actual last source picture. Its display duration ends 1133.833333 s; no frame 34015, fade or endcard is added. AAC tail is a separate integration concern."
+    },
+    "limits": [
+      "Only 537 listed unique source frames were inspected (536 inside range plus 31499). This is not exhaustive frame-by-frame viewing of the full 83.833333 seconds.",
+      "The 15-frame grid cannot exclude every brief event between samples.13 listed dense windows are exhaustive only within their endpoints.",
+      "Original-resolution detail review is limited to 15 frames. Facial timing, cloth/contact geometry and effects require shot-level specification and actual Blender comparisons.",
+      "32704–32 contains strong defocus/whip movement; an edit concealed by blur cannot be proven absent. Later 32733–62 remains grid/candidate sampling.",
+      "Exact first screen-glitch onset 32941–48 and exact late disappearance of protagonist after the ending dense window are unresolved.",
+      "This task did not listen to audio, play synchronized video at normal speed, render Blender or approve graphics/motion/final quality."
+    ],
+    "audio": "Not evaluated in this task; existing private ASR/audio audit remains separate."
+  },
+  "candidate_review_fields": [
+    "frame",
+    "classification"
+  ],
+  "candidate_review": [
+    [
+      31527,
+      "wipe_return"
+    ],
+    [
+      31639,
+      "internal head bow / expression motion, not a new shot"
+    ],
+    [
+      31673,
+      "cut"
+    ],
+    [
+      31725,
+      "cut"
+    ],
+    [
+      31997,
+      "cut"
+    ],
+    [
+      32053,
+      "wipe_return"
+    ],
+    [
+      32104,
+      "within cyan entry wipe that begins 32103, not the onset"
+    ],
+    [
+      32129,
+      "cut"
+    ],
+    [
+      32163,
+      "cut"
+    ],
+    [
+      32200,
+      "cut"
+    ],
+    [
+      32211,
+      "cut"
+    ],
+    [
+      32224,
+      "wipe_return"
+    ],
+    [
+      32247,
+      "cut"
+    ],
+    [
+      32286,
+      "cut"
+    ],
+    [
+      32401,
+      "cut"
+    ],
+    [
+      32425,
+      "style_insert"
+    ],
+    [
+      32454,
+      "cut"
+    ],
+    [
+      32474,
+      "cut"
+    ],
+    [
+      32503,
+      "cut"
+    ],
+    [
+      32519,
+      "cut"
+    ],
+    [
+      32521,
+      "cut"
+    ],
+    [
+      32534,
+      "cut"
+    ],
+    [
+      32554,
+      "cut"
+    ],
+    [
+      32585,
+      "cut"
+    ],
+    [
+      32601,
+      "cut"
+    ],
+    [
+      32667,
+      "internal hand/body pose and focus change, not a new shot"
+    ],
+    [
+      32685,
+      "cut"
+    ],
+    [
+      32763,
+      "cut"
+    ],
+    [
+      32837,
+      "cut"
+    ],
+    [
+      32868,
+      "cut"
+    ],
+    [
+      32926,
+      "cut"
+    ],
+    [
+      33009,
+      "cut"
+    ],
+    [
+      33090,
+      "cut"
+    ],
+    [
+      33214,
+      "cut"
+    ],
+    [
+      33244,
+      "cut"
+    ],
+    [
+      33268,
+      "cut"
+    ],
+    [
+      33289,
+      "cut"
+    ],
+    [
+      33304,
+      "cut"
+    ],
+    [
+      33354,
+      "cut"
+    ],
+    [
+      33434,
+      "cut"
+    ],
+    [
+      33542,
+      "cut"
+    ],
+    [
+      33626,
+      "cut"
+    ],
+    [
+      33652,
+      "cut"
+    ],
+    [
+      33774,
+      "cut"
+    ],
+    [
+      33854,
+      "cut"
+    ],
+    [
+      33894,
+      "cut"
+    ]
+  ],
+  "resolved_target_intervals": [
+    {
+      "range": [
+        31500,
+        31530
+      ],
+      "result": "Palm glint/ring continues through 31507. Gold line/face-opening wipe 31508–10 reaches full face 31511. Gray-fringed face remains through 31526; return wipe 31527–29 reaches clear Daybreak 31530.",
+      "evidence_frames": [
+        31507,
+        31508,
+        31509,
+        31510,
+        31511,
+        31526,
+        31527,
+        31528,
+        31529,
+        31530
+      ]
+    },
+    {
+      "range": [
+        31679,
+        31696
+      ],
+      "result": "Chest view remains continuous. REGEN 31 s dims at 31694; two dashes replace it 31695. Nearby luminous beads/filaments weaken; no cut.",
+      "evidence_frames": [
+        31679,
+        31685,
+        31693,
+        31694,
+        31695,
+        31696
+      ]
+    },
+    {
+      "range": [
+        31934,
+        31966
+      ],
+      "result": "Continuous camera push/reframe while white diagrams disintegrate. GIVE-UP-ITIS writes on from 31954 and is complete by 31965. No extra cut at 31950.",
+      "evidence_frames": [
+        31934,
+        31940,
+        31949,
+        31950,
+        31953,
+        31954,
+        31960,
+        31965,
+        31966
+      ]
+    },
+    {
+      "range": [
+        32040,
+        32058
+      ],
+      "result": "Cyan entry line 32041, partial insert 32042–43, full glazed-opening image 32044–52. Cyan return 32053–55; full protagonist 32056. Brief insert must be retained.",
+      "evidence_frames": [
+        32040,
+        32041,
+        32042,
+        32043,
+        32044,
+        32052,
+        32053,
+        32054,
+        32055,
+        32056
+      ]
+    },
+    {
+      "range": [
+        32100,
+        32108
+      ],
+      "result": "Chamber entry begins 32103, before metric candidate 32104. Partial 32103–05; full chamber 32106.",
+      "evidence_frames": [
+        32102,
+        32103,
+        32104,
+        32105,
+        32106
+      ]
+    },
+    {
+      "range": [
+        32130,
+        32144
+      ],
+      "result": "Display reads 1.0 s through 32139; glyph crossfade/overlap 32140–41; clear 11.0 s 32142 onward. This is not an OCR correction to 1.0.",
+      "evidence_frames": [
+        32139,
+        32140,
+        32141,
+        32142,
+        32144
+      ]
+    },
+    {
+      "range": [
+        32218,
+        32230
+      ],
+      "result": "Wide chamber 11.0 s dims 32219 and shows 1.0 s 32220. Gold return wipe 32224–26; full Daybreak 32227.",
+      "evidence_frames": [
+        32218,
+        32219,
+        32220,
+        32223,
+        32224,
+        32225,
+        32226,
+        32227
+      ]
+    },
+    {
+      "range": [
+        32422,
+        32430
+      ],
+      "result": "Small sphere moves/shrinks beside fingers before high-contrast frame 32425.32426 partly recovers; full color 32427. No new environment is introduced by the flash.",
+      "evidence_frames": [
+        32422,
+        32423,
+        32424,
+        32425,
+        32426,
+        32427,
+        32428,
+        32429,
+        32430
+      ]
+    },
+    {
+      "range": [
+        32503,
+        32521
+      ],
+      "result": "Pale house/roof beam with growing bloom and small rectangular debris continues through 32518.32519 is an abrupt matched-house cut to orange burning state;32521 cuts to bowed Daybreak.",
+      "evidence_frames": [
+        32503,
+        32510,
+        32515,
+        32516,
+        32517,
+        32518,
+        32519,
+        32520,
+        32521
+      ]
+    },
+    {
+      "range": [
+        32704,
+        32732
+      ],
+      "result": "Tower image of stacked Daybreak portraits travels through heavy blur to the plaza/screen. No visible hard cut is identified in this dense interval; blur limits certainty about hidden edits.",
+      "evidence_frames": [
+        32704,
+        32710,
+        32713,
+        32718,
+        32722,
+        32725,
+        32732
+      ]
+    },
+    {
+      "range": [
+        32948,
+        32972
+      ],
+      "result": "Facade and camera view persist while screen content splits into displaced strips. New crying-Daybreak feed first appears 32957; aligned image present 32968. First glitch onset precedes or equals 32948 and is not exactly bracketed.",
+      "evidence_frames": [
+        32948,
+        32952,
+        32956,
+        32957,
+        32962,
+        32967,
+        32968,
+        32972
+      ]
+    },
+    {
+      "range": [
+        33125,
+        33165
+      ],
+      "result": "Continuous aerial travel from crater/plaza to city facades. A screen switches parade→crater at 33143; this is an internal display edit, not a full-image shot cut. Small red-lit aircraft crosses near the roof.",
+      "evidence_frames": [
+        33125,
+        33135,
+        33142,
+        33143,
+        33144,
+        33150,
+        33160,
+        33165
+      ]
+    },
+    {
+      "range": [
+        33928,
+        33952
+      ],
+      "result": "Rear walking view continuously pulls back and tilts up. Intermittent black borders/corners accompany small image scale/roll changes; these are retained as observed image behavior, not separate cuts.",
+      "evidence_frames": [
+        33928,
+        33931,
+        33932,
+        33933,
+        33940,
+        33945,
+        33950,
+        33952
+      ]
+    }
+  ],
+  "observed_design": {
+    "graphics": "Primary characters have heavy dark contours, flatter white/lavender cloth planes and strongly shaped facial shadows. Environments combine thin outlined spatial geometry, painted-looking foliage/cloud masses and smoother light gradients. These are visible traits, not proof of the original renderer or tools.",
+    "environment_contrast": "Rainy blue-black crater/city is interrupted by cool scratched industrial interiors, pale house recollection, orange house fire, warm bar and blue hospital ward. Exact grading/state changes carry the transitions.",
+    "continuity_details": [
+      "Gold and cyan strip wipes take 3 frames from first line/partial image to last residue, then clear destination; starting a wipe at the metric peak would shift timing.",
+      "REGEN uses stencil-like glyph cuts, scanlines, glow and pulse/round highlights. Observed values 31 s, --, 1.0 s and 11.0 s must not be homogenized.",
+      "Chest damage in 31685 is a dark-edged purple patch with muted gold stripe. Bright worm-like/gold filaments and dots also sit outside the patch; one generic central glow would misplace them.",
+      "White diagram contains a reclining figure on crossed-leg bed, a barred rectangle, a barbed horizontal line and tallies; later it disintegrates and writes GIVE-UP-ITIS. It is not a bone overlay.",
+      "Full 32415 shows a separate pale sphere with its own gray crescent/white highlight beside protagonist fingertips; its material/meaning remains unknown.",
+      "House motif requires intact/pale, roof-burst and orange burning states, picket fence, bicycle, porch string lights, yellow mailbox and distinct trees.32519 changes state/framing abruptly.",
+      "At 32550 Daybreak has halo and intact suit while carrying the small curl-haired figure in an oversized smiling-sun shirt; palm/forearm occludes the small face. Present injured Daybreak uses different tear, damage and collar states.",
+      "Drone lens contains the crater/pair reflection, thin curved highlights, angular translucent facets and small round droplet-like circles; red indicator is a separate glow.",
+      "Billboard typography explicitly shows HERO, VILLAIN, 100 G, PANORA, LIVE and a repeating A SUPER-VILLAIN IS LOOSE ticker before the feed glitch. Building grid and hanging foreground shapes remain outside the digital distortion.",
+      "Full 33345 corrects the thumbnail ambiguity: fan pulls printed outer clothing over head and reveals a white sleeveless layer. Do not replace this action by a simple necklace gesture.",
+      "Full 33375 corrects another thumbnail ambiguity: green sleeve ends in visible fingers releasing the sun emblem. Emblem has a laughing face, pink cheeks and dashed seam-like ring; puddle contains a blurred, grid-striped display reflection.",
+      "Final image 34014 retains large tan trees, sharply outlined broken slabs, small sun object, dark clouds, lit facades and bright aircraft/spotlight flare. Protagonist is not clearly distinguishable at this last frame; no new ending is inferred."
+    ],
+    "design_role_inferred": "The calm, simpler protagonist expression contrasts with Daybreak's detailed tears and increasingly public display imagery. Repeated sun branding shifts across shirt, signs, discarded emblems and final ground object. This is a visual interpretation, not an audio/transcript claim."
+  },
+  "reuse_plan_inferred": [
+    {
+      "group": "primary_character_states",
+      "source_frames": [
+        [
+          31527,
+          32040
+        ],
+        [
+          32053,
+          32102
+        ],
+        [
+          32224,
+          32246
+        ],
+        [
+          32286,
+          32453
+        ],
+        [
+          32474,
+          32502
+        ],
+        [
+          32521,
+          32533
+        ],
+        [
+          32554,
+          32684
+        ],
+        [
+          32763,
+          32836
+        ],
+        [
+          32868,
+          32925
+        ],
+        [
+          33434,
+          33625
+        ],
+        [
+          33652,
+          33773
+        ],
+        [
+          33854,
+          34014
+        ]
+      ],
+      "candidate_reuse": "Mature protagonist/Daybreak base proportions and palettes with separate current damage, tear, face, hand, body and clothing states.",
+      "reason": "Repeated characters do support shared assets, but gesture/focus, tears, hole shapes and hand sphere timing differ. No existing rig or scene is declared passed by this map."
+    },
+    {
+      "group": "industrial_chamber_and_displays",
+      "source_frames": [
+        [
+          32041,
+          32052
+        ],
+        [
+          32103,
+          32223
+        ]
+      ],
+      "candidate_reuse": "Blue room, round door, observation window, floor/pad and electronic display; native-authored stencil text/scanlines.",
+      "reason": "Short insert and longer flashback share motifs but use distinct views and numeral states. Full small-character pose and TV scene remain required."
+    },
+    {
+      "group": "house_fire_recollection",
+      "source_frames": [
+        [
+          32247,
+          32285
+        ],
+        [
+          32454,
+          32473
+        ],
+        [
+          32503,
+          32520
+        ],
+        [
+          32534,
+          32553
+        ]
+      ],
+      "candidate_reuse": "One matched house/yard/porch asset with distinct intact, beam-burst and burning states; native fire/smoke shapes and child/sun shirt.",
+      "reason": "Same recognizable house supports reuse; abrupt state/framing changes and close porch character interaction need separate scene controls."
+    },
+    {
+      "group": "rainy_crater_city_shell",
+      "source_frames": [
+        [
+          31527,
+          32040
+        ],
+        [
+          32053,
+          32102
+        ],
+        [
+          32224,
+          32246
+        ],
+        [
+          32286,
+          32453
+        ],
+        [
+          32474,
+          32502
+        ],
+        [
+          32521,
+          32533
+        ],
+        [
+          32554,
+          32684
+        ],
+        [
+          32763,
+          32925
+        ],
+        [
+          33090,
+          33243
+        ],
+        [
+          33434,
+          34014
+        ]
+      ],
+      "candidate_reuse": "Fractured plaza, dark wreckage, city facades, tan trees, fountain and rain, with matched camera paths and localized character contact.",
+      "reason": "Perspective travels widely and wet light/foreground layers vary; a single flat image would not supply the observed parallax or occlusions."
+    },
+    {
+      "group": "native_broadcast_content",
+      "source_frames": [
+        [
+          32163,
+          32199
+        ],
+        [
+          32685,
+          32762
+        ],
+        [
+          32926,
+          33243
+        ],
+        [
+          33626,
+          33651
+        ],
+        [
+          33774,
+          33853
+        ]
+      ],
+      "candidate_reuse": "Re-rendered native character/parade inserts for displays/reflections, with screen grid, framing, ticker, segmented glitches and rising static.",
+      "reason": "Several environments show related broadcast content. Only newly authored/native outputs may become render inputs; source screenshots are not substitute display assets."
+    },
+    {
+      "group": "drone_camera_and_aircraft",
+      "source_frames": [
+        [
+          32685,
+          32762
+        ],
+        [
+          32837,
+          32867
+        ],
+        [
+          33009,
+          33089
+        ],
+        [
+          33090,
+          33213
+        ],
+        [
+          33894,
+          34014
+        ]
+      ],
+      "candidate_reuse": "Camera housing/lens/rings, red indicator and separately identified small aircraft/light motifs.",
+      "reason": "Close lens reflection and distant moving silhouettes require different levels of detail. Exact aircraft identity/relationship is not established in every view."
+    },
+    {
+      "group": "secondary_viewer_locations",
+      "source_frames": [
+        [
+          33214,
+          33353
+        ],
+        [
+          33626,
+          33651
+        ]
+      ],
+      "candidate_reuse": "Plaza crowd variants, bar patrons/props, ward patients/beds and fan clothing layers.",
+      "reason": "Brief reaction shots still contain distinct cast, wardrobe and surroundings; they cannot be omitted or replaced by a generic crowd."
+    },
+    {
+      "group": "sun_emblem_and_wet_contact",
+      "source_frames": [
+        [
+          32534,
+          32553
+        ],
+        [
+          33304,
+          33433
+        ],
+        [
+          33626,
+          33651
+        ],
+        [
+          33894,
+          34014
+        ]
+      ],
+      "candidate_reuse": "Authored sun-face motif adapted to shirt print, loose emblem and tiny ground object; puddle reflection/ripple system.",
+      "reason": "Motif reuse is plausible, but shirt, patch-like emblem and small final object are visibly different uses/scales; precise identity/material equivalence is unproven."
+    },
+    {
+      "group": "graphic_transition_and_chalk_components",
+      "source_frames": [
+        [
+          31508,
+          31529
+        ],
+        [
+          31725,
+          31996
+        ],
+        [
+          32041,
+          32055
+        ],
+        [
+          32103,
+          32105
+        ],
+        [
+          32224,
+          32226
+        ],
+        [
+          32425,
+          32426
+        ]
+      ],
+      "candidate_reuse": "Native strip masks/border glows, white line reveal/particle breakup and source-matched threshold treatment.",
+      "reason": "Exact shapes and frame windows carry timing. Reuse building blocks only after actual scene validation, not a generic wipe/flash preset."
+    }
+  ],
+  "shots": [
+    {
+      "id": "PART16_001",
+      "frames_inclusive": [
+        31500,
+        31507
+      ],
+      "time_seconds_half_open": [
+        1050.0,
+        1050.2666666666667
+      ],
+      "transition_in": {
+        "kind": "continuation",
+        "evidence_frames": [
+          31499,
+          31500
+        ],
+        "observed": "31499 and 31500 show the same purple palm/white glint composition; this is continuation across the analysis partition."
+      },
+      "observed": {
+        "environment": "purple_hand_insert",
+        "characters": [
+          "unidentified hand/forearm"
+        ],
+        "action": "Purple-lit open palm holds a brilliant white point; thin rays and a ring expand around it.",
+        "camera": "Extreme hand/forearm detail matching 31499.",
+        "props": [
+          "sleeve",
+          "palm"
+        ],
+        "effects": [
+          "purple spill",
+          "white glint",
+          "expanding ring"
+        ]
+      },
+      "inspected_frames": [
+        31500,
+        31501,
+        31502,
+        31503,
+        31504,
+        31505,
+        31506,
+        31507
+      ],
+      "uncertainty": "Hand identity/relationship to the following adult face is not established from this bounded range."
+    },
+    {
+      "id": "PART16_002",
+      "frames_inclusive": [
+        31508,
+        31526
+      ],
+      "time_seconds_half_open": [
+        1050.2666666666667,
+        1050.9
+      ],
+      "transition_in": {
+        "kind": "wipe_insert",
+        "evidence_frames": [
+          31507,
+          31508
+        ],
+        "observed": "A gold line appears at 31508; face strip opens 31509–10 and fills the image 31511.",
+        "active_frames_inclusive": [
+          31508,
+          31510
+        ],
+        "first_unmixed_frame": 31511
+      },
+      "observed": {
+        "environment": "gray_fringe_face_insert",
+        "characters": [
+          "gray-fringed adult-looking face; identity not established in this range"
+        ],
+        "action": "A thin gold diagonal line opens into an adult-looking face with gray-brown fringe, brown eyes, forehead and mouth-side lines; pale blue collar and side forms frame the face.",
+        "camera": "Extreme frontal face close-up; gold strip expands to full view by 31511.",
+        "props": [
+          "pale blue collar",
+          "gray-brown fringe"
+        ],
+        "effects": [
+          "gold-edged expanding strip",
+          "soft face shading"
+        ]
+      },
+      "inspected_frames": [
+        31508,
+        31509,
+        31510,
+        31511,
+        31512,
+        31513,
+        31514,
+        31515,
+        31516,
+        31517,
+        31518,
+        31519,
+        31520,
+        31521,
+        31522,
+        31523,
+        31524,
+        31525,
+        31526
+      ],
+      "uncertainty": "Adult appearance is observed from gray fringe and facial lines; identity, age and surrounding blue forms are not independently established."
+    },
+    {
+      "id": "PART16_003",
+      "frames_inclusive": [
+        31527,
+        31672
+      ],
+      "time_seconds_half_open": [
+        1050.9,
+        1055.7666666666667
+      ],
+      "transition_in": {
+        "kind": "wipe_return",
+        "evidence_frames": [
+          31526,
+          31527
+        ],
+        "observed": "Face image contracts in a gold-edged strip 31527–28; last gold line 31529, clear Daybreak 31530.",
+        "active_frames_inclusive": [
+          31527,
+          31529
+        ],
+        "first_unmixed_frame": 31530
+      },
+      "observed": {
+        "environment": "crater_daybreak_profile",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "A horizontal gold-edged face strip contracts, revealing injured Daybreak; he moves mouth and eyes then bends his head down.",
+        "camera": "Close side-profile/three-quarter view with dark wreckage behind.",
+        "props": [
+          "damaged white-gold suit",
+          "REGEN 31 s HUD"
+        ],
+        "effects": [
+          "forehead gold crack",
+          "rain",
+          "sweat"
+        ]
+      },
+      "inspected_frames": [
+        31527,
+        31528,
+        31529,
+        31530,
+        31545,
+        31560,
+        31575,
+        31590,
+        31605,
+        31620,
+        31635,
+        31638,
+        31639,
+        31640,
+        31650,
+        31665,
+        31672
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_004",
+      "frames_inclusive": [
+        31673,
+        31724
+      ],
+      "time_seconds_half_open": [
+        1055.7666666666667,
+        1057.5
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          31672,
+          31673
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_chest_detail",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Jagged purple chest patch has a dark outline and muted gold stripe; nearby luminous wavy filaments/beads fade while REGEN display changes from 31 s to dashes at 31695.",
+        "camera": "Close torso insert angled down.",
+        "props": [
+          "torn white suit",
+          "gold seam",
+          "REGEN HUD"
+        ],
+        "effects": [
+          "gold beads",
+          "scanlines",
+          "small pulse trace"
+        ]
+      },
+      "inspected_frames": [
+        31673,
+        31674,
+        31679,
+        31680,
+        31681,
+        31682,
+        31683,
+        31684,
+        31685,
+        31686,
+        31687,
+        31688,
+        31689,
+        31690,
+        31691,
+        31692,
+        31693,
+        31694,
+        31695,
+        31696,
+        31710,
+        31724
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_005",
+      "frames_inclusive": [
+        31725,
+        31996
+      ],
+      "time_seconds_half_open": [
+        1057.5,
+        1066.5666666666666
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          31724,
+          31725
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "crater_diagram_wide",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Protagonist stands beside seated Daybreak as white chalk-like lines draw a bed/reclining person, barred rectangle, barbed horizontal line and tallies. Diagram breaks into particles; continuous push/reframe ends with GIVE-UP-ITIS writing behind the pair.",
+        "camera": "Oblique wide shot moving toward the pair near the end.",
+        "props": [
+          "angular slabs",
+          "broken dark structure",
+          "GIVE-UP-ITIS label",
+          "loose dark strips/cables"
+        ],
+        "effects": [
+          "white diagram",
+          "particles",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        31725,
+        31726,
+        31740,
+        31755,
+        31770,
+        31785,
+        31800,
+        31815,
+        31830,
+        31845,
+        31860,
+        31875,
+        31890,
+        31905,
+        31920,
+        31934,
+        31935,
+        31936,
+        31937,
+        31938,
+        31939,
+        31940,
+        31941,
+        31942,
+        31943,
+        31944,
+        31945,
+        31946,
+        31947,
+        31948,
+        31949,
+        31950,
+        31951,
+        31952,
+        31953,
+        31954,
+        31955,
+        31956,
+        31957,
+        31958,
+        31959,
+        31960,
+        31961,
+        31962,
+        31963,
+        31964,
+        31965,
+        31966,
+        31980,
+        31995,
+        31996
+      ],
+      "uncertainty": "Individual chalk reveal/particle timing outside the dense 31934–66 window remains sampled every 15 frames. Dark foreground strips are visible; their exact source object is uncertain."
+    },
+    {
+      "id": "PART16_006",
+      "frames_inclusive": [
+        31997,
+        32040
+      ],
+      "time_seconds_half_open": [
+        1066.5666666666666,
+        1068.0333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          31996,
+          31997
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_crater_medium",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Protagonist faces seated Daybreak and changes hands from resting by hips to crossed/gesturing near chest, with worried brows and mouth movements.",
+        "camera": "Medium protagonist with Daybreak cropped lower-right.",
+        "props": [
+          "rubble bank",
+          "tan tree"
+        ],
+        "effects": [
+          "rain",
+          "soft city light"
+        ]
+      },
+      "inspected_frames": [
+        31997,
+        31998,
+        32010,
+        32025,
+        32040
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_007",
+      "frames_inclusive": [
+        32041,
+        32052
+      ],
+      "time_seconds_half_open": [
+        1068.0333333333333,
+        1068.4333333333334
+      ],
+      "transition_in": {
+        "kind": "wipe_insert",
+        "evidence_frames": [
+          32040,
+          32041
+        ],
+        "observed": "First cyan line 32041 opens into wall/window strip 32042–43; full insert 32044.",
+        "active_frames_inclusive": [
+          32041,
+          32043
+        ],
+        "first_unmixed_frame": 32044
+      },
+      "observed": {
+        "environment": "industrial_glazed_opening",
+        "characters": [],
+        "action": "Cyan strip opens onto a rectangular glazed opening containing a large dark circular form and diagonal white reflections; scratched blue panel stands right.",
+        "camera": "Straight-on wall/window insert with a mild inward move; full insert by 32044.",
+        "props": [
+          "rectangular glazed frame",
+          "dark circular form",
+          "scratched steel panel"
+        ],
+        "effects": [
+          "cyan wipe edge",
+          "cool shadows",
+          "glass reflection"
+        ]
+      },
+      "inspected_frames": [
+        32041,
+        32042,
+        32043,
+        32044,
+        32045,
+        32046,
+        32047,
+        32048,
+        32049,
+        32050,
+        32051,
+        32052
+      ],
+      "uncertainty": "The large dark circular form is visible through/within a glazed rectangle; its precise function is not established."
+    },
+    {
+      "id": "PART16_008",
+      "frames_inclusive": [
+        32053,
+        32102
+      ],
+      "time_seconds_half_open": [
+        1068.4333333333334,
+        1070.1
+      ],
+      "transition_in": {
+        "kind": "wipe_return",
+        "evidence_frames": [
+          32052,
+          32053
+        ],
+        "observed": "Wall/window view contracts through a cyan strip 32053–55; full protagonist 32056.",
+        "active_frames_inclusive": [
+          32053,
+          32055
+        ],
+        "first_unmixed_frame": 32056
+      },
+      "observed": {
+        "environment": "protagonist_crater_medium",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Chamber-window image contracts to a cyan strip, returning to protagonist gesturing across torso and speaking visibly toward seated Daybreak.",
+        "camera": "Same medium protagonist viewpoint with Daybreak cropped lower-right; clear return by 32056.",
+        "props": [
+          "rubble bank",
+          "tan tree"
+        ],
+        "effects": [
+          "cyan strip wipe",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        32053,
+        32054,
+        32055,
+        32056,
+        32057,
+        32058,
+        32070,
+        32085,
+        32100,
+        32101,
+        32102
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_009",
+      "frames_inclusive": [
+        32103,
+        32128
+      ],
+      "time_seconds_half_open": [
+        1070.1,
+        1070.9666666666667
+      ],
+      "transition_in": {
+        "kind": "wipe_insert",
+        "evidence_frames": [
+          32102,
+          32103
+        ],
+        "observed": "First cyan strip 32103 precedes candidate 32104; chamber fills the image 32106.",
+        "active_frames_inclusive": [
+          32103,
+          32105
+        ],
+        "first_unmixed_frame": 32106
+      },
+      "observed": {
+        "environment": "industrial_room_wide",
+        "characters": [
+          "small round-head protagonist"
+        ],
+        "action": "Cyan strip expands into cold blue chamber; a tiny prone round-headed figure rests on pad beneath REGEN 1.0 s screen.",
+        "camera": "High wide room view; full incoming view by 32106.",
+        "props": [
+          "round pressure door",
+          "blue steel panels",
+          "circular floor markings",
+          "pad",
+          "REGEN screen"
+        ],
+        "effects": [
+          "cyan strip wipe",
+          "cool blue light"
+        ]
+      },
+      "inspected_frames": [
+        32103,
+        32104,
+        32105,
+        32106,
+        32107,
+        32108,
+        32115,
+        32128
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_010",
+      "frames_inclusive": [
+        32129,
+        32162
+      ],
+      "time_seconds_half_open": [
+        1070.9666666666667,
+        1072.1
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32128,
+          32129
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "industrial_regen_screen",
+        "characters": [],
+        "action": "Close display changes fromREGEN 1.0 s toREGEN 11.0 s while pale circular pulses travel at upper-left.",
+        "camera": "Angled close-up gradually reorients.",
+        "props": [
+          "metal bezel",
+          "four screws",
+          "electronic text"
+        ],
+        "effects": [
+          "scanlines",
+          "digital glyph animation",
+          "circular pulse"
+        ]
+      },
+      "inspected_frames": [
+        32129,
+        32130,
+        32131,
+        32132,
+        32133,
+        32134,
+        32135,
+        32136,
+        32137,
+        32138,
+        32139,
+        32140,
+        32141,
+        32142,
+        32143,
+        32144,
+        32145,
+        32160,
+        32162
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_011",
+      "frames_inclusive": [
+        32163,
+        32199
+      ],
+      "time_seconds_half_open": [
+        1072.1,
+        1073.3333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32162,
+          32163
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "industrial_observation_tv",
+        "characters": [],
+        "action": "Camera moves through a small observation window toward a wall-mounted TV showing Daybreak on a sunny parade stage with raised crowd arms.",
+        "camera": "Fast push from blue metal wall/window into beige room.",
+        "props": [
+          "observation window",
+          "TV",
+          "parade sun disk",
+          "bunting"
+        ],
+        "effects": [
+          "warm TV image",
+          "cool scratched wall"
+        ]
+      },
+      "inspected_frames": [
+        32163,
+        32164,
+        32175,
+        32190,
+        32199
+      ],
+      "uncertainty": "TV parade content is observed at selected frames; exact identity with earlier parade renders has not been proven."
+    },
+    {
+      "id": "PART16_012",
+      "frames_inclusive": [
+        32200,
+        32210
+      ],
+      "time_seconds_half_open": [
+        1073.3333333333333,
+        1073.7
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32199,
+          32200
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "industrial_prone_child",
+        "characters": [
+          "small round-head protagonist"
+        ],
+        "action": "Small round-headed protagonist lies on his side, head on the floor/arm, eyes wide and sad with one hand folded near face.",
+        "camera": "Tight low floor-level close-up.",
+        "props": [
+          "pad",
+          "metal room floor"
+        ],
+        "effects": [
+          "warm light on face",
+          "cool outer vignette"
+        ]
+      },
+      "inspected_frames": [
+        32200,
+        32201,
+        32205,
+        32210
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_013",
+      "frames_inclusive": [
+        32211,
+        32223
+      ],
+      "time_seconds_half_open": [
+        1073.7,
+        1074.1333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32210,
+          32211
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "industrial_room_wide",
+        "characters": [
+          "small round-head protagonist"
+        ],
+        "action": "Tiny prone figure remains on pad beneath REGEN display, whose numeric state changes while a warm glow strengthens around the body.",
+        "camera": "High wide interior view.",
+        "props": [
+          "round pressure door",
+          "blue steel walls",
+          "cracked circular floor",
+          "target markings",
+          "wall screen"
+        ],
+        "effects": [
+          "warm pad glow",
+          "cool blue light"
+        ]
+      },
+      "inspected_frames": [
+        32211,
+        32212,
+        32218,
+        32219,
+        32220,
+        32221,
+        32222,
+        32223
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_014",
+      "frames_inclusive": [
+        32224,
+        32246
+      ],
+      "time_seconds_half_open": [
+        1074.1333333333334,
+        1074.9
+      ],
+      "transition_in": {
+        "kind": "wipe_return",
+        "evidence_frames": [
+          32223,
+          32224
+        ],
+        "observed": "Chamber contracts in a gold-edged strip 32224–26; full Daybreak 32227.",
+        "active_frames_inclusive": [
+          32224,
+          32226
+        ],
+        "first_unmixed_frame": 32227
+      },
+      "observed": {
+        "environment": "daybreak_crater_reaction",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Industrial room contracts inside a gold-edged strip; Daybreak appears around it and returns fully with anxious eyes and mouth movements.",
+        "camera": "Medium face and broad collar; clear return by 32227.",
+        "props": [
+          "white-gold suit",
+          "dark structural wreckage"
+        ],
+        "effects": [
+          "gold wipe edge",
+          "forehead crack",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        32224,
+        32225,
+        32226,
+        32227,
+        32228,
+        32229,
+        32230,
+        32235,
+        32246
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_015",
+      "frames_inclusive": [
+        32247,
+        32285
+      ],
+      "time_seconds_half_open": [
+        1074.9,
+        1076.2
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32246,
+          32247
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "burning_house_wide",
+        "characters": [],
+        "action": "Large flames emerge through roof and doorway of a small wooden house, with swelling dark smoke overhead.",
+        "camera": "Frontal wide house view with mild move.",
+        "props": [
+          "wood house",
+          "picket fence",
+          "trees",
+          "porch",
+          "mailbox"
+        ],
+        "effects": [
+          "orange flames",
+          "outlined smoke",
+          "embers"
+        ]
+      },
+      "inspected_frames": [
+        32247,
+        32248,
+        32250,
+        32265,
+        32280,
+        32285
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_016",
+      "frames_inclusive": [
+        32286,
+        32400
+      ],
+      "time_seconds_half_open": [
+        1076.2,
+        1080.0333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32285,
+          32286
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_stern_close",
+        "characters": [
+          "mature round-head protagonist"
+        ],
+        "action": "Protagonist's stern eyes widen into larger round pupils before lowering again; mouth and brows change.",
+        "camera": "Frontal chest/face close-up, slow approach.",
+        "props": [
+          "rubble bank"
+        ],
+        "effects": [
+          "rain",
+          "soft vignette"
+        ]
+      },
+      "inspected_frames": [
+        32286,
+        32287,
+        32295,
+        32310,
+        32325,
+        32340,
+        32355,
+        32370,
+        32385,
+        32400
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_017",
+      "frames_inclusive": [
+        32401,
+        32424
+      ],
+      "time_seconds_half_open": [
+        1080.0333333333333,
+        1080.8333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32400,
+          32401
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_low_between_legs",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Seated Daybreak looks up anxiously while protagonist leg and lowered hand frame left/top; a separate tiny pale sphere beside/below fingers moves/shrinks toward the later contrast flash.",
+        "camera": "Low oblique view beneath protagonist toward Daybreak.",
+        "props": [
+          "dark wreckage",
+          "small pale round object"
+        ],
+        "effects": [
+          "rain",
+          "sweat"
+        ]
+      },
+      "inspected_frames": [
+        32401,
+        32402,
+        32415,
+        32422,
+        32423,
+        32424
+      ],
+      "uncertainty": "Small pale sphere is separate from fingertips in the projected image; material, physical cause and unseen contact are not inferred."
+    },
+    {
+      "id": "PART16_018",
+      "frames_inclusive": [
+        32425,
+        32426
+      ],
+      "time_seconds_half_open": [
+        1080.8333333333333,
+        1080.9
+      ],
+      "transition_in": {
+        "kind": "style_insert",
+        "evidence_frames": [
+          32424,
+          32425
+        ],
+        "observed": "32424 is full color;32425 becomes strongly thresholded black/white, with partial color recovery 32426."
+      },
+      "observed": {
+        "environment": "daybreak_low_contrast_flash",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Same low view becomes stark black/white at 32425, with partial color recovery 32426; Daybreak face and protagonist hand retain projected composition.",
+        "camera": "Same low angle as 32424.",
+        "props": [
+          "hand",
+          "small pale sphere",
+          "dark wreckage"
+        ],
+        "effects": [
+          "threshold-like contrast flash",
+          "rain retained"
+        ]
+      },
+      "inspected_frames": [
+        32425,
+        32426
+      ],
+      "uncertainty": "Threshold-like visual appearance is observed; original compositing technique is unknown."
+    },
+    {
+      "id": "PART16_019",
+      "frames_inclusive": [
+        32427,
+        32453
+      ],
+      "time_seconds_half_open": [
+        1080.9,
+        1081.8
+      ],
+      "transition_in": {
+        "kind": "style_return",
+        "evidence_frames": [
+          32426,
+          32427
+        ],
+        "observed": "32426 still has blackened/partly recovered surfaces;32427 restores the full-color view without changing scene composition."
+      },
+      "observed": {
+        "environment": "daybreak_low_between_legs",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Full color returns while Daybreak continues looking upward and changing mouth shape; tiny pale sphere is no longer clearly distinguishable.",
+        "camera": "Low oblique view beneath protagonist; camera continues reframing.",
+        "props": [
+          "dark structural wreckage",
+          "protagonist leg/hand"
+        ],
+        "effects": [
+          "rain",
+          "sweat",
+          "soft light"
+        ]
+      },
+      "inspected_frames": [
+        32427,
+        32428,
+        32429,
+        32430,
+        32445,
+        32453
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_020",
+      "frames_inclusive": [
+        32454,
+        32473
+      ],
+      "time_seconds_half_open": [
+        1081.8,
+        1082.4666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32453,
+          32454
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "burning_house_mailbox",
+        "characters": [],
+        "action": "Closer house burns through multiple roof/window openings while flames and smoke cover porch.",
+        "camera": "Frontal near-wide house view.",
+        "props": [
+          "mailbox marked L.AND T.VARGA",
+          "porch railing",
+          "picket fence"
+        ],
+        "effects": [
+          "thick smoke",
+          "roof/window fire",
+          "embers"
+        ]
+      },
+      "inspected_frames": [
+        32454,
+        32455,
+        32460,
+        32473
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_021",
+      "frames_inclusive": [
+        32474,
+        32502
+      ],
+      "time_seconds_half_open": [
+        1082.4666666666667,
+        1083.4333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32473,
+          32474
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_tear_close",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Daybreak's worried face lowers; long white tear tracks appear beneath his eyes.",
+        "camera": "Close face and collar.",
+        "props": [
+          "damaged suit",
+          "tall white collar"
+        ],
+        "effects": [
+          "gold forehead crack",
+          "tear lines",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        32474,
+        32475,
+        32490,
+        32502
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_022",
+      "frames_inclusive": [
+        32503,
+        32518
+      ],
+      "time_seconds_half_open": [
+        1083.4333333333334,
+        1083.9666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32502,
+          32503
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "house_ignition",
+        "characters": [],
+        "action": "Pale daytime-looking house receives brilliant diagonal roof light; thin streaks, small rectangular roof pieces and a broad bloom expand through 32518.",
+        "camera": "Same frontal house composition during impact.",
+        "props": [
+          "roof",
+          "porch",
+          "fence",
+          "trees",
+          "mailbox"
+        ],
+        "effects": [
+          "diagonal beam",
+          "expanding bloom",
+          "roof pieces",
+          "thin radial streaks"
+        ]
+      },
+      "inspected_frames": [
+        32503,
+        32504,
+        32505,
+        32506,
+        32507,
+        32508,
+        32509,
+        32510,
+        32511,
+        32512,
+        32513,
+        32514,
+        32515,
+        32516,
+        32517,
+        32518
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_023",
+      "frames_inclusive": [
+        32519,
+        32520
+      ],
+      "time_seconds_half_open": [
+        1083.9666666666667,
+        1084.0333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32518,
+          32519
+        ],
+        "observed": "32518 is a pale, bright roof-burst view;32519 jumps to orange burning state with changed house/tree framing while matching the same house motif."
+      },
+      "observed": {
+        "environment": "house_burning_match",
+        "characters": [],
+        "action": "Same house changes abruptly into orange burning state, with altered framing/tree placement; a bright diagonal beam, roof opening, small rectangular debris and fire are visible.",
+        "camera": "Matched frontal house composition, closer framing than pale 32518.",
+        "props": [
+          "roof opening",
+          "porch",
+          "fence",
+          "mailbox",
+          "trees"
+        ],
+        "effects": [
+          "orange fire",
+          "outlined smoke",
+          "beam",
+          "bloom",
+          "roof debris"
+        ]
+      },
+      "inspected_frames": [
+        32519,
+        32520
+      ],
+      "uncertainty": "Classified as a matched-house state cut because framing, trees, palette and fire state change abruptly from 32518; production implementation is unknown."
+    },
+    {
+      "id": "PART16_024",
+      "frames_inclusive": [
+        32521,
+        32533
+      ],
+      "time_seconds_half_open": [
+        1084.0333333333333,
+        1084.4666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32520,
+          32521
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_bowing_tears",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Daybreak returns to present crater with head bowed and tear streaks.",
+        "camera": "Tight downward face angle.",
+        "props": [
+          "white-gold collar"
+        ],
+        "effects": [
+          "white tears",
+          "gold crack",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        32521,
+        32522,
+        32533
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_025",
+      "frames_inclusive": [
+        32534,
+        32553
+      ],
+      "time_seconds_half_open": [
+        1084.4666666666667,
+        1085.1333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32533,
+          32534
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "burning_porch_rescue",
+        "characters": [
+          "Daybreak",
+          "small round-head protagonist"
+        ],
+        "action": "View crosses smoky porch to Daybreak carrying a small round-headed figure wearing an oversized sun-face T-shirt; his forearm/palm passes in front of the small head, whose face is hidden.",
+        "camera": "Low porch view reframing right.",
+        "props": [
+          "porch posts",
+          "wood railing",
+          "small figure",
+          "sun-face T-shirt",
+          "white-gold suit",
+          "halo"
+        ],
+        "effects": [
+          "curling fire",
+          "outlined smoke",
+          "orange light",
+          "halo glow"
+        ]
+      },
+      "inspected_frames": [
+        32534,
+        32535,
+        32550,
+        32553
+      ],
+      "uncertainty": "Small head face is occluded by pose/palm; do not invent unseen expression or hand contact."
+    },
+    {
+      "id": "PART16_026",
+      "frames_inclusive": [
+        32554,
+        32584
+      ],
+      "time_seconds_half_open": [
+        1085.1333333333334,
+        1086.1666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32553,
+          32554
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_tears_medium",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Daybreak speaks visibly through changing mouth shapes and lowered/raised eyes while tears run down both cheeks.",
+        "camera": "Medium face/torso in crater.",
+        "props": [
+          "white-gold suit",
+          "dark wreckage"
+        ],
+        "effects": [
+          "tear streaks",
+          "rain",
+          "forehead gold cracks"
+        ]
+      },
+      "inspected_frames": [
+        32554,
+        32555,
+        32565,
+        32580,
+        32584
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_027",
+      "frames_inclusive": [
+        32585,
+        32600
+      ],
+      "time_seconds_half_open": [
+        1086.1666666666667,
+        1086.7
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32584,
+          32585
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_plain_room",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Uninjured Daybreak holds fingers at his forehead; a white star glints at the finger contact.",
+        "camera": "Medium oblique face/raised hand view.",
+        "props": [
+          "white-gold cuff",
+          "plain wall seams"
+        ],
+        "effects": [
+          "white contact glint",
+          "muted warm room"
+        ]
+      },
+      "inspected_frames": [
+        32585,
+        32586,
+        32595,
+        32600
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_028",
+      "frames_inclusive": [
+        32601,
+        32684
+      ],
+      "time_seconds_half_open": [
+        1086.7,
+        1089.5
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32600,
+          32601
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_pleading_hands",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Injured Daybreak gestures with both palms from chest to very large foreground hands, then draws his arms inward/crosses them.",
+        "camera": "Medium view with forward hand enlargement and focus shift.",
+        "props": [
+          "damaged chest opening",
+          "cuffs"
+        ],
+        "effects": [
+          "tears",
+          "rain",
+          "hand/face focus blur"
+        ]
+      },
+      "inspected_frames": [
+        32601,
+        32602,
+        32610,
+        32625,
+        32640,
+        32655,
+        32666,
+        32667,
+        32668,
+        32670,
+        32684
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_029",
+      "frames_inclusive": [
+        32685,
+        32762
+      ],
+      "time_seconds_half_open": [
+        1089.5,
+        1092.1
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32684,
+          32685
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "portrait_tower_drone_travel",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Giant full-height Daybreak portrait changes to stacked crying images before camera travels through blur across buildings toward a red-lit hovering camera.",
+        "camera": "Low upward tower view then fast pan/reframe toward drone.",
+        "props": [
+          "portrait tower",
+          "city windows",
+          "drone/camera"
+        ],
+        "effects": [
+          "heavy rain",
+          "screen change",
+          "motion blur",
+          "red indicator"
+        ]
+      },
+      "inspected_frames": [
+        32685,
+        32686,
+        32700,
+        32704,
+        32705,
+        32706,
+        32707,
+        32708,
+        32709,
+        32710,
+        32711,
+        32712,
+        32713,
+        32714,
+        32715,
+        32716,
+        32717,
+        32718,
+        32719,
+        32720,
+        32721,
+        32722,
+        32723,
+        32724,
+        32725,
+        32726,
+        32727,
+        32728,
+        32729,
+        32730,
+        32731,
+        32732,
+        32745,
+        32760,
+        32762
+      ],
+      "uncertainty": "Dense 32704–32 supports camera travel through heavy defocus.32733–62 remains candidate/grid sampling; an edit hidden in blur cannot be excluded."
+    },
+    {
+      "id": "PART16_030",
+      "frames_inclusive": [
+        32763,
+        32836
+      ],
+      "time_seconds_half_open": [
+        1092.1,
+        1094.5666666666666
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32762,
+          32763
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_reacts_side",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Daybreak looks upward with open mouth, then turns/drops gaze sharply, with a tear stripe on cheek.",
+        "camera": "Close side-profile face/collar.",
+        "props": [
+          "white-gold collar",
+          "dark wreckage"
+        ],
+        "effects": [
+          "rain",
+          "tear streaks",
+          "small glints"
+        ]
+      },
+      "inspected_frames": [
+        32763,
+        32764,
+        32775,
+        32790,
+        32805,
+        32820,
+        32835,
+        32836
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_031",
+      "frames_inclusive": [
+        32837,
+        32867
+      ],
+      "time_seconds_half_open": [
+        1094.5666666666666,
+        1095.6
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32836,
+          32837
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "drone_lens_detail",
+        "characters": [],
+        "action": "Large lens reflects fractured plaza and tiny pair; rounded droplets sit/float near lens, transparent angular facets cross its face and a red indicator glows above.",
+        "camera": "Extreme low-oblique camera/lens detail.",
+        "props": [
+          "lens rings",
+          "box camera",
+          "red lamp"
+        ],
+        "effects": [
+          "reflection",
+          "droplets",
+          "soft red glow"
+        ]
+      },
+      "inspected_frames": [
+        32837,
+        32838,
+        32850,
+        32865,
+        32867
+      ],
+      "uncertainty": "Lens facets/droplet-like circles are observed; this map does not establish glass breakage or an optical simulation method."
+    },
+    {
+      "id": "PART16_032",
+      "frames_inclusive": [
+        32868,
+        32925
+      ],
+      "time_seconds_half_open": [
+        1095.6,
+        1097.5333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32867,
+          32868
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_profile",
+        "characters": [
+          "mature round-head protagonist"
+        ],
+        "action": "Protagonist holds a restrained expression in right-facing profile, blinks and makes a small mouth change.",
+        "camera": "Close side profile against broken slabs.",
+        "props": [
+          "rubble",
+          "dark damaged structure"
+        ],
+        "effects": [
+          "rain",
+          "soft cool face gradient"
+        ]
+      },
+      "inspected_frames": [
+        32868,
+        32869,
+        32880,
+        32895,
+        32910,
+        32925
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_033",
+      "frames_inclusive": [
+        32926,
+        33008
+      ],
+      "time_seconds_half_open": [
+        1097.5333333333333,
+        1100.3
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          32925,
+          32926
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "building_news_billboard",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Billboard labels smiling Daybreak HERO and grayscale protagonist VILLAIN with 100 G placard; displaced horizontal strips switch to LIVE crying Daybreak beginning 32957 and realign by 32968.",
+        "camera": "Low upward view of a large facade display.",
+        "props": [
+          "HERO",
+          "VILLAIN",
+          "100 G",
+          "PANORA",
+          "LIVE labels",
+          "A SUPER-VILLAIN IS LOOSE ticker",
+          "screen grid",
+          "hanging foreground shapes"
+        ],
+        "effects": [
+          "horizontal digital breakup",
+          "rain",
+          "screen glow"
+        ]
+      },
+      "inspected_frames": [
+        32926,
+        32927,
+        32940,
+        32948,
+        32949,
+        32950,
+        32951,
+        32952,
+        32953,
+        32954,
+        32955,
+        32956,
+        32957,
+        32958,
+        32959,
+        32960,
+        32961,
+        32962,
+        32963,
+        32964,
+        32965,
+        32966,
+        32967,
+        32968,
+        32969,
+        32970,
+        32971,
+        32972,
+        32985,
+        33000,
+        33008
+      ],
+      "uncertainty": "Exact first glitch onset lies between clean 32940 and dense 32948; incoming feed first appears 32957 within the fully viewed dense window."
+    },
+    {
+      "id": "PART16_034",
+      "frames_inclusive": [
+        33009,
+        33089
+      ],
+      "time_seconds_half_open": [
+        1100.3,
+        1103.0
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33008,
+          33009
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "drone_side_and_live_screen",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Red-lit camera/drone sits large foreground while a giant facade screen behind displays crying Daybreak; framing moves to reveal screen.",
+        "camera": "Side/oblique drone detail with city perspective.",
+        "props": [
+          "drone housing",
+          "red indicator",
+          "building display"
+        ],
+        "effects": [
+          "red glow",
+          "screen grid",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        33009,
+        33010,
+        33015,
+        33030,
+        33045,
+        33060,
+        33075,
+        33089
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_035",
+      "frames_inclusive": [
+        33090,
+        33213
+      ],
+      "time_seconds_half_open": [
+        1103.0,
+        1107.1333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33089,
+          33090
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "crater_to_city_travel",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "High view of concentric crater travels up/out past lit trees, fountain and dense facades toward another Daybreak display. One screen changes parade→crater at 33143; a small red-lit aircraft crosses the roof line.",
+        "camera": "High aerial crater view progressing into fast city travel.",
+        "props": [
+          "concentric pavement slabs",
+          "trees",
+          "fountain",
+          "city windows",
+          "video displays"
+        ],
+        "effects": [
+          "gold crack edges",
+          "heavy rain",
+          "window lights",
+          "motion blur"
+        ]
+      },
+      "inspected_frames": [
+        33090,
+        33091,
+        33105,
+        33120,
+        33125,
+        33126,
+        33127,
+        33128,
+        33129,
+        33130,
+        33131,
+        33132,
+        33133,
+        33134,
+        33135,
+        33136,
+        33137,
+        33138,
+        33139,
+        33140,
+        33141,
+        33142,
+        33143,
+        33144,
+        33145,
+        33146,
+        33147,
+        33148,
+        33149,
+        33150,
+        33151,
+        33152,
+        33153,
+        33154,
+        33155,
+        33156,
+        33157,
+        33158,
+        33159,
+        33160,
+        33161,
+        33162,
+        33163,
+        33164,
+        33165,
+        33180,
+        33195,
+        33210,
+        33213
+      ],
+      "uncertainty": "Dense 33125–65 resolves city travel, but remaining movement is sampled; exact original scene/camera construction is unknown."
+    },
+    {
+      "id": "PART16_036",
+      "frames_inclusive": [
+        33214,
+        33243
+      ],
+      "time_seconds_half_open": [
+        1107.1333333333334,
+        1108.1333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33213,
+          33214
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "plaza_crowd_wide",
+        "characters": [
+          "plaza bystanders"
+        ],
+        "action": "Many standing pedestrians face the enormous Daybreak display, including foreground back-view adults.",
+        "camera": "Street-level wide view, subtle travel.",
+        "props": [
+          "crowd",
+          "display facade",
+          "shops"
+        ],
+        "effects": [
+          "cool shadows",
+          "rain",
+          "screen illumination"
+        ]
+      },
+      "inspected_frames": [
+        33214,
+        33215,
+        33225,
+        33240,
+        33243
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_037",
+      "frames_inclusive": [
+        33244,
+        33267
+      ],
+      "time_seconds_half_open": [
+        1108.1333333333334,
+        1108.9333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33243,
+          33244
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "bar_viewers",
+        "characters": [
+          "bar customers and bartender"
+        ],
+        "action": "Front woman touches mouth while orange-shirted man turns toward her; other customers stand behind and bartender remains at counter.",
+        "camera": "Medium-wide bar interior.",
+        "props": [
+          "teal stools",
+          "bottles",
+          "pint mug",
+          "counter",
+          "ceiling fan",
+          "pendant lamps"
+        ],
+        "effects": [
+          "warm/cool interior light"
+        ]
+      },
+      "inspected_frames": [
+        33244,
+        33245,
+        33255,
+        33267
+      ],
+      "uncertainty": "Short bar shot still requires its own detailed character/contact and prop specification; no generic substitution is approved."
+    },
+    {
+      "id": "PART16_038",
+      "frames_inclusive": [
+        33268,
+        33288
+      ],
+      "time_seconds_half_open": [
+        1108.9333333333334,
+        1109.6333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33267,
+          33268
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "hospital_ward_wide",
+        "characters": [
+          "young ward patients",
+          "standing ward figure; role uncertain"
+        ],
+        "action": "Patients sit upright in beds under blue curtains while a standing figure is near a distant bed and small wall TV glows.",
+        "camera": "Wide ward view traveling right.",
+        "props": [
+          "metal bed rails",
+          "blankets",
+          "curtains",
+          "tile floor",
+          "ceiling lights",
+          "TV"
+        ],
+        "effects": [
+          "cool pools of light",
+          "window shadow"
+        ]
+      },
+      "inspected_frames": [
+        33268,
+        33269,
+        33270,
+        33285,
+        33288
+      ],
+      "uncertainty": "Standing ward figure role is uncertain. Ward/bed/TV proportions need production-level matching."
+    },
+    {
+      "id": "PART16_039",
+      "frames_inclusive": [
+        33289,
+        33303
+      ],
+      "time_seconds_half_open": [
+        1109.6333333333334,
+        1110.1333333333334
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33288,
+          33289
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "hospital_two_children",
+        "characters": [
+          "young ward patients"
+        ],
+        "action": "Two young patients in purple and yellow tops sit up in adjacent beds; the yellow-clad patient turns eyes and mouth toward the other.",
+        "camera": "Closer ward two-shot.",
+        "props": [
+          "bed rails",
+          "blankets",
+          "pillows",
+          "bedside cup"
+        ],
+        "effects": [
+          "cool blue room shadows"
+        ]
+      },
+      "inspected_frames": [
+        33289,
+        33290,
+        33300,
+        33303
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_040",
+      "frames_inclusive": [
+        33304,
+        33353
+      ],
+      "time_seconds_half_open": [
+        1110.1333333333334,
+        1111.8
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33303,
+          33304
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "plaza_fan_shirt_removal",
+        "characters": [
+          "front plaza fan in printed shirt",
+          "plaza bystanders"
+        ],
+        "action": "Front fan grips/raises the sun-printed outer shirt, draws crossed wrists overhead and pulls cloth over head, leaving a white sleeveless top. At 33353 hands lower near neck and a round yellow disk/cord remains visible.",
+        "camera": "Medium frontal fan among back-view crowd.",
+        "props": [
+          "sun-printed outer shirt",
+          "white sleeveless top",
+          "blue trousers",
+          "yellow disk/cord",
+          "shopfront"
+        ],
+        "effects": [
+          "screen light",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        33304,
+        33305,
+        33315,
+        33330,
+        33345,
+        33353
+      ],
+      "uncertainty": "Full 33345 confirms cloth over head and a white sleeveless layer;33353 shows hands near neck and yellow disk/cord. Do not simplify the action to medallion removal or infer the offscreen fate of cloth."
+    },
+    {
+      "id": "PART16_041",
+      "frames_inclusive": [
+        33354,
+        33433
+      ],
+      "time_seconds_half_open": [
+        1111.8,
+        1114.4666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33353,
+          33354
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "sun_badge_puddle",
+        "characters": [],
+        "action": "A hand emerging from a green sleeve releases a sun-shaped smiling emblem over a dark puddle. Object turns/drops, white oval splash droplets appear, and thin circular ripples expand across a blurred grid-striped display-face reflection.",
+        "camera": "Top-down close-up of puddle and object.",
+        "props": [
+          "sun emblem with dashed seam-like ring",
+          "green sleeve/hand",
+          "shoe edge",
+          "puddle",
+          "reflected display"
+        ],
+        "effects": [
+          "ripples",
+          "droplets",
+          "screen-grid reflection",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        33354,
+        33355,
+        33360,
+        33375,
+        33390,
+        33405,
+        33420,
+        33433
+      ],
+      "uncertainty": "Full 33375 identifies the green form as a sleeve with fingers, not a trouser leg. Dashed seam-like markings are observed; exact emblem material is uncertain."
+    },
+    {
+      "id": "PART16_042",
+      "frames_inclusive": [
+        33434,
+        33541
+      ],
+      "time_seconds_half_open": [
+        1114.4666666666667,
+        1118.0666666666666
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33433,
+          33434
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_low_city",
+        "characters": [
+          "mature round-head protagonist"
+        ],
+        "action": "Protagonist briefly closes eyes then speaks with restrained brows and compact mouth, subtle head tilt.",
+        "camera": "Low slightly rolled close-up with tree and towers behind.",
+        "props": [
+          "rubble",
+          "tan tree",
+          "city towers"
+        ],
+        "effects": [
+          "cool spotlight flare",
+          "rain",
+          "night sky"
+        ]
+      },
+      "inspected_frames": [
+        33434,
+        33435,
+        33450,
+        33465,
+        33480,
+        33495,
+        33510,
+        33525,
+        33540,
+        33541
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_043",
+      "frames_inclusive": [
+        33542,
+        33625
+      ],
+      "time_seconds_half_open": [
+        1118.0666666666666,
+        1120.8666666666666
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33541,
+          33542
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_hurt_torso",
+        "characters": [
+          "Daybreak"
+        ],
+        "action": "Daybreak looks down then toward protagonist, with torso damage visible and a gold wavy form/beads crossing the chest opening.",
+        "camera": "Medium face/torso angled downward.",
+        "props": [
+          "torn chest",
+          "suit gold lines",
+          "rubble"
+        ],
+        "effects": [
+          "gold crack and beads",
+          "tears",
+          "puddle rings",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        33542,
+        33543,
+        33555,
+        33570,
+        33585,
+        33600,
+        33615,
+        33625
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_044",
+      "frames_inclusive": [
+        33626,
+        33651
+      ],
+      "time_seconds_half_open": [
+        1120.8666666666666,
+        1121.7333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33625,
+          33626
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "crowd_dropped_badges",
+        "characters": [
+          "plaza bystanders"
+        ],
+        "action": "Crowd faces large LIVE Daybreak screen; arms rise while several sun-faced badges lie scattered in foreground.",
+        "camera": "Very low street-level wide view.",
+        "props": [
+          "discarded sun badges",
+          "large screen",
+          "crowd legs"
+        ],
+        "effects": [
+          "rain",
+          "cold street reflections"
+        ]
+      },
+      "inspected_frames": [
+        33626,
+        33627,
+        33630,
+        33645,
+        33651
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_045",
+      "frames_inclusive": [
+        33652,
+        33773
+      ],
+      "time_seconds_half_open": [
+        1121.7333333333333,
+        1125.8
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33651,
+          33652
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_last_dialogue",
+        "characters": [
+          "mature round-head protagonist"
+        ],
+        "action": "Protagonist faces forward with neutral to speaking mouth, blinks and subtly tilts head; brows remain controlled.",
+        "camera": "Close frontal face/chest against rubble bank.",
+        "props": [
+          "rubble",
+          "tan tree",
+          "window grid"
+        ],
+        "effects": [
+          "rain",
+          "soft face shading"
+        ]
+      },
+      "inspected_frames": [
+        33652,
+        33653,
+        33660,
+        33675,
+        33690,
+        33705,
+        33720,
+        33735,
+        33750,
+        33765,
+        33773
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_046",
+      "frames_inclusive": [
+        33774,
+        33853
+      ],
+      "time_seconds_half_open": [
+        1125.8,
+        1128.4666666666667
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33773,
+          33774
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "portrait_tower_shutdown",
+        "characters": [],
+        "action": "Full-height illuminated Daybreak image is progressively covered from below by black/white static bands; upper halo/face remnants persist near top.",
+        "camera": "Low architectural wide of twin portrait facades and fountain.",
+        "props": [
+          "portrait tower",
+          "fountain",
+          "row of trees",
+          "adjacent towers"
+        ],
+        "effects": [
+          "rising digital static",
+          "cyan fountain glow",
+          "rain"
+        ]
+      },
+      "inspected_frames": [
+        33774,
+        33775,
+        33780,
+        33795,
+        33810,
+        33825,
+        33840,
+        33853
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_047",
+      "frames_inclusive": [
+        33854,
+        33893
+      ],
+      "time_seconds_half_open": [
+        1128.4666666666667,
+        1129.8
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33853,
+          33854
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "daybreak_left_behind",
+        "characters": [
+          "mature round-head protagonist",
+          "Daybreak"
+        ],
+        "action": "Seated Daybreak looks upward then closes eyes as protagonist's cropped body departs in left foreground.",
+        "camera": "Medium low oblique Daybreak with blurred protagonist foreground.",
+        "props": [
+          "damaged suit",
+          "angular slabs",
+          "dark wreckage"
+        ],
+        "effects": [
+          "tear drops",
+          "gold forehead cracks",
+          "foreground blur"
+        ]
+      },
+      "inspected_frames": [
+        33854,
+        33855,
+        33870,
+        33885,
+        33893
+      ],
+      "uncertainty": "Between listed samples, detailed pose, expression, contact and effect timing still needs shot-level production specification."
+    },
+    {
+      "id": "PART16_048",
+      "frames_inclusive": [
+        33894,
+        34014
+      ],
+      "time_seconds_half_open": [
+        1129.8,
+        1133.8333333333333
+      ],
+      "transition_in": {
+        "kind": "cut",
+        "evidence_frames": [
+          33893,
+          33894
+        ],
+        "observed": "Adjacent inspected frames show the outgoing composition and this incoming view."
+      },
+      "observed": {
+        "environment": "protagonist_walk_away_final",
+        "characters": [
+          "mature round-head protagonist"
+        ],
+        "action": "Rear protagonist steps upward over fractured slabs with hands at hips/pockets. Camera retreats/tilts/rolls with brief black inset corners; by final 34014 the figure is not clearly distinguishable behind slabs, while a small gold sun object remains and an aircraft/spotlight glows above the facade.",
+        "camera": "Rear medium/full body widening drastically and tilting upward; final 34014 remains city image.",
+        "props": [
+          "rubble ledges",
+          "small sun object",
+          "tan trees",
+          "city towers",
+          "aircraft light"
+        ],
+        "effects": [
+          "white spotlight flare",
+          "intermittent black inset corners",
+          "rain",
+          "night clouds"
+        ]
+      },
+      "inspected_frames": [
+        33894,
+        33895,
+        33900,
+        33915,
+        33928,
+        33929,
+        33930,
+        33931,
+        33932,
+        33933,
+        33934,
+        33935,
+        33936,
+        33937,
+        33938,
+        33939,
+        33940,
+        33941,
+        33942,
+        33943,
+        33944,
+        33945,
+        33946,
+        33947,
+        33948,
+        33949,
+        33950,
+        33951,
+        33952,
+        33960,
+        33975,
+        33990,
+        34005,
+        34014
+      ],
+      "uncertainty": "Dense 33928–52 confirms intermittent black inset edges during continuous pullback. Exact final disappearance of protagonist between later grid frames is not resolved; no fade/endcard exists at 34014."
+    }
+  ],
+  "evidence_queries": {
+    "private_qa_manifest": {
+      "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/manifest.json",
+      "sha256": "cf0502d83f04c3f5822333c6d17f476f5719247496a81a5ed82458b95d31ea91"
+    },
+    "reproduction": [
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/extract_initial.py",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/extract_details.py",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/build_map.py"
+    ],
+    "candidate_pages": [
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_03.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_04.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_05.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_06.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_07.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/candidates_08.jpg"
+    ],
+    "grid_pages": [
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_03.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_04.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_05.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_06.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_07.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_08.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/regular_09.jpg"
+    ],
+    "dense_pages": [
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_brief_chamber_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_broadcast_glitch_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_broadcast_glitch_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_chamber_entry_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_chamber_return_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_contrast_flash_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_crater_city_travel_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_crater_city_travel_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_crater_city_travel_03.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_diagram_push_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_diagram_push_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_ending_pullback_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_ending_pullback_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_house_ignition_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_palm_face_return_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_palm_face_return_02.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_regen_digits_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_regen_failure_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_tower_drone_pan_01.jpg",
+      "/workspace/scratch/44fca4c34926/private-qa-31500-34014/dense_tower_drone_pan_02.jpg"
+    ],
+    "full_resolution_details": [
+      {
+        "frame": 31515,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F031515_full.png",
+        "sha256": "1c997f9ed08e68cfbe4994c9c0d61ccc255e4161ebd3b7bac298f0cbfa318aa8"
+      },
+      {
+        "frame": 31685,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F031685_full.png",
+        "sha256": "fca24c3b48f6821b415ee7caaf890bbe7c593a2b99edbcd019bd6909b7f6b29d"
+      },
+      {
+        "frame": 31815,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F031815_full.png",
+        "sha256": "882393403228604ec3e85bb6507784f45af8a5d67388c227c09f23f86197c469"
+      },
+      {
+        "frame": 31980,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F031980_full.png",
+        "sha256": "4fee8e9bbf98165a2f4ed6eb7c44df1631aeee5f2afaeb7d19231ce73ce3ce80"
+      },
+      {
+        "frame": 32050,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032050_full.png",
+        "sha256": "5b2f95ff661dc15ffcab7b2e2f20382c39fc3a3887960269a072c9dba0f47c4c"
+      },
+      {
+        "frame": 32145,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032145_full.png",
+        "sha256": "0c34e5f9a0b94bbef8c371b4a17e3bf69827d09139a99fe0eaeef8403c3cca52"
+      },
+      {
+        "frame": 32415,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032415_full.png",
+        "sha256": "d11e6c2305f78d6103297e153e22769be738319168df536e0e2e7211f85a3c35"
+      },
+      {
+        "frame": 32520,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032520_full.png",
+        "sha256": "4893f24ce380aae6dd8526d7b305ee5572ce7afb212271f4493d42facc96208a"
+      },
+      {
+        "frame": 32550,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032550_full.png",
+        "sha256": "1ba7bac86c32e0f3c416c43f827919844e04f5cde817e5b3f495bd6bfa2ad020"
+      },
+      {
+        "frame": 32600,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032600_full.png",
+        "sha256": "07233f7fc75ecd9f6ac5227eb81b4f99e56c6a7fbdba802da7500b1e906e4780"
+      },
+      {
+        "frame": 32850,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032850_full.png",
+        "sha256": "afa102b80be500d6a6296706ce001ab0fde81f9b56780454e91548079a803c04"
+      },
+      {
+        "frame": 32940,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F032940_full.png",
+        "sha256": "8a6588670782c7e7824244db899a2106f47efc1a16337969f97a4a2ac4eeb753"
+      },
+      {
+        "frame": 33345,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F033345_full.png",
+        "sha256": "a7c215acc32e611b0ffd60c3a57aae2553a8d2cd710d41158c4283e82d93b746"
+      },
+      {
+        "frame": 33375,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F033375_full.png",
+        "sha256": "ad8e127c8ac2ec2c4dc35b42eeebdbaf7b878e832962cde50542f5d305d2df56"
+      },
+      {
+        "frame": 34014,
+        "path": "/workspace/scratch/44fca4c34926/private-qa-31500-34014/F034014_full.png",
+        "sha256": "1b1fb0025f0c2572bfbec292215a214197a84f9cad83561eabf61940a79bdea9"
+      }
+    ],
+    "reference_usage": "Private source analysis only; never generated/native output or render input."
+  }
+}

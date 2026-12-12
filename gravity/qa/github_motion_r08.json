@@ -1,5 +1,5 @@
 {
-  "status": "PASS_TECHNICAL_60_FRAMES_VISUAL_MOTION_REVIEW_IN_PROGRESS",
+  "status": "TECHNICAL_PASS_VISUAL_FAIL_ALL60_REVIEWED",
   "run_id": 49018062680,
   "head_sha": "02051e808a63094492298965686afcac018d6f44",
   "url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49018062680",
@@ -56,7 +56,7 @@
     "temporal_shift_frames": 0,
     "comparison_sha256": "2d5a8e732490d9a23eda194bb1b9c3404d8cb36f5a092f2a829ba22272cc2648",
     "audio": "omitted in motion QA comparison",
-    "status": "NOT_REVIEWED",
+    "status": "ALL60_SOURCE_NATIVE_PAIRS_REVIEWED_VISUAL_FAIL",
     "technical_decode": "PASS",
     "size": [
       3840,
@@ -97,7 +97,7 @@
     "all_controller_native_png_hashes_match": true,
     "external_reference_inputs": 0
   },
-  "review_limit": "Complete synchronized clip exists. Exact all-frame visual review ongoing; normal-speed perception and audio are not established by frame tools. This run does not include later hand edits.",
+  "review_limit": "All60 exact paired frames were reviewed; defects remain. Normal-speed perception and audio are not established by frame tools. Later source repairs have separate native evidence and are not validated by this historical run.",
   "root_overview_review": {
     "method": "Video tool 10fps grid over complete2s synchronized MP4,3840x1080 source displayed1920x540;20paired samples inspected",
     "frames": [
@@ -131,5 +131,6 @@
       "Room has insufficient discrete painted wear and flat basin construction; staticFAIL persists."
     ]
   },
-  "workflow_result": "SUCCESS"
+  "workflow_result": "SUCCESS",
+  "actual_full_sequence_review": "qa/rise_r08_motion_actual_review.json"
 }

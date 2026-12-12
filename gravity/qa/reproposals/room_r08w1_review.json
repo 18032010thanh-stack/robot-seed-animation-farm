@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_WALL_MATERIAL_CANDIDATE_PENDING_ACTUAL",
+  "parent_sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+  "candidate_sha256": "d6b3a3fbb8899c375b2199cfd691518c2d0b9e42e6bedc003395e8102b5a9318",
+  "source_frame": 8098,
+  "evidence": [
+    "outputs/compare-r10-integrated/LEFT_WALL_F008098.png",
+    "outputs/compare-r10-integrated/RIGHT_WALL_F008098.png"
+  ],
+  "problem": "Source paint loss is denser and irregularly connected; old native panels show isolated angular icon-like flakes and clean intervening surfaces.",
+  "change": "Opaque native two-scale noise/color field on the two base wall materials, using authored RoomDesignUV; retain one fifth of existing scattered flakes and all eight fixed wear landmarks. Later RNG calls stay identical. Existing broad illumination, source geometry and native images policy preserved.",
+  "independent_scope": "Wall pigment only; no door geometry, character, contact bank, FX, camera or animation edit. Existing _material_wear function unchanged.",
+  "limits": [
+    "Procedural appearance is a proposed reconstruction; never a claim about original software.",
+    "No source pixels, image textures or pixel-derived mesh inputs.",
+    "Actual source-paired8098 must verify scale, tone and defects before adoption; fixed paint-loss count is not a quality metric."
+  ],
+  "combined_source_sha256_direct": "08ffaa430f34f9083c43fddc50c6ff1d2f52a978eb88bfd30181eb8ae659628f"
+}

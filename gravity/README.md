@@ -29,6 +29,10 @@ Run manifests, receipts and cache keys bind source/asset/runtime/settings to out
 - Prior authored contours: original project branch `gravity-staging-r2-fa3e`, commit `5476a23a159a685a83b78c3fbafa16f09a6e36bb`; no original source assets from the reference filmmaker are present.
 - This work uses isolated branch `gravity-full-native-20261213` in the user's existing public animation farm. Other project branches remain unchanged.
 
+## Source timeline index
+
+`analysis/shotmap_index.json` links16 frozen source maps and the three actual shots at8058–8265. It verifies coverage of all34015 frames by892 editorial segments, with12 seams continuing the same shot. The indexed records explicitly identify7563 viewed source frames; unsampled motion, blur and audio limitations remain. This index is a production specification, not a finished-scene count or a visual PASS.
+
 ## Native background cache
 
 The current room M contains 1,135 native background meshes. Cycles renders them into a scene-linear EXR; a verified native emission plane applies the observed camera transform behind native foreground geometry. Direct mode has zero image inputs. Cached mode accepts only the native EXR whose bytes, producer, Blender runtime and camera projection pass the recorded guards. Source-video images are never scene inputs. The editable contact bank in `contact_native.py` remains outside the room cache.
@@ -57,5 +61,7 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 
 - `qa/native_outputs_checkpoint_r10_integrated.json`:three integrated R10 actual keys, three editable scenes and the new native room M EXR, with producer provenance.
 - `qa/native_outputs_checkpoint_insert_f_head.json`:four insert F actual keys and editable scenes; corrected head contour/timing retained, other defects remain open.
+
+- `qa/native_outputs_checkpoint_vault_n.json`:one rejected vault-projection native frame and editable scene; retain the observed regression and source bindings.
 
 Local key-frame archives are created by `tools/archive_native_keys.py --spec PATH`. It verifies every PNG receipt, saved scene, committed source bundle and native-cache dependency before packaging. The supplied `control/tools/artifact_manager.py` remains responsible for Actions downloads. An archive is evidence preservation, never visual approval.
