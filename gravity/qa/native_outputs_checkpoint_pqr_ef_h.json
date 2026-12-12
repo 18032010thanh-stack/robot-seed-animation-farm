@@ -1,0 +1,129 @@
+{
+  "archive": "outputs/delivery/GRAVITY_PQR_HAND_E_FX_EF_H_NATIVE_12.zip",
+  "record": "qa/native_outputs_checkpoint_pqr_ef_h.json",
+  "source_commit": "28d29346e0bb45bc7bb6a07bd89b5719be551680",
+  "groups": [
+    {
+      "label": "room_P",
+      "snapshot": "room-r10p",
+      "kind": "wide_direct",
+      "frames": [
+        8098
+      ],
+      "source_sha256": "57f3cb3fbc74ae91b63b226e1e115b6c858ee0d421a1cf688d995bc574ab834f",
+      "images": "outputs/local-r10-p",
+      "receipts": "outputs/source-snapshots/room-r10p/outputs/native-57f3cb3fbc74ae91",
+      "overrides": {
+        "room_native.py": "qa/reproposals/room_r10p.py"
+      }
+    },
+    {
+      "label": "room_Q",
+      "snapshot": "room-r10q",
+      "kind": "wide_direct",
+      "frames": [
+        8098
+      ],
+      "source_sha256": "8c57570fd8a7325be59ad80bd0d9b2ab1e794040c18c73e706468d2e8b597800",
+      "images": "outputs/local-r10-q",
+      "receipts": "outputs/source-snapshots/room-r10q/outputs/native-8c57570fd8a7325b",
+      "overrides": {
+        "room_native.py": "qa/reproposals/room_r10q.py"
+      }
+    },
+    {
+      "label": "room_R",
+      "snapshot": "room-r10r",
+      "kind": "wide_direct",
+      "frames": [
+        8098
+      ],
+      "source_sha256": "bfdbcddd531b69fe626d0263fad2783e8ceb293255ad419fef889c53b311e53b",
+      "images": "outputs/local-r10-r",
+      "receipts": "outputs/source-snapshots/room-r10r/outputs/native-bfdbcddd531b69fe",
+      "overrides": {
+        "room_native.py": "qa/reproposals/room_r10r.py"
+      }
+    },
+    {
+      "label": "Hand_E",
+      "snapshot": "wide-r10-hand-e",
+      "kind": "wide_cached",
+      "frames": [
+        8082,
+        8084
+      ],
+      "source_sha256": "f5ac70a5abf8c088814c4e01788d684a4fd9ba6c692e49e06cd36e838bc38fc3",
+      "images": "outputs/local-r10-hand-e",
+      "receipts": "outputs/source-snapshots/wide-r10-hand-e/outputs/native-f5ac70a5abf8c088",
+      "overrides": {
+        "character_native.py": "qa/reproposals/character_r10_hand_e.py"
+      }
+    },
+    {
+      "label": "FX_E",
+      "snapshot": "wide-r10e-fx",
+      "kind": "wide_cached",
+      "frames": [
+        8083,
+        8087,
+        8089
+      ],
+      "source_sha256": "e869e9776d4f131dbb03dac391d1e4117088fa36efe095e2a5e7d8222577f5cc",
+      "images": "outputs/local-r10e-fx",
+      "receipts": "outputs/source-snapshots/wide-r10e-fx/outputs/native-e869e9776d4f131d",
+      "overrides": {
+        "rise_fx.py": "qa/reproposals/rise_r10e.py"
+      }
+    },
+    {
+      "label": "FX_F",
+      "snapshot": "wide-r10f-fx",
+      "kind": "wide_cached",
+      "frames": [
+        8083,
+        8089
+      ],
+      "source_sha256": "db326de337cb06aa4a45a6347ca1fb245a1d8d731bf1ea6f925fa024d86eb171",
+      "images": "outputs/local-r10f-fx",
+      "receipts": "outputs/source-snapshots/wide-r10f-fx/outputs/native-db326de337cb06aa",
+      "overrides": {
+        "rise_fx.py": "qa/reproposals/rise_r10f.py"
+      }
+    },
+    {
+      "label": "insert_H",
+      "snapshot": "insert-r06h",
+      "kind": "insert",
+      "frames": [
+        8126,
+        8137
+      ],
+      "source_sha256": "abdc3d0b9f7aff5709d93ceb2e19278e2a29498fe5fd59ec09734cbac19f42a5",
+      "images": "outputs/local-closeup-r06h",
+      "receipts": "outputs/source-snapshots/insert-r06h/outputs/native-insert-abdc3d0b9f7aff57",
+      "overrides": {
+        "closeup_native.py": "qa/reproposals/closeup_r06h.py",
+        "room_native.py": "bd394514ad664b4dfd11a70f165a65da48d33ef2:gravity/room_native.py",
+        "render_config.json": "bd394514ad664b4dfd11a70f165a65da48d33ef2:gravity/render_config.json"
+      }
+    }
+  ],
+  "cache_dependency": {
+    "include_in_archive": false,
+    "identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "exr_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+    "archive_library_file_id": "libfile_ce7d285ab8608191a6932aae8fe30dab",
+    "archive_sha256": "275de80414a499cad14c0d7010fe4fa4f0f064231f81be76bc8b0da701894b31",
+    "record": "qa/native_outputs_checkpoint_r10_integrated.json",
+    "restore": "Restore outputs/native-room-cache/5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c/ from the linked R10 native checkpoint; EXR bytes must match before opening cached scenes."
+  },
+  "bytes": 86856652,
+  "sha256": "1a1b8bbb2b089e58750ffad7995e420a9e1b80a6c7553460b4dbb151df355fcd",
+  "native_frames": 12,
+  "saved_blend_scenes": 12,
+  "files": 37,
+  "restore": "Extract relative to gravity project root, preserving paths. Restore the separately recorded native EXR for cached scenes. Source bindings use git show COMMIT:PATH. Original receipts retain their truthful local-uncommitted labels.",
+  "status": "PERSISTED_SOURCE_SHA_CRC_CACHE_DEPENDENCY_VERIFIED",
+  "library_file_id": "libfile_7ad7211888748191b609fbec80463cbf"
+}

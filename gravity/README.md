@@ -70,3 +70,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 
 - `qa/native_outputs_checkpoint_o_w2_g.json`:seven retained native key scenes: G4, vaultO1, wallW2 1 and rejectedW1 1; all source/PNG/receipt/blend bytes verified and durably stored.
 - `qa/room_r10p_actual_review.json`:same8098 integrated O/W2 background plus corrected window geometry, blue metal and reflection ribbons. Component gain only; depth-edge/material defects remain.
+
+- `qa/native_outputs_checkpoint_pqr_ef_h.json`:12 native P/Q/R, HandE, FXE/F and H key scenes, including rejected material behavior; editable scenes/receipts/PNG and exact source/cache retrieval bindings preserved.
