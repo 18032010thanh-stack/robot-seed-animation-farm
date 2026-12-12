@@ -10,6 +10,9 @@ from render import paint,line_path,rgba,smooth,clamp
 from render_ep02_park import ParkPreviewRenderer
 from src import ep03
 from rooftop_ep03 import rooftop
+SCENE_SCALE=1.055
+SCENE_GROUND=1508.
+def scene_xy(x,y):return (540+(x-540)*SCENE_SCALE,SCENE_GROUND+(y-1570)*SCENE_SCALE)
 class Episode03(ParkPreviewRenderer):
     def background(self,winter):return rooftop(self,winter)
     def asset(self,c,name,rect_,tint=None,alpha=1.,src=None,**kw):
@@ -23,21 +26,26 @@ class Episode03(ParkPreviewRenderer):
     def headers(self,c,f):
         original.Renderer.headers(self,c,f)
         self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,color=(184,187,192),glow=0)
-        lab={1:"SINGLE UNDER",30:"TRIPLE UNDER",100:"CROSSOVER TRIPLE",365:"QUADRUPLE UNDER"}[f["day"]]
+        lab={1:"SINGLE UNDER",30:"CROSSOVER TRIPLE",365:"QUADRUPLE UNDER"}[f["day"]]
+        if f["day"]==365 and f["time"]>=39.44:lab="CROSSOVER QUAD BURST"
         self.text(c,lab,900,527,26,tracking=3,max_width=303,color=(212,75,85),glow=4)
     def captions(self,c,f):
         t=f["time"]
         for start,end,who,label in ep03.CONFIG["captions"]:
             if not start<=t<end:continue
             alpha=min(smooth(start,start+.10,t),1-smooth(end-.12,end,t))
-            if end>=ep03.DURATION-1e-5:alpha=smooth(start,start+.12,t)
+            if end>=original.N_FRAMES/60-1e-5:alpha=smooth(start,start+.12,t)
             if who=="global":
                 self.text(c,label,540,635,44 if t<3 else 64,tracking=4,max_width=860,red_words=["YOU?"],alpha=alpha,glow=7,reveal=clamp((t-start)/.22))
             else:
-                self.text(c,label,ep03.CENTRES[who],875,32,tracking=3,max_width=318,red_words=["TOMORROW.","LUCKY.","STANDARD.","LEVEL.","GIVEN."],alpha=alpha,glow=6,reveal=clamp((t-start)/.18))
+                actor=next(a for a in f["actors"] if a["name"]==who)
+                hx,hy=scene_xy(*actor["points"]["head"])
+                cx=clamp(hx,174,906)
+                self.text(c,label,cx,hy-140,34,tracking=3,max_width=330,red_words=["TOMORROW.","STOP.","LIMITS.","GIVEN."],alpha=alpha,glow=7,reveal=clamp((t-start)/.18))
     def draw_frame(self,n,im,out):
         f=ep03.evaluate_frame(n);t=f["time"];surf=skia.Surface(1080,1920);c=surf.getCanvas();c.clear(skia.ColorBLACK)
         c.saveLayerAlpha(None,round(f["scene_alpha"]*255))
+        c.save();c.translate(540,SCENE_GROUND);c.scale(SCENE_SCALE,SCENE_SCALE);c.translate(-540,-1570)
         c.drawImage(self.background(f["day"]==365),0,0)
         if f["day"]==365:self.winter_surface(c,t)
         # Modest ground shadows and original-style soft glow under Blender
@@ -45,6 +53,12 @@ class Episode03(ParkPreviewRenderer):
         for a in f["actors"]:
             x=a["points"]["pelvis"][0];h=a.get("jump_height",0.)
             c.drawOval(skia.Rect.MakeLTRB(x-53,1566,x+53,1576),paint((4,4,5),.30*(1-h/220),blur=3))
+        for a in f["actors"]:
+            strain=a.get("strain",0.)
+            if strain>.01:
+                for side in ("l","r"):
+                    pts=[a["points"][k+"_"+side] for k in ("wrist","elbow","shoulder")]
+                    c.drawPath(line_path(pts),paint((151,18,34),.52*strain,31,12))
         alpha=im.getchannel("A")
         glow=Image.new("RGBA",im.size,(235,235,235,0))
         glow.putalpha(alpha.filter(ImageFilter.GaussianBlur(8)).point(lambda x:round(x*.13)))
@@ -56,15 +70,16 @@ class Episode03(ParkPreviewRenderer):
             if ph.get("visible"):
                 c.save();c.translate(*ph["center"]);c.rotate(ph["angle"]);w,h=ph["size"]
                 self.asset(c,"phone",(-w/2,-h/2,w/2,h/2));c.restore()
+        c.restore() # end scene transform; original screen-space UI remains fixed
         self.headers(c,f);self.captions(c,f);self.weather(c,f)
         for x,y,sx,sy in [(40,40,1,1),(1040,40,-1,1),(40,1880,1,-1),(1040,1880,-1,-1)]:
             c.drawPath(line_path([(x,y+28*sy),(x,y),(x+28*sx,y)]),paint((48,48,48),.85,1))
         c.restore();self.cards(c,f)
         surf.makeImageSnapshot().save(str(out/f"{n:06d}.png"),skia.kPNG)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--frames");p.add_argument("--start",type=int,default=0);p.add_argument("--end",type=int,default=2999);p.add_argument("--step",type=int,default=1);p.add_argument("--output",type=Path,required=True);p.add_argument("--save-scene",action="store_true");p.add_argument("--samples",type=int,default=4);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--frames");p.add_argument("--start",type=int,default=0);p.add_argument("--end",type=int,default=ep03.N_FRAMES);p.add_argument("--step",type=int,default=1);p.add_argument("--output",type=Path,required=True);p.add_argument("--save-scene",action="store_true");p.add_argument("--samples",type=int,default=4);a=p.parse_args()
     ns=[int(x) for x in a.frames.split(",")] if a.frames else list(range(a.start,a.end,a.step))
-    assert ns and all(0<=n<2999 for n in ns)
+    assert ns and all(0<=n<ep03.N_FRAMES for n in ns)
     a.output.mkdir(parents=True,exist_ok=True);temp=a.output/"blender_layers";temp.mkdir(exist_ok=True)
     cmd=["blender","-b","-t","4","--python-exit-code","1","--python","tools/ep03_blender.py","--","--frames",",".join(map(str,ns)),"--out",str(temp),"--samples",str(a.samples)]
     if a.save_scene:cmd+=["--save-scene"]

@@ -17,8 +17,16 @@ def shapes(frame):
         for p in pts:disc(*p[:2],width/2,c,z+.00001,16)
     # Floor shadow is kept in the original Skia background; these are the
     # actual planar animated meshes rendered by Blender.
+    for mark in frame.get("blood_marks",[]):
+        x,y,rad=mark["x"],mark["y"],mark["radius"]
+        poly([(x+rad*cos(2*pi*i/20)*1.7,y+rad*sin(2*pi*i/20)*.48) for i in range(20)],(132,23,38),.07)
     for a in frame["actors"]:
         p=a["points"];rope=a["rope"];pts=rope["points"]
+        for k,trail in enumerate(rope.get("trails",[])):
+            reduced=trail[::2]
+            color=(72,74,79) if k==0 else (44,46,51)
+            for u,v in zip(reduced,reduced[1:]):
+                segment(u,v,2.7 if k==0 else 1.6,color,.36 if (u[2]+v[2])*.5>=0 else .085,False)
         for i,(u,v) in enumerate(zip(pts,pts[1:])):
             front=(u[2]+v[2])*.5>=0 and rope["held"]
             z=.42 if front else .10
@@ -42,9 +50,17 @@ def shapes(frame):
                 if "arm_"+side in a["hidden_limbs"]:continue
                 w=p["wrist_"+side];el=p["elbow_"+side]
                 # Flat symbolic red grip mark, no realistic wound details.
-                path([w,el],6.0,(161,31,44),.56)
+                strain=a["strain"]
+                shoulder=p["shoulder_"+side]
+                chain=[w,el,shoulder] if frame["day"]==365 else [w,el]
+                path(chain,5.0+3.0*strain,(int(242-79*strain),int(242-212*strain),int(242-198*strain)),.56)
+                disc(w[0],w[1],4.5+3*strain,(161,26,42),.57,24)
             if "arm_l" in a["hidden_limbs"]:
                 disc(*p["shoulder_l"],7.5,(177,28,43),.56)
+    for d in frame.get("blood_drops",[]):
+        x,y,rad=d["x"],d["y"],d["radius"]
+        segment((x,y-d["length"]),(x,y),rad*1.65,(170,24,41),.62,True)
+        disc(x,y,rad,(194,34,48),.63,16)
     for arm in frame["detached_arms"]:
         path(arm["points"],arm["line_width"],WHITE,.59)
         disc(*arm["cut_point"],7.5,(177,28,43),.60)
