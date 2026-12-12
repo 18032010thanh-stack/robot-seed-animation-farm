@@ -42,7 +42,61 @@ def decode(file,tag):
    frames.append(im)
   cv.imwrite(str(D/(tag+str(k)+'.jpg')),np.vstack([np.hstack(frames[i:i+3]) for i in range(0,12,3)]),[1,94])
  return scores
-scores=decode('master.mp4','third')
-sp.run([ff.get_ffmpeg_exe(),'-v','error','-i','master.mp4','-vf','scale=in_color_matrix=bt709:out_color_matrix=bt709','-c:v','libx264','-crf','17','-preset','slow','-threads','4','-movflags','+faststart','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-pix_fmt','yuv420p','-an','-y','review.mp4'],check=True)
-decode('review.mp4','portable')
-print('PORTABLE',Path('review.mp4').stat().st_size)
+import math
+# Fit low-order color transform on sub-sampled pixels across representative shots.
+def fit():
+ c=cv.VideoCapture('master.mp4'); vals=[];tgts=[]
+ for n in range(599):
+  ok,f=c.read()
+  if n%4==0:
+   a=cv.resize(f,(90,160),interpolation=cv.INTER_AREA)
+   b=source[n]
+   valid=cv.dilate(cv.absdiff(a,b).max(2),np.ones((3,3),np.uint8))<42
+   valid[22:32]=False;valid[:3]=False;valid[-3:]=False
+   vals.append(a[valid][::3]);tgts.append(b[valid][::3])
+ X=np.vstack(vals).astype('f');Y=np.vstack(tgts).astype('f')
+ X=np.c_[X,np.ones(len(X))]
+ for i in range(4):
+  mat=np.linalg.lstsq(X,Y,rcond=None)[0]
+  keep=(np.abs(X@mat-Y).max(1)<(14-i*2))
+  X=X[keep];Y=Y[keep]
+ print('MATRIX',mat.tolist())
+ return mat
+mat=fit()
+def grade(file,crf):
+ args=[ff.get_ffmpeg_exe(),'-v','error','-f','rawvideo','-pix_fmt','bgr24','-r','24','-s','1080x1920','-i','-','-an','-c:v','libx264','-pix_fmt','yuv420p','-preset','medium','-threads','4','-crf',str(crf),'-color_trc','bt709','-color_primaries','bt709','-colorspace','bt709','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709','-video_track_timescale','24000','-y',file]
+ pipe=sp.Popen(args,stdin=sp.PIPE)
+ c=cv.VideoCapture('master.mp4')
+ for n in range(599):
+  ok,img=c.read();assert ok
+  out=cv.transform(img,mat.T)
+  out[284:370,220:860]=img[284:370,220:860]
+  pipe.stdin.write(out.tobytes())
+ pipe.stdin.close();assert pipe.wait()==0;c.release()
+def check709(file,tag):
+ # Decode explicitly in Rec.709 for a player-accurate comparison. 
+ args=[ff.get_ffmpeg_exe(),'-v','error','-i',file,'-vf','scale=90:160:in_color_matrix=bt709:flags=area','-pix_fmt','bgr24','-f','rawvideo','-']
+ v=np.frombuffer(sp.check_output(args),np.uint8).reshape(-1,160,90,3);assert len(v)==599
+ t=[measure(n,p) for n,p in enumerate(v)]
+ check(tag,t)
+ diffs=np.mean(abs(np.diff(v.astype('f'),axis=0)),axis=(1,2,3))
+ true=np.mean(abs(np.diff(np.array(source,'f'),axis=0)),axis=(1,2,3))
+ print('QA temporal',float(np.corrcoef(true,diffs)[0,1]),'flash/cuts',np.where(diffs>36)[0].tolist(),'suspected freezes',np.where((diffs<.15)&(true>2))[0].tolist())
+ for i,ns in enumerate([[3,18,41,76,104,141,155,190,215,250,267,282],[334,362,377,421,442,469,496,516,535,555,574,598]]):
+  parts=[]
+  for n in ns:
+   im=np.hstack((source[n],v[n]));im=cv.resize(im,(324,288),interpolation=cv.INTER_CUBIC)
+   im=cv.copyMakeBorder(im,26,0,4,4,cv.BORDER_CONSTANT,value=(20,19,17))
+   cv.putText(im,f'F{n:03}   REF          CYCLES  {tag}',(9,18),cv.FONT_HERSHEY_SIMPLEX,.48,(178,236,251),1,cv.LINE_AA)
+   parts.append(im)
+  cv.imwrite(str(D/(tag+str(i)+'.jpg')),np.vstack([np.hstack(parts[j:j+3]) for j in range(0,12,3)]),[1,95])
+ return t
+check709('master.mp4','base')
+# AV1/AVC sample offsets are left relative to the leading mdat so that audio can be added privately.
+grade('picture.mp4',18)
+t=check709('picture.mp4','R4')
+raw=Path('picture.mp4').read_bytes()
+sz=675000
+for i in range(0,len(raw),sz):(D/f'piece{i//sz:03}').write_bytes(raw[i:i+sz])
+(D/'info.json').write_text(json.dumps({'sha256':hashlib.sha256(raw).hexdigest(),'size':len(raw),'pieces':(len(raw)+sz-1)//sz,'frames':599}))
+print('QA size',len(raw))
