@@ -15,8 +15,17 @@ s=base.smooth; ramp=base.ramp; mix=base.mix
 def track(u, keys):
     if u<=keys[0][0]:return keys[0][1]
     if u>=keys[-1][0]:return keys[-1][1]
-    for (a,x),(b,y) in zip(keys,keys[1:]):
-        if a<=u<=b:return mix(x,y,s((u-a)/(b-a)))
+    # Monotone cubic with continuous velocity, including stationary endpoints.
+    slopes=[(y-x)/(b-a) for (a,x),(b,y) in zip(keys,keys[1:])]
+    m=[0.]
+    for l,r in zip(slopes,slopes[1:]):
+        m.append(2*l*r/(l+r) if l*r>0 else 0.)
+    m.append(0.)
+    for i,((a,x),(b,y)) in enumerate(zip(keys,keys[1:])):
+        if a<=u<=b:
+            q=(u-a)/(b-a); q2=q*q; q3=q2*q
+            v=(2*q3-3*q2+1)*x+(q3-2*q2+q)*(b-a)*m[i]+(-2*q3+3*q2)*y+(q3-q2)*(b-a)*m[i+1]
+            return min(max(x,y),max(min(x,y),v))
     raise AssertionError(u)
 
 def elbow_projected(shoulder,hand,side,theta):
@@ -33,8 +42,15 @@ def elbow_projected(shoulder,hand,side,theta):
     # A single branch rotates continuously from outward at hang to inward
     # at support. No min-x/max-x switch when crossing bar height.
     px,py=-ey*direction,ex*direction
-    ez=h*sin(theta)
-    return (sx+a*ex+h*cos(theta)*px,sy+a*ey+h*cos(theta)*py),ez
+    # During turnover the perpendicular projection changes direction.
+    # Limit its inward component so the white elbow stays outside the torso.
+    # Remaining bend lives in depth; both bone lengths remain exact.
+    co=cos(theta)
+    inward=-direction*h*px
+    if inward>1e-9:
+        co=min(co,max(0.,min(1.,(direction*a*ex-12.)/inward)))
+    ez=h*sqrt(max(0.,1.-co*co))
+    return (sx+a*ex+h*co*px,sy+a*ey+h*co*py),ez
 
 def hang(name,t,lift=0,kick=0,strain=0,state="dead_hang"):
     # Exact EP01 low-hang proportions and leg silhouette as starting pose.
@@ -116,7 +132,7 @@ def scheduled_pose(name,t,ch):
 def seat(t,phone=False):
     # Reuse approved sit/phone animation, but use the phone's day-30 pose
     # independently of EP01's chapter boundaries.
-    phase=.5+((t*0.7)%2.0)
+    phase=1.5+.95*sin(t*.7)
     return base._seated(17+phase if phone else phase,phone)
 
 def stand(name,t):
@@ -204,7 +220,7 @@ def evaluate_frame(n):
     return evaluate(n/FPS)
 
 def numeric_checks():
-    max_contact=0.;max_bone=0.;max_step=0.;states=set();previous=None
+    max_contact=0.;max_bone=0.;max_step=0.;min_elbow_margin=1e9;states=set();previous=None
     for n in range(N_FRAMES):
         frame=evaluate_frame(n)
         for a in frame["actors"]:
@@ -216,6 +232,9 @@ def numeric_checks():
                 if contact["active"]:
                     w,e,sh=p["wrist_"+side],p["elbow_"+side],p["shoulder_"+side]
                     z=a.get("elbow_depth",{}).get(side,0.)
+                    if a.get("lift",0)>130:
+                        margin=(-1 if side=="l" else 1)*(e[0]-sh[0])
+                        min_elbow_margin=min(min_elbow_margin,margin)
                     max_contact=max(max_contact,dist(w,contact["target"]))
                     max_bone=max(max_bone,abs(hypot(dist(e,sh),z)-UPPER_ARM),abs(hypot(dist(e,w),z)-LOWER_ARM))
         if previous and previous["day"]==frame["day"] and min(previous["scene_alpha"],frame["scene_alpha"])>.9:
@@ -234,11 +253,12 @@ def numeric_checks():
     assert evaluate_frame(N_FRAMES-1)["counters"]==CONFIG["ending"]
     assert max_contact<1e-7 and max_bone<1e-6,(max_contact,max_bone)
     assert max_step<45.,max_step
+    assert min_elbow_margin>0.,min_elbow_margin
     for n in (0,444,1536,2502,2814,2999):
         a=evaluate_frame(n);evaluate_frame(2999-n);assert a==evaluate_frame(n)
     return {"frames_checked":N_FRAMES,"successful_lockouts_checked":count_events,
             "max_active_contact_error_px":max_contact,"max_3d_arm_length_error_px":max_bone,
-            "max_visible_frame_step_px":max_step,"states":sorted(states),"ending":CONFIG["ending"],
+            "max_visible_frame_step_px":max_step,"min_turnover_elbow_outward_px":min_elbow_margin,"states":sorted(states),"ending":CONFIG["ending"],
             "visual_status":"not assessed by numeric checks"}
 
 if __name__=="__main__":

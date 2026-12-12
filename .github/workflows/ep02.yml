@@ -66,39 +66,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python tools/fetch_fonts.py
           python -m pip check
-      - name: Render proof 000060
+      - name: Render proof 000432
         run: |
-          python render_ep02.py --frames '60' --output out/proof/f000060
-          python tools/frame_manifest.py --input out/proof/f000060 --frames '60' --output out/proof/f000060/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f000060
+          python render_ep02.py --frames '432' --output out/proof/f000432
+          python tools/frame_manifest.py --input out/proof/f000432 --frames '432' --output out/proof/f000432/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000432
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ep02-proof-${{ github.run_id }}-f000060
-          path: out/proof/f000060/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 000207
-        run: |
-          python render_ep02.py --frames '207' --output out/proof/f000207
-          python tools/frame_manifest.py --input out/proof/f000207 --frames '207' --output out/proof/f000207/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f000207
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f000207
-          path: out/proof/f000207/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 000414
-        run: |
-          python render_ep02.py --frames '414' --output out/proof/f000414
-          python tools/frame_manifest.py --input out/proof/f000414 --frames '414' --output out/proof/f000414/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f000414
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f000414
-          path: out/proof/f000414/
+          name: ep02-proof-${{ github.run_id }}-f000432
+          path: out/proof/f000432/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -114,15 +90,15 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
-      - name: Render proof 000860
+      - name: Render proof 000459
         run: |
-          python render_ep02.py --frames '860' --output out/proof/f000860
-          python tools/frame_manifest.py --input out/proof/f000860 --frames '860' --output out/proof/f000860/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f000860
+          python render_ep02.py --frames '459' --output out/proof/f000459
+          python tools/frame_manifest.py --input out/proof/f000459 --frames '459' --output out/proof/f000459/manifest.json
+      - name: Publish ep02-proof-${{ github.run_id }}-f000459
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ep02-proof-${{ github.run_id }}-f000860
-          path: out/proof/f000860/
+          name: ep02-proof-${{ github.run_id }}-f000459
+          path: out/proof/f000459/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -135,54 +111,6 @@ jobs:
         with:
           name: ep02-proof-${{ github.run_id }}-f001164
           path: out/proof/f001164/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 001536
-        run: |
-          python render_ep02.py --frames '1536' --output out/proof/f001536
-          python tools/frame_manifest.py --input out/proof/f001536 --frames '1536' --output out/proof/f001536/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f001536
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f001536
-          path: out/proof/f001536/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 001824
-        run: |
-          python render_ep02.py --frames '1824' --output out/proof/f001824
-          python tools/frame_manifest.py --input out/proof/f001824 --frames '1824' --output out/proof/f001824/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f001824
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f001824
-          path: out/proof/f001824/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 002160
-        run: |
-          python render_ep02.py --frames '2160' --output out/proof/f002160
-          python tools/frame_manifest.py --input out/proof/f002160 --frames '2160' --output out/proof/f002160/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f002160
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f002160
-          path: out/proof/f002160/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render proof 002502
-        run: |
-          python render_ep02.py --frames '2502' --output out/proof/f002502
-          python tools/frame_manifest.py --input out/proof/f002502 --frames '2502' --output out/proof/f002502/manifest.json
-      - name: Publish ep02-proof-${{ github.run_id }}-f002502
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep02-proof-${{ github.run_id }}-f002502
-          path: out/proof/f002502/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -223,7 +151,7 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Overview
-        run: python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 13 --title 'EP02 - proof frames'
+        run: python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 7 --title 'EP02 - proof frames'
       - name: Publish ep02-proof-overview-${{ github.run_id }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
