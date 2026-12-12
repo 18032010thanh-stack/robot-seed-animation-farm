@@ -75,3 +75,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 - `qa/native_outputs_checkpoint_pqr_ef_h.json`:12 native P/Q/R, HandE, FXE/F and H key scenes, including rejected material behavior; editable scenes/receipts/PNG and exact source/cache retrieval bindings preserved.
 
 - `qa/native_outputs_checkpoint_f_ghi_ij_st.json`:11 native HandF, FXG/H/I, insertI/J and roomS/T key scenes; source bindings, editable scenes, actual receipts and linked M-cache retrieval verified. Rejected outcomes remain preserved as such.
+
+- `qa/native_outputs_checkpoint_abd_jk_k_uvw3.json`:12 native ankleA/B/B+contactD, FXJ/K, insertK and roomU/V/W3 key scenes. Editable scenes and exact source/cache retrieval are preserved; contactC build failure remains a separate no-render record.
