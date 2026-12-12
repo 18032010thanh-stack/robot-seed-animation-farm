@@ -1,11 +1,11 @@
-"""Episode adapter; leaves accepted EP01 renderer and its five assets intact."""
+"""R03 episode adapter; original EP01 renderer, font and assets unchanged."""
 from __future__ import annotations
-import hashlib, math
+import hashlib
 from pathlib import Path
 import skia
 import render as original
 from src import ep02 as episode
-from render import paint,line_path,rgba,smooth,clamp,WHITE,TEXT_WHITE,RED
+from render import paint,smooth,clamp,RED,TEXT_WHITE
 
 class EpisodeRenderer(original.Renderer):
     def _input_hash(self):
@@ -14,68 +14,61 @@ class EpisodeRenderer(original.Renderer):
             h.update(p.read_bytes())
         return h.hexdigest()
     def headers(self,c,frame):
-        day=frame["day"]
-        self.text(c,f"DAY {day}",540,204,96,tracking=18,
-                  target_width={1:310,30:400,100:475,365:478}[day],glow=10)
-        for name,x,width in [("motivation",180,243),("discipline",540,231),("obsession",900,226)]:
-            col=RED if name=="obsession" else TEXT_WHITE
-            self.text(c,name.upper(),x,387,33,tracking=5,target_width=width,color=col,glow=7 if name=="obsession" else 3)
-            count=frame["counters"][name]
-            self.text(c,f"{count}/5",x,440,60,tracking=4,color=(236,197,201) if name=="obsession" else (233,233,233),
-                      glow=9,glow_color=RED if name=="obsession" else None)
-            for i in range(5):
-                xx=x-69+i*29
-                p=paint(col if i<count else (44,44,46),1.)
-                c.drawRoundRect(skia.Rect.MakeLTRB(xx,518,xx+22,526),3,3,p)
+        super().headers(c,frame)
+        t=frame["time"];day=frame["day"]
+        if .24<=t<47.65:
+            label={1:"MUSCLE-UP",30:"WIDE GRIP",100:"L-SIT",365:"L-SIT"}[day]
+            if day==365 and t>=episode.CONFIG["transition"]["start"]:label="ONE ARM"
+            self.text(c,label,900,527,26,tracking=3,max_width=290,color=(212,75,85),glow=4)
     def injury(self,c,frame):
-        # No detached limb/blood from EP01. Gentle new dawn before the actors.
-        if frame["day"]==365:
-            q=smooth(43.8,49.8,frame["time"])
-            self.radial(c,540,1115,830,(122,92,59),q*.20)
+        # EP01-style red drip marks; no separated limbs and no increasing gore.
+        if frame["day"]<100:return
+        t=frame["time"]
+        one=frame["day"]==365 and t>=episode.CONFIG["transition"]["start"]
+        grips=(970.,) if one else (830.,970.)
+        intensity=.68 if frame["day"]==100 else .82
+        for i in range(10):
+            age=(t*(.9+i*.015)+i*.317)%1
+            x=grips[i%len(grips)]+((i*13)%11-5)
+            y=842+age*710
+            c.drawLine(x,y,x-1,y+6+5*age,paint((143,19,36),(.25+.3*age)*intensity,3))
+        c.drawOval(skia.Rect.MakeXYWH(850,1571,100,10),paint((133,17,31),intensity*.65))
     def actor(self,c,a,t,opacity=1.):
-        points=a["points"]
-        strain=a.get("strain",0)
-        if strain>.01:
-            for side in ("l","r"):
-                chain=[points["wrist_"+side],points["elbow_"+side],points["shoulder_"+side]]
-                c.drawPath(line_path(chain),paint((163,27,43),opacity*strain*.72,35,13))
-        # Reuse exact white-core body/phone painter; suppress old injury marks.
-        super().actor(c,{**a,"strain":0},t,opacity)
+        # Exact EP01 body and symbolic red grip painter. Red only on planted
+        # arm for one-arm skill; free arm remains white, intact.
+        if a.get("technique")=="one_arm":
+            super().actor(c,{**a,"strain":0.},t,opacity)
+            p=a["points"];w,e,sh=p["wrist_r"],p["elbow_r"],p["shoulder_r"];s=a.get("strain",0.)
+            c.drawPath(original.line_path([w,e,sh]),paint((150,18,34),opacity*s*.65,7))
+            c.drawRoundRect(skia.Rect.MakeLTRB(w[0]-19,w[1]-10,w[0]+19,w[1]+10),3,3,paint((153,18,34),opacity*s))
+            for k in range(3):
+                dx=(k-1)*11
+                c.drawLine(w[0]+dx,w[1]+5,w[0]+dx-2,w[1]+19+7*k,paint((146,20,37),opacity*s,3))
+        else:super().actor(c,a,t,opacity)
         if a.get("bar_front",0)>.01:
-            x=points["pelvis"][0]
-            # At top support the narrow hip area is behind the original bar.
-            # Do not overpaint hands, face, or the adjacent lanes.
+            x=a["points"]["pelvis"][0]
             c.save();c.clipRect(skia.Rect.MakeLTRB(x-28,822,x+28,834))
             self.asset(c,"bar",(33,822,1047,1564),tint=(79,79,79),alpha=a["bar_front"]*opacity)
             c.restore()
-    def winter_surface(self,c,t):
-        return super().winter_surface(c,t+1.8)
-    def weather(self,c,frame):
-        # Preserve EP01 rain/snow fields, shift global origin to new chapter.
-        t=frame["time"]+(2.5 if frame["day"]==100 else 1.9 if frame["day"]==365 else 0)
-        return super().weather(c,{**frame,"time":t})
     def captions(self,c,frame):
-        t=frame["time"];actors={a["name"]:a for a in frame["actors"]}
+        t=frame["time"]
         for start,end,who,label in episode.CONFIG["captions"]:
             if not start<=t<end:continue
-            alpha=min(smooth(start,start+.09,t),1-smooth(end-.13,end,t))
-            if end==50:alpha=smooth(start,start+.12,t)
+            alpha=min(smooth(start,start+.08,t),1-smooth(end-.10,end,t))
+            if end>=episode.DURATION-1e-6:alpha=smooth(start,start+.10,t)
             if who=="global":
-                self.text(c,label,540,556,46 if t<3 else 42,tracking=4,max_width=900,
-                          red_words=["5","YOU"],alpha=alpha,glow=6,reveal=clamp((t-start)/.24))
+                self.text(c,label,540,563,48 if t<3 else 50,tracking=4,max_width=860,
+                          red_words=["YOU?"],alpha=alpha,glow=7,reveal=clamp((t-start)/.24))
             else:
-                x=CENTRE=episode.CENTRES[who]
-                h=actors[who]["points"]["head"][1]
-                y=max(554,h-116)
-                # Keep above heads, within each lane and separate from the goal line.
-                if t<2.6:y=max(y,635)
+                x=episode.CENTRES[who]
+                # Active muscle-up apex is above bar; captions below the full
+                # suspended silhouette, and above seated Motivation.
+                y=1325 if who=="motivation" else 1285
                 self.text(c,label,x,y,32,tracking=3,max_width=316,
-                          red_words=["TOMORROW.","AHEAD.","AGAIN.","MORE."],alpha=alpha,
-                          glow=5,reveal=clamp((t-start)/.18))
+                          red_words=["TOMORROW.","LUCKY.","LEVEL.","STANDARD.","GIVEN."],alpha=alpha,
+                          glow=6,reveal=clamp((t-start)/.20))
 
 def main():
-    # Isolated entrypoint: imported baseline main constructs subclass and
-    # calls its existing rendering loop; EP01 source files remain unchanged.
     original.Renderer=EpisodeRenderer
     original.evaluate=episode.evaluate
     original.N_FRAMES=episode.N_FRAMES

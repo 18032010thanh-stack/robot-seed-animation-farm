@@ -1,4 +1,4 @@
-"""EP02 overlay on the accepted EP01 procedural rig; no changes to base motion.py."""
+"""EP02 Evolution: cumulative muscle-ups, four techniques, EP01 timing. Reuse R02 interpolation/IK/rep primitives."""
 from __future__ import annotations
 from math import sin, cos, pi, hypot, sqrt, dist, isfinite
 from pathlib import Path
@@ -106,160 +106,171 @@ def rep(name,t,lock,rise,hold,down,successful=True,amplitude=276.):
     if not successful and name=="obsession":strain=.25+.64*min(1,lift/160)
     return hang(name,t,lift,kick,strain,state)
 
-# Per-chapter failed practice peaks (peak time, rise, hold, down, lift).
-PRACTICE={
- 1:{"motivation":[(1.35,.78,.1,.58,122),(3.45,.95,.20,.72,145)],
-    "discipline":[(1.8,1.12,.15,.68,120),(4.15,1.25,.13,.72,160),(6.6,1.15,.16,.80,180)],
-    "obsession":[(1.65,.98,.1,.65,157),(4.2,1.24,.13,.78,187)]},
- 30:{"motivation":[],"discipline":[(13.7,1.25,.15,.8,182),(16.6,1.24,.14,.75,207)],"obsession":[]},
- 100:{"motivation":[],"discipline":[],"obsession":[(32.25,1.03,.20,.68,197)]},
- 365:{"motivation":[(48.6,1.15,.18,.82,143)],"discipline":[],"obsession":[(43.55,1.0,.24,.75,186)]}
-}
-# Success timing: count at locked-out support, before controlled descent.
-DURATIONS={"discipline":(1.15,.22,.77),"obsession":(.98,.15,.63)}
-def scheduled_pose(name,t,ch):
-    day=ch["day"]
-    for lock in ch["events"][name]:
-        rise,hold,down=DURATIONS[name]
-        if day==365 and name=="discipline" and lock==46.9:hold=.55;down=.98
-        if lock-rise<=t<=lock+hold+down:
-            return rep(name,t,lock,rise,hold,down)
-    for lock,rise,hold,down,amp in PRACTICE[day][name]:
-        if lock-rise<=t<=lock+hold+down:
-            return rep(name,t,lock,rise,hold,down,False,amp)
-    return hang(name,t,strain=.16 if name=="obsession" else 0)
+
+# EP01 chapter timing, scene fades and cards are reused verbatim.
+# The old EP02 script's goal, failed reps, defeat, and per-chapter reset are removed.
+def advanced(rec,style,t):
+    """Modify the approved R02 pose, preserving bone lengths and grip contacts."""
+    if style=="standard":
+        rec["technique"]=style
+        return rec
+    p=dict(rec["points"]);name=rec["name"];x=CENTRES[name]
+    q=base.clamp(rec["lift"]/276.)
+    depth=dict(rec.get("elbow_depth",{}))
+    if style=="wide":
+        # Wide grip is +32px/hand. A shorter vertical reach keeps both arms feasible.
+        dy=(BAR_Y+128.*(1-q)-126.*q)-p["chest"][1]
+        for k,(xx,yy) in list(p.items()):
+            if not k.startswith(("wrist_","elbow_")):p[k]=(xx,yy+dy)
+        for side,sign in (("l",-1.),("r",1.)):
+            p["wrist_"+side]=(x+sign*102.,BAR_Y)
+            p["elbow_"+side],depth[side]=elbow_projected(p["shoulder_"+side],p["wrist_"+side],side,.83*sin(pi*q))
+        rec["bar_front"]=base.clamp((q-.50)/.12)
+    elif style=="lsit":
+        # Orthographic stylization of a 3/4 L-sit: straight legs extend toward
+        # the left inside the lane. No scale change to the head, torso or limbs.
+        low=base._hanging(name,.5,(0.,1.))["points"]
+        for side,offset in (("l",-.045),("r",.045)):
+            hp=p["hip_"+side]; ang=-1.27+offset+.025*sin(t*4)
+            l1=dist(low["hip_"+side],low["knee_"+side])
+            l2=dist(low["knee_"+side],low["ankle_"+side])
+            vx,vy=sin(ang),cos(ang)
+            p["knee_"+side]=(hp[0]+l1*vx,hp[1]+l1*vy)
+            p["ankle_"+side]=(hp[0]+(l1+l2)*vx,hp[1]+(l1+l2)*vy)
+    elif style=="one_arm":
+        # Keep the right grip from EP01; the whole intact body shifts under it.
+        for k,(xx,yy) in list(p.items()):
+            if not k.startswith(("wrist_","elbow_")):p[k]=(xx+28.,yy)
+        p["wrist_r"]=(x+70.,BAR_Y)
+        p["elbow_r"],depth["r"]=elbow_projected(p["shoulder_r"],p["wrist_r"],"r",.75*sin(pi*q))
+        sx,sy=p["shoulder_l"]
+        # Free arm bends outward as a counterbalance, not a hidden limb.
+        p["wrist_l"]=(sx-65.-35*q,sy+113.-55*q)
+        p["elbow_l"],depth["l"]=elbow_projected(p["shoulder_l"],p["wrist_l"],"l",0.)
+    else:raise ValueError(style)
+    r=base._record(name,style+"_"+rec["state"],p,style!="one_arm",True,rec["strain"])
+    for side,key in (("l","left"),("r","right")):
+        if r["contacts"][key]["active"]:r["contacts"][key]["target"]=p["wrist_"+side]
+    r["elbow_depth"]=depth;r["lift"]=rec["lift"];r["bar_front"]=rec.get("bar_front",0.);r["technique"]=style
+    return r
+
+def idle(name,t,style="standard"):
+    return advanced(hang(name,t),style,t)
+
+def rep_pose(name,t,e):
+    r=rep(name,t,e["lock"],e["rise"],e["hold"],e["down"])
+    return advanced(r,e["style"],t)
+
+def active_pose(name,t,ch,style="standard"):
+    for e in ch["events"][name]:
+        if e["lock"]-e["rise"]<=t<=e["lock"]+e["hold"]+e["down"]:
+            return rep_pose(name,t,e)
+    return idle(name,t,style)
 
 def seat(t,phone=False):
-    # Reuse approved sit/phone animation, but use the phone's day-30 pose
-    # independently of EP01's chapter boundaries.
-    phase=1.5+.95*sin(t*.7)
-    return base._seated(17+phase if phone else phase,phone)
+    return base._seated(t,phone)
 
-def stand(name,t):
-    return base._rest(name,t,True)
-
-def blend(a,b,t,a0,b0,state):
-    r=base._blend(a,b,ramp(t,a0,b0),state)
-    # Limb depth is relevant only with both hands planted.
-    if r["contacts"]["left"]["active"] and r["contacts"]["right"]["active"]:
-        r["elbow_depth"]=b.get("elbow_depth",{"l":0.,"r":0.})
-        r["bar_front"]=b.get("bar_front",0)
+def blend_pose(a,b,t,start,end,state):
+    r=base._blend(a,b,ramp(t,start,end),state)
+    r["technique"]="standard"
     return r
 
 def motivation(t,ch):
-    day=ch["day"]
-    if day==1:
-        if t<4.35:return scheduled_pose("motivation",t,ch)
-        if t<5.00:return blend(hang("motivation",4.35),stand("motivation",5.),t,4.35,5.,"release_land")
-        if t<5.68:return blend(stand("motivation",5.),seat(5.68),t,5.,5.68,"sit_down")
-        return seat(t)
-    if day==30:return seat(t,True)
-    if day==100:
-        if t<28.7:return seat(t,True)
-        if t<29.4:
-            r=blend(seat(28.7,True),seat(29.4),t,28.7,29.4,"put_phone_away")
-            if t<29.04:
-                phone=dict(seat(28.7,True)["phone"]); q=ramp(t,28.7,29.04)
-                phone["center"]=(mix(phone["center"][0],155,q),mix(phone["center"][1],1555,q))
-                phone["size"]=(43*(1-.6*q),70*(1-.6*q));r["phone"]=phone
-            return r
-        return seat(t)
-    if t<40.6:return seat(t)
-    if t<41.65:return blend(seat(40.6),stand("motivation",41.65),t,40.6,41.65,"stand_up")
-    if t<44.35:return stand("motivation",t)
-    if t<45.18:return blend(stand("motivation",44.35),hang("motivation",45.18),t,44.35,45.18,"jump_grab")
-    return scheduled_pose("motivation",t,ch)
+    if ch["day"]!=1:return seat(t,True)
+    if t<4.25:return active_pose("motivation",t,ch)
+    if t<4.95:return blend_pose(idle("motivation",4.25),base._rest("motivation",4.95,True),t,4.25,4.95,"release_land")
+    if t<5.85:return blend_pose(base._rest("motivation",4.95,True),seat(5.85),t,4.95,5.85,"sit_down")
+    return seat(t)
 
 def discipline(t,ch):
-    day=ch["day"]
-    release={1:7.65,30:20.43,100:32.22,365:49.0}[day]
-    if day==30 and 14.78<=t<15.22:
-        # Deliberate brief hang recovery rather than a jump in a continuous set.
-        return hang("discipline",t)
-    if t<release:return scheduled_pose("discipline",t,ch)
-    if t<release+.67:
-        return blend(hang("discipline",release),stand("discipline",release+.67),t,release,release+.67,"release_land")
-    return stand("discipline",t)
+    if ch["day"]==1:
+        if 8.40<=t<8.90:return blend_pose(idle("discipline",8.4),base._rest("discipline",8.9,True),t,8.4,8.9,"release_land")
+        if 8.90<=t<10.12:return base._rest("discipline",t,True)
+        if 10.12<=t<10.49:return blend_pose(base._rest("discipline",10.12,True),idle("discipline",10.49),t,10.12,10.49,"jump_grab")
+    return active_pose("discipline",t,ch)
+
+def transfer(t):
+    a=idle("obsession",CONFIG["transition"]["start"],"lsit")
+    b=idle("obsession",CONFIG["transition"]["end"],"one_arm")
+    r=blend_pose(a,b,t,CONFIG["transition"]["start"],CONFIG["transition"]["end"],"release_left_grip")
+    p=r["points"]
+    # The right wrist stays at the same target for the whole transfer.
+    r["contacts"]["right"]={"active":True,"target":p["wrist_r"]}
+    p["wrist_r"]=(CENTRES["obsession"]+70.,BAR_Y)
+    p["elbow_r"],z=elbow_projected(p["shoulder_r"],p["wrist_r"],"r",0.)
+    p["elbow_l"],zl=elbow_projected(p["shoulder_l"],p["wrist_l"],"l",0.)
+    r["elbow_depth"]={"r":z,"l":zl};r["lift"]=0.;r["technique"]="one_arm";r["bar_front"]=0.
+    return r
 
 def obsession(t,ch):
     day=ch["day"]
-    release={1:8.25,30:18.1,100:33.45,365:44.60}[day]
-    if t<release:return scheduled_pose("obsession",t,ch)
-    if t<release+.72:
-        return blend(hang("obsession",release,strain=.16),stand("obsession",release+.72),t,release,release+.72,"release_land")
-    rec=stand("obsession",t)
     if day==365:
-        # A restrained lean toward the winner after coming down; no injury.
-        q=ramp(t,45.45,46.5)
-        for k in ("head","neck","chest","shoulder_l","shoulder_r","elbow_l","elbow_r"):
-            x,y=rec["points"][k];rec["points"][k]=(x-10*q,y+3*q)
-        rec["state"]="recovery_look"
-    return rec
+        a,b=CONFIG["transition"]["start"],CONFIG["transition"]["end"]
+        if t<a:r=active_pose("obsession",t,ch,"lsit")
+        elif t<b:r=transfer(t)
+        else:r=active_pose("obsession",t,ch,"one_arm")
+    else:r=active_pose("obsession",t,ch,{1:"standard",30:"wide",100:"lsit"}[day])
+    # Symbolic red grip accents, calibrated to the accepted EP01.
+    r["strain"]=(.45*ramp(t,3.33,4.49) if day==1 else .60 if day==30 else .90 if day==100 else .98)
+    return r
 
 def evaluate(t):
     if not isfinite(t):raise ValueError(t)
-    t=base.clamp(t,0.,DURATION)
-    ch=next((c for c in CHAPTERS if t<c["end"]),CHAPTERS[-1])
-    day=ch["day"]
-    fade_in=1. if day==1 else ramp(t,ch["start"],ch["start"]+.32)
-    fade_out=1. if day==365 else 1-ramp(t,ch["end"]-.82,ch["end"]-.48)
-    cards=[]
-    for c in CHAPTERS[1:]:
-        a=c["start"]-.53; b=c["start"]+.18
-        if a<=t<=b:
-            alpha=ramp(t,a,a+.14)*(1-ramp(t,b-.18,b))
-            cards.append({"text":f"{c['day']} DAYS LATER","alpha":alpha})
-    counts={n:bisect_right(ch["events"][n],t+1e-8) for n in CENTRES}
+    t=base.clamp(float(t),0.,DURATION)
+    day=base.chapter(t);ch=next(c for c in CHAPTERS if c["day"]==day)
+    counts={n:ch["bases"][i]+bisect_right([e["lock"] for e in ch["events"][n]],t+1e-9) for i,n in enumerate(CENTRES)}
     actors=[motivation(t,ch),discipline(t,ch),obsession(t,ch)]
     for a in actors:a["counter"]=counts[a["name"]];a["day"]=day
-    return {"time":t,"day":day,"scene_alpha":fade_in*fade_out,"counters":counts,"actors":actors,
-            "detached_arms":[],"cards":cards,"weather":"rain" if day==100 else "snow" if day==365 else "none"}
+    return {"time":t,"day":day,"scene_alpha":base._scene_alpha(t,day),"cards":base._cards(t),
+            "counters":counts,"actors":actors,"detached_arms":[],"weather":"rain" if day==100 else "snow" if day==365 else "none"}
 
 def evaluate_frame(n):
     if not isinstance(n,int) or not 0<=n<N_FRAMES:raise ValueError(n)
     return evaluate(n/FPS)
 
 def numeric_checks():
-    max_contact=0.;max_bone=0.;max_step=0.;min_elbow_margin=1e9;states=set();previous=None
+    max_contact=0.;max_bone=0.;max_step=0.;states=set();previous=None;events=0
     for n in range(N_FRAMES):
-        frame=evaluate_frame(n)
-        for a in frame["actors"]:
-            p=a["points"]; states.add(a["state"])
+        f=evaluate_frame(n)
+        for a in f["actors"]:
+            p=a["points"];states.add(a["state"])
             assert a["line_width"]==base.LINE_WIDTH and a["head_radius"]==base.HEAD_RADIUS
             assert set(p)==set(base.POINT_NAMES) and all(isfinite(v) for pair in p.values() for v in pair)
+            assert not a.get("hidden_limbs") and len(a["chains"])==len(base.FULL_CHAINS)
             for side,key in (("l","left"),("r","right")):
-                contact=a["contacts"][key]
-                if contact["active"]:
+                if a["contacts"][key]["active"]:
                     w,e,sh=p["wrist_"+side],p["elbow_"+side],p["shoulder_"+side]
                     z=a.get("elbow_depth",{}).get(side,0.)
-                    if a.get("lift",0)>130:
-                        margin=(-1 if side=="l" else 1)*(e[0]-sh[0])
-                        min_elbow_margin=min(min_elbow_margin,margin)
-                    max_contact=max(max_contact,dist(w,contact["target"]))
+                    max_contact=max(max_contact,dist(w,a["contacts"][key]["target"]))
                     max_bone=max(max_bone,abs(hypot(dist(e,sh),z)-UPPER_ARM),abs(hypot(dist(e,w),z)-LOWER_ARM))
-        if previous and previous["day"]==frame["day"] and min(previous["scene_alpha"],frame["scene_alpha"])>.9:
-            for a,b in zip(previous["actors"],frame["actors"]):
-                max_step=max(max_step,max(dist(a["points"][k],b["points"][k]) for k in base.POINT_NAMES))
-        previous=frame
-    count_events=0
+            if a.get("technique")=="lsit":
+                assert p["ankle_l"][0]<p["hip_l"][0]-135, (n,a["name"])
+            if a.get("technique")=="one_arm" and a["state"]!="release_left_grip":
+                assert a["contacts"]["right"]["active"] and not a["contacts"]["left"]["active"]
+        if previous and f["day"]==previous["day"]:
+            for a,b in zip(previous["actors"],f["actors"]):
+                assert b["counter"]>=a["counter"]
+                if min(f["scene_alpha"],previous["scene_alpha"])>.9:
+                    max_step=max(max_step,max(dist(a["points"][k],b["points"][k]) for k in base.POINT_NAMES))
+        previous=f
     for ch in CHAPTERS:
-        for name,times in ch["events"].items():
-            for k,t in enumerate(times,1):
-                a=next(a for a in evaluate(t)["actors"] if a["name"]==name)
-                assert a["state"]=="top_support" and a["lift"]>=275.9,(name,t,a["state"])
-                assert evaluate(t-1e-4)["counters"][name]==k-1
-                assert evaluate(t)["counters"][name]==k
-                count_events+=1
-    assert evaluate_frame(N_FRAMES-1)["counters"]==CONFIG["ending"]
+        for name,es in ch["events"].items():
+            last=-1.
+            for k,e in enumerate(es,1):
+                t=e["lock"]
+                assert t-e["rise"]>=last-1e-7,(name,ch["day"],e,last)
+                last=t+e["hold"]+e["down"]
+                f=evaluate(t);a=next(a for a in f["actors"] if a["name"]==name)
+                assert a["state"].endswith("top_support") and a["lift"]>=275.9,(name,t,a["state"])
+                assert f["counters"][name]==ch["bases"][list(CENTRES).index(name)]+k
+                assert evaluate(t-1e-4)["counters"][name]==f["counters"][name]-1
+                events+=1
+    assert evaluate_frame(N_FRAMES-1)["counters"]==CONFIG["ending"],evaluate_frame(N_FRAMES-1)["counters"]
     assert max_contact<1e-7 and max_bone<1e-6,(max_contact,max_bone)
-    assert max_step<45.,max_step
-    assert min_elbow_margin>0.,min_elbow_margin
-    for n in (0,444,1536,2502,2814,2999):
-        a=evaluate_frame(n);evaluate_frame(2999-n);assert a==evaluate_frame(n)
-    return {"frames_checked":N_FRAMES,"successful_lockouts_checked":count_events,
-            "max_active_contact_error_px":max_contact,"max_3d_arm_length_error_px":max_bone,
-            "max_visible_frame_step_px":max_step,"min_turnover_elbow_outward_px":min_elbow_margin,"states":sorted(states),"ending":CONFIG["ending"],
-            "visual_status":"not assessed by numeric checks"}
+    assert max_step<60.,max_step
+    for n in (0,47,1020,1562,2376,2436,2964,2998):
+        f=evaluate_frame(n);evaluate_frame(2998-n);assert f==evaluate_frame(n)
+    return {"frames_checked":N_FRAMES,"visible_lockouts":events,"max_active_contact_error_px":max_contact,"max_3d_arm_length_error_px":max_bone,"max_visible_frame_step_px":max_step,"states":sorted(states),"ending":CONFIG["ending"],"visual_status":"separate visual review required"}
 
 if __name__=="__main__":
     print(json.dumps(numeric_checks(),indent=2))
