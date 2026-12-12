@@ -2,7 +2,7 @@
 Stylized fictional animation; no training instruction. No image generation.
 """
 from __future__ import annotations
-from math import sin,cos,pi,hypot,dist,sqrt,isfinite,exp
+from math import sin,cos,pi,hypot,dist,sqrt,isfinite,exp,atan2
 from bisect import bisect_right
 from pathlib import Path
 import json
@@ -110,7 +110,7 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     if one:right=(sx+88,sy+103-circ)
     if transfer:
         right=(sx+88,sy+103)
-        left=pm(left,(right[0]-9,right[1]-6),transfer)
+        left=pm(left,right,transfer)
     for side,w in (("l",left),("r",right)):
         p["wrist_"+side]=w
         p["elbow_"+side]=base.two_bone(p["shoulder_"+side],w,side)
@@ -152,7 +152,10 @@ def rope_for(a):
     else:
         pts=standard_rope(a)
         q=a.get("transfer",0.)
-        if q:pts=[vec_lerp(p,r,q) for p,r in zip(pts,one_rope(a))]
+        if q:
+            endpoints=(pts[0],pts[-1])
+            pts=[vec_lerp(p,r,q) for p,r in zip(pts,one_rope(a))]
+            pts[0],pts[-1]=endpoints
     return {"points":pts,"held":True,"handles":[pts[0][:2],pts[-1][:2]],"mode":"one_arm" if a.get("one") else "two_hands"}
 def dropped_rope(name):
     x=CENTRES[name]
@@ -190,7 +193,7 @@ def obsession(t,day):
     elif day==365 and t>=DETACH:
         a=standing("obsession",t,e,one=True)
     else:
-        prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else None
+        prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("open" if day==100 and i==0 else None)
         a=standing("obsession",t,e,prev_style=prev)
     a["rope"]=rope_for(a);return a
 def detached(t):
@@ -199,20 +202,21 @@ def detached(t):
     pts=[a["points"][k] for k in ("shoulder_l","elbow_l","wrist_l")]
     center=(sum(x for x,y in pts)/3,sum(y for x,y in pts)/3)
     age=t-DETACH;u=clamp(age/.82)
-    # Rigid rotation during initial fall, then a continuous bent-to-flat settle
-    # using the EP01 timing. No detailed wound geometry.
-    ca,sa=cos(2.15*u),sin(2.15*u)
-    cx=mix(center[0],785.,smooth(u));cy=mix(center[1],1576.,u*u)
-    raw=[(ca*(x-center[0])-sa*(y-center[1]),sa*(x-center[0])+ca*(y-center[1])) for x,y in pts]
-    # Preserve the original 77/78px bones in a flat, slightly angled landing.
+    # Rigid rotation with continuous angular interpolation for the landing.
+    # Both detached limb lengths remain exact throughout the fall.
+    a1=atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])+2.15*u
+    a2=atan2(pts[2][1]-pts[1][1],pts[2][0]-pts[1][0])+2.15*u
     bend=mix(1.20,.43,ramp(age,.82,1.38))
-    landing=[(-66.,-15.),(-66.+77*cos(bend),-15.-77*sin(bend))]
-    landing.append((landing[1][0]+78*cos(-bend+.16),landing[1][1]+78*sin(bend-.16)))
-    # Translate end pose so both distal ends lie close to the floor.
-    off=max(y for x,y in landing)
-    landing=[(x,y-off) for x,y in landing]
+    def angle_mix(x,y,q):return x+((y-x+pi)%(2*pi)-pi)*q
     q=ramp(u,.67,1.)
-    out=[(cx+mix(x,v[0],q),min(G+6,cy+mix(y,v[1],q))) for (x,y),v in zip(raw,landing)]
+    a1=angle_mix(a1,-bend,q);a2=angle_mix(a2,bend-.16,q)
+    local=[(0.,0.),(77*cos(a1),77*sin(a1))]
+    local.append((local[1][0]+78*cos(a2),local[1][1]+78*sin(a2)))
+    ox=sum(x for x,y in local)/3;oy=sum(y for x,y in local)/3
+    local=[(x-ox,y-oy) for x,y in local]
+    cx=mix(center[0],785.,smooth(u));cy=mix(center[1],1576.,u*u)
+    cy=min(cy,G+6-max(y for x,y in local))
+    out=[(cx+x,cy+y) for x,y in local]
     return [{"actor":"obsession","side":"screen_left","points":out,"cut_point":out[0],"line_width":base.LINE_WIDTH,"alpha":1.,"state":"falling" if u<1 else "ground"}]
 def counts(t,day):
     return {n:CONFIG["chapter_bases"][str(day)][i]+sum(e["end"]<=t+1e-9 for e in SCHEDULE[day][n]) for i,n in enumerate(CENTRES)}
@@ -232,7 +236,7 @@ def y_at_x(points,x):
             ys.append(mix(a[1],b[1],(x-a[0])/(b[0]-a[0])))
     return max(ys) if ys else -1e9
 def numeric_checks():
-    max_arm=0.;max_leg=0.;min_clear=1e9;max_floor=0.;max_step=0.;max_end=0.;prev=None
+    max_arm=0.;max_leg=0.;min_clear=1e9;max_floor=0.;max_step=0.;max_end=0.;prev=None;step_at=None
     turns={};landings=0;align=0
     for day,lanes in SCHEDULE.items():
         assert list(counts(max((e["end"] for es in lanes.values() for e in es)),day).values())==CONFIG["targets"][str(day)]
@@ -256,6 +260,8 @@ def numeric_checks():
     for n in range(N_FRAMES):
         sc=evaluate_frame(n)
         assert len(sc["detached_arms"])==int(n/FPS>=DETACH)
+        for arm in sc["detached_arms"]:
+            pts=arm["points"];assert abs(dist(pts[0],pts[1])-77)<1e-6 and abs(dist(pts[1],pts[2])-78)<1e-6
         for a in sc["actors"]:
             p=a["points"];assert set(p)==set(base.POINT_NAMES);assert all(isfinite(v) for pair in p.values() for v in pair)
             assert a["head_radius"]==base.HEAD_RADIUS and a["line_width"]==base.LINE_WIDTH
@@ -272,12 +278,13 @@ def numeric_checks():
             for a,b in zip(prev["actors"],sc["actors"]):
                 for k in base.POINT_NAMES:
                     if a["name"]=="obsession" and k.endswith("_l") and (a["hidden_limbs"] or b["hidden_limbs"]):continue
-                    max_step=max(max_step,dist(a["points"][k],b["points"][k]))
+                    delta=dist(a["points"][k],b["points"][k])
+                    if delta>max_step:max_step=delta;step_at=(n,a["name"],k,a["state"],b["state"])
         prev=sc
     for f in (0,123,1131,1830,2351,2680,2998):
         a=evaluate_frame(f);evaluate_frame(2998-f);assert a==evaluate_frame(f)
     assert max_arm<1e-6 and max_leg<1e-6 and max_floor<=1e-6 and max_end<1e-7
-    assert max_step<55.,max_step
+    assert max_step<55.,(max_step,step_at)
     assert list(evaluate_frame(2998)["counters"].values())==CONFIG["targets"]["365"]
     return {"frames_checked":N_FRAMES,"landings":landings,"landings_near_measured_onset_80ms":align,
             "underfoot_passes_by_style":turns,"minimum_projected_sole_clearance_px":min_clear,
