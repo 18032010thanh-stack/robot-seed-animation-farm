@@ -40,7 +40,16 @@
   ],
   "technical_result": "NATIVE_FRAME_DOWNLOAD_VERIFIED",
   "visual_result": "FAIL_KNOWN_R02_GRAPHICS",
-  "assembly": "job still queued as last observed; no fullfilm render is implied",
+  "assembly": {
+    "status": "FAILED_BEFORE_ENCODING",
+    "job_id": 150740408004,
+    "failed_step": "Verify assembly tools",
+    "evidence": "command -v ffmpeg exited1 on clean ubuntu22.04 assemble runner; no encoding was attempted",
+    "root_cause": "FFmpeg was installed by setup_blender.sh only in the separate render job, not in assemble",
+    "fix": "Conditional apt install of ffmpeg/ffprobe added to assembly workflow step; will verify on the next actual render run",
+    "rerender_needed_for_failed_assembly": false,
+    "source_frame_artifact_preserved": true
+  },
   "exact_source_frame": 8098,
   "retrieval": "GitHub Actions run URL and artifact ID; contains native blend, source receipt, PNG and controller frame receipt. Comparison retained under Library file ID in native_receipt."
 }

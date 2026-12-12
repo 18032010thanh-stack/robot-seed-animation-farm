@@ -1,0 +1,94 @@
+{
+  "schema": "body-pose-repair/1",
+  "status": "R06_IMPLEMENTED_AWAITING_NATIVE_SAME_FRAME_QA",
+  "scope_frames_inclusive": [
+    8058,
+    8117
+  ],
+  "r05_snapshot": "outputs/source-snapshots/r05/character_native.py",
+  "r05_character_sha256": "13376d08fb05683e32d11e12960a15c6cd0ce1044d0d14e3335502585703c72e",
+  "r06_character_sha256_at_handoff": "8a131a83a19393b4966d1d0e3ff6bfd5076815375845144efd741e4147f98445",
+  "evidence": [
+    "outputs/compare-r05/BODY_F8058_CROP.png",
+    "outputs/compare-r05/BODY_F8098_CROP.png",
+    "outputs/compare-r05/BODY_F8117_CROP.png",
+    "outputs/compare-r03/REFERENCE_F008058.png",
+    "outputs/compare-r03/REFERENCE_F008098.png"
+  ],
+  "problem": "At8058 the source fold seam near(576,265) fell above the affine R05 far-arm top contour. R05 arm was still a long sloping mass rather than source rounded shoulder/folded forearm.",
+  "fix": "Authored matching six-cubic shoulder/elbow silhouettes for8058 and8098, with corresponding shadow and warm rim. Kept the early source seam inside the corrected rounded arm; adjusted late seam to the observed fold. No clip mask or unrelated line was added.",
+  "unchanged": [
+    "Near loaded arm and fist",
+    "U cloth fold",
+    "Broad shirt/hem",
+    "Both trouser-leg contours",
+    "Ankles and floor contact endpoints",
+    "Head source_frame call",
+    "Camera and FX"
+  ],
+  "numeric_source_pose_checks": [
+    {
+      "frame": 8058,
+      "changed_path_indices": [
+        17,
+        18,
+        19
+      ],
+      "seam_centerline_inside_arm": true,
+      "min_centerline_clearance_design_world_px": 4.863,
+      "seam_stroke_halfwidth_px": 0.85
+    },
+    {
+      "frame": 8074,
+      "changed_path_indices": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "seam_centerline_inside_arm": true,
+      "min_centerline_clearance_design_world_px": 3.759,
+      "seam_stroke_halfwidth_px": 0.85
+    },
+    {
+      "frame": 8087,
+      "changed_path_indices": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "seam_centerline_inside_arm": true,
+      "min_centerline_clearance_design_world_px": 2.979,
+      "seam_stroke_halfwidth_px": 0.85
+    },
+    {
+      "frame": 8098,
+      "changed_path_indices": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "seam_centerline_inside_arm": true,
+      "min_centerline_clearance_design_world_px": 2.607,
+      "seam_stroke_halfwidth_px": 0.85
+    },
+    {
+      "frame": 8117,
+      "changed_path_indices": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "seam_centerline_inside_arm": true,
+      "min_centerline_clearance_design_world_px": 2.596,
+      "seam_stroke_halfwidth_px": 0.85
+    }
+  ],
+  "numeric_checks_are_not_visual_approval": true,
+  "rendered_by_this_agent": false,
+  "visual_status": "NOT_YET_REVIEWED_FOR_R06",
+  "next_gate": "Root freezes and renders8058/8098/8117. Confirm no floating stroke or detached shadow/rim, correct rounded far-arm fold versus source, and no regression in the other body corrections. Only then continue interval motion review."
+}
