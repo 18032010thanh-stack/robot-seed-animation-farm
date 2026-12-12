@@ -1,5 +1,5 @@
 {
-  "status": "H_ACTUAL_8098_CHIPPED_RELIEF_STILL_FAIL_UNADOPTED",
+  "status": "I_ACTUAL_8098_SIDE_PLANE_GAIN_BANK_STILL_UNAPPROVED",
   "source_frame": 8098,
   "baseline_source_commit": "124f8e7695c1ac6ac150c638c4a362cceab59d01",
   "prior_foreground_only_failure": "qa/contact_r08b_review.json",
@@ -86,7 +86,7 @@
     "No extra samples or quality reduction introduced. Native images remain render-only0fileimageinputs."
   ],
   "comparison_library_file_id": "libfile_20fe205aa7bc81918dc1a2b6bacb7c4d",
-  "next": "Source-specific discrete side planes/inner cuts, not another universal smooth bank profile. Keep all existing evidence; no new cache until a real visual gain.",
+  "next": "Independent I source comparison; replace rather than stack incorrect underlying halo if corroborated. Retain established E floor shadow.",
   "F": {
     "room_proposal": "qa/reproposals/room_r08f.py",
     "room_sha256": "d3942285c0a13d5864adfe03592754523be4a367c35be7d7fb406583c4f71da9",
@@ -483,5 +483,58 @@
         }
       }
     ]
+  },
+  "I": {
+    "room_proposal": "qa/reproposals/room_r08i.py",
+    "room_sha256": "073dd646ffd5aa33e0d394cf9e34218265c375499513034ef271f8eab8202029",
+    "actual_receipt": {
+      "objects": 1283,
+      "triangles": 210037,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1283,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 10.402463698999782,
+      "source_sha256": "32a311f63c72476f89ac868ffb6531e32fbe590204018827e7be8a1decc9a4c2",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 28.283866118999867,
+      "png_sha256": "6fa0ccdb9bc0f8b95daeec6775a47202900f07c4e59668b67d19723df990f4af",
+      "bytes": 2476466
+    },
+    "observed": [
+      "Discrete attached light/dark side faces replace part of H smooth appearance and create recognizable cut surfaces.",
+      "The source crest is irregular and integrated into its floor. I still has overly clean polygon edges and H underlying broad rounded mass, especially to the right of the new source-local planes.",
+      "No source image inputs; existing floor shadow/camera/character controls preserved. This is a local appearance gain, not a basin or scene pass."
+    ],
+    "comparison": "outputs/compare-r08-contact/GRAVITY_R08_BASIN_I_COMPARE.png",
+    "status": "ACTUAL_UNAPPROVED_NOT_ADOPTED",
+    "independent_review": {
+      "reviewer": "analysis_end",
+      "evidence": [
+        "GRAVITY_R08_BASIN_I_COMPARE.png",
+        "BASIN_I_LEFT.png",
+        "BASIN_I_RIGHT.png",
+        "BASIN_H_SOURCE_LEFT_GRID.png",
+        "BASIN_H_SOURCE_RIGHT_GRID.png"
+      ],
+      "findings": [
+        "Attached left/right cut surfaces are a real gain over H.",
+        "Right source bright crest515\u2013522/y342\u2013345 transitions to floor/shadow; old H rounded mass beyond530+ creates an extra bank. Contract the shared rim boundary/face, preserve distant ambient shadow.",
+        "Left source has broken crest371\u2013390/y341\u2013345 and dark cut369\u2013380/y346\u2013352. I continuous C/Z inner highlight is too bright/geometric; replace with source-specific interrupted facets.",
+        "Front band still reads uniformly thin and level. Correct actual cross-section/connected lip, do not add another ring or grain to hide shape."
+      ],
+      "source_or_code_modified": false
+    }
   }
 }

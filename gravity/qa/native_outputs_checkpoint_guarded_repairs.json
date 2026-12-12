@@ -1,0 +1,99 @@
+{
+  "archive": "outputs/delivery/GRAVITY_GUARDED_REPAIRS_NATIVE_25.zip",
+  "bytes": 83791418,
+  "sha256": "774774643f8fefa0950d67d843f3cf5dcbb681167b5c5bdc3e63e22879e30b4a",
+  "native_frames": 25,
+  "saved_blend_scenes": 25,
+  "files": 76,
+  "source_commit": "f620dfc1d2e9a433ed559c3c1a506b595e50a85b",
+  "groups": [
+    {
+      "label": "insert_R06b",
+      "source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+      "frames": [
+        8118,
+        8122,
+        8126,
+        8130,
+        8133,
+        8137,
+        8139,
+        8143
+      ],
+      "overrides": {
+        "closeup_native.py": "qa/reproposals/closeup_r06b.py"
+      }
+    },
+    {
+      "label": "insert_R06c",
+      "source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+      "frames": [
+        8130,
+        8137
+      ],
+      "overrides": {}
+    },
+    {
+      "label": "wide_R09b",
+      "source_sha256": "4ca6c5fceef0635a173ef934a0d1f60eff3e64e8bf5fa28663945afedd8aee05",
+      "frames": [
+        8071,
+        8077,
+        8083,
+        8091,
+        8093
+      ],
+      "overrides": {}
+    },
+    {
+      "label": "basin_H",
+      "source_sha256": "65a94c1a5a201ed3e8ab87db2fe153db08e789f1b646e3efdfacc93f52362874",
+      "frames": [
+        8098
+      ],
+      "overrides": {
+        "room_native.py": "qa/reproposals/room_r08h.py",
+        "contact_native.py": "qa/reproposals/contact_r08c.py",
+        "character_native.py": "qa/reproposals/character_r08_hand.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "hand_C",
+      "source_sha256": "ebd3d2e7226e54d20086d093f7d40c5277abead023db3b109a8be1e8d6993c26",
+      "frames": [
+        8058,
+        8070,
+        8077,
+        8087,
+        8098,
+        8117
+      ],
+      "overrides": {
+        "character_native.py": "qa/reproposals/character_r08_hand_c.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "wide_R09c",
+      "source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+      "frames": [
+        8071,
+        8077,
+        8083
+      ],
+      "overrides": {
+        "rise_fx.py": "qa/reproposals/rise_fx_r09c.py"
+      }
+    }
+  ],
+  "cache_dependency": {
+    "library_file_id": "libfile_40f5639286208191aa51030643d2e682",
+    "archive_record": "qa/native_outputs_checkpoint_r08_cloth_r05.json",
+    "identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+    "exr_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9"
+  },
+  "restore": "Extract relative to gravity project root, preserving paths. Restore the separately archived native room EXR at outputs/native-room-cache/b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906/room_linear.exr for cached scenes. Source bindings use git show COMMIT:PATH. Native receipts retain truthful original local-uncommitted labels; this manifest adds verified committed-source bindings.",
+  "status": "PERSISTENT_NATIVE_ARCHIVE_SHA_AND_CRC_VERIFIED_NO_FINAL_PASS",
+  "library_file_id": "libfile_092dc202e924819192aadbbef1d22928"
+}

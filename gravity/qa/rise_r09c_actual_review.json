@@ -1,0 +1,314 @@
+{
+  "schema": "gravity-actual-risk-review/1",
+  "status": "ACTUAL_R09C_THREE_FRAMES_REVIEWED_CORE_FRINGE_IMPROVED_SPATIAL_DISTRIBUTION_UNRESOLVED",
+  "source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+  "native_module_sha256": "b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "artifact_manifest": {
+    "path": "outputs/compare-r09c-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "018e47ac4ead5041ecf56da2d3c1d420e5ec45e2dbdc1e436ef807784b6f509b",
+    "original_status": "ACTUAL_NOT_REVIEWED"
+  },
+  "native_directory": "outputs/local-r09c-fx",
+  "comparison_directory": "outputs/compare-r09c-fx",
+  "frames_inspected": [
+    8071,
+    8077,
+    8083
+  ],
+  "coverage": "Three selected actual risk frames, each reviewed full-frame and in BODY/FX/PROFILE source-versus-R09b-versus-R09c boards. No full60 sequence or normal-speed playback reviewed.",
+  "inspection": {
+    "full_same_frame_pairs": [
+      8071,
+      8077,
+      8083
+    ],
+    "body_three_way_crops": [
+      8071,
+      8077,
+      8083
+    ],
+    "fx_three_way_crops": [
+      8071,
+      8077,
+      8083
+    ],
+    "enlarged_profile_three_way_crops": [
+      8071,
+      8077,
+      8083
+    ],
+    "order": "Full SOURCE left / R09c right. Crops SOURCE | actual R09b | actual R09c. Zero timeline offset.",
+    "native_original_resolution": [
+      1920,
+      1080
+    ],
+    "profile_board_resolution": [
+      1680,
+      500
+    ],
+    "resampling_limit": "PROFILE crops were supplied by root; their enlargement code/interpolation was not independently audited in this review. Original native/reference hashes and native resolution were independently checked."
+  },
+  "integrity": {
+    "all3_native_PNGs_match_manifest_and_log_receipts": true,
+    "all3_reference_PNGs_match_manifest": true,
+    "all3_reference_RGBs_identical_to_verified_R08_full_source": true,
+    "temporal_shift_frames": 0,
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "native_cached_room": true,
+    "native_cache_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+    "image_backed_inputs": 1,
+    "external_reference_images": 0,
+    "no_render_or_production_or_candidate_edit_by_reviewer": true
+  },
+  "findings": [
+    {
+      "id": "R09C_NATIVE_PROFILE_METHOD",
+      "frames": [
+        8077,
+        8083
+      ],
+      "result": "MATERIAL_AND_FOOTPRINT_METHOD_IMPROVED_RETAIN",
+      "observed_native": "Actual R09c particles have visibly softer fringes around brighter cores. The small hard polygon/glyph appearance of R09b is reduced; alpha grades into the cloth/background rather than ending abruptly.",
+      "observed_source": "Source particles combine uneven coarse luminous clumps, smaller sharp flecks and soft low-opacity edges.",
+      "remaining_difference": "Some R09c larger grains read as rounded soft beads instead of the source fragmented/multiple-lobed clumps. Their spatial grouping remains a more conspicuous mismatch than the prior hard polygon edge.",
+      "scope": "This confirms a useful change in the actual rendered method. It does not approve every grain, the whole effect or later frames."
+    },
+    {
+      "id": "R09C_ONSET",
+      "frames": [
+        8071
+      ],
+      "result": "READABILITY_IMPROVED_SPATIAL_MATCH_INCOMPLETE",
+      "observed_native": "The first soft spots can be seen more readily than in R09b. The onset remains subtle, with no premature bright particle field.",
+      "observed_source": "Faint flecks cover a wider lower/left region, including positions near the lower contour and left leg; the native five spots occupy different positions and less of that area.",
+      "decision": "Retain frame8071 and the diffuse onset approach. Do not globally brighten or advance the onset to solve a spatial-coverage mismatch."
+    },
+    {
+      "id": "R09C_BODY_DUST_DISTRIBUTION",
+      "frames": [
+        8077,
+        8083
+      ],
+      "result": "SPATIAL_DISTRIBUTION_FAIL",
+      "observed_source": "The lower-body particles form unequal patches spread between the wrist side, central lower cloth and neck side, with irregular gaps and larger broken clumps.",
+      "observed_native": "A dense central-left group and a relatively clean neck diagonal persist. A few enlarged grains around the wrist/upper column are conspicuous, while other source-occupied areas are underrepresented.",
+      "delta": "Softened profiles improve individual grain appearance, but a material change cannot correct the existing cluster placement.",
+      "next_scope": "Use source-observed region landmarks and relative occupancy to adjust existing identities/paths. Do not add particles or globally enlarge all profiles."
+    },
+    {
+      "id": "R09C_UPPER_COLUMN",
+      "frames": [
+        8083
+      ],
+      "result": "RIGID_LINE_REDUCED_BUT_PATH_BAND_REMAINS_FAIL",
+      "observed_source": "Upper-left grains are sparse, relatively faint and dispersed through the window/column region. They do not form a prominent settled strand at this frame.",
+      "observed_native": "The former straight dotted shaft now bends and spreads slightly, but still reads as a short curved chain of bright grains. It remains narrower/more path-like and more conspicuous than the source upper cloud.",
+      "delta": "The independent lateral envelope prevents exact centreline collapse; its current spatial amplitude/distribution is insufficient.",
+      "next_scope": "Retain separate vertical-rise and lateral-settling controls. Calibrate upper particle positions and relative brightness from the existing source sequence rather than another global radius/count change."
+    },
+    {
+      "id": "R09C_NONPARTICLE_SCOPE",
+      "frames": [
+        8071,
+        8077,
+        8083
+      ],
+      "result": "NO_NEW_GROSS_REGRESSION_OBSERVED_NOT_FULL_SCENE_PASS",
+      "observed_native": "Full pairs and body boards retain the prior broad framing, character pose and room arrangement. No new large geometry detachment or UV/material failure is apparent in the three rendered samples.",
+      "limits": "Existing character/cloth/room differences remain. Circle formation, arrows, late pressure,8099/8108 impacts, later particle appearance and continuity are outside this three-frame actual review."
+    }
+  ],
+  "decision": {
+    "scene_final_pass": false,
+    "effect_final_pass": false,
+    "full_motion_pass": false,
+    "audio_reviewed": false,
+    "normal_speed_playback_reviewed": false,
+    "retain": [
+      "R09c native UV core/fringe method",
+      "subtle onset at8071",
+      "independent lateral-settling control",
+      "untouched R09b circle/pressure/mature repairs"
+    ],
+    "open_repairs": [
+      "source-like cluster placement across lower cloth",
+      "source-like sparse upper spread at8083",
+      "avoid rounded bead dominance in a few coarse grains"
+    ],
+    "do_not_repeat": [
+      "revert to flat uniform-color facets",
+      "another global count or radius increase",
+      "claim shader/render success establishes similarity",
+      "full60 cloud render as a substitute for resolving the visible spatial mismatch"
+    ],
+    "candidate_action": "Keep the candidate frozen. This reviewer made no further proposal or production changes.",
+    "next_assigned_task": "Exact source map23100–25199; production repair decisions remain with root."
+  },
+  "native_receipts": [
+    {
+      "objects": 104,
+      "triangles": 6986,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8071,
+      "source_time_seconds": 269.03333333333336,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 105,
+      "font_objects": 0,
+      "image_backed_inputs": 1,
+      "native_cached_background": true,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "native_cache_identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+      "native_cache_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+      "build_seconds": 0.7092896799986192,
+      "source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 4.171308613000292,
+      "png_sha256": "492f7b5639c17bda556e28c27dabe205b950c53cd75024b19935f87eda5ba3e3",
+      "bytes": 2359304
+    },
+    {
+      "objects": 126,
+      "triangles": 7410,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8077,
+      "source_time_seconds": 269.23333333333335,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 127,
+      "font_objects": 0,
+      "image_backed_inputs": 1,
+      "native_cached_background": true,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "native_cache_identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+      "native_cache_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+      "build_seconds": 0.7147255709969613,
+      "source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 4.2579186920011125,
+      "png_sha256": "9d0ade7c5c1695fd749ab222798edac84d8cbda46122e79a24554a150c01402a",
+      "bytes": 2363966
+    },
+    {
+      "objects": 111,
+      "triangles": 8073,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8083,
+      "source_time_seconds": 269.43333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 112,
+      "font_objects": 0,
+      "image_backed_inputs": 1,
+      "native_cached_background": true,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "native_cache_identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+      "native_cache_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+      "build_seconds": 0.7482890179999231,
+      "source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 4.102670176001993,
+      "png_sha256": "e965e1a54e533a96de339056dfff8d6d775edceccdc407bb7cfe23818e8e6329",
+      "bytes": 2369524
+    }
+  ],
+  "evidence": [
+    {
+      "path": "outputs/compare-r09c-fx/COMPARE_F008071.png",
+      "sha256": "147e857dde28ce5443526af2943a5edfb06d173acf0a7487a3b06d3d722acd1d",
+      "frame": 8071,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/BODY_F008071.png",
+      "sha256": "58d089159d8441f80431d66db97080543d51ffbf73edfc7c871263b7591207c9",
+      "frame": 8071,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/FX_F008071.png",
+      "sha256": "86f795ea323a89b25075cb3d60a834ef472dc065a9500c13f412273ab79d56c5",
+      "frame": 8071,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/PROFILE_F008071.png",
+      "sha256": "15d4f8a130cea8605271dcc21f91c4b5fb19a49189b9a7bd14cf57368aac0486",
+      "frame": 8071,
+      "type": "PROFILE"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/COMPARE_F008077.png",
+      "sha256": "ac66fbefe9887b2f1242a5f2acaca217f5e331c5937dadc8cc6c1b9fe5478a73",
+      "frame": 8077,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/BODY_F008077.png",
+      "sha256": "8a2c883bd04eaedda311f1bc60dc8adbfd9a373bc188d499ee00c47c4d120e37",
+      "frame": 8077,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/FX_F008077.png",
+      "sha256": "21304e6ce4840a256e86882c477db91bfdb74ebbe80d2ae05a5b3785959b7062",
+      "frame": 8077,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/PROFILE_F008077.png",
+      "sha256": "05cfd8d6cb0bfc99d7fab61012f8cf0d8d033cf9d2e3e3f23769651f434773c4",
+      "frame": 8077,
+      "type": "PROFILE"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/COMPARE_F008083.png",
+      "sha256": "6d12e8c1e89c410abd14113e76cede7ca40b67111a5ce5829694ddddf437886e",
+      "frame": 8083,
+      "type": "COMPARE"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/BODY_F008083.png",
+      "sha256": "3896d73eb7b99e394b2f3443dfea4d3e7748e898c46e63b2a59017632a73dbdb",
+      "frame": 8083,
+      "type": "BODY"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/FX_F008083.png",
+      "sha256": "14d3fc5182927029d5fbb7d111fc72c51a915a81dcd945772a785f4d786f4d70",
+      "frame": 8083,
+      "type": "FX"
+    },
+    {
+      "path": "outputs/compare-r09c-fx/PROFILE_F008083.png",
+      "sha256": "ebb1f7a7eedc3025f7fde1e54735b346789b2c55eb6a9421d619e0130d013456",
+      "frame": 8083,
+      "type": "PROFILE"
+    }
+  ],
+  "limits": [
+    "Three actual stills were inspected; there is no R09c normal-speed, all-frame or audio PASS.",
+    "Automated integrity checks establish identity/alignment, not perceptual quality.",
+    "The native room cache is generated from authored Blender content; private source frames are QA-only and not render inputs.",
+    "Particle identities/counts are implementation data, not measured exact counts of source particles.",
+    "No claim is made about original production technology."
+  ]
+}

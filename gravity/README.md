@@ -51,3 +51,4 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 - `qa/native_outputs_checkpoint_r08_r09_repairs.json`:20actual HandB/contactB/basinD/E/insertR06/FXR09 frames,20editable scenes and exact source overrides; no new visual approval.
 
 - `qa/native_outputs_checkpoint_basin_f_g.json`: two isolated basin F/G native frames and editable scenes, retained as unapproved method evidence.
+- `qa/native_outputs_checkpoint_guarded_repairs.json`:25native R06b/R06c/R09b/basinH/HandC/R09c frames with25editable scenes, committed source bindings and the existing cache dependency.

@@ -1,0 +1,178 @@
+{
+  "status": "FROZEN_NATIVE_GEOMETRY_CHECKED_NO_R06D_RENDER",
+  "candidate_path": "qa/reproposals/closeup_r06d.py",
+  "candidate_sha256": "512b8834c928fc0e2593cd5d7b81c98c62999047cc0d1854828730708aee5716",
+  "base_path": "qa/reproposals/closeup_r06c.py",
+  "base_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+  "guard_helper_source_sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+  "scope": "Only right reveal carriers, their light width/pigment, observed local turns, early8125/26hold and layer relationship. Active module, shared dependencies, arm/black crease, wrist and bone/circle corrections are not edited by this proposal.",
+  "actual_baseline": {
+    "combined_source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+    "frames": [
+      8130,
+      8137
+    ],
+    "8130": "outputs/compare-closeup-r06c/GRAVITY_INSERT_R06C_FIELD_FIX_F008130.png",
+    "8137_native": "outputs/local-closeup-r06c/frame_008137.png",
+    "8137_png_sha256": "e9d1129d47e17bf14ecf17a03c4db3b545f29d0bc9cd6bebdfed2f5f63d1477f",
+    "review": "C8130 wrist filament removed. C8137 and C8130 retain broad pillow-like warm reveal; no new field-support error observed in these crops. No overallG1/G2pass."
+  },
+  "source_evidence": {
+    "private_grid": "private_reference/qa/insert_motion/r06d_source_profiles/RIGHT_SIX_SOURCE_NATIVE_GRID.png",
+    "measured_profiles": "private_reference/qa/insert_motion/r06d_source_profiles/RIGHT_BAND_PROFILES.json",
+    "column_tracks": "private_reference/qa/insert_motion/r06d_source_profiles/SOURCE_COLUMN_BAND_TRACKS.json",
+    "early_hold": "private_reference/qa/insert_motion/r06d_source_profiles/SOURCE_EARLY_FRAGMENT_ONSET_8123_8127.png",
+    "exact_early_frames": "private_reference/qa/insert_motion/r06d_source_profiles/SOURCE_F008123.png through SOURCE_F008127.png",
+    "extraction": "Decoded source_8118_8143.mkv local frames5--9, full1920x1080. Newly decoded8126 is pixel-identical to the existing exact comparison source. No960pxsource upscaled.",
+    "privacy": "QA-only reference crops and sparse observations; no image or image-derived texture is loaded in the native scene."
+  },
+  "measured_targets": {
+    "coordinates": "960x540 design; all probes read exact1920images. R-B connected half-width is an auxiliary color-band measurement, not a perceptual score.",
+    "8130_x672": "Source10.75px width, peakRGB215/182/139. C16.5px,215/181/134.",
+    "8130_x725": "Source8px width, peakRGB207/174/132. C16.25px,216/182/135.",
+    "8133_horizontal_x680_720": "Source center/peak about47--49y; C44--46y. Source warm half-width~12.5px and source peakR-B~68--73, versus C~16px/~81.",
+    "8143_x789": "Source10.5px width, peakRGB197/167/122. B16px,215/181/134.",
+    "early_hold": "Source8125/26 right small-L stem holds nearx741/742,y71/72; left bright fragment remains nearx652--680,y96--119. Previous interpolation lifted both early at8126.",
+    "local_curve_changes": "Observed small turn refinements at8130/33/39/43; preserve8137lower arc and8139lower arc. No rigid translation of the lobed object."
+  },
+  "superseded_inference": {
+    "claim": "The whole8137/39lower arc might need to move upward5--6px.",
+    "status": "REJECTED_AFTER_WIDER_SOURCE_MEASUREMENT",
+    "reason": "The isolatedx786/790profiles overlap chalk/cap occlusion. Clearx770--780profiles locate the actual8137warm arc near95--97y, close to the existing curve. D does not apply a global6pxshift."
+  },
+  "repair": {
+    "width_strength_color": {
+      "8128_8130": [
+        13.5,
+        0.91,
+        "e4c194"
+      ],
+      "8133": [
+        15.5,
+        0.8,
+        "e2c396"
+      ],
+      "8137": [
+        13.2,
+        0.85,
+        "e4c192"
+      ],
+      "8139": [
+        13.2,
+        0.85,
+        "e4c192"
+      ],
+      "8143": [
+        13.2,
+        0.85,
+        "e4c08d"
+      ]
+    },
+    "surface_layering": "Main opaque filled reveal now precedes chest from8123onward; the right arm still occludes it afterward. The distinct upper-edge field stays on its prior chest carrier and phase.",
+    "first_visible_start": "Extend the main curve16px only into the front/chest occlusion so an observed visibility boundary is not rendered as a flat physical cap. At8135the current chest does not hide an extension, so retain its original observed start. At8137only the final~1px of the added stem falls outside the current chest, within the2--3pxsource-reading uncertainty.",
+    "native_carrier": "One simple closed carrier follows the measured ridge normal with a small outer allowance, paired with the existing separately authored dark roof. It is not a layered ribbon or a source image. Source-facing band width replaces the old7.5pxvertical extrusion.",
+    "curvature_failure_and_fix": "Preflight found a loop at the actual8134tight return. Restrict inward normal offset to0.40of local curvature radius; rerun all actual26boundaries. Zero crossings afterward. The failed report is retained.",
+    "early_fragment": "Short visible right field ends inside the arm instead of lighting the hidden continuation that produced the8126mound. A separate closed native carrier restores the observed early left bright fragment instead of clipping it into the wrong chest polygon. Its8125/26hold is explicit.",
+    "preserved_first_states": "8118--8122field arguments, boundaries and order are exactly equal to C; no unnecessary first-frame rerender requested."
+  },
+  "verification": {
+    "changed_existing_functions": [
+      "_reveal_lower_path",
+      "_right_reveal_surface",
+      "_reveal_corner_marks",
+      "_upper_crop"
+    ],
+    "new_helpers": [
+      "_reveal_carrier",
+      "_reveal_hidden_start",
+      "_reveal_tone",
+      "_right_reveal_front"
+    ],
+    "geometry_report": "qa/reproposals/closeup_r06d_geometry.json",
+    "failed_preflight_report": "qa/reproposals/closeup_r06d_geometry_pre_curvature.json",
+    "reproduction": "qa/reproposals/check_closeup_r06d.py",
+    "boundary_frames": [
+      8118,
+      8119,
+      8120,
+      8121,
+      8122,
+      8123,
+      8124,
+      8125,
+      8126,
+      8127,
+      8128,
+      8129,
+      8130,
+      8131,
+      8132,
+      8133,
+      8134,
+      8135,
+      8136,
+      8137,
+      8138,
+      8139,
+      8140,
+      8141,
+      8142,
+      8143
+    ],
+    "remaining_crossings": 0,
+    "native_builds": [
+      {
+        "frame": 8126,
+        "objects": 178,
+        "triangles": 28236,
+        "field_objects": 2,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8130,
+        "objects": 180,
+        "triangles": 47325,
+        "field_objects": 3,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8133,
+        "objects": 186,
+        "triangles": 35369,
+        "field_objects": 1,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8137,
+        "objects": 184,
+        "triangles": 32323,
+        "field_objects": 2,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8139,
+        "objects": 185,
+        "triangles": 32900,
+        "field_objects": 1,
+        "image_backed_inputs": 0
+      },
+      {
+        "frame": 8143,
+        "objects": 182,
+        "triangles": 35968,
+        "field_objects": 1,
+        "image_backed_inputs": 0
+      }
+    ],
+    "renders_performed": 0,
+    "shader_guard": "C helper byte-identical; actual risk builds contain its unsigned-distanceUV and0imageinputs."
+  },
+  "limits": [
+    "No actualDimage exists yet; do not infer visual improvement from geometric checks.",
+    "The separate upper edge at8135--38 retains its Ccarrier/contour and is not declared source-matched.",
+    "Source gray-cap shading, nearby gray fragments, body materials, hands and basin retain documented discrepancies.",
+    "8135first-visible start remains as previously authored because current chest cannot hide an extension; continuous26-frame QA remains pending.",
+    "Widths/pigment interpolate between observed keys; they are not a motion/fidelity pass."
+  ],
+  "next": "Parent integrates frozenD and renders an actual changed key first, then8126/8133/8137/8139/8143only as needed. Compare source/native at the same frame; do not start26-framebatch or reuse as final until actual gates pass."
+}

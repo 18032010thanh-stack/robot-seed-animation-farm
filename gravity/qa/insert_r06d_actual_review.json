@@ -1,0 +1,104 @@
+{
+  "status": "ACTUAL_FIRST_THREE_REVIEWED_CRITICAL_F8130_OCCLUSION_REGRESSION_REMAINING_KEYS_HELD",
+  "candidate_sha256": "512b8834c928fc0e2593cd5d7b81c98c62999047cc0d1854828730708aee5716",
+  "source_sha256": "fce50e111e3062f881cb22981aac9b8f0eb5f6c46c66285d2ffeafeedd46ed8d",
+  "actual_frames": [
+    8126,
+    8130,
+    8137
+  ],
+  "unrendered_remaining_keys": [
+    8133,
+    8139,
+    8143
+  ],
+  "receipt_manifest": "outputs/compare-closeup-r06d/ARTIFACT_MANIFEST.json",
+  "receipt_frames": [
+    {
+      "frame": 8126,
+      "native_png_sha256": "20e7a329d0dd9064d4aed5338b89c6bb37647c110680ac3246c06e321c99c613",
+      "reference_sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7",
+      "source_sha256": "fce50e111e3062f881cb22981aac9b8f0eb5f6c46c66285d2ffeafeedd46ed8d",
+      "receipt_verified": true,
+      "baseline": "B"
+    },
+    {
+      "frame": 8130,
+      "native_png_sha256": "2e84559f25fbe479c9a164c929a3711aba231bf67a1cf37c8b043dda8777bcc2",
+      "reference_sha256": "fd764dde6e7d33cdb2d51f7bd15d23a3ab9c4415b0611403d308670ea38cd143",
+      "source_sha256": "fce50e111e3062f881cb22981aac9b8f0eb5f6c46c66285d2ffeafeedd46ed8d",
+      "receipt_verified": true,
+      "baseline": "C"
+    },
+    {
+      "frame": 8137,
+      "native_png_sha256": "bf41d62347c912d4e583d8c6772ec582691c71512615b0a8495c8690f619f0b7",
+      "reference_sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d",
+      "source_sha256": "fce50e111e3062f881cb22981aac9b8f0eb5f6c46c66285d2ffeafeedd46ed8d",
+      "receipt_verified": true,
+      "baseline": "C"
+    }
+  ],
+  "review_scope": "Exact1920 source/native crops at the same frame, root RIGHT/WRIST boards and independent native right three-key grid. C baseline at8130/8137; B at8126 because no C8126render exists. No normal-speed26-frame motion review.",
+  "private_overview": "private_reference/qa/insert_motion/r06d_actual_review/D_FIRST_THREE_RIGHT_NATIVE.png",
+  "per_frame": {
+    "8126": {
+      "gain": "The detached bright mound above the right upper arm is removed.",
+      "failure": "Early left fragment becomes a thick smooth U with a visibly flat diagonal end; source has a thinner irregular attached edge. It is not a final repair.",
+      "uncertainty": "Head and chest carrier/occlusion differ from source in this intermediate state; do not draw over them based on an assumed anatomical identity. B comparison also includes the already-proven Cguard change.",
+      "evidence": "outputs/compare-closeup-r06d/RIGHT_F008126.png"
+    },
+    "8130": {
+      "severity": "CRITICAL_REGRESSION",
+      "failure": "Putting the whole main reveal before currentCHEST hides most source-visible warm lobes and exposes a broad curved black cutout boundary. That boundary is absent from the reference.",
+      "cause": "The blanket layer inversion assumes currentCHEST is an accurate foreground occluder in all phases. Its actual upper inset border crosses the measured source-visible band here. A source layer description from late diagonal exposure is insufficient to invert the whole field globally.",
+      "retained": "Cguard remains effective; wrist crop is pixel-identical to C, with no returning gold filament.",
+      "evidence": [
+        "outputs/compare-closeup-r06d/RIGHT_F008130.png",
+        "outputs/compare-closeup-r06d/WRIST_F008130.png"
+      ]
+    },
+    "8137": {
+      "gain": "Unoccluded lower band is somewhat narrower/dimmer than C.",
+      "remaining": "Band still reads as a smooth tube. New left stem is more conspicuous and longer; it is not justified solely by point-in-polygon hiding checks. Source has local irregular shading/occlusion. Upper reflection and triangular sliver remain different.",
+      "retained": "Bone/circle junction and Cwrist remain intact.",
+      "evidence": "outputs/compare-closeup-r06d/RIGHT_F008137.png"
+    }
+  },
+  "bounded_pixel_checks": {
+    "8130_C_vs_D": {
+      "wrist_design_crop": [
+        80,
+        40,
+        250,
+        180
+      ],
+      "maximum_RGB_difference": 0,
+      "left_distal_junction_design_crop": [
+        320,
+        150,
+        390,
+        225
+      ],
+      "maximum_junction_RGB_difference": 0,
+      "below_design_y200_maximum_RGB_difference": 0
+    },
+    "8137_C_vs_D": {
+      "maximum_wrist_RGB_difference": 0,
+      "maximum_junction_RGB_difference": 0,
+      "below_design_y200_maximum_RGB_difference": 0
+    },
+    "8126_B_vs_D": "Not an isolated D-only pixel comparison because Cguard is also new relative to B.111pixels below designy200 differ, maxRGB27; do not attribute those solely to D."
+  },
+  "method_reassessment": "Geometric simplicity, guard support and hidden-prefix tests passed but could not validate the source appearance. Global anatomical/layer assumptions are disproven for the current drawing. Return to verifiedC arrangement; apply local measured width/pigment and visible occlusion per pose. Do not force an anatomical interpretation to override the actual source.",
+  "decision": {
+    "G1": "NOT_PASSED; critical regression",
+    "G2": "NOT_PASSED",
+    "adopt_D": false,
+    "remaining_three_renders": "HOLD",
+    "batch26": "HOLD",
+    "next": "E from frozenC. Carry only local material changes supported by actual D/source comparison; fix8126carrier so it has no thickU or flat cap. Parent requested actual8130first."
+  },
+  "preservation": "Dsource, snapshots, all3actualPNGs and reports stay frozen. ActiveC not edited by this reviewer.",
+  "central_QA_edited": false
+}

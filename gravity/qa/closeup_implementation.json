@@ -1,6 +1,6 @@
 {
   "schema_version": 6,
-  "status": "R06C_ACTUAL_2_GUARD_FIXED_R06D_MATERIAL_OCCLUSION_REPAIR_PENDING",
+  "status": "ACTIVE_R06C_GUARD_FIXED_R06D_ACTUAL_OCCLUSION_REGRESSION_REJECTED",
   "scope": {
     "frames_inclusive": [
       8118,
@@ -1943,7 +1943,7 @@
       8137
     ],
     "review": "qa/insert_r06c_actual_review.json",
-    "next_candidate": "R06d proposal, not yet frozen",
+    "next_candidate": "R06e from retained C; D global layer inversion rejected",
     "scene_final_pass": false
   },
   "visual_review_r06b": {
@@ -1971,5 +1971,19 @@
     ],
     "next_gate": "R06d exact material/occlusion riskframes; see actual R06c review.",
     "review_path": "qa/reproposals/closeup_r06c_review.json"
+  },
+  "repair_r06d_candidate": {
+    "candidate": "qa/reproposals/closeup_r06d.py",
+    "module_sha256": "512b8834c928fc0e2593cd5d7b81c98c62999047cc0d1854828730708aee5716",
+    "source_sha256": "fce50e111e3062f881cb22981aac9b8f0eb5f6c46c66285d2ffeafeedd46ed8d",
+    "actual_frames": [
+      8126,
+      8130,
+      8137
+    ],
+    "actual_review": "qa/insert_r06d_actual_review.json",
+    "status": "REJECTED_CRITICAL_8130_OCCLUSION_REGRESSION",
+    "adopted": false,
+    "remaining_keys": "HOLD"
   }
 }
