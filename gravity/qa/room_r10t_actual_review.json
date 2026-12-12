@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL8098_PICTURE_PROJECTION_GAIN_WALL_AND_TALLY_MORPHOLOGY_REMAIN",
+  "frame": 8098,
+  "proposal": "qa/reproposals/room_r10t.py",
+  "proposal_sha256": "55f7e9910e11f9ea5abd98e795f133c1d5f92ebb5087dc95ddd3a738007fe612",
+  "source_sha256": "548475f5ad1720723981bd7a6b9ae257174c4d323e1bd6b59d97d83cc62c31c0",
+  "native_png_sha256": "29aaedbe767409b06af83db458e236987e365510589d05bae6fd3087d7663cef",
+  "receipt": "outputs/source-snapshots/room-r10t/outputs/native-548475f5ad172072/F008098.json",
+  "mesh_objects": 1375,
+  "triangles": 228929,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "build_seconds": 12.952676139997493,
+  "render_seconds": 26.17649399400034,
+  "actual_viewed": [
+    "outputs/compare-r10-t/GRAVITY_TALLIES_T_F008098.png",
+    "outputs/compare-r10-t/GRAVITY_PICTURE_T_F008098.png",
+    "outputs/compare-r10-t/GRAVITY_WALL_LEFT_T_F008098.png",
+    "outputs/compare-r10-t/GRAVITY_WALL_RIGHT_T_F008098.png"
+  ],
+  "additional_source_observation": "outputs/compare-r10-t/SOURCE_TALLY_GESTURES_NEAREST.png",
+  "gains": [
+    "Framed picture lower boundary now follows observed source projection; unsupported bright lower stripe removed. Green/sky separation and horizontal darkening are closer to the source.",
+    "Pipe coupling rounded without changing retained thin rail/bench structure.",
+    "Existing10-row tally layout and vent density retained; mark width is less thin than S."
+  ],
+  "remaining": [
+    "Source tally groups visibly comprise mostly upright strokes crossed by an ascending slash. The S/T mostly horizontal-bar gesture assumption was wrong. Keep observed row layout but replace gesture topology; increased width/jitter alone cannot repair it. Exact individual stroke count remains uncertain in compressed groups.",
+    "Added46 narrow wear strips remain sparse, isolated and vertically repetitive. Source shows broader uneven paint-loss groups with stronger coarse coverage. Reassess envelope/interior scale rather than adding more small strips.",
+    "Source has a localized cool spill around the observation-window top and lower wall that is weak in native.",
+    "Picture reflection boundaries remain cleaner than source; no full-frame or scene visual approval."
+  ],
+  "decision": "Retain T picture projection/palette and rounded coupling. Replace the failed tally gestures and narrow additional wear layer in next bounded candidate, preserving the existing observed10rows and successful props.",
+  "source_input_prohibition": "All scene content remains native geometry/materials. Source crops are QA only.",
+  "cache_note": "Do not reuse M cache for new room. Add existing head_native dependency, verify actual background mesh count and canonical cache projection before integration."
+}

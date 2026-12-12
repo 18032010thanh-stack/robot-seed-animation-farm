@@ -1,0 +1,210 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "SPACING_METHOD_GAIN_BRIGHT_FRAGMENT_BALANCE_REMAINS_NO_FINAL_PASS",
+  "proposal": "qa/reproposals/rise_r10i.py",
+  "proposal_sha256": "a8bc2ea60446632c3aa68fdd078154d101d9d5b48bd94ea85e01cf0ee9396ec2",
+  "source_sha256": "abbb7f3051996dc9c847687ef753562609bfff51257aafc937f01fa0552dd0a1",
+  "actual_frame": {
+    "frame": 8089,
+    "png": "outputs/local-r10i-fx/frame_008089.png",
+    "png_sha256": "11879bc5445e12308e44e1511653327a67f8086a20b2e37187b0c6e1ec3d248c",
+    "receipt": "outputs/source-snapshots/wide-r10i-fx/outputs/native-abbb7f3051996dc9/F008089.json",
+    "receipt_sha256": "5c7f5cec45dd611daafb801010958c18d558ee4c75e49a892622d66f51070c5d",
+    "blend": "outputs/source-snapshots/wide-r10i-fx/outputs/native-abbb7f3051996dc9/F008089.blend",
+    "blend_sha256": "75e2428ee560565ab4374e7c6ea4c0a5371593ab54aa74a62a37b8868307b1c3",
+    "build_seconds": 8.399643427997944,
+    "render_seconds": 4.210238682000636,
+    "mesh_objects": 195,
+    "triangles": 83865
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+  "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "comparison": {
+    "manifest": "outputs/compare-r10i-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "5fb73dfe0ae72895f042bcd655694e2688de0052a59683b64e5b7dc35f4cc7d2",
+    "all_board_and_input_hashes_verified": true,
+    "frames_inspected": [
+      8089
+    ],
+    "offset": 0,
+    "boards_viewed": [
+      "COMPARE_F008089.png",
+      "BODY_F008089.png",
+      "UPPER_F008089.png",
+      "WINDOW_F008089.png"
+    ],
+    "window_crop_native": [
+      830,
+      344,
+      1006,
+      428
+    ],
+    "window_zoom": "5x nearest",
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "I_METHOD",
+      "status": "CAUSE_ADDRESSED_WITH_VISIBLE_GAIN",
+      "observation": "The large empty middle-wall area in H is now populated across the envelope. Parent separation reduces overlapping head-edge piles. The two bright high-edge H cores no longer form the same bunched pair. Native compound G shapes remain; this gain came from mapping, not more primitives or a field-wide size/opacity increase.",
+      "mechanism": "Window coordinates no longer inherit clipped Gaussian body offsets. Stable best-candidate placement ensures coverage and bounded spacing."
+    },
+    {
+      "id": "I_SOURCE_BALANCE",
+      "status": "RESIDUAL_OPEN_NO_FINAL_PASS",
+      "observation": "Source still has a denser visible impression of small bright middle-wall fragments and different weights/locations for larger monitor-side cores. I distributes the existing pieces more evenly, but their relative brightness, fine-fragment visibility and local clumping do not yet reproduce the source exactly.",
+      "scope": "This is a single-frame visual comparison. The original particle count/IDs and renderer remain unknown."
+    },
+    {
+      "id": "I_PRESERVATION",
+      "status": "CONFIRMED_THIS_ACTUAL_FRAME_ONLY",
+      "observation": "All1663changed RGB pixels H-to-I lie inside the window crop, bbox[859,350,998,419]. No RGB or alpha changes occur outside it. Body, bent left plume and nonparticle output are pixel-identical to H at this actual frame."
+    },
+    {
+      "id": "I_INHERITED_OUTSIDE_PATCH",
+      "status": "UNRESOLVED_INHERITED_NOT_NEW_I_REGRESSION",
+      "observation": "The original5pixels near(native1018,590) differ F-to-I exactly as F-to-G/H. I causes no additional outside-window difference. The earlier cause remains unproven."
+    }
+  ],
+  "diagnostic": {
+    "path": "outputs/compare-r10i-fx/ACTUAL_WINDOW_DIAGNOSTIC.json",
+    "sha256": "e9bab182803ab25937c243a3e8deea27322e5ea4260b63143f8acc2d3ecc832c",
+    "values": {
+      "status": "ACTUAL_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8089,
+      "window_crop_native": [
+        830,
+        344,
+        1006,
+        428
+      ],
+      "comparisons": {
+        "H_to_I": {
+          "changed_rgb_pixels": 1663,
+          "changed_bbox_native": [
+            859,
+            350,
+            998,
+            419
+          ],
+          "max_rgb_channel_difference": 200,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 0,
+          "outside_window_pixels": []
+        },
+        "F_to_I": {
+          "changed_rgb_pixels": 1579,
+          "changed_bbox_native": [
+            863,
+            355,
+            1020,
+            592
+          ],
+          "max_rgb_channel_difference": 206,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 5,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                1017,
+                590
+              ],
+              "delta": [
+                -7,
+                -7,
+                -7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                -19,
+                -19,
+                -18,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                -1,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                591
+              ],
+              "delta": [
+                -1,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "all_comparison_artifacts_hash_verified": 4
+    },
+    "meaning": "Pixel deltas establish actual edit scope, not a reference-similarity score."
+  },
+  "preservation": {
+    "all188_body_arrow_parent_commands_equal_to_H_60frames": true,
+    "all_parent_child_material_and_relative_shape_equal_H_60frames": true,
+    "child_shape_count_timing_G_unchanged": true,
+    "nonparticle_commands_equal_60frames": true,
+    "RNG_calls_birth_end_arrival_unchanged": true,
+    "active_source_modified": false,
+    "G_H_modified": false,
+    "source_only_proof": "qa/reproposals/rise_r10i_review.json"
+  },
+  "early_frame_reuse": {
+    "frame": 8083,
+    "actual_I_render_created": false,
+    "reused_actual_evidence": "outputs/local-r10f-fx/frame_008083.png",
+    "reason": "I/H/G full command streams remain F through8083 and from8092. Same background/camera/material dependency snapshot. No I PNG is claimed for8083."
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_started": false,
+    "freeze_I_unchanged": true,
+    "additional_frame_scheduled": false,
+    "reason": "The mapping failure has a visible local improvement, but remaining source differences concern static bright-fragment balance already visible at8089. Another static midpoint would not by itself settle those differences.",
+    "motion_limit": "The inherited8090\u20138092 return remains unreviewed for I. Authored maximum8091 parent step21.267design units is similar toH21.185, but a numerical limit does not prove correct motion or prevent crossing. It needs exact-timeline review when integrated.",
+    "next": "Hand off frozen candidate and actual evidence. Keep the new mapping separate from any later selective brightness/morphology decision; no automatic further source edits or renders."
+  },
+  "limits": [
+    "One actual I frame, no playback/full60/interpolation approval.",
+    "No reference image/mask/centroid list enters the Blender scene. Layout points are generated from semantic envelopes.",
+    "The original F/G5pixel outside-field difference remains documented."
+  ]
+}

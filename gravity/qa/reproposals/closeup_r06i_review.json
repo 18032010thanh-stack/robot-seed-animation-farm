@@ -1,0 +1,78 @@
+{
+  "status": "I_FROZEN_PENDING_ACTUAL_8126_THEN_8137",
+  "candidate": "qa/reproposals/closeup_r06i.py",
+  "candidate_sha256": "294116ffea480e9c73b26e574359f7ed4a0c035e60b2a8e81ee934e25e0540c0",
+  "combined_source_sha256": "64f758575c4c8e4b9c4650fe636b70f060f5f8576b259339e0ef8efaef38e38d",
+  "parent_actual_review": "qa/insert_r06h_actual_review.json",
+  "parent_actual_review_sha256": "ae51a4d31c76fe043c64919db5c4e920100aa95f7ebacebd63e35480e278a25e",
+  "scope": "Source insert8118--8143; bounded repair of actualH early return and late opening/field regression, not final graphics approval.",
+  "observations": [
+    {
+      "source": "private_reference/qa/insert_h_shape_audit/EARLY_RETURN_SOURCE_H_GRID_F008126.png",
+      "finding": "Source early rear return is rounded with dark outeredge~x728.5 at y130. H meets the carrier in a sharp point and continues a misplaced CHEST outeredge. Geometry attribution separates these two real boundary owners."
+    },
+    {
+      "source": "private_reference/qa/insert_h_shape_audit/SOURCE_CAP_FOLDS_5KEY_GRID.png",
+      "finding": "Source rising-right cloth crease8126 darkcore runs approximately(740,184),(750,180),(760,176),(770,172),(780,168),(794,164). H crease was5--10designpx too high on its left section; source edges are softer."
+    },
+    {
+      "source": "private_reference/qa/insert_h_shape_audit/LATE_OPENING_SOURCE_H_GRID_F008137.png",
+      "finding": "H late field lost start taper, making a broad flat-topped vertical gold column. Source has a thin separate L and a lower warm return. Native opening has excessive blue area above/right; source aperture is enclosed by an attached opaque dark region."
+    },
+    {
+      "source": "outputs/compare-closeup-r06h/RIGHT_F008137.png",
+      "finding": "H bodyfill begins too low, leaving blue below the lit return; an outside-leg stroke starts visibly as a detached round dot."
+    }
+  ],
+  "changes": [
+    "Restore G start_gain=True for late scalar field; retain C unsigned guard and separate source-backed gold L.",
+    "Extend actual right-body fill behind the observed late band; join outside-leg stroke to its true upper outside boundary. Lower-leg/cuff controls remain byte-equivalent.",
+    "Use source outer/inner return shape for bounded early CHEST boundary8123--27 and its joined rear carrier, without paint-over masks. All late CHEST contours and the offscreen closure remain unchanged.",
+    "Place rising-right crease from source profiles and use the existing native soft-ribbon edge field.",
+    "Draw the late opaque carrier around the source opening as adjoining simple native contours, preserving actual background visibility through the aperture. Native Canvas does not accept a compound contour hole.",
+    "Do not expose the late background panel in early frames; continue its right edge behind the true arm instead of exposing an arbitraryx830 rectangle."
+  ],
+  "preserved": [
+    "_surface_reflection",
+    "_round_head",
+    "_head_tonal_material",
+    "_feet",
+    "_chalk",
+    "_left_hand",
+    "_left_arm_path",
+    "_arm_planes",
+    "_reveal_lower_path",
+    "_reveal_material",
+    "_underarm_opening",
+    "_split_wrist_reflections",
+    "_foreground_contact",
+    "_background",
+    "_chest_path",
+    "_right_arm_details",
+    "_right_edge_shadow",
+    "_right_arm_path",
+    "_reveal_corner_marks",
+    "_late_reveal_profile",
+    "_reveal_caps"
+  ],
+  "head_and_motion_constants_preserved": true,
+  "right_lower_geometry_preserved_all26": true,
+  "source_support_uncertainty_design_px": {
+    "crease_centres": 2.0,
+    "opening_visible_boundary": 3.0,
+    "rear_return": 2.0
+  },
+  "inferred_not_observed": [
+    "Hidden continuations of opaque carrier under the arm and chest are construction controls.",
+    "Intermediate contour positions interpolate bounded observed keys; continuous motion has not passed.",
+    "Field projection and render method are chosen reconstruction techniques, not claims about original production technology."
+  ],
+  "geometry_report": "qa/reproposals/closeup_r06i_geometry.json",
+  "actual_gates_authorized": [
+    8126,
+    8137
+  ],
+  "no_full26_batch": true,
+  "rendered": false,
+  "active_source_modified": false
+}

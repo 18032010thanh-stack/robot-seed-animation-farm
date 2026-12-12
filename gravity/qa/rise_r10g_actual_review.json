@@ -1,0 +1,166 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "COMPOUND_MORPHOLOGY_GAIN_COVERAGE_REMAINS_NO_FINAL_PASS",
+  "proposal": "qa/reproposals/rise_r10g.py",
+  "proposal_sha256": "d6e5412eab7ed90260ee7f8d0a040b2f66999274f39c2c9b5f4c2cfea3a52b64",
+  "source_sha256": "45075ff78945dc9154c992810d90fe2fb35b8dde3c7dba177f08718854a416a3",
+  "actual_frame": {
+    "frame": 8089,
+    "png": "outputs/local-r10g-fx/frame_008089.png",
+    "png_sha256": "391d6af0e545aee34e23dc21fcd6052cd3a182d1a8884115239af1d4ba7d9c38",
+    "receipt": "outputs/source-snapshots/wide-r10g-fx/outputs/native-45075ff78945dc91/F008089.json",
+    "receipt_sha256": "1885d39d2f2a6c31ad10f54a14f65d19b3aa926d4278b49281146104fcda03cc",
+    "blend": "outputs/source-snapshots/wide-r10g-fx/outputs/native-45075ff78945dc91/F008089.blend",
+    "blend_sha256": "9bfad36b59b4a13c175715f8d54e8f436e4237b408ccfa2c47592a496a715a6a",
+    "build_seconds": 8.65696636499706,
+    "render_seconds": 4.349923098998261,
+    "mesh_objects": 195,
+    "triangles": 83865
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+  "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "native_fragment_identity_evidence": {
+    "path": "outputs/compare-r10g-fx/NATIVE_FRAGMENT_IDENTITIES.json",
+    "sha256": "483414f7301b1d5e977275815712f6e547f6d989072e2f2a45a1e318b231cbca",
+    "read_only_saved_blend_inspection": true,
+    "parents": 218,
+    "children": 24,
+    "unique_ids": true,
+    "particle_batches": 72
+  },
+  "comparison": {
+    "manifest": "outputs/compare-r10g-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "532b528953ff4ba0d04ae0bdbc787209aee4c2ca4830a406bb251c1a5100cc4a",
+    "frames_inspected": [
+      8089
+    ],
+    "offset": 0,
+    "boards_viewed": [
+      "COMPARE_F008089.png",
+      "BODY_F008089.png",
+      "UPPER_F008089.png",
+      "WINDOW_F008089.png"
+    ],
+    "window_crop_native": [
+      830,
+      344,
+      1006,
+      428
+    ],
+    "window_zoom": "5x nearest",
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "G_COMPOUND",
+      "status": "CONFIRMED_LOCAL_GAIN",
+      "observation": "Detached tiny chips and asymmetrical joined footprints are visibly more frequent than F, without enlarging the full field or changing the bent left plume. The native model now represents compound fragments instead of only one softened island per parent."
+    },
+    {
+      "id": "G_COVERAGE",
+      "status": "FAIL_REMAINS",
+      "observation": "Source has bright clusters in the upper-left monitor/edge region. G still concentrates many parent cores near the right/head gap and lower middle, so new children inherit incorrect coarse coverage. Some source cores are also larger/brighter than G child pieces.",
+      "next_method": "Keep G child geometry and F left/right plume. Redistribute only30window parents among a few observed coarse source regions; selective parent brightness/size only if supported. Do not fit a raster centroid cloud."
+    },
+    {
+      "id": "G_OUTSIDE_PATCH",
+      "status": "UNRESOLVED_SMALL_ACTUAL_DIFFERENCE",
+      "observation": "F/G differ at233pixels.228are in the window field;5pixels around(native1018,590) on the body/shaft differ by up to19RGB despite identical218parent geometry/material commands. Alpha unchanged.",
+      "inference": "Changed batch/layer evaluation or stochastic transparent rendering is possible, but not established. No claim of body pixel identity or proven noise is made."
+    }
+  ],
+  "diagnostic": {
+    "path": "outputs/compare-r10g-fx/ACTUAL_WINDOW_DIAGNOSTIC.json",
+    "sha256": "ec6e559ee111c5f9fea5aede256a98b2683b7462cd5787246e4c64ef417d05ff",
+    "values": {
+      "status": "ACTUAL_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8089,
+      "native_crop": [
+        830,
+        344,
+        1006,
+        428
+      ],
+      "method": "Fixed source-study threshold,including possible background/merged components; no retuning to result.",
+      "highlight_measurements": [
+        {
+          "input": "source",
+          "png": "private_reference/qa/r08_motion/SOURCE_F008089.png",
+          "sha256": "98bed64339f43c7fbc71fe109eb2ed1349da90f9880d90312f5a909c3b2889e5",
+          "raw_highlight_components_NOT_particle_count": 56,
+          "median_component_extent_native_px": [
+            4.0,
+            4.0
+          ],
+          "median_component_area_native_px": 9.5
+        },
+        {
+          "input": "F",
+          "png": "outputs/local-r10f-fx/frame_008089.png",
+          "sha256": "018ca9f793c6b423d72bed70a28f4487479ab02acdbb6d2b638d7ce763ed8710",
+          "raw_highlight_components_NOT_particle_count": 26,
+          "median_component_extent_native_px": [
+            3.5,
+            3.0
+          ],
+          "median_component_area_native_px": 8.5
+        },
+        {
+          "input": "G",
+          "png": "outputs/local-r10g-fx/frame_008089.png",
+          "sha256": "391d6af0e545aee34e23dc21fcd6052cd3a182d1a8884115239af1d4ba7d9c38",
+          "raw_highlight_components_NOT_particle_count": 35,
+          "median_component_extent_native_px": [
+            3.0,
+            3.0
+          ],
+          "median_component_area_native_px": 8.0
+        }
+      ],
+      "F_to_G_changed_pixels": 233,
+      "F_to_G_changed_bbox_native": [
+        867,
+        364,
+        1020,
+        592
+      ],
+      "F_to_G_alpha_changed": 0,
+      "F_to_G_changes_below_native_y440": 5,
+      "F_to_G_changes_left_of_native_x820": 0,
+      "meaning": "Count/extent differences help locate morphology limitations. They do not quantify overall similarity or prove original particle identities.",
+      "outside_window_5_pixels_max_channel_difference": 19
+    },
+    "interpretation": "Fixed threshold produces source56,F26,G35highlight components; not a particle count or visual-pass score."
+  },
+  "early_frame_reuse": {
+    "frame": 8083,
+    "actual_G_render_created": false,
+    "reused_actual_evidence": "outputs/local-r10f-fx/frame_008083.png",
+    "reason": "G full command streams are exactly F8058\u20138083 and8092\u20138117. Subfragments do not exist before8084; background/camera/material dependencies unchanged. This reuse does not pretend a G PNG exists.",
+    "proof": "qa/reproposals/rise_r10g_review.json"
+  },
+  "preservation": {
+    "all218_parent_geometry_material_commands_equal_to_F_60frames": true,
+    "nonparticle_commands_equal_60frames": true,
+    "RNG_calls_birth_end_arrival_unchanged": true,
+    "active_source_modified": false,
+    "E_F_modified": false
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_started": false,
+    "freeze_G_unchanged": true,
+    "next": "Root-authorized H: only window parent coarse distribution/selective opacity; preserve G child geometry and all body/left plume/nonparticle."
+  },
+  "limits": [
+    "One actual G frame reviewed; no interpolation or normal-speed approval.",
+    "QA masks/counts/images were never render inputs.",
+    "Small outside-field pixel patch has not been explained and remains recorded."
+  ]
+}

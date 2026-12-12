@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_NATIVE_PROPOSAL_PENDING_ACTUAL8098",
+  "candidate": "qa/reproposals/room_r10s.py",
+  "sha256": "c4c36b061eab355f1e6e50926c22a3fa0b85c0589fa354db9b41bbf7ed1b832c",
+  "parent": "qa/reproposals/room_r10r.py",
+  "parent_sha256": "6f4057a9ead96b8b66c0632602dd930d343b175297b2897f4d372e48866342cb",
+  "source_frame": 8098,
+  "observations": [
+    "Source crop and four independent vertical brightness strips show10 mark rows; R has14.",
+    "Source marks contain unequal bars/cross-strokes and row slopes, unlike R identical four-upright diagonal grid. Exact glyph identities/count per blurred row are uncertain.",
+    "Vent is purple with dense fine louvers. Source hanging brown object samples are roughlyRGB48\u201353,35\u201339,27\u201335; R was roughly87\u2013100,65\u201375,41\u201343.",
+    "Source upper rail has several separated grooves and a coupling; lower structure is a thin supported bench, not an opaque thick rectangular frame."
+  ],
+  "changes": [
+    "Reuse head_native.draw_chalk_path to emit10 irregular source-positioned rows; batch identical tones to avoid thousands of small objects.",
+    "Purple vent/louver refinement, separate rails/coupling/bench supports and slatted small box.",
+    "Correct brown hanging-object pigment while retaining its contour and9 RNG draws.",
+    "Calibrate local paint-loss opacity gain on the verified R fragmented material; retain R window/door geometry and depth."
+  ],
+  "preservation": {
+    "original_tally_RNG_draws_consumed": true,
+    "hanging_object_RNG_unchanged": true,
+    "all_after_skirting_byte_identical": true,
+    "actor_camera_FX_unchanged": true,
+    "active_source_changed": false,
+    "reference_image_inputs_added": 0
+  },
+  "cache_note": "Before adopting this room, native_room_cache.DEPENDENCIES must include head_native.py because the background now reuses its chalk emitter. Recount actual background meshes; never reuse M cache.",
+  "limits": [
+    "Single source frame constrains static layout; actual native render and camera endpoints are required.",
+    "Counting-mark interpretation and local wear are authored approximations; no font/pixel tracing, no visual PASS."
+  ],
+  "combined_source_sha256": "d811d56de4e274e798a4d3e0e57253b67cb9609f50229f98803670ad1edcb454"
+}

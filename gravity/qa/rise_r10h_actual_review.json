@@ -1,0 +1,208 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "LOCAL_LEFT_COVERAGE_GAIN_MIDDLE_COVERAGE_REMAINS_NO_FINAL_PASS",
+  "proposal": "qa/reproposals/rise_r10h.py",
+  "proposal_sha256": "c82d10891a1524fb0798a491e6fa26e2ebad3feeecbf7bea2688f7797fa0be6d",
+  "source_sha256": "800ff3863f3ae5cf199f0d95d22d466694b818a9b4858c180dbae3f1cfd9904e",
+  "actual_frame": {
+    "frame": 8089,
+    "png": "outputs/local-r10h-fx/frame_008089.png",
+    "png_sha256": "39808c5e8adf9e71794ca8de5bc360194babeb55ba2c025764a99a16612560da",
+    "receipt": "outputs/source-snapshots/wide-r10h-fx/outputs/native-800ff3863f3ae5cf/F008089.json",
+    "receipt_sha256": "f1fa2740c6eeb9dc8e95a0478eef5d3608da6f8cba397346777eb49fd0e149fa",
+    "blend": "outputs/source-snapshots/wide-r10h-fx/outputs/native-800ff3863f3ae5cf/F008089.blend",
+    "blend_sha256": "2e36cc1fe00c272f82b5e41caa323ecc0ecc4334cf21f04259bc29ee29f3dde6",
+    "build_seconds": 8.351815575999353,
+    "render_seconds": 4.321409575000871,
+    "mesh_objects": 195,
+    "triangles": 83865
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+  "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "comparison": {
+    "manifest": "outputs/compare-r10h-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "33b307c273b2ccde60dcf625e6a4a1b0ad70d25566ed3740137e573a53f92547",
+    "all_board_and_input_hashes_verified": true,
+    "frames_inspected": [
+      8089
+    ],
+    "offset": 0,
+    "boards_viewed": [
+      "COMPARE_F008089.png",
+      "BODY_F008089.png",
+      "UPPER_F008089.png",
+      "WINDOW_F008089.png"
+    ],
+    "window_crop_native": [
+      830,
+      344,
+      1006,
+      428
+    ],
+    "window_zoom": "5x nearest",
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "H_LEFT_COVERAGE",
+      "status": "CONFIRMED_LOCAL_GAIN",
+      "observation": "H adds visible compound highlights in the monitor/left-edge region that was weak in G. The field is no longer predominantly concentrated in the lower-right/head gap. G detached chips and irregular compound geometry remain."
+    },
+    {
+      "id": "H_MIDDLE_COVERAGE",
+      "status": "FAIL_REMAINS",
+      "observation": "The source middle wall between monitor and face contains more broadly spread bright fragments. H leaves this region visibly sparse and several head-edge fragments remain bunched; two conspicuous H cores sit high along the monitor edge. Moving coarse parent groups improved the left region but did not close overall coverage/brightness differences.",
+      "scope": "Actual single-frame observation; no source identity or original simulation-count claim."
+    },
+    {
+      "id": "H_PRESERVATION",
+      "status": "CONFIRMED_THIS_ACTUAL_FRAME_ONLY",
+      "observation": "All1623changed RGB pixels G-to-H lie inside the window crop, bbox[859,350,993,417]. No RGB or alpha changes occur outside it. Bent left plume, body and nonparticle output are pixel-identical to G at this actualframe."
+    },
+    {
+      "id": "H_INHERITED_OUTSIDE_PATCH",
+      "status": "UNRESOLVED_INHERITED_NOT_NEW_H_REGRESSION",
+      "observation": "The same5pixels near(native1018,590) differ F-to-H exactly as F-to-G. H causes no new difference there. The cause of the original F/G patch remains unproven; it is not dismissed as noise."
+    }
+  ],
+  "diagnostic": {
+    "path": "outputs/compare-r10h-fx/ACTUAL_WINDOW_DIAGNOSTIC.json",
+    "sha256": "00a366be3fc1eeaa2681c28d88b870e1de462c32c1a26da9c2e39e567f16e654",
+    "values": {
+      "status": "ACTUAL_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8089,
+      "window_crop_native": [
+        830,
+        344,
+        1006,
+        428
+      ],
+      "comparisons": {
+        "G_to_H": {
+          "changed_rgb_pixels": 1623,
+          "changed_bbox_native": [
+            859,
+            350,
+            993,
+            417
+          ],
+          "max_rgb_channel_difference": 206,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 0,
+          "outside_window_pixels": []
+        },
+        "F_to_H": {
+          "changed_rgb_pixels": 1495,
+          "changed_bbox_native": [
+            859,
+            350,
+            1020,
+            592
+          ],
+          "max_rgb_channel_difference": 206,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 5,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                1017,
+                590
+              ],
+              "delta": [
+                -7,
+                -7,
+                -7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                -19,
+                -19,
+                -18,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                -1,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                591
+              ],
+              "delta": [
+                -1,
+                -1,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "all_comparison_artifacts_hash_verified": 4
+    },
+    "meaning": "Pixel deltas establish the actual edited region, not reference similarity or motion approval."
+  },
+  "preservation": {
+    "all188_body_arrow_parent_commands_equal_to_G_60frames": true,
+    "child_geometry_relative_to_parent_equal_to_G": true,
+    "child_count_change_vs_G": 0,
+    "nonparticle_commands_equal_60frames": true,
+    "RNG_calls_birth_end_arrival_unchanged": true,
+    "active_source_modified": false,
+    "E_F_G_modified": false,
+    "source_only_proof": "qa/reproposals/rise_r10h_review.json"
+  },
+  "early_frame_reuse": {
+    "frame": 8083,
+    "actual_H_render_created": false,
+    "reused_actual_evidence": "outputs/local-r10f-fx/frame_008083.png",
+    "reason": "H and G full command streams remain F through8083 and from8092. Dependency snapshot unchanged except FX; no H PNG is claimed for8083."
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_started": false,
+    "freeze_H_unchanged": true,
+    "actual8087_scheduled": false,
+    "reason_no_8087": "The observed remaining failure is static spatial coverage already visible at8089; another midpoint would not resolve it. No new distinct motion risk has been identified at this gate.",
+    "next": "Hand off H actual evidence to root. Reassess coarse coverage/brightness before another render, rather than repeating unchanged residuals. No automatic further edit is performed."
+  },
+  "limits": [
+    "Only actual8089 reviewed; no interpolation, full60 or normal-speed claim.",
+    "All source images/masks/counts remain QA-only and were never render inputs.",
+    "Small original F/G outside-field patch remains unexplained but is unchanged by H."
+  ]
+}

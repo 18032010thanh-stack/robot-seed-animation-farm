@@ -1,0 +1,97 @@
+{
+  "status": "J_FROZEN_TWO_ACTUAL_KEYS_NOT_FINAL_NO26_BATCH",
+  "candidate": "qa/reproposals/closeup_r06j.py",
+  "candidate_sha256": "2ec2a7b857f0b98d8fc69babc64db7bc8a60f4115a932332cbb41f6708ab0599",
+  "source_sha256": "3ca60779e160828909e0998f26bdad84d3da230babbed0fc3c0efe2e86300d5a",
+  "snapshot": "outputs/source-snapshots/insert-r06j",
+  "same_five_dependencies_as_H_G_F": true,
+  "active_source_modified": false,
+  "rendered_frames": [
+    8126,
+    8137
+  ],
+  "samples": 16,
+  "threads": 3,
+  "image_backed_inputs": 0,
+  "artifact_manifest": "outputs/compare-closeup-r06j/ARTIFACT_MANIFEST.json",
+  "artifact_manifest_sha256": "b2ff97a00d29c70a0efedbaac93fc36f84ec6d0de990a7f301831c781f247bd1",
+  "viewed": [
+    "outputs/compare-closeup-r06j/CAP_F008126.png",
+    "outputs/compare-closeup-r06j/RIGHT_F008126.png",
+    "outputs/compare-closeup-r06j/COMPARE_F008126.png",
+    "outputs/compare-closeup-r06j/CAP_F008137.png",
+    "outputs/compare-closeup-r06j/RIGHT_F008137.png",
+    "outputs/compare-closeup-r06j/COMPARE_F008137.png",
+    "outputs/compare-closeup-r06j/FOLDS_F008137_GRID.png"
+  ],
+  "frame_reviews": [
+    {
+      "frame": 8126,
+      "classification": "EARLY_REGRESSIONS_REPAIRED_WITH_LOCAL_GAINS_NOT_G1_PASS",
+      "gains": [
+        "Rounded dark crease core restored from H; I pointed-ribbon failure removed. Source(760,153)=[31,31,43], I=[69,68,78], J=[41,41,54].",
+        "The gap left by the corrected rear return is now filled by the actual gray body surface, not a cover patch.",
+        "Local U-shaped return gain retained. H continuous cap topology and removal of extra G black polygons remain.",
+        "Early blue room field restored with bounded native polygon; late horizontal band is absent at this early key."
+      ],
+      "remaining": [
+        "Crease tone/curvature and their endpoint placement remain visibly imperfect.",
+        "Forearm contours/shading, left hand details, basin and background placement still differ substantially and are outside these three regression repairs.",
+        "Only this actual key was reviewed before authorizing the late gate."
+      ]
+    },
+    {
+      "frame": 8137,
+      "classification": "ENCLOSURE_AND_CONNECTION_GAINS_WITH_MEASURED_REMAINING_ERRORS",
+      "gains": [
+        "The large H blue wedge above/right is replaced by an opaque connected dark carrier around the visible room opening. Native decomposition into simple contours is supported; original production technology remains unknown.",
+        "The blue triangle below the warm return is filled by the actual gray body.",
+        "The detached outside-leg stroke start dot at the cap is removed by continuing the real outside edge.",
+        "The original C unsigned-distance guard, head geometry/timing, feet, diagram events and shader dependencies are unchanged."
+      ],
+      "remaining": [
+        {
+          "severity": "HIGH",
+          "part": "thin_L_marker_and_local_light",
+          "evidence": "At sourcey50 brightest narrow marker is x723.5 RGB[154,143,141]; nativeJ brightest isx725.5--726 RGB~[217,189,143]. Source(726,55)=[71,53,46] versusJ[220,191,145].",
+          "cause": "Earlier coarse marker coordinate/color was not refined; the separate thin L is too far right and too saturated/bright. Returning the field start taper reduces the old broad flat top but cannot fix this separate marker.",
+          "repair_direction": "Fit only this visible marker and local onset using the exact source columns. Do not shrink or move the entire warm band."
+        },
+        {
+          "severity": "MEDIUM",
+          "part": "opening_geometry_join_and_lower_roof",
+          "evidence": "Blue-support row35 sourcex757..768.5 vsJx750.5..766.5; row60 sourcex762..787 vsJx762..786.5; row75 sourcex778..803.5 vsJx800.5..801. The bottom is closed too early and the upper-left edge too far left.",
+          "cause": "Independently authored carrier/side-plane boundaries do not share an exact aperture edge. A small notch is visible at the left join.",
+          "repair_direction": "Use one measured aperture boundary to derive adjoining native carrier faces, keeping the source bottom visible. No painted blue or black cover over an actor."
+        },
+        {
+          "severity": "MEDIUM",
+          "part": "late_crease_B_start",
+          "evidence": "The exact source grid shows the rising-right crease becomes visible around(778,169), whereas the moved J start(758,180) creates an extra short branch/Y below the diagram shaft.",
+          "cause": "The source8126 centre correction was extended into late-key coordinates without sufficient visible-start measurement; H rounded-core method itself is retained.",
+          "repair_direction": "Trim/fit the actual visible late segment from the source. Keep the proven H core method and gray fill; do not restore a soft-ribbon substitute."
+        },
+        {
+          "severity": "MEDIUM",
+          "part": "source_reflected_gray_cloth",
+          "evidence": "Source(750,110)=[75,81,89], H=[65,67,88], J=[61,63,81]. Source has a broader subtle reflected gray patch under the return; the reconstructed surface remains too uniform.",
+          "repair_direction": "Only after contour/marker joins are correct, fit a local authored material field to the source. No new generic glow or whole-scene repaint."
+        }
+      ]
+    }
+  ],
+  "superseded_hypothesis": {
+    "claim": "Late band is globally too wide and should simply be narrowed.",
+    "evidence_against": "At y55 gold-support red-minus-blue>20 spans source14.5px vsJ12.5px; at y60 source16.5px vsJ16px. The conspicuous error is peak position/tone and the separate L marker. Thresholds aid diagnosis, not visual quality approval."
+  },
+  "diagnostic_file": "outputs/compare-closeup-r06j/J_F008137_PROFILE_DIAGNOSTICS.json",
+  "source_uncertainty_design_px": {
+    "marker_peak_sampling": 0.5,
+    "blue_support_threshold_edge": 1.5,
+    "fold_visible_start": 2.5
+  },
+  "decision": "Keep J immutable; retain its topology/connection gains but do not integrate or batch26 until the measured local marker/opening/crease faults are repaired and actual-gated. No new scene or unrelated pose was built.",
+  "graphics_pass": false,
+  "motion_pass": false,
+  "whole_video_pass": false
+}

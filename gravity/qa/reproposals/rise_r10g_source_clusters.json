@@ -1,0 +1,125 @@
+{
+  "schema": "gravity-source-window-fragment-observation/1",
+  "status": "SOURCE_ONLY_QA_MEASUREMENT_NOT_RENDER_RECONSTRUCTION_DATA",
+  "source_observation_frames": [
+    8083,
+    8087,
+    8089
+  ],
+  "method": "QA-only highlight components: RGBmin>110,RGBspread<55,local9x9mediancontrast>12,area2..80nativepixels; false positives/merged clusters possible. Not particle correspondence or production geometry.",
+  "crop_native_pixels": [
+    830,
+    344,
+    1006,
+    428
+  ],
+  "measurement": [
+    {
+      "frame": 8083,
+      "raw_mask_components": 15,
+      "manually_excluded_edge_or_ambiguous_indices": [
+        1,
+        2,
+        3,
+        4,
+        12,
+        13,
+        14,
+        15
+      ],
+      "remaining_highlight_components_NOT_PARTICLE_COUNT": 7,
+      "median_highlight_extent_design": [
+        1.5,
+        1.5
+      ],
+      "max_highlight_extent_design": [
+        3.0,
+        2.5
+      ],
+      "source_sha256": "d68fa8b1af62c492be8d4a2d2c208e29284fed7df2d48f781f78e627245ea102"
+    },
+    {
+      "frame": 8087,
+      "raw_mask_components": 47,
+      "manually_excluded_edge_or_ambiguous_indices": [
+        1,
+        8,
+        12
+      ],
+      "remaining_highlight_components_NOT_PARTICLE_COUNT": 44,
+      "median_highlight_extent_design": [
+        1.5,
+        2.0
+      ],
+      "max_highlight_extent_design": [
+        3.0,
+        5.0
+      ],
+      "source_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa"
+    },
+    {
+      "frame": 8089,
+      "raw_mask_components": 56,
+      "manually_excluded_edge_or_ambiguous_indices": [
+        1,
+        11,
+        56
+      ],
+      "remaining_highlight_components_NOT_PARTICLE_COUNT": 53,
+      "median_highlight_extent_design": [
+        2.0,
+        2.0
+      ],
+      "max_highlight_extent_design": [
+        3.0,
+        3.5
+      ],
+      "source_sha256": "98bed64339f43c7fbc71fe109eb2ed1349da90f9880d90312f5a909c3b2889e5"
+    }
+  ],
+  "same_threshold_F_diagnostic": [
+    {
+      "frame": 8083,
+      "raw_mask_components_NOT_PARTICLE_COUNT": 13,
+      "png_sha256": "dc5b090a840c55f1938d81d831157b843e21d6e1f1d5aeb60a2fb4051f04def3"
+    },
+    {
+      "frame": 8089,
+      "raw_mask_components_NOT_PARTICLE_COUNT": 26,
+      "png_sha256": "018ca9f793c6b423d72bed70a28f4487479ab02acdbb6d2b638d7ce763ed8710"
+    }
+  ],
+  "visual_observations": [
+    "8083 contains only a few strong isolated cores amid weaker tiny flecks; avoid early compound amplification.",
+    "8087/8089 show many detached small highlights and occasional joined asymmetrical clumps across three coarse regions: monitor edge, wall gap, near head edge.",
+    "Individual visible fragments mostly span around1\u20133designpixels; larger visible highlights can be merged multi-core patches. Detached chips may have gaps of roughly1\u20133designpixels.",
+    "Inferred production grouping is not identifiable from pixels. A stable parent can author1\u20133native irregular islands in a bounded local footprint."
+  ],
+  "production_choice": {
+    "window_parent_ids": [
+      188,
+      217
+    ],
+    "max_window_islands": 54,
+    "max_added_islands": 24,
+    "unchanged_other_parent_ids": [
+      0,
+      187
+    ],
+    "compound_growth_frames": [
+      8084,
+      8087
+    ],
+    "compound_fade_frames": [
+      8090,
+      8092
+    ],
+    "parent_timing_arrival_RNG_unchanged": true,
+    "no_reference_image_inputs": true
+  },
+  "limits": [
+    "Mask counts vary with contrast, blur, disconnected highlights and inclusion of background marks; they are not a count of original particles or simulation IDs.",
+    "Manual exclusions remove obvious frame/head-edge or ambiguous background components, not every possible false positive.",
+    "Only coarse count/extent ranges inform the authored footprint. Pixel masks, component centroids and cropped images are not consumed by production code."
+  ]
+}

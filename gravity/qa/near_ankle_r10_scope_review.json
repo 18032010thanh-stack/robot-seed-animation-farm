@@ -1,0 +1,101 @@
+{
+  "status": "READ_ONLY_NEXT_SCOPE_PROPOSAL_NO_SOURCE_CHANGE_OR_RENDER",
+  "scope": "Near-camera trouser inner cuff and visible ankle return only",
+  "actual_basis": {
+    "run_id": 49026649120,
+    "source_commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
+    "native_source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
+    "source_mp4_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "newly_inspected_same_frame_crops": [
+      8058,
+      8098,
+      8117
+    ],
+    "prior_full60_review": "qa/wide_r10_body_motion_actual_review.json",
+    "comparison_manifest": "private_reference/qa/r10_body_motion/NEAR_ANKLE_TRIO_MANIFEST.json",
+    "comparison_manifest_sha256": "9de1333ee0d33c932a9f17b0c202984fd5e456fa4eaa669cff7901e74769ba93",
+    "coordinate_crop": "private_reference/qa/r10_body_motion/NEAR_ANKLE_COORDINATES_F008098.png",
+    "coordinate_crop_sha256": "44bfcf3f8261ea91ff527a7f46a934e74444b78fb95bc0a4b0fb7e205a9fc608",
+    "additional_render": false
+  },
+  "observed": [
+    "In all3 exact-key crops, the native near ankle has two bright branches. One constant warm trouser stroke runs left/down into the hem; the second exposed-foot stroke runs right/down. They form a crisp fork, while the source upper light fades before a short shaded ankle light.",
+    "At canonical8098 this is also a projected silhouette/width error. The source right dark edge at y334 ends nearx427; native ends nearx421. The source warm ridge peaks nearx422.5 versus418.5 in native. A material-only shift onto the current narrow surface would be insufficient.",
+    "Source light at8098 fades from RGB217/198/171 at(422.5,334) to84/76/81 near(420.5,342), then brightens only near the low ankle around(420,348). Native trouser stroke stays approximately229/195/153 across the corresponding upper-to-lower run and extends toward(416,346).",
+    "The source low visible ankle light is short and roughly upright. Native foot light sweeps towardx425,y349, emphasizing the other branch. Existing foreground coverage does not cause the upper silhouette discrepancy."
+  ],
+  "diagnostics_design_px": {
+    "8098": {
+      "row334": {
+        "source_warm_peak_x": 422.5,
+        "native_warm_peak_x": 418.5,
+        "source_dark_edge_run": [
+          424.5,
+          427.0
+        ],
+        "native_dark_edge_run": [
+          420.5,
+          421.0
+        ]
+      },
+      "row338": {
+        "source_warm_peak_x": 422.5,
+        "native_warm_peak_x": 418.5,
+        "source_dark_edge_run": [
+          424.0,
+          427.0
+        ],
+        "native_dark_edge_run": [
+          420.5,
+          423.0
+        ]
+      },
+      "row342": {
+        "source_warm_threshold_R_gt140_RminusB_gt20": null,
+        "native_warm_extent": [
+          417.0,
+          420.5
+        ]
+      },
+      "row346": {
+        "source_warm_extent": [
+          419.0,
+          420.0
+        ],
+        "native_warm_extent": [
+          415.0,
+          422.5
+        ]
+      }
+    }
+  },
+  "implementation_root_cause": {
+    "observed_code": "Two unrelated opaque strokes: near trouser line[418,315,C420,333,420,341,416,346], color e4c298,width2; and foot line[420,339,C420,344,422,347,425,349], color cbb38e,width1.5. Their centerlines and unmodulated colors diverge around the cuff.",
+    "contour_dependency": "The near trouser right contour tapers to authored x420/421 at y326..344; the separate ankle fill starts at420/423,y338. The actual source-visible right shaded boundary is broader/higher than this construction at8098. Fix the visible shared area/edge before positioning its light.",
+    "inference_limit": "This identifies projected contour/layer/material relationships. It does not assert hidden ankle anatomy or whether every dark source pixel belongs to cloth versus shaded skin."
+  },
+  "proposed_bounded_change": [
+    "Correct only the visible right cuff/ankle return contour around source y326..349, retaining upper leg attachment, left leg contour, planted toe/sole endpoint and ground occlusion. Do not translate the whole leg or camera.",
+    "Replace the two unmodulated diverging warm strokes with source-aligned tonal surfaces/soft strips inside the corrected surface. Preserve the observed dark interruption around y340..344 and short low glint; do not force a continuous luminous line.",
+    "Use the actual8058/8098/8117 source projections to constrain the same contour/material system. Add local pose keys only if those observed projections require them; no generic anatomy test."
+  ],
+  "gate_proposal": {
+    "first": 8098,
+    "then_if_no_regression": [
+      8058,
+      8117
+    ],
+    "reason": "8098 has clearest cuff/ankle shape and canonicalcamera. Endpoints test early occlusion and late camera projection while contact remains planted. Reuse the correct frozen room cache; do not rebake room for this local change."
+  },
+  "preserve": [
+    "Hand F and all other reviewed hand/arm fixes",
+    "Body load timing and contact anchors",
+    "Far foot/cuff, room, foreground bank, camera, head and FX",
+    "No new occluding ground patch to conceal an upper shape error"
+  ],
+  "limits": [
+    "Source is compressed/soft; numerical edge estimates have approximately0.5\u20131designpx uncertainty. Dark edge columns can include the shaded surface and ink rather than only a mathematical contour.",
+    "Current full60 review supports temporal planting; it does not approve the static ankle/cuff appearance.",
+    "This record proposes one next scope. No candidate or active source was edited."
+  ]
+}

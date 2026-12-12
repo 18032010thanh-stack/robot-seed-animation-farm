@@ -1,0 +1,378 @@
+{
+  "schema": "gravity-particle-proposal/1",
+  "status": "FROZEN_ACTUAL1_REVIEWED_METHOD_GAIN_BRIGHT_FRAGMENT_BALANCE_OPEN",
+  "proposal": {
+    "status": "FROZEN_BEFORE_FIRST_ACTUAL_RENDER",
+    "snapshot": "outputs/source-snapshots/wide-r10i-fx",
+    "base_snapshot": "outputs/source-snapshots/wide-r10h-fx",
+    "files": {
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "room_native.py": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+      "contact_native.py": "9deacd007bf6286be8f6aec4f6442520ee6c3139d73bada945302fd88997b5d5",
+      "character_native.py": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+      "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+      "rise_fx.py": "a8bc2ea60446632c3aa68fdd078154d101d9d5b48bd94ea85e01cf0ee9396ec2",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "native_room_cache.py": "b3223dd3e1a6946ee748378ab461206a1c0562e4984f81a73b2856728eb7a091",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28"
+    },
+    "source_sha256": "abbb7f3051996dc9c847687ef753562609bfff51257aafc937f01fa0552dd0a1",
+    "proposal": "qa/reproposals/rise_r10i.py",
+    "proposal_sha256": "a8bc2ea60446632c3aa68fdd078154d101d9d5b48bd94ea85e01cf0ee9396ec2",
+    "only_changed_dependency_vs_baseline": "rise_fx.py",
+    "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+    "cache_background_dependencies_verified_equal": true,
+    "first_actual_gate": [
+      8089
+    ],
+    "render_engine": "CYCLES",
+    "samples": 16,
+    "threads": 3,
+    "source_reference_inputs": 0
+  },
+  "base_proposal_sha256": "c82d10891a1524fb0798a491e6fa26e2ebad3feeecbf7bea2688f7797fa0be6d",
+  "actual_evidence": "qa/rise_r10h_actual_review.json",
+  "actual_evidence_sha256": "0b47019b3d0d970d41dda16ceb934934d02f6371fcbc2b459933ea4efa4ca3c0",
+  "source_observations": "qa/reproposals/rise_r10g_source_clusters.json",
+  "method_reassessment": {
+    "observed_H_failure": "Actual8089 middle-wall holes, two large high cores and head-edge pile-up persist after changing4coarse centres.",
+    "identified_source_cause": "Window coordinates reused Gaussian body nx/ny clipped at\u00b12; spread values therefore admitted outliers and did not enforce separation. H8089 has11parent pairs closer than3design units, minimum0.815.",
+    "new_method": "Generate once30best-candidate points from Halton sequences inside3coarse polygon envelopes. Fixed identity allocation, boundary clearance and maximin selection replace Gaussian coordinate mapping. No original-source centroid list, image mask or pixels enter production."
+  },
+  "region_parent_counts": {
+    "monitor_edge": 6,
+    "middle_wall": 20,
+    "head_edge": 4
+  },
+  "preserved_vs_H": {
+    "opacity_all_ids_and_frames": true,
+    "footprint_all_ids_and_frames": true,
+    "child_geometry_and_timing": true,
+    "new_RNG_calls": 0,
+    "new_parent_or_child_count": 0,
+    "primary_radius_gain_inherited_only_ID194": 0.12
+  },
+  "preservation": {
+    "status": "COMMAND_AST_FILTER_ONLY_NOT_BUILT_OR_RENDERED_NO_VISUAL_PASS",
+    "frame_range_inclusive": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "native_shader_not_built_by_this_filter": true,
+    "all_geometry_UV_and_alpha_values_finite_and_in_range": true,
+    "parent_identity_budget": 218,
+    "max_added_window_islands": 24,
+    "all_body_arrow_parent_0_187_geometry_material_equal_to_H": true,
+    "child_geometry_relative_to_parent_equal_to_H": true,
+    "added_islands_vs_H": 0,
+    "random_call_AST_order_identical": true,
+    "profiles_by_identity": {
+      "0": 40,
+      "1": 120,
+      "2": 58
+    },
+    "all_nonparticle_command_emission_equal": true,
+    "reveals_valid_nested_and_unchanged": true,
+    "unchanged_constants": [
+      "LEFT_BONE",
+      "RIGHT_BONE",
+      "HIP_CIRCLE",
+      "SMALL_CIRCLE",
+      "ARROW_L",
+      "ARROW_R",
+      "_BONE_NAMES",
+      "_BONE_BASE",
+      "_BONE_SCREEN_KEYS",
+      "_ARROW_TIPS",
+      "_DUST_CLUSTERS",
+      "_DUST_PROFILE_STOPS",
+      "_DUST_PROFILE_SUPPORT",
+      "_DUST_TONES",
+      "_DUST_FIELD_8077",
+      "_DUST_FIELD_8083",
+      "_DUST_ONSET",
+      "_DUST_UPPER_AREAS",
+      "_DUST_UPPER_GROUP",
+      "_DUST_LABEL_AREAS",
+      "_DUST_LABEL_GROUP",
+      "_E_LEFT_GUIDES",
+      "_E_RIGHT_GUIDES",
+      "_E_WINDOW_AREAS",
+      "_E_LEFT_SAMPLES",
+      "_E_RIGHT_SAMPLES",
+      "_PRESSURE_TRACKS",
+      "_LEFT_REVEAL",
+      "_RIGHT_REVEAL",
+      "_CIRCLE_REVEAL",
+      "_ARROW_SHAFT_REVEAL",
+      "_ARROW_HEAD_REVEAL"
+    ],
+    "unchanged_functions": [
+      "clamp",
+      "smooth",
+      "_map_path",
+      "_lerp_point",
+      "_bone_targets",
+      "_posed_bones",
+      "_particle_profile",
+      "_emit_particle_batch",
+      "_particle_field",
+      "_e_key",
+      "_e_curve",
+      "_window_subfragments",
+      "_windows",
+      "_key_value",
+      "_pressure",
+      "draw_rise_fx"
+    ],
+    "exact_complete_emission_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "particle_centres_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "base_sha256": "c82d10891a1524fb0798a491e6fa26e2ebad3feeecbf7bea2688f7797fa0be6d",
+    "candidate_sha256": "a8bc2ea60446632c3aa68fdd078154d101d9d5b48bd94ea85e01cf0ee9396ec2",
+    "limits": [
+      "Profile emission is captured before bpy mesh/UV assignment; Blender shader/render output remains unverified.",
+      "Geometry bbox is not visible particle support.",
+      "No unrelated fixture or render was generated."
+    ]
+  },
+  "layout_geometry_only": {
+    "all60_material_and_relative_shape_equal_H": true,
+    "actual_timeline_key_metrics": {
+      "8087": {
+        "H": {
+          "min_parent_spacing_design": 0.5919064515954177,
+          "parent_pairs_below3design": 12,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 3.8849618510451753,
+          "largest_parent_step_design": [
+            5.974464048146637,
+            205
+          ]
+        },
+        "I": {
+          "min_parent_spacing_design": 5.062013499335774,
+          "parent_pairs_below3design": 0,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 6.510336583979016,
+          "largest_parent_step_design": [
+            6.902745984209206,
+            188
+          ]
+        }
+      },
+      "8089": {
+        "H": {
+          "min_parent_spacing_design": 0.8150088371200261,
+          "parent_pairs_below3design": 11,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 3.7985919586638146,
+          "largest_parent_step_design": [
+            0.6080761391816826,
+            198
+          ]
+        },
+        "I": {
+          "min_parent_spacing_design": 5.047551640196806,
+          "parent_pairs_below3design": 0,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 6.504654231280312,
+          "largest_parent_step_design": [
+            0.3632461398425549,
+            213
+          ]
+        }
+      },
+      "8090": {
+        "H": {
+          "min_parent_spacing_design": 0.655900480411352,
+          "parent_pairs_below3design": 6,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 4.119876272652413,
+          "largest_parent_step_design": [
+            10.031071876583328,
+            205
+          ]
+        },
+        "I": {
+          "min_parent_spacing_design": 1.848184149263601,
+          "parent_pairs_below3design": 4,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 4.483115995919549,
+          "largest_parent_step_design": [
+            11.16346558718525,
+            188
+          ]
+        }
+      },
+      "8091": {
+        "H": {
+          "min_parent_spacing_design": 1.9857237251225994,
+          "parent_pairs_below3design": 4,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 5.234954347461905,
+          "largest_parent_step_design": [
+            21.184842277723895,
+            211
+          ]
+        },
+        "I": {
+          "min_parent_spacing_design": 1.6931429443591333,
+          "parent_pairs_below3design": 7,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 4.867736500683773,
+          "largest_parent_step_design": [
+            21.26660356151437,
+            188
+          ]
+        }
+      },
+      "8092": {
+        "H": {
+          "min_parent_spacing_design": 1.0505857177068951,
+          "parent_pairs_below3design": 12,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 3.741477400639482,
+          "largest_parent_step_design": [
+            14.2906814296431,
+            215
+          ]
+        },
+        "I": {
+          "min_parent_spacing_design": 1.0505857177068951,
+          "parent_pairs_below3design": 12,
+          "parents": 30,
+          "mean_nearest_neighbour_design": 3.741477400639482,
+          "largest_parent_step_design": [
+            12.094674713856813,
+            215
+          ]
+        }
+      }
+    },
+    "limits": [
+      "Geometry proof cannot establish pixel footprint, source similarity or motion quality.",
+      "Generated envelope samples are not original particle IDs/tracks."
+    ]
+  },
+  "first_actual_gate": [
+    8089
+  ],
+  "transition_limit": "No motion PASS. Existing8090\u20138092 handback remains; maximum predicted per-parent step on8091 is21.267design units vsH21.185. Additional actualframe only if first image and a concrete transition risk warrant it.",
+  "early8083": "Full emitted command stream remains H/G/F. No I render claimed or redundant early render scheduled.",
+  "inherited_small_render_difference": "Original F/G5pixel body/shaft delta remains unexplained; check I versus H actual footprint rather than call it noise.",
+  "actual_review": {
+    "path": "qa/rise_r10i_actual_review.json",
+    "sha256": "a60c9b84344e9fd89ad72cf01ba75069152e09bb4203b0e06dffe91ddfb7c5ff"
+  }
+}

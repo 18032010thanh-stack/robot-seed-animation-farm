@@ -1,0 +1,66 @@
+{
+  "status": "I_FROZEN_ACTUAL_8126_HOLD_8137",
+  "source_sha256": "64f758575c4c8e4b9c4650fe636b70f060f5f8576b259339e0ef8efaef38e38d",
+  "candidate_sha256": "294116ffea480e9c73b26e574359f7ed4a0c035e60b2a8e81ee934e25e0540c0",
+  "rendered_frames": [
+    8126
+  ],
+  "not_rendered": [
+    8137
+  ],
+  "artifact_manifest": "outputs/compare-closeup-r06i/ARTIFACT_MANIFEST.json",
+  "artifact_manifest_sha256": "f0a63b21542a0f6036bbf8b41bf18429c70a80785fd395cce8be8ef912090a5f",
+  "native_png": {
+    "path": "outputs/local-closeup-r06i/frame_008126.png",
+    "sha256": "1e1761f8190c230e9e026c245bb7d0ab36f42961080f05d86aa5b48e37daad0b"
+  },
+  "receipt": {
+    "path": "outputs/source-snapshots/insert-r06i/outputs/native-insert-64f758575c4c8e4b/F008126.json",
+    "sha256": "8c662c54fd76d8057e51c3898d102abf4ba05b104d71641ba847a4a23b8d6b75"
+  },
+  "blend": {
+    "path": "outputs/source-snapshots/insert-r06i/outputs/native-insert-64f758575c4c8e4b/F008126.blend",
+    "sha256": "d7d981ecae5043c51dfeff63f9ebeeb5260bafa8aa52e73fcf782c0d1cc45106"
+  },
+  "viewed": [
+    "outputs/compare-closeup-r06i/CAP_F008126.png",
+    "outputs/compare-closeup-r06i/RIGHT_F008126.png",
+    "outputs/compare-closeup-r06i/COMPARE_F008126.png"
+  ],
+  "gains": [
+    "The actual early return is rounder and the source-backed H cap topology remains; extra G triangles do not return.",
+    "The rising-right crease centre is no longer incorrectly high; gray cap point(747,146) stays within2channels of source."
+  ],
+  "regressions": [
+    {
+      "severity": "HIGH",
+      "part": "cloth_creases",
+      "observed": "Existing-core replacement by a tapered soft ribbon turns short rounded source folds into thin pointed shading. Source(760,153)=[31,31,43], H=[41,41,54], I=[69,68,78]. Revert to H core method while retaining measured crease placement."
+    },
+    {
+      "severity": "HIGH",
+      "part": "rear_return_join",
+      "observed": "Moving the early front/carrier return exposes a small blue gap before the gray cap. The actual rear/body fill boundary must extend behind the corrected front edge; no overlay or stroke cover."
+    },
+    {
+      "severity": "MEDIUM",
+      "part": "background_panel",
+      "observed": "Removing the early blue panel changes the exposed background field; restore a clipped field matched to the visible room region. A later arbitrary rectangular edge is not a valid wall boundary."
+    }
+  ],
+  "corrections_to_initial_visual_comment": [
+    {
+      "claim_superseded": "The yellow background stripe was introduced by I and absent from the source.",
+      "verified": "False attribution: full-frame source also contains a yellow/brown horizontal background bar, with different position/occlusion. H/I pixels at(855,90) are identical[118,96,61] versus source[15,14,23]. The main background-bar placement difference predates I. Outside x830, H/I top crop difference stays within3/255, confirming it is not the new regression."
+    }
+  ],
+  "unchanged_limits": [
+    "Source/native forearm/fist contours, floor basin/material and broad background still differ; no graphics PASS.",
+    "Late opening decomposition/start-taper cannot be judged from this early frame. It remains unrendered in I.",
+    "No continuous26-frame motion QA has passed."
+  ],
+  "decision": "Freeze I, hold8137, produce isolated J with only observed early regression fixes. Root authorized J8126 then8137 after first-key review.",
+  "active_source_modified": false,
+  "final_scene_pass": false,
+  "motion_pass": false
+}
