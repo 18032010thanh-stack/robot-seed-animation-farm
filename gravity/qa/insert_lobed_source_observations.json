@@ -1,0 +1,310 @@
+{
+  "status": "READ_ONLY_SOURCE_OBSERVATIONS_NOT_NATIVE_QA",
+  "frames": [
+    8118,
+    8122,
+    8130,
+    8137,
+    8139,
+    8143
+  ],
+  "coordinates": "960x540 design from exact1920x1080 source crops; uncertainty2-3designpx; first visible points are occlusion boundaries, not material tracking anchors.",
+  "private_evidence": [
+    "private_reference/body_qa/insert_readonly/SOURCE_UPPER_RIGHT_8130_8137_8143.png",
+    "private_reference/body_qa/insert_readonly/SOURCE_UPPER_RIGHT_8118_8122_8139.png",
+    "private_reference/qa/insert_motion/QA_ONLY_SOURCE_ARM_GRID_F008143.png"
+  ],
+  "correction": "Initial chat description incorrectly called the8137 diagonal gray occluder the round head. Its two cloth creases identify the measured front/chest. The separate round head is a different occluder, visible near top at8130. Do not use the incorrect name to assign layering.",
+  "layer_relationship": "The lobed warm form lies behind the creased front/chest. Its left portion becomes visible as that front lifts, while the right meets/is covered by the right arm. Observed first-visible ridge locations must not be used to translate the entire hidden form.",
+  "visible_warm_ridge_samples": {
+    "8118": {
+      "left_fragment": [
+        [
+          652,
+          101
+        ],
+        [
+          653,
+          116
+        ],
+        [
+          674,
+          116
+        ]
+      ],
+      "right_fragment": [
+        [
+          762,
+          83
+        ],
+        [
+          762,
+          95
+        ],
+        [
+          774,
+          98
+        ],
+        [
+          790,
+          103
+        ],
+        [
+          805,
+          103
+        ]
+      ],
+      "visibility": "Most intervening form is occluded; no full contour inferred."
+    },
+    "8122": {
+      "left_fragment": [
+        [
+          652,
+          100
+        ],
+        [
+          652,
+          116
+        ],
+        [
+          676,
+          116
+        ]
+      ],
+      "right_fragment": [
+        [
+          760,
+          81
+        ],
+        [
+          760,
+          94
+        ],
+        [
+          774,
+          98
+        ],
+        [
+          790,
+          103
+        ],
+        [
+          805,
+          103
+        ]
+      ],
+      "visibility": "Similar partial exposure to8118; no full contour inferred."
+    },
+    "8130": {
+      "visible_ridge": [
+        [
+          654,
+          50
+        ],
+        [
+          655,
+          63
+        ],
+        [
+          669,
+          72
+        ],
+        [
+          683,
+          68
+        ],
+        [
+          697,
+          61
+        ],
+        [
+          712,
+          68
+        ],
+        [
+          725,
+          70
+        ],
+        [
+          741,
+          66
+        ],
+        [
+          752,
+          60
+        ],
+        [
+          762,
+          40
+        ],
+        [
+          773,
+          30
+        ]
+      ],
+      "gray_rounded_tips": [
+        [
+          700,
+          52
+        ],
+        [
+          740,
+          55
+        ]
+      ]
+    },
+    "8137": {
+      "visible_ridge": [
+        [
+          726,
+          50
+        ],
+        [
+          727,
+          67
+        ],
+        [
+          742,
+          72
+        ],
+        [
+          757,
+          88
+        ],
+        [
+          778,
+          99
+        ],
+        [
+          799,
+          99
+        ]
+      ],
+      "gray_rounded_tip": [
+        745,
+        59
+      ],
+      "visibility": "Left region hidden by creased front/chest. First visible point is not the same material anchor as8143leftstart."
+    },
+    "8139": {
+      "visible_ridge": [
+        [
+          699,
+          58
+        ],
+        [
+          699,
+          75
+        ],
+        [
+          711,
+          80
+        ],
+        [
+          726,
+          79
+        ],
+        [
+          738,
+          64
+        ],
+        [
+          754,
+          79
+        ],
+        [
+          786,
+          97
+        ],
+        [
+          805,
+          99
+        ]
+      ],
+      "gray_rounded_tip": [
+        741,
+        57
+      ],
+      "visibility": "More of left lobe revealed beneath the rising creased front."
+    },
+    "8143": {
+      "visible_ridge": [
+        [
+          686,
+          47
+        ],
+        [
+          686,
+          64
+        ],
+        [
+          697,
+          74
+        ],
+        [
+          712,
+          75
+        ],
+        [
+          728,
+          59
+        ],
+        [
+          744,
+          69
+        ],
+        [
+          767,
+          82
+        ],
+        [
+          790,
+          85
+        ],
+        [
+          805,
+          81
+        ]
+      ],
+      "gray_rounded_tip": [
+        738,
+        51
+      ]
+    }
+  },
+  "8143_left_U": {
+    "observed": "Distinct blue wedge with horizontal blue bands inside warm U; it is not the adjacent gray forearm. Gray forearm right edge~x214..220 extends toy107. Separate warm U wraps near(225,35)->(225,68)->(234,79) then rises rightward.",
+    "blue_visible_wedge_approx": [
+      [
+        229,
+        33
+      ],
+      [
+        229,
+        59
+      ],
+      [
+        250,
+        53
+      ],
+      [
+        289,
+        40
+      ],
+      [
+        321,
+        24
+      ],
+      [
+        342,
+        3
+      ]
+    ],
+    "inference": "Blue bands suggest an opening onto the background, but visible color/edge layering alone does not establish hidden anatomy."
+  },
+  "limits": [
+    "Visible contours only; no inferred hand/neck/cloth anatomy for lobed surface.",
+    "No code edits, native renders or final approval.",
+    "Do not extrapolate unseen contour from first-visible points or assume rigid translation."
+  ]
+}

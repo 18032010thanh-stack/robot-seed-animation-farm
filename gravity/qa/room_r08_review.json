@@ -1,0 +1,293 @@
+{
+  "status": "ROOM_C_VALUE_FIELD_IMPROVED_STRUCTURE_DETAILS_REMAIN",
+  "source_frame": 8098,
+  "baseline_room_sha256": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+  "observed_root_cause": [
+    "Old surface variation supplied only subpixel grain and sparse low-opacity patches; source has larger discrete worn paint and rust marks",
+    "Existing wall gradients too dark at several measured unoccluded positions; exact source9x9-pixel medians recorded below",
+    "Source floor marks have softer sides and one diagonal fades near designy480; old native stroke reachedy540",
+    "Right floor scrape has elongated ridges and local light edges; old repeated spots too small/flat"
+  ],
+  "failed_build": {
+    "room_sha256": "10187ed2d7f6de3caa1857255bd8486742a3ac8b66528bf28efd5ddbfbc9d3d1",
+    "cause": "Grouped intersecting seam-loss fill contours were interpreted as holes by native tessellator",
+    "fix": "Emit separate simple native contour layers; renderer succeeded. No geometry guard bypass."
+  },
+  "room_a": {
+    "source_sha256": "4ae87ea80dbad440499f2e893172f352ba96df597a961c89461658a85423eb5a",
+    "png_sha256": "94ff96609f1163f45266082c1bd23d6a760b291dc914b024d64496b499797ac3",
+    "native_frame": "outputs/local-r08-room/frame_008098.png",
+    "receipt": "outputs/native-4ae87ea80dbad440/F008098.json",
+    "observed": "Joint paint loss/rust visible, but wall noise too smoky and floor grain too prominent; underlying value mismatch persists. Not a visual PASS.",
+    "comparison_library_file_id": "libfile_dd4f4c0b87d48191aae51cb01704e810"
+  },
+  "sample_measurements": [
+    {
+      "world_xy": [
+        368,
+        230
+      ],
+      "source_rgb": [
+        76,
+        85,
+        119
+      ],
+      "room_a_rgb": [
+        52,
+        68,
+        124
+      ]
+    },
+    {
+      "world_xy": [
+        398,
+        236
+      ],
+      "source_rgb": [
+        75,
+        95,
+        140
+      ],
+      "room_a_rgb": [
+        52,
+        66,
+        119
+      ]
+    },
+    {
+      "world_xy": [
+        428,
+        226
+      ],
+      "source_rgb": [
+        65,
+        81,
+        114
+      ],
+      "room_a_rgb": [
+        51,
+        63,
+        112
+      ]
+    },
+    {
+      "world_xy": [
+        375,
+        269
+      ],
+      "source_rgb": [
+        54,
+        67,
+        121
+      ],
+      "room_a_rgb": [
+        52,
+        65,
+        117
+      ]
+    },
+    {
+      "world_xy": [
+        448,
+        251
+      ],
+      "source_rgb": [
+        58,
+        62,
+        97
+      ],
+      "room_a_rgb": [
+        48,
+        59,
+        104
+      ]
+    },
+    {
+      "world_xy": [
+        470,
+        110
+      ],
+      "source_rgb": [
+        67,
+        63,
+        82
+      ],
+      "room_a_rgb": [
+        48,
+        48,
+        72
+      ]
+    },
+    {
+      "world_xy": [
+        494,
+        44
+      ],
+      "source_rgb": [
+        62,
+        57,
+        79
+      ],
+      "room_a_rgb": [
+        44,
+        44,
+        69
+      ]
+    },
+    {
+      "world_xy": [
+        519,
+        116
+      ],
+      "source_rgb": [
+        62,
+        57,
+        82
+      ],
+      "room_a_rgb": [
+        69,
+        61,
+        82
+      ]
+    },
+    {
+      "world_xy": [
+        535,
+        120
+      ],
+      "source_rgb": [
+        60,
+        56,
+        81
+      ],
+      "room_a_rgb": [
+        55,
+        49,
+        73
+      ]
+    },
+    {
+      "world_xy": [
+        575,
+        98
+      ],
+      "source_rgb": [
+        69,
+        61,
+        84
+      ],
+      "room_a_rgb": [
+        61,
+        48,
+        72
+      ]
+    },
+    {
+      "world_xy": [
+        610,
+        272
+      ],
+      "source_rgb": [
+        46,
+        40,
+        69
+      ],
+      "room_a_rgb": [
+        34,
+        33,
+        56
+      ]
+    },
+    {
+      "world_xy": [
+        635,
+        282
+      ],
+      "source_rgb": [
+        48,
+        43,
+        66
+      ],
+      "room_a_rgb": [
+        33,
+        32,
+        55
+      ]
+    }
+  ],
+  "room_b_intent": [
+    "Reduce broad noise; correct observed wall value and cool window spill",
+    "Soften floor mark shoulders, shorten observed diagonal to its actual fade, correct foreground curve points",
+    "Lengthen scrape contours and add subtle lower rims; retain existing lighting fit"
+  ],
+  "method": "Native geometry and shader nodes only;0reference images used. Direct native render used for single actual riskframe to avoid baking another unapproved background cache.",
+  "technical_reference": "https://docs.blender.org/manual/en/4.0/render/shader_nodes/textures/noise.html",
+  "reference_note": "Official noise-vector/scale/detail mechanism; original video production software remains unknown.",
+  "room_b": {
+    "source_sha256": "de0627b0c49087f1e58e6a6c17b17cb0e2aed70694224b0e5d5d5febfcc548bb",
+    "room_sha256": "b3eaae29bdd4e042f96fe773f4efaf4e4f79705eaf927c73bfa8ff16bb095006",
+    "png_sha256": "b6696268e1f891daf7905e45235fad2fa7b1b8c2e3ac4fc0fe4172a54455bb16",
+    "native_frame": "outputs/local-r08-room-b/frame_008098.png",
+    "receipt": "outputs/native-de0627b0c49087f1/F008098.json",
+    "comparison_library_ids": {
+      "GRAVITY_R08_ROOM_B_REGIONS.png": "libfile_59c6407c63b8819181d41dcd6b4c2068",
+      "GRAVITY_R08_ROOM_B_OVERVIEW.png": "libfile_a31ef509160c8191929b6e2f3da55cc9"
+    },
+    "observed": [
+      "Source-matched floor diagonal now fades at its actual lower extent; broad floor curves have softer edges",
+      "Excessive cloud/grain ofA reduced; central wall samplecolors now closer",
+      "Left wall and several peripheral areas became too bright; cool windowspill too broad/strong",
+      "Right scrape still consists of isolated similarly spaced chips instead of the source compact scrape bed; not final"
+    ]
+  },
+  "room_c": {
+    "source_sha256": "14f57e3c908563f442c3d1805b3587f6b43b2abd14938e948dc47a47073cb1b7",
+    "room_sha256": "c8ce8a51040195465fc8f2d1412081f518c17022cae88138a8f0e823b28fb1b9",
+    "png_sha256": "f9e57990291494f97b9bee58219d1c7f5e14e41cf00b7fd88071bbceb24880d7",
+    "native_frame": "outputs/local-r08-room-c/frame_008098.png",
+    "receipt": "outputs/native-14f57e3c908563f4/F008098.json",
+    "measured_error": {
+      "left": {
+        "samples": 244,
+        "room_b_median_abs_rgb": [
+          19.0,
+          20.0,
+          13.5
+        ],
+        "room_c_median_abs_rgb": [
+          3.0,
+          3.0,
+          4.0
+        ]
+      },
+      "right": {
+        "samples": 409,
+        "room_b_median_abs_rgb": [
+          9.0,
+          9.0,
+          11.0
+        ],
+        "room_c_median_abs_rgb": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      }
+    },
+    "observed": "Source-like broad wall illumination restored; room still differs in discrete paintloss placement, vault wear, tally structure and scrape morphology. Local averaged-color metric is not a visual PASS.",
+    "mechanism": "36scalar coefficients, native ShaderNodeMath/geometry Position. Colored copied native wall materials before door/window/props/floor creation. Corner panels excluded. No reference image input.",
+    "comparison_library_ids": {
+      "GRAVITY_R08_ROOM_C_OVERVIEW.png": "libfile_4594c865ecf08191a36723decc4864d0",
+      "GRAVITY_R08_ROOM_C_REGIONS.png": "libfile_1f496ef890f881918cd3a4462aa0ce19"
+    }
+  },
+  "reproduction": {
+    "baseline_room": "11dd25003929a371f4fbcd51507bddde98247979:gravity/room_native.py",
+    "room_a_patch": "qa/reproposals/room_r08a.patch",
+    "room_b_patch": "qa/reproposals/room_r08b.patch",
+    "character_for_all_ABC": "qa/reproposals/character_r08_foot.py SHAe212eac20279eb667dbde9c381dbee323c596f02b390ca4842c58e378d0a7f95",
+    "other_files": "Use build_scene/native_canvas/contact/head/rise/render_config/legacy_contours from11dd checkpoint. Direct mode without --native-room-cache.",
+    "room_c": "Current room_native.py at this checkpoint"
+  },
+  "native_archive_record": "qa/native_outputs_checkpoint_r08_foot_room.json"
+}

@@ -190,15 +190,44 @@ def draw_character(p,frame,controls):
     def line(q,col,w=1.2,warp=False,early=None):
         path(q,None,col,w,warp,early)
 
-    # Feet are partly embedded in the depressed floor in this exact source
-    # shot. The visible ankle is concave below the cuff, not a straight pale
-    # triangular shoe. Preserve the same floor endpoints; narrow the neck of
-    # the contour and put the source's warm light only on its inner edge.
-    path([493,329,(488,329,485,332,486,335),(486,338,480,340,477,342),
-          (474,344,473,347,472,350),(480,350,489,350,496,347),
-          (498,344,499,340,501,337),(498,333,496,330,493,329),'Z'],
-         p.grad((486,335,491,349),['8a8292','5d5b6f','48475e']),INK,2.3)
-    line([486,334,(487,338,480,340,477,342),(475,344,474,346,474,348)],'d5bd91',2.1)
+    # The far foot is observed between the trouser cuff and foreground bank.
+    # Preserve its planted toe anchor (472,350); the wide dark left edge is
+    # authored separately from the gray interior so the warm rim cannot
+    # replace that silhouette. Hidden sole anatomy is not reconstructed.
+    path([493,329,(488,329,484.5,331.5,484.0,334.7),
+          (484.0,337.3,480.1,339.9,476.5,342.2),
+          (474.2,344.2,472.9,347.0,472,350),
+          (480,350,489,350,497.8,349.5),
+          (497.8,347.0,497.1,344.4,501,337),
+          (498,333,496,330,493,329),'Z'],INK,INK,2.3)
+    # Source8098 dark-band inner edge: roughly x485 at y338, x481 at
+    # y342, x477 at y345 and x475 at y348. The gray surface remains visibly
+    # narrow beneath the cuff; the bank still performs the sole occlusion.
+    path([486.3,335.6,(486.1,338.9,484.3,340.4,480.6,342.6),
+          (478.2,343.8,476.0,346.2,474.9,349.1),
+          (474.8,350.0),(481,350.2,490,350.1,497.0,349.6),
+          (496.3,347.5,495.9,345.8,497.4,342.4),
+          (493.9,339.5,490.4,336.7,486.3,335.6),'Z'],
+         p.grad((486,336,489,349),['59566b','5a586e','656379']),None,0)
+    # The pale interior highlight is confined to the descending middle
+    # section, not a golden line running from the cuff to the floor.
+    rim=[484.2,340.5,(484.0,341.8,481.7,343.5,480.0,344.2),
+         (478.7,344.9,477.6,346.2,476.8,347.4)]
+    line(rim,p.grad((484.2,340.5,476.8,347.4),
+         [(0,'b9aaa500'),(.20,'b9aaa521'),(.52,'c5b6ab54'),
+          (.78,'c6bcb45c'),(1,'bbb2b000')]),3.7)
+    line(rim,p.grad((484.2,340.5,476.8,347.4),
+         [(0,'bdb1ab00'),(.20,'bcb0ab55'),(.50,'c2b3a8d0'),
+          (.78,'c5b9b0fa'),(1,'b9b0af00')]),1.85)
+    # A separate short warm return is visible at the right arch beside the
+    # dark cuff. It brightens downward and is partly buried by the bank.
+    return_rim=[495.4,343.9,(494.9,345.5,495.0,347.0,496.2,348.6)]
+    line(return_rim,p.grad((495.4,343.9,496.2,348.6),
+         [(0,'b4a38a00'),(.42,'b9a88e3b'),(.78,'d1bfa965'),
+          (1,'ddd0c75c')]),3.4)
+    line(return_rim,p.grad((495.4,343.9,496.2,348.6),
+         [(0,'baaa9200'),(.40,'b6a28b8c'),(.75,'d8c8b9eb'),
+          (1,'e1d6cde6')]),1.9)
     path([420,338,(418.5,342,418.5,347,419,350),(423,351,427,351,428,349),
           (424,347,423,343,423,338),'Z'],'676274',INK,1.9)
     line([420,339,(420,344,422,347,425,349)],'cbb38e',1.5)

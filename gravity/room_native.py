@@ -115,6 +115,157 @@ def _material_wear(p, fill, amplitude=.12, scale=.5, alpha_variation=0):
     mat['room_surface_wear']=True
 
 
+def _painted_surface(p, fill, strength=.42, xy_scale=(.055,.045)):
+    """Broad native pigment variation, separate from subpixel surface grain.
+
+    Source8098 has large uneven paint planes as well as scratches. The old
+    wear scale supplied only tiny grain; changing its amount could not supply
+    the missing scale. This uses authored coordinates and native noise only.
+    The insert's existing _material_wear utility is intentionally unchanged.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    mat=p._material(fill)
+    if mat.get('painted_surface_r08'):
+        return
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next((n for n in nodes if n.bl_idname=='ShaderNodeUVMap'),None)
+    if uv is None:
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    coord=nodes.new('ShaderNodeVectorMath');coord.operation='MULTIPLY'
+    coord.inputs[1].default_value=(*xy_scale,1.)
+    links.new(uv.outputs['UV'],coord.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='2D'
+    noise.inputs['Scale'].default_value=1
+    noise.inputs['Detail'].default_value=3.2
+    noise.inputs['Roughness'].default_value=.68
+    links.new(coord.outputs['Vector'],noise.inputs['Vector'])
+    variation=nodes.new('ShaderNodeMapRange');variation.clamp=True
+    for key,value in [('From Min',.29),('From Max',.72),
+                      ('To Min',1-strength),('To Max',1+strength)]:
+        variation.inputs[key].default_value=value
+    links.new(noise.outputs['Fac'],variation.inputs['Value'])
+    multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY'
+    multiply.inputs[0].default_value=1
+    if emission.inputs['Color'].is_linked:
+        old=emission.inputs['Color'].links[0];source=old.from_socket;links.remove(old)
+        links.new(source,multiply.inputs[1])
+    else:
+        multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+    links.new(variation.outputs['Result'],multiply.inputs[2])
+    links.new(multiply.outputs['Color'],emission.inputs['Color'])
+    mat['painted_surface_r08']=True
+
+
+def _seam_paint_loss(p, paths, seed=486):
+    """Small irregular pale chips on actual plate joints, not scattered dots."""
+    r=random.Random(seed);groups=[[],[],[]]
+    for a,b in paths:
+        dx,dy=b[0]-a[0],b[1]-a[1];length=(dx*dx+dy*dy)**.5
+        tangent=(dx/length,dy/length);normal=(-tangent[1],tangent[0])
+        at=r.uniform(1,4)
+        while at<length-2:
+            at+=r.uniform(3.8,8.8)
+            if r.random()<.19:continue
+            x=a[0]+tangent[0]*at;y=a[1]+tangent[1]*at
+            width=r.uniform(.6,2.5);side=r.choice([-1,1]);reach=r.uniform(.5,2.1)*side
+            pts=[(x-tangent[0]*width,y-tangent[1]*width),
+                 (x+normal[0]*reach,y+normal[1]*reach),
+                 (x+tangent[0]*width*.45+normal[0]*reach*.5,
+                  y+tangent[1]*width*.45+normal[1]*reach*.5),
+                 (x+tangent[0]*width,y+tangent[1]*width)]
+            groups[r.randrange(3)].append(pts)
+    for shapes,color in zip(groups,['b3a5ac4c','a59aa840','958a9f43']):
+        for shape in shapes:
+            # Overlapping losses are separate paint layers, not fill holes.
+            # Keep each simple contour independent for native tessellation.
+            _poly(p,shape,color)
+        _material_wear(p,color,.3,.47,.4)
+
+
+def _wall_illumination_field(p):
+    """Low-order source-measured illumination on native wall layers only.
+
+    Six scalar coefficients per channel/side replace repeated global color
+    guesses. No raster is sampled here. The coefficients are fitted from QA
+    medians; qa/wall_field_fit_r08.json records the masks and uncertainty.
+    Copied materials isolate subsequent window/door/props/floor materials.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    import bpy
+    name='GravityWallIlluminationR08C'
+    group=bpy.data.node_groups.get(name)
+    if group is None:
+        group=bpy.data.node_groups.new(name,'ShaderNodeTree')
+        group.interface.new_socket(name='Factor',in_out='OUTPUT',socket_type='NodeSocketColor')
+        nodes=group.nodes;links=group.links
+        output=nodes.new('NodeGroupOutput')
+        geometry=nodes.new('ShaderNodeNewGeometry')
+        separate=nodes.new('ShaderNodeSeparateXYZ')
+        links.new(geometry.outputs['Position'],separate.inputs[0])
+        def math(op,a,b=None):
+            n=nodes.new('ShaderNodeMath');n.operation=op
+            for index,value in enumerate((a,b)):
+                if value is None:continue
+                if isinstance(value,(int,float)):n.inputs[index].default_value=value
+                else:links.new(value,n.inputs[index])
+            return n.outputs[0]
+        x=separate.outputs['X'];y=math('MULTIPLY',separate.outputs['Y'],-1)
+        u=math('DIVIDE',math('SUBTRACT',x,480),250)
+        v=math('DIVIDE',math('SUBTRACT',y,145),145)
+        u=math('MAXIMUM',-1.1,math('MINIMUM',1.8,u))
+        v=math('MAXIMUM',-1.0,math('MINIMUM',1.0,v))
+        basis=[1,u,v,math('MULTIPLY',u,v),math('MULTIPLY',u,u),math('MULTIPLY',v,v)]
+        coefficients={
+            'left':[
+                [.2304349148,1.2183636539,.3821169167,.1492620746,.1407297059,-.4549785651],
+                [-.0416344644,.9582259991,.1704129692,-.4587403057,.4726149557,-.3906948578],
+                [-.1568213764,.1872010843,-.0790909192,-.7890862097,.3796011275,-.3442239814]],
+            'right':[
+                [1.2279451186,-2.7175352676,.8695141050,-.2879849898,.9492083042,-.2465474661],
+                [1.1223701412,-2.4083510194,.7713069256,-.2923569607,.7878051852,-.1823294853],
+                [.7086941235,-1.2196391534,.3966011863,.0393652266,.2104852665,-.3265175324]]}
+        fields={}
+        for side,channels in coefficients.items():
+            combine=nodes.new('ShaderNodeCombineXYZ')
+            for i,c in enumerate(channels):
+                value=c[0]
+                for coefficient,term in zip(c[1:],basis[1:]):
+                    value=math('ADD',value,math('MULTIPLY',coefficient,term))
+                factor=math('POWER',2.718281828459045,value)
+                factor=math('MAXIMUM',.25,math('MINIMUM',1.8,factor))
+                links.new(factor,combine.inputs[i])
+            fields[side]=combine.outputs[0]
+        side_mix=nodes.new('ShaderNodeMixRGB');side_mix.blend_type='MIX'
+        links.new(math('GREATER_THAN',x,527),side_mix.inputs[0])
+        links.new(fields['left'],side_mix.inputs[1]);links.new(fields['right'],side_mix.inputs[2])
+        # The two raised corner strips were measured separately and already
+        # have matching values. They are outside the fitted wall-panel mask.
+        active=math('MAXIMUM',math('LESS_THAN',x,508.5),math('GREATER_THAN',x,544.5))
+        corner_mix=nodes.new('ShaderNodeMixRGB');corner_mix.blend_type='MIX'
+        links.new(active,corner_mix.inputs[0]);corner_mix.inputs[1].default_value=(1,1,1,1)
+        links.new(side_mix.outputs[0],corner_mix.inputs[2]);links.new(corner_mix.outputs[0],output.inputs['Factor'])
+    copies={}
+    for obj in list(p.collection.all_objects):
+        if obj.type!='MESH' or obj.get('canvas_order',0)<=1:continue
+        old=obj.data.materials[0]
+        if old.name not in copies:
+            new=old.copy();new.name=old.name+'_wall_lit'
+            nodes=new.node_tree.nodes;links=new.node_tree.links
+            em=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+            correction=nodes.new('ShaderNodeGroup');correction.node_tree=group
+            multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
+            if em.inputs['Color'].is_linked:
+                link=em.inputs['Color'].links[0];source=link.from_socket;links.remove(link)
+                links.new(source,multiply.inputs[1])
+            else:multiply.inputs[1].default_value=em.inputs['Color'].default_value
+            links.new(correction.outputs['Factor'],multiply.inputs[2]);links.new(multiply.outputs[0],em.inputs['Color'])
+            new['native_low_order_wall_illumination']=True;copies[old.name]=new
+        obj.data.materials[0]=copies[old.name]
+
+
 FLOOR_FIELD = {
     # Fitted against 401 median source samples, excluding actor and contact
     # details. These are a few shader parameters, never source image pixels.
@@ -184,13 +335,19 @@ def draw_room(p):
     r = random.Random(269933)
     # Continuous overscan allows the real shot's modest rise without blank edges.
     p.box(-400, -400, 1760, 1300, '10152d')
-    left_wall=p.grad((90,-80,540,330), ['171a35','302c45','2d3557'])
-    right_wall=p.grad((535,30,1010,280), ['302b43','1a1b33','0a0e23'])
+    left_wall=p.grad((90,-80,540,330), ['171a35','444053','383d58'])
+    right_wall=p.grad((535,30,1010,280), ['42394e','23213a','0e1128'])
     _poly(p, [(-400,-400),(527,-400),(527,301),(-400,336)],left_wall)
     _poly(p, [(527,-400),(1360,-400),(1360,329),(527,301)],right_wall)
     _material_wear(p,left_wall,.13,.72)
     _material_wear(p,right_wall,.14,.72)
+    _painted_surface(p,left_wall,.16,(.052,.038))
+    _painted_surface(p,right_wall,.14,(.048,.038))
     p.glow(327,230,205,131,'3d60b767')
+    p.glow(395,236,74,65,'6196c252')
+    # Observed cool spill above/below the window has irregular paint beneath
+    # it; its upper lobe was missing from the previous flat wall treatment.
+    p.glow(396,118,64,35,'648cb029')
 
     # Main metal plate seams: left wall recedes toward the right-hand corner.
     left_vertical = [(-70,-400,-48,330),(92,-400,105,323),
@@ -214,9 +371,9 @@ def draw_room(p):
 
     # Slightly inset structural corner; paired highlights are part of its depth.
     _poly(p, [(509,-400),(527,-400),(527,301),(509,299)],
-          p.grad((509,0,527,0),['3d354e','484054']))
+          p.grad((509,0,527,0),['37354c','3d384e']))
     _poly(p, [(527,-400),(544,-400),(544,301),(527,301)],
-          p.grad((527,0,544,0),['3a344c','302c45']))
+          p.grad((527,0,544,0),['403b52','39344c']))
     p.line([509,-400,(509,299)],'191a32',1.3)
     p.line([527,-400,(527,301)],'302b444b',.9)
     p.line([544,-400,(544,301)],'17192f',1.3)
@@ -234,13 +391,13 @@ def draw_room(p):
             paths.append([(x,y),(x+length*.4,y+dy*.8),
                           (x+length,y+dy),(x+length*.74,y+dy+2)])
         _batch_lines(p,paths,color,width)
-    peel_colors=['8e7e9717','79758f19','6d687f1d',
-                 'b09a9e0f','8e687e11','14172c29']
+    peel_colors=['8e7e9734','79758f32','6d687f36',
+                 'b09a9e27','8e687e2b','14172c40']
     for _ in range(125):
         x=r.uniform(235,955);y=r.uniform(-55,290)
         if 344<x<455 and 106<y<221:
             continue
-        rx=r.uniform(2.5,9);ry=r.uniform(4,16)
+        rx=r.uniform(2.5,8);ry=r.uniform(4,14)
         shape=[]
         for j in range(14):
             a=2*pi*j/14
@@ -277,13 +434,28 @@ def draw_room(p):
         length=r.uniform(12,74)
         rust.append([(x,y),(x+r.uniform(-1,1),y+length*.45),
                      (x+r.uniform(-1.5,1.5),min(290,y+length))])
-    _batch_lines(p,rust,'75495113',1.1)
+    _batch_lines(p,rust,'7549512e',1.1)
+    # Unequal wider rust streaks beneath selected upper joints. Their
+    # placement/vertical direction are observed; the hidden wall is not used.
+    for x,y,length,width in [(275,-8,63,2.2),(290,5,45,1.5),(305,17,51,2.0),
+         (314,24,34,1.0),(379,74,22,1.8),(457,82,58,1.7),(472,94,62,2.7),
+         (485,94,48,1.6),(493,104,34,1.3),(561,88,52,1.7),(575,81,58,2.3),
+         (588,83,37,1.5),(650,63,53,2.3),(661,65,70,1.1),(670,60,44,2.0),
+         (745,124,53,1.8),(765,132,50,1.3),(680,207,56,1.8),(694,214,37,1.5)]:
+        g=p.grad((x,y,x,y+length),[(0,'6b424d00'),(.18,'70474f42'),
+                  (.65,'6e444d35'),(1,'6b424d00')])
+        p.path([x,y,(x-.6,y+length*.35,x+.7,y+length*.67,x-.2,y+length)],None,g,width)
     seam_chips=[]
     for xbase in [228,355,454,509,598,720,867]:
         for _ in range(31):
             y=r.uniform(-40,290);x=xbase+r.uniform(-1.8,1.8)
             seam_chips.append([(x,y),(x+r.uniform(-1.3,1.3),y+r.uniform(.6,3.1))])
     _batch_lines(p,seam_chips,'b2afc130',.7)
+    _seam_paint_loss(p,[((228,-15),(228,288)),((355,-15),(355,290)),
+       ((454,-15),(454,291)),((509,-10),(509,291)),((598,-10),(598,290)),
+       ((720,-10),(720,294)),((867,-10),(867,297)),
+       ((226,-24.87),(509,76)),((226,142.36),(509,190)),
+       ((544,75),(867,-28.31)),((544,189),(867,142.29))])
 
     # Rivet heads catch small highlights along metal joints.
     rivets=[]
@@ -293,6 +465,8 @@ def draw_room(p):
     for x,y in rivets:
         p.el(x,y,1.75,1.4,'171e30',None)
         p.line([x-.75,y-.6,(x+.5,y-.5)],'b0a6b34e',.7)
+
+    _wall_illumination_field(p)
 
     # Large circular vault: clipped naturally by the camera on the left.
     p.el(-19,140,253,190,'101a2f', '0b1328', 3)
@@ -429,6 +603,7 @@ def draw_room(p):
     _poly(p,floor_poly,floor_fill,None)
     _floor_lighting(p,floor_fill)
     _material_wear(p,floor_fill,.10,.63)
+    _painted_surface(p,floor_fill,.025,(.018,.08))
 
     # Authored source floor divisions. Most apparent curves are broad, faint
     # perspective circles; a bright fan of radial grid lines is absent.
@@ -437,16 +612,26 @@ def draw_room(p):
                  [(-250,454),(233,390),(576,344),(812,322)],
                  [(299,323),(87,353),(-180,396)],
                  [(761,322),(893,349),(1093,394)] ]
-    _batch_lines(p,floorlines,'a6b1cb12',.8)
-    p.line([637,334,(616,361),(594,401),(565,456),(523,540)],'aebdda09',3.2)
-    p.line([637,334,(616,361),(594,401),(565,456),(523,540)],'aebdda11',1.5)
-    p.path([188,394,(384,451,753,480,1070,471)],None,'bbc7dd09',3.6)
-    p.path([188,394,(384,451,753,480,1070,471)],None,'bbc7dd13',1.7)
-    p.path([-120,443,(148,419,376,381,574,344)],None,'a3b2ce15',1.1)
+    _batch_lines(p,floorlines,'a6b1cb07',.7)
+    # Source floor marks have broad, soft shoulders. The former narrow lines
+    # looked like a perspective wire grid, and one continued to the image
+    # bottom after the source mark had already faded around y480.
+    diagonal=[626,337,(614,357,604,372,596,389),
+              (583,413,562,446,550,466),(545,477)]
+    front_arc=[210,383,(248,411,425,448,609,456),
+               (765,467,889,472,1070,466)]
+    for width,alpha in [(8.0,'02'),(6.0,'03'),(4.4,'04'),(2.9,'05'),(1.5,'05')]:
+        fade=p.grad((0,337,0,480),[(0,'aebdda00'),(.24,'aebdda'+alpha),
+             (.68,'aebdda'+alpha),(.86,'aebdda03'),(1,'aebdda00')])
+        p.path(diagonal,None,fade,width)
+        p.path(front_arc,None,'bbc7dd'+alpha,width)
+    for width,alpha in [(5.5,'02'),(3.5,'04'),(1.7,'05')]:
+        p.path([-120,443,(148,419,376,381,574,344)],None,'a3b2ce'+alpha,width)
     # One tilted wide ellipse and one restrained inner pressure mark.
-    p.el(638,363,286,37,None,'b5c1dc05',2.8,ang=.05)
-    p.el(638,363,286,37,None,'b5c1dc0b',1.1,ang=.05)
-    p.el(642,354,107,17,None,'b7b0c50d',.7,ang=.045)
+    for width,alpha in [(6.0,'02'),(4.2,'03'),(2.5,'04'),(1.1,'04')]:
+        p.el(638,363,286,37,None,'b5c1dc'+alpha,width,ang=.05)
+    for width,alpha in [(3.7,'02'),(2.1,'03'),(.8,'04')]:
+        p.el(642,354,107,17,None,'b7b0c5'+alpha,width,ang=.045)
 
     # The feet sit in a real irregular, shallow depression. A filled basin and
     # chipped lip reproduce occlusion without concentric wire contours.
@@ -489,11 +674,13 @@ def draw_room(p):
     for _ in range(66):
         a=r.random()*2*pi;u=r.random()**.5
         x=610+69*cos(a)*u;y=352+12*sin(a)*u
-        w=r.uniform(1.5,6);h=r.uniform(.5,1.7)
+        w=r.uniform(2.5,10.5);h=r.uniform(.5,1.7)
         _poly(p,[(x-w,y),(x-w*.4,y-h),(x+w*.35,y-h*.7),
                  (x+w,y),(x+w*.6,y+h),(x-w*.6,y+h*.4)],
-              r.choice(['25304448','242b413d','34344938','1d2c4348']))
-    for color in ['25304448','242b413d','34344938','1d2c4348']:
+              r.choice(['25304468','242b416b','34344958','1d2c4368']))
+        p.path([x-w*.45,y+h*.55,(x+w*.2,y+h*.9,x+w*.6,y+h*.4,x+w*.9,y)],
+               None,'c0b7c328',.48)
+    for color in ['25304468','242b416b','34344958','1d2c4368']:
         _material_wear(p,color,.25,.75,.4)
     # Light scratches on the wider floor; retain the dark foreground falloff.
     floorwear=[]

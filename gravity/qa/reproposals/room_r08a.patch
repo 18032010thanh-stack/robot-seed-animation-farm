@@ -1,0 +1,146 @@
+--- a/room_native.py
++++ b/room_native.py
+@@ -115,6 +115,75 @@
+     mat['room_surface_wear']=True
+ 
+ 
++def _painted_surface(p, fill, strength=.42, xy_scale=(.055,.045)):
++    """Broad native pigment variation, separate from subpixel surface grain.
++
++    Source8098 has large uneven paint planes as well as scratches. The old
++    wear scale supplied only tiny grain; changing its amount could not supply
++    the missing scale. This uses authored coordinates and native noise only.
++    The insert's existing _material_wear utility is intentionally unchanged.
++    """
++    if not hasattr(p,'_materials'):
++        return
++    mat=p._material(fill)
++    if mat.get('painted_surface_r08'):
++        return
++    nodes=mat.node_tree.nodes;links=mat.node_tree.links
++    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
++    uv=next((n for n in nodes if n.bl_idname=='ShaderNodeUVMap'),None)
++    if uv is None:
++        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
++    coord=nodes.new('ShaderNodeVectorMath');coord.operation='MULTIPLY'
++    coord.inputs[1].default_value=(*xy_scale,1.)
++    links.new(uv.outputs['UV'],coord.inputs[0])
++    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='2D'
++    noise.inputs['Scale'].default_value=1
++    noise.inputs['Detail'].default_value=3.2
++    noise.inputs['Roughness'].default_value=.68
++    links.new(coord.outputs['Vector'],noise.inputs['Vector'])
++    variation=nodes.new('ShaderNodeMapRange');variation.clamp=True
++    for key,value in [('From Min',.29),('From Max',.72),
++                      ('To Min',1-strength),('To Max',1+strength)]:
++        variation.inputs[key].default_value=value
++    links.new(noise.outputs['Fac'],variation.inputs['Value'])
++    multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY'
++    multiply.inputs[0].default_value=1
++    if emission.inputs['Color'].is_linked:
++        old=emission.inputs['Color'].links[0];source=old.from_socket;links.remove(old)
++        links.new(source,multiply.inputs[1])
++    else:
++        multiply.inputs[1].default_value=emission.inputs['Color'].default_value
++    links.new(variation.outputs['Result'],multiply.inputs[2])
++    links.new(multiply.outputs['Color'],emission.inputs['Color'])
++    mat['painted_surface_r08']=True
++
++
++def _seam_paint_loss(p, paths, seed=486):
++    """Small irregular pale chips on actual plate joints, not scattered dots."""
++    r=random.Random(seed);groups=[[],[],[]]
++    for a,b in paths:
++        dx,dy=b[0]-a[0],b[1]-a[1];length=(dx*dx+dy*dy)**.5
++        tangent=(dx/length,dy/length);normal=(-tangent[1],tangent[0])
++        at=r.uniform(1,4)
++        while at<length-2:
++            at+=r.uniform(3.8,8.8)
++            if r.random()<.19:continue
++            x=a[0]+tangent[0]*at;y=a[1]+tangent[1]*at
++            width=r.uniform(.6,2.5);side=r.choice([-1,1]);reach=r.uniform(.5,2.1)*side
++            pts=[(x-tangent[0]*width,y-tangent[1]*width),
++                 (x+normal[0]*reach,y+normal[1]*reach),
++                 (x+tangent[0]*width*.45+normal[0]*reach*.5,
++                  y+tangent[1]*width*.45+normal[1]*reach*.5),
++                 (x+tangent[0]*width,y+tangent[1]*width)]
++            groups[r.randrange(3)].append(pts)
++    for shapes,color in zip(groups,['b3a5ac4c','a59aa840','958a9f43']):
++        for shape in shapes:
++            # Overlapping losses are separate paint layers, not fill holes.
++            # Keep each simple contour independent for native tessellation.
++            _poly(p,shape,color)
++        _material_wear(p,color,.3,.47,.4)
++
++
+ FLOOR_FIELD = {
+     # Fitted against 401 median source samples, excluding actor and contact
+     # details. These are a few shader parameters, never source image pixels.
+@@ -190,7 +259,12 @@
+     _poly(p, [(527,-400),(1360,-400),(1360,329),(527,301)],right_wall)
+     _material_wear(p,left_wall,.13,.72)
+     _material_wear(p,right_wall,.14,.72)
++    _painted_surface(p,left_wall,.46,(.052,.038))
++    _painted_surface(p,right_wall,.41,(.048,.038))
+     p.glow(327,230,205,131,'3d60b767')
++    # Observed cool spill above/below the window has irregular paint beneath
++    # it; its upper lobe was missing from the previous flat wall treatment.
++    p.glow(396,118,64,35,'648cb029')
+ 
+     # Main metal plate seams: left wall recedes toward the right-hand corner.
+     left_vertical = [(-70,-400,-48,330),(92,-400,105,323),
+@@ -234,13 +308,13 @@
+             paths.append([(x,y),(x+length*.4,y+dy*.8),
+                           (x+length,y+dy),(x+length*.74,y+dy+2)])
+         _batch_lines(p,paths,color,width)
+-    peel_colors=['8e7e9717','79758f19','6d687f1d',
+-                 'b09a9e0f','8e687e11','14172c29']
++    peel_colors=['8e7e9734','79758f32','6d687f36',
++                 'b09a9e27','8e687e2b','14172c40']
+     for _ in range(125):
+         x=r.uniform(235,955);y=r.uniform(-55,290)
+         if 344<x<455 and 106<y<221:
+             continue
+-        rx=r.uniform(2.5,9);ry=r.uniform(4,16)
++        rx=r.uniform(2.5,8);ry=r.uniform(4,14)
+         shape=[]
+         for j in range(14):
+             a=2*pi*j/14
+@@ -277,13 +351,28 @@
+         length=r.uniform(12,74)
+         rust.append([(x,y),(x+r.uniform(-1,1),y+length*.45),
+                      (x+r.uniform(-1.5,1.5),min(290,y+length))])
+-    _batch_lines(p,rust,'75495113',1.1)
++    _batch_lines(p,rust,'7549512e',1.1)
++    # Unequal wider rust streaks beneath selected upper joints. Their
++    # placement/vertical direction are observed; the hidden wall is not used.
++    for x,y,length,width in [(275,-8,63,2.2),(290,5,45,1.5),(305,17,51,2.0),
++         (314,24,34,1.0),(379,74,22,1.8),(457,82,58,1.7),(472,94,62,2.7),
++         (485,94,48,1.6),(493,104,34,1.3),(561,88,52,1.7),(575,81,58,2.3),
++         (588,83,37,1.5),(650,63,53,2.3),(661,65,70,1.1),(670,60,44,2.0),
++         (745,124,53,1.8),(765,132,50,1.3),(680,207,56,1.8),(694,214,37,1.5)]:
++        g=p.grad((x,y,x,y+length),[(0,'6b424d00'),(.18,'70474f42'),
++                  (.65,'6e444d35'),(1,'6b424d00')])
++        p.path([x,y,(x-.6,y+length*.35,x+.7,y+length*.67,x-.2,y+length)],None,g,width)
+     seam_chips=[]
+     for xbase in [228,355,454,509,598,720,867]:
+         for _ in range(31):
+             y=r.uniform(-40,290);x=xbase+r.uniform(-1.8,1.8)
+             seam_chips.append([(x,y),(x+r.uniform(-1.3,1.3),y+r.uniform(.6,3.1))])
+     _batch_lines(p,seam_chips,'b2afc130',.7)
++    _seam_paint_loss(p,[((228,-15),(228,288)),((355,-15),(355,290)),
++       ((454,-15),(454,291)),((509,-10),(509,291)),((598,-10),(598,290)),
++       ((720,-10),(720,294)),((867,-10),(867,297)),
++       ((226,-24.87),(509,76)),((226,142.36),(509,190)),
++       ((544,75),(867,-28.31)),((544,189),(867,142.29))])
+ 
+     # Rivet heads catch small highlights along metal joints.
+     rivets=[]
+@@ -429,6 +518,7 @@
+     _poly(p,floor_poly,floor_fill,None)
+     _floor_lighting(p,floor_fill)
+     _material_wear(p,floor_fill,.10,.63)
++    _painted_surface(p,floor_fill,.11,(.028,.16))
+ 
+     # Authored source floor divisions. Most apparent curves are broad, faint
+     # perspective circles; a bright fan of radial grid lines is absent.

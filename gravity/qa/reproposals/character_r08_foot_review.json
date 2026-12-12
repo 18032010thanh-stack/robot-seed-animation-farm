@@ -1,0 +1,127 @@
+{
+  "status": "PROPOSED_NOT_RENDERED_PENDING_NATIVE_F8098_THEN_ENDPOINTS",
+  "scope": "Only far-foot block replaced. All bytes before it and from near-foot path onward are identical; camera, coupled table, head call, remaining limbs/clothing and near foot unchanged.",
+  "baseline": {
+    "active_character_sha256": "5d9cba950456e6ef43ba682e2fb66f1ba54f89f7a8ac01719e752c4a8b69c99a",
+    "actual_contact_renderer_sha256": "09e325f357f547501054be99e0b379f5ced5eab7493077a2f46745b8bec50be8",
+    "frames": [
+      8058,
+      8098,
+      8117
+    ],
+    "native_directory": "outputs/local-r08-contact"
+  },
+  "candidate": {
+    "path": "qa/reproposals/character_r08_foot.py",
+    "sha256": "e212eac20279eb667dbde9c381dbee323c596f02b390ca4842c58e378d0a7f95"
+  },
+  "private_evidence": [
+    "private_reference/body_qa/foot_r08/SOURCE_NATIVE_R08_FAR_FOOT_GRID.png",
+    "private_reference/body_qa/foot_r08/SOURCE_NATIVE_F8098_FOOT_DETAIL.png"
+  ],
+  "measurements": {
+    "coordinate_system": "960x540 world/design; 8098 screen=world. Other frames examined with world grid projected through existing camera; no image/time shift.",
+    "uncertainty_design_px": 1.0,
+    "source8098_left_dark_band_x_ranges": {
+      "336": [
+        482.5,
+        486.0
+      ],
+      "338": [
+        481.0,
+        484.5
+      ],
+      "340": [
+        478.5,
+        483.0
+      ],
+      "342": [
+        475.5,
+        480.5
+      ],
+      "344": [
+        473.5,
+        477.5
+      ],
+      "346": [
+        472.5,
+        475.5
+      ],
+      "348": [
+        471.5,
+        474.5
+      ],
+      "349": [
+        471.0,
+        474.0
+      ]
+    },
+    "dark_band_method": "Original source row pixels at 2x design resolution with max(R,G,B)<45, restricted to visible left foot band; appearance bounds with compression/antialiasing, not anatomical boundaries.",
+    "source_left_warm_strip": "Short pale interior run approximately (484,341) -> (480.5,344) -> (477,346.5), fading before y348. No continuous golden rim from cuff y334.",
+    "source_right_warm_return": "Separate warm/cream return around x494..497,y345..349, brightest near (496,348), beside dark cuff.",
+    "source8098_original_pixel_RGB": {
+      "488,341": [
+        88,
+        86,
+        104
+      ],
+      "490,345": [
+        96,
+        94,
+        110
+      ],
+      "492,346": [
+        104,
+        102,
+        120
+      ],
+      "477,346": [
+        198,
+        187,
+        185
+      ],
+      "496,348": [
+        212,
+        202,
+        191
+      ]
+    },
+    "observed_defect": "Contact bank improves sole concealment, but native pale rim occupies source-black pixels at (483,337),(480,340),(478,342),(476,344),(474,348). Right warm return is absent; gray arch ends too early."
+  },
+  "implementation": [
+    "Separate dark far-foot silhouette and gray interior reproduce the wide visible dark band without expanding a uniform stroke downward.",
+    "Retain planted toe anchor (472,350), constant world-space foot motion and existing 2.3 outer stroke. No whole-foot translation or contact animation.",
+    "Gray interior follows observed inner boundary; right arch extends beneath cuff to support short warm return.",
+    "Replace full-length golden rim with two localized pale graded rims, each with faint native soft edge. No raster input or AI imagery.",
+    "Existing contact_native bank continues sole occlusion and is unchanged."
+  ],
+  "geometry_checks": {
+    "syntax_compile": "passed",
+    "outer_self_crossings": 0,
+    "inner_self_crossings": 0,
+    "maximum_inner_boundary_distance_outside_outer_centerline": 0.140603,
+    "outer_stroke_halfwidth": 1.15,
+    "sampling": "64 steps per cubic; numeric check only, not a rendered-image test",
+    "nonfoot_prefix_and_suffix_byte_identical": true,
+    "active_character_unchanged": true,
+    "render_performed": false
+  },
+  "actual_coupled_riskframe_review": {
+    "frames": [
+      8099,
+      8108
+    ],
+    "images": [
+      "outputs/compare-r08-coupled/GRAVITY_R07_R08_F008099.png",
+      "outputs/compare-r08-coupled/GRAVITY_R07_R08_F008108.png"
+    ],
+    "observed": "R08 visibly has the coupled impact absent from R07. At both actual riskframes no new critical neck/shoulder gap, detached arm, body intersection or extra limb/form was visible.",
+    "remaining": "Far sleeve is more tapered/smooth than source. Hand, cloth shading and static foot appearance still differ; these were not cleared.",
+    "limit": "Two source-matched actual riskframes only, not full-motion or final-scene approval."
+  },
+  "limits": [
+    "No anatomy asserted behind cuff or bank; only visible projected boundaries/shading/highlights measured.",
+    "Adjacent trouser cuff silhouette stays unchanged by scope. Residual cuff misregistration requires separate actual-image assessment.",
+    "Native gradient blending/antialiasing require actual8098 then8058/8117 renders. No visual PASS."
+  ]
+}
