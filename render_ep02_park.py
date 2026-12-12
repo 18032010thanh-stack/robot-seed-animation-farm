@@ -106,6 +106,11 @@ def railing(c,winter):
 class ParkPreviewRenderer(EpisodeRenderer):
     def _input_hash(self):
         return hashlib.sha256((super()._input_hash()+hashlib.sha256(Path(__file__).read_bytes()).hexdigest()).encode()).hexdigest()
+    def headers(self,c,frame):
+        super().headers(c,frame)
+        # Channel wordmark. Small, fixed, and separate from the DAY title.
+        self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,
+                  color=(184,187,192),glow=0)
     def background(self,winter):
         # Let the exact original background method own all other layers.
         # Restrict substitution hooks to its execution; actor props unaffected.
@@ -128,7 +133,10 @@ class ParkPreviewRenderer(EpisodeRenderer):
         if getattr(self,"_park_background_active",False):
             if name=="lamp":
                 if tint==(57,48,36):
+                    c.save()
+                    c.clipRect(skia.Rect.MakeLTRB(0,1000,1080,1583))
                     lamp(c,rect_[0]+44,self._park_winter)
+                    c.restore()
                 # The new lantern includes its own bright window; skip only the
                 # original clipped lamp highlight. Original radial glow stays.
                 return

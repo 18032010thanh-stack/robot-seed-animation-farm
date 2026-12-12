@@ -1,17 +1,19 @@
-name: EP02 exact 2D background detail previews
+name: WILLFORGE EP02 final native 2D render
 on:
   push:
     branches: [stickman-ep02-native-park-preview]
     paths:
       - 'render_ep02_park.py'
       - 'tools/verify_park_preview.py'
+      - 'tools/render_chunk.py'
       - '.github/workflows/park-detail-preview.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
-  preview:
+  check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -27,6 +29,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           python tools/fetch_fonts.py
+      - name: Check original motion and counters
+        run: |
+          mkdir -p out/park_preview
+          python -m src.motion > out/park_preview/ep01-regression.json
+          python -m src.ep02 > out/park_preview/ep02-regression.json
       - name: Render Day 30 paired stills first
         run: |
           python render_ep02.py --frames 1131 --output out/park_preview/original
@@ -57,3 +64,132 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+
+  full:
+    needs: check
+    name: EP02 Frames ${{ matrix.start }}-${{ matrix.end }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - start: 0
+            end: 750
+          - start: 750
+            end: 1500
+          - start: 1500
+            end: 2250
+          - start: 2250
+            end: 2999
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - name: Render chunk 0
+        run: python tools/render_chunk.py --renderer render_ep02_park.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 0 --chunk-size 150 --output out/chunk-0
+      - name: Publish willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+        if: always() && hashFiles('out/chunk-0/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+          path: out/chunk-0/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 1
+        run: python tools/render_chunk.py --renderer render_ep02_park.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 1 --chunk-size 150 --output out/chunk-1
+      - name: Publish willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+        if: always() && hashFiles('out/chunk-1/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+          path: out/chunk-1/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 2
+        run: python tools/render_chunk.py --renderer render_ep02_park.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 2 --chunk-size 150 --output out/chunk-2
+      - name: Publish willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
+        if: always() && hashFiles('out/chunk-2/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
+          path: out/chunk-2/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 3
+        run: python tools/render_chunk.py --renderer render_ep02_park.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 3 --chunk-size 150 --output out/chunk-3
+      - name: Publish willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c3
+        if: always() && hashFiles('out/chunk-3/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c3
+          path: out/chunk-3/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render chunk 4
+        run: python tools/render_chunk.py --renderer render_ep02_park.py --start ${{ matrix.start }} --end ${{ matrix.end }} --chunk 4 --chunk-size 150 --output out/chunk-4
+      - name: Publish willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c4
+        if: always() && hashFiles('out/chunk-4/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c4
+          path: out/chunk-4/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    needs: [check, full]
+    if: needs.full.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install locked renderer
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python tools/fetch_fonts.py
+          python -m pip check
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: willforge-full-${{ github.run_id }}-a*-*
+          path: received
+          merge-multiple: false
+      - name: Verify and assemble silent visual
+        run: |
+          python tools/collect_chunks.py --input received --output selected
+          python tools/assemble.py --frames selected --start 0 --end 2999 --require-manifests --output out/final/WILLFORGE_EP02_VISUAL.mp4
+      - name: Publish willforge-final-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-final-${{ github.run_id }}
+          path: out/final/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+

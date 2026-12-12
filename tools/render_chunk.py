@@ -31,10 +31,11 @@ def main() -> None:
     parser.add_argument("--chunk-size", type=int, default=150)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--renderer", default="render_ep02.py", choices=["render_ep02.py","render_ep02_park.py"])
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     first, last = chunk_range(args.start, args.end, args.chunk, args.chunk_size)
-    command = [sys.executable, "render_ep02.py", "--start", str(first), "--end", str(last),
+    command = [sys.executable, args.renderer, "--start", str(first), "--end", str(last),
                "--output", str(args.output), "--scale", str(args.scale)]
     if args.dry_run:
         print(json.dumps({"start": first, "end_exclusive": last, "count": last-first, "command": command}))
