@@ -110,7 +110,9 @@ def building_layer(tag,y,n,rng,wall,roof,window_mats,h_range,w_range,lit_prob,ac
 def scene_for(key):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rng=random.Random({"A":125,"B":126,"C":127}[key]);s=bpy.context.scene
-    s.render.engine='CYCLES';s.cycles.samples=16;s.cycles.use_denoising=True
+    s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=False;s.cycles.use_preview_denoising=False
+    s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.04
+    s.cycles.sample_clamp_indirect=2.0
     s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2;s.cycles.glossy_bounces=2
     s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100
     s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB'
@@ -205,7 +207,7 @@ def scene_for(key):
     print("DEMO_RENDER_DONE",key,flush=True)
     return {"variant":key,"blender":bpy.app.version_string,"engine":s.render.engine,"objects":len(s.objects),"lights":sum(o.type=="LIGHT" for o in s.objects),"camera":"ORTHO","resolution":[W,H],"frame":1131,"source_overlay":True,"image_sha256":hashlib.sha256((OUT/f"{key}_preview.png").read_bytes()).hexdigest()}
 results=[]
-for k in ("A","B","C"):
+for k in os.environ.get("PREVIEW_VARIANT","ABC"):
     results.append(scene_for(k))
-(OUT/"blender_render_receipt.json").write_text(json.dumps(results,indent=2))
+(OUT/("blender_render_receipt_"+os.environ.get("PREVIEW_VARIANT","ABC")+".json")).write_text(json.dumps(results,indent=2))
 print(json.dumps(results),flush=True)

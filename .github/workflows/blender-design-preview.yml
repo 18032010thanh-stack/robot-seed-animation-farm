@@ -27,18 +27,62 @@ jobs:
           python tools/fetch_fonts.py
       - name: Prepare exact original EP02 foreground
         run: python tools/blender_demo_foreground.py
-      - name: Render three editable Blender scenes
+      - name: Render Blender variant A
+        env:
+          PREVIEW_VARIANT: A
         run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
-      - name: Publish native Blender files and rendered images
+      - name: Publish variant A
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: stickman-blender-design-preview
+          name: stickman-blender-design-A
           path: |
-            out/blender_demo/*.png
-            out/blender_demo/*.blend
-            out/blender_demo/*.json
-            tools/blender_design_demo.py
-            tools/blender_demo_foreground.py
+            out/blender_demo/A_preview.png
+            out/blender_demo/A_scene.blend
+            out/blender_demo/blender_render_receipt_A.json
+            out/blender_demo/foreground_info.json
           if-no-files-found: error
           compression-level: 0
+          retention-days: 7
+      - name: Render Blender variant B
+        env:
+          PREVIEW_VARIANT: B
+        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
+      - name: Publish variant B
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-blender-design-B
+          path: |
+            out/blender_demo/B_preview.png
+            out/blender_demo/B_scene.blend
+            out/blender_demo/blender_render_receipt_B.json
+            out/blender_demo/foreground_info.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render Blender variant C
+        env:
+          PREVIEW_VARIANT: C
+        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
+      - name: Publish variant C
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-blender-design-C
+          path: |
+            out/blender_demo/C_preview.png
+            out/blender_demo/C_scene.blend
+            out/blender_demo/blender_render_receipt_C.json
+            out/blender_demo/foreground_info.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Publish reusable demo scripts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-blender-design-source
+          path: |
+            tools/blender_design_demo.py
+            tools/blender_demo_foreground.py
+            out/blender_demo/foreground_info.json
+          if-no-files-found: error
           retention-days: 7
