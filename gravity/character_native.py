@@ -100,7 +100,16 @@ def draw_character(p,frame,controls):
         t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
         sx=(left[0]-463)*(1-mix)+dx*.75*mix
         sy=(left[1]-255.5)*(1-mix)+dy*.75*mix
-        return x+sx*t,y+sy*t+hipdy*(1-t)
+        body=(x+sx*t,y+sy*t+hipdy*(1-t))
+        if warp_group=='junction':
+            # The visible front surface and the far shoulder share a real
+            # contour point. Couple their right edge to the same pose warp;
+            # a height-damped torso warp separated them during the crouch.
+            j=max(0,min(1,(x-510)/25))
+            arm=(right[0]+(x-538)*(right[2]-right[0])/52,
+                 right[1]+(y-273)*(right[3]-right[1])/40)
+            return body[0]*(1-j)+arm[0]*j,body[1]*(1-j)+arm[1]*j
+        return body
     def initial_upper(x,y):
         # R03's exact 8058 mapping, including camera offset, is the reference
         # for the correction. Targets below are observed SCREEN coordinates.
@@ -110,7 +119,13 @@ def draw_character(p,frame,controls):
         if warp_group=='right':
             return 531+(x-538)*65/52,248+(y-273)*46/40
         t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
-        return x+(-4*(1-mix)-9.75*mix)*t,y+(-24.5*(1-mix)-24.75*mix)*t-8*(1-t)
+        body=(x+(-4*(1-mix)-9.75*mix)*t,
+              y+(-24.5*(1-mix)-24.75*mix)*t-8*(1-t))
+        if warp_group=='junction':
+            j=max(0,min(1,(x-510)/25))
+            arm=(531+(x-538)*65/52,248+(y-273)*46/40)
+            return body[0]*(1-j)+arm[0]*j,body[1]*(1-j)+arm[1]*j
+        return body
     def grad(xy,cols,early=None):
         a=(*upper(*xy[:2]),*upper(*xy[2:]))
         if early is not None and early_weight>0:
@@ -182,12 +197,39 @@ def draw_character(p,frame,controls):
     line([474,308,(481,308,490,304,497,301)],'313548',1.2,True,
          early=[474,287,(480,285,484,284,488,283)])
 
-    # Neck and collar opening: most of the right part is hidden by the head.
-    path([497,252,(493,262,489,269,485,279),(489,289,503,296,518,289),
-          (526,285,532,280,533,274),(518,270,512,261,510,251),'Z'],
-         grad((504,257,508,290),['7c7b8b','40425b','363952']),INK,2.1,True)
-    path([495,267,(493,276,496,282,506,285),(514,286,520,282,524,280),
-          (519,290,501,296,489,284)],'3d435b',None,warp=True)
+    # Observed U-shaped front below the head. Its exact anatomical label is
+    # uncertain; the source outline, contact and occlusion are the evidence.
+    # R06's small isolated neck oval ended too high. The source front reaches
+    # y278 at 8058 and about y306 at 8098, then joins a shaded shoulder fold.
+    warp_group='junction'
+    path([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287),
+          (540,282,544,277,547,273),(543,277,538,278,535,276),
+          (536,270,539,265,542,259),(523,257,500,251,488,251),
+          (484,254,480,258,478,261),'Z'],
+         grad((492,270,527,302),['44475e','55596f','777384'],early=(489,242,519,274)),None,warp=True,
+         early=[475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267),
+          (531,263,534,255,535,250),(532,253,524,253,521,251),
+          (518,249,521,239,524,234),(511,235,491,227,484,224),
+          (481,228,478,231,475,233),'Z'])
+    # Only the visible U contour is inked. The upper-right surface reaches
+    # the shared shoulder point without an invented closing capsule edge.
+    line([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287)],INK,2.1,True,
+         early=[475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267)])
+    # These are the two short source surface creases, not an invented muscle
+    # test. The right crease passes under the descending head in the late pose.
+    line([500,277,(500,281,500,285,501,287)],'3e4259',1.3,True,
+         early=[491,258,(496,259,502,262,504,264)])
+    line([520,270,(523,269,527,268,531,267)],'444458',1.2,True,
+         early=[512,264,(517,261,521,258,525,257)])
+    # The warm rim turns from below the head into the shoulder. Its source
+    # path is an inward turn, not a straight segment closing a neck capsule.
+    line([542,268,(540,272,540,275,544,275),(545,275,546,274,547,273)],
+         'e5c895',2.1,True,
+         early=[523,236,(520,241,518,247,520,250),(523,252,530,253,534,252)])
 
     # Loose U-shaped cloth below the loaded sleeve, observed in both exact
     # source poses. Draw before the arm/cuff so its upper part is occluded.
@@ -200,26 +242,45 @@ def draw_character(p,frame,controls):
           (458,266,454,263,454,257),(458,254,461,246,462,240),
           (465,241,466,240,468,239),'Z'])
 
-    # Far arm is folded back toward the chest. It is one clean silhouette
-    # with anatomical elbow and forearm shadow. The source has an exposed
-    # organic shoulder/forearm fold here, not a rectangular sleeve panel.
-    # Its early shoulder bulge and rounded elbow are authored together with
-    # the seam: a bbox-only warp put that source seam outside the R05 skin.
+    # Source-visible far shoulder/arm overlap, authored as connected surfaces.
+    # R06 left a narrow background gap and a fully closed oval outline.
+    # The shared source surface and compact dark overlap repair that junction.
+    # Preserve that observed dark overlap, without asserting a hidden joint.
     warp_group='right'
-    path([541,276,(545,271,551,275,557,278),(565,283,575,293,584,300),
-          (590,305,591,311,585,313),(578,316,564,311,555,307),
-          (547,304,542,300,540,295),(536,289,538,281,541,276),'Z'],
-         grad((552,279,562,311),['c4b2aa','9c8e99','6e657b'],early=(549,248,564,289)),INK,2.4,True,
-         early=[535,250,(539,245,547,243,556,247),(567,252,580,262,590,269),
-          (597,275,599,283,592,287),(583,291,568,289,558,286),
-          (546,283,536,277,533,269),(530,261,532,253,535,250),'Z'])
-    path([541,288,(550,296,564,304,577,307),(582,309,586,309,588,307),
-          (588,313,580,314,572,311),(558,308,548,302,541,297)],'7c7083',None,warp=True,
-         early=[537,267,(548,274,561,279,579,281),(586,282,592,281,595,279),
-          (596,287,584,289,573,287),(557,285,543,279,536,272)])
-    line([544,275,(550,273,559,280,565,285),(581,299)],'f0d0a0',2.6,True,
+    path([543,270,(543,274,540,277,540,280),(540,284,542,287,546,288),
+          (548,289,546,284,546,281),(545,277,547,274,548,272),
+          (547,271,545,270,543,270),'Z'],'111020',None,warp=True,
+         early=[535,254,(533,257,533,260,531,263),(529,266,530,268,536,269),
+          (541,270,541,267,539,264),(537,261,536,257,535,254),
+          (535,254,535,254,535,254),'Z'])
+    path([541,277,(542,277,543,278,544,278),(542,278,542,280,542,281),
+          (541,280,540,279,541,277),'Z'],'48465a',None,warp=True,
+         early=[533,260,(534,260,535,261,536,263),(534,264,532,264,531,263),
+          (531,262,532,261,533,260),'Z'])
+    line([541,269,(543,269,546,269,548,269)],'d8bd94',2.0,True,
+         early=[529,265,(528,269,533,270,538,269)])
+
+    # The inner edge changes direction at the fold. Fill the native closed
+    # mesh, but stroke only the source-visible outer/lower edge; a complete
+    # capsule stroke invents a border through the neck/shoulder contact.
+    far_outline=[547,273,(553,272,557,276,562,279),(571,285,580,294,586,301),
+          (590,305,590,310,585,313),(576,314,563,308,554,303),
+          (548,300,546,294,545,290)]
+    far_early=[535,250,(539,245,547,243,556,247),(567,252,580,262,590,269),
+          (597,275,599,283,592,287),(583,291,568,289,555,285),
+          (547,283,541,279,540,273)]
+    path(far_outline+[(548,290,547,285,546,281),(545,278,546,275,547,273),'Z'],
+         grad((546,282,582,297),['817f91','b6acb6','c0b0b9'],early=(539,264,580,266)),None,warp=True,
+         early=far_early+[(541,270,540,269,538,267),(540,262,536,256,535,250),'Z'])
+    path([546,282,(553,282,565,286,577,293),(583,297,588,302,587,307),
+          (588,312,579,311,569,307),(557,303,550,297,546,290)],
+         grad((546,286,585,305),['817d90','9c93a4','b4a9b5'],early=(539,270,590,282)),None,warp=True,
+         early=[539,267,(548,268,562,263,577,265),(586,271,593,277,592,281),
+          (589,288,577,289,565,286),(551,284,544,280,541,274)])
+    line(far_outline,INK,2.4,True,early=far_early)
+    line([551,273,(556,274,562,279,568,284),(581,298)],'f0d0a0',2.6,True,
          early=[538,248,(546,244,556,247,563,252),(584,268)])
-    line([541,285,(550,283,559,285,567,289)],'302b3d',1.7,True,
+    line([547,278,(553,280,561,282,569,285)],'302b3d',1.7,True,
          early=[539,266,(552,264,566,263,576,265)])
     line([551,291,(557,297,568,302,580,303)],'746f83',1.4,True,
          early=[553,278,(561,282,575,282,582,278)])

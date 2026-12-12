@@ -1,0 +1,140 @@
+{
+  "schema": "body-pose-repair/1",
+  "status": "R07_IMPLEMENTED_AWAITING_ACTUAL_NATIVE_QA",
+  "scope_frames_inclusive": [
+    8058,
+    8117
+  ],
+  "r06_snapshot": "outputs/source-snapshots/r06/character_native.py",
+  "r06_character_sha256": "8a131a83a19393b4966d1d0e3ff6bfd5076815375845144efd741e4147f98445",
+  "r07_character_sha256_at_handoff": "3ddaa1b0e7f3f2f8346cf627723f30b7bc7c9722ff9be8d21333855cf1a9185f",
+  "r06_actual_images_reviewed": [
+    "outputs/compare-r06/BODY_F8058_CROP.png",
+    "outputs/compare-r06/BODY_F8098_CROP.png",
+    "outputs/compare-r03/REFERENCE_F008058.png",
+    "outputs/compare-r03/REFERENCE_F008098.png"
+  ],
+  "private_analysis_crop": "private_reference/body_qa/R06_SOURCE_NATIVE_JUNCTIONS.png",
+  "observed": [
+    "R06 fixes the floating seam but leaves a visible oval arm and incorrect smaller front/neck U contour.",
+    "There is a narrow exposed-background gap, not only an optical separation. The first visual reading mistook the wall color for shading; captured R06 filled contours prove the listed points lie outside the body.",
+    "At8058 the source front U reaches about(500,278); the R06 bottom is about(503,270). At8098 the source front reaches about(505,306), partly occluded by the chalk bone.",
+    "At8058 the source upper-right rim turns through(520,250) toward(534,252). A compact dark overlap lies approximately x530–540/y256–270. Source(529,259) 5x5 median RGB133/122/134, nativeR06 RGB57/52/76.",
+    "The source far-arm left boundary changes direction at its fold; it is not a fully outlined ellipse. The late contact is partly hidden by the head and chalk."
+  ],
+  "anatomical_inference_not_certified": "The dark patch may be an arm/forearm or garment overlap; the hidden shoulder joint and exact anatomical naming cannot be established from these frames. The repair follows visible contours, shading and draw order.",
+  "coordinate_uncertainty_design_px": 2,
+  "changes": [
+    "Re-authored the large visible U front for8058/8098, including observed creases and the inward warm rim; removed the invented closed upper-right capsule stroke.",
+    "Coupled the front right edge to the far-arm pose transform and one shared anchor, so their contact remains exact through all five measured poses.",
+    "Rebuilt the compact source dark overlap and far-arm inner turn together. The far-arm native fill remains closed geometry; only its observed outer/lower contour is stroked.",
+    "Adjusted gradients inside this junction/arm region to follow the observed dark inner surface and lighter outer surface."
+  ],
+  "unchanged": [
+    "Head call and head implementation",
+    "Camera, room and FX",
+    "Broad shirt and hem",
+    "Both trousers, ankles and contacts",
+    "Near arm, fist, sleeve and U cloth fold"
+  ],
+  "numeric_checks": [
+    {
+      "frame": 8058,
+      "finite_path_count": 39,
+      "front_shoulder_anchor_world": [
+        535.0,
+        253.0
+      ],
+      "anchor_separation_px": 0.0,
+      "far_shadow_max_outside_design_world_px": 0,
+      "fold_seam_max_outside_design_world_px": 0,
+      "unchanged_body_paths_verified": true
+    },
+    {
+      "frame": 8074,
+      "finite_path_count": 39,
+      "front_shoulder_anchor_world": [
+        539.2076923076922,
+        260.0
+      ],
+      "anchor_separation_px": 0.0,
+      "far_shadow_max_outside_design_world_px": 0,
+      "fold_seam_max_outside_design_world_px": 0,
+      "unchanged_body_paths_verified": true
+    },
+    {
+      "frame": 8087,
+      "finite_path_count": 39,
+      "front_shoulder_anchor_world": [
+        543.5603846153847,
+        269.4
+      ],
+      "anchor_separation_px": 0.0,
+      "far_shadow_max_outside_design_world_px": 0.086,
+      "fold_seam_max_outside_design_world_px": 0,
+      "unchanged_body_paths_verified": true
+    },
+    {
+      "frame": 8098,
+      "finite_path_count": 39,
+      "front_shoulder_anchor_world": [
+        547.0,
+        273.0
+      ],
+      "anchor_separation_px": 0.0,
+      "far_shadow_max_outside_design_world_px": 0.237,
+      "fold_seam_max_outside_design_world_px": 0,
+      "unchanged_body_paths_verified": true
+    },
+    {
+      "frame": 8117,
+      "finite_path_count": 39,
+      "front_shoulder_anchor_world": [
+        545.4538862179487,
+        273.821875
+      ],
+      "anchor_separation_px": 0.0,
+      "far_shadow_max_outside_design_world_px": 0.2408,
+      "fold_seam_max_outside_design_world_px": 0,
+      "unchanged_body_paths_verified": true
+    }
+  ],
+  "r06_gap_probe_and_r07_coverage": [
+    {
+      "screen_xy": [
+        526,
+        253
+      ],
+      "r06_body_fill_present": false,
+      "r07_body_fill_present": true
+    },
+    {
+      "screen_xy": [
+        528,
+        256
+      ],
+      "r06_body_fill_present": false,
+      "r07_body_fill_present": true
+    },
+    {
+      "screen_xy": [
+        529,
+        259
+      ],
+      "r06_body_fill_present": false,
+      "r07_body_fill_present": true
+    },
+    {
+      "screen_xy": [
+        526,
+        265
+      ],
+      "r06_body_fill_present": false,
+      "r07_body_fill_present": true
+    }
+  ],
+  "numeric_limits": "No geometry-only check is visual approval. The largest shadow excursion is0.241 design px, below the existing1.2px outer-outline halfwidth; actual rendering must still confirm the boundary.",
+  "rendered_by_this_agent": false,
+  "visual_status": "R06_NEEDS_REPAIR; R07_NOT_YET_RENDERED_OR_REVIEWED",
+  "next_gate": "Root renders the same actual8058/8098/8117 frames; inspect enlarged source/native junction, front U, organic folded arm and shading. No scene PASS or rig multiplication until same-frame and subsequent motion QA."
+}

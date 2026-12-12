@@ -1,0 +1,563 @@
+{
+  "schema": "native-cache-camera-audit-v1",
+  "status": "REJECTED_FOR_MOVING_CAMERA_RANGE",
+  "scope": "Saved R06 native foreground only; actual8058/8117 plus existing8098 integrated output, no reference-fidelity claim.",
+  "source_family": "8e3c740c8a609879",
+  "cache": {
+    "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+    "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+    "cache_path": "/workspace/scratch/44fca4c34926/gravity-reconstruction/gravity/outputs/native-room-cache/0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d/room_linear.exr",
+    "cache_render_seconds": 54.134605750001356,
+    "provenance": {
+      "files": {
+        "room_native.py": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00",
+        "native_room_cache.py": "ef82c66f71f7beb53305945c675063be437008f802a17861ae704626ccefab95",
+        "build_scene.py": "829e68729bf53f6183130b839b45d4e0e837b4e41929104021ba5e7671b19818",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97"
+      },
+      "configuration": {
+        "device": "CPU",
+        "engine": "CYCLES",
+        "fps": 30,
+        "height": 1080,
+        "labels": "authored native chalk contours; no external fonts",
+        "look": "None",
+        "method": "native meshes, curves, UV gradient materials, no image textures",
+        "output": "RGBA PNG 8-bit",
+        "samples": 16,
+        "seed": 871,
+        "status": "UNVERIFIED_CANARY",
+        "transparent_max_bounces": 128,
+        "view_transform": "Standard",
+        "width": 1920
+      },
+      "blender": {
+        "version": "4.3.2",
+        "build_hash": "Unknown",
+        "build_branch": "Unknown",
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "callback_source_sha256": "8e4182d8d953b64f320831dcfb5c14b333d20b9727508cf6628b783b9e5790d3",
+      "source_frame": 8098,
+      "scope": [
+        8058,
+        8117
+      ],
+      "camera": [
+        480,
+        270,
+        1920,
+        0,
+        0
+      ],
+      "format": "scene-linear RGBA32 OpenEXR ZIP"
+    }
+  },
+  "cache_rendered_for_this_audit": false,
+  "foreground_renders": 2,
+  "pixel_shift_or_alignment": 0,
+  "render_receipts": [
+    {
+      "frame": 8058,
+      "source_code_family": "R06 8e3c740c8a609879",
+      "source_blend": "outputs/native-8e3c740c8a609879/F008058.blend",
+      "source_blend_sha256": "09a5274a6bb00bb40120327c22662913f496132b911b2316084ca5d52e683227",
+      "source_blend_unchanged": true,
+      "baseline": "outputs/local-native-r06/frame_008058.png",
+      "baseline_sha256": "5d2aef73f7283ac2ab39dc5c51abaa7b0fa72af9503d14e3e62db69ad6d5c0d8",
+      "candidate": "outputs/native-camera-audit/frame_008058_cached.png",
+      "candidate_sha256": "eaf5a7bee2329f7f79d39e9ce8abc757eca323d4648967eafb94823227205124",
+      "camera": [
+        480,
+        273,
+        960,
+        0,
+        0
+      ],
+      "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "cache_rendered": false,
+      "configured_seconds": 0.7316964370002097,
+      "render_seconds": 2.8137857549991168,
+      "samples": 16,
+      "threads": 3,
+      "engine": "CYCLES",
+      "hidden_room_meshes": 607,
+      "native_foreground_meshes": 68,
+      "file_backed_images": [
+        "/workspace/scratch/44fca4c34926/gravity-reconstruction/gravity/outputs/native-room-cache/0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d/room_linear.exr"
+      ],
+      "external_reference_images": 0,
+      "status": "RENDERED_UNREVIEWED_CAMERA_EQUIVALENCE"
+    },
+    {
+      "frame": 8117,
+      "source_code_family": "R06 8e3c740c8a609879",
+      "source_blend": "outputs/native-8e3c740c8a609879/F008117.blend",
+      "source_blend_sha256": "b670e79aeed0636d7b0152188283ae005c5b09d96006479e44c48a4102519266",
+      "source_blend_unchanged": true,
+      "baseline": "outputs/local-native-r06/frame_008117.png",
+      "baseline_sha256": "d55ac33dd81cb61df9814258430b8b34d56574f7188ab51d7b9a4615a1bf2f8a",
+      "candidate": "outputs/native-camera-audit/frame_008117_cached.png",
+      "candidate_sha256": "212e2fe885434ff224b4f781868d0858dbbc77760c0fc6c856aa886967801ab9",
+      "camera": [
+        476.5,
+        265,
+        941,
+        0,
+        0
+      ],
+      "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "cache_rendered": false,
+      "configured_seconds": 0.5688855980006338,
+      "render_seconds": 2.9428799300003448,
+      "samples": 16,
+      "threads": 3,
+      "engine": "CYCLES",
+      "hidden_room_meshes": 607,
+      "native_foreground_meshes": 112,
+      "file_backed_images": [
+        "/workspace/scratch/44fca4c34926/gravity-reconstruction/gravity/outputs/native-room-cache/0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d/room_linear.exr"
+      ],
+      "external_reference_images": 0,
+      "status": "RENDERED_UNREVIEWED_CAMERA_EQUIVALENCE"
+    }
+  ],
+  "comparisons": [
+    {
+      "frame": 8058,
+      "baseline": "outputs/local-native-r06/frame_008058.png",
+      "baseline_sha256": "5d2aef73f7283ac2ab39dc5c51abaa7b0fa72af9503d14e3e62db69ad6d5c0d8",
+      "candidate": "outputs/native-camera-audit/frame_008058_cached.png",
+      "candidate_sha256": "eaf5a7bee2329f7f79d39e9ce8abc757eca323d4648967eafb94823227205124",
+      "pixel_shift": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "full_frame": {
+        "mae_rgb_0_255": 0.9432638888888889,
+        "rmse_rgb_0_255": 3.860486768400038,
+        "max_channel_difference": 80.0,
+        "fraction_pixels_any_channel_gt2": 0.10288773148148148,
+        "fraction_pixels_any_channel_gt10": 0.02245997299382716,
+        "alpha_max_difference": 255.0
+      },
+      "regions": {
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 1.1859347442680777,
+          "rmse_rgb_0_255": 4.308270009666348,
+          "max_channel_difference": 76.0,
+          "fraction_pixels_any_channel_gt2": 0.12394312169312169,
+          "fraction_pixels_any_channel_gt10": 0.03431084656084656,
+          "alpha_max_difference": 255.0
+        },
+        "window": {
+          "xyxy": [
+            680,
+            200,
+            930,
+            450
+          ],
+          "mae_rgb_0_255": 2.2724693333333335,
+          "rmse_rgb_0_255": 5.13609345709363,
+          "max_channel_difference": 71.0,
+          "fraction_pixels_any_channel_gt2": 0.263216,
+          "fraction_pixels_any_channel_gt10": 0.078592,
+          "alpha_max_difference": 0.0
+        },
+        "head": {
+          "xyxy": [
+            960,
+            235,
+            1210,
+            555
+          ],
+          "mae_rgb_0_255": 0.3513541666666667,
+          "rmse_rgb_0_255": 1.4311839504410324,
+          "max_channel_difference": 35.0,
+          "fraction_pixels_any_channel_gt2": 0.0569625,
+          "fraction_pixels_any_channel_gt10": 0.0054,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 1.0339434343434344,
+          "rmse_rgb_0_255": 2.419126647650705,
+          "max_channel_difference": 34.0,
+          "fraction_pixels_any_channel_gt2": 0.1341939393939394,
+          "fraction_pixels_any_channel_gt10": 0.013296969696969698,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_evidence": [
+        "outputs/native-camera-audit/CAMERA_AB_F008058.png",
+        "outputs/native-camera-audit/CAMERA_EDGE_AB_F008058.png"
+      ],
+      "status": "REJECTED_BLUR_AND_TRANSPARENT_BORDER"
+    },
+    {
+      "frame": 8098,
+      "baseline": "outputs/local-native-r06/frame_008098.png",
+      "baseline_sha256": "0aa2a1d289704fcd0499253eb4d9790445774b3518f0c0d6c61507679f9bd235",
+      "candidate": "outputs/cache-integration-r06/frame_008098.png",
+      "candidate_sha256": "9bcf32bb34b90c1f91fbfa58277763f68259e964afb331a011c167fea5247176",
+      "pixel_shift": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "full_frame": {
+        "mae_rgb_0_255": 0.16002137988683127,
+        "rmse_rgb_0_255": 0.7566354916553348,
+        "max_channel_difference": 43.0,
+        "fraction_pixels_any_channel_gt2": 0.023309220679012345,
+        "fraction_pixels_any_channel_gt10": 0.0008892746913580247,
+        "alpha_max_difference": 0.0
+      },
+      "regions": {
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 0.1986111111111111,
+          "rmse_rgb_0_255": 0.9440690196871099,
+          "max_channel_difference": 43.0,
+          "fraction_pixels_any_channel_gt2": 0.02830952380952381,
+          "fraction_pixels_any_channel_gt10": 0.0018174603174603175,
+          "alpha_max_difference": 0.0
+        },
+        "window": {
+          "xyxy": [
+            680,
+            200,
+            930,
+            450
+          ],
+          "mae_rgb_0_255": 0.35546133333333335,
+          "rmse_rgb_0_255": 1.280568623698082,
+          "max_channel_difference": 23.0,
+          "fraction_pixels_any_channel_gt2": 0.065216,
+          "fraction_pixels_any_channel_gt10": 0.003408,
+          "alpha_max_difference": 0.0
+        },
+        "head": {
+          "xyxy": [
+            960,
+            235,
+            1210,
+            555
+          ],
+          "mae_rgb_0_255": 0.08561666666666666,
+          "rmse_rgb_0_255": 0.4886290344763943,
+          "max_channel_difference": 19.0,
+          "fraction_pixels_any_channel_gt2": 0.009725,
+          "fraction_pixels_any_channel_gt10": 0.000225,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 0.386779797979798,
+          "rmse_rgb_0_255": 1.168951874479221,
+          "max_channel_difference": 30.0,
+          "fraction_pixels_any_channel_gt2": 0.06263030303030304,
+          "fraction_pixels_any_channel_gt10": 0.0011151515151515152,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_evidence": [
+        "outputs/native-camera-audit/CAMERA_AB_F008098.png",
+        "outputs/native-camera-audit/CAMERA_EDGE_AB_F008098.png"
+      ],
+      "status": "CACHE_EQUIVALENCE_INSPECTED_NOT_SCENE_FINAL"
+    },
+    {
+      "frame": 8117,
+      "baseline": "outputs/local-native-r06/frame_008117.png",
+      "baseline_sha256": "d55ac33dd81cb61df9814258430b8b34d56574f7188ab51d7b9a4615a1bf2f8a",
+      "candidate": "outputs/native-camera-audit/frame_008117_cached.png",
+      "candidate_sha256": "212e2fe885434ff224b4f781868d0858dbbc77760c0fc6c856aa886967801ab9",
+      "pixel_shift": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "full_frame": {
+        "mae_rgb_0_255": 7.441734664351852,
+        "rmse_rgb_0_255": 15.197915450291458,
+        "max_channel_difference": 150.0,
+        "fraction_pixels_any_channel_gt2": 0.5520187114197531,
+        "fraction_pixels_any_channel_gt10": 0.26892650462962964,
+        "alpha_max_difference": 255.0
+      },
+      "regions": {
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 8.746731922398588,
+          "rmse_rgb_0_255": 17.59929754991491,
+          "max_channel_difference": 150.0,
+          "fraction_pixels_any_channel_gt2": 0.6994034391534392,
+          "fraction_pixels_any_channel_gt10": 0.2858994708994709,
+          "alpha_max_difference": 255.0
+        },
+        "window": {
+          "xyxy": [
+            680,
+            200,
+            930,
+            450
+          ],
+          "mae_rgb_0_255": 24.154565333333334,
+          "rmse_rgb_0_255": 33.764166962427296,
+          "max_channel_difference": 140.0,
+          "fraction_pixels_any_channel_gt2": 0.879424,
+          "fraction_pixels_any_channel_gt10": 0.668816,
+          "alpha_max_difference": 0.0
+        },
+        "head": {
+          "xyxy": [
+            960,
+            235,
+            1210,
+            555
+          ],
+          "mae_rgb_0_255": 3.3528375,
+          "rmse_rgb_0_255": 7.286725659261046,
+          "max_channel_difference": 83.0,
+          "fraction_pixels_any_channel_gt2": 0.330225,
+          "fraction_pixels_any_channel_gt10": 0.178425,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 11.600533333333333,
+          "rmse_rgb_0_255": 17.436455946080212,
+          "max_channel_difference": 90.0,
+          "fraction_pixels_any_channel_gt2": 0.6807030303030303,
+          "fraction_pixels_any_channel_gt10": 0.4669939393939394,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_evidence": [
+        "outputs/native-camera-audit/CAMERA_AB_F008117.png",
+        "outputs/native-camera-audit/CAMERA_EDGE_AB_F008117.png"
+      ],
+      "status": "REJECTED_ROOM_PROJECTION_SHIFT_AND_TRANSPARENT_BORDER"
+    }
+  ],
+  "alpha_border_diagnostic": [
+    {
+      "frame": 8058,
+      "nonopaque_pixels": 17504,
+      "transparent_pixels": 11520,
+      "affected_row_range": [
+        0,
+        1079
+      ],
+      "affected_column_range": [
+        0,
+        1919
+      ],
+      "first_last_row_nonopaque_counts": [
+        [
+          0,
+          1920
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          1072,
+          2
+        ],
+        [
+          1073,
+          1920
+        ],
+        [
+          1074,
+          1920
+        ],
+        [
+          1075,
+          1920
+        ],
+        [
+          1076,
+          1920
+        ],
+        [
+          1077,
+          1920
+        ],
+        [
+          1078,
+          1920
+        ],
+        [
+          1079,
+          1920
+        ]
+      ],
+      "edge_nonopaque": {
+        "top": 1920,
+        "bottom": 1920,
+        "left": 1080,
+        "right": 1080
+      }
+    },
+    {
+      "frame": 8117,
+      "nonopaque_pixels": 32652,
+      "transparent_pixels": 26690,
+      "affected_row_range": [
+        0,
+        1079
+      ],
+      "affected_column_range": [
+        0,
+        1919
+      ],
+      "first_last_row_nonopaque_counts": [
+        [
+          0,
+          1920
+        ],
+        [
+          1,
+          1920
+        ],
+        [
+          2,
+          1920
+        ],
+        [
+          3,
+          1920
+        ],
+        [
+          4,
+          1920
+        ],
+        [
+          5,
+          1920
+        ],
+        [
+          6,
+          1920
+        ],
+        [
+          7,
+          1920
+        ],
+        [
+          1072,
+          9
+        ],
+        [
+          1073,
+          9
+        ],
+        [
+          1074,
+          9
+        ],
+        [
+          1075,
+          9
+        ],
+        [
+          1076,
+          9
+        ],
+        [
+          1077,
+          9
+        ],
+        [
+          1078,
+          9
+        ],
+        [
+          1079,
+          1920
+        ]
+      ],
+      "edge_nonopaque": {
+        "top": 1920,
+        "bottom": 1920,
+        "left": 1080,
+        "right": 1080
+      }
+    }
+  ],
+  "visual_findings": {
+    "8058": "Native window/panel edges become visibly softer, with edge transparency despite integer camera translation. Actor remains unchanged.",
+    "8098": "Original camera remains aligned; small edge/noise differences only.",
+    "8117": "Room window, wall seams and floor cracks visibly shift/scale relative to native actor; new transparent edge bands. Unacceptable camera equivalence."
+  },
+  "cause_assessment": "Material failure in compositor Transform canvas/domain handling; actor geometry and genuine native EXR remain valid. Do not propagate cache over60-frame range.",
+  "next_method": "Parent authorized separate bounded actual-frame native image-plane projection probe; no helper edits before its QA.",
+  "production_files_modified": false,
+  "additional_background_renders": 0,
+  "replacement_probe": "qa/native_cache_plane_audit.json"
+}

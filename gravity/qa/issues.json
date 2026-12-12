@@ -27,19 +27,27 @@
     },
     {
       "id": "RISE-GRAPHICS-002",
-      "scope": "8058\u20138117 shared crouch",
+      "scope": "8058–8117 shared crouch",
       "severity": "blocking-scene",
-      "status": "OPEN",
-      "finding": "R02 head gradient, anatomy/contact and room material/projection still differ from exact source",
-      "repair": "Refine observed silhouettes and light falloff; inspect same-frame and motion before propagation"
+      "status": "R07_KEYFRAME_REPAIRS_REVIEWED_MOTION_PENDING",
+      "finding": "R07 closes actual neck/shoulder background gap and corrects folded far-arm contour. Minor stylization/shading differences remain; continuous motion not yet reviewed.",
+      "repair": "Complete actual60-frame motion comparison before finalscene assessment or dependent reuse."
     },
     {
       "id": "CI-QUEUE-001",
       "scope": "native GitHub integration",
       "severity": "blocking-cloud",
-      "status": "OPEN",
-      "finding": "Run49005003266 plan job remains queued with runner_id0, no steps, no artifacts; multiple unrelatedubuntu24 jobs alsoqueued",
-      "repair": "Preserve source; supersede own unexecutedR01 request with improvedR02 onubuntu22, then inspect actualresult. Rootcause ofqueueunknown"
+      "status": "RESOLVED_EXECUTION_OBSERVED",
+      "finding": "R02 native render job completed and actual artifact downloaded/verified. Earlierqueuecauseunknown.",
+      "repair": "No queue workaround required. Separate assemble dependency fix tracked below."
+    },
+    {
+      "id": "CI-ASSEMBLY-002",
+      "scope": "GitHub clean assembly runner",
+      "severity": "blocking-cloud-delivery",
+      "status": "FIX_STAGED_AWAITING_ACTUAL_RUN",
+      "finding": "Run49006447824 render succeeded; assemble job150740408004 failed because ffmpeg was absent.",
+      "repair": "Installffmpeg only when absent in assemble job, then verify real60-frame delivery."
     }
   ]
 }

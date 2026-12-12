@@ -1,0 +1,433 @@
+{
+  "schema": "native-cache-plane-audit-v1",
+  "status": "KEYFRAME_PROJECTION_ACCEPTABLE_WITH_RESAMPLING_DIFFERENCES",
+  "scope": "Actual saved R06 frames8058/8117; only cache projection equivalence, not source-video fidelity or full-motion PASS.",
+  "cache": {
+    "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+    "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+    "cache_path": "/workspace/scratch/44fca4c34926/gravity-reconstruction/gravity/outputs/native-room-cache/0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d/room_linear.exr",
+    "provenance": {
+      "files": {
+        "room_native.py": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00",
+        "native_room_cache.py": "ef82c66f71f7beb53305945c675063be437008f802a17861ae704626ccefab95",
+        "build_scene.py": "829e68729bf53f6183130b839b45d4e0e837b4e41929104021ba5e7671b19818",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97"
+      },
+      "configuration": {
+        "device": "CPU",
+        "engine": "CYCLES",
+        "fps": 30,
+        "height": 1080,
+        "labels": "authored native chalk contours; no external fonts",
+        "look": "None",
+        "method": "native meshes, curves, UV gradient materials, no image textures",
+        "output": "RGBA PNG 8-bit",
+        "samples": 16,
+        "seed": 871,
+        "status": "UNVERIFIED_CANARY",
+        "transparent_max_bounces": 128,
+        "view_transform": "Standard",
+        "width": 1920
+      },
+      "blender": {
+        "version": "4.3.2",
+        "build_hash": "Unknown",
+        "build_branch": "Unknown",
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "callback_source_sha256": "8e4182d8d953b64f320831dcfb5c14b333d20b9727508cf6628b783b9e5790d3",
+      "source_frame": 8098,
+      "scope": [
+        8058,
+        8117
+      ],
+      "camera": [
+        480,
+        270,
+        1920,
+        0,
+        0
+      ],
+      "format": "scene-linear RGBA32 OpenEXR ZIP"
+    }
+  },
+  "method": {
+    "primitive": "One opaque emission quad behind all native foreground, z0.5",
+    "world_vertices": [
+      [
+        -480,
+        270,
+        0.5
+      ],
+      [
+        1440,
+        270,
+        0.5
+      ],
+      [
+        1440,
+        -810,
+        0.5
+      ],
+      [
+        -480,
+        -810,
+        0.5
+      ]
+    ],
+    "uv_by_vertex": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "camera_transform": {
+      "s": "960/width",
+      "scale": [
+        "s",
+        "s",
+        1
+      ],
+      "location": [
+        "480-s*cx",
+        "-270+s*cy",
+        0
+      ]
+    },
+    "material": "native EXR Linear Rec.709 -> Image Texture Linear interpolation -> Emission strength1, opaque",
+    "compositor": false,
+    "reference_image_inputs": 0
+  },
+  "render_receipts": [
+    {
+      "frame": 8058,
+      "source_code_family": "R06 8e3c740c8a609879",
+      "source_blend": "outputs/native-8e3c740c8a609879/F008058.blend",
+      "source_blend_sha256": "09a5274a6bb00bb40120327c22662913f496132b911b2316084ca5d52e683227",
+      "source_blend_unchanged": true,
+      "baseline": "outputs/local-native-r06/frame_008058.png",
+      "baseline_sha256": "5d2aef73f7283ac2ab39dc5c51abaa7b0fa72af9503d14e3e62db69ad6d5c0d8",
+      "candidate": "outputs/native-plane-audit/frame_008058_native_plane.png",
+      "candidate_sha256": "9b34846d284346cd8cfd9420a75d21339536ef6e1e01a187625d4d8cb1daab52",
+      "camera": [
+        480,
+        273,
+        960,
+        0,
+        0
+      ],
+      "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "cache_rendered": false,
+      "configured_seconds": 0.5945446469995659,
+      "render_seconds": 5.911768033001863,
+      "samples": 16,
+      "threads": 2,
+      "engine": "CYCLES",
+      "hidden_room_meshes": 607,
+      "native_foreground_meshes": 68,
+      "native_cache_quads": 1,
+      "material": "opaque emission1, Linear image interpolation, original native EXR only",
+      "plane_world_vertices": [
+        [
+          -480.0,
+          270.0,
+          0.5
+        ],
+        [
+          1440.0,
+          270.0,
+          0.5
+        ],
+        [
+          1440.0,
+          -810.0,
+          0.5
+        ],
+        [
+          -480.0,
+          -810.0,
+          0.5
+        ]
+      ],
+      "plane_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "plane_location": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "compositor": false,
+      "external_reference_images": 0,
+      "status": "RENDERED_UNREVIEWED_CAMERA_EQUIVALENCE"
+    },
+    {
+      "frame": 8117,
+      "source_code_family": "R06 8e3c740c8a609879",
+      "source_blend": "outputs/native-8e3c740c8a609879/F008117.blend",
+      "source_blend_sha256": "b670e79aeed0636d7b0152188283ae005c5b09d96006479e44c48a4102519266",
+      "source_blend_unchanged": true,
+      "baseline": "outputs/local-native-r06/frame_008117.png",
+      "baseline_sha256": "d55ac33dd81cb61df9814258430b8b34d56574f7188ab51d7b9a4615a1bf2f8a",
+      "candidate": "outputs/native-plane-audit/frame_008117_native_plane.png",
+      "candidate_sha256": "42f14d68fc29d66507618cc96a7e4b9963803b1e63c2e4c8d9937f3ceb83466b",
+      "camera": [
+        476.5,
+        265,
+        941,
+        0,
+        0
+      ],
+      "cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+      "cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+      "cache_rendered": false,
+      "configured_seconds": 0.13419210099891643,
+      "render_seconds": 5.484543195998413,
+      "samples": 16,
+      "threads": 2,
+      "engine": "CYCLES",
+      "hidden_room_meshes": 607,
+      "native_foreground_meshes": 112,
+      "native_cache_quads": 1,
+      "material": "opaque emission1, Linear image interpolation, original native EXR only",
+      "plane_world_vertices": [
+        [
+          -480.0,
+          270.0,
+          0.5
+        ],
+        [
+          1440.0,
+          270.0,
+          0.5
+        ],
+        [
+          1440.0,
+          -810.0,
+          0.5
+        ],
+        [
+          -480.0,
+          -810.0,
+          0.5
+        ]
+      ],
+      "plane_scale": [
+        1.0201913118362427,
+        1.0201913118362427,
+        1.0
+      ],
+      "plane_location": [
+        -6.121147632598877,
+        0.3506907522678375,
+        0.0
+      ],
+      "compositor": false,
+      "external_reference_images": 0,
+      "status": "RENDERED_UNREVIEWED_CAMERA_EQUIVALENCE"
+    }
+  ],
+  "comparisons": [
+    {
+      "frame": 8058,
+      "baseline": "outputs/local-native-r06/frame_008058.png",
+      "baseline_sha256": "5d2aef73f7283ac2ab39dc5c51abaa7b0fa72af9503d14e3e62db69ad6d5c0d8",
+      "candidate": "outputs/native-plane-audit/frame_008058_native_plane.png",
+      "candidate_sha256": "9b34846d284346cd8cfd9420a75d21339536ef6e1e01a187625d4d8cb1daab52",
+      "pixel_shift": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "full_frame": {
+        "mae_rgb_0_255": 0.3660054976851852,
+        "rmse_rgb_0_255": 1.3987254104790379,
+        "max_channel_difference": 62.0,
+        "fraction_pixels_any_channel_gt2": 0.0486279899691358,
+        "fraction_pixels_any_channel_gt10": 0.005479359567901234,
+        "alpha_max_difference": 0.0
+      },
+      "regions": {
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 0.4917632275132275,
+          "rmse_rgb_0_255": 1.8693955629355452,
+          "max_channel_difference": 62.0,
+          "fraction_pixels_any_channel_gt2": 0.06231084656084656,
+          "fraction_pixels_any_channel_gt10": 0.011252645502645502,
+          "alpha_max_difference": 0.0
+        },
+        "window": {
+          "xyxy": [
+            680,
+            200,
+            930,
+            450
+          ],
+          "mae_rgb_0_255": 1.056368,
+          "rmse_rgb_0_255": 2.695577612807071,
+          "max_channel_difference": 52.0,
+          "fraction_pixels_any_channel_gt2": 0.1624,
+          "fraction_pixels_any_channel_gt10": 0.01976,
+          "alpha_max_difference": 0.0
+        },
+        "head": {
+          "xyxy": [
+            960,
+            235,
+            1210,
+            555
+          ],
+          "mae_rgb_0_255": 0.16668333333333332,
+          "rmse_rgb_0_255": 0.7649128490662623,
+          "max_channel_difference": 23.0,
+          "fraction_pixels_any_channel_gt2": 0.02195,
+          "fraction_pixels_any_channel_gt10": 0.000975,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 0.5798060606060607,
+          "rmse_rgb_0_255": 1.4161778122677942,
+          "max_channel_difference": 25.0,
+          "fraction_pixels_any_channel_gt2": 0.07492121212121212,
+          "fraction_pixels_any_channel_gt10": 0.0019757575757575756,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_evidence": [
+        "outputs/native-plane-audit/PLANE_AB_F008058.png",
+        "outputs/native-plane-audit/PLANE_EDGE_AB_F008058.png"
+      ],
+      "status": "KEYFRAME_PROJECTION_ACCEPTABLE_WITH_RESAMPLING_DIFFERENCES"
+    },
+    {
+      "frame": 8117,
+      "baseline": "outputs/local-native-r06/frame_008117.png",
+      "baseline_sha256": "d55ac33dd81cb61df9814258430b8b34d56574f7188ab51d7b9a4615a1bf2f8a",
+      "candidate": "outputs/native-plane-audit/frame_008117_native_plane.png",
+      "candidate_sha256": "42f14d68fc29d66507618cc96a7e4b9963803b1e63c2e4c8d9937f3ceb83466b",
+      "pixel_shift": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "full_frame": {
+        "mae_rgb_0_255": 0.42536474408436215,
+        "rmse_rgb_0_255": 1.6027884591883632,
+        "max_channel_difference": 65.0,
+        "fraction_pixels_any_channel_gt2": 0.056958912037037034,
+        "fraction_pixels_any_channel_gt10": 0.007288773148148148,
+        "alpha_max_difference": 0.0
+      },
+      "regions": {
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 0.5686128747795415,
+          "rmse_rgb_0_255": 2.144661145396034,
+          "max_channel_difference": 65.0,
+          "fraction_pixels_any_channel_gt2": 0.07043518518518518,
+          "fraction_pixels_any_channel_gt10": 0.01468121693121693,
+          "alpha_max_difference": 0.0
+        },
+        "window": {
+          "xyxy": [
+            680,
+            200,
+            930,
+            450
+          ],
+          "mae_rgb_0_255": 1.170336,
+          "rmse_rgb_0_255": 2.987242206450625,
+          "max_channel_difference": 49.0,
+          "fraction_pixels_any_channel_gt2": 0.174,
+          "fraction_pixels_any_channel_gt10": 0.022928,
+          "alpha_max_difference": 0.0
+        },
+        "head": {
+          "xyxy": [
+            960,
+            235,
+            1210,
+            555
+          ],
+          "mae_rgb_0_255": 0.23335,
+          "rmse_rgb_0_255": 1.0112327460415167,
+          "max_channel_difference": 22.0,
+          "fraction_pixels_any_channel_gt2": 0.030925,
+          "fraction_pixels_any_channel_gt10": 0.0024375,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 0.6331636363636364,
+          "rmse_rgb_0_255": 1.5358556329461845,
+          "max_channel_difference": 23.0,
+          "fraction_pixels_any_channel_gt2": 0.08155151515151515,
+          "fraction_pixels_any_channel_gt10": 0.0028606060606060604,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_evidence": [
+        "outputs/native-plane-audit/PLANE_AB_F008117.png",
+        "outputs/native-plane-audit/PLANE_EDGE_AB_F008117.png"
+      ],
+      "status": "KEYFRAME_PROJECTION_ACCEPTABLE_WITH_RESAMPLING_DIFFERENCES"
+    }
+  ],
+  "visual_findings": [
+    "Both camera keyframes have correctly aligned window/wall/floor features relative to unchanged actor geometry.",
+    "The shifted/scaled room and transparent border defects of the Transform-node method are absent.",
+    "Alpha matches direct-render baseline everywhere.",
+    "Small background-edge smoothing from linear resampling is visible in enlarged pixel inspection; result is not bitwise identical.",
+    "No visible actor/contact layer-order regression was observed in the inspected regions."
+  ],
+  "limits": [
+    "Only8058 and8117 were rendered with this plane method;8098 has previous compositor-equivalence evidence but has not been separately rendered with this plane.",
+    "A full60-frame sequence and normal-speed temporal QA remain outstanding.",
+    "16samples,2threads; concurrent parent R07 rendering means timings are not a controlled benchmark.",
+    "Production helper has not been changed by this probe; successful integration remains a separate step."
+  ],
+  "additional_room_cache_renders": 0,
+  "foreground_renders": 2,
+  "production_files_modified": false,
+  "failed_method_evidence": "qa/native_cache_camera_audit.json"
+}

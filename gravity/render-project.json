@@ -14,7 +14,7 @@
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "native-geometry-r04-cycles-cpu-16spp-Standard-1920x1080",
+  "quality_identity": "native-drawn-cycles-cpu-16spp-Standard-1920x1080-native-room-cache",
   "shared_dependencies": [
     "native_canvas.py",
     "build_scene.py",
@@ -23,27 +23,31 @@
     "head_native.py",
     "rise_fx.py",
     "legacy_contours/*.py",
-    "render_config.json"
+    "render_config.json",
+    "native_room_cache.py",
+    "qa/native_room_cache_transition.json",
+    "qa/native_cache_plane_audit.json",
+    "qa/repro_native_cache/origin_helper_0fc122.py"
   ],
   "limits": {
     "runners": 1,
-    "batch_seconds": 600,
+    "batch_seconds": 720,
     "runner_setup_seconds": 60,
-    "chunk_timeout_seconds": 900
+    "chunk_timeout_seconds": 1200
   },
   "shots": [
     {
-      "id": "gravity-rise-canary",
+      "id": "G_RISE_WIDE_A",
       "frames": [
-        8098,
-        8098
+        8058,
+        8117
       ],
       "range_mode": "whole",
       "dependencies": [
         "render_config.json"
       ],
-      "seconds_per_frame": 15,
-      "startup_seconds": 10,
+      "seconds_per_frame": 7,
+      "startup_seconds": 90,
       "command": [
         "blender",
         "-b",
@@ -60,7 +64,8 @@
         "{end}",
         "--out",
         "{out}",
-        "--save-scene"
+        "--save-scene",
+        "--native-room-cache"
       ]
     }
   ]

@@ -28,3 +28,7 @@ Run manifests, receipts and cache keys bind source/asset/runtime/settings to out
 - Control toolkit: uploaded `GITHUB_RENDER_CONTROL_OPTIMIZED(5).zip`, unmodified initial copy; all supplied checksum entries verified.
 - Prior authored contours: original project branch `gravity-staging-r2-fa3e`, commit `5476a23a159a685a83b78c3fbafa16f09a6e36bb`; no original source assets from the reference filmmaker are present.
 - This work uses isolated branch `gravity-full-native-20261213` in the user's existing public animation farm. Other project branches remain unchanged.
+
+## Native background cache
+
+The R07 motion request uses a background rendered by Cycles from607 native room meshes, saved as a scene-linear EXR and placed behind native foreground geometry with the observed camera transform. This is one image-backed **native render cache**, not a source-video image. Direct mode has zero image inputs. Cache bytes, producer code, runtime and camera projection are checked; see `qa/native_room_cache_transition.json` and `qa/cache_integration_r07.json`. Original origin metadata remains unchanged. The old compositor approach was rejected after endpoint comparison and is not used.

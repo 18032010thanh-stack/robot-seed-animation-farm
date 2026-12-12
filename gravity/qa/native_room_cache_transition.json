@@ -1,0 +1,41 @@
+{
+  "schema": "native-cache-consumer-transition-v1",
+  "origin_cache_identity": "0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d",
+  "origin_manifest_path": "outputs/native-room-cache/0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d/manifest.json",
+  "origin_manifest_sha256": "26f35e18fe032e58b1cbc7b8d61a2c1e6c38d90e857adb25759dcdc801cdbec9",
+  "origin_cache_sha256": "df10ab816afe24edabe3dee7241834eec6539d9822363be9dd89096ec9eaa73a",
+  "origin_helper_snapshot": "qa/repro_native_cache/origin_helper_0fc122.py",
+  "origin_helper_sha256": "ef82c66f71f7beb53305945c675063be437008f802a17861ae704626ccefab95",
+  "consumer_helper_sha256": "eb323b5210dddb332947f717cb34ac636708f3eb56344d3d02181a3ff59939a2",
+  "allowed_changed_dependencies": [
+    "native_room_cache.py"
+  ],
+  "producer_signatures": {
+    "_json": "5394d73fa8b692fe250ffe7d7a4f1beeaab2e537b64feac05428ea4bdd97067f",
+    "_sha": "3e4013a65337f3995558bd17487692c7add581fa6cd7988c08b4c666079734ec",
+    "_blender_identity": "29c14148ad8fad434dadacce9207e2157ea549c55dceba52aabf785849108139",
+    "_dependencies": "a0d31a4a07d60cba8c0a7db16d0e0f28db898f315566b657e621f3f5803e4055",
+    "_paths": "d8ece38656a2024c083d2abe0532ff5db33c7e91acea5b730dbdd1c4f64cd9af",
+    "_check_scene": "7f74577fbaa9554e7eb279ce6a383fb98e681e91ffa3e48773e9491aedd2c984",
+    "ROOT": "7426d96de639611f09df8c613044c30ca0bfdc8eb6b2bc1bcf9788b83679a1e2",
+    "CACHE_ROOT": "12c44de3af503c2ffc67c2b107b147569b8176126122283044d4ecbb79ad06c1",
+    "DEPENDENCIES": "8a7a922831ba735b26f629276ca19bbe00fb53dcd9ebe96c2918ea1067461f07",
+    "SCHEMA": "b68553edd04fcbb03e603ca602833bd2ac17578cdae1cbc21925e42339700484",
+    "ensure_room_cache_render_body": "209e64627d9b2cd0024221f0349f6b1a12ff39b43cca0dd2820f9433a727aea5"
+  },
+  "unchanged_creation_dependencies": {
+    "room_native.py": "a817dc8e4297b5db58fba39167a91ce16a73a02d6ec30c047ae3eed5730d81fa",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00",
+    "build_scene.py": "829e68729bf53f6183130b839b45d4e0e837b4e41929104021ba5e7671b19818",
+    "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97"
+  },
+  "consumer_method": "Opaque native-rendered EXR emission plane, same geometry/UV/projection/material as actual8058/8117 probe; compatibility wrapper retains builder API.",
+  "consumer_validation_path": "qa/native_cache_plane_audit.json",
+  "consumer_validation_sha256": "fb2d7acdf12d345852de20da8efd5b37d8d061fa569c4dc11ec70c66c637ad0e",
+  "origin_metadata_rewritten": false,
+  "room_rerendered": false,
+  "scope": "Only original0fc122 cache and this exact new consumer helper. Reject changed producer logic, scene/config/background dependencies, callback, Blender identity, cache bytes or proof.",
+  "validation_limit": "Actual8058/8117 probe accepted with small resampling differences. Integrated R07 render and full-motion QA remain root-owned.",
+  "producer_signature_parser": "Blender embedded Python 3.13.5"
+}

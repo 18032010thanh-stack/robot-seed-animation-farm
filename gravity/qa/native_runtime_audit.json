@@ -1,0 +1,285 @@
+{
+  "schema": "native-runtime-audit-v1",
+  "scope": {
+    "source_frame": 8098,
+    "native_resolution": [
+      1920,
+      1080
+    ],
+    "blender": "4.3.2",
+    "reference_image_inputs": 0,
+    "timing_shift_frames": 0,
+    "production_scene_files_unchanged": true,
+    "scene_final_or_reference_fidelity_pass": false
+  },
+  "decision": "Keep Cycles CPU. Rejected Transform consumer replaced by the tested native EXR emission plane. Exact original cache retained through explicit consumer-only proof; actual8098 build-only integration succeeds. Root owns integrated image and60-frame motion QA.",
+  "eevee": {
+    "status": "REJECTED_FOR_RUNTIME_NO_VISUAL_PASS",
+    "attempts": 1,
+    "source_code_sha256": "1fa663cddad3864e0cc9b048747cb34f94b195cb1925725b5153051b0194ed34",
+    "source_scene": {
+      "path": "outputs/native-1fa663cddad3864e/F008098.blend",
+      "sha256": "69d97e0db2ccc15a35f8c07cde0e50f80a54e7fe8607b23f5f230b8b73855da5"
+    },
+    "cycles_baseline": {
+      "path": "outputs/local-native-r03/frame_008098.png",
+      "sha256": "fa3fcb23095ccf24776aec1c9f7675fe9b574c259e4bdac7a7ec3710cfbed3f8"
+    },
+    "eevee_output": {
+      "path": "outputs/eevee-audit/frame_008098_eevee.png",
+      "sha256": "bd8ffe1e1e3e61ef3ff5adddd7c6b7cfb5f252a75a55fce3952e723dc5f9d281"
+    },
+    "seconds": {
+      "cycles_prior_receipt": 13.617562038998585,
+      "eevee_render": 116.29910773600022,
+      "eevee_process": 117.86089948600056
+    },
+    "settings": {
+      "cycles_samples": 16,
+      "eevee_samples": 128,
+      "eevee_threads": 2
+    },
+    "observations": [
+      "Two EGL_BAD_MATCH warnings; render completed with exit0.",
+      "No alternate display or environment retry.",
+      "Same layers visible; EEVEE edges/floor appear smoother; no motion or reference-fidelity PASS."
+    ],
+    "comparison": {
+      "mae_rgb_0_255": [
+        0.26838831018518516,
+        0.2663802083333333,
+        0.29476996527777777
+      ],
+      "mae_all_rgb_0_255": 0.27651282793209875,
+      "rmse_rgb_0_255": 1.0588002184173255,
+      "max_channel_difference": 76,
+      "pixel_fraction_max_channel_gt2": 0.025414255401234567,
+      "pixel_fraction_max_channel_gt10": 0.0021334876543209875,
+      "alpha_difference_max": 0
+    },
+    "benchmark_limit": "Prior Cycles and EEVEE differ in samples/thread limits; initialization and concurrent project rendering affect times. Observed8.54x slower does not establish a general engine benchmark."
+  },
+  "native_cache": {
+    "status": "INITIAL_COMPOSITE_FAILED_THEN_FRAME8098_REPAIRED",
+    "source_code_sha256": "058bc80511069137e4092360fb72696ea78bd53ac6e95d98e113e9fb1c80a5ef",
+    "source_scene": {
+      "path": "outputs/native-058bc80511069137/F008098.blend",
+      "sha256": "aac18dd8269a957e8b120e3578c96f190715f5e228e18106130aa42babb10e95"
+    },
+    "cycles_baseline": {
+      "path": "outputs/local-native-r04/frame_008098.png",
+      "sha256": "e04559974b1626bca350145401a53ffcfd16af7115e5d116cbee3e1cae5f09e7"
+    },
+    "layer_cut": {
+      "room_canvas_orders": [
+        1,
+        607
+      ],
+      "foreground_canvas_orders": [
+        608,
+        723
+      ],
+      "foreground_keeps_actor_contact_fx": true
+    },
+    "cache": {
+      "path": "outputs/native-cache-audit/NATIVE_ROOM_OVERSCAN_F008098.exr",
+      "sha256": "18cd3d1fac98a4f4034f35f67a2559acbff6053ecc43af1ab4a5873ca56b1693",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "ortho_scale": 1920,
+      "pixels_per_design_unit": 2,
+      "format": "scene-linear RGBA32 OpenEXR ZIP",
+      "source": "Only saved native Blender room geometry/materials; no original/reference image pixels."
+    },
+    "failed_candidate": {
+      "path": "outputs/native-cache-audit/frame_008098_native_cached.png",
+      "sha256": "47201cea2330ca3317731955838daa07581fafc5971aba0e921b3b2518fda898",
+      "status": "REJECTED_BLACK_BACKGROUND",
+      "comparison": {
+        "mae_rgb_0_255": [
+          35.593109085648145,
+          40.98230999228395,
+          66.67434558256173
+        ],
+        "mae_all_rgb_0_255": 47.74992155349794,
+        "rmse_rgb_0_255": 55.210947899887714,
+        "max_channel_difference": 204,
+        "pixel_fraction_max_channel_gt2": 0.9558632330246913,
+        "pixel_fraction_max_channel_gt10": 0.9549175347222222,
+        "pixel_fraction_max_channel_gt20": 0.9540788966049383,
+        "alpha_difference_max": 0
+      }
+    },
+    "foreground_diagnostic": {
+      "attempts": 1,
+      "raw_foreground": {
+        "path": "outputs/native-cache-audit/RAW_FOREGROUND_8098.exr",
+        "sha256": "ca8839fbf8e5158a69ca2c7d9af6e05c543f763b0a1b6c1fc36346e227d7ba42"
+      },
+      "cycles_finished_seconds_from_log": 3.17,
+      "subsequent_process_exit": 134,
+      "abort": "Invalid display window in image header while writing zero-height cropped-cache EXR.",
+      "alpha_zero_fraction": 0.9520929783950617,
+      "alpha_one_fraction": 0.04368971836419753
+    },
+    "root_cause": {
+      "component": "Blender4.3 Crop node Y-bound semantics",
+      "incorrect": {
+        "min_y": 540,
+        "max_y": 1620
+      },
+      "correct": {
+        "min_y": 1620,
+        "max_y": 540
+      },
+      "explanation": "min_y/Y1 is upper border; max_y/Y2 is lower border. Reversed bounds collapse crop height to0.",
+      "official_primary_source_url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/compositor/operations/COM_CropOperation.cc"
+    },
+    "repaired_candidate": {
+      "path": "outputs/native-cache-audit/frame_008098_native_cached_repaired.png",
+      "sha256": "907a10a967401c4bfd3464d1c85ade50e0c5934e38061316f41edae735344941",
+      "status": "FRAME8098_CACHE_EQUIVALENCE_INSPECTED_NOT_SCENE_FINAL",
+      "geometry_rerendered_for_repair": false,
+      "comparison": {
+        "mae_rgb_0_255": 0.16020399305555555,
+        "rmse_rgb_0_255": 0.756977679358728,
+        "max_channel_difference": 43.0,
+        "fraction_pixels_any_channel_gt2": 0.023328993055555556,
+        "fraction_pixels_any_channel_gt10": 0.0008912037037037037,
+        "alpha_max_difference": 0.0
+      },
+      "regions": {
+        "head": {
+          "xyxy": [
+            960,
+            270,
+            1200,
+            555
+          ],
+          "mae_rgb_0_255": 0.07164230019493177,
+          "rmse_rgb_0_255": 0.462138642353499,
+          "max_channel_difference": 19.0,
+          "fraction_pixels_any_channel_gt2": 0.009093567251461989,
+          "fraction_pixels_any_channel_gt10": 0.00020467836257309941,
+          "alpha_max_difference": 0.0
+        },
+        "actor_edges_chalk": {
+          "xyxy": [
+            750,
+            510,
+            1210,
+            710
+          ],
+          "mae_rgb_0_255": 0.16382246376811593,
+          "rmse_rgb_0_255": 0.7579984130609367,
+          "max_channel_difference": 30.0,
+          "fraction_pixels_any_channel_gt2": 0.027032608695652174,
+          "fraction_pixels_any_channel_gt10": 0.0005869565217391304,
+          "alpha_max_difference": 0.0
+        },
+        "floor_contact": {
+          "xyxy": [
+            700,
+            650,
+            1250,
+            800
+          ],
+          "mae_rgb_0_255": 0.38565656565656564,
+          "rmse_rgb_0_255": 1.1655457818966055,
+          "max_channel_difference": 30.0,
+          "fraction_pixels_any_channel_gt2": 0.06223030303030303,
+          "fraction_pixels_any_channel_gt10": 0.0011272727272727272,
+          "alpha_max_difference": 0.0
+        },
+        "static_room": {
+          "xyxy": [
+            0,
+            0,
+            700,
+            1080
+          ],
+          "mae_rgb_0_255": 0.1986111111111111,
+          "rmse_rgb_0_255": 0.9440690196871099,
+          "max_channel_difference": 43.0,
+          "fraction_pixels_any_channel_gt2": 0.02830952380952381,
+          "fraction_pixels_any_channel_gt10": 0.0018174603174603175,
+          "alpha_max_difference": 0.0
+        }
+      },
+      "visual_observation": "Twofold original-pixel comparison shows aligned head/curl/eyes/chalk/limbs/contact layers; no visible structural or layer-order regression; low residual edge/noise differences remain."
+    },
+    "seconds": {
+      "cycles_prior_receipt": 13.71223685699988,
+      "native_room_cache_one_time": 75.2210136270005,
+      "initial_failed_foreground_plus_composite": 3.370089988999098,
+      "initial_two_render_process": 81.51199844499934,
+      "repaired_composite_from_existing_exrs": 0.6093616489997657
+    },
+    "timing_limits": [
+      "Repaired integrated foreground-plus-composite time has not been measured.",
+      "Audit used2threads; baseline was a prior receipt and concurrent work can affect timings.",
+      "No production amortized speedup or animation-quality PASS is asserted."
+    ],
+    "camera_validation": {
+      "8098": "ACTUAL_SAVED_FRAME_INSPECTED",
+      "8058": "REJECTED_TRANSFORM_COMPOSITOR_AB",
+      "8117": "REJECTED_TRANSFORM_COMPOSITOR_AB",
+      "evidence": "qa/native_cache_camera_audit.json"
+    },
+    "helper": "native_room_cache.py; helper/config/integration were not changed while preparing this report.",
+    "replacement_camera_method": {
+      "method": "native EXR emission plane",
+      "evidence": "qa/native_cache_plane_audit.json",
+      "status": "KEYFRAME_PROJECTION_ACCEPTABLE_WITH_RESAMPLING_DIFFERENCES",
+      "production_helper_updated": true,
+      "compatibility_wrapper": "configure_compositor -> configure_cached_room",
+      "producer_consumer_transition": "qa/native_room_cache_transition.json",
+      "origin_manifest_snapshot": "qa/repro_native_cache/origin_manifest_0fc122.json",
+      "origin_helper_snapshot": "qa/repro_native_cache/origin_helper_0fc122.py",
+      "build_only_evidence": "qa/native_cache_consumer_build.json",
+      "origin_manifest_rewritten": false,
+      "native_room_rerendered": false,
+      "consumer_helper_sha256": "eb323b5210dddb332947f717cb34ac636708f3eb56344d3d02181a3ff59939a2",
+      "integrated_render_status": "PENDING_ROOT"
+    }
+  },
+  "reproducibility": {
+    "drivers": [
+      {
+        "path": "qa/repro_native_cache/historical_failed_cache_candidate.py",
+        "sha256": "9f9ef2e04f9deb1a1ad9f3b1deaef555c7e83d9c722d490104451c5ddc541aef",
+        "purpose": "Historical rejected zero-height-crop driver. Do not rerun by default."
+      },
+      {
+        "path": "qa/repro_native_cache/historical_foreground_diagnostic.py",
+        "sha256": "a4feafe45a2f8a31e22de8631d146b6a3d4b1d84786dfe603d3349f35e8eb521",
+        "purpose": "Historical driver: saves valid foreground, then triggers known invalid-crop EXR abort."
+      },
+      {
+        "path": "qa/repro_native_cache/repair_composite.py",
+        "sha256": "7b27e131f5ca85f2f35a827303e12f2d18dd807679a3a32aa8b9764a8687cbde",
+        "purpose": "Compositor-only repair using both existing native EXRs; no geometry rerender."
+      },
+      {
+        "path": "qa/repro_native_cache/historical_render_eevee.py",
+        "sha256": "c4e6d5ded632233a5246c3a9ec5698282cfb6f766b9daae9f357b739368fee6e",
+        "purpose": "Historical one-attempt EEVEE audit; no demonstrated runtime benefit."
+      }
+    ],
+    "working_directory": "gravity/",
+    "commands_documentary_only": [
+      "timeout 170s blender -b outputs/native-058bc80511069137/F008098.blend -t 2 --python-exit-code 1 --python qa/repro_native_cache/historical_failed_cache_candidate.py",
+      "blender -b outputs/native-058bc80511069137/F008098.blend -t 2 --python-exit-code 1 --python qa/repro_native_cache/historical_foreground_diagnostic.py",
+      "blender -b outputs/native-058bc80511069137/F008098.blend -t 2 --python-exit-code 1 --python qa/repro_native_cache/repair_composite.py",
+      "timeout 120s blender -b outputs/native-1fa663cddad3864e/F008098.blend -t 2 --python-exit-code 1 --python qa/repro_native_cache/historical_render_eevee.py"
+    ],
+    "execution_note": "Commands preserve historical audit conditions, including known failures. Do not rerun completed renders by default. Repair requires both existing native EXRs and does not rerender geometry.",
+    "artifact_storage": "Source blends/PNG/EXR are excluded from this small tracked checkpoint. Paths/hashes refer to current local outputs; durable artifact retrieval remains the parent project manifest responsibility.",
+    "original_video_or_reference_frames_copied": false,
+    "renders_executed_to_create_this_checkpoint": 0,
+    "origin_snapshots_note": "origin_helper_0fc122.py and origin_manifest_0fc122.json preserve exact creation bytes; do not execute the old helper snapshot as a current module.",
+    "consumer_transition_note": "Producer signatures are generated with Blender embedded Python AST schema. Exact proof hashes and unchanged dependencies are required; other old caches or consumer edits are rejected."
+  }
+}

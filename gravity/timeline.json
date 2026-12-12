@@ -15,10 +15,10 @@
       "end_frame": 8117,
       "start_seconds": 268.6,
       "end_exclusive_seconds": 270.6,
-      "boundary_status": "candidate supported by sampled reference; adjacent-frame check pending",
+      "boundary_status": "Verified adjacent-frame cuts; see analysis/verified_cuts.json",
       "state": "NATIVE_IMPLEMENTATION",
-      "g1": "NOT_REVIEWED",
-      "g2": "NOT_REVIEWED"
+      "g1": "R07_CRITICAL_JUNCTION_REPAIRED_KEYFRAMES_REVIEWED",
+      "g2": "GITHUB_60FRAME_MOTION_REQUEST_READY"
     },
     {
       "id": "G_RISE_LEGS_CLOSE",
@@ -26,10 +26,11 @@
       "end_frame": 8143,
       "start_seconds": 270.6,
       "end_exclusive_seconds": 271.46666666666664,
-      "boundary_status": "candidate supported by sampled reference; adjacent-frame check pending",
-      "state": "SPECIFIED_FROM_SAMPLES",
+      "boundary_status": "Verified adjacent-frame cuts; see analysis/verified_cuts.json",
+      "state": "NATIVE_CONTOURS_IN_PROGRESS",
       "g1": "NOT_REVIEWED",
-      "g2": "NOT_REVIEWED"
+      "g2": "NOT_REVIEWED",
+      "spec": "qa/next_chamber_shots.json"
     },
     {
       "id": "G_RISE_WIDE_B",
@@ -37,10 +38,11 @@
       "end_frame": 8265,
       "start_seconds": 271.46666666666664,
       "end_exclusive_seconds": 275.53333333333336,
-      "boundary_status": "candidate supported by sampled reference; adjacent-frame check pending",
-      "state": "SPECIFIED_FROM_SAMPLES",
+      "boundary_status": "Verified adjacent-frame cuts; see analysis/verified_cuts.json",
+      "state": "SPECIFIED_EXACT_KEYFRAMES",
       "g1": "NOT_REVIEWED",
-      "g2": "NOT_REVIEWED"
+      "g2": "NOT_REVIEWED",
+      "spec": "qa/next_chamber_shots.json"
     }
   ],
   "unimplemented_reference_ranges": [
@@ -53,5 +55,6 @@
       34014
     ]
   ],
-  "note": "All reference content remains in scope. Unimplemented does not mean omitted; active intervals remain unapproved."
+  "note": "All reference content remains in scope. Unimplemented does not mean omitted; active intervals remain unapproved.",
+  "verified_opening_map": "analysis/shotmap_00000_02099.json"
 }
