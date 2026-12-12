@@ -57,7 +57,7 @@ class EpisodeRenderer(original.Renderer):
             alpha=min(smooth(start,start+.08,t),1-smooth(end-.10,end,t))
             if end>=episode.DURATION-1e-6:alpha=smooth(start,start+.10,t)
             if who=="global":
-                self.text(c,label,540,563,48 if t<3 else 50,tracking=4,max_width=860,
+                self.text(c,label,540,326 if t<3 else 535,34 if t<3 else 46,tracking=4,max_width=860,
                           red_words=["YOU?"],alpha=alpha,glow=7,reveal=clamp((t-start)/.24))
             else:
                 x=episode.CENTRES[who]

@@ -130,7 +130,7 @@ def advanced(rec,style,t):
         # Orthographic stylization of a 3/4 L-sit: straight legs extend toward
         # the left inside the lane. No scale change to the head, torso or limbs.
         low=base._hanging(name,.5,(0.,1.))["points"]
-        for side,offset in (("l",-.045),("r",.045)):
+        for side,offset in (("l",-.09),("r",.09)):
             hp=p["hip_"+side]; ang=-1.27+offset+.025*sin(t*4)
             l1=dist(low["hip_"+side],low["knee_"+side])
             l2=dist(low["knee_"+side],low["ankle_"+side])
