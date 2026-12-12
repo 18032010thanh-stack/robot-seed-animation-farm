@@ -1,0 +1,229 @@
+{
+  "status": "WORLD_COORDINATE_FRONT_PIGMENT_CANDIDATE_NOT_RENDERED",
+  "candidate": "qa/reproposals/room_r08m.py",
+  "candidate_sha256": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+  "base": "qa/reproposals/room_r08l.py",
+  "root_cause": "The previous front color was evaluated using triangulated u/v metadata. Interior physical y did not correspond consistently to that v profile. Actual L was much too bright at y350 but already too dark at y352; uniform darkening would worsen the lower face.",
+  "method": "Sparse three-column, eight-row authored RGB cross-sections evaluated at actual native geometry world coordinates. Source pixels are used only for QA measurement; no image, pixel array or image node is used by the renderer. Side-plane palette and whole floor lighting unchanged.",
+  "source_measurements": [
+    {
+      "x": 430,
+      "profile": [
+        [
+          346,
+          [
+            129,
+            128,
+            137
+          ]
+        ],
+        [
+          348,
+          [
+            110,
+            109,
+            118
+          ]
+        ],
+        [
+          349,
+          [
+            98,
+            96,
+            108
+          ]
+        ],
+        [
+          350,
+          [
+            76,
+            74,
+            86
+          ]
+        ],
+        [
+          352,
+          [
+            69,
+            67,
+            79
+          ]
+        ],
+        [
+          354,
+          [
+            70,
+            70,
+            83
+          ]
+        ],
+        [
+          355,
+          [
+            66,
+            66,
+            79
+          ]
+        ],
+        [
+          356,
+          [
+            45,
+            43,
+            57
+          ]
+        ]
+      ]
+    },
+    {
+      "x": 450,
+      "profile": [
+        [
+          346,
+          [
+            136,
+            133,
+            143
+          ]
+        ],
+        [
+          348,
+          [
+            112,
+            109,
+            119
+          ]
+        ],
+        [
+          349,
+          [
+            102,
+            99,
+            109
+          ]
+        ],
+        [
+          350,
+          [
+            81,
+            78,
+            88
+          ]
+        ],
+        [
+          352,
+          [
+            75,
+            72,
+            82
+          ]
+        ],
+        [
+          354,
+          [
+            63,
+            59,
+            72
+          ]
+        ],
+        [
+          355,
+          [
+            60,
+            56,
+            69
+          ]
+        ],
+        [
+          356,
+          [
+            59,
+            55,
+            68
+          ]
+        ]
+      ]
+    },
+    {
+      "x": 470,
+      "profile": [
+        [
+          346,
+          [
+            139,
+            135,
+            148
+          ]
+        ],
+        [
+          348,
+          [
+            126,
+            122,
+            135
+          ]
+        ],
+        [
+          349,
+          [
+            110,
+            106,
+            119
+          ]
+        ],
+        [
+          350,
+          [
+            95,
+            91,
+            104
+          ]
+        ],
+        [
+          352,
+          [
+            73,
+            71,
+            83
+          ]
+        ],
+        [
+          354,
+          [
+            73,
+            69,
+            84
+          ]
+        ],
+        [
+          355,
+          [
+            68,
+            64,
+            79
+          ]
+        ],
+        [
+          356,
+          [
+            62,
+            58,
+            75
+          ]
+        ]
+      ]
+    }
+  ],
+  "observed_diagnostic": "outputs/compare-r08-contact/BASIN_L_FRONT_PROBES.json",
+  "preserved": [
+    "All L geometry and fissure ink",
+    "Existing native pigment grain",
+    "E floor shadow and camera",
+    "All actor/feet/FX"
+  ],
+  "limits": [
+    "A measured palette fit is not visual approval. Must inspect the actual whole bank and transition to side faces.",
+    "Only static source8098 has been checked; camera endpoint validation remains required."
+  ],
+  "G1": "NOT_PASSED"
+}

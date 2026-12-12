@@ -1,0 +1,603 @@
+{
+  "status": "FROZEN_HAND_D_PROPOSAL_NO_ACTUAL_D_RENDER",
+  "candidate": "qa/reproposals/character_r08_hand_d.py",
+  "candidate_sha256": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+  "base_character": "qa/reproposals/character_r08_hand_c.py",
+  "base_character_sha256": "1e3effd6268c4a53807dea20bad024c320959a8d2ac14b121b937614d3f5249f",
+  "actual_base_renderer_source_sha256": "ebd3d2e7226e54d20086d093f7d40c5277abead023db3b109a8be1e8d6993c26",
+  "actual_base_review": "qa/hand_r08c_actual_review.json",
+  "scope_history": "Started as material/cap refinement. Root explicitly expanded scope after actual native-pixel evidence showed the C lower outline removing visible source gray area. No attempt is made to shade over missing geometry.",
+  "coordinate_space": "960x540 design pixels, measured from exact1920x1080 source/native frames. Source JPEG/H264-edge uncertainty approximately0.5–1 design px; fitted cubic control offsets are implementation parameters, not measured joints.",
+  "source_visual_evidence": {
+    "frames": [
+      8058,
+      8070,
+      8077,
+      8087,
+      8098,
+      8117
+    ],
+    "rgb_probes": [
+      {
+        "frame": 8058,
+        "xy": [
+          430,
+          253
+        ],
+        "source_rgb_median3": [
+          114,
+          106,
+          120
+        ],
+        "actual_C_rgb_median3": [
+          155,
+          147,
+          154
+        ],
+        "meaning": "Source main crease lies below the C minimum."
+      },
+      {
+        "frame": 8070,
+        "xy": [
+          430,
+          260
+        ],
+        "source_rgb_median3": [
+          113,
+          104,
+          120
+        ],
+        "actual_C_rgb_median3": [
+          144,
+          135,
+          145
+        ],
+        "meaning": "Main crease depth."
+      },
+      {
+        "frame": 8070,
+        "xy": [
+          430,
+          263
+        ],
+        "source_rgb_median3": [
+          122,
+          113,
+          129
+        ],
+        "actual_C_rgb_median3": [
+          167,
+          158,
+          164
+        ],
+        "meaning": "Separate lower gray plane."
+      },
+      {
+        "frame": 8077,
+        "xy": [
+          433,
+          266
+        ],
+        "source_rgb_median3": [
+          117,
+          108,
+          124
+        ],
+        "actual_C_rgb_median3": [
+          161,
+          152,
+          156
+        ],
+        "meaning": "Crease too high/weak in C."
+      },
+      {
+        "frame": 8087,
+        "xy": [
+          430,
+          277
+        ],
+        "source_rgb_median3": [
+          119,
+          110,
+          126
+        ],
+        "actual_C_rgb_median3": [
+          149,
+          140,
+          152
+        ],
+        "meaning": "Main crease."
+      },
+      {
+        "frame": 8087,
+        "xy": [
+          430,
+          280
+        ],
+        "source_rgb_median3": [
+          126,
+          117,
+          133
+        ],
+        "actual_C_rgb_median3": [
+          163,
+          154,
+          165
+        ],
+        "meaning": "Lower gray plane."
+      },
+      {
+        "frame": 8098,
+        "xy": [
+          432,
+          282
+        ],
+        "source_rgb_median3": [
+          119,
+          110,
+          126
+        ],
+        "actual_C_rgb_median3": [
+          142,
+          134,
+          144
+        ],
+        "meaning": "Main crease depth."
+      },
+      {
+        "frame": 8098,
+        "xy": [
+          432,
+          284
+        ],
+        "source_rgb_median3": [
+          138,
+          131,
+          147
+        ],
+        "actual_C_rgb_median3": [
+          10,
+          9,
+          24
+        ],
+        "meaning": "Missing source gray area under C outline; material alone cannot fix."
+      },
+      {
+        "frame": 8117,
+        "xy": [
+          430,
+          287
+        ],
+        "source_rgb_median3": [
+          112,
+          103,
+          117
+        ],
+        "actual_C_rgb_median3": [
+          159,
+          151,
+          159
+        ],
+        "meaning": "Main crease too high/weak."
+      },
+      {
+        "frame": 8117,
+        "xy": [
+          430,
+          290
+        ],
+        "source_rgb_median3": [
+          123,
+          114,
+          130
+        ],
+        "actual_C_rgb_median3": [
+          10,
+          9,
+          24
+        ],
+        "meaning": "Missing lower gray area under C outline."
+      }
+    ],
+    "lower_edge_method": "At x426/430/434 and early438, compare the first upper dark-edge row using the same maxRGB<60 threshold on a3x3 original-pixel median. Fit only the two Y controls of the existing first lower-forearm cubic; endpoints remain fixed. This supports approximate visible contour alignment, not anatomical inference.",
+    "lower_edge_observed_shifts": {
+      "8058": "Down1.5–2.5px atx426/430/434/438.",
+      "8070_8077_8087": "At most1px source/C disagreement in the measured unoccluded mid-pose region; retain these contours within stated uncertainty.",
+      "8098": "Down3.5–4px atx426/430/434; larger than the initial1–2px visual estimate.",
+      "8117": "Down2.5–3px atx426/430/434."
+    },
+    "contour_fit": [
+      {
+        "frame": 8058,
+        "dy_control1": 4.490181105749044,
+        "dy_control2": 1.1121439219360838,
+        "residuals": [
+          {
+            "x": 426,
+            "target": 1.5,
+            "fit": 1.1458668882692435
+          },
+          {
+            "x": 430,
+            "target": 1.5,
+            "fit": 1.8239721440356957
+          },
+          {
+            "x": 434,
+            "target": 2.0,
+            "fit": 2.217618727272725
+          },
+          {
+            "x": 438,
+            "target": 2.5,
+            "fit": 2.1959269927442318
+          }
+        ]
+      },
+      {
+        "frame": 8098,
+        "dy_control1": 6.0741750048931085,
+        "dy_control2": 4.170965127412629,
+        "residuals": [
+          {
+            "x": 426,
+            "target": 3.5,
+            "fit": 3.3591856441798233
+          },
+          {
+            "x": 430,
+            "target": 3.5,
+            "fit": 3.758765632942227
+          },
+          {
+            "x": 434,
+            "target": 4.0,
+            "fit": 3.8709308363688337
+          }
+        ]
+      },
+      {
+        "frame": 8117,
+        "dy_control1": 4.912502838464828,
+        "dy_control2": 2.6496499110827445,
+        "residuals": [
+          {
+            "x": 426,
+            "target": 2.5,
+            "fit": 2.377921122242889
+          },
+          {
+            "x": 430,
+            "target": 2.5,
+            "fit": 2.7240893529714025
+          },
+          {
+            "x": 434,
+            "target": 3.0,
+            "fit": 2.8891920390841217
+          }
+        ]
+      }
+    ],
+    "late_cap_probes": [
+      {
+        "frame": 8098,
+        "design_xy": [
+          406.5,
+          272.5
+        ],
+        "source_median3px": [
+          35,
+          23,
+          29
+        ],
+        "actual_C_median3px": [
+          54,
+          42,
+          58
+        ]
+      },
+      {
+        "frame": 8098,
+        "design_xy": [
+          406,
+          273
+        ],
+        "source_median3px": [
+          30,
+          21,
+          31
+        ],
+        "actual_C_median3px": [
+          50,
+          39,
+          54
+        ]
+      },
+      {
+        "frame": 8098,
+        "design_xy": [
+          406,
+          274
+        ],
+        "source_median3px": [
+          25,
+          19,
+          28
+        ],
+        "actual_C_median3px": [
+          15,
+          12,
+          26
+        ]
+      },
+      {
+        "frame": 8098,
+        "design_xy": [
+          406,
+          276
+        ],
+        "source_median3px": [
+          19,
+          15,
+          28
+        ],
+        "actual_C_median3px": [
+          10,
+          9,
+          24
+        ]
+      },
+      {
+        "frame": 8117,
+        "design_xy": [
+          405.5,
+          277.5
+        ],
+        "source_median3px": [
+          35,
+          30,
+          40
+        ],
+        "actual_C_median3px": [
+          55,
+          43,
+          59
+        ]
+      },
+      {
+        "frame": 8117,
+        "design_xy": [
+          405.5,
+          278
+        ],
+        "source_median3px": [
+          35,
+          29,
+          39
+        ],
+        "actual_C_median3px": [
+          52,
+          40,
+          56
+        ]
+      },
+      {
+        "frame": 8117,
+        "design_xy": [
+          405,
+          280
+        ],
+        "source_median3px": [
+          26,
+          20,
+          31
+        ],
+        "actual_C_median3px": [
+          9,
+          8,
+          23
+        ]
+      }
+    ]
+  },
+  "bounded_diff_hunks": [
+    {
+      "id": "D1_LOWER_FOREARM_AREA",
+      "change": "Only hand_current[8] control-Y1 and control-Y2 change. Cubic start/end, every X coordinate, hand_current[9] wrist return, hand cap, upper contour and covered cuff endpoint remain exact C. Offsets are camera-scale compensated; body/pose controls and load timing are unchanged.",
+      "keys": [
+        [
+          8058,
+          4.49018,
+          1.11214
+        ],
+        [
+          8070,
+          0,
+          0
+        ],
+        [
+          8077,
+          0,
+          0
+        ],
+        [
+          8087,
+          0,
+          0
+        ],
+        [
+          8098,
+          6.07418,
+          4.17097
+        ],
+        [
+          8117,
+          4.9125,
+          2.64965
+        ]
+      ],
+      "actual_curve_shift_max_design_px": 3.874313461371571
+    },
+    {
+      "id": "D2_LOWER_GRAY_PLANE",
+      "change": "Add one soft native field inset from only the corrected first lower cubic. It supplies the observed gray lower plane while leaving the lighter gap above it. It is restricted to actual filled geometry; no free shadow polygon, texture or image. Existing lower-edge field stays.",
+      "color": "61586d",
+      "parameters_frame_offset_width_gain": [
+        [
+          8058,
+          3.1,
+          3.0,
+          0.72
+        ],
+        [
+          8070,
+          2.6,
+          4.8,
+          0.95
+        ],
+        [
+          8077,
+          3.2,
+          4.2,
+          0.88
+        ],
+        [
+          8087,
+          2.5,
+          4.8,
+          0.93
+        ],
+        [
+          8098,
+          2.6,
+          4.8,
+          0.82
+        ],
+        [
+          8117,
+          2.6,
+          4.8,
+          0.82
+        ]
+      ],
+      "limit": "Material values are source-derived proposals; actual shading/edge softness requires D renders."
+    },
+    {
+      "id": "D3_MAIN_CREASE",
+      "change": "Shift only its material guide downward to the observed gray minimum, narrow the field from3.4worldpx to2.8designpx, and strengthen it. Base face gradient, inner-elbow crease, upper warm rim and return are unchanged.",
+      "parameters_frame_dy_gain": [
+        [
+          8058,
+          1,
+          0.82
+        ],
+        [
+          8070,
+          0.7,
+          0.84
+        ],
+        [
+          8077,
+          1.25,
+          0.85
+        ],
+        [
+          8087,
+          1,
+          0.84
+        ],
+        [
+          8098,
+          1.2,
+          0.82
+        ],
+        [
+          8117,
+          1,
+          0.86
+        ]
+      ]
+    },
+    {
+      "id": "D4_LATE_CAP_DARKNESS",
+      "change": "Keep C shortened turn geometry,1.4px width and cap_mix timing. Change only its RGB/alpha from70/55/73 at0.6*mix to30/24/39 at0.98*mix. This avoids lightening the overlapping black shaft and retains a short dark cap without the old broad projecting hook. Early band through8081 and shaft geometry/color/width remain exact C."
+    }
+  ],
+  "preservation_and_checks": {
+    "method": "Coordinate recorder only; guarded field replaced by stub, no shader/render executed.",
+    "frames": 60,
+    "syntax_compile": "passed",
+    "same_camera_body_motion_table": true,
+    "helper_identity": {
+      "_math_node": {
+        "text_identical": true,
+        "ast_identical": true,
+        "sha256": "fb6c2d1b5fcb5b87b955f19c9dcdd040c6086fa9a45bc2ab091b22ee91b6f8cd"
+      },
+      "_surface_reflection": {
+        "text_identical": true,
+        "ast_identical": true,
+        "sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476"
+      }
+    },
+    "only_q8_two_control_y_changed": true,
+    "q8_endpoints_q9_wrist_return_all_handcap_and_cuff_paths_identical": true,
+    "all_other_contours_and_material_paths_identical_except_late_cap_color": true,
+    "late_shaft_geometry_color_width_identical": true,
+    "max_hand_crossings": 0,
+    "max_finger_outside": 0,
+    "max_lower_curve_delta_design": 3.874313461371571,
+    "new_plane_guide_outside_max": 0,
+    "main_crease_guide_outside_max": 0,
+    "candidate_sha256": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6"
+  },
+  "preserved_scope": [
+    "Camera/layout and coupled load table; head call and head helper.",
+    "All body, front garment, far sleeve, legs/feet and contact contours.",
+    "Full near cuff and covered arm endpoint; hand cap/finger paths and wrist-return cubic.",
+    "Main face gradient, inner warm return, upper rim and short elbow crease.",
+    "Guarded helper text and AST; no dynamic closeup import.",
+    "Room/contact/FX/cache/source dependencies and active character file untouched by this proposal."
+  ],
+  "guard_source_helper_sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+  "actual_gate": {
+    "frames": [
+      8058,
+      8070,
+      8087,
+      8098,
+      8117
+    ],
+    "why": [
+      "8058: newly corrected lower outline and early plane.",
+      "8070: strongest lower plane and crease; unchanged middle silhouette.",
+      "8087: distinct gray-plane key and band-cap transition.",
+      "8098: largest restored lower area, plane/crease interaction and cap.",
+      "8117: restored late area under push-in, crease contrast and cap."
+    ],
+    "review_criteria": [
+      "Gray area reaches the source boundary without a new belly, intersection or visible seam at fixed endpoints.",
+      "Source main crease and lower plane remain separated by the lighter narrow transition; no broad opaque stripe or black trough.",
+      "No field filament/endpoint flare outside the filled arm.",
+      "Cap darkens at the correct height without a projecting hook; shaft stays aligned.",
+      "Wrist/cuff attachment, feet and other unchanged body junctions remain intact."
+    ],
+    "then": "Actual current-scene60-frame comparison remains necessary, including8077,8078–8086 transition and impacts8099/8108. No propagation to new scenes from this coordinate check."
+  },
+  "private_evidence": [
+    "private_reference/body_qa/hand_d/source_c_cross_sections.json",
+    "private_reference/body_qa/hand_d/source_lower_curve_landmarks.json",
+    "private_reference/body_qa/hand_d/lower_boundary_fit.json",
+    "private_reference/body_qa/hand_d/late_cap_probes.json",
+    "private_reference/body_qa/hand_d/LOWER_BOUNDARY_F008058.png",
+    "private_reference/body_qa/hand_d/LOWER_BOUNDARY_F008098.png",
+    "private_reference/body_qa/hand_d/LOWER_BOUNDARY_F008117.png",
+    "private_reference/body_qa/hand_d/geometry_checks.json"
+  ],
+  "limitations": [
+    "Coordinate-only all60 checks do not execute Blender materials or prove visual match.",
+    "No D render, image approval, motion pass or final scene pass has occurred.",
+    "No new anatomical structure or hidden/occluded detail was inferred."
+  ]
+}

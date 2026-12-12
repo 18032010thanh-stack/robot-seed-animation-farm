@@ -52,3 +52,5 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 
 - `qa/native_outputs_checkpoint_basin_f_g.json`: two isolated basin F/G native frames and editable scenes, retained as unapproved method evidence.
 - `qa/native_outputs_checkpoint_guarded_repairs.json`:25native R06b/R06c/R09b/basinH/HandC/R09c frames with25editable scenes, committed source bindings and the existing cache dependency.
+
+Local key-frame archives are created by `tools/archive_native_keys.py --spec PATH`. It verifies every PNG receipt, saved scene, committed source bundle and native-cache dependency before packaging. The supplied `control/tools/artifact_manager.py` remains responsible for Actions downloads. An archive is evidence preservation, never visual approval.

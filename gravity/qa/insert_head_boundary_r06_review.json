@@ -1,0 +1,287 @@
+{
+  "status": "READ_ONLY_SOURCE_AND_ACTUAL_BOUNDARY_AUDIT_NOT_SCENE_PASS",
+  "scope": "Round-head gray-to-ink boundary in source/native insert at8118/8122/8126/8130; distinguish its absence from the separate chest/neck contour at8137/8143. No head, material, layer or camera edit; no render.",
+  "artifacts": [
+    {
+      "frame": 8118,
+      "native_revision": "R06B",
+      "native_renderer_source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+      "native_png_sha256": "94537bf89d5ce6146ea3bfbe687dcd185966955cb31a43df2f628140bd9673d5",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "cd2b7fd5f95db0e3ef3ad5868c628e41ac08a6d04165de2f1175ba6ee2779b14"
+    },
+    {
+      "frame": 8122,
+      "native_revision": "R06B",
+      "native_renderer_source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+      "native_png_sha256": "24ab953a50d6dad248aed83ea8fa867cde88e496d3e9161e3d9c1389392d22ac",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "825178d5d538ff203d696b302dad94122cf40490ff5873d518b7ab56bce1d019"
+    },
+    {
+      "frame": 8126,
+      "native_revision": "R06B",
+      "native_renderer_source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+      "native_png_sha256": "39927adb8992648bb7e26c3755ab0d9d2af7c38d0d20c62e836b369b297b937f",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7"
+    },
+    {
+      "frame": 8130,
+      "native_revision": "R06C",
+      "native_renderer_source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+      "native_png_sha256": "ad5e66a92430630d1cde8ec2f8ae413b43eb59fc7d9b40bfa9c8e1aac375fd9e",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "fd764dde6e7d33cdb2d51f7bd15d23a3ab9c4415b0611403d308670ea38cd143"
+    },
+    {
+      "frame": 8137,
+      "native_revision": "R06C",
+      "native_renderer_source_sha256": "f3ac64304ea79e3f8e1bf3c5d5a25bbb764549d951bec5613dbfe7124bb1a476",
+      "native_png_sha256": "e9d1129d47e17bf14ecf17a03c4db3b545f29d0bc9cd6bebdfed2f5f63d1477f",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d"
+    },
+    {
+      "frame": 8143,
+      "native_revision": "R06B",
+      "native_renderer_source_sha256": "ce6b4481d21976c7aae26f9309e3cede1c70038d5ff35bf1dcfcfaa72be30741",
+      "native_png_sha256": "0d4fe2d64ac69dea1428cec2ce3dfd64751dc5e7a5dabbcc80044fd678701a4b",
+      "native_receipt_hash_matches": true,
+      "source_png_sha256": "f8edb197b822868fed1019720c7c5c831ba152b0c20d314d57ea4b9b59dda0f9"
+    }
+  ],
+  "coordinate_space": "960x540 design coordinates; original source/native1920x1080 files; zero temporal shift.",
+  "measurement_method": "After visually identifying the round-head gray region in full source frames and paired native-pixel crops, take the first downward luma30 crossing near that edge at each column. RGB is median-filtered horizontally across3 original columns only. Luma25/20 crossings and local RGB are kept privately as diagnostics. This measures the gray-fill-to-ink transition, not the outer end of an entire dark run.",
+  "uncertainty_design_px": "Approximately0.5–1px. At8126 x700 the source minimum luma is about25.2, so luma25/20 cannot locate that edge; the clear gray drop to luma28 at78.5 supports the luma30 measurement. Do not treat the following dark background/cloth as head thickness.",
+  "multi_column_table": [
+    {
+      "frame": 8118,
+      "time_seconds": 270.6,
+      "columns_x": [
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750
+      ],
+      "source_gray_to_ink_y": [
+        82.5,
+        91.0,
+        96.0,
+        97.5,
+        96.5,
+        92.0,
+        84.5
+      ],
+      "native_gray_to_ink_y": [
+        70.5,
+        84.0,
+        92.0,
+        96.0,
+        96.0,
+        92.5,
+        85.0
+      ],
+      "native_minus_source_y": [
+        -12.0,
+        -7.0,
+        -4.0,
+        -1.5,
+        -0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "frame": 8122,
+      "time_seconds": 270.73333333333335,
+      "columns_x": [
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750
+      ],
+      "source_gray_to_ink_y": [
+        81.5,
+        90.0,
+        95.0,
+        96.5,
+        95.5,
+        91.0,
+        83.5
+      ],
+      "native_gray_to_ink_y": [
+        75.5,
+        89.0,
+        97.0,
+        101.0,
+        101.5,
+        97.5,
+        90.5
+      ],
+      "native_minus_source_y": [
+        -6.0,
+        -1.0,
+        2.0,
+        4.5,
+        6.0,
+        6.5,
+        7.0
+      ]
+    },
+    {
+      "frame": 8126,
+      "time_seconds": 270.8666666666667,
+      "columns_x": [
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750
+      ],
+      "source_gray_to_ink_y": [
+        64.0,
+        72.0,
+        77.0,
+        79.0,
+        78.5,
+        74.0,
+        66.5
+      ],
+      "native_gray_to_ink_y": [
+        60.5,
+        73.5,
+        82.0,
+        86.0,
+        86.0,
+        82.5,
+        75.0
+      ],
+      "native_minus_source_y": [
+        -3.5,
+        1.5,
+        5.0,
+        7.0,
+        7.5,
+        8.5,
+        8.5
+      ]
+    },
+    {
+      "frame": 8130,
+      "time_seconds": 271.0,
+      "columns_x": [
+        600,
+        625,
+        650,
+        675,
+        700,
+        725,
+        750
+      ],
+      "source_gray_to_ink_y": [
+        13.0,
+        21.5,
+        27.0,
+        29.5,
+        29.0,
+        25.0,
+        18.5
+      ],
+      "native_gray_to_ink_y": [
+        1.5,
+        15.0,
+        23.0,
+        27.0,
+        27.0,
+        23.5,
+        16.0
+      ],
+      "native_minus_source_y": [
+        -11.5,
+        -6.5,
+        -4.0,
+        -2.5,
+        -2.0,
+        -1.5,
+        -2.5
+      ]
+    }
+  ],
+  "observed_head_timing": [
+    {
+      "interval": [
+        8118,
+        8122
+      ],
+      "source": "Across all measured columns, gray edge rises1px.",
+      "native": "Drops about5–5.5px.",
+      "finding": "The native head inherits seat compression, while the source lower-head arc nearly holds then rises slightly."
+    },
+    {
+      "interval": [
+        8118,
+        8126
+      ],
+      "source": "Rises about18–19px.",
+      "native": "Rises about10px.",
+      "finding": "Native head lift lags the source by roughly8–9px after removing the static arc-shape difference."
+    },
+    {
+      "interval": [
+        8118,
+        8130
+      ],
+      "source": "Rises approximately66–69.5px depending on column.",
+      "native": "Rises approximately69px.",
+      "finding": "The endpoint lift is close, but this does not validate the intermediate timing."
+    }
+  ],
+  "observed_shape_difference": "At8118, the native gray edge is12px too high atx600,7px at625 and4px at650, while x700–750 are within0.5px. Similar left-side shape residual remains at8130. A single vertical offset cannot fix this arc. This is separate from the8122/8126 motion error.",
+  "late_boundary_identification": {
+    "8137": "The real round head is absent in both source and native. The native curved black edge aroundx675–725,y14–20 is the CHEST upper-return contour, not a remaining head arc. Source chest has its own folds and separate warm surface; that contour mismatch needs separate chest/neck handling.",
+    "8143": "The round head is absent in both. The visible large gray pointed surface and its two long folds are chest/front cloth, not head or chin.",
+    "communication_correction": "An initial visual message mislabeled the native8137 upper-return arc as head. This was corrected to root and analysis_end before proposing any head edit, after checking the exact B/C snapshots and contour bounds. Do not use that superseded interpretation as evidence."
+  },
+  "source_implementation_crosscheck": {
+    "head_tail_text_sha256_B_C_active": "07f7d9266498b201a488f3ffdf350189864455e881dd867f9bce7d57820db3f5",
+    "base_head_path_max_y": 101.612750764544,
+    "frame8137_chin_dy": -110.836734693878,
+    "frame8137_head_path_max_y": -9.223983929334,
+    "frame8137_conservative_max_including_half_10px_stroke": -4.223983929334,
+    "inference": "The frozen head geometry cannot create an on-screen arc at8137. draw_closeup calls _upper_crop without a later global translation.",
+    "identified_chest_upper_return_curve_y_at8137": {
+      "x675": 14.4608224314,
+      "x700": 18.4504348135,
+      "x725": 13.3252866658,
+      "x750": 1.3277198167
+    },
+    "B_vs_C_native_head_roi8130": {
+      "design_box": [
+        600,
+        0,
+        750,
+        35
+      ],
+      "max_rgb_delta": 0,
+      "changed_pixels": 0
+    },
+    "scope": "Code identity supports mapping rendered contours; the observed source/native image table remains the visual evidence."
+  },
+  "implication_for_integration": "The too-low native head at8122/8126 can occlude more of the right reflective surface than the source. Correcting its temporal track and left arc is a separate dependency from tuning the material. The8137 extra upper-return arc belongs to chest/neck geometry and will not be fixed by moving the already off-screen head.",
+  "limits": [
+    "Only these six requested timestamps visually audited; no claim of exact head exit frame between8130 and8137.",
+    "This does not approve head material, face, full insert motion, reflected material, chest geometry or whole-scene graphics.",
+    "No inferred hidden anatomy or reinterpreted pointed chest as a face."
+  ],
+  "private_evidence_directory": "private_reference/qa/head_insert_boundary_r06",
+  "private_numeric_evidence": "private_reference/qa/head_insert_boundary_r06/gray_ink_probes.json"
+}

@@ -1943,7 +1943,7 @@
       8137
     ],
     "review": "qa/insert_r06c_actual_review.json",
-    "next_candidate": "R06e from retained C; D global layer inversion rejected",
+    "next_candidate": "F from frozen E, with measured head baseline/timing correction; no change based on disproved head-at8137 hypothesis.",
     "scene_final_pass": false
   },
   "visual_review_r06b": {
@@ -1985,5 +1985,17 @@
     "status": "REJECTED_CRITICAL_8130_OCCLUSION_REGRESSION",
     "adopted": false,
     "remaining_keys": "HOLD"
-  }
+  },
+  "repair_r06e_candidate": {
+    "candidate": "qa/reproposals/closeup_r06e.py",
+    "module_sha256": "a12923edfe97386415b7c0db22e02b9ae10948d6468c33c21d1a67017c5c2e7f",
+    "source_sha256": "f8e99483d13765edcc86fde745b4b7254d373374e7d353cd00fbe4b6eefe28aa",
+    "actual_frames": [
+      8130
+    ],
+    "actual_review": "qa/insert_r06e_actual_review.json",
+    "status": "ACTUAL_BAND_WIDTH_IMPROVED_HEAD_BASELINE_TIMING_REPAIR_PENDING",
+    "adopted": false
+  },
+  "head_boundary_evidence": "qa/insert_head_boundary_r06_review.json"
 }

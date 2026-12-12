@@ -1,0 +1,176 @@
+{
+  "status": "ACTUAL_F8130_LOCAL_MATERIAL_GAIN_NO_NEW_CRITICAL_REGRESSION_NOT_SCENE_APPROVED",
+  "module_sha256": "a12923edfe97386415b7c0db22e02b9ae10948d6468c33c21d1a67017c5c2e7f",
+  "source_sha256": "f8e99483d13765edcc86fde745b4b7254d373374e7d353cd00fbe4b6eefe28aa",
+  "native_png_sha256": "8034569c582f39f06520a90d1bd3eee488a449a4e447a2bcedde3a9ea8f86578",
+  "frame": 8130,
+  "source_time_seconds": 271.0,
+  "manifest": "outputs/compare-closeup-r06e/ARTIFACT_MANIFEST.json",
+  "reviewed_evidence": [
+    "outputs/compare-closeup-r06e/RIGHT_F008130.png",
+    "outputs/compare-closeup-r06e/WRIST_F008130.png"
+  ],
+  "reference_resolution": [
+    1920,
+    1080
+  ],
+  "temporal_shift_frames": 0,
+  "gains": [
+    "The full source-visible warm band remains visible. Dblack curved chest-occlusion regression is absent because Corder is restored.",
+    "Band is narrower and less heavy than C. Atx672the measured R-B half-width changes16.5→10.75designpx, matching source10.75. Atx725it changes16.25→10.75, toward source8.",
+    "The proven Cwrist guard and bone junction are retained; their comparison crops have no pixel changes."
+  ],
+  "remaining": [
+    "Band still reads as an overly regular smooth tube, particularly the initial left stem and the consistent shaded cross-section.",
+    "Equal width atx672does not mean a matched profile: source half-maximum interval is[-4.25,+6.5]abouty71; Eis[-6.25,+4.5], so its distribution is about2pxhigher despite similar peak location.",
+    "Atx725band remains about2.75pxwider than source and its peak/color differ.",
+    "Gray caps and right-arm/fold shading remain visibly different. Other documented body/material/basin differences are outside this local repair."
+  ],
+  "auxiliary_measurements": {
+    "frame": 8130,
+    "profiles": [
+      {
+        "anchor": [
+          672,
+          71
+        ],
+        "order": [
+          "source",
+          "C",
+          "E"
+        ],
+        "measurements": [
+          {
+            "width_design": 10.75,
+            "peak_RGB": [
+              215.33,
+              182.33,
+              139.0
+            ],
+            "peak_offset": 0.0,
+            "half_max_interval": [
+              -4.25,
+              6.5
+            ]
+          },
+          {
+            "width_design": 16.5,
+            "peak_RGB": [
+              215.0,
+              181.0,
+              134.0
+            ],
+            "peak_offset": 0.5,
+            "half_max_interval": [
+              -10.0,
+              6.5
+            ]
+          },
+          {
+            "width_design": 10.75,
+            "peak_RGB": [
+              211.0,
+              178.33,
+              137.0
+            ],
+            "peak_offset": 0.5,
+            "half_max_interval": [
+              -6.25,
+              4.5
+            ]
+          }
+        ]
+      },
+      {
+        "anchor": [
+          725,
+          70
+        ],
+        "order": [
+          "source",
+          "C",
+          "E"
+        ],
+        "measurements": [
+          {
+            "width_design": 8.0,
+            "peak_RGB": [
+              207.33,
+              174.33,
+              132.33
+            ],
+            "peak_offset": -2.0,
+            "half_max_interval": [
+              -5.25,
+              2.75
+            ]
+          },
+          {
+            "width_design": 16.25,
+            "peak_RGB": [
+              215.67,
+              181.67,
+              134.67
+            ],
+            "peak_offset": -0.5,
+            "half_max_interval": [
+              -11.0,
+              5.25
+            ]
+          },
+          {
+            "width_design": 10.75,
+            "peak_RGB": [
+              211.67,
+              179.67,
+              137.67
+            ],
+            "peak_offset": -0.5,
+            "half_max_interval": [
+              -7.25,
+              3.5
+            ]
+          }
+        ]
+      }
+    ],
+    "pixel_preservation": {
+      "wrist_design_crop": [
+        80,
+        40,
+        250,
+        180
+      ],
+      "wrist_max_RGB_difference": 0.0,
+      "junction_design_crop": [
+        320,
+        150,
+        390,
+        225
+      ],
+      "junction_max_RGB_difference": 0.0,
+      "below_design_y200_max_RGB_difference": 0.0,
+      "below_design_y200_changed_pixels": 0
+    }
+  },
+  "measurement_limit": "R-B half-width assists local diagnosis; it is not a visual similarity score or a final gate.",
+  "head_and_contour_correction": {
+    "8137_head_hypothesis": "REJECTED",
+    "evidence_from_independent_agent": "Snapshot B/C/active use the same head block. At8137the actual head path maxy is−9.224; adding5pxhalf-stroke remains outside frame. The visible top arc nearx650--735/y0--20 belongs to chest/neck contour, not the round head.",
+    "consequence": "Do not move the head to remove that arc or force an anatomical layer assignment. Head and chest require separate evidence.",
+    "8122_8126": "Multi-column gray→ink measurements are still being completed. The observed8126difference is real; no single-column run or late-arc guess is used as a correction target here.",
+    "E_head_change": false
+  },
+  "decision": {
+    "local_E8130_band": "MEANINGFUL_GAIN_NO_D_OCCLUSION_REGRESSION",
+    "G1": "NOT_PASSED",
+    "G2": "NOT_PASSED",
+    "E8126_E8137": "HOLD per parent pending multi-column contour/timing identification. Do not spend renders on known unresolved pose/occlusion until the bounded evidence is ready.",
+    "E8133_E8139_E8143": "NOT_RENDERED; no inference of pass.",
+    "batch26": "HOLD",
+    "next": "Keep E frozen. Next isolated candidate may combine E local material with only head-key corrections supported by multi-column observations; chest contour is a separate cause and must not be mislabeled head."
+  },
+  "source_edits_during_review": false,
+  "central_QA_edited": false,
+  "no_completion_claim": "One actual frame has a local material gain; no whole-insert graphic/motion/final pass."
+}

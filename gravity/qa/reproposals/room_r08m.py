@@ -1,0 +1,1039 @@
+"""Observed gravity chamber at source 269.933 s, authored native contours.
+
+Coordinates are the reference's 960 x 540 display space. This draws only the
+room; character, chalk skeleton, x50 label and arrows belong to the actor/FX.
+Every primitive is emitted as Blender geometry by native_canvas.Canvas.
+No image, source frame, Cairo surface or custom render engine is used.
+"""
+from math import sin, cos, pi, atan2
+import random
+
+
+REFERENCE_ROOM = {
+    'source_seconds': 269.933,
+    'reference_size': [960, 540],
+    'wall_corner': [527, 293],
+    'corner_face_edges_x': [509, 527, 544],
+    'vault_center_radii': [-19, 140, 250, 188],
+    'window_quad': [[348, 113], [450, 132], [450, 218], [347, 205]],
+    'tally_bounds': [240, 174, 104, 111],
+    'vent_quad': [[379, 48], [426, 60], [425, 94], [379, 82]],
+    'right_hanging_slats_bounds': [733, 191, 57, 65],
+    'floor_contact': [453, 350],
+    'floor_outer_ring': [638, 363, 286, 37],
+    'floor_outer_ring_angle_radians': .05,
+    'status': 'authored from observed image; native render comparison still required',
+}
+
+
+def _poly(p, pts, color, outline=None, width=1):
+    p.path([*pts[0], *pts[1:], 'Z'], color, outline, width)
+
+
+def _batch_lines(p, paths, color, width):
+    c = p.c
+    c.new_path()
+    for pts in paths:
+        if len(pts) < 2:
+            continue
+        c.move_to(*pts[0])
+        for v in pts[1:]:
+            c.line_to(*v)
+    c.set_source(color)
+    c.set_line_width(width)
+    c.stroke()
+
+
+def _elliptic_band(p, cx, cy, rx, ry, irx, iry, a, b, color):
+    n = max(3, int(abs(b - a) * 16))
+    outer = [(cx + rx*cos(a+(b-a)*j/n), cy + ry*sin(a+(b-a)*j/n)) for j in range(n+1)]
+    inner = [(cx + irx*cos(a+(b-a)*j/n), cy + iry*sin(a+(b-a)*j/n)) for j in range(n, -1, -1)]
+    _poly(p, outer+inner, color)
+
+
+def _soft_field(p, x, y, rx, ry, stops):
+    """Native shader ellipse with an authored intensity profile."""
+    p.c.save();p.c.translate(x,y);p.c.scale(rx,ry)
+    p.el(0,0,1,1,p.grad((0,0,1),stops))
+    p.c.restore()
+
+
+def _material_wear(p, fill, amplitude=.12, scale=.5, alpha_variation=0):
+    """Subtle native procedural surface variation; no image-backed inputs.
+
+    The UVs are authored screen-plane geometry coordinates. This breaks the
+    untextured decal appearance without adding unrelated decorative objects.
+    """
+    if not hasattr(p,'_materials'):
+        return  # Geometry-count inspection uses a minimal non-rendering pad.
+    mat=p._material(fill)
+    if mat.get('room_surface_wear'):
+        return
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next((n for n in nodes if n.bl_idname=='ShaderNodeUVMap'),None)
+    if uv is None:
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='3D'
+    noise.inputs['Scale'].default_value=scale
+    noise.inputs['Detail'].default_value=2.6
+    noise.inputs['Roughness'].default_value=.66
+    links.new(uv.outputs['UV'],noise.inputs['Vector'])
+    variation=nodes.new('ShaderNodeMapRange')
+    variation.inputs['From Min'].default_value=0
+    variation.inputs['From Max'].default_value=1
+    variation.inputs['To Min'].default_value=1-amplitude
+    variation.inputs['To Max'].default_value=1+amplitude
+    links.new(noise.outputs['Fac'],variation.inputs['Value'])
+    multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY'
+    multiply.inputs[0].default_value=1
+    if emission.inputs['Color'].is_linked:
+        old=emission.inputs['Color'].links[0]
+        source=old.from_socket;links.remove(old)
+        links.new(source,multiply.inputs[1])
+    else:
+        multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+    links.new(variation.outputs['Result'],multiply.inputs[2])
+    links.new(multiply.outputs['Color'],emission.inputs['Color'])
+    if alpha_variation:
+        surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+        factor=nodes.new('ShaderNodeMapRange')
+        factor.inputs['From Min'].default_value=0
+        factor.inputs['From Max'].default_value=1
+        factor.inputs['To Min'].default_value=1-alpha_variation
+        factor.inputs['To Max'].default_value=1+alpha_variation
+        links.new(noise.outputs['Fac'],factor.inputs['Value'])
+        alpha=nodes.new('ShaderNodeMath');alpha.operation='MULTIPLY'
+        if surface.inputs[0].is_linked:
+            old=surface.inputs[0].links[0]
+            source=old.from_socket;links.remove(old)
+            links.new(source,alpha.inputs[0])
+        else:
+            alpha.inputs[0].default_value=surface.inputs[0].default_value
+        links.new(factor.outputs['Result'],alpha.inputs[1])
+        links.new(alpha.outputs[0],surface.inputs[0])
+    mat['room_surface_wear']=True
+
+
+def _painted_surface(p, fill, strength=.42, xy_scale=(.055,.045)):
+    """Broad native pigment variation, separate from subpixel surface grain.
+
+    Source8098 has large uneven paint planes as well as scratches. The old
+    wear scale supplied only tiny grain; changing its amount could not supply
+    the missing scale. This uses authored coordinates and native noise only.
+    The insert's existing _material_wear utility is intentionally unchanged.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    mat=p._material(fill)
+    if mat.get('painted_surface_r08'):
+        return
+    nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next((n for n in nodes if n.bl_idname=='ShaderNodeUVMap'),None)
+    if uv is None:
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    coord=nodes.new('ShaderNodeVectorMath');coord.operation='MULTIPLY'
+    coord.inputs[1].default_value=(*xy_scale,1.)
+    links.new(uv.outputs['UV'],coord.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='2D'
+    noise.inputs['Scale'].default_value=1
+    noise.inputs['Detail'].default_value=3.2
+    noise.inputs['Roughness'].default_value=.68
+    links.new(coord.outputs['Vector'],noise.inputs['Vector'])
+    variation=nodes.new('ShaderNodeMapRange');variation.clamp=True
+    for key,value in [('From Min',.29),('From Max',.72),
+                      ('To Min',1-strength),('To Max',1+strength)]:
+        variation.inputs[key].default_value=value
+    links.new(noise.outputs['Fac'],variation.inputs['Value'])
+    multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY'
+    multiply.inputs[0].default_value=1
+    if emission.inputs['Color'].is_linked:
+        old=emission.inputs['Color'].links[0];source=old.from_socket;links.remove(old)
+        links.new(source,multiply.inputs[1])
+    else:
+        multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+    links.new(variation.outputs['Result'],multiply.inputs[2])
+    links.new(multiply.outputs['Color'],emission.inputs['Color'])
+    mat['painted_surface_r08']=True
+
+
+def _seam_paint_loss(p, paths, seed=486):
+    """Small irregular pale chips on actual plate joints, not scattered dots."""
+    r=random.Random(seed);groups=[[],[],[]]
+    for a,b in paths:
+        dx,dy=b[0]-a[0],b[1]-a[1];length=(dx*dx+dy*dy)**.5
+        tangent=(dx/length,dy/length);normal=(-tangent[1],tangent[0])
+        at=r.uniform(1,4)
+        while at<length-2:
+            at+=r.uniform(3.8,8.8)
+            if r.random()<.19:continue
+            x=a[0]+tangent[0]*at;y=a[1]+tangent[1]*at
+            width=r.uniform(.6,2.5);side=r.choice([-1,1]);reach=r.uniform(.5,2.1)*side
+            pts=[(x-tangent[0]*width,y-tangent[1]*width),
+                 (x+normal[0]*reach,y+normal[1]*reach),
+                 (x+tangent[0]*width*.45+normal[0]*reach*.5,
+                  y+tangent[1]*width*.45+normal[1]*reach*.5),
+                 (x+tangent[0]*width,y+tangent[1]*width)]
+            groups[r.randrange(3)].append(pts)
+    for shapes,color in zip(groups,['b3a5ac4c','a59aa840','958a9f43']):
+        for shape in shapes:
+            # Overlapping losses are separate paint layers, not fill holes.
+            # Keep each simple contour independent for native tessellation.
+            _poly(p,shape,color)
+        _material_wear(p,color,.3,.47,.4)
+
+
+def _wall_illumination_field(p):
+    """Low-order source-measured illumination on native wall layers only.
+
+    Six scalar coefficients per channel/side replace repeated global color
+    guesses. No raster is sampled here. The coefficients are fitted from QA
+    medians; qa/wall_field_fit_r08.json records the masks and uncertainty.
+    Copied materials isolate subsequent window/door/props/floor materials.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    import bpy
+    from native_canvas import _inverse, _affine_point
+    name='GravityWallIlluminationR08C'
+    group=bpy.data.node_groups.get(name)
+    if group is None:
+        group=bpy.data.node_groups.new(name,'ShaderNodeTree')
+        group.interface.new_socket(name='Factor',in_out='OUTPUT',socket_type='NodeSocketColor')
+        nodes=group.nodes;links=group.links
+        output=nodes.new('NodeGroupOutput')
+        coordinates=nodes.new('ShaderNodeUVMap');coordinates.uv_map='RoomDesignUV'
+        separate=nodes.new('ShaderNodeSeparateXYZ')
+        links.new(coordinates.outputs['UV'],separate.inputs[0])
+        def math(op,a,b=None):
+            n=nodes.new('ShaderNodeMath');n.operation=op
+            for index,value in enumerate((a,b)):
+                if value is None:continue
+                if isinstance(value,(int,float)):n.inputs[index].default_value=value
+                else:links.new(value,n.inputs[index])
+            return n.outputs[0]
+        x=separate.outputs['X'];y=separate.outputs['Y']
+        u=math('DIVIDE',math('SUBTRACT',x,480),250)
+        v=math('DIVIDE',math('SUBTRACT',y,145),145)
+        u=math('MAXIMUM',-1.1,math('MINIMUM',1.8,u))
+        v=math('MAXIMUM',-1.0,math('MINIMUM',1.0,v))
+        basis=[1,u,v,math('MULTIPLY',u,v),math('MULTIPLY',u,u),math('MULTIPLY',v,v)]
+        coefficients={
+            'left':[
+                [.2304349148,1.2183636539,.3821169167,.1492620746,.1407297059,-.4549785651],
+                [-.0416344644,.9582259991,.1704129692,-.4587403057,.4726149557,-.3906948578],
+                [-.1568213764,.1872010843,-.0790909192,-.7890862097,.3796011275,-.3442239814]],
+            'right':[
+                [1.2279451186,-2.7175352676,.8695141050,-.2879849898,.9492083042,-.2465474661],
+                [1.1223701412,-2.4083510194,.7713069256,-.2923569607,.7878051852,-.1823294853],
+                [.7086941235,-1.2196391534,.3966011863,.0393652266,.2104852665,-.3265175324]]}
+        fields={}
+        for side,channels in coefficients.items():
+            combine=nodes.new('ShaderNodeCombineXYZ')
+            for i,c in enumerate(channels):
+                value=c[0]
+                for coefficient,term in zip(c[1:],basis[1:]):
+                    value=math('ADD',value,math('MULTIPLY',coefficient,term))
+                factor=math('POWER',2.718281828459045,value)
+                factor=math('MAXIMUM',.25,math('MINIMUM',1.8,factor))
+                links.new(factor,combine.inputs[i])
+            fields[side]=combine.outputs[0]
+        side_mix=nodes.new('ShaderNodeMixRGB');side_mix.blend_type='MIX'
+        links.new(math('GREATER_THAN',x,527),side_mix.inputs[0])
+        links.new(fields['left'],side_mix.inputs[1]);links.new(fields['right'],side_mix.inputs[2])
+        # The two raised corner strips were measured separately and already
+        # have matching values. They are outside the fitted wall-panel mask.
+        active=math('MAXIMUM',math('LESS_THAN',x,508.5),math('GREATER_THAN',x,544.5))
+        corner_mix=nodes.new('ShaderNodeMixRGB');corner_mix.blend_type='MIX'
+        links.new(active,corner_mix.inputs[0]);corner_mix.inputs[1].default_value=(1,1,1,1)
+        links.new(side_mix.outputs[0],corner_mix.inputs[2]);links.new(corner_mix.outputs[0],output.inputs['Factor'])
+    copies={};inverse_canvas=_inverse(p.c.matrix)
+    for obj in list(p.collection.all_objects):
+        if obj.type!='MESH' or obj.get('canvas_order',0)<=1:continue
+        # All layers, including locally transformed glow ellipses, share the
+        # room's authored coordinates. This keeps illumination attached to
+        # the room during the actual8058–8117 camera movement and overscan.
+        design_uv=obj.data.uv_layers.new(name='RoomDesignUV')
+        for loop in obj.data.loops:
+            vertex=obj.data.vertices[loop.vertex_index].co
+            design_uv.data[loop.index].uv=_affine_point(inverse_canvas,(vertex.x,-vertex.y))
+        old=obj.data.materials[0]
+        if old.name not in copies:
+            new=old.copy();new.name=old.name+'_wall_lit'
+            nodes=new.node_tree.nodes;links=new.node_tree.links
+            em=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+            correction=nodes.new('ShaderNodeGroup');correction.node_tree=group
+            multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
+            if em.inputs['Color'].is_linked:
+                link=em.inputs['Color'].links[0];source=link.from_socket;links.remove(link)
+                links.new(source,multiply.inputs[1])
+            else:multiply.inputs[1].default_value=em.inputs['Color'].default_value
+            links.new(correction.outputs['Factor'],multiply.inputs[2]);links.new(multiply.outputs[0],em.inputs['Color'])
+            new['native_low_order_wall_illumination']=True;copies[old.name]=new
+        obj.data.materials[0]=copies[old.name]
+
+
+FLOOR_FIELD = {
+    # Fitted against 401 median source samples, excluding actor and contact
+    # details. These are a few shader parameters, never source image pixels.
+    # Full method and predicted errors: qa/floor_field_fit_r04.json.
+    'y_knots': (320.,350.,410.,470.,550.),
+    'base_linear_rgb': (
+        (.0092159213,.0114165008,.0590097839),
+        (.0205963788,.0286006914,.0804386578),
+        (.0162114224,.0237611552,.0726698915),
+        (.0150536477,.0223487864,.0692305349),
+        (.0219204696,.0297185451,.0771585996)),
+    'warm': (452.8887414,343.4014880,196.5165409,21.1530374,3.6588816,
+             (.1978524995,.1829973587,.1612172754)),
+    'cool': (439.4966439,365.0,234.1409006,158.8653557,2.0,
+             (.0285559939,.0419452249,.0859369658)),
+}
+
+
+def _encode_linear_rgb(values):
+    return tuple(12.92*c if c<=.0031308 else 1.055*c**(1/2.4)-.055
+                 for c in values)+(1.,)
+
+
+def _floor_lighting(p, fill):
+    """Replace opaque glow overlays with two fitted fields in the floor shader.
+
+    Each field is exp(-elliptical_radius ** power), scaled in linear RGB.
+    The blue ambient field extends into the foreground; the warm field is
+    localized around the source contact area and has no opacity plateau.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    mat=p._material(fill);nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap')
+    separate=nodes.new('ShaderNodeSeparateXYZ');links.new(uv.outputs['UV'],separate.inputs[0])
+    old=emission.inputs['Color'].links[0]
+    color_socket=old.from_socket;links.remove(old)
+    def math_node(operation,a,b=None):
+        node=nodes.new('ShaderNodeMath');node.operation=operation
+        for index,value in enumerate((a,b)):
+            if value is None:continue
+            if isinstance(value,(int,float)):node.inputs[index].default_value=value
+            else:links.new(value,node.inputs[index])
+        return node.outputs[0]
+    for field in (FLOOR_FIELD['warm'],FLOOR_FIELD['cool']):
+        cx,cy,sx,sy,power,coefficient=field
+        dx=math_node('DIVIDE',math_node('SUBTRACT',separate.outputs['X'],cx),sx)
+        dy=math_node('DIVIDE',math_node('SUBTRACT',separate.outputs['Y'],cy),sy)
+        radius2=math_node('ADD',math_node('MULTIPLY',dx,dx),math_node('MULTIPLY',dy,dy))
+        exponent=radius2 if power==2 else math_node('POWER',radius2,power/2)
+        value=math_node('POWER',2.718281828459045,math_node('MULTIPLY',exponent,-1))
+        field_color=nodes.new('ShaderNodeMixRGB');field_color.blend_type='MULTIPLY'
+        field_color.inputs[0].default_value=1
+        field_color.inputs[1].default_value=(*coefficient,1)
+        links.new(value,field_color.inputs[2])
+        addition=nodes.new('ShaderNodeMixRGB');addition.blend_type='ADD'
+        addition.inputs[0].default_value=1
+        links.new(color_socket,addition.inputs[1]);links.new(field_color.outputs['Color'],addition.inputs[2])
+        color_socket=addition.outputs['Color']
+    links.new(color_socket,emission.inputs['Color'])
+    mat['analytic_floor_field']='R04: two fitted scalar fields; no raster inputs'
+
+
+def draw_room(p):
+    """Emit the chamber at the original camera layout; caller owns finalize()."""
+    r = random.Random(269933)
+    # Continuous overscan allows the real shot's modest rise without blank edges.
+    p.box(-400, -400, 1760, 1300, '10152d')
+    left_wall=p.grad((90,-80,540,330), ['171a35','444053','383d58'])
+    right_wall=p.grad((535,30,1010,280), ['42394e','23213a','0e1128'])
+    _poly(p, [(-400,-400),(527,-400),(527,301),(-400,336)],left_wall)
+    _poly(p, [(527,-400),(1360,-400),(1360,329),(527,301)],right_wall)
+    _material_wear(p,left_wall,.13,.72)
+    _material_wear(p,right_wall,.14,.72)
+    _painted_surface(p,left_wall,.16,(.052,.038))
+    _painted_surface(p,right_wall,.14,(.048,.038))
+    p.glow(327,230,205,131,'3d60b767')
+    p.glow(395,236,74,65,'6196c252')
+    # Observed cool spill above/below the window has irregular paint beneath
+    # it; its upper lobe was missing from the previous flat wall treatment.
+    p.glow(396,118,64,35,'648cb029')
+
+    # Main metal plate seams: left wall recedes toward the right-hand corner.
+    left_vertical = [(-70,-400,-48,330),(92,-400,105,323),
+                     (226,-400,228,316),(356,-400,355,308),
+                     (453,-400,454,302),(508,-400,509,299)]
+    for x0,y0,x1,y1 in left_vertical:
+        p.line([x0,y0,(x1,y1)], '15182f', 1.7)
+        p.line([x0+1.5,y0,(x1+1.5,y1)], '77717b18', .6)
+    for pts in [((-400,-248),(509,76)),((-400,37),(509,190)),
+                ((-400,303),(509,291))]:
+        _batch_lines(p,[pts],'15182f',1.6)
+        _batch_lines(p,[[(x,y+1.2) for x,y in pts]],'aaa2a31b',.6)
+    for x in [598,616,720,867,1037,1223]:
+        ybase = 301+(x-536)*.021
+        p.line([x,-400,(x,ybase)], '14172c', 1.7)
+        p.line([x+1.5,-400,(x+1.5,ybase)], '7b73831c', .6)
+    for pts in [((544,75),(1360,-186)),((544,189),(1360,71)),
+                ((544,291),(1360,313))]:
+        _batch_lines(p,[pts],'15182f',1.6)
+        _batch_lines(p,[[(x,y+1.2) for x,y in pts]],'aaa2a31b',.6)
+
+    # Slightly inset structural corner; paired highlights are part of its depth.
+    _poly(p, [(509,-400),(527,-400),(527,301),(509,299)],
+          p.grad((509,0,527,0),['37354c','3d384e']))
+    _poly(p, [(527,-400),(544,-400),(544,301),(527,301)],
+          p.grad((527,0,544,0),['403b52','39344c']))
+    p.line([509,-400,(509,299)],'191a32',1.3)
+    p.line([527,-400,(527,301)],'302b444b',.9)
+    p.line([544,-400,(544,301)],'17192f',1.3)
+    p.line([509,76,(527,86),(544,75)],'191a31',1.35)
+    p.line([509,190,(527,197),(544,189)],'191a31',1.35)
+
+    # Surface wear: large peeled islands and rusty trails define the original
+    # wall. Sparse fine scratches support them, not a uniform confetti pattern.
+    for color, count, width in [('9995ad15',85,.6),('c1a69c13',65,.75),
+                                ('12162c36',90,.75),('627c9e22',75,.6)]:
+        paths=[]
+        for _ in range(count):
+            x=r.uniform(-120,1100);y=r.uniform(-120,297)
+            length=r.uniform(2,8);dy=r.uniform(-2,3)
+            paths.append([(x,y),(x+length*.4,y+dy*.8),
+                          (x+length,y+dy),(x+length*.74,y+dy+2)])
+        _batch_lines(p,paths,color,width)
+    peel_colors=['8e7e9734','79758f32','6d687f36',
+                 'b09a9e27','8e687e2b','14172c40']
+    for _ in range(125):
+        x=r.uniform(235,955);y=r.uniform(-55,290)
+        if 344<x<455 and 106<y<221:
+            continue
+        rx=r.uniform(2.5,8);ry=r.uniform(4,14)
+        shape=[]
+        for j in range(14):
+            a=2*pi*j/14
+            rad=r.uniform(.33,1)
+            shape.append((x+rx*cos(a)*rad,y+ry*sin(a)*rad))
+        _poly(p,shape,r.choice(peel_colors))
+    for color in peel_colors:
+        _material_wear(p,color,.24,.47,.55)
+    # Layered branching paint losses observed around the lit window panel.
+    # Broad silhouettes are fixed authoring landmarks rather than new scatter.
+    wear_shapes=[
+      [(272,76),(279,79),(281,86),(287,90),(281,88),(279,94),(275,86)],
+      [(288,118),(295,116),(301,122),(295,124),(292,129),(285,127),(288,123)],
+      [(366,241),(372,239),(373,248),(378,245),(381,252),(389,253),(384,259),
+       (389,266),(382,264),(378,272),(375,260),(369,261),(371,252)],
+      [(419,96),(428,100),(425,105),(430,108),(422,107),(417,100)],
+      [(467,121),(474,126),(472,132),(478,139),(475,148),(469,139),(466,143),(463,134)],
+      [(483,207),(489,211),(487,222),(494,226),(491,233),(484,228),(481,216)],
+      [(298,47),(306,50),(312,58),(308,57),(307,64),(301,55)],
+      [(576,117),(580,110),(582,120),(588,125),(585,130),(581,124),(576,126)]
+    ]
+    for i,shape in enumerate(wear_shapes):
+        _poly(p,shape,peel_colors[i%3])
+        x0,y0=shape[0]
+        _poly(p,[(x0+(x-x0)*.72,y0+(y-y0)*.82) for x,y in shape],
+              'a69aa50b' if i%2 else '55566f12')
+    _material_wear(p,'a69aa50b',.24,.52,.6)
+    _material_wear(p,'55566f12',.24,.52,.6)
+    rust=[]
+    for _ in range(86):
+        x=r.uniform(231,1000);y=r.uniform(-70,246)
+        if 345<x<455 and 90<y<220:
+            continue
+        length=r.uniform(12,74)
+        rust.append([(x,y),(x+r.uniform(-1,1),y+length*.45),
+                     (x+r.uniform(-1.5,1.5),min(290,y+length))])
+    _batch_lines(p,rust,'7549512e',1.1)
+    # Unequal wider rust streaks beneath selected upper joints. Their
+    # placement/vertical direction are observed; the hidden wall is not used.
+    for x,y,length,width in [(275,-8,63,2.2),(290,5,45,1.5),(305,17,51,2.0),
+         (314,24,34,1.0),(379,74,22,1.8),(457,82,58,1.7),(472,94,62,2.7),
+         (485,94,48,1.6),(493,104,34,1.3),(561,88,52,1.7),(575,81,58,2.3),
+         (588,83,37,1.5),(650,63,53,2.3),(661,65,70,1.1),(670,60,44,2.0),
+         (745,124,53,1.8),(765,132,50,1.3),(680,207,56,1.8),(694,214,37,1.5)]:
+        g=p.grad((x,y,x,y+length),[(0,'6b424d00'),(.18,'70474f42'),
+                  (.65,'6e444d35'),(1,'6b424d00')])
+        p.path([x,y,(x-.6,y+length*.35,x+.7,y+length*.67,x-.2,y+length)],None,g,width)
+    seam_chips=[]
+    for xbase in [228,355,454,509,598,720,867]:
+        for _ in range(31):
+            y=r.uniform(-40,290);x=xbase+r.uniform(-1.8,1.8)
+            seam_chips.append([(x,y),(x+r.uniform(-1.3,1.3),y+r.uniform(.6,3.1))])
+    _batch_lines(p,seam_chips,'b2afc130',.7)
+    _seam_paint_loss(p,[((228,-15),(228,288)),((355,-15),(355,290)),
+       ((454,-15),(454,291)),((509,-10),(509,291)),((598,-10),(598,290)),
+       ((720,-10),(720,294)),((867,-10),(867,297)),
+       ((226,-24.87),(509,76)),((226,142.36),(509,190)),
+       ((544,75),(867,-28.31)),((544,189),(867,142.29))])
+
+    # Rivet heads catch small highlights along metal joints.
+    rivets=[]
+    for x in [228,355,454,509,598,616,720,867]:
+        for y in [8,69,145,210,284]:
+            rivets.append((x+r.uniform(-1,1),y+r.uniform(-4,4)))
+    for x,y in rivets:
+        p.el(x,y,1.75,1.4,'171e30',None)
+        p.line([x-.75,y-.6,(x+.5,y-.5)],'b0a6b34e',.7)
+
+    _wall_illumination_field(p)
+
+    # Large circular vault: clipped naturally by the camera on the left.
+    p.el(-19,140,253,190,'101a2f', '0b1328', 3)
+    p.el(-19,140,250,188,p.grad((-70,5,220,244),['11162f','20253f','10203f']),None)
+    for j in range(15):
+        a=-1.5+j*.19
+        _elliptic_band(p,-19,140,250,188,236,178,a,a+.135,
+                       '97712d' if j%2==0 else '0d142b')
+    p.el(-19,140,236,178,'242843','0c142e',2.1)
+    p.el(-19,140,225,170,None,'5360803b',1.1)
+    p.el(-19,140,216,163,None,'111b30',2.4)
+    vault_fill=p.grad((-100,19,194,284),['0f142b','141d40','1b2d56'])
+    p.el(-19,140,198,150,vault_fill, '0c142c',2.2)
+    _material_wear(p,vault_fill,.17,.64)
+    p.el(-19,140,190,144,None,'5a658b29',.8)
+    for j in range(24):
+        a=-pi+2*pi*j/24
+        x=-19+226*cos(a);y=140+169*sin(a)
+        p.el(x,y,3.4,3,'171c38','0d142e',1)
+        p.el(x-.7,y-.8,1.1,.85,'52608133',None)
+    for a in [-1.16,-.73,-.26,.24,.68,1.09]:
+        x=-19+214*cos(a);y=140+161*sin(a)
+        tang=atan2(161*cos(a),-214*sin(a))
+        p.c.save();p.c.translate(x,y);p.c.rotate(tang)
+        p.box(-11,-6,22,12,'222841','10162e',1.3)
+        p.el(-5,0,2,2,'152139',None);p.el(5,0,2,2,'152139',None)
+        p.c.restore()
+    # Door's raised beams and inset utility plate.
+    _poly(p,[(-270,58),(166,99),(173,117),(-270,79)],'17243e','101a2e',1.8)
+    p.line([-270,62,(163,103)],'77809a26',1.1)
+    _poly(p,[(-250,276),(144,260),(131,275),(-250,291)],'17243e','101a2e',1.8)
+    _poly(p,[(-46,145),(43,151),(43,198),(-47,192)],'111d32','0e1529',2.2)
+    _poly(p,[(-37,155),(33,160),(33,187),(-37,182)],'17223b','303b55',1.1)
+    p.line([-24,169,(18,172)],'091426',4)
+    vaultscratches=[]
+    for _ in range(45):
+        x=r.uniform(-80,203);y=r.uniform(8,303)
+        if ((x+19)/203)**2+((y-140)/154)**2<1:
+            vaultscratches.append([(x,y),(x+r.uniform(3,13),y+r.uniform(-2,3))])
+    _batch_lines(p,vaultscratches,'8898bd20',.7)
+    for _ in range(65):
+        x=r.uniform(-80,214);y=r.uniform(2,311)
+        if ((x+19)/229)**2+((y-140)/171)**2>=1:
+            continue
+        rx=r.uniform(2,9);ry=r.uniform(1,4.5)
+        pts=[]
+        for j in range(10):
+            a=2*pi*j/10;d=r.uniform(.35,1)
+            pts.append((x+rx*cos(a)*d,y+ry*sin(a)*d))
+        _poly(p,pts,r.choice(['92a1be25','667ca735','101a3b48']))
+
+    # Wall vent above the observation window.
+    _poly(p,[(379,48),(426,60),(425,94),(379,82)],'29243f','1b1d36',2)
+    _poly(p,[(384,55),(422,64),(421,86),(384,77)],'252440',None)
+    slats=[[(385,57+3.2*j),(421,66+3.2*j)] for j in range(7)]
+    _batch_lines(p,slats,'111d34',1.2)
+
+    # Observation window: metal bevel and taupe glass with diagonal reflection.
+    _poly(p,[(348,113),(450,132),(450,218),(347,205)],'17223b','0c162a',2.4)
+    _poly(p,[(352,118),(447,136),(447,212),(352,201)],'66677d','373d56',1)
+    _poly(p,[(357,124),(443,140),(443,206),(357,195)],'242440','181a32',1.4)
+    _poly(p,[(359,137),(414,148),(414,202),(358,193)],
+          p.grad((358,133,414,202),['514958','665a62','665d66']),None)
+    _poly(p,[(357,124),(443,140),(414,148),(359,137)],'2a2747',None)
+    _poly(p,[(414,148),(443,140),(443,206),(414,202)],'2b2a49',None)
+    _poly(p,[(359,148),(359,155),(390,199),(397,200)],'b6afb0ad',None)
+    _poly(p,[(359,160),(359,164),(383,197),(388,198)],'c4bec282',None)
+    p.line([353,120,(446,137)],'94919f46',.8)
+    p.line([348,113,(348,205),(450,218)],'7183a344',1)
+    for x,y in [(353,129),(353,186),(447,149)]:
+        p.el(x,y,2,2.2,'222641',None)
+
+    # Dense chalk tally clusters; all strokes remain native geometry.
+    tally_paths=[[],[],[]]
+    tally_counts=[8,8,9,9,10,9,9,9,9,9,9,9,9,9]
+    for row,count in enumerate(tally_counts):
+        for col in range(count):
+            x=242+col*10.6+r.uniform(-1.1,1.1)
+            y=176+row*7.4+col*.35+r.uniform(-.8,.8)
+            for tick in range(4):
+                xx=x+tick*1.45
+                tally_paths[(row+col)%3].append([(xx,y),(xx-.35,y+4.6)])
+            tally_paths[(row+col)%3].append([(x-.7,y+3.7),(x+5.8,y+.7)])
+    for paths,color in zip(tally_paths,['b8cbeb60','ced2df54','a8bfd96c']):
+        _batch_lines(p,paths,color,.72)
+        _material_wear(p,color,.20,.8,.52)
+    # A few looser tallies at window-right, partly hidden by actor.
+    ticks=[]
+    for row in range(5):
+        for col in range(6):
+            x=455+col*6.8;y=230+row*6.5
+            ticks.extend([[(x,y),(x-.2,y+3.8)],[(x+2,y),(x+1.9,y+3.6)]])
+    _batch_lines(p,ticks,'aebfcb35',.65)
+
+    # Upper-right framed picture, only its lower left portion lies in the crop.
+    _poly(p,[(711,-120),(1160,-196),(1160,30),(711,101)],'0d1427','0b1428',3)
+    _poly(p,[(724,-108),(1147,-181),(1147,18),(724,79)],'193651',None)
+    _poly(p,[(724,41),(795,11),(836,2),(905,-10),(1147,-65),
+             (1147,18),(724,79)],'123c35',None)
+    _poly(p,[(747,31),(767,22),(852,61),(828,66)],'506b6d2c',None)
+    _poly(p,[(824,4),(846,-3),(927,48),(900,52)],'54716e23',None)
+    p.line([712,100,(1160,29)],'31314a',2)
+
+    # Pipes, wall fittings and the hanging mustard-colored slatted object.
+    p.line([568,215,(723,202),(1000,177)],'101b30',11)
+    p.line([568,212,(723,199),(1000,174)],'212b49',2.4)
+    p.line([568,217,(723,204),(1000,179)],'37456348',.8)
+    p.line([600,212,(600,264),(720,265),(720,207)],'151c2d',6)
+    p.line([603,214,(603,261),(717,262),(717,208)],'55556b48',1.5)
+    p.line([565,268,(722,269),(722,293)],'121c2d',4)
+    p.box(663,250,14,11,'142541','132135',1)
+    p.box(666,252,6,7,'21405c',None)
+    p.path([733,194,(784,189),(789,238),(784,241),(783,248),
+            (772,255,765,258,756,254),(746,250,741,249,734,253),'Z'],
+           p.grad((733,192,785,255),['5d4726','654b2b','4b3927']), '151627',1.3)
+    for j in range(9):
+        x=737+j*5.6
+        y=194-j*.5
+        p.line([x,y,(x+.3,249+r.uniform(-2,2))], '2f2927',.85)
+        p.line([x+1.4,y,(x+1.4,246)],'a27c3820',.6)
+
+    # Skirting starts below the tallies, higher than the ground plane.
+    _poly(p,[(-400,324),(536,306),(1360,319),(1360,329),(-400,337)],'10162a',None)
+    _poly(p,[(218,288),(536,285),(536,310),(218,313)],'252840','12182d',1.7)
+    _poly(p,[(536,287),(1360,305),(1360,324),(536,310)],'15172d',None)
+    p.line([220,289,(535,286)],'64637d35',.7)
+    _poly(p,[(358,295),(416,295),(416,302),(357,302)],'9a7140','242538',1.5)
+    _poly(p,[(354,303),(416,302),(416,310),(354,310)],'735137','242538',1.5)
+    p.line([358,295,(416,295)],'b091636e',1.1)
+    floor_first=p._draw_count if hasattr(p,'_draw_count') else 0
+    floor_poly=[(-400,330),(536,306),(1360,319),(1360,900),(-400,900)]
+    floor_fill=p.grad((0,320,0,550),[
+        ((y-320)/230,_encode_linear_rgb(rgb))
+        for y,rgb in zip(FLOOR_FIELD['y_knots'],FLOOR_FIELD['base_linear_rgb'])])
+    _poly(p,floor_poly,floor_fill,None)
+    _floor_lighting(p,floor_fill)
+    _material_wear(p,floor_fill,.10,.63)
+    _painted_surface(p,floor_fill,.025,(.018,.08))
+
+    # Authored source floor divisions. Most apparent curves are broad, faint
+    # perspective circles; a bright fan of radial grid lines is absent.
+    floorlines=[ [(-250,348),(311,324),(744,334),(1240,351)],
+                 [(-250,380),(300,338),(711,348),(1240,363)],
+                 [(-250,454),(233,390),(576,344),(812,322)],
+                 [(299,323),(87,353),(-180,396)],
+                 [(761,322),(893,349),(1093,394)] ]
+    _batch_lines(p,floorlines,'a6b1cb07',.7)
+    # Source floor marks have broad, soft shoulders. The former narrow lines
+    # looked like a perspective wire grid, and one continued to the image
+    # bottom after the source mark had already faded around y480.
+    diagonal=[626,337,(614,357,604,372,596,389),
+              (583,413,562,446,550,466),(545,477)]
+    front_arc=[210,383,(248,411,425,448,609,456),
+               (765,467,889,472,1070,466)]
+    for width,alpha in [(8.0,'02'),(6.0,'03'),(4.4,'04'),(2.9,'05'),(1.5,'05')]:
+        fade=p.grad((0,337,0,480),[(0,'aebdda00'),(.24,'aebdda'+alpha),
+             (.68,'aebdda'+alpha),(.86,'aebdda03'),(1,'aebdda00')])
+        p.path(diagonal,None,fade,width)
+        p.path(front_arc,None,'bbc7dd'+alpha,width)
+    for width,alpha in [(5.5,'02'),(3.5,'04'),(1.7,'05')]:
+        p.path([-120,443,(148,419,376,381,574,344)],None,'a3b2ce'+alpha,width)
+    # One tilted wide ellipse and one restrained inner pressure mark.
+    for width,alpha in [(6.0,'02'),(4.2,'03'),(2.5,'04'),(1.1,'04')]:
+        p.el(638,363,286,37,None,'b5c1dc'+alpha,width,ang=.05)
+    for width,alpha in [(3.7,'02'),(2.1,'03'),(.8,'04')]:
+        p.el(642,354,107,17,None,'b7b0c5'+alpha,width,ang=.045)
+
+    # The feet sit in a real irregular, shallow depression. A filled basin and
+    # chipped lip reproduce occlusion without concentric wire contours.
+    basin_fill=p.grad((450,337,450,366),['a99fa33c','77718070','423e5944'])
+    p.path([360,350,(367,341,408,338,451,339),
+            (496,339,528,343,535,350),(537,357,492,365,446,362),
+            (406,363,369,359,360,350),'Z'],
+           basin_fill,None,0)
+    _material_wear(p,basin_fill,.20,.7,.3)
+    # Small basin irregularities; the front lip partly hides the loaded feet.
+    p.el(413,351,14,2.2,'13162967',None)
+    p.el(490,351,17,2.2,'14182b67',None)
+    # Preserve the RNG position of later unrelated floor details. The former
+    # isolated rim-chip stroke is replaced by the continuous field below.
+    for _ in range(42):
+        r.random();r.uniform(-3,3);r.uniform(-2,2)
+        r.uniform(1,5);r.uniform(-1.5,1.5)
+    # Observed cracks branch asymmetrically out of the contact patch.
+    _batch_lines(p,[[(438,356),(406,359),(381,366),(339,377),(292,388),
+                     (228,398),(196,414),(113,435)],
+                    [(497,354),(526,360),(550,369),(588,375),(659,383)],
+                    [(406,350),(391,349.5),(380,351.5)],
+                    [(425,349),(422,345),(411,342)],
+                    [(485,347),(496,344),(512,346)]], '101c35bf',1.15)
+    scuffs=[]
+    for _ in range(96):
+        a=r.random()*2*pi;u=r.random()**.5
+        x=450+94*cos(a)*u;y=351+15*sin(a)*u
+        scuffs.append([(x,y),(x+r.uniform(2,9),y+r.uniform(-1,1))])
+    _batch_lines(p,scuffs,'2a2b3d35',.6)
+    # Dark scraped/granular patch to the right of the basin is visibly distinct.
+    for _ in range(66):
+        a=r.random()*2*pi;u=r.random()**.5
+        x=610+69*cos(a)*u;y=352+12*sin(a)*u
+        w=r.uniform(2.5,10.5);h=r.uniform(.5,1.7)
+        _poly(p,[(x-w,y),(x-w*.4,y-h),(x+w*.35,y-h*.7),
+                 (x+w,y),(x+w*.6,y+h),(x-w*.6,y+h*.4)],
+              r.choice(['25304468','242b416b','34344958','1d2c4368']))
+        p.path([x-w*.45,y+h*.55,(x+w*.2,y+h*.9,x+w*.6,y+h*.4,x+w*.9,y)],
+               None,'c0b7c328',.48)
+    for color in ['25304468','242b416b','34344958','1d2c4368']:
+        _material_wear(p,color,.25,.75,.4)
+    # Light scratches on the wider floor; retain the dark foreground falloff.
+    floorwear=[]
+    for _ in range(42):
+        x=r.uniform(50,930);y=r.uniform(319,430)
+        floorwear.append([(x,y),(x+r.uniform(3,17),y+r.uniform(-.8,.8))])
+    _batch_lines(p,floorwear,'b4bad00c',.6)
+    # Separate elliptical floor falloff keeps the lit basin while suppressing
+    # the source's dark blue foreground and side edges.
+    p.c.save();p.c.new_path();p.c.move_to(*floor_poly[0])
+    for pt in floor_poly[1:]:p.c.line_to(*pt)
+    p.c.close_path();p.c.clip()
+    p.c.translate(466,343);p.c.scale(620,292)
+    p.box(-3,-4,6,8,p.grad((0,0,1),[(0,'0b0d2600'),(.23,'0b0d2600'),
+              (.49,'0b102a43'),(.72,'080e27a0'),(1,'060b24db')]))
+    p.c.restore()
+    p.box(-400,-400,1760,1300,p.grad((486,269,657),
+          [(0,'07091d00'),(.42,'07091d00'),(.73,'070b232c'),(1,'0409208c')]))
+    # Source8098 medians at center-front y349..364 require a broad local
+    # shadow, beyond the thin foreground lip. It belongs behind the actor.
+    _basin_floor_shadow(p,floor_first)
+    _basin_rim(p,foreground=False)
+
+
+def _basin_floor_shadow(p,first_order):
+    """Apply the measured local falloff to floor pigment, without alpha fog.
+
+    D's transparent dark ellipse approximated values but introduced visible
+    Monte Carlo grain over a broad area. This acts on existing native floor
+    emission colors, leaves their opacity unchanged, and adds no geometry.
+    """
+    if not hasattr(p,'_materials'):return
+    import bpy
+    from native_canvas import _inverse, _affine_point
+    group=bpy.data.node_groups.get('GravityBasinFloorShadowR08E')
+    if group is None:
+        group=bpy.data.node_groups.new('GravityBasinFloorShadowR08E','ShaderNodeTree')
+        group.interface.new_socket(name='Factor',in_out='OUTPUT',socket_type='NodeSocketColor')
+        nodes=group.nodes;links=group.links;output=nodes.new('NodeGroupOutput')
+        uv=nodes.new('ShaderNodeUVMap');uv.uv_map='BasinFloorDesignUV'
+        center=nodes.new('ShaderNodeVectorMath');center.operation='SUBTRACT'
+        center.inputs[1].default_value=(449,365,0);links.new(uv.outputs['UV'],center.inputs[0])
+        norm=nodes.new('ShaderNodeVectorMath');norm.operation='MULTIPLY'
+        norm.inputs[1].default_value=(1/85.,1/22.,0);links.new(center.outputs[0],norm.inputs[0])
+        length=nodes.new('ShaderNodeVectorMath');length.operation='LENGTH';links.new(norm.outputs[0],length.inputs[0])
+        profile=nodes.new('ShaderNodeValToRGB');profile.color_ramp.interpolation='EASE'
+        for i,(pos,brightness) in enumerate([(0,.25),(.40,.25),(.58,.33),(.73,.60),(.85,.93),(1,1)]):
+            el=profile.color_ramp.elements[i] if i<2 else profile.color_ramp.elements.new(pos)
+            el.position=pos;el.color=(brightness,brightness,brightness,1)
+        links.new(length.outputs['Value'],profile.inputs[0]);links.new(profile.outputs['Color'],output.inputs['Factor'])
+    copies={};inverse_canvas=_inverse(p.c.matrix)
+    for obj in list(p.collection.all_objects):
+        if obj.type!='MESH' or obj.get('canvas_order',0)<=first_order:continue
+        layer=obj.data.uv_layers.new(name='BasinFloorDesignUV')
+        for loop in obj.data.loops:
+            vertex=obj.data.vertices[loop.vertex_index].co
+            layer.data[loop.index].uv=_affine_point(inverse_canvas,(vertex.x,-vertex.y))
+        old=obj.data.materials[0]
+        if old.name not in copies:
+            new=old.copy();new.name=old.name+'_basin_shadow'
+            nodes=new.node_tree.nodes;links=new.node_tree.links
+            emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+            correction=nodes.new('ShaderNodeGroup');correction.node_tree=group
+            multiply=nodes.new('ShaderNodeMixRGB');multiply.blend_type='MULTIPLY';multiply.inputs[0].default_value=1
+            if emission.inputs['Color'].is_linked:
+                link=emission.inputs['Color'].links[0];source=link.from_socket;links.remove(link)
+                links.new(source,multiply.inputs[1])
+            else:multiply.inputs[1].default_value=emission.inputs['Color'].default_value
+            links.new(correction.outputs['Factor'],multiply.inputs[2]);links.new(multiply.outputs[0],emission.inputs['Color'])
+            new['native_basin_floor_shadow']=True;copies[old.name]=new
+        obj.data.materials[0]=copies[old.name]
+
+
+# Paired source-visible inner edge / outer toe anchors. These are authored
+# world/design coordinates, not a texture, image mask or inferred hidden mesh.
+_BANK_INNER=((375,348.2),(377,347.2),(386,344.7),(400,342.1),
+ (422,342.2),(449,342.2),(477,342.7),(503,343.7),(511.5,346.4),
+ (516,348.1),(513.5,349.6),(503,349.4),(483,348.6),(450,348.1),
+ (418,348.2),(395,349.3),(382,348.5))
+_BANK_OUTER=((360.5,348.5),(366,343.3),(378,339.1),(397,337.3),
+ (421,336.5),(449,336.3),(478,336.6),(505,338.2),(522.5,342.6),
+ (525,349.3),(520.5,352.9),(507,354.5),(486,355.3),(450,355.8),
+ (415,355.9),(390,354.0),(373,352.8))
+
+
+# A distinct irregular crest/inner-cut boundary: source-local observed relief,
+# not a Gaussian lift of the same smoothed two-row annulus.
+_BANK_CREST=((0,366.5,348),(.33,367.3,346.8),(.62,369.5,347.2),
+ (.85,371,344.8),(1,372,345.4),(1.2,371.7,343.5),(1.5,376,343.3),
+ (1.75,375.6,341.8),(2,381.5,342.2),(2.2,384,340.5),(2.55,387.5,341),
+ (3,397,339.7),(4,422,338.8),(5,449,338),(6,478,338.7),(7,505,339.6),
+ (7.3,512,341.5),(7.6,515,343.0),(7.9,518,342.7),(8,519,344.0),
+ (8.2,518.4,345.3),(8.5,521,346.5),(8.7,520.5,347.2),(9,520.5,349.1),
+ (9.2,519.5,350.0),(9.5,517.5,350.8),(10,516,351.5),
+ (11,505,351.9),(12,486,351),(13,450,350.2),(14,415,350.9),
+ (15,390,352),(15.3,385,350.6),(15.7,380.5,351),(16,373.8,350.4),
+ (16.2,373.1,348.9),(16.5,369.5,349.1),(16.8,368.5,348.4),(17,366.5,348))
+
+
+def _bank_crest_point(u):
+    for a,b in zip(_BANK_CREST,_BANK_CREST[1:]):
+        if u<=b[0]:
+            t=(u-a[0])/(b[0]-a[0])
+            return tuple(x+(y-x)*t for x,y in zip(a[1:],b[1:]))
+    return _BANK_CREST[-1][1:]
+
+
+def _bank_point(anchors,u):
+    i=int(u);t=u-i;n=len(anchors)
+    q=[anchors[(i+j)%n] for j in (-1,0,1,2)]
+    return tuple(.5*((2*q[1][k])+(-q[0][k]+q[2][k])*t+
+        (2*q[0][k]-5*q[1][k]+4*q[2][k]-q[3][k])*t*t+
+        (-q[0][k]+3*q[1][k]-3*q[2][k]+q[3][k])*t*t*t)
+        for k in (0,1))
+
+
+def _bank_profile(v,stops):
+    if v<=stops[0][0]:return stops[0][1]
+    for (a,ca),(b,cb) in zip(stops,stops[1:]):
+        if v<=b:
+            t=(v-a)/(b-a)
+            return tuple(x+(y-x)*t for x,y in zip(ca,cb))
+    return stops[-1][1]
+
+
+def _basin_side_planes(p, foreground):
+    """Source8098 side cut/facet silhouettes, attached to the existing bank.
+
+    Coordinates are hand-authored observed design-space edges. Their anatomical
+    or physical origin is not assumed. No image/reference pixel arrays loaded.
+    The small rear planes precede the actor; front planes meet the same crest.
+    """
+    if not foreground:
+        # Left cut: dark upper slab, lighter broken crest and interior facet.
+        p.path([372.4,345.1,(375.9,343.3),(380.0,343.4),(384.1,342.7),
+                (388.4,342.5),(391.5,343.2),(395.0,344.3),(391.2,345.7),
+                (384.0,346.4),(380.6,348.0),(376.4,348.4),(373.4,347.0),'Z'],
+               p.grad((380,342,380,348.5),['827b8c','6e6576','686170']),None,0)
+        p.path([371.8,344.9,(375.1,343.3),(379.4,343.0),(383.8,343.2),
+                (388.0,342.0),(391.0,342.3),(394.6,344.0),(392.9,344.1),
+                (388.1,343.1),(384.4,344.0),(379.3,343.9),(375.1,344.6),
+                (373.2,346.1),'Z'],
+               p.grad((379,342,379,346),['aaa4b0','8f8e9f']),None,0)
+        p.path([378.8,347.5,(382.0,346.8),(389.6,346.4),(395.8,346.8),
+                (399.0,349.0),(391.1,350.5),(387.3,350.2),(383.0,348.6),'Z'],
+               p.grad((385,346.4,385,350.5),['85818f','898a99','777585']),None,0)
+        p.path([374.0,345.9,(377.0,345.1),(379.0,345.5),(376.9,347.4),
+                (375.2,348.3),(373.3,347.1),'Z'],
+               p.grad((374,345.5,377,348.3),['777180','605968']),None,0)
+        # Right crest has a small bright folded plane and a dark inner cut.
+        p.path([512.9,343.8,(516.2,342.4),(519.1,342.9),(521.9,344.2),
+                (522.0,345.0),(518.7,344.0),(516.7,343.8),(513.8,345.3),'Z'],
+               p.grad((516,342.5,519,345),['aaa0ab','948794']),None,0)
+        p.path([514.2,345.0,(518.8,344.4),(521.9,345.8),(522.0,348.0),
+                (518.5,350.4),(513.2,351.0),(514.5,348.7),'Z'],
+               p.grad((515.5,344.5,520,350.4),['807180','635460','80717e']),None,0)
+    else:
+        # Sloping front-facing strips share the rear cuts, without free fins.
+        p.path([371.7,347.8,(374.1,348.4),(377.4,350.1),(381.2,350.9),
+                (386.9,351.8),(391.7,351.7),(392.2,353.5),(386.5,353.1),
+                (380.1,352.8),(375.2,351.3),(372.0,349.6),'Z'],
+               p.grad((376,348,376,353.5),['797281','585263']),None,0)
+        # Two observed interrupted facets; no continuous C/Z highlight.
+        p.path([377.8,348.9,(380.0,349.5),(381.2,350.6),(380.3,350.9),
+                (378.6,350.0),'Z'],
+               p.grad((378,349,381,351),['8b8795','7d798b']),None,0)
+        p.path([384.2,351.0,(386.5,351.5),(389.0,351.6),(389.4,352.4),
+                (387.4,352.2),(385.0,351.8),'Z'],'777383',None,0)
+        p.path([511.0,350.4,(514.7,349.9),(518.7,348.9),(521.1,347.8),
+                (520.1,350.4),(517.3,351.5),(513.1,352.0),(509.5,352.4),'Z'],
+               p.grad((514,349,515,352.3),['817380','655a6b']),None,0)
+        p.path([513.2,351.2,(517.1,350.5),(520.6,349.4),(522.5,350.0),
+                (518.5,351.3),(514.1,352.1),(510.8,352.2),'Z'],
+               p.grad((513,350,519,352),['958995','777080']),None,0)
+
+
+# Low-order source-measured front-face pigment controls. This is a sparse
+# material profile, not an image texture. Vertex colors use their actual world
+# position; interpolated triangulation metadata distorted the prior v-slope.
+_FRONT_PIGMENT_PROFILES = ((430, ((346, (129, 128, 137)), (348, (110, 109, 118)), (349, (98, 96, 108)), (350, (76, 74, 86)), (352, (69, 67, 79)), (354, (70, 70, 83)), (355, (66, 66, 79)), (356, (45, 43, 57)))), (450, ((346, (136, 133, 143)), (348, (112, 109, 119)), (349, (102, 99, 109)), (350, (81, 78, 88)), (352, (75, 72, 82)), (354, (63, 59, 72)), (355, (60, 56, 69)), (356, (59, 55, 68)))), (470, ((346, (139, 135, 148)), (348, (126, 122, 135)), (349, (110, 106, 119)), (350, (95, 91, 104)), (352, (73, 71, 83)), (354, (73, 69, 84)), (355, (68, 64, 79)), (356, (62, 58, 75)))))
+
+
+def _bank_front_pigment(x,y):
+    def row(values):
+        if y<=values[0][0]:return values[0][1]
+        for (ya,a),(yb,b) in zip(values,values[1:]):
+            if y<=yb:
+                t=(y-ya)/(yb-ya)
+                return tuple(c+(d-c)*t for c,d in zip(a,b))
+        return values[-1][1]
+    values=[(xx,row(r)) for xx,r in _FRONT_PIGMENT_PROFILES]
+    if x<=values[0][0]:return values[0][1]
+    for (xa,a),(xb,b) in zip(values,values[1:]):
+        if x<=xb:
+            t=(x-xa)/(xb-xa)
+            return tuple(c+(d-c)*t for c,d in zip(a,b))
+    return values[-1][1]
+
+
+def _basin_rim(p, foreground=False):
+    """Connected opaque bank with an observed crest-to-toe cross section.
+
+    The geometry splits at the left/right bank turns: the back is behind
+    the actor and the front is in front. There is no horizontal alpha mask.
+    Existing separate local sole-contact shapes are preserved by the caller.
+    E's broad opaque-floor color shadow remains unchanged beneath this bank.
+    """
+    import bpy,math
+    from native_canvas import _affine_point,_area,_lc
+    if p.c.clips:raise ValueError('Bank surface uses its own closed boundaries')
+    side=((0,(118,112,125)),(.25,(126,119,131)),(.40,(144,140,151)),
+          (.45,(151,148,158)),(.55,(143,141,153)),(.75,(136,135,147)),(1,(129,130,144)))
+    back=((0,(126,119,131)),(.25,(138,128,141)),(.40,(149,140,152)),
+          (.45,(157,148,159)),(.60,(151,145,157)),(1,(141,139,153)))
+    front=((0,(113,109,120)),(.25,(107,103,116)),(.40,(103,99,113)),
+           (.45,(98,93,107)),(.60,(84,79,92)),(.75,(73,68,83)),(1,(62,59,75)))
+    n=len(_BANK_INNER);start,end=(9,n) if foreground else (0,9)
+    # The broad side crowns are chipped in attached2--6design-pixel groups.
+    # The front remains a shallow continuous face, not a necklace of fins.
+    transverse=(0,.06,.12,.20,.30,.45,.60,.75,.90,1.)
+    def vertex(u,v):
+        inner=_bank_point(_BANK_INNER,u);outer=_bank_point(_BANK_OUTER,u)
+        frontward=u>=9
+        amount=math.sin(math.pi*((u-9)/(n-9) if frontward else u/9))
+        amount=max(0.,amount)**.65
+        if frontward:
+            t=(u-9)/(n-9)
+            ease=lambda x:max(0.,min(1.,x))**2*(3-2*max(0.,min(1.,x)))
+            amount=ease(t/.32)*ease((1-t)/.18)
+        crest=_bank_crest_point(u)
+        a,b,t=(inner,crest,v/.45) if v<=.45 else (crest,outer,(v-.45)/.55)
+        x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t
+        base=_bank_profile(v,side)
+        target=_bank_profile(v,front if frontward else back)
+        pigment=[a+(b-a)*amount for a,b in zip(base,target)]
+        patch=1+.018*math.sin(u*5.7+.4)+.010*math.sin(u*17.3+v*2)
+        # Attached paint planes follow the actual crest segments. Their
+        # contrast is concentrated on the inner cut, not spread as pink fog.
+        side_gain=(1-amount) if frontward else 1.
+        patch+=side_gain*(.05*math.sin(u*13.1)+.025*math.sin(u*28.3))*math.sin(math.pi*v)
+        if x>523 and y<352:
+            amount_right=min(1.,(x-523)/8.)
+            floor_side=(117,115,128)
+            pigment=[a+(b-a)*amount_right*.85 for a,b in zip(pigment,floor_side)]
+        color=tuple(max(0.,min(1.,c*patch/255.)) for c in pigment)
+        return (x,y),_lc(color)
+    # Each connected face is triangulated as its actual simple polygon.
+    # Pairing equally numbered samples created folded quads at jagged crests.
+    # Boundary triangulation preserves the observed independent row shapes.
+    from native_canvas import _triangles,_cross
+    triangles=[];colors=[]
+    us=sorted(set([start+(end-start)*j/((end-start)*10) for j in range((end-start)*10+1)]+
+                  [r[0] for r in _BANK_CREST if start<=r[0]<=end]))
+    def boundary(u,v):
+        inner=_bank_point(_BANK_INNER,u);outer=_bank_point(_BANK_OUTER,u);crest=_bank_crest_point(u)
+        if v==0:return inner
+        if v==.45:return crest
+        return outer
+    for va,vb in ((0.,.45),(.45,1.)):
+        top=[(*boundary(u,va),u,va) for u in us]
+        bottom=[(*boundary(u,vb),u,vb) for u in reversed(us)]
+        points=top+bottom;poly=[q[:2] for q in points]
+        # Refuse intersecting face outlines instead of silently resolving a
+        # source contour error via winding fill.
+        for i,(a,b) in enumerate(zip(poly,poly[1:]+poly[:1])):
+            for j in range(i+2,len(poly)):
+                if i==0 and j==len(poly)-1:continue
+                c,d=poly[j],poly[(j+1)%len(poly)]
+                if _cross(a,b,c)*_cross(a,b,d)<-1.e-8 and _cross(c,d,a)*_cross(c,d,b)<-1.e-8:
+                    raise ValueError(f'BankH face boundary crossing front={foreground} row={va}:{vb} edges={i},{j}')
+        def meta(v):
+            match=min(points,key=lambda q:(q[0]-v[0])**2+(q[1]-v[1])**2)
+            if math.hypot(match[0]-v[0],match[1]-v[1])>.001:raise ValueError('Unexpected interior tessellation vertex')
+            return (v[0],v[1],match[2],match[3])
+        pending=[tuple(meta(v) for v in tri) for tri in _triangles(poly)]
+        while pending:
+            tri=pending.pop();dist=[math.dist(tri[i][:2],tri[(i+1)%3][:2]) for i in range(3)];k=max(range(3),key=dist.__getitem__)
+            if dist[k]>2.5:
+                a,b,c=tri[k],tri[(k+1)%3],tri[(k+2)%3];m=tuple((x+y)*.5 for x,y in zip(a,b));pending.extend([(a,m,c),(m,b,c)]);continue
+            world=tuple(_affine_point(p.c.matrix,v[:2]) for v in tri)
+            if abs(_area(list(world)))<1.e-8:continue
+            col=[]
+            for v in tri:
+                base_color=vertex(v[2],v[3])[1]
+                if foreground:
+                    ease=lambda z:max(0.,min(1.,z))**2*(3-2*max(0.,min(1.,z)))
+                    blend=ease((v[0]-395)/30)*ease((514-v[0])/29)
+                    measured=_bank_front_pigment(v[0],v[1])
+                    target=_lc(tuple(min(1.,channel*1.01/255) for channel in measured))
+                    base_color=tuple(c+(d-c)*blend for c,d in zip(base_color,target))
+                col.append(base_color)
+            col=tuple(col)
+            triangles.append(world);colors.extend(tuple(reversed(col)) if _area(list(world))>0 else col)
+    obj=p._emit(triangles,'ffffff',p.c.matrix,[],
+                'basin_front_connected' if foreground else 'basin_rear_connected')
+    assert obj and len(obj.data.vertices)==len(colors)
+    attr=obj.data.color_attributes.new(name='BasinPigment',type='FLOAT_COLOR',domain='CORNER')
+    for loop in obj.data.loops:attr.data[loop.index].color=colors[loop.vertex_index]
+    mat=obj.data.materials[0].copy();mat.name='BasinOpaqueFront' if foreground else 'BasinOpaqueRear'
+    obj.data.materials[0]=mat;nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    pigment=nodes.new('ShaderNodeVertexColor');pigment.layer_name='BasinPigment'
+    uv=nodes.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    scale=nodes.new('ShaderNodeVectorMath');scale.operation='MULTIPLY'
+    scale.inputs[1].default_value=(.27,.50,0);links.new(uv.outputs['UV'],scale.inputs[0])
+    noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='2D'
+    noise.inputs['Scale'].default_value=1;noise.inputs['Detail'].default_value=1.2
+    noise.inputs['Roughness'].default_value=.52;links.new(scale.outputs[0],noise.inputs['Vector'])
+    range_node=nodes.new('ShaderNodeMapRange')
+    range_node.inputs['From Min'].default_value=0;range_node.inputs['From Max'].default_value=1
+    range_node.inputs['To Min'].default_value=.92;range_node.inputs['To Max'].default_value=1.06
+    links.new(noise.outputs['Fac'],range_node.inputs['Value'])
+    mult=nodes.new('ShaderNodeMixRGB');mult.blend_type='MULTIPLY';mult.inputs[0].default_value=1
+    links.new(pigment.outputs['Color'],mult.inputs[1]);links.new(range_node.outputs[0],mult.inputs[2])
+    em=next(node for node in nodes if node.bl_idname=='ShaderNodeEmission')
+    links.new(mult.outputs[0],em.inputs['Color'])
+    mix=next(node for node in nodes if node.bl_idname=='ShaderNodeMixShader')
+    for link in list(mix.inputs[0].links):links.remove(link)
+    mix.inputs[0].default_value=1.
+    obj['source']='authored_connected_bank_opaque_vertex_pigment_no_images'
+    obj['native_basin_revision']='M';mat['native_basin_opaque']=True
+    _basin_side_planes(p,foreground)
+    if foreground:
+        # Observed curved, wider main fissure. It crosses the front lip once;
+        # no unsupported diagonal spur above it and no duplicate floor line.
+        crack=[443.0,353.6,(444.4,354.0,446.7,355.2,446.0,356.3),
+               (446.1,358.1,439.7,360.0,437.3,361.7),
+               (438.2,363.1,443.7,363.7,444.3,365.2),
+               (445.0,367.8,442.6,369.4,431.3,372.1),
+               (431.4,376.7,427.8,380.8,425.2,384.8)]
+        p.path(crack,None,p.grad((0,353.6,0,384.8),
+               [(0,'3c344819'),(.25,'20253c35'),(.82,'14213d3b'),(1,'1e2c5010')]),4.8)
+        p.path(crack,None,p.grad((0,353.6,0,384.8),
+               [(0,'312a3aff'),(.18,'2f2b3cff'),(.38,'191a2cff'),
+                (.70,'1b2140ff'),(.94,'162243f8'),(1,'1e2c51b0')]),2.7)
+
+
+def draw_contact_foreground(p):
+    """Source-observed foreground earth lip, drawn after the actor.
+
+    Anchored to the verified initial-wide contact around (450,350). Later
+    contacts must be compared before reusing it under a different pose/camera.
+    It conceals only the bottom edge of the loaded feet; it does not replace
+    the foot geometry or cover upper ankle errors.
+    """
+    p.path([364,350.5,(373,352.5,394,354.4,415,354.5),
+            (438,355.5,463,356,484,354.5),(508,353.5,525,351.5,533,349.8),
+            (533,352.2),(523,355,508,356.5,485,357.5),
+            (462,359,435,359,414,358),(393,357.5,373,355,364,352.3),'Z'],
+           p.grad((375,354,530,354),['302c39e8','383342ec','6f6477d9']),None,0)
+    p.path([415,350.4,(420,348.8,425,349.1,429,351.8),
+            (421,352.5),(415,351.8),'Z'],'5b4d59e8',None,0)
+    p.path([484,350.0,(489,348.4,494,348.9,499,351.6),
+            (497,352.5),(485,352.0),'Z'],'7c7387e0',None,0)
+    p.path([373,352.2,(387,354.4,402,355.0,413,355.2)],None,'b3a1ad36',.55)
+

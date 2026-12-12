@@ -1,0 +1,227 @@
+{
+  "status": "FROZEN_E_FROM_VERIFIED_C_NO_E_RENDER",
+  "candidate_path": "qa/reproposals/closeup_r06e.py",
+  "candidate_sha256": "a12923edfe97386415b7c0db22e02b9ae10948d6468c33c21d1a67017c5c2e7f",
+  "base_path": "qa/reproposals/closeup_r06c.py",
+  "base_sha256": "b36f61f71b74e09e1595c9a9cfedf2d1dacf00305ff0ab1906c458d5d94928a5",
+  "guard_helper_source_sha256": "cca80f74a10a0c36f83f225d5b556d5cff3c9a9ab699f27caf60a97c3cb29476",
+  "scope": "Local right reveal material/carriers only. Keep C drawing order, head, all body/chest paths, main observed ridge paths, black crease, wrist and bone contacts unchanged.",
+  "why_D_is_not_the_base": "ActualD8130 hides the source-visible lobes beneath currentCHEST and exposes a broad black curved inset boundary. That global layer inversion is disproven. D remains frozen and unadopted; qa/insert_r06d_actual_review.json records the first3actuals and held remaining3.",
+  "carried_evidence": {
+    "main_band": "ActualD8137 has some narrower/dimmer-band gain on the unoccluded lower region. Source/C measured warm half-widths are generally8--13 versus16--17designpx. Keep those local material parameters, with unchanged Ccenterline and Cordering.",
+    "8126_mound": "ActualD8126 removes the detached bright mound by ending the lit fragment inside the arm. Retain this bounded lit carrier and the source8125/26hold; do not light the hidden continuation.",
+    "8126_left_core": "ActualD peak color atx660--670 is close to source, but the band is too wide and extends too far toward its flat terminal cut.",
+    "8126_half_width_samples_design": [
+      {
+        "x": 660,
+        "source": 10.5,
+        "D": 14.0
+      },
+      {
+        "x": 665,
+        "source": 9.5,
+        "D": 11.0
+      },
+      {
+        "x": 675,
+        "source": 7.5,
+        "D": 11.0
+      },
+      {
+        "x": 680,
+        "source": 3.5,
+        "D": 12.0
+      },
+      {
+        "x": 685,
+        "source": 1.5,
+        "D": 12.0
+      }
+    ],
+    "evidence": "outputs/compare-closeup-r06d/RIGHT_F008126.png; RIGHT_F008137.png; private_reference/qa/insert_motion/r06d_source_profiles/*"
+  },
+  "repair": {
+    "main_material": {
+      "8128_8130": [
+        13.5,
+        0.91,
+        "e4c194"
+      ],
+      "8133": [
+        15.5,
+        0.8,
+        "e2c396"
+      ],
+      "8137": [
+        13.2,
+        0.85,
+        "e4c192"
+      ],
+      "8139": [
+        13.2,
+        0.85,
+        "e4c192"
+      ],
+      "8143": [
+        13.2,
+        0.85,
+        "e4c08d"
+      ]
+    },
+    "main_geometry": "Keep Cexplicit closed contour and dark roof. Reduce the lower allowance to match the smaller band; add only a small local lateral allowance around the first vertical stem so its outer light is not cut at a flat high-alpha boundary. No normal-offset strip, extra hidden stem, global relocation or layer inversion.",
+    "early_left": "Use the observed sourceheld trajectory. Core width11.6instead ofD14; preserve source-matched core pigment. Taper width and alpha along the actual field toward its observed narrowing endpoint instead of retaining a full-width lit cut.",
+    "early_taper_method": "A caller-local material adjustment uses existing CanvasUValong coordinate. It narrows the existing transverse ColorRamp and applies alpha falloff. An added unsigned-distance guard bounds that locally narrower support. It does not alter the verifiedChelper, introduce an overlapping strip or create an image.",
+    "width_factors_along": [
+      [
+        0,
+        1
+      ],
+      [
+        0.55,
+        1
+      ],
+      [
+        0.68,
+        0.8
+      ],
+      [
+        0.78,
+        0.38
+      ],
+      [
+        0.88,
+        0.18
+      ],
+      [
+        1,
+        0.12
+      ]
+    ],
+    "alpha_factors_along": [
+      [
+        0,
+        1
+      ],
+      [
+        0.6,
+        1
+      ],
+      [
+        0.72,
+        0.95
+      ],
+      [
+        0.82,
+        0.75
+      ],
+      [
+        0.88,
+        0.32
+      ],
+      [
+        0.96,
+        0.035
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "omitted_D_methods": [
+      "Global reveal/chest layer inversion.",
+      "16pxhidden stem extension.",
+      "Normal-offset carrier and its curvature-radius adjustment.",
+      "Unvalidated Dlocal centerline changes."
+    ]
+  },
+  "preservation": {
+    "changed_existing_functions": [
+      "_right_reveal_surface",
+      "_reveal_corner_marks"
+    ],
+    "new_helpers": [
+      "_reveal_material",
+      "_reveal_boundary",
+      "_reveal_tip_taper"
+    ],
+    "C_helper_byte_identical": true,
+    "C_upper_crop_byte_identical": true,
+    "preserved_first_states": [
+      8118,
+      8119,
+      8120,
+      8121,
+      8122
+    ],
+    "active_module_not_edited_by_agent": true,
+    "central_QA_not_edited": true
+  },
+  "verification": {
+    "geometry_report": "qa/reproposals/closeup_r06e_geometry.json",
+    "check_script": "qa/reproposals/check_closeup_r06e.py",
+    "actual_timeline_boundaries_checked": [
+      8118,
+      8119,
+      8120,
+      8121,
+      8122,
+      8123,
+      8124,
+      8125,
+      8126,
+      8127,
+      8128,
+      8129,
+      8130,
+      8131,
+      8132,
+      8133,
+      8134,
+      8135,
+      8136,
+      8137,
+      8138,
+      8139,
+      8140,
+      8141,
+      8142,
+      8143
+    ],
+    "self_intersections": [],
+    "native_builds": [
+      {
+        "frame": 8126,
+        "objects": 178,
+        "triangles": 28348,
+        "field_objects": 2,
+        "image_backed_inputs": 0,
+        "tapered_fields": 1
+      },
+      {
+        "frame": 8130,
+        "objects": 180,
+        "triangles": 46145,
+        "field_objects": 3,
+        "image_backed_inputs": 0,
+        "tapered_fields": 0
+      },
+      {
+        "frame": 8137,
+        "objects": 184,
+        "triangles": 32347,
+        "field_objects": 2,
+        "image_backed_inputs": 0,
+        "tapered_fields": 0
+      }
+    ],
+    "renders_performed": 0,
+    "status": "Native construction/support-node checks only. No visual pass or motion pass."
+  },
+  "limits": [
+    "The new early-tip taper is not yet exercised in an actual render; Cguard alone does not validate this caller material.",
+    "Head occlusion/timing at8126 is being independently measured by analysis_middle; Edoes not move the head or paint light over it.",
+    "Main source centerline turns, separate upper-edge reflection, cap/cloth shading and other insert mismatches remain as previously documented.",
+    "No26-frame native sequence or normal-speed comparison has passed."
+  ],
+  "next_gate": "Parent renders actualF8130first from isolated E with Cdependencies. Inspect source/C/E before any further key; only if no critical regression proceed to actual8126and8137for the early taper and later material. Do not adoptE or batch26from these construction checks."
+}

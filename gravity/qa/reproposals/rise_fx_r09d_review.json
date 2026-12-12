@@ -1,0 +1,970 @@
+{
+  "schema": "gravity-particle-field-proposal/1",
+  "status": "R09D_AUTHORED_AND_COMMAND_FILTERED_NOT_BUILT_OR_RENDERED_NO_VISUAL_PASS",
+  "proposal": {
+    "path": "qa/reproposals/rise_fx_r09d.py",
+    "sha256": "648f776e0eda579d1e3abbf156ba36ee602c8fb87a23964bb4f76e5a515ebd58",
+    "base_path": "qa/reproposals/rise_fx_r09c.py",
+    "base_sha256": "b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5"
+  },
+  "actual_evidence_used": {
+    "review": "qa/rise_r09c_actual_review.json",
+    "review_sha256": "217951114c442589a33555250e61f08507ec37d9a2b339d2192f92139b67ed2c",
+    "native_source_sha256": "e39360686959979ae04f2033a0c8491e61222f0d8e851664635676774871caca",
+    "comparison_manifest": "outputs/compare-r09c-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "018e47ac4ead5041ecf56da2d3c1d420e5ec45e2dbdc1e436ef807784b6f509b",
+    "source_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "source_frames": [
+      8071,
+      8077,
+      8083
+    ],
+    "native_frame_hashes": {
+      "8071": "492f7b5639c17bda556e28c27dabe205b950c53cd75024b19935f87eda5ba3e3",
+      "8077": "9d0ade7c5c1695fd749ab222798edac84d8cbda46122e79a24554a150c01402a",
+      "8083": "e965e1a54e533a96de339056dfff8d6d775edceccdc407bb7cfe23818e8e6329"
+    },
+    "reference_frame_hashes": {
+      "8071": "84c19fff0938bd4e7678d6d588054926f0ff3119cb65cb00dec0d4af0c398b92",
+      "8077": "b93318395a14921230862c6b54e7c9c41807f9899f1b91d4e39d8d2de1434d51",
+      "8083": "d68fa8b1af62c492be8d4a2d2c208e29284fed7df2d48f781f78e627245ea102"
+    }
+  },
+  "why_method_changes": [
+    "R09c shader improved actual core/fringe appearance; this proposal retains it byte-for-byte.",
+    "C still uses terminal bone/arrow targets to determine early dust positions. This collapses lower grains toward middle/diagonal too early and makes upper grains line up on a curved path.",
+    "Sparse visual/region measurements show meaningful left-fold and right-leg undercoverage at8077, excess central concentration, and a bright narrow upper chain at8083. Radius/count changes cannot place existing energy in the correct areas.",
+    "A small authored regional field governs early positions; stable random identities only vary within those regions. Independent upper cloud opacity prevents a prematurely bright chalk-like shaft."
+  ],
+  "qa_measurement": {
+    "coordinates": "960x540 source screen; measurements calculated on original1920x1080 raster.",
+    "polygons": {
+      "left_fold": [
+        [
+          393,
+          284
+        ],
+        [
+          415,
+          284
+        ],
+        [
+          418,
+          309
+        ],
+        [
+          397,
+          312
+        ]
+      ],
+      "lower_left": [
+        [
+          418,
+          288
+        ],
+        [
+          440,
+          287
+        ],
+        [
+          440,
+          322
+        ],
+        [
+          422,
+          318
+        ]
+      ],
+      "lower_middle": [
+        [
+          440,
+          287
+        ],
+        [
+          475,
+          289
+        ],
+        [
+          475,
+          317
+        ],
+        [
+          441,
+          325
+        ]
+      ],
+      "right_diagonal": [
+        [
+          475,
+          289
+        ],
+        [
+          510,
+          283
+        ],
+        [
+          511,
+          317
+        ],
+        [
+          478,
+          320
+        ]
+      ],
+      "right_leg": [
+        [
+          511,
+          286
+        ],
+        [
+          537,
+          280
+        ],
+        [
+          530,
+          305
+        ],
+        [
+          511,
+          324
+        ]
+      ],
+      "upper_below_window": [
+        [
+          389,
+          216
+        ],
+        [
+          442,
+          218
+        ],
+        [
+          439,
+          241
+        ],
+        [
+          420,
+          248
+        ],
+        [
+          393,
+          253
+        ]
+      ],
+      "upper_inside_window": [
+        [
+          405,
+          166
+        ],
+        [
+          440,
+          167
+        ],
+        [
+          440,
+          198
+        ],
+        [
+          406,
+          195
+        ]
+      ],
+      "upper_wall_gap": [
+        [
+          448,
+          166
+        ],
+        [
+          470,
+          166
+        ],
+        [
+          480,
+          179
+        ],
+        [
+          473,
+          209
+        ],
+        [
+          449,
+          208
+        ]
+      ]
+    },
+    "method": "Manual sparse polygons followed by positive local-luminance residual components, with chroma, brightness, area and shape rejection. Source and actualC crops inspected with outlines/components. This supports coarse position/extent comparison only.",
+    "accepted_scope": "The five dark-cloth regions at8077/8083; small contamination and merged/missed specks remain possible. No counts are used as a production particle budget.",
+    "rejected_results": [
+      "8071 low-threshold detector caught cloth creases, rim edges and wall scuffs. Its component counts, centroids and upper detections are rejected as particle evidence.",
+      "Upper-wall auto detections include fixed paint/tallies; automatic upper count/mass is not used to author identity positions.",
+      "The high threshold misses faint upper source specks; therefore the source2 versus C9 below-window detections at8083 are not treated as total visible population."
+    ],
+    "coarse_dark_cloth_results": [
+      {
+        "frame": 8077,
+        "qualifier": "Threshold components, not true particle identities/count; manually inspected overlay supports only coarse distribution comparison.",
+        "regions": {
+          "left_fold": {
+            "source": {
+              "candidate_components": 16,
+              "weighted_centroid": [
+                406.26,
+                292.97
+              ],
+              "extent_centroid_minmax": [
+                [
+                  396.14,
+                  415.86
+                ],
+                [
+                  286.52,
+                  305.59
+                ]
+              ],
+              "total_residual_mass": 8610.5
+            },
+            "actual_r09c": {
+              "candidate_components": 9,
+              "weighted_centroid": [
+                406.04,
+                288.05
+              ],
+              "extent_centroid_minmax": [
+                [
+                  394.0,
+                  415.7
+                ],
+                [
+                  284.68,
+                  295.75
+                ]
+              ],
+              "total_residual_mass": 4126.63
+            }
+          },
+          "lower_left": {
+            "source": {
+              "candidate_components": 11,
+              "weighted_centroid": [
+                434.05,
+                300.23
+              ],
+              "extent_centroid_minmax": [
+                [
+                  427.5,
+                  440.0
+                ],
+                [
+                  289.0,
+                  309.5
+                ]
+              ],
+              "total_residual_mass": 4966.75
+            },
+            "actual_r09c": {
+              "candidate_components": 15,
+              "weighted_centroid": [
+                430.21,
+                299.7
+              ],
+              "extent_centroid_minmax": [
+                [
+                  419.6,
+                  440.0
+                ],
+                [
+                  291.26,
+                  314.23
+                ]
+              ],
+              "total_residual_mass": 5114.81
+            }
+          },
+          "lower_middle": {
+            "source": {
+              "candidate_components": 16,
+              "weighted_centroid": [
+                453.17,
+                306.81
+              ],
+              "extent_centroid_minmax": [
+                [
+                  440.5,
+                  469.5
+                ],
+                [
+                  290.5,
+                  318.04
+                ]
+              ],
+              "total_residual_mass": 7250.52
+            },
+            "actual_r09c": {
+              "candidate_components": 28,
+              "weighted_centroid": [
+                456.95,
+                305.37
+              ],
+              "extent_centroid_minmax": [
+                [
+                  440.6,
+                  474.63
+                ],
+                [
+                  291.82,
+                  317.89
+                ]
+              ],
+              "total_residual_mass": 13019.01
+            }
+          },
+          "right_diagonal": {
+            "source": {
+              "candidate_components": 11,
+              "weighted_centroid": [
+                499.98,
+                296.81
+              ],
+              "extent_centroid_minmax": [
+                [
+                  482.5,
+                  507.72
+                ],
+                [
+                  288.36,
+                  319.0
+                ]
+              ],
+              "total_residual_mass": 5119.75
+            },
+            "actual_r09c": {
+              "candidate_components": 15,
+              "weighted_centroid": [
+                494.12,
+                294.97
+              ],
+              "extent_centroid_minmax": [
+                [
+                  477.15,
+                  509.3
+                ],
+                [
+                  289.24,
+                  305.2
+                ]
+              ],
+              "total_residual_mass": 6651.64
+            }
+          },
+          "right_leg": {
+            "source": {
+              "candidate_components": 12,
+              "weighted_centroid": [
+                521.63,
+                293.45
+              ],
+              "extent_centroid_minmax": [
+                [
+                  514.37,
+                  532.29
+                ],
+                [
+                  282.75,
+                  312.5
+                ]
+              ],
+              "total_residual_mass": 5972.03
+            },
+            "actual_r09c": {
+              "candidate_components": 7,
+              "weighted_centroid": [
+                518.34,
+                287.75
+              ],
+              "extent_centroid_minmax": [
+                [
+                  512.62,
+                  526.62
+                ],
+                [
+                  284.23,
+                  290.62
+                ]
+              ],
+              "total_residual_mass": 3234.62
+            }
+          }
+        }
+      },
+      {
+        "frame": 8083,
+        "qualifier": "Threshold components, not true particle identities/count; manually inspected overlay supports only coarse distribution comparison.",
+        "regions": {
+          "left_fold": {
+            "source": {
+              "candidate_components": 16,
+              "weighted_centroid": [
+                407.69,
+                293.56
+              ],
+              "extent_centroid_minmax": [
+                [
+                  394.99,
+                  417.27
+                ],
+                [
+                  284.0,
+                  306.69
+                ]
+              ],
+              "total_residual_mass": 12167.11
+            },
+            "actual_r09c": {
+              "candidate_components": 10,
+              "weighted_centroid": [
+                405.95,
+                288.64
+              ],
+              "extent_centroid_minmax": [
+                [
+                  393.0,
+                  414.37
+                ],
+                [
+                  284.0,
+                  293.73
+                ]
+              ],
+              "total_residual_mass": 8295.68
+            }
+          },
+          "lower_left": {
+            "source": {
+              "candidate_components": 17,
+              "weighted_centroid": [
+                431.16,
+                300.53
+              ],
+              "extent_centroid_minmax": [
+                [
+                  422.13,
+                  437.5
+                ],
+                [
+                  287.7,
+                  318.0
+                ]
+              ],
+              "total_residual_mass": 11052.22
+            },
+            "actual_r09c": {
+              "candidate_components": 20,
+              "weighted_centroid": [
+                429.38,
+                298.16
+              ],
+              "extent_centroid_minmax": [
+                [
+                  421.81,
+                  440.0
+                ],
+                [
+                  287.68,
+                  311.57
+                ]
+              ],
+              "total_residual_mass": 10394.8
+            }
+          },
+          "lower_middle": {
+            "source": {
+              "candidate_components": 28,
+              "weighted_centroid": [
+                457.72,
+                305.39
+              ],
+              "extent_centroid_minmax": [
+                [
+                  441.42,
+                  474.84
+                ],
+                [
+                  289.73,
+                  317.26
+                ]
+              ],
+              "total_residual_mass": 19551.8
+            },
+            "actual_r09c": {
+              "candidate_components": 41,
+              "weighted_centroid": [
+                455.51,
+                302.92
+              ],
+              "extent_centroid_minmax": [
+                [
+                  440.67,
+                  474.02
+                ],
+                [
+                  287.71,
+                  316.9
+                ]
+              ],
+              "total_residual_mass": 22512.95
+            }
+          },
+          "right_diagonal": {
+            "source": {
+              "candidate_components": 26,
+              "weighted_centroid": [
+                493.57,
+                296.99
+              ],
+              "extent_centroid_minmax": [
+                [
+                  476.65,
+                  510.5
+                ],
+                [
+                  286.09,
+                  310.23
+                ]
+              ],
+              "total_residual_mass": 19928.59
+            },
+            "actual_r09c": {
+              "candidate_components": 33,
+              "weighted_centroid": [
+                491.28,
+                294.82
+              ],
+              "extent_centroid_minmax": [
+                [
+                  478.24,
+                  510.0
+                ],
+                [
+                  284.0,
+                  303.92
+                ]
+              ],
+              "total_residual_mass": 19362.66
+            }
+          },
+          "right_leg": {
+            "source": {
+              "candidate_components": 11,
+              "weighted_centroid": [
+                519.0,
+                292.54
+              ],
+              "extent_centroid_minmax": [
+                [
+                  511.43,
+                  535.0
+                ],
+                [
+                  287.79,
+                  310.27
+                ]
+              ],
+              "total_residual_mass": 7618.79
+            },
+            "actual_r09c": {
+              "candidate_components": 8,
+              "weighted_centroid": [
+                524.99,
+                287.07
+              ],
+              "extent_centroid_minmax": [
+                [
+                  511.0,
+                  532.12
+                ],
+                [
+                  283.27,
+                  292.47
+                ]
+              ],
+              "total_residual_mass": 4365.86
+            }
+          }
+        }
+      }
+    ],
+    "manual_source_observations": [
+      {
+        "frame": 8071,
+        "observed": "Five conspicuous faint marks selected on left leg, lower-left cloth, hem and below hem; other weaker marks exist. Original crop and separately labeled QA contrast aid both inspected.",
+        "selected_main_centres_screen": [
+          [
+            402.5,
+            318.5
+          ],
+          [
+            432.5,
+            307.5
+          ],
+          [
+            434,
+            316.5
+          ],
+          [
+            446,
+            325.5
+          ],
+          [
+            443,
+            338
+          ]
+        ],
+        "position_uncertainty_canvas_units": 2,
+        "limit": "Only dominant onset locations guide five existing native IDs; this is not a complete source particle census."
+      },
+      {
+        "frame": 8077,
+        "observed": "Source left-fold patch spans approximatelyx396–416/y287–306; centre/hem marks extend down to318; right-leg patch spansx514–532/y283–313. C is relatively thin on left/right and dense in central cloth.",
+        "diagnostic_counts_source_vs_C": {
+          "left_fold": [
+            16,
+            9
+          ],
+          "lower_middle": [
+            16,
+            28
+          ],
+          "right_leg": [
+            12,
+            7
+          ]
+        },
+        "limit": "Counts are connected bright residuals inside fixed QA masks, not particles or a visual approval score."
+      },
+      {
+        "frame": 8083,
+        "observed": "Upper source includes low-opacity clumps below the window roughlyx390–430/y220–250 and separate brighter specks inside its dark area aroundx421–440/y190–198. C has a clearer bright curved chain nearx407–424/y219–246 and little inside-window coverage.",
+        "limit": "Face-overlapping and wall-gap spots assessed visually only; pigment/scuff ambiguity prevents exact source identity tracking."
+      }
+    ],
+    "private_reproduction": {
+      "script": "/workspace/scratch/44fca4c34926/r09d-particle-qa/measure.py",
+      "script_sha256": "cc03113d4e9470a23b31a56c2042ddbd092c194c30968f01b69263cbc832f925",
+      "data": "/workspace/scratch/44fca4c34926/r09d-particle-qa/measurements_private.json",
+      "data_sha256": "e0596fc503a73741241d70c3e84b9b3bd9a16cc15bf565cb5b7570b8dde8806b"
+    },
+    "private_artifacts_actually_viewed": [
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/SOURCE_GRID_F008071.png",
+        "sha256": "6f5a063126698212c2618d8b21156f742b11fdc1322f15bebdf151d269a0d923"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/SOURCE_GRID_F008077.png",
+        "sha256": "0ecb5050b5ab1f20526ab00b133f74cb503a4980b0747a3287463128db29524d"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/SOURCE_GRID_F008083.png",
+        "sha256": "1b24c84b6c47fe5117a0496ed0e9e00f6330397dc58483a6b117fd94818870c7"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/MEASURE_F008071.png",
+        "sha256": "bc714abc1b146b11ec31c0d65053b662a8906be52cd514b5fbe7caf6eda80dcc"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/MEASURE_F008077.png",
+        "sha256": "3af520f5bf662f1a7caeef770328dd07bca4bc298c04e30154377b2563fe2352"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/MEASURE_F008083.png",
+        "sha256": "bf5c208e110ff9b61ec9c7aa2b4c4df18fa491124a053e6f2570f1981ec7ac08"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/ONSET_DETAIL.png",
+        "sha256": "9be6db46a6cab5c94d4429a81b6bc8e4265a3055578e9ce9429e8255b91b25e2"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/UPPER_DETAIL_8083.png",
+        "sha256": "6301a3b41372f523fc680b4b37901b98338392b656c761d2563d57881b5d92e2"
+      }
+    ],
+    "reference_pixels_are_only_private_QA": true
+  },
+  "authored_delta": {
+    "lower_field": "Seven coarse centres/spreads at8077 and8083 replace early terminal-target interpolation. Existing per-ID start offsets are normalized and reused within each area. Left-fold/hem/right-leg coverage changes; count/radius/profile do not.",
+    "onset": "Five existing IDs are assigned the five selected dominant source locations at8071 and smoothly join their field by8077. Births unchanged; no pre8071 emission.",
+    "upper_cloud": "The same fourteen early arrow grains travel toward three separate off-axis cloud areas by8083; ten early label grains travel toward three loose monitor/wall areas. No common shaft curve is used as their early x coordinate.",
+    "upper_opacity": "Below-window/face-side regions scale the existing profile alpha to.34–.46; monitor/wall regions use.40–.62 at8083. This avoids the bright bead chain without reducing all body grains or changing their radius.",
+    "formation_handoff": "A smooth blend8083→8089 returns to exactly C positions/opacity, leaving circle/arrow reveal, lower later fragments, pressure and mature content unchanged.",
+    "constants_and_helpers_added": [
+      "_DUST_FIELD_8077",
+      "_DUST_FIELD_8083",
+      "_DUST_ONSET",
+      "_DUST_UPPER_AREAS",
+      "_DUST_UPPER_GROUP",
+      "_DUST_LABEL_AREAS",
+      "_DUST_LABEL_GROUP",
+      "_particle_field"
+    ],
+    "assumptions": "Each native ID correspondence and between-frame cloud trajectory is authored. Sparse observations do not recover original particle physics or individual tracks. Upper grouping values are visual region approximations, not component/pixel coordinates copied into the renderer."
+  },
+  "preservation": {
+    "particle_identity_budget": 218,
+    "random_call_AST_order_unchanged": true,
+    "existing_constants_unchanged": [
+      "LEFT_BONE",
+      "RIGHT_BONE",
+      "HIP_CIRCLE",
+      "SMALL_CIRCLE",
+      "ARROW_L",
+      "ARROW_R",
+      "_BONE_NAMES",
+      "_BONE_BASE",
+      "_BONE_SCREEN_KEYS",
+      "_ARROW_TIPS",
+      "_DUST_CLUSTERS",
+      "_DUST_PROFILE_STOPS",
+      "_DUST_PROFILE_SUPPORT",
+      "_DUST_TONES",
+      "_PRESSURE_TRACKS",
+      "_LEFT_REVEAL",
+      "_RIGHT_REVEAL",
+      "_CIRCLE_REVEAL",
+      "_ARROW_SHAFT_REVEAL",
+      "_ARROW_HEAD_REVEAL"
+    ],
+    "existing_functions_unchanged_except_particles": [
+      "clamp",
+      "smooth",
+      "_map_path",
+      "_lerp_point",
+      "_bone_targets",
+      "_posed_bones",
+      "_particle_profile",
+      "_emit_particle_batch",
+      "_windows",
+      "_key_value",
+      "_pressure",
+      "draw_rise_fx"
+    ],
+    "shader_profile_and_support_unchanged": true,
+    "birth_end_arrival_radius_shape_and_tone_assignments_unchanged": true,
+    "all_nonparticle_commands_equal_for_all60_actual_frames": true,
+    "complete_commands_equal_to_C_in_ranges": [
+      [
+        8058,
+        8070
+      ],
+      [
+        8089,
+        8117
+      ]
+    ],
+    "pressure_circle_arrow_mature_anchors_unchanged": true,
+    "production_files_changed_by_this_task": [],
+    "active_rise_fx_sha256_at_freeze": "e08d05ff4d557159dbbbb80b7a6ab3bd06aad6328c77e39fbf53f40cb7cb6bc0",
+    "no_raster_or_reference_image_loading_added": true,
+    "no_render_executed_by_reviewer": true
+  },
+  "command_filter": {
+    "status": "COMMAND_AST_FILTER_ONLY_NOT_BUILT_OR_RENDERED_NO_VISUAL_PASS",
+    "path": "/workspace/scratch/44fca4c34926/r09d-particle-qa/r09d_command_filter.json",
+    "sha256": "3e9d1ff65c2952a1be4e5b9bbdf18ba74f912e88f4f3e45ea756b6c1f3e7810f",
+    "script": "/workspace/scratch/44fca4c34926/r09d-particle-qa/r09d_command_filter.py",
+    "script_sha256": "5794eb329684e77bcb8843a6d67ee33f465428f8e56149e6607e5bb1c3a5800f",
+    "range": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "finite_geometry_UV_alpha": true,
+    "counts_and_support_are_geometry_not_visible_pixels": [
+      {
+        "frame": 8071,
+        "r09c": {
+          "active_grains": 5,
+          "mesh_batches": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            3.422,
+            2.437
+          ],
+          "peak_alpha_range_and_median": [
+            0.094,
+            0.101,
+            0.152
+          ]
+        },
+        "r09d": {
+          "active_grains": 5,
+          "mesh_batches": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            3.422,
+            2.437
+          ],
+          "peak_alpha_range_and_median": [
+            0.094,
+            0.101,
+            0.152
+          ]
+        }
+      },
+      {
+        "frame": 8077,
+        "r09c": {
+          "active_grains": 96,
+          "mesh_batches": 29,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            4.361,
+            3.569
+          ],
+          "peak_alpha_range_and_median": [
+            0.213,
+            0.612,
+            1.0
+          ]
+        },
+        "r09d": {
+          "active_grains": 96,
+          "mesh_batches": 29,
+          "above_design_y250": 0,
+          "above_design_y215": 0,
+          "median_geometry_bbox_native_px": [
+            4.361,
+            3.569
+          ],
+          "peak_alpha_range_and_median": [
+            0.213,
+            0.612,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8083,
+        "r09c": {
+          "active_grains": 218,
+          "mesh_batches": 14,
+          "above_design_y250": 23,
+          "above_design_y215": 10,
+          "median_geometry_bbox_native_px": [
+            5.04,
+            4.008
+          ],
+          "peak_alpha_range_and_median": [
+            0.379,
+            0.812,
+            1.0
+          ]
+        },
+        "r09d": {
+          "active_grains": 218,
+          "mesh_batches": 35,
+          "above_design_y250": 24,
+          "above_design_y215": 10,
+          "median_geometry_bbox_native_px": [
+            5.04,
+            4.008
+          ],
+          "peak_alpha_range_and_median": [
+            0.13,
+            0.612,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8091,
+        "r09c": {
+          "active_grains": 158,
+          "mesh_batches": 42,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.89,
+            3.824
+          ],
+          "peak_alpha_range_and_median": [
+            0.016,
+            0.612,
+            1.0
+          ]
+        },
+        "r09d": {
+          "active_grains": 158,
+          "mesh_batches": 42,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.89,
+            3.824
+          ],
+          "peak_alpha_range_and_median": [
+            0.016,
+            0.612,
+            1.0
+          ]
+        }
+      },
+      {
+        "frame": 8093,
+        "r09c": {
+          "active_grains": 91,
+          "mesh_batches": 34,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.84,
+            3.865
+          ],
+          "peak_alpha_range_and_median": [
+            0.025,
+            0.612,
+            1.0
+          ]
+        },
+        "r09d": {
+          "active_grains": 91,
+          "mesh_batches": 34,
+          "above_design_y250": 61,
+          "above_design_y215": 30,
+          "median_geometry_bbox_native_px": [
+            4.84,
+            3.865
+          ],
+          "peak_alpha_range_and_median": [
+            0.025,
+            0.612,
+            1.0
+          ]
+        }
+      }
+    ],
+    "limitation": "Captures geometry/material commands before bpy. It does not prove rendered spatial coverage, the upper shader opacity appearance, normal-speed motion or source equivalence."
+  },
+  "next_actual_gate": {
+    "priority_frames": [
+      8077,
+      8083
+    ],
+    "also_verify_onset_before_full60": 8071,
+    "compare": "Original source / frozen actualC / actualD, exact same frame, full and lower/upper native-pixel crops. No timeline offset.",
+    "questions": [
+      "Does8077 redistribute energy to left fold and right leg without moving grains off the source silhouette or simply making dust uniform?",
+      "Does8083 show diffuse off-axis clumps and monitor-side specks rather than a curve/shaft? Are faint upper grains still readable?",
+      "Do8071 main faint marks occupy the observed lower area without premature population/brightness?",
+      "After still improvement, inspect actual60-frame continuity through8077–8089 before any motion/final acceptance."
+    ],
+    "not_needed_to_rerender_for_this_delta": "8091/8093 and mature frames are command-identical to C; retain their existing same-version evidence unless integration changes another dependency."
+  },
+  "limits": [
+    "No R09d native image or video has been rendered/reviewed by this agent.",
+    "Source/body geometry differences affect apparent particle overlaps; this proposal changes FX only.",
+    "A few source coarse flecks remain irregular/lobed; retained C shader has limitations already recorded in actual review.",
+    "No normal-speed, audio, whole-scene or final quality approval is claimed."
+  ]
+}

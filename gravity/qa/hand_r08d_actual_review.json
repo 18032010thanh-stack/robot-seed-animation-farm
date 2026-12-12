@@ -1,0 +1,411 @@
+{
+  "status": "FIVE_ACTUAL_D_KEYS_REVIEWED_WITH_GRAPHIC_RESIDUALS_NOT_FINAL",
+  "reviewed_frames": [
+    8058,
+    8070,
+    8087,
+    8098,
+    8117
+  ],
+  "review_method": "Exact source / actual C / actual D HAND and BODY triples visually inspected at8058/8070/8087/8098/8117. Native-pixel probes support, but do not replace, visual review. No temporal shift.",
+  "renderer_source_sha256": "981992b9a4882ae18a8a6edbfdbbe21bde2d00076ac318eb845bea294ee29e74",
+  "character_sha256": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+  "artifacts": [
+    {
+      "frame": 8058,
+      "native_png_sha256": "1b719be74c0206db621562e911b0aef2f4f5bb87b99cb1053b82f58befa823c8",
+      "reference_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "hashes_match_manifest": true
+    },
+    {
+      "frame": 8070,
+      "native_png_sha256": "b2f8d4374ac75d958da5148b33e84c12c0bbeca885d47dec91b9854d566b6e02",
+      "reference_png_sha256": "83e8c308595062e5f9c46a60c95394113a0fd3bc297dbc7e9c11b6f4f0d15be3",
+      "hashes_match_manifest": true
+    },
+    {
+      "frame": 8087,
+      "native_png_sha256": "6ec29ac260c59c2e712892248d2c0b10f776958c0dc453530e3d982f9995a36f",
+      "reference_png_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+      "hashes_match_manifest": true
+    },
+    {
+      "frame": 8098,
+      "native_png_sha256": "c44d911c0ee8eb644e830dc9906743f6d60601199df76522d956fa298cca6aef",
+      "reference_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "hashes_match_manifest": true
+    },
+    {
+      "frame": 8117,
+      "native_png_sha256": "72bfd535282bd2825552b0219472a376169dd5b9bb0eb28ee9e03842bac1bf42",
+      "reference_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "hashes_match_manifest": true
+    }
+  ],
+  "findings": [
+    {
+      "frame": 8058,
+      "result": "meaningful_improvement",
+      "detail": "The lower gray forearm surface is restored. The source crease and its lower transition are more legible than C. The fixed wrist and cuff endpoints remain connected; no new detached highlight, added form or visible self-intersection was found."
+    },
+    {
+      "frame": 8098,
+      "result": "meaningful_improvement",
+      "detail": "The lower contour restores source-visible gray rows that C replaced with ink/background. The late wrist cap is dark again without the former projecting hook; its shaft remains unchanged. No critical junction or field artifact was found."
+    },
+    {
+      "frames": [
+        8058,
+        8098
+      ],
+      "result": "remaining_graphics_residual",
+      "detail": "The two soft gray features still differ in width and local contrast. At8058 the lower plane reads slightly too much like a second line; it is too dark near(430,255), but remains too pale near(433,256). At8098 the restored lower plane is too dark near(432,284), and the main crease is still too light near(432,282). These are recorded material residuals, not a final graphics pass."
+    },
+    {
+      "frames": [
+        8058,
+        8098
+      ],
+      "result": "preserved_junctions",
+      "detail": "HAND/BODY crops show no new wrist/cuff, shoulder/neck or foot-contact gap. Existing source differences outside this bounded hand change remain."
+    },
+    {
+      "frame": 8070,
+      "result": "meaningful_improvement_with_residual",
+      "detail": "The main crease and lower gray transition are stronger and more source-like than C. The stronger plane stays within the unchanged mid-pose contour; no detached field, dark wedge outside fill or wrist/cuff gap. It remains more regular and band-like than the source shading."
+    },
+    {
+      "frame": 8087,
+      "result": "meaningful_improvement_with_residual",
+      "detail": "Crease/lower plane is visible at the source action, and the cap is darker without the old projecting turn. The lower crease tail and smooth plane still do not reproduce all source contrast. No new critical junction or field endpoint artifact is visible through the particles."
+    },
+    {
+      "frame": 8117,
+      "result": "meaningful_improvement_with_residual",
+      "detail": "The source-visible lower arm area remains restored under the push-in. Crease and cap darkness improve, wrist/cuff stay connected, and no new self-intersection or extra form is visible. Source/natively authored gray planes still differ in local softness and width."
+    },
+    {
+      "frames": [
+        8058,
+        8070,
+        8087,
+        8098,
+        8117
+      ],
+      "result": "bounded_no_new_critical_failure",
+      "detail": "Across all five HAND/BODY actuals, no critical detached highlight, remote filament, gross contour crossing, wrist/cuff gap or new body/contact defect is found. This does not approve unrendered/intermediate motion."
+    }
+  ],
+  "native_pixel_diagnostics": {
+    "coordinate_space": "960x540 design pixels; values from original1920x1080 files,3x3 native-pixel median.",
+    "boundary_method": "First dark row maxRGB<60 at the same column; uncertainty approximately0.5–1designpx due source compression and antialiasing.",
+    "boundary_rows": [
+      {
+        "frame": 8058,
+        "rows": [
+          {
+            "x": 426,
+            "source_first_dark": 258.5,
+            "C_first_dark": 257.0,
+            "D_first_dark": 258.0
+          },
+          {
+            "x": 430,
+            "source_first_dark": 257.5,
+            "C_first_dark": 256.0,
+            "D_first_dark": 258.0
+          },
+          {
+            "x": 434,
+            "source_first_dark": 257.5,
+            "C_first_dark": 255.5,
+            "D_first_dark": 257.5
+          },
+          {
+            "x": 438,
+            "source_first_dark": 257.0,
+            "C_first_dark": 254.5,
+            "D_first_dark": 257.0
+          }
+        ]
+      },
+      {
+        "frame": 8098,
+        "rows": [
+          {
+            "x": 426,
+            "source_first_dark": 287.5,
+            "C_first_dark": 284.0,
+            "D_first_dark": 287.5
+          },
+          {
+            "x": 430,
+            "source_first_dark": 286.5,
+            "C_first_dark": 283.0,
+            "D_first_dark": 287.0
+          },
+          {
+            "x": 434,
+            "source_first_dark": 286.0,
+            "C_first_dark": 282.0,
+            "D_first_dark": 286.0
+          },
+          {
+            "x": 438,
+            "source_first_dark": null,
+            "C_first_dark": 281.0,
+            "D_first_dark": null
+          }
+        ]
+      }
+    ],
+    "selected_rgb_examples": [
+      {
+        "frame": 8058,
+        "xy": [
+          430,
+          256
+        ],
+        "source": [
+          125,
+          117,
+          133
+        ],
+        "C": [
+          43,
+          41,
+          48
+        ],
+        "D": [
+          132,
+          124,
+          135
+        ],
+        "meaning": "Missing gray area restored."
+      },
+      {
+        "frame": 8058,
+        "xy": [
+          430,
+          255
+        ],
+        "source": [
+          147,
+          138,
+          154
+        ],
+        "C": [
+          163,
+          154,
+          160
+        ],
+        "D": [
+          136,
+          128,
+          138
+        ],
+        "meaning": "Local new plane is too dark."
+      },
+      {
+        "frame": 8058,
+        "xy": [
+          433,
+          256
+        ],
+        "source": [
+          118,
+          111,
+          125
+        ],
+        "C": [
+          9,
+          8,
+          23
+        ],
+        "D": [
+          146,
+          138,
+          146
+        ],
+        "meaning": "Area restored but transition still too light."
+      },
+      {
+        "frame": 8098,
+        "xy": [
+          432,
+          283
+        ],
+        "source": [
+          142,
+          135,
+          151
+        ],
+        "C": [
+          10,
+          9,
+          24
+        ],
+        "D": [
+          138,
+          129,
+          142
+        ],
+        "meaning": "Missing area restored."
+      },
+      {
+        "frame": 8098,
+        "xy": [
+          406,
+          273
+        ],
+        "source": [
+          30,
+          21,
+          31
+        ],
+        "C": [
+          50,
+          39,
+          54
+        ],
+        "D": [
+          27,
+          22,
+          36
+        ],
+        "meaning": "Cap darkness is closer; shape/shaft preserved."
+      }
+    ],
+    "preservation_vs_C": [
+      {
+        "frame": 8058,
+        "head": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "far_sleeve": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "feet": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        }
+      },
+      {
+        "frame": 8070,
+        "head": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "far_sleeve": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "feet": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        }
+      },
+      {
+        "frame": 8087,
+        "head": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "far_sleeve": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "feet": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        }
+      },
+      {
+        "frame": 8098,
+        "head": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "far_sleeve": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "feet": {
+          "max_rgb_delta": 1,
+          "changed_pixels": 1
+        }
+      },
+      {
+        "frame": 8117,
+        "head": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "far_sleeve": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        },
+        "feet": {
+          "max_rgb_delta": 0,
+          "changed_pixels": 0
+        }
+      }
+    ],
+    "private_details": "private_reference/body_qa/hand_d/actual_five_checks.json",
+    "additional_lower_edge8117": [
+      {
+        "x": 426,
+        "source_first_dark": 292.5,
+        "C_first_dark": 290.0,
+        "D_first_dark": 292.5
+      },
+      {
+        "x": 430,
+        "source_first_dark": 291.5,
+        "C_first_dark": 289.0,
+        "D_first_dark": 291.5
+      },
+      {
+        "x": 434,
+        "source_first_dark": 291.0,
+        "C_first_dark": 288.0,
+        "D_first_dark": 291.0
+      }
+    ]
+  },
+  "limitations": [
+    "Only five actual D keyframes reviewed. No actual60-frame D sequence or normal-speed D motion reviewed.",
+    "Dark-row alignment and RGB probes are diagnostics, not overall visual approval.",
+    "No hidden anatomy is assigned to chalk-occluded portions."
+  ],
+  "initial_two_frame_decision": {
+    "critical_new_defect_to_fix_before_remaining_keys": false,
+    "continue_remaining_actual_keys": [
+      8070,
+      8087,
+      8117
+    ],
+    "reason": "Actual boundary restoration and cap darkness show real improvement; no critical new gap, field filament or self-intersection blocks the three bounded remaining keys. Those keys still test stronger early lower-plane shading, distinct8087 transition and late push-in geometry.",
+    "graphics_pass": false,
+    "motion_pass": false,
+    "final_scene_pass": false,
+    "source_edit_or_render_by_reviewer": false
+  },
+  "decision": {
+    "five_key_static_review_complete": true,
+    "critical_new_defect_requiring_rollback": false,
+    "retain_D_as_improved_working_baseline": true,
+    "remaining_graphics_residuals": [
+      "Local plane/crease contrast and smoothness still differ; the8058 lower plane can read as a second regular line.",
+      "Early blue under-arm opening and hand/finger details remain imperfect; they were not rewritten in D.",
+      "Other body, foot/contact, room and FX source differences remain tracked separately."
+    ],
+    "next_required_review": "Actual current-scene60-frame motion, including unchanged8077, cap transition8078–8086, shape interpolation and coupled impacts8099/8108. Do not propagate the rig to new scenes from this static gate.",
+    "graphics_pass": false,
+    "motion_pass": false,
+    "final_scene_pass": false,
+    "source_edit_or_render_by_reviewer": false
+  }
+}
