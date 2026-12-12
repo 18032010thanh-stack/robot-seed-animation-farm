@@ -147,4 +147,10 @@ def rooftop(renderer,winter):
     c.drawRect(skia.Rect.MakeLTRB(0,0,1080,1090),p)
     for x,sg in [(48,1),(1032,-1)]:lamp(c,renderer,x,sg,winter)
     rail(c,winter);court(c,renderer,winter)
+    # Fade the far foreground to pure black before the raised world canvas
+    # ends. No abrupt lower edge or newly exposed black strip.
+    p=skia.Paint(AntiAlias=True)
+    p.setShader(skia.GradientShader.MakeLinear([(0,1780),(0,1918)],
+        [rgba((0,0,0),0),rgba((0,0,0),1)]))
+    c.drawRect(skia.Rect.MakeLTRB(0,1780,1080,1920),p)
     im=s.makeImageSnapshot();renderer.backgrounds[winter]=im;return im
