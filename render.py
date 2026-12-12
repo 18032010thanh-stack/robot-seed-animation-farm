@@ -30,8 +30,8 @@ s=B.context.scene
 s.frame_start=1;s.frame_end=599;s.render.fps=24
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=1
 s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=False;s.cycles.max_bounces=0
-s.cycles.pixel_filter_type='BOX'
-s.render.filter_size=.01;s.render.dither_intensity=0
+s.cycles.pixel_filter_type='GAUSSIAN'
+s.render.filter_size=.08;s.render.dither_intensity=0
 s.view_settings.view_transform='Standard'
 s.render.use_file_extension=False;s.render.image_settings.file_format='PNG'
 s.render.image_settings.compression=4
@@ -86,7 +86,7 @@ def make(n,rev,scale):
  s.frame_set(n+1)
  f=camob.data.lens*W/36
  s.render.resolution_percentage=scale
- s.cycles.pixel_filter_type='BOX'
+ s.cycles.pixel_filter_type='GAUSSIAN'
  for ob in list(s.objects):
   if ob.get('ephemeral'):
    mesh=ob.data;B.data.objects.remove(ob,do_unlink=True);B.data.meshes.remove(mesh)
@@ -104,7 +104,7 @@ def make(n,rev,scale):
   uv[:,:,0]+=delta[:,:,0]/W;uv[:,:,1]-=delta[:,:,1]/H
  if rev>=2:
   for i in (0,1):uv[:,:,i]=np.clip(uv[:,:,i],0,1)
- bind(0,a,'Linear');bind(1,b,'Closest' if rev>=2 else 'Linear')
+ bind(0,a,'Closest' if int(data['origin'][int(data['key'][n])])==n else 'Linear');bind(1,b,'Closest' if rev>=2 else 'Linear')
  letter_tint=0.0 if not (357<=n<=366) else float(np.clip((data['tint'][n]-data['tint'][0])/max(1,255-data['tint'][0]),0,1))
  bind(2,cv.addWeighted(letter,1-letter_tint,np.full_like(letter,255),letter_tint,0),'Closest' if rev>=2 else 'Linear')
  for k in np.unique(t):
@@ -190,7 +190,7 @@ def relief():
  dot.inputs[1].default_value=(-.42,-.3,.85);dot.location=(-420,-240)
  tree.links.new(N.outputs['Normal'],dot.inputs[0])
  norm=tree.nodes.new('ShaderNodeMath');norm.operation='MULTIPLY_ADD';norm.location=(-185,-240)
- norm.inputs[1].default_value=.075;norm.inputs[2].default_value=.978
+ norm.inputs[1].default_value=.047;norm.inputs[2].default_value=.989
  tree.links.new(dot.outputs[1],norm.inputs[0]);tree.links.new(norm.outputs[0],emit.inputs[1])
  mats.append((mat,node))
 def populate(n,rev):
@@ -243,9 +243,18 @@ def render(n,rev,scale):
  return im
 tests=[4,18,43,59,72,82,104,134,146,166,189,193,215,254,267,286,304,336,350,362,377,404,428,437,457,469,496,516,535,555,574,585,588,596,598]
 if __name__=='__main__':
- rev=int(sys.argv[1])
- chosen=tests if len(sys.argv)<3 else list(map(int,sys.argv[2].split(',')))
- for n in chosen:
-  im=render(n,rev,50 if rev==0 else 100)
-  cv.imwrite(str(O/('%03d.jpg'%n)),cv.resize(im,(540,960),interpolation=cv.INTER_AREA),[cv.IMWRITE_JPEG_QUALITY,96])
-  if n in [516,215,146,469,377]:cv.imwrite(str(O/('detail%03d.jpg'%n)),im,[cv.IMWRITE_JPEG_QUALITY,95])
+ rev,a,b=map(int,sys.argv[1:])
+ out=Path('delivery');out.mkdir(exist_ok=True)
+ pipe=sp.Popen([ff.get_ffmpeg_exe(),'-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-an','-c:v','libx264','-threads','3','-preset','medium','-crf','13','-pix_fmt','yuv420p','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709','-g','48','-movflags','+faststart',str(out/f'segment{a:03}.mp4')],stdin=sp.PIPE)
+ for n in range(a,b+1):
+  im=render(n,rev,100)
+  assert im.shape==(1920,1080,3) and im.std()>1
+  pipe.stdin.write(im.tobytes())
+  if n in (4,18,43,134,215,267,377,469,496,516,535,555,574,585):
+   B.ops.file.pack_all()
+   B.ops.wm.save_as_mainfile(filepath=str((out/f'Frame_{n:03}.blend').absolute()),compress=True,copy=True)
+   for m,node in mats:
+    if node.image and node.image.packed_file:node.image.unpack(method='USE_ORIGINAL')
+   print('PACKED',n,flush=True)
+ pipe.stdin.close()
+ assert pipe.wait()==0
