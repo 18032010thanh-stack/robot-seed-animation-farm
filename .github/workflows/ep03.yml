@@ -28,14 +28,15 @@ jobs:
       - name: Regression and EP03 cadence and intact-limb motion tests
         run: |
           mkdir -p out/check
+          git archive --format=zip --output=out/check/source.zip HEAD
           python -m src.motion > out/check/ep01.json
           python -m src.ep02 > out/check/ep02.json
           python -m src.ep03 > out/check/ep03.json
           python -c 'from src.ep03 import SCHEDULE; import json; print(json.dumps(SCHEDULE,indent=2))' > out/check/locked_schedule.json
-          git archive --format=zip --output=out/check/source.zip HEAD
       - id: mode
         run: python -c 'import json; m=json.load(open("ep03_request.json"))["mode"]; assert m == "proof"; print("mode="+m)' >> "$GITHUB_OUTPUT"
       - name: Publish ep03-check-${{ github.run_id }}
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ep03-check-${{ github.run_id }}

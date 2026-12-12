@@ -45,9 +45,13 @@ def cadence(start,end,periods,style,alternate=False):
     a=start;out=[];i=0
     while True:
         duration=periods[min(i,len(periods)-1)]
+        st=style[i%len(style)] if isinstance(style,tuple) else style
+        # A change of hand topology gets a slower accent jump; the rope
+        # passes the feet only after both hands finish crossing above the head.
+        if out and ("cross" in st)!=("cross" in out[-1]["style"]):
+            duration=max(duration,.44)
         b=round(a+duration,7)
         if b>end+1e-8:break
-        st=style[i%len(style)] if isinstance(style,tuple) else style
         out.append(dict(start=a,end=b,style=st,turns=STYLES[st][0],index=i,
             landing_frame=int(__import__("math").ceil(b*60-1e-9)),onset=min(ONSET,key=lambda v:abs(v-b))))
         a=b;i+=1
@@ -63,14 +67,14 @@ def burst():
     # cross/open combinations. End with open hands so resting is continuous.
     return cadence(36.72,39.44,(.38,),"quad")+finish_open(
         cadence(39.44,49.83,(.44,.40,.34,.30,.28,.26,.25,.26,.28,.30,.26,.25),
-            ("power_cross_quad","power_open_quad")))
+            ("power_cross_quad","power_cross_quad","power_open_quad","power_open_quad")))
 SCHEDULE={
  1:{"motivation":cadence(.12,4.86,periods(base.M_PEAKS),"single"),
     "discipline":cadence(.12,8.60,periods(base.D_PEAKS[1]),"single")+cadence(11.40,13.55,(.90,),"single"),
     "obsession":cadence(.12,7.80,periods(base.O_EARLY),"single")+cadence(10.50,14.45,(.45,),"single")},
  30:{"motivation":[],"discipline":cadence(16.30,18.00,(.45,),"step")+cadence(20.40,22.50,(.65,),"step"),
      "obsession":finish_open(cadence(16.30,23.35,periods(base.O_DAY30)[:10]+(.24,),
-        ("cross_triple","cross_triple","open_triple","open_triple")))},
+        ("cross_triple",)*5+("open_triple",)*5))},
  365:{"motivation":[],"discipline":cadence(36.72,40.80,(.65,),"double")+cadence(43.20,45.40,(.75,),"double"),
       "obsession":burst()}
 }
@@ -151,7 +155,7 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     cross=1. if "cross" in style else 0.
     cross_styles=("cross","open","cross_triple","open_triple","quad","power_cross_quad","power_open_quad")
     if e and prev_style is not None and prev_style!=style and prev_style in cross_styles and style in cross_styles:
-        cross=mix(1. if "cross" in prev_style else 0.,cross,smooth(u/(.55 if e["end"]-e["start"]<.21 else .43)))
+        cross=mix(1. if "cross" in prev_style else 0.,cross,smooth(u/.21))
     if cross_override is not None:cross=cross_override
     circ=sin(angle)*2.2
     left=(sx+mix(-88,31,cross),sy+103-10*cross+circ)
@@ -243,7 +247,7 @@ def discipline(t,day):
 def obsession(t,day):
     i,e=event_at("obsession",t,day)
     prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("cross_triple" if day==30 and i==0 else None)
-    a=standing("obsession",t,e,prev_style=prev,rest=rest_amount("obsession",t,day) if e is None else 0.)
+    a=standing("obsession",t,e,prev_style=prev,rest=rest_amount("obsession",t,day) if e is None else 0.,cross_override=1. if day==30 and t<SCHEDULE[30]["obsession"][0]["start"] else None)
     a["rope"]=rope_for(a)
     if e and day in (30,365) and a["airborne"]:
         # Subframe rope positions, not additional physical ropes. Keep trails
