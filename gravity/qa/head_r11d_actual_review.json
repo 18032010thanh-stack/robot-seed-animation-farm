@@ -1,0 +1,120 @@
+{
+  "status": "ACTUAL4_KEYS_BOUNDED_CURL_AND_GRIT_FACE_GAIN_NOT_FINAL",
+  "source_sha256": "15dc061dd2a6ab2dc0f1fcd0e58ff376638736a1f44e128b8a4a504cfd5e795a",
+  "actuals": [
+    {
+      "frame": 8058,
+      "png_sha256": "3e1cd9c99c12cd144765d130473d50e502f3ac58f291740fd3cc3c1f1b44ed21",
+      "receipt": "outputs/source-snapshots/head-r11d/outputs/native-15dc061dd2a6ab2d/F008058.json",
+      "receipt_sha256": "bdfba2054eeb72096c7c5308665444842d99d23d18a1b7e8793179481be849e5",
+      "blend_sha256": "288111273372a3b2134db97af2374503f1565ba5c02497286b78e527f54c6a68",
+      "build_seconds": 21.790292468998814,
+      "render_seconds": 26.31092636500398,
+      "mesh_objects": 1386,
+      "image_backed_inputs": 0,
+      "baseline_label": "HEAD B"
+    },
+    {
+      "frame": 8098,
+      "png_sha256": "ee8bbd1b9fd358c54fa11415f125c2fade70accc58e1e6c881127fad9c91aa0b",
+      "receipt": "outputs/source-snapshots/head-r11d/outputs/native-15dc061dd2a6ab2d/F008098.json",
+      "receipt_sha256": "4233b9555d17c95e28b028734c7fbb66482b1a021e65a873f22986f4d835c82c",
+      "blend_sha256": "4911f4393251525d9fcad9c00352f81d0bcb0bab7054dfd19fb80da7b5091e51",
+      "build_seconds": 23.963441034000425,
+      "render_seconds": 26.891652042002534,
+      "mesh_objects": 1436,
+      "image_backed_inputs": 0,
+      "baseline_label": "HEAD B"
+    },
+    {
+      "frame": 8112,
+      "png_sha256": "aaf81c1943ca037ba06a924281b5767ef5c1e1e55facd1676ff59e5ec91b7d47",
+      "receipt": "outputs/source-snapshots/head-r11d/outputs/native-15dc061dd2a6ab2d/F008112.json",
+      "receipt_sha256": "35c7c5e9b65d1af86b83a20377bbe97350752aaad15527d81057339f432b76fe",
+      "blend_sha256": "6ab8445e4f99e038869fc94a208d1bc7221e16827f5e224c3575b816e9b420b4",
+      "build_seconds": 22.471600498000043,
+      "render_seconds": 27.675229000997206,
+      "mesh_objects": 1444,
+      "image_backed_inputs": 0,
+      "baseline_label": "R11 CLOUD / OLD FIELD"
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "99ebcad02b6ba03ba12f39b996412a3248fb4a04b4c2f08a6257390d0061835e",
+      "receipt": "outputs/source-snapshots/head-r11d/outputs/native-15dc061dd2a6ab2d/F008117.json",
+      "receipt_sha256": "61c0ceb2b6242db9b0269723c4c9c531ce6b270eb9f7e3b01ea1d220be6ad6df",
+      "blend_sha256": "4642aae7f86f276521c72b38935bc80961549b3579c8d2a23e1d77d8dfcace54",
+      "build_seconds": 22.109908285005076,
+      "render_seconds": 27.102688969003793,
+      "mesh_objects": 1430,
+      "image_backed_inputs": 0,
+      "baseline_label": "HEAD B"
+    }
+  ],
+  "temporal_shift_frames": 0,
+  "limits": "HeadB baseline is direct at8058/8098/8117;8112 baseline is prior R11 cloud with the old head field/native background cache, not an isolated face-only comparison. Native curl and the recorded grit features are the only source changes. Metrics do not assign graphics or motion PASS.",
+  "candidate": "qa/reproposals/head_r11d.py",
+  "candidate_sha256": "3401269f10a72f4a562903d14cff736f2eb6af64f7ec4b4cac8646747957b194",
+  "root_viewed": [
+    "outputs/compare-head-r11d/HEAD_F008058.png",
+    "outputs/compare-head-r11d/HEAD_F008098.png",
+    "outputs/compare-head-r11d/HEAD_F008112.png",
+    "outputs/compare-head-r11d/HEAD_F008117.png",
+    "outputs/compare-head-r11d/CURL_F008058.png",
+    "outputs/compare-head-r11d/CURL_F008117.png"
+  ],
+  "observed_gains": [
+    "Curl width and top placement are closer to source at both endpoints, keeping scalp attachment continuous.",
+    "At8098 the grit mouth is higher, teeth are more muted, separators thicker; right brow is shorter and warmer near the rim.",
+    "At8112 the modified grit brow and relaxing lid remain legible in the actual transition pose.",
+    "Early8058 and weary8117 face pixels remain exact B; changed pixels are confined to curl."
+  ],
+  "remaining": [
+    "Curl is smoother and more regular than source.",
+    "Head shading, facial feature shapes and ink edges still show residual differences; no full graphics acceptance.",
+    "8112 baseline is old R11 cloud: it cannot isolate B-to-D shading or background changes.",
+    "These four actual keys do not verify intervening motion or normal-speed playback."
+  ],
+  "pixel_support": [
+    {
+      "frame": 8058,
+      "changed_pixels": 1018,
+      "bbox": [
+        1045,
+        203,
+        1105,
+        249
+      ],
+      "outside_authored_feature_scope_pixels": 0,
+      "early_or_weary_face_pixel_identical_B": true
+    },
+    {
+      "frame": 8098,
+      "changed_pixels": 2791,
+      "bbox": [
+        1067,
+        273,
+        1174,
+        482
+      ],
+      "outside_authored_feature_scope_pixels": 0,
+      "early_or_weary_face_pixel_identical_B": false
+    },
+    {
+      "frame": 8117,
+      "changed_pixels": 1057,
+      "bbox": [
+        1079,
+        280,
+        1140,
+        327
+      ],
+      "outside_authored_feature_scope_pixels": 0,
+      "early_or_weary_face_pixel_identical_B": true
+    }
+  ],
+  "graphics_final_pass": false,
+  "motion_final_pass": false,
+  "reference_image_scene_inputs": 0,
+  "next": "Retain D bounded gains in label-repaired head candidate; validate combined actual keys before a new GitHub motion range."
+}

@@ -1,0 +1,110 @@
+{
+  "status": "N8_FROZEN_READY_FIRST_ACTUAL8126",
+  "candidate": "qa/reproposals/closeup_r06n8.py",
+  "candidate_sha256": "b441131e4cc60e3a8afad84e7c567814bd5e0037e4ada4398303cc3a042134a6",
+  "baseline": "qa/reproposals/closeup_r06n7.py",
+  "scope": "Source-observed actual finger/palm/forearm geometry and occlusion at8126, plus correction of N7 late8137 merged lobe and missing gray tip. Preserve established materials/fields except the existing lower material face now follows the corrected arm geometry.",
+  "boundary_ownership": [
+    {
+      "feature": "8126 near lower forearm",
+      "owner": "_n8_arm_path; existing filled/stroked forearm",
+      "observed": "Source gray-to-dark threshold atx172/175/180 liesy137.5/138.5/140; N7y130/130.5/132. A local bend extends downward/left; it is not a missing brightness adjustment.",
+      "change": "Subdivide old curves exactly for correspondence, then author8126 lower bend through161.8/136,179/145,198/144,215/141.5 in centerline coordinates. Other actual arm key geometry remains exactN7.",
+      "evidence": "private_reference/qa/insert_n8_topology/UNDERARM_GRID_F008126.png"
+    },
+    {
+      "feature": "8126 gray return under forearm",
+      "owner": "_n8_hand_shapes; same existing opaque palm fill, rendered behind forearm",
+      "observed": "Small gray return near156142 and main palm surface under outline are separated in the visible image by the foreground dark forearm edge. N7 starts its palm too compactly, leaving a broad black carrier exposed.",
+      "change": "Extend actual palm contour up/left into the observed return and toward its observed right tip; foreground forearm supplies occlusion. No extra opaque patch, added mask or new black outline.",
+      "evidence": "private_reference/qa/insert_n8_topology/DETAIL_F008126.png"
+    },
+    {
+      "feature": "8126 lower plane",
+      "owner": "Existing _n_arm_planes material face clipped by the same actual arm",
+      "observed": "Source near-wrist lower plane has a bend and two gray regions; N7 plane terminates along its too-high simple wrist edge.",
+      "change": "Extend and reshape the existing lower plane within the corrected arm. Pigment and other arm material functions remain N7. Far cuff/crease mismatch remains outside this bounded repair."
+    },
+    {
+      "feature": "8126 finger gaps",
+      "owner": "Four existing source-visible gray faces with unchanged N7 reflection implementation",
+      "observed": "Face0/1 lower tips lack about1\u20132designpx gray; face2 right return lacks about3\u20134px atrows88\u201392. Source tip shapes are not generically rounded.",
+      "change": "Fit these visible edges using bounded row profiles and source curves; retain N7 tone and C guard.",
+      "evidence": "private_reference/qa/insert_n8_topology/EARLY_GRAY_ROW_RUNS.json"
+    },
+    {
+      "feature": "8137 adjoining gray patch",
+      "owner": "Upper-left boundary of the existing palm surface, behind the separate middle finger",
+      "observed": "Source row136 has a narrow dark break between middle face endingx131.5 and neighboring gray startingx135. N7 merges these into a bright lobe. Atrow134 source has separate gray near137..140 and main palm near149+, indicating a concave upper return.",
+      "change": "Remove lobe from middle-finger contour; reconstruct the palm upper return and its local concavity as one continuous native filled surface. Keep lower/right palm curves exactN6/N7 and pass the original unchanged material anchor to N5/N6 fields.",
+      "evidence": "private_reference/qa/insert_n8_topology/LATE_GRAY_ROW_RUNS.json"
+    },
+    {
+      "feature": "8137 upper gray tip",
+      "owner": "Existing finger face2 actual contour",
+      "observed": "Source visiblegray at135132 was removed in N7; N6 had it.",
+      "change": "Extend source-visible lower return of this face, preserving N7 tone and neutral upper sliver."
+    }
+  ],
+  "preservation": [
+    "C_surface_reflection guard unchanged",
+    "N7 finger gray/reflection material functions unchanged",
+    "Hand carrier and source palette constants unchanged",
+    "Original material anchor used for N5 palm/N6 dark band despite the locally changed palm outline start",
+    "All arm poses outside8124<frame<8130 unchanged; late wrist source-fit unchanged",
+    "Chalk/cap/head/feet/SEAT/other renderer dependencies unchanged",
+    "N4\u2013N7 frozen source and QA unmodified"
+  ],
+  "method_limits": [
+    "Luma>60 row profiles are supporting measurements, with source blur/antialias uncertainty about1\u20132designpx; visual projection decides topology.",
+    "Visible region names are production labels; no claim about original technology or hidden anatomy.",
+    "Source far cuff, crease, chalk placement and untouched material differences remain.",
+    "Interpolation between the measured keys is not a motion PASS; no26framebatch."
+  ],
+  "gates": [
+    {
+      "frame": 8126,
+      "purpose": "Forearm lower bend, connected palm return and finger gap/surface geometry; inspect new occlusion and reflection containment."
+    },
+    {
+      "frame": 8137,
+      "condition": "Only after actual8126 gain without critical regression",
+      "purpose": "Mandatory correction of N7 late merged lobe/missing-gray regression, with N6 wrist/band preservation."
+    }
+  ],
+  "preflight": "qa/reproposals/closeup_r06n8_geometry.json",
+  "source_sha256": "b07e8dde34d2ff893bb9c1adbe9453de08587313271607f23595250d51e8dd66",
+  "snapshot": "outputs/source-snapshots/insert-r06n8",
+  "preflight_result": {
+    "actual_pose_native_builds": [
+      {
+        "frame": 8126,
+        "objects": 191,
+        "triangles": 42735,
+        "opacity_groups": 0,
+        "render_layers": 0,
+        "image_inputs": 0,
+        "image_nodes": 0
+      },
+      {
+        "frame": 8137,
+        "objects": 198,
+        "triangles": 49212,
+        "opacity_groups": 0,
+        "render_layers": 0,
+        "image_inputs": 0,
+        "image_nodes": 0
+      }
+    ],
+    "self_crossing_paths": [],
+    "unchanged_function_count": 95
+  },
+  "dependencies": {
+    "build_closeup.py": "b998bffccb8149aee653779b6c3b632f89dbfa921a7fd1fd31dd7d8641cadc14",
+    "closeup_native.py": "b441131e4cc60e3a8afad84e7c567814bd5e0037e4ada4398303cc3a042134a6",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+    "room_native.py": "658b04fe5dc5fa74a75c43ba737f9d6e22b9ab9e02bd02c5ea35d93f4750456c",
+    "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00"
+  }
+}

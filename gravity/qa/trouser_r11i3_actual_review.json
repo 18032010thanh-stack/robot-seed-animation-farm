@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "status": "TWO_ACTUAL_KEYS_HEM_REGRESSION_REPAIRED_READY_FOR_COMBINED_QA_NOT_FINAL",
+  "candidate": "qa/reproposals/character_r11_trouser_i3.py",
+  "candidate_sha256": "3ce10ad6077ccbae05566537da7c9bd5fd22e28acb64141c7e9ecc44684c1e38",
+  "native_source_sha256": "3f78407204c2b1d54d32d7bbbf3f434ff73617000f0689b0f8904158b7d8ff3f",
+  "snapshot": "outputs/source-snapshots/wide-r11-trouser-i3",
+  "snapshot_manifest_sha256": "229940981aa71903b3dcc483e289afc5ada188ad37a912506d8d3e69152c5211",
+  "source_mp4_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reviewed_frames": [
+    8117,
+    8058
+  ],
+  "temporal_shift_frames": 0,
+  "spatial_alignment": "none; original-pixel crops",
+  "inspection": {
+    "both_frames": [
+      "NEAR",
+      "BODY",
+      "ANKLES"
+    ],
+    "additional_8117": [
+      "NEAR_ANKLE_DETAIL_F008117.png"
+    ],
+    "normal_speed_playback_review": false,
+    "audio_review": false,
+    "full_frame_review": false
+  },
+  "native_cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+  "native_cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+  "threads": 3,
+  "samples": 16,
+  "external_reference_inputs": 0,
+  "scope": "One left-leg ink draw split into unchanged4.0-wide shaft and unchanged final cubic stroked2.8. No glint overpaint, material/contour/pose change or new time key.",
+  "actuals": [
+    {
+      "frame": 8117,
+      "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "I2_png_sha256": "ba37637bab893f2d2cb7a3be89f9690564265001679f1a1385cfacef9065ad37",
+      "I3_png_sha256": "db504ff2a89970360e350524fca3a322dcd191d1c686237153018bc61f8e83e0",
+      "receipt": "outputs/source-snapshots/wide-r11-trouser-i3/outputs/native-3f78407204c2b1d5/F008117.json",
+      "receipt_sha256": "897f36753f65b0546d1bb1767abbb0f826836e20e628fc76613eedbada6f9277"
+    },
+    {
+      "frame": 8058,
+      "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "I2_png_sha256": "0bb24adf90217df5e8e3ce5ba77cd0c5b4764bc7d5e2b318ef42f848a5857e0e",
+      "I3_png_sha256": "f93a466490fb331a61618655b9e8030c2d80aaf4675786d658082d7002364558",
+      "receipt": "outputs/source-snapshots/wide-r11-trouser-i3/outputs/native-3f78407204c2b1d5/F008058.json",
+      "receipt_sha256": "098e0c8d8a40ac2ebf1c82d46d85c99baa9e62ec85365481f6d867c4427152cb"
+    }
+  ],
+  "findings": [
+    {
+      "id": "LOW_GLINT_8117_OCCLUSION_REPAIRED",
+      "state": "OBSERVED_REGRESSION_REPAIR",
+      "observed": "The top of the existing low glint is visible again. The final cloth return remains joined to the shaft without a new visible gap or ink hook.",
+      "native_xy": [
+        839,
+        705
+      ],
+      "source_rgb": [
+        165,
+        150,
+        138
+      ],
+      "F_rgb": [
+        80,
+        73,
+        72
+      ],
+      "I2_rgb": [
+        9,
+        8,
+        23
+      ],
+      "I3_rgb": [
+        80,
+        73,
+        72
+      ],
+      "support": "All6 changed pixels inside the original near-ankle polygon equal the oldF image exactly. All pixels in that polygon below worldy344.5 equal oldF. Both far-foot polygons have zero I2\u2192I3 delta.",
+      "limit": "Source low glint remains wider/brighter than oldF. RestoringF does not establish final source likeness."
+    },
+    {
+      "id": "EARLY_JOIN_AND_PROTECTED_FOOT",
+      "state": "NO_NEW_CRITICAL_DEFECT_SEEN_8058",
+      "observed": "Early final hem is slightly thinner while the narrowed shaft, cloth marks and shared cuff join remain present. No detached edge or new background gap is visible in NEAR/BODY/ANKLES.",
+      "support": "Near and far bare-foot polygons are pixel-identical I2\u2192I3 at8058. Near polygon belowworld344.5 equals F."
+    },
+    {
+      "id": "NARROW_CHANGE_SUPPORT",
+      "state": "MEASURED_WITH_NONZERO_OUTSIDE_RETAINED",
+      "authored_mask": "Only the existing final cubic, old4designpx width and3nativepx antialias margin; no delta-driven widening.",
+      "frames": [
+        {
+          "frame": 8058,
+          "owned_hem": {
+            "pixels": 108,
+            "max_RGB_delta": 102,
+            "bbox_native_xyxy": [
+              798,
+              683,
+              836,
+              693
+            ]
+          },
+          "outside": {
+            "total": {
+              "pixels": 18,
+              "max_RGB_delta": 2,
+              "bbox_native_xyxy": [
+                871,
+                705,
+                893,
+                728
+              ]
+            },
+            "far_sleeve": {
+              "pixels": 0,
+              "max_RGB_delta": 0,
+              "bbox_native_xyxy": null
+            },
+            "foreground_crack": {
+              "pixels": 18,
+              "max_RGB_delta": 2,
+              "bbox_native_xyxy": [
+                871,
+                705,
+                893,
+                728
+              ]
+            },
+            "unclassified": {
+              "pixels": 0,
+              "max_RGB_delta": 0,
+              "bbox_native_xyxy": null
+            }
+          }
+        },
+        {
+          "frame": 8117,
+          "owned_hem": {
+            "pixels": 123,
+            "max_RGB_delta": 102,
+            "bbox_native_xyxy": [
+              798,
+              702,
+              841,
+              712
+            ]
+          },
+          "outside": {
+            "total": {
+              "pixels": 110,
+              "max_RGB_delta": 23,
+              "bbox_native_xyxy": [
+                877,
+                590,
+                1144,
+                747
+              ]
+            },
+            "far_sleeve": {
+              "pixels": 94,
+              "max_RGB_delta": 23,
+              "bbox_native_xyxy": [
+                1097,
+                590,
+                1144,
+                610
+              ]
+            },
+            "foreground_crack": {
+              "pixels": 16,
+              "max_RGB_delta": 3,
+              "bbox_native_xyxy": [
+                877,
+                724,
+                902,
+                747
+              ]
+            },
+            "unclassified": {
+              "pixels": 0,
+              "max_RGB_delta": 0,
+              "bbox_native_xyxy": null
+            }
+          }
+        }
+      ],
+      "attribution": "8117 far-sleeve fold differences and small foreground-crack changes are observed. Their draw-order/overlapping-alpha mechanism is inferred from the earlier saved-blend G2 audit; no new controlled render isolates I3. Do not call them harmless noise. Combined H4 actual must inspect these regions."
+    },
+    {
+      "id": "INHERITED_CLOTH_LIMITS",
+      "state": "OPEN_FOR_COMBINED_REVIEW",
+      "observed": "I2 gains in shaft contour, fabric hatch width and far ink order are retained. The source remains less regular than these native cloth marks; the far inner reflection/hem fringe still need final visual assessment.",
+      "front_dependency": "At8058 world(414,292), a source dark crease tip is covered by the existing native front surface. G2 changes paint, not this boundary. Do not overpaint a trouser line on the shirt or assume the isolated merge resolves it. Exact anatomical ownership of the projected source contour is uncertain."
+    }
+  ],
+  "geometry_proof": "qa/reproposals/character_r11_trouser_i3_geometry.json",
+  "geometry_proof_sha256": "1500602f4730bc14542a23e3b90b629f424cb20989ce1aa2f67803b3ca8f0df5",
+  "pixel_support": "qa/trouser_r11i3_pixel_support.json",
+  "pixel_support_sha256": "9e4f0e909ad8e757ff88e591f0df2e254d414242065494502a4d4f3c4f4ba976",
+  "pixel_audit_script": "qa/reproposals/audit_trouser_r11i3_pixels.py",
+  "pixel_audit_script_sha256": "9ee3743fb4649cab13073537f077e427e859bb0fe50a67ea00a4cd27b9186b38",
+  "collector": "qa/reproposals/collect_trouser_i_gate.py",
+  "collector_sha256": "6268b5e17f3e781b5583b906989cbd27d71301d2253d2e4c8489733a06efeae8",
+  "manifest": "outputs/compare-r11-trouser-i3/manifest.json",
+  "manifest_sha256": "85507548863e1259d732de480d4edfb87ec249e5169f0fcb6cfe22f32cb23f9f",
+  "decision": {
+    "ready_for_exact_G2_H4_I3_source_merge": true,
+    "active_source_mutated": false,
+    "scene_final": false,
+    "next": "Source-only combined character_r12a preflight. Parent will integrate head/FX scopes and conduct actual combined keys; no new isolated or60frame render here."
+  },
+  "limits": [
+    "Two actual poses only. No I3-specific actual8098 or full60motion render.",
+    "All60 geometry records establish scope preservation, not raster quality or source likeness.",
+    "Reference H264 softness and chalk occlusion limit hidden/subpixel contour claims."
+  ]
+}

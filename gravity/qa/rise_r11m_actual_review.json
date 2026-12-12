@@ -1,0 +1,428 @@
+{
+  "schema": "gravity-native-actual-review/1",
+  "status": "PARTIAL_LOCAL_MORPHOLOGY_GAIN_NOT_FINAL_MOTION_OPEN",
+  "proposal": "qa/reproposals/rise_r11m.py",
+  "proposal_sha256": "40d498d486e1bf396807deafc94c94a971d200c1f5a50c80ecaaefcfa37afda1",
+  "source_sha256": "3b0df1304aa3f072f12386759e97af9641355068dab62f4fbef658e406e4a133",
+  "base_proposal": "qa/reproposals/rise_r11l2.py",
+  "base_sha256": "16cf6bdee53322093d21b9a4abbe80a837ccf425614d305158b1f61f7659bc57",
+  "artifact_manifest": {
+    "path": "outputs/compare-r11m-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "fd7d217f4fbc8b28e769bff4cfef39845af251f2fc176e5cdfa5eb4d90d7add9"
+  },
+  "actual_frames_reviewed": [
+    8093,
+    8095
+  ],
+  "source_frame_shift": 0,
+  "inspection": {
+    "method": "Direct simultaneous still comparison at exact global source frame. Fullframe boards overview plus unfiltered nearest-neighbour native-pixel crops.",
+    "viewed_boards": [
+      {
+        "path": "outputs/compare-r11m-fx/COMPARE_F008093.png",
+        "sha256": "31473a28d1a711985d947c9e0855587bb050a6875b04c741b429d85cdd471122",
+        "kind": "COMPARE",
+        "crop_original_xyxy": null,
+        "scale": 1,
+        "interpolation": "none"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/UPPER_F008093.png",
+        "sha256": "74495f4f805c64d57e879ec0151875a75b21f61a18055ef05476442738092c84",
+        "kind": "UPPER",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/PLUME_LEFT_F008093.png",
+        "sha256": "2687dabb022aead0a0e272683fef4090562de026b3dc1912035de0111d22d7a7",
+        "kind": "PLUME_LEFT",
+        "crop_original_xyxy": [
+          805,
+          440,
+          854,
+          546
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/PLUME_RIGHT_F008093.png",
+        "sha256": "767110383832a8a0d2e36713a0eeb0b0695194ff2d1bb8969932d82824920869",
+        "kind": "PLUME_RIGHT",
+        "crop_original_xyxy": [
+          970,
+          420,
+          1010,
+          546
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/COMPARE_F008095.png",
+        "sha256": "02d1ac5fa4c71c104abce63966742af5275c470a393eba430012897be3c06f80",
+        "kind": "COMPARE",
+        "crop_original_xyxy": null,
+        "scale": 1,
+        "interpolation": "none"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/UPPER_F008095.png",
+        "sha256": "0ecbd9dcb427793eeb365f1987d291cc7e9967a16e5d581bded31a2e8c86cea1",
+        "kind": "UPPER",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/WINDOW_F008095.png",
+        "sha256": "5a532eb597ba43b87db9a2792a2c3f2accb3ed5efe763424699cca9b59908a0b",
+        "kind": "WINDOW",
+        "crop_original_xyxy": [
+          848,
+          340,
+          1010,
+          455
+        ],
+        "scale": 4,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/PLUME_LEFT_F008095.png",
+        "sha256": "6e162b6d5b7f5878eb837018fe9d2234bb445728ae5d6a17efcdee6fdf92be4f",
+        "kind": "PLUME_LEFT",
+        "crop_original_xyxy": [
+          805,
+          440,
+          854,
+          546
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11m-fx/PLUME_RIGHT_F008095.png",
+        "sha256": "3205c9051271b33f01dcd56ecbbf1b2a14b7d085983b1a4937f89484384ae2da",
+        "kind": "PLUME_RIGHT",
+        "crop_original_xyxy": [
+          970,
+          420,
+          1010,
+          546
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      }
+    ],
+    "generated_but_not_reopened": [
+      "outputs/compare-r11m-fx/WINDOW_F008093.png"
+    ],
+    "unchanged_region_reuse": "WINDOW8093 is pixel-identical L2; reuse directly viewed frozen L2 windowboard and zero delta instead of redundant inspection.",
+    "normal_speed_playback": false,
+    "all60_native_M_frames_reviewed": false,
+    "pixelwise_whole_scene_visual_approval": false
+  },
+  "findings": [
+    {
+      "id": "M_PLUME8093",
+      "status": "PARTIAL_GAIN_REMAINING_MORPHOLOGY_FAIL",
+      "frames": [
+        8093
+      ],
+      "observed_gain": "Left plume grains are narrower and less gray; blue compact core is more distinct. Same-cache M changes only782RGBpixels inside declared plume region; no change elsewhere.",
+      "observed_remaining": "Several large grains still read as soft rounded/teardrop puffs rather than the source small crisp separated beads. Source spatial scatter near the sleeve has more small detached pieces. Right source grains are nearer white; M tint appears too cyan there.",
+      "scope": "M keeps all parent centres and identities; centre/distribution mismatch cannot be claimed fixed by material/footprint changes."
+    },
+    {
+      "id": "M_HANDOFF8095",
+      "status": "LIMITED_CHILD_SUPPORT_GAIN_GLYPH_FAIL_REMAINS",
+      "frames": [
+        8095
+      ],
+      "observed_gain": "A small residue from existing middle-wall children survives; no dense replacement cloud covers the missing zero contour.",
+      "observed_remaining": "Main mismatch is the source fragmented zero right rim/bottom versus native continuous left-side C prefix. The additional10existing child islands are faint; this does not solve zero assembly.",
+      "scope": "8095 baseline is cloud K with different runtime/cache hash.9490outside-region RGBpixels(max10,4above8) are not attributed to M or dismissed as noise; no exact preservation claim for this frame."
+    },
+    {
+      "id": "M_SHAFT8095",
+      "status": "SEPARATE_UNCHANGED_RESIDUAL",
+      "frames": [
+        8095
+      ],
+      "observed_remaining": "The continuous shafts dominate and occlude much of the late particle field. Source shafts are brighter/thicker with uneven blue-white edges and more detached endpoint fragments; native chalk shafts remain thin, gray and regular.",
+      "scope": "M leaves arrow/chalk commands unchanged; do not try to fix the shaft profile by further increasing particle opacity."
+    }
+  ],
+  "preservation": {
+    "source60_proof": {
+      "path": "qa/reproposals/rise_r11m_geometry.json",
+      "sha256": "335af2e98a1cb628c336b01252ea2c082f617c51e79c01986045969306cbfe4e"
+    },
+    "same_cache8093_actual_metrics": {
+      "declared_changed_region_original_xyxy": [
+        [
+          808,
+          424,
+          1012,
+          557
+        ]
+      ],
+      "changed_RGB_pixels": 782,
+      "changed_RGB_pixels_inside_regions": 782,
+      "changed_RGB_pixels_outside_regions": 0,
+      "outside_max_RGB_delta": 0,
+      "outside_pixels_delta_gt8": 0,
+      "outside_changed_bbox_xyxy": null,
+      "changed_alpha_pixels": 0,
+      "window_848_340_1010_424_changed_RGB_pixels": 0,
+      "limit": "8093 is same-cache local causal comparison;8095 cloud/local caches differ, so outside deltas require separate attribution. No visual PASS follows from metrics."
+    },
+    "L2_depth_plan_and_emitter_AST_unchanged": true,
+    "M_saved_depth_independent_reinspection_performed": false,
+    "protected_native_canvas_head_room_config_active_files_changed": false
+  },
+  "next_required": {
+    "priority": "Fragmented zero reveal8094-8096 using existing reveal_windows, separate frozen candidate.",
+    "retain": "Source onset8095, completion8097-8098, mature paths/anchors, x and5 commands and particle field.",
+    "gates": "Actual8095 first against existing M same-cache, then8096 if progression needs check;8094 source assessment only unless an actual change is justified.",
+    "plume_residual": "Record right-white/left-blue tone separation and remaining bulky grains; M is not final and must not be propagated as visually passed."
+  },
+  "actual_artifacts": [
+    {
+      "frame": 8093,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008093.png",
+        "outputs/local-r11l2-fx/frame_008093.png",
+        "outputs/local-r11m-fx/frame_008093.png"
+      ],
+      "input_sha256": [
+        "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1",
+        "e5ff85dbedd3fc4447b87a3b757d16696662af21a481b72db416b8b2bf15a21d",
+        "a8bf02f78c186f7ec9d3fd262c4a1956277a53598ff8dacc67c784ee7547f07c"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11m-fx/outputs/native-3b0df1304aa3f072/F008093.json",
+      "receipt_sha256": "0d71d1b3930e949a78f9d85b548617fbdc08b087badc726682730ab68d4f098b",
+      "blend": "outputs/source-snapshots/wide-r11m-fx/outputs/native-3b0df1304aa3f072/F008093.blend",
+      "blend_sha256": "4e8a84717dd028b1b88f264b02acefcf8af02b8f479d40d6d31f1b7b841bee33",
+      "build_seconds": 9.887225317004777,
+      "render_seconds": 4.256469012994785,
+      "mesh_objects": 214,
+      "triangles": 78061,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11m-fx/COMPARE_F008093.png",
+          "sha256": "31473a28d1a711985d947c9e0855587bb050a6875b04c741b429d85cdd471122",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/UPPER_F008093.png",
+          "sha256": "74495f4f805c64d57e879ec0151875a75b21f61a18055ef05476442738092c84",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/WINDOW_F008093.png",
+          "sha256": "08dcbbbf21235f5e8f24047d14e647c2201edde1d9b4ea279da61ade5795d7ca",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/PLUME_LEFT_F008093.png",
+          "sha256": "2687dabb022aead0a0e272683fef4090562de026b3dc1912035de0111d22d7a7",
+          "kind": "PLUME_LEFT",
+          "crop_original_xyxy": [
+            805,
+            440,
+            854,
+            546
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/PLUME_RIGHT_F008093.png",
+          "sha256": "767110383832a8a0d2e36713a0eeb0b0695194ff2d1bb8969932d82824920869",
+          "kind": "PLUME_RIGHT",
+          "crop_original_xyxy": [
+            970,
+            420,
+            1010,
+            546
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_changed_region_original_xyxy": [
+          [
+            808,
+            424,
+            1012,
+            557
+          ]
+        ],
+        "changed_RGB_pixels": 782,
+        "changed_RGB_pixels_inside_regions": 782,
+        "changed_RGB_pixels_outside_regions": 0,
+        "outside_max_RGB_delta": 0,
+        "outside_pixels_delta_gt8": 0,
+        "outside_changed_bbox_xyxy": null,
+        "changed_alpha_pixels": 0,
+        "window_848_340_1010_424_changed_RGB_pixels": 0,
+        "limit": "8093 is same-cache local causal comparison;8095 cloud/local caches differ, so outside deltas require separate attribution. No visual PASS follows from metrics."
+      }
+    },
+    {
+      "frame": 8095,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008095.png",
+        "outputs/github-r11/frames/frame_008095.png",
+        "outputs/local-r11m-fx/frame_008095.png"
+      ],
+      "input_sha256": [
+        "ef12cd4edc25a8050a7d83c4065b68e1b534e554b773d8d4fafcea3c9a9671ed",
+        "001ab157c1aa38d94fb319363ecd91eff4ee524132ced7847d3934aa8b0fe35e",
+        "c4958e184b0985db669dd15f5ce625c2639b9df22b833eb9c1e14a756b90865a"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11m-fx/outputs/native-3b0df1304aa3f072/F008095.json",
+      "receipt_sha256": "ad18e4bdeab477bc41a1a07d5d1b5ad8bc79b50a315c85637057f2bfbc1e6d06",
+      "blend": "outputs/source-snapshots/wide-r11m-fx/outputs/native-3b0df1304aa3f072/F008095.blend",
+      "blend_sha256": "90d65503ed8c4ca18517d8b3502fac3a5e2dc7b027ea17258138b71fce0a2714",
+      "build_seconds": 9.696627641002124,
+      "render_seconds": 4.151130190002732,
+      "mesh_objects": 187,
+      "triangles": 78791,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11m-fx/COMPARE_F008095.png",
+          "sha256": "02d1ac5fa4c71c104abce63966742af5275c470a393eba430012897be3c06f80",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/UPPER_F008095.png",
+          "sha256": "0ecbd9dcb427793eeb365f1987d291cc7e9967a16e5d581bded31a2e8c86cea1",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/WINDOW_F008095.png",
+          "sha256": "5a532eb597ba43b87db9a2792a2c3f2accb3ed5efe763424699cca9b59908a0b",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/PLUME_LEFT_F008095.png",
+          "sha256": "6e162b6d5b7f5878eb837018fe9d2234bb445728ae5d6a17efcdee6fdf92be4f",
+          "kind": "PLUME_LEFT",
+          "crop_original_xyxy": [
+            805,
+            440,
+            854,
+            546
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11m-fx/PLUME_RIGHT_F008095.png",
+          "sha256": "3205c9051271b33f01dcd56ecbbf1b2a14b7d085983b1a4937f89484384ae2da",
+          "kind": "PLUME_RIGHT",
+          "crop_original_xyxy": [
+            970,
+            420,
+            1010,
+            546
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_changed_region_original_xyxy": [
+          [
+            808,
+            424,
+            1012,
+            557
+          ],
+          [
+            872,
+            356,
+            984,
+            413
+          ]
+        ],
+        "changed_RGB_pixels": 9936,
+        "changed_RGB_pixels_inside_regions": 446,
+        "changed_RGB_pixels_outside_regions": 9490,
+        "outside_max_RGB_delta": 10,
+        "outside_pixels_delta_gt8": 4,
+        "outside_changed_bbox_xyxy": [
+          1,
+          1,
+          1918,
+          1080
+        ],
+        "changed_alpha_pixels": 0,
+        "window_848_340_1010_424_changed_RGB_pixels": 79,
+        "limit": "8093 is same-cache local causal comparison;8095 cloud/local caches differ, so outside deltas require separate attribution. No visual PASS follows from metrics."
+      }
+    }
+  ],
+  "limits": [
+    "Only two real source frames were rendered/reviewed. No normal-speed/all60/final pass.",
+    "No original production technology is inferred as fact.",
+    "Source PNGs are comparison only; production uses native geometry plus a hash-verified native W5cache,0external referenceimages."
+  ]
+}

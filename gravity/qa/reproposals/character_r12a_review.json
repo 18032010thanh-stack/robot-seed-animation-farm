@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_ONLY_G2_H4_I3_COMPOSITION_AWAIT_ROOT_HEAD_FX_AND_ACTUAL_GATES",
+  "candidate": "qa/reproposals/character_r12a.py",
+  "candidate_sha256": "0c13cabe19022101ba32b6d986ca4792081036391e3092f159dc6916cf521f13",
+  "base_R11_character_sha256": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+  "base_R11_commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
+  "source_composition": [
+    {
+      "scope": "front garment paint and directional creases",
+      "proposal": "qa/reproposals/character_r11_cloth_g2.py",
+      "sha256": "6e751c0899d6c5b75b9b2777793ce76836f815c6ec810ee5b11e628fd6e55537",
+      "isolated_actual_keys": [
+        8058,
+        8098,
+        8117
+      ]
+    },
+    {
+      "scope": "far sleeve closed surface, contour, guarded rim/fold fields",
+      "proposal": "qa/reproposals/character_r11_sleeve_h4.py",
+      "sha256": "475af2d8221e4293a9a2cdf00f597dce616c7d4411ac83c368af238b80b75d2f",
+      "isolated_actual_keys": [
+        8058,
+        8098,
+        8117
+      ]
+    },
+    {
+      "scope": "both trousers from I2 with repaired terminal hem ink",
+      "proposal": "qa/reproposals/character_r11_trouser_i3.py",
+      "sha256": "3ce10ad6077ccbae05566537da7c9bd5fd22e28acb64141c7e9ecc44684c1e38",
+      "isolated_actual_keys": [
+        8117,
+        8058
+      ]
+    }
+  ],
+  "preflight": {
+    "source_hunks_disjoint": true,
+    "source_hunk_count": 13,
+    "conflicts": [],
+    "states_checked": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8084,
+      8085,
+      8086,
+      8087,
+      8088,
+      8089,
+      8090,
+      8091,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "draw_records_and_clip_assignments_exact_composition": true,
+    "all_non_draw_AST_exact_R11": true,
+    "new_imports": false,
+    "new_hidden_scene_dependency": false,
+    "guarded_surface_reflection_unchanged": true,
+    "HandF_and_ankleF_code_controls_preserved": true,
+    "pose_load_camera_and_head_call_preserved": true,
+    "helper_or_native_canvas_changes": false,
+    "note": "Checker composes I3 material clips and G2 front clips explicitly. A preliminary assumption that combined clips should equal G2 alone was rejected by the existing I3 clips; candidate source was unchanged."
+  },
+  "source_files_untouched": [
+    "character_native.py",
+    "room_native.py",
+    "contact_native.py",
+    "head_native.py",
+    "rise_fx.py",
+    "native_canvas.py",
+    "native_room_cache.py",
+    "build_scene.py",
+    "render_config.json"
+  ],
+  "active_character_sha256_at_handoff": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+  "integration_dependencies": [
+    {
+      "id": "HEAD_FX_PENDING",
+      "state": "ROOT_OWNED",
+      "detail": "This proposal intentionally contains the R11 head call and does not include parent HeadC curls or FX N label reveal. Root must bind the final source fingerprint and correct cache producer after their integration."
+    },
+    {
+      "id": "FRONT_COVERED_CREASE_TIP",
+      "state": "OPEN_VISUAL_DEPENDENCY",
+      "frame": 8058,
+      "world_xy": [
+        414,
+        292
+      ],
+      "detail": "The source dark tip is visible where the current native front covers the trouser crease. Both native near_surface and front_current include this point. G2 changes paint, not the outer boundary, so the merge does not resolve this by construction. Do not overpaint a trouser line on top of the front; anatomical ownership of the projected source line is uncertain."
+    },
+    {
+      "id": "TRANSPARENCY_ORDER",
+      "state": "ACTUAL_COMBINED_CHECK_REQUIRED",
+      "detail": "Isolated G2/I3 renders shifted colors on old sleeve alpha joins and small foreground cracks. H4 replaces the old sleeve joins with guarded fields, but the combined native output has not been rendered. Exact draw-record composition cannot certify raster equivalence or remove this risk."
+    },
+    {
+      "id": "ANKLE_AND_HEM",
+      "state": "PRESERVE_BOUNDED_REPAIR_IN_ACTUAL_COMBINED_KEYS",
+      "detail": "I3 restores the6 low-glint pixels lost by I2 at8117 and preserves early bare ankles. Verify this visible ink/cloth occlusion in the final integrated render. Existing F/source low-glint width and brightness mismatch remains."
+    },
+    {
+      "id": "SHARED_JUNCTIONS",
+      "state": "ACTUAL_COMBINED_CHECK_REQUIRED",
+      "detail": "Inspect sleeve-to-neck and front-to-trouser overlaps with the integrated head/FX. Existing contour/material residuals in the isolated reviews remain open; none is approved by this merge."
+    }
+  ],
+  "frozen_actual_reviews": [
+    {
+      "path": "qa/front_garment_r11g2_actual_review.json",
+      "sha256": "e1ccb6f6d1cfb6942f10ac4ef97eb6180248b8cd2b2cf5ee8f6c0891f3b65429"
+    },
+    {
+      "path": "qa/far_sleeve_r11h4_actual_review.json",
+      "sha256": "0a317e16ef96a3c554751f711d4e143b852aea71ec51d4fa5b9652ed90d7f0cf"
+    },
+    {
+      "path": "qa/trouser_r11i3_actual_review.json",
+      "sha256": "afb87f873d59e99b0da67b12fb7a0e0bdcd023514ee9b039f87870d3bd23e4de"
+    }
+  ],
+  "source_preflight_files": [
+    {
+      "path": "qa/reproposals/build_character_r12a.py",
+      "sha256": "44ccec23d908225b1173f1d59f885d52cc70ad99074b6d6c2c7d60595cad1b97"
+    },
+    {
+      "path": "qa/reproposals/character_r12a.py",
+      "sha256": "0c13cabe19022101ba32b6d986ca4792081036391e3092f159dc6916cf521f13"
+    },
+    {
+      "path": "qa/reproposals/character_r12a_merge.json",
+      "sha256": "d40eeecc8172e92a3e07f95f55c6c7805c4070d039ceefa12006754d5e15fb5c"
+    },
+    {
+      "path": "qa/reproposals/check_character_r12a.py",
+      "sha256": "040865e3a12714a604c430ea1828f249a16500bb801088b5bbfadd146279917c"
+    },
+    {
+      "path": "qa/reproposals/character_r12a_preflight.json",
+      "sha256": "a7716124fb66a273b8d47b8779d55dba1920ed595e30c054b7b95ba01ae41d47"
+    }
+  ],
+  "rendered": false,
+  "new_actual_artifacts": 0,
+  "active_mutation": false,
+  "quality_pass": false,
+  "scene_final": false,
+  "next": "Root integrates independently frozen head/FX/contact scopes, binds source/cache, then renders the selected real-timeline keys once. No extra isolated or60frame render performed here."
+}

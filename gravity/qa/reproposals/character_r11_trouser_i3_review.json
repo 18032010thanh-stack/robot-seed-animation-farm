@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_I3_HEM_INK_REGRESSION_REPAIR_BEFORE_ACTUAL8117",
+  "candidate_sha256": "3ce10ad6077ccbae05566537da7c9bd5fd22e28acb64141c7e9ecc44684c1e38",
+  "source_sha256": "3f78407204c2b1d54d32d7bbbf3f434ff73617000f0689b0f8904158b7d8ff3f",
+  "snapshot": "outputs/source-snapshots/wide-r11-trouser-i3",
+  "snapshot_manifest_sha256": "229940981aa71903b3dcc483e289afc5ada188ad37a912506d8d3e69152c5211",
+  "parent_I2_actual_review": "qa/trouser_r11i2_actual_review.json",
+  "parent_I2_actual_review_sha256": "14e5b6cb156a10ece1e8945101bdf7598de3441c546be20c12cec6482db2e749",
+  "proof": "qa/reproposals/character_r11_trouser_i3_geometry.json",
+  "proof_sha256": "1500602f4730bc14542a23e3b90b629f424cb20989ce1aa2f67803b3ca8f0df5",
+  "scope": "Split the existing near left ink path at the left hem corner: shaft stays width4.0, final unchanged cubic to(416,347) returns to2.8. No new contour, material, pose key or glint overlay.",
+  "target_actual_observation": {
+    "frame": 8117,
+    "native_xy": [
+      839,
+      705
+    ],
+    "source_rgb": [
+      165,
+      150,
+      138
+    ],
+    "old_F_rgb": [
+      80,
+      73,
+      72
+    ],
+    "I2_rgb": [
+      9,
+      8,
+      23
+    ]
+  },
+  "preserved": [
+    "All I2 contour/base palette/crease/hatch/reflection gains",
+    "F ankle and right cuff/ridge",
+    "ContactD and all other body/hand/head/FX",
+    "Pose/load/camera",
+    "W5 cache producer and EXR"
+  ],
+  "limitations": [
+    "Source low glint is wider/brighter than F; restoring oldF does not satisfy final source likeness.",
+    "The round width transition at the left corner needs actual-image review.",
+    "Added native draw order still requires an outside-mask check."
+  ],
+  "gate_order": [
+    8117,
+    8058
+  ],
+  "active_source_modified": false,
+  "quality_status": "NO_VISUAL_OR_MOTION_APPROVAL"
+}

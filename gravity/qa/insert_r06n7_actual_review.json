@@ -1,0 +1,199 @@
+{
+  "status": "N7_TWO_KEYS_REVIEWED_MIXED_GAIN_LATE_CONTOUR_REGRESSION_NO26_NOT_PASS",
+  "candidate": "qa/reproposals/closeup_r06n7.py",
+  "candidate_sha256": "d19c4daddd94d1c9141a460d3f65e31126e4ed2f130328db44f6a60ae6fff7e4",
+  "source_sha256": "722b9b2a7bda3fc08acd90ddf214b74edfbfc412d979fb01fe9f5ce04f410f10",
+  "snapshot": "outputs/source-snapshots/insert-r06n7",
+  "actual_frames": [
+    8126,
+    8137
+  ],
+  "manifest": "outputs/compare-closeup-r06n7/ARTIFACT_MANIFEST.json",
+  "reviews": [
+    {
+      "frame": 8126,
+      "gains": [
+        "Gray finger faces and warm ridge directions are closer to exact source. The broad upper-thumb illumination is reduced while the warm connection into forearm remains.",
+        "Twenty-two predeclared source probes: mean absolute RGB error N6 18.91 to N7 5.02. This is bounded numerical support, not an overall image score.",
+        "No new false filament, sharp bright extension or unsupported thumb-overlap cap observed at native pixels.",
+        "Right cap, both feet, palm and forearm-core preservation ROIs are pixel-identical N6."
+      ],
+      "residuals": [
+        "Source finger gaps and projected rounded turns remain more irregular and soft; some native face edges remain too clean/pointed.",
+        "Face2 warm peaks at16787 and17387 are weaker than source; other source microtexture is not reproduced.",
+        "Inherited full-scene and forearm lighting differences remain. No whole hand, scene or motion PASS."
+      ],
+      "diagnostics": "outputs/compare-closeup-r06n7/N7_ACTUAL_DIAGNOSTICS_F008126.json",
+      "record": {
+        "frame": 8126,
+        "source_sha256": "722b9b2a7bda3fc08acd90ddf214b74edfbfc412d979fb01fe9f5ce04f410f10",
+        "reference": {
+          "path": "outputs/compare-closeup-r06n7/REFERENCE_F008126.png",
+          "sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7"
+        },
+        "native": {
+          "path": "outputs/local-closeup-r06n7/frame_008126.png",
+          "sha256": "6e237e79afcec2097bfd18cc5510c6c277eed6840b0570b863e2b17c74831c46"
+        },
+        "receipt": {
+          "path": "outputs/source-snapshots/insert-r06n7/outputs/native-insert-722b9b2a7bda3fc0/F008126.json",
+          "sha256": "673804f88120bb7d6c9d3538dbc33ac3a4a8a58fe13f87803475f248fcb47118"
+        },
+        "blend": {
+          "path": "outputs/source-snapshots/insert-r06n7/outputs/native-insert-722b9b2a7bda3fc0/F008126.blend",
+          "sha256": "47bcea43d9bc1cbc5b6694e8a427d7c530e32d6621bbdc268335a64c48b15cc4"
+        },
+        "log": {
+          "path": "outputs/logs/insert-r06n7/F008126.log",
+          "sha256": "27eb27c4737f2b8ef608c08e5e3521a10d759f3aba9c36a101d12942648668c0"
+        },
+        "comparison": {
+          "path": "outputs/compare-closeup-r06n7/COMPARE_F008126.png",
+          "sha256": "d157a5b392157b59ebe63d34ec736bc41308bef70854154f60f115a257e0f27a"
+        },
+        "native_pixel_crops": {
+          "HAND": {
+            "path": "outputs/compare-closeup-r06n7/HAND_F008126.png",
+            "sha256": "15fda6da4c05776a5cca6743044b1dd2787e8f354db4e33b12edaca30dce18a0",
+            "design_box": [
+              90,
+              40,
+              285,
+              225
+            ],
+            "rescaled": false
+          },
+          "FOREARM": {
+            "path": "outputs/compare-closeup-r06n7/FOREARM_F008126.png",
+            "sha256": "c6a4b576753f53bbe75170d52f74bc8b52dc932d1f31c5745caa9950ba197cd2",
+            "design_box": [
+              90,
+              0,
+              445,
+              230
+            ],
+            "rescaled": false
+          },
+          "RIGHT_PRESERVED": {
+            "path": "outputs/compare-closeup-r06n7/RIGHT_PRESERVED_F008126.png",
+            "sha256": "4f0cc4c77ec938af1babe01625d3627a8da1b41e5903a6244ef031724f53e2c4",
+            "design_box": [
+              625,
+              0,
+              865,
+              250
+            ],
+            "rescaled": false
+          }
+        },
+        "diagnostic_points": {
+          "path": "outputs/compare-closeup-r06n7/POINTS_F008126.json",
+          "sha256": "6078c3805a7a4d3b9d26752b8ece61ad993d4f93995cb211f708268254ece9e0"
+        },
+        "render_seconds": 9.243556792993331,
+        "mesh_objects": 191,
+        "image_backed_inputs": 0,
+        "status": "VISUALLY_REVIEWED_BOUNDED_FINGER_MATERIAL_GAIN_NO_NEW_CRITICAL_REGRESSION_NOT_PASS"
+      }
+    },
+    {
+      "frame": 8137,
+      "gains": [
+        "False gold oval at134114/138114 is removed; late first-face gray extends into the source-visible lower area around130173.",
+        "Selected nineteen predeclared source probes: mean absolute RGB error N6 24.32 to N7 11.56. This aggregate conceals a local contour regression and is not treated as PASS.",
+        "Right cap, both feet, palm tone, corrected dark side band and forearm-core ROIs are pixel-identical N6."
+      ],
+      "regressions": [
+        {
+          "severity": "VISIBLE_TOPOLOGY",
+          "finding": "The source separate/occluded gray patch at the right side of the middle face was incorporated into that face as a lobe. At136142 sourceRGB667186 but N79295109. Visually this becomes an unsupported continuous bright knob rather than the source narrow shaded adjoining region."
+        },
+        {
+          "severity": "VISIBLE_CONTOUR",
+          "finding": "New upperface2 contour loses source-visible gray at135132: source747290, N6797295, N78718. This is a geometry loss, not a brightness issue."
+        }
+      ],
+      "residuals": [
+        "Source separators are irregular and narrower; native isolated face patches still sit in a broad black carrier.",
+        "Source warm stripe at121131 is brighter than native; no further scalar correction is justified before topology repair.",
+        "At131176 native lower gray extends more strongly than source; edge/antialias detail remains to be reconciled.",
+        "Full insert graphics/motion and unrendered endpoint/intermediate states remain unverified."
+      ],
+      "diagnostics": "outputs/compare-closeup-r06n7/N7_ACTUAL_DIAGNOSTICS_F008137.json",
+      "detail": "outputs/compare-closeup-r06n7/FINGER_DETAIL_F008137.png",
+      "record": {
+        "frame": 8137,
+        "source_sha256": "722b9b2a7bda3fc08acd90ddf214b74edfbfc412d979fb01fe9f5ce04f410f10",
+        "reference": {
+          "path": "outputs/compare-closeup-r06n7/REFERENCE_F008137.png",
+          "sha256": "4ecec4fad84ddcfafd4ac441d15fa76948201a2e5e61f6e23476971005a4405d"
+        },
+        "native": {
+          "path": "outputs/local-closeup-r06n7/frame_008137.png",
+          "sha256": "e50ed7885a1f7e4e9692f7bc5df5c00117fd2a17ebc0a6d2fb70004608833524"
+        },
+        "receipt": {
+          "path": "outputs/source-snapshots/insert-r06n7/outputs/native-insert-722b9b2a7bda3fc0/F008137.json",
+          "sha256": "804519012e37d58a891f66ee42b50e8eaf33d9c2282186003953cd54c2777e31"
+        },
+        "blend": {
+          "path": "outputs/source-snapshots/insert-r06n7/outputs/native-insert-722b9b2a7bda3fc0/F008137.blend",
+          "sha256": "e470fdffe881984fd42a8c2d2c9d06123d57209aa09c5ca403e11da5a66196fa"
+        },
+        "log": {
+          "path": "outputs/logs/insert-r06n7/F008137.log",
+          "sha256": "b84b8d7024c9a854d87711304c8b6f23d265698e1eeedbcb343da4d2448aa412"
+        },
+        "comparison": {
+          "path": "outputs/compare-closeup-r06n7/COMPARE_F008137.png",
+          "sha256": "8c3b7a5cd0da931b37c561b6ad343a253b7876664ffbf7a8ccf9d155ccb68688"
+        },
+        "native_pixel_crops": {
+          "HAND": {
+            "path": "outputs/compare-closeup-r06n7/HAND_F008137.png",
+            "sha256": "daa69f500a1804feb6f51fc79b226ef994bf7a069acf8c3322475426892ca3cd",
+            "design_box": [
+              90,
+              40,
+              285,
+              225
+            ],
+            "rescaled": false
+          },
+          "FOREARM": {
+            "path": "outputs/compare-closeup-r06n7/FOREARM_F008137.png",
+            "sha256": "75d600761a408eb0d09f4efcf70bf39631f6e22a0bfc9affff0c88f340be83e4",
+            "design_box": [
+              90,
+              0,
+              445,
+              230
+            ],
+            "rescaled": false
+          },
+          "RIGHT_PRESERVED": {
+            "path": "outputs/compare-closeup-r06n7/RIGHT_PRESERVED_F008137.png",
+            "sha256": "d0920a0242712737205a8be178af8c3bb44cfe88dfcf3f86e8b735b81db772b4",
+            "design_box": [
+              625,
+              0,
+              865,
+              250
+            ],
+            "rescaled": false
+          }
+        },
+        "diagnostic_points": {
+          "path": "outputs/compare-closeup-r06n7/POINTS_F008137.json",
+          "sha256": "afb6b82048170cf75f8022de55f2d5d4a8df014709197654a26654837ba72968"
+        },
+        "render_seconds": 11.632017912001174,
+        "mesh_objects": 198,
+        "image_backed_inputs": 0,
+        "status": "REVIEWED_GRAY_SLIVER_AND_TONE_GAIN_BUT_MERGED_LOBE_AND_MISSING_GRAY_CONTOUR_NO_PASS"
+      }
+    }
+  ],
+  "next": "Freeze N7 and preserve its actuals. Next separate candidate should reconstruct observed finger-to-palm/underforearm visible surfaces and occlusion at8126, retaining good N7 local tones while fixing the confirmed late8137 lobe/missing-gray regression. Do not propagate isolated triangular patches or iterate only scalar color. No26framebatch.",
+  "limits": "Native1920 source pairs at8126/8137 only;198 or191 meshes and zero image-backed inputs. Reference technology and hidden anatomy are not inferred. Local numeric improvements do not override visible topology errors."
+}

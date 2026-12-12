@@ -1,0 +1,112 @@
+{
+  "status": "FROZEN_N8_FAILED_FIRST_GATE_HOLD8137",
+  "source_sha256": "b07e8dde34d2ff893bb9c1adbe9453de08587313271607f23595250d51e8dd66",
+  "repo_files": [
+    {
+      "path": "qa/reproposals/closeup_r06n8.py",
+      "sha256": "b441131e4cc60e3a8afad84e7c567814bd5e0037e4ada4398303cc3a042134a6"
+    },
+    {
+      "path": "qa/reproposals/closeup_r06n8_review.json",
+      "sha256": "44b885f9f20601fe5ec10ecd9ce07e4c9d21509591525645003cb7e151e63be5"
+    },
+    {
+      "path": "qa/reproposals/closeup_r06n8_geometry.json",
+      "sha256": "7d4e9c33f34b9eb2678a060163a1616004ae6abb8853df5a46dec945ff335c6e"
+    },
+    {
+      "path": "qa/reproposals/check_closeup_r06n8.py",
+      "sha256": "9eef27cdf94224c4bb63f91dad8c15a796f28310ff1ee64bc3237f35c51c82e1"
+    },
+    {
+      "path": "qa/reproposals/collect_closeup_n8_gate.py",
+      "sha256": "2869666f5b44172f5628a32d9ab0afc7cc11fac6703e1bec288b83cbee2e1c88"
+    },
+    {
+      "path": "qa/insert_r06n8_actual_review.json",
+      "sha256": "25f257eadf9ffb5843a34afe9cde5a0719f7ee7e1c6202cba56a9bd2206c016f"
+    }
+  ],
+  "actual_manifest": {
+    "path": "outputs/compare-closeup-r06n8/ARTIFACT_MANIFEST.json",
+    "sha256": "8423d0bdd2cbc4a29ae6410db806b90918c754fbcba4dceeb11507aefd575a6f"
+  },
+  "frames": [
+    {
+      "frame": 8126,
+      "source_sha256": "b07e8dde34d2ff893bb9c1adbe9453de08587313271607f23595250d51e8dd66",
+      "reference": {
+        "path": "outputs/compare-closeup-r06n8/REFERENCE_F008126.png",
+        "sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7"
+      },
+      "native": {
+        "path": "outputs/local-closeup-r06n8/frame_008126.png",
+        "sha256": "8eabd28deb3441af5cefed95e5af409fbb72cd5acdf7f93821e7ad7c09ce90b6"
+      },
+      "receipt": {
+        "path": "outputs/source-snapshots/insert-r06n8/outputs/native-insert-b07e8dde34d2ff89/F008126.json",
+        "sha256": "fe511634a5b0695f5cd97fb6c2e7558a3e694e8f6097515a88a59852e8b6873e"
+      },
+      "blend": {
+        "path": "outputs/source-snapshots/insert-r06n8/outputs/native-insert-b07e8dde34d2ff89/F008126.blend",
+        "sha256": "67f133eb6bc842fd8d372b729d59845ebf722187cfa06ac2bed5b19361eb600f"
+      },
+      "log": {
+        "path": "outputs/logs/insert-r06n8/F008126.log",
+        "sha256": "4c71d6c4a052860e7056e8d1a8c8cf6fa2d34645c45f095d6ade1789efaf59c9"
+      },
+      "comparison": {
+        "path": "outputs/compare-closeup-r06n8/COMPARE_F008126.png",
+        "sha256": "e1e822468f670d904eb5249dc0b40948d63a601823a9c4c54d893102b73f2ca7"
+      },
+      "native_pixel_crops": {
+        "HAND": {
+          "path": "outputs/compare-closeup-r06n8/HAND_F008126.png",
+          "sha256": "203b187b1076ad630728c62b21d6d834c85ae4e5f6aba8f03dba322649c01e30",
+          "design_box": [
+            90,
+            40,
+            285,
+            225
+          ],
+          "rescaled": false
+        },
+        "FOREARM": {
+          "path": "outputs/compare-closeup-r06n8/FOREARM_F008126.png",
+          "sha256": "17834709ba5eaff895acf1409d35995b1a335d24c0cf89d7d45ba2ccba835669",
+          "design_box": [
+            90,
+            0,
+            445,
+            230
+          ],
+          "rescaled": false
+        },
+        "RIGHT_PRESERVED": {
+          "path": "outputs/compare-closeup-r06n8/RIGHT_PRESERVED_F008126.png",
+          "sha256": "112757d0d90eb87400fce593672883fd16d87412c3a9f241bf6bef9b7861f2ba",
+          "design_box": [
+            625,
+            0,
+            865,
+            250
+          ],
+          "rescaled": false
+        }
+      },
+      "diagnostic_points": {
+        "path": "outputs/compare-closeup-r06n8/POINTS_F008126.json",
+        "sha256": "1a41b6ce6600228a8d41ac78df04b2334f56b51cde867edf67babb019f73815e"
+      },
+      "render_seconds": 9.328237446999992,
+      "mesh_objects": 191,
+      "image_backed_inputs": 0,
+      "status": "REVIEWED_LOWER_CORNER_GAIN_BUT_GRAY_STRIP_AND_UPPER_GRAY_LOSS_NOT_PASS"
+    }
+  ],
+  "diagnostics": {
+    "path": "outputs/compare-closeup-r06n8/N8_ACTUAL_DIAGNOSTICS_F008126.json",
+    "sha256": "66ab208f14be7e50966d051b92c8fae8cad95bd4c99f99853a7eb18c83a0d198"
+  },
+  "immutability": "Keep N8 source and actual as evidence. Do not rerender N8 or modify N7/N8 receipts. Future method repair uses separate files."
+}

@@ -41,7 +41,7 @@ The current room uses 36 low-order illumination coefficients fitted to QA measur
 
 R11 (`49035705925`, source `a1adb472`) is downloaded, technically verified and visually reviewed over all60 exact frame pairs8058–8117. HandF return, coupled load and ankle/contact continuity are retained. Graphic defects in cloth, local head fields, particles and ground detail remain; no scene is approved. See `qa/github_motion_r11.json` and its three linked visual reviews. The comparison has zero time offset; subjective normal-speed playback and listening remain unverified.
 
-Separate frozen repairs retain visible gains: HeadB3, FissureE2 and frontG2. SleeveH4 removes the inherited lower-paint seam and improves the contour/rim at three real keys after H2 repaired coplanar fold joins. ParticleL2 removes five coplanar overlap pairs at actual8093, with no change outside the diagnosed region; morphology and window handback remain open. InsertN6 improves the actual8137 palm/wrist band and preserves8126. TrouserI2 corrects reflection ordering and fold marks. These candidates are separate from R11 cloud footage and are not final approvals. `CHECKPOINT.json` links the next integration work; each closed actual review records its own residuals.
+Frozen repairs retain bounded gains: HeadD includes B shading and C curl repairs, with four actual keys; FissureE2 and frontG2 remain separately verified. SleeveH4 retains contour/rim/seam gains at three keys. TrouserI3 restores the low ankle glint lost by I2. R12a is an exact source-only G2/H4/I3 composition, still awaiting combined visual QA. ParticleL2 fixes coplanar islands; M/N improve plume/zero assembly but need further work. InsertN6 retains wrist/palm-band gains, while N7late and N8early expose local topology regressions and are held. These candidates are separate from R11 cloud footage and are not final approvals. `CHECKPOINT.json` identifies active work; each actual review records residuals and limitations.
 
 The shared workspace filled during QA. Only local ZIP wrappers with matching durable archive hashes were evicted; native source, PNGs, saved scenes and room caches remain. `qa/storage_recovery_20261213.json` records recovery and partial-output handling.
 
@@ -90,3 +90,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 - `qa/native_outputs_checkpoint_head_ab_fissure_e.json`:six native HeadA1/HeadB3/FissureE2 scenes, exact source bindings and W5 cache retrieval.
 
 - `qa/native_outputs_checkpoint_g_h_n123.json`:nine native G/G2/H and N/N2/N3 scenes, exact source bindings and linked W5 cache.
+
+- `qa/native_outputs_checkpoint_h234_n456_ll2_i.json`:seventeen native H2/H3/H4, N4/N5/N6, K-control/L/L2 and I scenes, including rejected regressions, bound to source64c778c and the W5 cache.

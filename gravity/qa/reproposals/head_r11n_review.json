@@ -1,0 +1,68 @@
+{
+  "schema": "gravity-label-reveal-proposal/1",
+  "status": "FROZEN_ACTUAL8095_8096_REVIEWED_ASSEMBLY_GAIN_SEQUENCE_OPEN",
+  "proposal": {
+    "status": "FROZEN_BEFORE_FIRST_ACTUAL_RENDER",
+    "snapshot": "outputs/source-snapshots/wide-r11n-zero",
+    "base_snapshot": "outputs/source-snapshots/wide-r11m-fx",
+    "base_source_sha256": "3b0df1304aa3f072f12386759e97af9641355068dab62f4fbef658e406e4a133",
+    "files": {
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+      "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+      "character_native.py": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+      "head_native.py": "057cf713cc049e2b346f090e87d8d2051e177610ec2b7010793c8f7d560c3598",
+      "rise_fx.py": "40d498d486e1bf396807deafc94c94a971d200c1f5a50c80ecaaefcfa37afda1",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "native_room_cache.py": "0621f6ac1247cb6a5a3a42a70603c3fcbe634f6225bab9373a42ac77851767c2",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28"
+    },
+    "source_sha256": "52b33814be9c1f620be251ebd24c59a8aac02b0010316a90ea50d4c552bc1973",
+    "proposal": "qa/reproposals/head_r11n.py",
+    "proposal_sha256": "057cf713cc049e2b346f090e87d8d2051e177610ec2b7010793c8f7d560c3598",
+    "only_changed_authored_dependency_vs_M": "head_native.py",
+    "native_room_cache": false,
+    "cache_identity": null,
+    "cache_sha256": null,
+    "render_difference_from_baseline": "DIRECT native because head_native.py is a strict background producer dependency; M baseline was native-cache rendered. No cache guard override.",
+    "actual_gate": [
+      8095
+    ],
+    "conditional_progression_gate": 8096,
+    "render_engine": "CYCLES",
+    "samples": 16,
+    "threads": 3,
+    "source_reference_inputs": 0
+  },
+  "scope": "Zero glyph reveal only at8095-8097. Existing final contour/chalk primitive/seed/face code/x5 commands unchanged. FXM unchanged.",
+  "source_observation": {
+    "frames": [
+      8094,
+      8095,
+      8096,
+      8097,
+      8098
+    ],
+    "QA_board": "/workspace/scratch/44fca4c34926/private-qa-r11n/ZERO_SOURCE_8095_8098.png",
+    "observed": "No connected zero at8094.8095 top cap plus separated right/bottom rim and one small left-mid mark.8096 continuous left side with broken right/bottom.8097 nearly complete except upper-right.8098closed.",
+    "inference": "Author normalized windows on the existing native contour; exact source pore shapes and original animation technique are unknown."
+  },
+  "method": "Reuse draw_chalk_path reveal_windows rather than one arc prefix. Keep all seed-sampled chalk pores fixed across revealed path.",
+  "proof": {
+    "path": "qa/reproposals/head_r11n_geometry.json",
+    "sha256": "9e7e024ad3003c0bb4d0b3117b6cd327cd95cd54c4af3f210e4ce32f124bc13b"
+  },
+  "merge_instruction": "Merge only _label_reveal_windows plus draw_force_label delta; do not overwrite root HeadC draw_head/curl changes.",
+  "limits": [
+    "Existing glyph shape/width/placement residuals remain. This proposal changes assembly, not mature label geometry.",
+    "Actual direct-vs-cached comparison must record edge-filtering/runtime limit; do not assert outside pixel identity.",
+    "No native image, sequence, playback or final approval before actual gates."
+  ],
+  "actual_review": {
+    "path": "qa/head_r11n_actual_review.json",
+    "sha256": "53a34baf058ca2444440cdeeaa97d168b58f25a9e28027c1300fceccf99b44f6"
+  }
+}

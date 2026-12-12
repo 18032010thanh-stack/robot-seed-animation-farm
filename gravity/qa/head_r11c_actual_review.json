@@ -1,0 +1,47 @@
+{
+  "status": "ACTUAL8098_CURL_PROPORTION_GAIN_ENDPOINTS_DEFERRED_TO_COMBINED_HEAD_GATE",
+  "source_sha256": "8eef82af52bac4f8cd9e0d79ec977fd5dbf4a25962cb3adf4b0b3ee41bfbbb8b",
+  "candidate": "qa/reproposals/head_r11c.py",
+  "candidate_sha256": "37bec241b79b6b01cf7e908ff51bd7725af3b85fdc2f533788fd5e08d6316857",
+  "actuals": [
+    {
+      "frame": 8098,
+      "png_sha256": "8c7af15c49c8749ca8c4d15a7e2f6e4c2627e64b928f66ac73038bb41fba17f8",
+      "receipt": "outputs/source-snapshots/head-r11c/outputs/native-8eef82af52bac4f8/F008098.json",
+      "receipt_sha256": "602e8bb268bb753289089dda84cbebb631f2b9e170c448739b750ffd9626c135",
+      "blend_sha256": "ae47fa578b5981d3827a44ae6d3c22fad269b981e747b6e5eef21f9e166425ff",
+      "build_seconds": 23.70319925899821,
+      "render_seconds": 27.72636437300389,
+      "mesh_objects": 1436,
+      "image_backed_inputs": 0
+    }
+  ],
+  "root_viewed": [
+    "outputs/compare-head-r11c/CURL_F008098.png",
+    "outputs/compare-head-r11c/HEAD_F008098.png"
+  ],
+  "observations": [
+    "The curl is visibly narrower and lower, closer to source; scalp attachment is continuous.",
+    "The curl still has a cleaner, more regular stroke and inner return than source.",
+    "Actual B/C comparison is pixel-identical outside the curl crop; only1030 pixels changed, bbox[1071,273,1132,320]."
+  ],
+  "pixel_evidence": {
+    "all_changed_pixels": 1030,
+    "bbox": [
+      1071,
+      273,
+      1132,
+      320
+    ],
+    "outside_curl_changed": 0,
+    "outside_max_rgb": [
+      0,
+      0,
+      0
+    ]
+  },
+  "next": "Retain C transform inside D feature correction; inspect8058/8117 there rather than rendering duplicate C endpoint keys. D also fixes source-observed grit face differences.",
+  "graphics_final_pass": false,
+  "motion_final_pass": false,
+  "reference_image_scene_inputs": 0
+}

@@ -1,0 +1,63 @@
+{
+  "status": "N7_FROZEN_READY_FIRST_ACTUAL8126",
+  "candidate_sha256": "d19c4daddd94d1c9141a460d3f65e31126e4ed2f130328db44f6a60ae6fff7e4",
+  "source_sha256": "722b9b2a7bda3fc08acd90ddf214b74edfbfc412d979fb01fe9f5ce04f410f10",
+  "snapshot": "outputs/source-snapshots/insert-r06n7",
+  "baseline": "qa/reproposals/closeup_r06n6.py",
+  "scope": "Four source-visible finger faces/separators and their attached gray/reflection material; do not modify late palm/band, wrist contours, Cguard, body, chalk or feet.",
+  "observed_evidence": [
+    {
+      "path": "private_reference/qa/insert_n7_fingers/FINGERS_GRID_F008126.png",
+      "finding": "8126 source has curved gray face edges; base top gray is around104..120R at several measured positions where N6 is145..160R. Broad/incorrectly directed warm fields are a material cause as well as contour differences."
+    },
+    {
+      "path": "private_reference/qa/insert_n7_fingers/WARM_RIDGE_PROFILES.json",
+      "finding": "8126 face0 source warmpeak152117 versus N6 stripe147117->155.5121. Face1 sourcepeak161.597.5 versus N615697.5, with different ridge direction. Source thumb upper gray is not illuminated as far upward as N6."
+    },
+    {
+      "path": "private_reference/qa/insert_n7_fingers/FACE_RGB_SAMPLES.json",
+      "finding": "8137 gray at130173 and131176 is missing in N6; at136142 source667186 vsN68718. At134114 source352732 vsN6148130112: the native small gold oval is unsupported."
+    },
+    {
+      "path": "private_reference/qa/insert_n7_fingers/FINGERS_GRID_F008137.png",
+      "finding": "Source uppermost late visible piece is a narrow neutral gray sliver near136114–134116; it is not a broad golden oval. Remaining projected finger faces have narrower irregular gaps and softer tonal transitions."
+    }
+  ],
+  "implementation": [
+    "Author same eight-cubic contour topology at actual8126/8137, preserve8124/8130/8143 endpoint shapes and the existing source seat timing. Only four finger surfaces change; carrier and palm remain exactN6.",
+    "Use local gray gradients on the actual faces. Correct first-three early reflection ridge positions/directions and per-face late exposure; the late upper gray sliver receives no unsupported gold field at8137.",
+    "Retain C_surface_reflection byte-identically. The early thumb uses its existing closed receiver and unsigned guard; only the measured ridge and narrower upper transverse falloff are changed on that one field. No cover geometry or opaque black patch."
+  ],
+  "preservation": {
+    "unchanged_function_count": 90,
+    "changed_functions": [
+      "_n_hand_paths",
+      "_left_hand_n",
+      "_left_thumb_front_n2"
+    ],
+    "new_functions": [
+      "_n7_finger_paths",
+      "_n7_finger_fill",
+      "_n7_early_reflections",
+      "_n7_late_reflections",
+      "_n7_thumb_ridge",
+      "_n7_thumb_profile"
+    ],
+    "protected": "N6 carrier/palm/band,wrist contours,Cguard,seat,feet,chalk,head/cap and renderer dependencies."
+  },
+  "first_gate": {
+    "frame": 8126,
+    "why": "Harder thumb-front/forearm occlusion and overlapping reflected regions; inspect this actual before late8137 propagation.",
+    "samples": 16,
+    "threads": 3,
+    "save_scene": true
+  },
+  "specific_risks": [
+    "Existing thumb receiver remains fixed while ridge direction changes; actual8126 must check the adjacent face2/front-thumb overlap for a new bright extension.",
+    "Late source-defined contour/tone is not validated until actual8137; no finalPASS from preflight.",
+    "Endpoint/intermediate actions beyond these measured keys remain unreviewed for N7.",
+    "Neutral thin sliver and small source glyph-adjacent details are projected observations, not hidden-anatomy claims."
+  ],
+  "preflight": "qa/reproposals/closeup_r06n7_geometry.json",
+  "storage": "No N5/N6 rerender; new snapshot/one actual gate after free-space check. Older source/QA checkpoint remains immutable."
+}

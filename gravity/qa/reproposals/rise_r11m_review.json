@@ -1,0 +1,74 @@
+{
+  "schema": "gravity-particle-proposal/1",
+  "status": "FROZEN_ACTUAL8093_8095_REVIEWED_PARTIAL_GAIN_NOT_FINAL",
+  "proposal": {
+    "status": "FROZEN_BEFORE_FIRST_ACTUAL_RENDER",
+    "snapshot": "outputs/source-snapshots/wide-r11m-fx",
+    "base_snapshot": "outputs/source-snapshots/wide-r11l2-fx",
+    "base_source_sha256": "db4e57bc1e6837bc07b3086a83b669f81d380f798c70f8a2b3223309b59da071",
+    "files": {
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+      "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+      "character_native.py": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+      "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+      "rise_fx.py": "40d498d486e1bf396807deafc94c94a971d200c1f5a50c80ecaaefcfa37afda1",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "native_room_cache.py": "0621f6ac1247cb6a5a3a42a70603c3fcbe634f6225bab9373a42ac77851767c2",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28"
+    },
+    "source_sha256": "3b0df1304aa3f072f12386759e97af9641355068dab62f4fbef658e406e4a133",
+    "proposal": "qa/reproposals/rise_r11m.py",
+    "proposal_sha256": "40d498d486e1bf396807deafc94c94a971d200c1f5a50c80ecaaefcfa37afda1",
+    "only_changed_dependency_vs_baseline": "rise_fx.py",
+    "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+    "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+    "cache_background_dependencies_verified_equal": true,
+    "background_rerender_required": false,
+    "actual_gate": [
+      8093,
+      8095
+    ],
+    "render_engine": "CYCLES",
+    "samples": 16,
+    "threads": 3,
+    "source_reference_inputs": 0
+  },
+  "method": {
+    "plume_scope": "Existing IDs146-187 only during8090-8097; phase weight smooth(8089 to8092), retain to each unchanged parent death.",
+    "plume_geometry": "Existing random six-edge islands and UVs; profile-dependent cross-column scale(.82,.72,.64), longitudinal1.02 at full phase. No centre, count or trajectory change.",
+    "plume_material": "Separate late-phase cool compact core and shorter alpha edge. Same body/window shaders; no global color change.",
+    "window_scope": "Only existing middle-wall child support at8094 .36 to.64,8095zero to.22, thenzero8096. Child IDs/lifetimes remain subordinated to existing parents.",
+    "depth": "Retain L2 exact positive-area overlap plan and emitter; protected eight-layer budget. New material class is appended to existing sorted(tone,level,kind) keys."
+  },
+  "source_observations": {
+    "QA_only_boards": [
+      "/workspace/scratch/44fca4c34926/private-qa-r11m/PLUME_PROFILE_8093_8095.png",
+      "/workspace/scratch/44fca4c34926/private-qa-r11m/WINDOW_HANDOFF_8094_8096.png"
+    ],
+    "observed": "Source late plume is narrower, cooler, brighter-core and crisper-edge than L2 gray soft puffs. Source8094 retains coarse detached cloud;8095 contains both limited detached pieces and partially formed zero rim.",
+    "inference": "M material/footprint phases are authored approximations; original production method and exact source particle identities are unknown."
+  },
+  "preservation_proof": {
+    "path": "qa/reproposals/rise_r11m_geometry.json",
+    "sha256": "335af2e98a1cb628c336b01252ea2c082f617c51e79c01986045969306cbfe4e"
+  },
+  "next_separate_required_task": {
+    "scope": "Progressive zero glyph reveal8094-8096",
+    "cause": "Source zero appears as disconnected rim segments, while current draw_force_label uses a single prefix arc; missing rim must not be fabricated as extra particle cloud.",
+    "retain": "Measured onset8095 and completion8097-8098, mature glyph path/anchors and x/5 timing.",
+    "mechanism": "Reuse existing draw_chalk_path reveal_windows after M actual gates; no shared primitive redesign."
+  },
+  "limits": [
+    "Source proof is not visual approval; actual8093/8095 frozen gates required.",
+    "No normal-speed, all60render, finalscene or originaltechnology claim.",
+    "M does not solve the separately identified glyph-reveal residual."
+  ],
+  "actual_review": {
+    "path": "qa/rise_r11m_actual_review.json",
+    "sha256": "7ca67cdb7a88a0ef97dc30f3636ea8bb44a84df51ee0009b8d842a18eee16211"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_FOR_ACTUAL8098_GATE",
+  "candidate": "qa/reproposals/head_r11d.py",
+  "candidate_sha256": "3401269f10a72f4a562903d14cff736f2eb6af64f7ec4b4cac8646747957b194",
+  "base_candidate_sha256": "37bec241b79b6b01cf7e908ff51bd7725af3b85fdc2f533788fd5e08d6316857",
+  "evidence": "qa/reproposals/head_r11c_feature_probes.json",
+  "observed": [
+    "Left brow begins too far right; right brow nearly touches the rim and is too uniformly black.",
+    "Right upper lid extends too far left.",
+    "Grit mouth is low and slightly wide, its teeth too bright and separators too thin."
+  ],
+  "scope": "Existing grit brow guides/widths and right-brow material, right upper lid, grit mouth transform/teeth/separators. Matching grit endpoints inside the existing relaxing-eye interpolation change with them; timing values and weary endpoints stay unchanged.",
+  "preserved": [
+    "C curl",
+    "B head materials",
+    "Skull outline",
+    "Early/weary face paths",
+    "Face event timing",
+    "Chalk primitive and force label",
+    "All non-head files"
+  ],
+  "changed_functions": [
+    "_grit_eyes",
+    "_grit_brows",
+    "_grit_mouth",
+    "_relaxing_eyes"
+  ],
+  "added_functions": [
+    "_right_brow_ink"
+  ],
+  "gate": "Actual8098 first; if gained,8058/8117 verify retained endpoint states and8112 verifies the real grit-to-weary eye transition. No invented poses.",
+  "reference_image_scene_inputs": 0,
+  "quality_pass": false
+}
