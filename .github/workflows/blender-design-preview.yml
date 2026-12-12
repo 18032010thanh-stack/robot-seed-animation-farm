@@ -1,0 +1,44 @@
+name: Stickman Blender 3D design previews
+on:
+  push:
+    branches: [stickman-blender-design-preview]
+    paths: ['tools/blender_design_demo.py','tools/blender_demo_foreground.py','.github/workflows/blender-design-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-render.txt
+      - name: Install Blender and existing EP02 renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          blender --version
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Prepare exact original EP02 foreground
+        run: python tools/blender_demo_foreground.py
+      - name: Render three editable Blender scenes
+        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
+      - name: Publish native Blender files and rendered images
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-blender-design-preview
+          path: |
+            out/blender_demo/*.png
+            out/blender_demo/*.blend
+            out/blender_demo/*.json
+            tools/blender_design_demo.py
+            tools/blender_demo_foreground.py
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
