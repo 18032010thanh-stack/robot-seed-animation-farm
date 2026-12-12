@@ -67,3 +67,6 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 Local key-frame archives are created by `tools/archive_native_keys.py --spec PATH`. It verifies every PNG receipt, saved scene, committed source bundle and native-cache dependency before packaging. The supplied `control/tools/artifact_manager.py` remains responsible for Actions downloads. An archive is evidence preservation, never visual approval.
 
 - `qa/native_outputs_checkpoint_r10_github.json`:complete R10 cloud native archive, editable first-frame scene, verified room EXR,60-frame MP4 and synchronized comparison with durable retrieval IDs.
+
+- `qa/native_outputs_checkpoint_o_w2_g.json`:seven retained native key scenes: G4, vaultO1, wallW2 1 and rejectedW1 1; all source/PNG/receipt/blend bytes verified and durably stored.
+- `qa/room_r10p_actual_review.json`:same8098 integrated O/W2 background plus corrected window geometry, blue metal and reflection ribbons. Component gain only; depth-edge/material defects remain.
