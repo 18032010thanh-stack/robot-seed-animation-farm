@@ -2,7 +2,7 @@
 Proof always allowed; full requires explicit full_authorized and plan mode full.
 Uses actual episode evaluator and Blender/Skia renderer; source engine declared.
 """
-import argparse,importlib,json,subprocess,sys,hashlib
+import argparse,importlib,json,subprocess,sys,hashlib,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -22,7 +22,10 @@ def plan(c,mode):
 def run(c,cmd,start,end,out):
  if cmd=='proof':frames=c['proof_frames'];args=['--frames',','.join(map(str,frames))]
  else:plan(c,'full');assert 0<=start<end<=c['frame_count'];frames=list(range(start,end));args=['--start',str(start),'--end',str(end)]
- subprocess.run([sys.executable,c['renderer'],*args,'--output',str(out)],cwd=ROOT,check=True)
+ # Blender 4.0 resolves relative --python paths from inherited PWD.
+ # Align both cwd and PWD for isolated workspaces without touching locked source.
+ env=os.environ.copy();env['PWD']=str(ROOT)
+ subprocess.run([sys.executable,c['renderer'],*args,'--output',str(out)],cwd=ROOT,env=env,check=True)
  subprocess.run([sys.executable,'tools/frame_manifest.py','--input',str(out),'--frames',','.join(map(str,frames)),'--output',str(out/'manifest.json')],cwd=ROOT,check=True)
  receipt=json.loads((out/'render_manifest.json').read_text());manifest=json.loads((out/'manifest.json').read_text());assert [(x['frame'],x['sha256']) for x in receipt['frames']]==[(x['frame'],x['sha256']) for x in manifest['frames']]
  if 'ep03' in c['renderer']:

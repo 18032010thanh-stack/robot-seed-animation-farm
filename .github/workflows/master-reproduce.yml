@@ -36,7 +36,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        episode: [EP01, EP02, EP03_R07, EP03_R08]
+        # Push retries the affected Blender path only; manual dispatch covers all.
+        episode: ${{ fromJSON(github.event_name == 'push' && '["EP03_R07","EP03_R08"]' || '["EP01","EP02","EP03_R07","EP03_R08"]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with: {persist-credentials: false}
