@@ -1,0 +1,62 @@
+{
+  "schema": "body-visual-review/1",
+  "status": "THREE_STILLS_CRITICAL_JUNCTION_CHECK_COMPLETE_MOTION_PENDING",
+  "scope": "Independent read-only review of actual R07 native body against exact source at8058/8098/8117, full8058 and enlarged same-frame body crops. No retiming or rescaling to improve alignment.",
+  "evidence": [
+    {
+      "source_frame_zero_based": 8058,
+      "timestamp_seconds": 268.6,
+      "native_file": "outputs/local-native-r07/frame_008058.png",
+      "native_sha256": "fc9719bc5e77ce022133160fff0fafa054bfeada92cb09c73550eb810e4b4e1d",
+      "reference_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "inspected_body_crop": "outputs/compare-r07/BODY_F8058_CROP.png",
+      "crop_sha256": "86239f6ee3d067fe41452ac890e202bb227ad617e508a1abe67ae58ccac0670b",
+      "critical_background_gap_seen": false,
+      "new_body_self_intersection_or_black_spur_seen": false
+    },
+    {
+      "source_frame_zero_based": 8098,
+      "timestamp_seconds": 269.93333333333334,
+      "native_file": "outputs/local-native-r07/frame_008098.png",
+      "native_sha256": "1d350e9d34d4aad0670b4f20f587d2595c384921d11960252da497247de47917",
+      "reference_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "inspected_body_crop": "outputs/compare-r07/BODY_F8098_CROP.png",
+      "crop_sha256": "3339bf2159588da4c7134e06c92bba5eebe12175d7d03e5a6b3fdbbf1ec406fc",
+      "critical_background_gap_seen": false,
+      "new_body_self_intersection_or_black_spur_seen": false
+    },
+    {
+      "source_frame_zero_based": 8117,
+      "timestamp_seconds": 270.56666666666666,
+      "native_file": "outputs/local-native-r07/frame_008117.png",
+      "native_sha256": "7d5afbcc89605caa23ceca6b6d5def6d1cec1a09833419a4161c4445c0429c37",
+      "reference_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "inspected_body_crop": "outputs/compare-r07/BODY_F8117_CROP.png",
+      "crop_sha256": "235a1cee27cfe8fe588a3b8515dfbaa4a3b9fedec59b41d7fb2edcf42b798c56",
+      "critical_background_gap_seen": false,
+      "new_body_self_intersection_or_black_spur_seen": false
+    }
+  ],
+  "observed_improvement": "The prior visible background slit between front/neck and far arm is substantially resolved. The source-like U front, small dark overlap and interrupted inner arm outline now connect coherently instead of reading as a separate oval.",
+  "critical_defect_findings": "No remaining visible critical neck/far-arm gap, detached filled region, new body self-intersection or black spur was seen in these three reviewed stills.",
+  "remaining_visible_differences": [
+    {
+      "region": "Near shoulder/front top",
+      "observation": "Small narrow outline hook/kink at about x475–481/y233–245 in8058, shifted downward in later poses. Source has a smoother shoulder-to-front transition.",
+      "priority": "Noncritical local contour residual; reassess with motion before changing geometry."
+    },
+    {
+      "region": "Arm surfaces",
+      "observation": "Rendered shading remains flatter and some fold accents differ from source.",
+      "priority": "Appearance residual; not evidence of a detached limb or intersection."
+    }
+  ],
+  "decision": "Freeze R07 body and proceed with the same scene60-frame motion comparison. No further microrevision before motion unless a concrete critical defect appears.",
+  "limits": [
+    "Only three actual rendered stills were reviewed; intermediate-frame deformation and velocity are not certified.",
+    "This is not a full scene quality PASS and not permission to propagate the rig to other scenes.",
+    "No audio or full-video QA was performed."
+  ],
+  "source_modified_by_this_review": false,
+  "source_version_note": "Root reports a stale explanatory comment was corrected after the R07 body handoff; this review is pinned to the actual rendered-image hashes above."
+}

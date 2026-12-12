@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_GEOMETRY_BUILT_NOT_RENDERED_NOT_VISUALLY_APPROVED",
+  "scope": {
+    "frames_inclusive": [
+      8118,
+      8143
+    ],
+    "fps": 30,
+    "design_resolution": [
+      960,
+      540
+    ],
+    "duration_seconds": 0.8666666666666667
+  },
+  "implementation": {
+    "file": "gravity/closeup_native.py",
+    "entrypoint": "draw_closeup(p, frame)",
+    "camera": "Fixed 960-wide orthographic design view centered at(480,-270). Insert camera/push and body key changes are authored inside the drawing; do not apply wide_camera.",
+    "integration": "Use the insert drawing alone for8118–8143. It includes its own background, contact basin, feet, trousers, cropped torso/arms/chin, foreground contact lip and chalk. Do not also draw the wide room/character/rise FX/contact lip.",
+    "caller_owns": [
+      "scene setup",
+      "camera",
+      "Canvas.finalize()",
+      "native Blender render",
+      "exact-frame comparison"
+    ],
+    "dependencies": [
+      "gravity/native_canvas.py:Canvas",
+      "gravity/head_native.py:draw_chalk_path",
+      "gravity/room_native.py:_batch_lines,_material_wear"
+    ],
+    "mutated_existing_dependencies": false
+  },
+  "source_evidence": {
+    "specification": "gravity/qa/next_chamber_shots.json",
+    "source_ref": "sediment://file_00000000930881f5a09d639e9b853288",
+    "exact_keys": [
+      {
+        "frame": 8118,
+        "path": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008118.png"
+      },
+      {
+        "frame": 8130,
+        "path": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008130.png"
+      },
+      {
+        "frame": 8143,
+        "path": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008143.png"
+      }
+    ],
+    "manifest": "/workspace/scratch/44fca4c34926/private_chamber_reference/evidence_manifest.json",
+    "crop_evidence": [
+      "/workspace/scratch/44fca4c34926/private_chamber_reference/QA_ONLY_8118_left_foot.png",
+      "/workspace/scratch/44fca4c34926/private_chamber_reference/QA_ONLY_8118_right_foot.png",
+      "/workspace/scratch/44fca4c34926/private_chamber_reference/QA_ONLY_8118_left_hand.png"
+    ],
+    "privacy": "Reference PNGs/crops are private QA evidence only. No code loads them, no image-backed source material exists."
+  },
+  "first_gate_targets_observed": {
+    "frame": 8118,
+    "coordinates": "960x540 top-left origin; manual measurements±2–4px, basin±8px",
+    "left_foot_bbox": [
+      220,
+      375,
+      363,
+      457
+    ],
+    "right_foot_bbox": [
+      535,
+      355,
+      700,
+      446
+    ],
+    "left_cuff_bbox": [
+      198,
+      351,
+      309,
+      391
+    ],
+    "right_cuff_bbox": [
+      575,
+      303,
+      693,
+      383
+    ],
+    "basin_bbox": [
+      145,
+      314,
+      749,
+      493
+    ],
+    "left_contact_anchor": [
+      286,
+      444
+    ],
+    "right_contact_anchor": [
+      625,
+      437
+    ],
+    "chalk_circles": [
+      [
+        376,
+        181,
+        15
+      ],
+      [
+        436,
+        151,
+        29
+      ]
+    ],
+    "details": [
+      "Both forefeet point mainly screen-right; they are not mirrored outward.",
+      "Full-resolution crop shows two visible toe creases on left foot and three on right; this refines the earlier general 'three toe marks' note.",
+      "Layered violet-gray ankle/foot shadows, concave ankles, warm inner rim and irregular stitched hems are visible.",
+      "Right forefoot is partly occluded by the near basin slope; left bare outline stays visible.",
+      "Basin has a broad muted gray interior, separate dark loaded contact pockets and asymmetric slab cracks.",
+      "White bone diagrams are hollow rough strokes; circles move independently of the shaft contours."
+    ]
+  },
+  "implemented_from_observation": [
+    "Separate insert floor projection and basin; not uniform crop of wide scene.",
+    "Independently authored left/right foot silhouettes, shadow patches, toe strokes, ankle/cuff junctions and warm rim geometry.",
+    "Three observed pose keys for trouser contours, seat/front cloth, visible arms/hand and chin crop.",
+    "Native triangle-ribbon chalk helper reused; no cyan or solid bone fill.",
+    "Source-specific broad floor cracks, visible wall/tally fragments and right scuff patch; no random debris simulation.",
+    "Separate foreground lip covers only observed right-foot overlap."
+  ],
+  "inferred_or_provisional": {
+    "motion": "Piecewise linear interpolation between8118,8130,8143, with no overshoot or unrelated poses. Intermediate timing needs actual source/native motion comparison.",
+    "camera": "Floor scale/translation and foot bbox transforms are projected fits, not recovered original 3D camera parameters.",
+    "upper_crop": "Only the visible crop is authored; no new complete head/shoulder rig is introduced.",
+    "small_ring": "Small bright ground ring seen near(733,451) at8130 is included with bounded key interpolation. Its physical origin is unknown.",
+    "lighting": "A few observed RGB palette anchors guide native gradients and soft stroke rims; no reference pixel field or texture is used."
+  },
+  "verification_performed": {
+    "python_compile": "PASS",
+    "native_geometry_build": {
+      "blender": "4.3.2",
+      "render_called": false,
+      "keys": [
+        {
+          "frame": 8118,
+          "objects": 148,
+          "triangles": 23127
+        },
+        {
+          "frame": 8130,
+          "objects": 149,
+          "triangles": 23181
+        },
+        {
+          "frame": 8143,
+          "objects": 148,
+          "triangles": 24015
+        }
+      ],
+      "opacity_groups": 0,
+      "file_movie_sequence_image_inputs": 0
+    },
+    "meaning": "These checks establish executable native geometry/topology only, not visual similarity."
+  },
+  "required_next_step": {
+    "action": "Root integrates and renders actual source frame8118 first; compare to exact source at same timestamp.",
+    "priority_checks": [
+      "Foot and hem contours at full resolution, especially the right toe/lip overlap.",
+      "Relative sizes/positions of basin, calves, seat bottom and cropped arms/chin.",
+      "Muted floor palette and bowl falloff without a bright smooth additive blob.",
+      "Bone outline geometry, circle anchors and grain at render resolution."
+    ],
+    "batch_gate": "Do not render all26frames until8118 visual gate is assessed. Then inspect8130/8143 and a synchronized real-interval clip to refine interpolation.",
+    "quality_gate": "PENDING; no PASS or scene completion claimed."
+  }
+}
