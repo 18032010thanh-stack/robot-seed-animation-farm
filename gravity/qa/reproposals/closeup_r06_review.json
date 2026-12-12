@@ -1,0 +1,211 @@
+{
+  "status": "FROZEN_CANDIDATE_NOT_INTEGRATED_NOT_RENDERED",
+  "scope": {
+    "frames_inclusive": [
+      8118,
+      8143
+    ],
+    "design_canvas": [
+      960,
+      540
+    ],
+    "source_pixel_canvas": [
+      1920,
+      1080
+    ],
+    "source_timeline_fps": 30
+  },
+  "candidate": {
+    "path": "qa/reproposals/closeup_r06.py",
+    "sha256": "1863a8406ad8bae8390248bb297ee73b13369b8390692357630fc4604ee93a04",
+    "integration_interface": "draw_closeup(p,frame); driver/shared dependencies unchanged"
+  },
+  "preserved_r05": {
+    "active_module_sha256": "5d4158eae53f5d8d8b5852da1cf63d9d0dd9f81cd32809dc6ec8725eede3281a",
+    "combined_source_sha256": "12d3418ccecda518bd4bfb18a4486c7dece879271672c4a6eba0bac70740f1dc",
+    "durable_output_path": "outputs/native-insert-12d3418ccecda518/",
+    "actual_review_path": "outputs/compare-closeup-r05/R05_REVIEW.json",
+    "actual_review_sha256": "f41bc2d4c9048643808a63b18092a57168c3c7cb76bf27421ff5d7ba9e879de6",
+    "gates": "G1 and G2 remain NOT PASSED"
+  },
+  "observed_repairs": [
+    {
+      "item": "Post-flip small-bone distal junction",
+      "source_frames": [
+        8137,
+        8138,
+        8139,
+        8140,
+        8141,
+        8142,
+        8143
+      ],
+      "change": "A measured attained endpoint replaces the former control-handle extremum assumption. Adjacent tangent controls change only locally. Circle positions and proximal cap tracks are unchanged.",
+      "source_contacts": [
+        [
+          342.6,
+          176.85
+        ],
+        [
+          343.5,
+          175.75
+        ],
+        [
+          344.25,
+          171.5
+        ],
+        [
+          343.62,
+          161
+        ],
+        [
+          344.5,
+          157.5
+        ],
+        [
+          344.62,
+          155.5
+        ],
+        [
+          347.27,
+          152.77
+        ]
+      ],
+      "uncertainty_design_px": 1.5
+    },
+    {
+      "item": "Near wrist reflection",
+      "source_frames": [
+        8127,
+        8128,
+        8129,
+        8130,
+        8131,
+        8132
+      ],
+      "change": "Separate observed knuckle facet and upper forearm/connector reflection. The returning path that caused the R05 bright triangular overlap is removed in these states. Global measured anchors are inverse-mapped into the unchanged arm projection.",
+      "source_facet_centers": [
+        [
+          157.1,
+          104.8
+        ],
+        [
+          134.4,
+          115.6
+        ],
+        [
+          132.3,
+          115.1
+        ],
+        [
+          144.4,
+          119.4
+        ],
+        [
+          140.4,
+          120
+        ],
+        [
+          136.1,
+          121.5
+        ]
+      ],
+      "preserved": "First8118 profile, four-frame8120\u201323 bulge, late separate knuckle reflection and hand silhouette tracks."
+    },
+    {
+      "item": "Right exposed surface and arm opening",
+      "source_frames": [
+        8118,
+        8119,
+        8120,
+        8121,
+        8122,
+        8123,
+        8124,
+        8125,
+        8126,
+        8127,
+        8128,
+        8129,
+        8130,
+        8131,
+        8132,
+        8133,
+        8134,
+        8135,
+        8136,
+        8137,
+        8138,
+        8139,
+        8140,
+        8141,
+        8142,
+        8143
+      ],
+      "change": "Corrected concave arm boundary exposes the source blue opening. A dark filled connector, one-sided native material light, one late rounded gray cap plus the small triangular sliver replace the symmetric luminous tube and two unsupported late caps. No open black under-stroke or endpoint at the old x805 crop edge remains.",
+      "observed_transitions": "Ridge flattening at8131\u201332; folded transition8133\u201334; separate upper edge leaving crop8135\u201338; progressively revealed lower form and left lobe8137\u201343. These are projected visible boundaries, not tracked hidden anatomical anchors.",
+      "source_extension_check": "Full right-region source was inspected through x960. At8143 the warm field continues pastx820,y76 and weakens aroundx835,y68; its black crease continues farther right. Native arm occlusion currently leaves the ridge center visible throughx831,y74, with the field fringe beyond. Actual render must verify this meeting edge."
+    },
+    {
+      "item": "Small visible details within the same correction",
+      "change": "Observed heavy inner arm edge is added with its actual projection; late gray caps flatten/disappear instead of persisting. Thin L marks are separate from the warm material edge, including the distinct final mark atx660 and absence of the early left mark on8120\u201321."
+    }
+  ],
+  "material_method_decision": {
+    "failed_candidate_check": "The first strip-based R06 proposal still generated locally reversed triangles on several real turns; it was not rendered or integrated.",
+    "replacement": "A scalar closest-distance field is carried by subdivided triangles of the authored filled surface. There are no offset strip rows, raster inputs, image textures, AI images, or custom renderer. The existing soft-ribbon helper is AST-identical to R05. Its unaffected floor, contact, first-arm and late-knuckle uses remain unchanged.",
+    "max_triangle_edge_design_px": 3.5,
+    "geometry_check": "qa/reproposals/closeup_r06_geometry.json",
+    "prior_failure_evidence": "qa/reproposals/closeup_r06_geometry_pre_field.json"
+  },
+  "preserved_components": [
+    "All feet, trouser, basin, floor, pressure lip and foreground-contact functions",
+    "All chalk-circle data, staggered flips and impact-ring timing",
+    "Near-arm/hand shapes, first-frame planes and established x-deformation",
+    "Shared head, room, native canvas, drivers and renderer; active R05 module"
+  ],
+  "verification": {
+    "source_inspection": "All26 source right-region frames and all7 post-flip distal contacts; detailed exact1920 wrist/arm/termination crops.",
+    "all26_geometry": "Closed arm, reveal and wrist field boundaries have zero self-crossings. Distal circle radial errors range-0.23 to1.47 design pixels, within combined chalk stroke widths; visual contact remains to be rendered.",
+    "field_mesh_real_states": [
+      8118,
+      8130,
+      8133,
+      8137,
+      8139,
+      8143
+    ],
+    "field_mesh_results": "No reversed/folded triangles. Native curve flattening and independent area-preserving simple-polygon triangulation were evaluated in memory.",
+    "not_verified": [
+      "Actual Blender tessellation/shader compilation and material appearance",
+      "Native-scale R06 outlines, gray-plane colors, light falloff and exact source occlusion",
+      "Continuous26-frame video and playback at normal speed"
+    ],
+    "pass_claim": "No G1, G2, scene-final or motion PASS"
+  },
+  "private_evidence_directory": "private_reference/qa/insert_motion/r06_source_contours/",
+  "private_evidence_files": [
+    "LEFT_DISTAL_JUNCTION_MEASURED.png",
+    "LEFT_DISTAL_JUNCTION_MEASUREMENTS.json",
+    "WRIST_REFLECTION_SOURCE_8118_8132.png",
+    "WRIST_HIGHLIGHT_COMPONENTS.json",
+    "FOREARM_REFLECTION_SCALAR_SAMPLES.json",
+    "RIGHT_FULL_SOURCE_R05_F008118.png",
+    "RIGHT_FULL_SOURCE_R05_F008130.png",
+    "RIGHT_FULL_SOURCE_R05_F008133.png",
+    "RIGHT_FULL_SOURCE_R05_F008137.png",
+    "RIGHT_FULL_SOURCE_R05_F008139.png",
+    "RIGHT_FULL_SOURCE_R05_F008143.png",
+    "RIGHT_SURFACE_SOURCE_8118_8125.png",
+    "RIGHT_SURFACE_SOURCE_8126_8133.png",
+    "RIGHT_SURFACE_SOURCE_8134_8143.png",
+    "RIGHT_REFLECTION_TERMINATION_SAMPLES.json"
+  ],
+  "remaining_uncertainty": [
+    "Intermediate visible contour keys are approximations at about2\u20134 design pixels, and hidden anatomy is not asserted.",
+    "Source arm gray-plane shading and source worn-floor detail remain outside this bounded correction.",
+    "The right filled surface/light meeting edge is a high-priority actual8133/8139/8143 review point.",
+    "No normal-speed motion result exists for R06; source-event encoding alone does not establish G2."
+  ],
+  "required_next_action": "Root integrates only this candidate, snapshots all dependencies, renders actual8118 first, then same-source8130/8133/8137/8139/8143 risk keys if the first state has no critical regression. No26-frame batch before structural review."
+}

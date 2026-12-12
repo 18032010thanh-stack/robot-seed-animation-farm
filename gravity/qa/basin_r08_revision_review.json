@@ -1,0 +1,90 @@
+{
+  "status": "ACTUAL_E_SHADOW_IMPROVED_RIM_NOT_FINAL_UNADOPTED",
+  "source_frame": 8098,
+  "baseline_source_commit": "124f8e7695c1ac6ac150c638c4a362cceab59d01",
+  "prior_foreground_only_failure": "qa/contact_r08b_review.json",
+  "source_measurements": "qa/basin_source_measurements.json",
+  "D": {
+    "room_proposal": "qa/reproposals/room_r08d.py",
+    "room_sha256": "1390a2b29e2a8e26e5b839c66dd5ab82c246e7bde9aafbe8a13694d8fb549948",
+    "contact_proposal": "qa/reproposals/contact_r08c.py",
+    "contact_sha256": "9deacd007bf6286be8f6aec4f6442520ee6c3139d73bada945302fd88997b5d5",
+    "source_sha256": "77aafeb00ff3648987d0a75cf9bb8b1e402023a433ae473352de8d6df50486e5",
+    "actual_receipt": {
+      "objects": 1272,
+      "triangles": 94837,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1272,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 2.025700682999741,
+      "source_sha256": "77aafeb00ff3648987d0a75cf9bb8b1e402023a433ae473352de8d6df50486e5",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 24.067058559001453,
+      "png_sha256": "0a207215a21d25930a4bcb80d0faa01b95f0a08458cb23ae0293a5537d9b397a",
+      "bytes": 2489173
+    },
+    "observed": [
+      "Broad local front shadow removes the false uniformly bright floor under the contact, with major center-front RGB improvement.",
+      "Continuous bank field removes detached scalloped sidecrest geometry, but rim remains too regular and pink.",
+      "Large transparent shadow field introduces conspicuous per-pixel noise at16samples; not adopted."
+    ],
+    "root_cause_method_review": "Broad shadow should act on existing opaque native floor pigment, without a stochastic alpha-over fog layer. Preserve authored geometry and shade only floor materials."
+  },
+  "E": {
+    "room_proposal": "qa/reproposals/room_r08e.py",
+    "room_sha256": "df01d7da3a49cf7007262335c34e0f03dbfe5eaeca98d5f60ada98d20f0fb655",
+    "state": "ACTUAL_F8098_REVIEWED",
+    "method": "Clone only floor materials and multiply native emission color by a world-authored ellipse falloff. Alpha untouched; no new shadow geometry; independent of original image data. Same continuous rim/front mask.",
+    "source_sha256": "abb9ca92f8009617a3d7988605bf9fdadf43fdff1e08c88e53419892b85f25f5",
+    "actual_receipt": {
+      "objects": 1271,
+      "triangles": 94787,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1271,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 2.068145654997352,
+      "source_sha256": "abb9ca92f8009617a3d7988605bf9fdadf43fdff1e08c88e53419892b85f25f5",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 24.29816541100081,
+      "png_sha256": "9fad0c1392c029e1061cb3713299c5c528e2a6c055b72c6ccb8ed028cc827003",
+      "bytes": 2479269
+    },
+    "observed": [
+      "The broad shadow is smooth at unchanged16samples; D alpha grain removed by color multiplication on floor materials.",
+      "Measured center-front color values are substantially closer tosource; e.gsource75/72/82 vsnative75/74/84 at450,352 and source51/54/71 vsnative51/54/69 at450,364.",
+      "The rim remains a visibly too regular/pink/partly stippled ellipse, with insufficient connected earth form; not a basin or scene PASS.",
+      "Near/far-foot clipping shapes remain unchanged. Endpoints not yet rendered."
+    ]
+  },
+  "active_source_unchanged": true,
+  "limits": [
+    "Canonical direct renders only; camera endpoints and new native-cache producer not approved.",
+    "No extra samples or quality reduction introduced. Native images remain render-only0fileimageinputs."
+  ],
+  "comparison_library_file_id": "libfile_20fe205aa7bc81918dc1a2b6bacb7c4d",
+  "next": "Preserve E illumination gain; correct rim geometry/material before adopting background producer or baking cache."
+}

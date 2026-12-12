@@ -35,7 +35,7 @@ The current R08 room contains 1,133 native background meshes. Cycles renders the
 
 The current room uses 36 low-order illumination coefficients fitted to QA measurements, with an authored coordinate field that follows the room through camera movement. These are native shader parameters, not source-image textures. Local cache identity and canonical direct/cached comparison are recorded in `qa/cache_room_c_r08.json`: layout was verified; edge filtering differences remain recorded. The earlier contact-only cache transition was pixel-identical, but that finding does **not** apply to the subsequent room revision.
 
-R07's complete 60-frame GitHub clip remains a documented visual FAIL in `qa/github_motion_r07.json`. R08's new 60-frame motion run is tracked separately in `qa/github_motion_r08.json`; it uses frozen commit `02051e808a63094492298965686afcac018d6f44`. Later hand edits require their own actual validation and are not covered by that run. See `qa/cloth_r08_gate.json`, `qa/insert_r05_gate.json` and the current `CHECKPOINT.json` for remaining defects.
+R07's complete 60-frame GitHub clip remains a documented visual FAIL in `qa/github_motion_r07.json`. R08's complete 60-frame motion run is preserved in `qa/github_motion_r08.json` at frozen commit `02051e808a63094492298965686afcac018d6f44`. All 60 frame pairs have now been reviewed (`qa/rise_r08_motion_actual_review.json`): coupled impacts/contact continuity improve; particles, chalk joins, pressure, character shading and environment still fail the visual gate. Current hand, FX and closeup repairs have separate source identities and bounded actual checks. They are not covered by the R08 cloud run. See `CHECKPOINT.json` for current work and `qa/basin_r08_revision_review.json` for isolated, unadopted floor experiments.
 
 ## Retrieving native checkpoints
 
@@ -45,3 +45,6 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 - `qa/native_outputs_checkpoint_r08.json`: earlier R08 body/FX/contact and insert R01–R04 evidence.
 - `qa/native_outputs_checkpoint_r08_foot_room.json`: six far-foot and direct room A/B/C frames.
 - `qa/native_outputs_checkpoint_r08_cloth_r05.json`: five cached cloth frames, seven insert R05 frames, six saved scenes and the current room cache.
+
+- `qa/native_outputs_checkpoint_r08_hand.json`: five hand48d actual frames and editable scenes; cache dependency recorded.
+- `qa/github_motion_r08.json`: all60 cloud R08 PNGs/receipts, native scene/cache, MP4 and synchronized full-interval comparison.

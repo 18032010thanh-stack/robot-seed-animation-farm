@@ -1,0 +1,300 @@
+{
+  "schema": "gravity-motion-review/2",
+  "status": "ACTUAL_R08_ALL60_REVIEWED_MOTION_IMPROVED_FX_AND_GRAPHIC_FAIL",
+  "run_id": 49018062680,
+  "source_commit": "02051e808a63094492298965686afcac018d6f44",
+  "native_source_sha256": "2406e83cdfe2d88ddd82bab2a3c636cb61947cb365e1cee9ac2d293363a8198b",
+  "source_file_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_frames_inspected": [
+    8058,
+    8059,
+    8060,
+    8061,
+    8062,
+    8063,
+    8064,
+    8065,
+    8066,
+    8067,
+    8068,
+    8069,
+    8070,
+    8071,
+    8072,
+    8073,
+    8074,
+    8075,
+    8076,
+    8077,
+    8078,
+    8079,
+    8080,
+    8081,
+    8082,
+    8083,
+    8084,
+    8085,
+    8086,
+    8087,
+    8088,
+    8089,
+    8090,
+    8091,
+    8092,
+    8093,
+    8094,
+    8095,
+    8096,
+    8097,
+    8098,
+    8099,
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117
+  ],
+  "source_frame_interval_inclusive": [
+    8058,
+    8117
+  ],
+  "fps": 30,
+  "clip_frames": 60,
+  "clip_seconds": 2,
+  "temporal_shift_frames": 0,
+  "native_png_directory": "outputs/github-r08/frames",
+  "source_png_directory": "private_reference/qa/r08_motion",
+  "technical_verification": {
+    "path": "outputs/github-r08/TECHNICAL_VERIFICATION.json",
+    "sha256": "06fbf44d07fb179879148c7dd6b5bd6715e02912f7c328aaf1943fceae71d397",
+    "independent_receipt_crosscheck": "All60 reviewed native PNG SHA256 values match the actual cloud receipts, source commit and native source hash."
+  },
+  "previous_reviews": [
+    "qa/github_motion_r07.json",
+    "qa/rise_r07_motion_review.json",
+    "qa/rise_r08_risk_review.json"
+  ],
+  "inspection_method": "All60 exact-source/native full-frame pairs were viewed chronologically at0.25 scale. All60 body/head/contact regions were additionally viewed as identical[740,205,1225,750]native-pixel crops without spatial or temporal registration. Critical circle closure uses original PNG crops[860,555,930,635] at4x nearest-neighbor, frames8087–8093. No render or production edit was made.",
+  "evidence_manifest": {
+    "path": "private_reference/qa/r08_motion_independent/manifest.json",
+    "sha256": "00a901d3ebf49d807942d9f91b52205cf4213b15f79053ed25973b1211564d36",
+    "contents": "All60 source/native input PNG hashes and reproducible contact-sheet layout; private reference evidence only."
+  },
+  "overview_evidence": [
+    "private_reference/qa/r08_motion_independent/FULL_008058_008067.jpg",
+    "private_reference/qa/r08_motion_independent/FULL_008068_008077.jpg",
+    "private_reference/qa/r08_motion_independent/FULL_008078_008087.jpg",
+    "private_reference/qa/r08_motion_independent/FULL_008088_008097.jpg",
+    "private_reference/qa/r08_motion_independent/FULL_008098_008107.jpg",
+    "private_reference/qa/r08_motion_independent/FULL_008108_008117.jpg"
+  ],
+  "native_scale_body_evidence": [
+    "private_reference/qa/r08_motion_independent/BODY_008058_008063.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008064_008069.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008070_008075.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008076_008081.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008082_008087.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008088_008093.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008094_008099.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008100_008105.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008106_008111.jpg",
+    "private_reference/qa/r08_motion_independent/BODY_008112_008117.jpg"
+  ],
+  "critical_evidence": [
+    "private_reference/qa/r08_motion_independent/CIRCLE_CLOSURE_008087_008093.png"
+  ],
+  "findings": [
+    {
+      "id": "COUPLED_IMPACTS_R08",
+      "status": "CONFIRMED_IMPROVEMENT_EVENT_TIMING",
+      "frames": [
+        8098,
+        8099,
+        8100,
+        8101,
+        8102,
+        8107,
+        8108,
+        8109,
+        8110
+      ],
+      "observed": "Both source compression beats are now present at the corresponding frames. Head, shoulder region and central hem descend together at8099 and8108 rather than only moving the head; the near fist responds separately. The surrounding settle/rebound sequence remains connected and the planted contacts do not follow a rigid whole-body translation.",
+      "scope_limit": "This confirms the missing R07 events and their coupling in the actual R08 sequence. It is not a numerical joint solve or approval of every silhouette/shading detail.",
+      "action": "Retain the body-impact controls and planted-contact timing while repairing the independent FX residuals."
+    },
+    {
+      "id": "BODY_CONTACT_CONTINUITY_R08",
+      "status": "NO_NEW_CRITICAL_TEMPORAL_DEFECT_OBSERVED",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "All60 body/contact crops retain the front/far-arm connection, bent near arm and U-shaped garment fold. No newly detached region, background slit through the body, black spur, extra limb or foot lift was seen. The feet remain at the basin while the upper body deforms.",
+      "scope_limit": "Source contact shape is still different. The native lower ankle/toe and polygonal foreground bank are more exposed/sharp in places; temporal planting alone does not approve their appearance."
+    },
+    {
+      "id": "PARTICLE_FIELD_R08",
+      "status": "FAIL_REMAINING_DENSITY_DISTRIBUTION",
+      "severity": "visible",
+      "frames_inclusive": [
+        8071,
+        8088
+      ],
+      "critical_frames": [
+        8074,
+        8076,
+        8077,
+        8080,
+        8082,
+        8084,
+        8085
+      ],
+      "observed": "The first light particles start at8071 on both sides and R08 now has adequate visible activity. However, from about8074 onward the native field becomes much denser and more evenly sprinkled across the torso/neck. At8076–8085 it contains many small similarly bright dots where the source has larger irregular clusters and wider gaps. By8080–8083 the native already has a conspicuous tall spray beside the left face/over the shoulder; the source is concentrated lower with relatively few elevated marks.",
+      "action": "Keep onset8071. Reduce and spatially redistribute the middle-stage field, with irregular cluster size/opacity and later migration into the label/arrow columns. Do not shift the complete FX sequence in time."
+    },
+    {
+      "id": "CHALK_FRAGMENT_FORMATION_R08",
+      "status": "FAIL_REMAINING_LOCAL_REVEAL_PHASE",
+      "severity": "visible",
+      "frames_inclusive": [
+        8084,
+        8095
+      ],
+      "critical_frames": [
+        8087,
+        8088,
+        8089,
+        8090,
+        8091,
+        8092,
+        8093,
+        8094,
+        8095
+      ],
+      "observed": "R08 does form several parts of the bones simultaneously, fixing the old single-prefix behavior. Local fragments nevertheless join too uniformly/early. The 4x nearest circle crop shows a small native gap still present at8089, native closure at8090, and a source gap persisting8090–8091 before closure at8092. The native long-bone connection is also substantially complete around8090–8091 while the source keeps separate gaps/fragments longer. Native arrow shafts grow into continuous lines more quickly during8091–8094; the source still contains dotted breaks.",
+      "correction_to_overview": "The initial overview description 'closed at8089' was too strong. Original PNG crops show the last small gap at8089; the supported closure mismatch is approximately2 frames.",
+      "action": "Adjust fragment-specific reveal/closure within8088–8094, preserving mature anchors and established onset. Keep the circle, bone ends/shaft and arrow shaft/head as separate reveal schedules."
+    },
+    {
+      "id": "PRESSURE_STREAKS_R08",
+      "status": "IMPROVED_BUT_FAIL_TRAJECTORY_APPEARANCE",
+      "severity": "visible",
+      "frames_inclusive": [
+        8100,
+        8114
+      ],
+      "critical_frames": [
+        8101,
+        8102,
+        8103,
+        8105,
+        8107,
+        8108,
+        8110,
+        8112,
+        8114
+      ],
+      "observed": "Actual R08 strokes now descend and collect near the feet, so the R07 four-static-tick failure is repaired. Their distribution still differs: native strokes tend to be short, similarly spaced and pale warm-colored, forming two regular ground bands. The source uses brighter white strokes with more unequal lengths, positions and spacing. In early frames8101–8103 some source streaks remain high beside the shoulder/neck while the native marks are already concentrated lower on the body; later source foot clusters do not coincide with the native regular bands.",
+      "action": "Match source-indexed stroke trajectories and staggered lengths/opacity; use white rather than the current warm tint. Preserve the observed8100–8114 envelope and the body-impact timing."
+    },
+    {
+      "id": "FACE_EVENT_TIMING_R08",
+      "status": "TIMING_CONSISTENT_AT_ALL_REVIEWED_FRAMES",
+      "frames": [
+        8068,
+        8069,
+        8070,
+        8071,
+        8072,
+        8112,
+        8113,
+        8114,
+        8115,
+        8116,
+        8117
+      ],
+      "observed": "The eye change precedes the first grit mouth at8070. The early dot/vein and disappearing sweat transition to the developed effort mark by8072. Late lid relaxation occurs while the mouth remains grit through8115; pant starts8116, with the effort mark still present.",
+      "scope_limit": "Native eye/mouth contours, early sweat size/color and head shading remain visibly different. No timing correction is justified solely by those shape differences.",
+      "action": "Do not retime the established face events as part of the FX repair."
+    },
+    {
+      "id": "CAMERA_AND_ROOM_TEMPORAL_REVIEW_R08",
+      "status": "NO_FRAME_HITCH_OBSERVED_STATIC_DIFFERENCES_OPEN",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "All60 full-frame pairs show a continuous native camera/background sequence without a one-frame cache pop or temporal jump. The broad character scale/position progression follows the same short shot. The native door/window perspective, wall wear, floor light pool and basin relief still differ from the source throughout.",
+      "scope_limit": "This is visual continuity at480x270 overview plus body crops, not a camera solve or room-similarity PASS. Do not attribute static authored-room differences to a newly proven cache bug."
+    },
+    {
+      "id": "FROZEN_CHARACTER_AND_MATURE_GRAPHICS_R08",
+      "status": "FAIL_REMAINING_APPEARANCE",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "The frozen cloud near hand reads flatter and more open/elongated than the reference fist; arm/sleeve volume and cloth shading/fold detail remain simplified. The mature chalk and label have a more even grain and generally thinner/cleaner white core than source. These are present even when event timing matches.",
+      "scope_limit": "This review covers only the cloud source commit02051e8/native source2406e83c. Current working-tree hand/cloth revisions were not substituted into the comparison and are not approved by this review.",
+      "action": "Root's isolated hand/insert work remains separate. The FX proposal should preserve the verified body impacts and mature bone anchors."
+    }
+  ],
+  "gate_summary": {
+    "technical": "PASS inherited from verified actual cloud receipts/decode and independently matched PNG hashes.",
+    "coupled_impact_events": "MISSING_EVENTS_REPAIRED_AT8099_AND8108; preserve these controls.",
+    "body_contact_temporal_continuity": "NO_NEW_CRITICAL_DEFECT_SEEN_IN_ALL60; source shape differences remain.",
+    "chalk_formation_and_particles": "FAIL visible density/distribution and local closure/reveal mismatches.",
+    "pressure_effect": "FAIL remaining trajectory/spacing/length/color differences despite real descending motion.",
+    "scene_graphics": "FAIL remaining authored shape/material/environment differences.",
+    "normal_speed_perceptual_playback": "NOT_ESTABLISHED; chronological image inspection is not real-time playback.",
+    "audio": "NOT_ANALYZED; QA clip has no audio.",
+    "final_scene": "NOT_APPROVED"
+  },
+  "next_actual_gate": {
+    "scope": "Isolated FX proposal based on the frozen active rise_fx.py; root integrates and renders real source-indexed risk frames.",
+    "suggested_frames": [
+      8076,
+      8080,
+      8085,
+      8089,
+      8090,
+      8091,
+      8092,
+      8094,
+      8102,
+      8107,
+      8110
+    ],
+    "retain_controls": [
+      "dust onset8071",
+      "body-impact beats8099/8108",
+      "camera",
+      "mature bone anchors",
+      "face event schedule"
+    ],
+    "before_full_range": "Use genuine render comparisons to reject regressions in the densest dust stage, joint closure, interrupted arrows and pressure position. Numeric/control inspection alone is not a visual PASS."
+  },
+  "limits": [
+    "All60 source and all60 native images were inspected; full-frame overview is reduced to480x270 per side, while the specified body region is native pixel scale. This is not exhaustive original-resolution inspection of every room pixel.",
+    "No normal-speed perceptual playback or audio QA is certified. Root's separate video-tool samples are not counted as this independent all-frame inspection.",
+    "No exact 3D/anatomical joint reconstruction, physical pressure magnitude or original-production method is inferred.",
+    "The evaluation applies only to the frozen R08 GitHub artifact, not newer local hand/cloth proposals.",
+    "This2-second shot is only part of the full reference and cannot approve the entire production."
+  ],
+  "production_source_modified": false,
+  "render_performed": false
+}
+

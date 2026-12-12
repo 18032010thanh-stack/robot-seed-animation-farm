@@ -403,23 +403,57 @@ def draw_character(p,frame,controls):
 
     # Loaded near hand / forearm, with explicit knuckle and finger lines.
     warp_group='left'
-    # Source-specific hand cap and angular lower block. Forearm cubics and
-    # both wrist attachments are retained; no hand-control motion is changed.
-    path([388.2,262.9,(389.8,260.8,391.8,259.3,394.0,259.5),
+    # Source-specific hand cap and angular lower block. The upper forearm
+    # and motion controls stay fixed. The observed lower return below is
+    # authored at intermediate poses so the wrist band meets its surface.
+    hand_outline=[388.2,262.9,(389.8,260.8,391.8,259.3,394.0,259.5),
           (395.5,257.9),(398.0,258.0,401.0,262.0,404,267),
           (412,270,425,262,436,259),(441,257,446,257,449,260),
           (454,266,454,274,450,278),(439,282,425,286,411,288),
           (404,290,400,286,399,283),(393.0,284.7),
           (390.5,281.6,387.6,276.6,386.4,272.2),
-          (385.9,268.4,386.9,265.4,388.2,262.9),'Z'],
-         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f'],early=(423,242,413,276)),INK,2.3,True,
-         early=[386.25,269.75,(387.7,267.7,389.0,266.1,389.9,265.8),
+          (385.9,268.4,386.9,265.4,388.2,262.9),'Z']
+    hand_early=[386.25,269.75,(387.7,267.7,389.0,266.1,389.9,265.8),
           (396.6,265.7),(398.2,266.2,399.0,270.8,402.25,274.75),
           (399,268,399.5,252,407,247),(418,242,432,236,443,234.5),
           (448,238,451,248,447,254),(437,256,427,257,420,260),
           (416,268,408,286,397.25,290.75),(390.3,287.6),
           (386.6,284.5,384.5,279.4,384.0,275.7),
-          (384.1,273.7,385.2,271.5,386.25,269.75),'Z'])
+          (384.1,273.7,385.2,271.5,386.25,269.75),'Z']
+    hand_current=_deform(hand_outline,upper)
+    if early_weight>0:
+        hand_current=_keyshape_delta(hand_current,
+            _deform(hand_outline,initial_upper),
+            _deform(hand_early,lambda x,y:_world(8058,x,y)),early_weight)
+    if frame<8098:
+        # Source-visible lower-edge landmarks constrain these fitted cubics.
+        # Rows: lower elbow return under the cuff, first lower cubic, second
+        # lower cubic. This is a projected contour, not an anatomical joint.
+        # The two controls before the cuff endpoint remain exactly as before.
+        # At8087 chalk hides part of the lower hand; retain its old controls.
+        lower=at(frame,
+            (8058,447,254,437,256,427,257,420,260,
+                  416,270,408,288,397.25,290.75),
+            (8070,446.772,264.6,436.544,267.1236,425.334,265.3504,
+                  422.3,267.6,418.7,275.022,407.8,288.0255,397.039,287.6),
+            (8074,446.73,267.6,436.46,270.3047,425.025,269.4691,
+                  423.2,270.4,419.5,280.4653,407,281.1858,397,286.4),
+            (8077,446.935,270.5,436.6,271.8088,424.928,274.5629,
+                  423,273.3,419.7,285.5582,407,278.5501,397.101,286.6),
+            (8080,447.402,273,436.919,275.3008,424.707,275.3833,
+                  423,277.8,419.7,285.5782,407.5,280.9712,397.332,284.808),
+            (8087,448.249,280.7,437.498,283.5201,424.306,281.7796,
+                  417,287.8,405.225,285.895,400.505,285.855,397.75,284.25),
+            (8098,450,278,439,282,425,286,411,288,
+                  404,290,400,286,399,283))
+        lower_world=[]
+        for i in range(0,len(lower),2):
+            lower_world.extend(_world(frame,lower[i],lower[i+1]))
+        hand_current[7]=(*hand_current[7][:4],*lower_world[:2])
+        hand_current[8]=tuple(lower_world[2:8])
+        hand_current[9]=tuple(lower_world[8:14])
+    p.path(hand_current,
+         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f'],early=(423,242,413,276)),INK,2.3)
     path([399,276,(411,282,427,276,445,273),(449,271,452,270,452,270),
           (452,279,429,284,411,288),(404,289,401,284,399,281)],'9d94a6',None,warp=True,
          early=[397.25,283.75,(410,276,410,264,421,260),(433,255,445,253,447,253),
@@ -442,22 +476,59 @@ def draw_character(p,frame,controls):
     line([391.3,263.8,(392.6,264.8,394.0,268.5,396.2,270.7),
           (398.6,272.4),(397.3,275.0),
           (394.1,273.2,391.9,269.4,390.3,266.1)],'292638',1.35,True,
-         early=[387.8,274.3,(389.4,275.2,390.9,277.7,392.7,279.0),
-          (395.0,279.8),(394.0,282.0),
-          (391.2,281.3,388.7,278.9,387.0,276.4)])
+         early=[388.8,275.5,(389.8,276.8,391.2,279.0,392.6,280.1),
+          (394.1,281.1),(393.0,282.7),
+          (390.7,281.8,388.8,279.7,387.4,277.1)])
     line([396.1,262.8,(398.0,264.0,400.0,267.3,401.5,270.0),
           (400.4,272.2)],'292638',1.3,True,
-         early=[392.6,271.4,(394.1,272.8,395.6,275.2,396.5,277.4),
-          (395.0,279.5)])
+         early=[391.6,271.6,(393.1,272.9,396.0,275.1,397.0,276.7),
+          (395.7,279.2)])
     line([387.8,267.5,(389.0,271.3,390.9,275.6,393.9,277.2),
           (395.8,276.4)],'292638',1.4,True,
-         early=[384.9,276.6,(386.7,280.0,388.7,282.6,391.1,283.8),
-          (393.0,283.0)])
+         early=[386.3,277.4,(387.8,280.5,390.0,283.2,392.6,284.6),
+          (393.6,282.8)])
     # The source shows a short folded return, not the former large oval.
     # Its obscured late portion is not assigned hidden anatomical detail.
     line([397.5,275.0,(400.0,274.6),(401.5,271.5),(403.0,270.2)],
          '302a3d',1.25,True,
-         early=[392.8,280.8,(395.2,279.5),(395.4,276.5),(397.0,274.8)])
+         early=[393.0,281.7,(395.0,279.9),(396.0,277.7),(397.2,275.8)])
+
+    # Visible hand/forearm surface boundary, measured in the source screen.
+    # Its oblique8058/8077 band rotates nearly vertical at8082; explicit
+    # source8078..8086 keys retain that turn rather than a visibility switch.
+    # The lower late endpoint is where chalk occludes it, not hidden anatomy.
+    sx,sy,txw,tyw,ex,ey=at(frame,
+        (8058,400.5,269.0,398.8,273.7,410.0,280.0),
+        (8070,403.0,267.0,400.5,273.0,410.4,280.6),
+        (8074,403.7,266.4,400.7,271.6,409.2,280.7),
+        (8077,404.0,266.7,401.0,271.4,408.5,281.5),
+        (8078,404.0,266.7,401.0,271.5,407.8,281.3),
+        (8079,404.2,266.8,401.2,271.5,407.4,281.3),
+        (8080,404.4,267.0,401.5,271.6,406.8,281.0),
+        (8081,404.7,267.6,401.7,271.6,406.5,280.6),
+        (8082,405.3,268.5,402.9,272.0,404.8,279.8),
+        (8083,405.7,269.1,403.2,271.8,404.4,279.3),
+        (8084,407.0,269.7,405.1,272.4,406.7,280.8),
+        (8085,407.5,270.0,405.3,272.5,406.5,280.3),
+        (8086,407.0,269.9,405.1,272.5,406.0,279.0),
+        (8087,407.2,270.0,405.1,272.2,405.8,279.5),
+        (8098,409.5,271.4,406.4,273.3,405.8,279.5),
+        (8117,408.5,276.3,405.6,278.6,404.8,285.7))
+    wrist_band=[sx,sy,(sx-.35,sy+.75,txw-.25,tyw-1.3,txw,tyw),
+        (txw+(ex-txw)*.2,tyw+(ey-tyw)*.25,
+         txw+(ex-txw)*.75,tyw+(ey-tyw)*.85,ex,ey)]
+    def wrist_world(x,y):
+        # Use the existing independently responding fist/forearm load,
+        # without altering either joint trajectory or the planted contacts.
+        bend=max(0,min(1,(x-406)/55))
+        return _world(frame,x,y+load['near_fist_y']*(1-bend)
+                      +load['near_shoulder_y']*bend)
+    wrist_band=_deform(wrist_band,wrist_world)
+    wrist_scale=wide_camera(frame)[2]/960
+    wrist_width=at(frame,(8058,2.7),(8077,2.6),(8083,2.4),
+                   (8098,2.9),(8117,2.8))[0]*wrist_scale
+    line(wrist_band,'18132270',wrist_width+.75*wrist_scale)
+    line(wrist_band,INK,wrist_width)
 
     # Near short sleeve, deliberately layered over the arm at its correct seam.
     path([440,257,(448,258,450,254,457,255),(463,256,469,255,475,261),

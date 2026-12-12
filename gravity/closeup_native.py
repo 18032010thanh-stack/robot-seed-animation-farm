@@ -199,6 +199,98 @@ def _soft_ribbon(p, q, radius, color, strength=1., taper=True,gain_stops=None):
         obj['source']='authored_native_contour_with_analytic_alpha'
 
 
+
+def _surface_reflection(p,base,q,width,color,strength=1.,surface_profile=True,
+                        start_gain=True):
+    """An authored distance field on one filled native mesh, never a strip.
+
+    The surface is triangulated once and subdivided for a scalar UV field.
+    Closest distance to the observed contour is evaluated at native vertices;
+    Blender interpolates it through one material. No offset rows can fold or
+    stack alpha over the same part of a surface. There is no image or texture.
+    """
+    if p.c.clips:raise ValueError('Surface field expects its explicit closed boundary')
+    c=p.c
+    def points(path):
+        c.new_path();c.move_to(*path[:2])
+        for item in path[2:]:
+            if item=='Z':c.close_path()
+            elif len(item)==6:c.curve_to(*item)
+            else:c.line_to(*item)
+        result=c._paths[0]['points'][:];c.new_path();return result
+    boundary=points(base);ridge=points(q)
+    pending=list(_triangles(boundary));triangles=[]
+    while pending:
+        a,b,d=pending.pop()
+        lengths=((a[0]-b[0])**2+(a[1]-b[1])**2,
+                 (b[0]-d[0])**2+(b[1]-d[1])**2,
+                 (d[0]-a[0])**2+(d[1]-a[1])**2)
+        k=max(range(3),key=lengths.__getitem__)
+        if lengths[k]<=3.5**2:triangles.append((a,b,d));continue
+        u,v,w=((a,b,d),(b,d,a),(d,a,b))[k]
+        mid=((u[0]+v[0])*.5,(u[1]+v[1])*.5)
+        pending.extend([(u,mid,w),(mid,v,w)])
+    segments=[];distance=0.
+    for a,b in zip(ridge,ridge[1:]):
+        dx,dy=b[0]-a[0],b[1]-a[1];length=hypot(dx,dy)
+        if length<1.e-8:continue
+        segments.append((a,dx,dy,length,length*length,distance));distance+=length
+    cache={}
+    def uv(point):
+        key=(round(point[0],8),round(point[1],8))
+        if key in cache:return cache[key]
+        best=float('inf');signed=0.;along=0.
+        for a,dx,dy,length,square,start in segments:
+            t=max(0.,min(1.,((point[0]-a[0])*dx+(point[1]-a[1])*dy)/square))
+            vx,vy=point[0]-a[0]-t*dx,point[1]-a[1]-t*dy
+            d2=vx*vx+vy*vy
+            if d2<best:
+                best=d2;sign=1. if vx*dy-vy*dx>=0 else -1.
+                signed=sign*d2**.5;along=(start+t*length)/max(distance,1.)
+        across=(signed/width+.35)/1.35 if surface_profile else (signed/width+1.)*.5
+        cache[key]=(along,across);return cache[key]
+    stops=([(0,0),(.08,80),(.25926,242),(.40,190),(.55,95),
+            (.72,25),(.88,3),(1,0)] if surface_profile else
+           [(0,0),(.12,8),(.24,40),(.36,125),(.5,242),
+            (.64,125),(.76,40),(.88,8),(1,0)])
+    fill=p.grad((0,0,0,1),[(x,color+f'{round(a*strength):02x}') for x,a in stops])
+    # Retain only triangles that can intersect the nonzero field. The extra
+    # one-edge margin is conservative for the Lipschitz distance function.
+    margin=3.5/(width*(1.35 if surface_profile else 2.))
+    visible=[]
+    for tri in triangles:
+        values=[uv(v)[1] for v in tri]
+        if min(values)>1+margin or max(values)<-margin:continue
+        visible.append(tri)
+    triangles=visible
+    uv_order=[]
+    for tri in triangles:
+        if abs(_area(list(tri)))<1.e-8:continue
+        ordered=tuple(reversed(tri)) if _area(list(tri))>0 else tri
+        uv_order.extend(uv(v) for v in ordered)
+    obj=p._emit(triangles,fill,(1,0,0,1,0,0),[],'insert_surface_reflection')
+    if obj:
+        layer=obj.data.uv_layers['CanvasUV']
+        for loop in obj.data.loops:layer.data[loop.index].uv=uv_order[loop.vertex_index]
+        if start_gain:
+            mat=obj.data.materials[0].copy();mat.name+='ObservedRevealStart';obj.data.materials[0]=mat
+            nodes=mat.node_tree.nodes;links=mat.node_tree.links
+            uv_node=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap')
+            separate=nodes.new('ShaderNodeSeparateXYZ');links.new(uv_node.outputs['UV'],separate.inputs[0])
+            ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='LINEAR'
+            for i,(position,gain) in enumerate(((0,0),(.035,.75),(.1,1.),(1,1.))):
+                e=ramp.color_ramp.elements[i] if i<2 else ramp.color_ramp.elements.new(position)
+                e.position=position;e.color=(1,1,1,gain)
+            links.new(separate.outputs['X'],ramp.inputs[0])
+            surface=next(n for n in nodes if n.bl_idname=='ShaderNodeMixShader')
+            previous=surface.inputs[0].links[0].from_socket
+            alpha=_math_node(nodes,links,'MULTIPLY',previous,ramp.outputs['Alpha'])
+            links.new(alpha,surface.inputs[0])
+        obj['source']='authored_surface_scalar_distance_field_no_images'
+        obj['field_vertices']=len(cache)
+
+
+
 def _rim(p, q, width=3.0):
     _soft_ribbon(p,q,width*1.8,'f0cea1')
 
@@ -732,6 +824,89 @@ ARM_R=[
   (844,123,817,117,799,106),(783,68,765,1,747,-40),'Z']]
 
 
+def _frame_path(frame,frames,paths):
+    """Observed projection keys whose timing is independent of the seat."""
+    if frame<=frames[0]:return paths[0]
+    for i in range(len(frames)-1):
+        if frame<=frames[i+1]:
+            return _mix_paths(paths[i],paths[i+1],
+                              (frame-frames[i])/(frames[i+1]-frames[i]))
+    return paths[-1]
+
+
+def _right_arm_path(frame):
+    if frame==8118:return ARM_R[0]
+    # Split the last two first-pose cubics without changing their geometry.
+    # The later keys need a separate concave elbow landmark: the former
+    # straight closing edge incorrectly covered the observed blue opening.
+    first=list(ARM_R[0][:2]);start=tuple(first)
+    for i,part in enumerate(ARM_R[0][2:-1]):
+        a,b,c=tuple(part[:2]),tuple(part[2:4]),tuple(part[4:6])
+        if i>=4:
+            mid=lambda u,v:((u[0]+v[0])/2.,(u[1]+v[1])/2.)
+            ab,bc,cd=mid(start,a),mid(a,b),mid(b,c)
+            abc,bcd=mid(ab,bc),mid(bc,cd);m=mid(abc,bcd)
+            first.extend([(*ab,*abc,*m),(*bcd,*cd,*c)])
+        else:first.append(part)
+        start=c
+    first.append('Z')
+    return _keyed_path(frame,(8118,8130,8133,8137,8139,8143),[
+      first,
+      [773,30,(815,25,851,45,885,65),(920,84,949,106,970,120),
+       (987,142,988,174,968,190),(943,205,907,198,880,191),
+       (849,185,825,182,807,181),(811,155,812,130,798,110),
+       (781,102,764,83,759,66),(755,50,760,35,773,30),'Z'],
+      [776,-6,(817,-13,857,2,892,24),(924,44,950,69,973,85),
+       (991,107,993,142,973,167),(947,184,910,183,880,177),
+       (854,172,831,170,817,167),(820,140,819,117,804,98),
+       (790,90,775,69,768,50),(760,25,764,4,776,-6),'Z'],
+      [765,-28,(817,-40,866,-15,907,10),(937,28,958,45,979,58),
+       (998,81,998,118,978,145),(954,162,916,163,882,159),
+       (866,156,852,156,842,155),(842,131,837,110,824,93),
+       (829,86,836,82,841,80),(811,64,779,35,765,-28),'Z'],
+      [769,-35,(820,-48,870,-24,912,1),(940,19,962,36,981,49),
+       (999,72,1000,109,979,136),(955,152,916,153,882,149),
+       (866,147,853,147,842,146),(842,123,837,104,824,87),
+       (831,78,840,72,847,68),(817,56,786,25,769,-35),'Z'],
+      [775,-49,(823,-61,872,-36,916,-12),(943,5,966,23,983,37),
+       (1001,60,1001,97,981,123),(955,140,916,141,882,137),
+       (867,136,853,136,842,135),(842,113,835,97,824,85),
+       (832,72,842,58,851,49),(820,38,793,13,775,-49),'Z']])
+
+
+def _right_arm_details(p,frame):
+    # The heavy inner edge joins the concave opening and continues into the
+    # right arm. It is visible in the source, not a cap added to the light.
+    frames=(8118,8126,8130,8133,8137,8139,8143)
+    crease=_frame_path(frame,frames,[
+      [786,115,(822,126,852,134,881,144),(890,148,899,153,906,157)],
+      [801,116,(837,124,866,120,890,131),(899,136,906,142,913,148)],
+      [801,109,(846,112,894,101,925,104),(937,104,947,106,953,110)],
+      [814,100,(852,99,889,85,924,82),(935,82,944,84,950,87)],
+      [839,81,(870,71,904,54,930,55),(935,55,940,55,942,55)],
+      [846,68,(878,57,912,44,933,44),(938,44,942,44,944,45)],
+      [849,49,(880,37,913,28,934,29),(938,29,941,29,942,29)]])
+    p.line(crease,INK,10.)
+    upper=_frame_path(frame,(8118,8130,8133,8137,8139,8143),[
+      [755,97,(798,89,825,108,854,124),(904,151,938,170,961,189)],
+      [773,34,(814,28,851,48,885,68),(920,89,948,109,970,123)],
+      [776,-2,(818,-8,857,7,892,28),(925,48,951,72,973,89)],
+      [765,-23,(817,-35,867,-10,908,14),(939,34,959,49,980,62)],
+      [769,-30,(821,-43,870,-19,912,5),(941,23,963,40,982,53)],
+      [775,-44,(824,-56,873,-31,916,-8),(945,10,967,27,984,41)]])
+    _rim(p,upper,4.2)
+    p.line(_frame_path(frame,(8118,8130,8137,8143),[
+      [841,175,(869,198,904,220,939,225)],
+      [869,157,(895,166,923,173,947,168)],
+      [880,124,(907,129,937,126,960,116)],
+      [880,101,(909,103,936,100,960,86)]]),'6f667f',5)
+    p.line(_frame_path(frame,(8118,8130,8137,8143),[
+      [812,130,(837,143,851,140,864,137)],
+      [875,117,(894,134,914,145,932,150)],
+      [889,73,(910,84,928,93,949,99)],
+      [895,39,(916,49,930,59,948,64)]]),'776c83',4)
+
+
 def _align_arm_plane(p,old_a,old_b,new_a,new_b):
     vx,vy=old_b[0]-old_a[0],old_b[1]-old_a[1]
     wx,wy=new_b[0]-new_a[0],new_b[1]-new_a[1]
@@ -960,91 +1135,239 @@ def _chest(p,frame):
             p.line(_chest_path(frame,paths),'30344b',3.0)
 
 
-def _lobe_caps(p,frame):
-    # Small gray tips are directly visible above the warm lobed ridge. The
-    # front/chest is drawn over these, so later left-side exposure is an
-    # occlusion change, not a translation of the whole underlying surface.
-    if frame<8126:return
-    t=max(0.,min(1.,_pose_value(frame,[0.,1.,1.])))
-    dy=(1-t)*49.
-    for q in [
-      [690,60,(695,54,697,50,702,52),(708,54,711,58,713,62),
-       (705,64,698,63,690,60),'Z'],
-      [729,62,(733,54,737,50,743,53),(748,55,752,60,752,64),
-       (744,67,736,66,729,62),'Z']]:
-        dx=0 if frame<=8130 else 3*((293-_track(frame,SEAT_BOTTOM_TRACK))/49.)
-        p.path(_map_path(q,lambda x,y:(x+dx,y+dy)),
-               p.grad((0,50+dy,0,67+dy),['777783','595b6b']),None)
-
-
-def _lobe_visible_path(frame):
-    # These endpoints are the first/last *visible* ridge points. They are not
-    # tracked anatomical anchors. In particular726 at8137 becomes686 at8143
-    # as the front/chest uncovers the left part of the same projected form.
-    frames=(8118,8130,8137,8139,8143)
+def _reveal_lower_path(frame):
+    # Actual visible contour states, not rigid translations of a hidden part.
+    #8131--32 flatten;8133--34 fold down;8135--38 are newly exposed under the
+    # diagonal chest edge; the left lobe is revealed again at8139. The right
+    # end continues into the arm, beyond the old x805 QA crop boundary.
+    frames=(8128,8130,8131,8132,8133,8134,8135,8136,8137,8138,
+            8139,8140,8141,8142,8143)
     paths=[
-      [652,101,(652,110,652,116,664,117),(676,120,685,111,696,108),
-       (708,108,720,117,737,112),(750,108,759,100,762,95),
-       (776,98,790,104,805,103)],
+      [654,52,(652,69,660,76,672,75),(686,74,692,63,699,62),
+       (710,62,718,70,727,68),(744,68,755,60,765,37),
+       (775,29,793,31,813,34)],
       [654,50,(653,62,656,69,669,72),(681,74,688,62,697,61),
        (704,60,712,69,725,70),(741,72,751,65,762,40),
-       (773,30,790,31,805,35)],
+       (774,29,793,31,813,35)],
+      [654,44,(653,58,658,65,672,67),(685,69,693,61,701,62),
+       (714,62,726,66,738,64),(751,64,759,54,767,34),
+       (777,24,794,25,813,29)],
+      [655,32,(654,48,657,56,674,59),(688,61,698,59,707,60),
+       (720,60,731,63,741,63),(753,62,762,55,769,36),
+       (778,17,795,19,813,22)],
+      [657,20,(655,39,662,44,681,45),(699,44,714,44,725,48),
+       (736,50,741,53,744,59),(748,69,750,79,763,86),
+       (777,97,790,98,812,89)],
+      [657,10,(655,27,661,34,679,35),(698,34,718,34,733,39),
+       (741,45,736,65,748,80),(758,94,776,102,793,100),
+       (814,100,832,91,847,83)],
+      [732,62,(731,75,737,84,748,90),(760,99,773,103,789,103),
+       (801,105,811,102,821,97),(831,93,839,88,845,85),
+       (850,82,854,81,859,79)],
+      [733,40,(731,57,735,67,748,75),(758,88,773,98,789,100),
+       (801,103,812,101,822,96),(832,91,839,85,846,81),
+       (850,79,854,77,859,75)],
       [726,50,(726,61,726,68,742,72),(749,76,753,84,757,88),
-       (765,96,771,99,778,99),(787,102,794,100,799,99),
-       (801,99,803,99,805,98)],
+       (765,96,776,100,790,100),(807,101,823,94,838,86),
+       (846,82,852,79,859,76)],
+      [719,47,(718,59,724,69,735,71),(745,77,754,87,770,94),
+       (784,100,797,101,810,97),(823,94,838,87,848,81),
+       (852,79,856,77,860,75)],
       [699,58,(699,70,699,77,711,80),(717,83,724,79,738,64),
-       (744,67,749,75,754,79),(770,90,787,98,799,99),
-       (802,99,804,99,805,99)],
+       (744,67,749,75,761,83),(776,93,792,97,810,92),
+       (830,86,847,76,860,69)],
+      [689,51,(689,65,691,73,703,75),(714,75,720,60,729,58),
+       (740,58,749,73,768,83),(780,89,797,90,814,84),
+       (832,78,847,70,860,64)],
+      [689,46,(688,60,691,69,701,74),(713,76,720,60,730,56),
+       (741,56,750,73,768,82),(781,88,797,89,814,83),
+       (832,77,847,68,860,62)],
+      [687,47,(686,60,688,69,699,74),(710,78,719,61,729,58),
+       (740,57,749,73,768,82),(780,87,797,88,814,82),
+       (831,76,847,67,860,61)],
       [686,47,(685,60,687,69,697,74),(709,79,719,65,728,59),
-       (739,58,747,73,767,82),(778,87,794,88,801,84),
-       (803,83,804,82,805,81)]]
-    for i in range(len(frames)-1):
-        if frame<=frames[i+1]:
-            a=SEAT_BOTTOM_TRACK[frames[i]-8118];b=SEAT_BOTTOM_TRACK[frames[i+1]-8118]
-            t=max(0.,min(1.,(a-_track(frame,SEAT_BOTTOM_TRACK))/(a-b)))
-            return _mix_paths(paths[i],paths[i+1],t)
-    return paths[-1]
+       (739,58,747,73,767,82),(778,87,795,88,812,82),
+       (829,76,846,66,860,59)]]
+    return _frame_path(frame,frames,paths)
 
 
-def _lobed_ridge(p,frame):
-    if frame<=8125:
-        # In the early source the middle is covered; only these two fragments
-        # are visible. No unseen continuous ridge is drawn across the chest.
-        dy=_pose_value(frame,[0.,-44.,-44.])
-        left=[652,101+dy,(652,116+dy),(674,116+dy)]
-        _soft_ribbon(p,left,2.2,'efcea0',.88,False)
-        p.line(left,'e7c797',1.1)
-        q=[762,83+dy,(762,92+dy,762,96+dy,774,98+dy),
-           (785,103+dy,795,104+dy,805,103+dy)]
-        p.line(q,INK,9)
-        _soft_ribbon(p,q,10.8,'e4c08e',.9,True)
+def _reveal_roof(frame,q):
+    # Upper contour of the dark filled surface. The space above it is the
+    # actual room, including the late blue triangular opening. No blue patch
+    # is painted over an incorrect arm. Gray caps are separate visible planes.
+    paths=[
+      [0,0,(790,23,771,27,758,42),(744,49,722,46,704,49),
+       (683,41,663,40,654,50)],
+      [0,0,(790,5,772,10,758,40),(736,43,702,42,680,41),
+       (665,38,658,32,655,32)],
+      [0,0,(792,73,776,50,767,16),(762,6,757,8,751,21),
+       (716,23,669,20,657,20)],
+      [0,0,(839,81,805,85,781,67),(772,52,762,42,749,51),
+       (739,55,734,58,732,62)],
+      [0,0,(838,76,798,85,780,77),(762,64,763,49,747,48),
+       (736,47,731,48,726,50)],
+      [0,0,(839,76,802,83,781,71),(765,55,755,47,741,47),
+       (730,48,724,48,719,47)],
+      [0,0,(839,68,798,76,775,63),(759,48,748,43,732,48),
+       (718,54,704,54,699,58)],
+      [0,0,(840,60,802,66,780,61),(760,58,755,39,735,38),
+       (714,33,697,38,686,47)]]
+    roof=_frame_path(frame,(8128,8132,8133,8135,8137,8138,8139,8143),paths)[2:]
+    roof[-1]=(*roof[-1][:-2],q[0],q[1])
+    return roof
+
+
+def _reveal_caps(p,frame):
+    if 8128<=frame<=8130:
+        amount=(frame-8128)/2.
+        caps=[(700,54-2*amount,20.,11.),(740,57-2*amount,21.,10.)]
+    elif frame==8131:
+        # Source tips flatten at this actual frame; retaining two round caps
+        # through the interval created the extra large gray lobe at8143.
+        caps=[(702,52,10.,3.),(740,55,11.,3.)]
+    elif frame<8133:
+        caps=[]
+    else:
+        values=_frame_path(frame,(8133,8135,8137,8138,8139,8143),[
+            [748,69,(19,11)],[745,60,(22,12)],[745,58,(22,11)],
+            [740,57,(22,12)],[741,56,(22,12)],[738,50,(23,12)]])
+        caps=[(values[0],values[1],values[2][0],values[2][1])]
+    for x,y,w,h in caps:
+        q=[x-w*.5,y+h,(x-w*.43,y+h*.35,x-w*.2,y,x,y),
+           (x+w*.32,y-1,x+w*.5,y+h*.4,x+w*.5,y+h*.78),
+           (x+w*.2,y+h*.62,x-w*.1,y+h*.85,x-w*.5,y+h),'Z']
+        p.path(q,p.grad((x,y,x,y+h),['7d7e89','686a79']),None)
+    if frame>=8133:
+        # A small triangular sliver is visible to the left of the one round
+        # cap. It is not a second large rounded cap or a hidden counterpart.
+        tip=_frame_path(frame,(8133,8137,8138,8139,8140,8141,8142,8143),[
+          [735,75,(729,83),(744,84),'Z'],[715,71,(707,80),(722,80),'Z'],
+          [713,73,(705,79),(720,79),'Z'],[700,69,(692,76),(706,77),'Z'],
+          [689,65,(679,72),(696,73),'Z'],[686,61,(677,69),(692,70),'Z'],
+          [685,64,(677,71),(692,72),'Z'],[684,64,(677,71),(691,73),'Z']])
+        p.path(tip,'787985',None)
+
+
+def _right_reveal_surface(p,frame):
+    if frame<8128:
+        q=_frame_path(frame,(8118,8122,8124,8126,8127),[
+          [762,83,(762,92,762,96,774,98),(795,97,815,104,840,116)],
+          [760,81,(760,91,760,94,773,97),(795,97,815,105,840,115)],
+          [746,75,(745,86,748,91,760,92),(776,87,806,89,840,103)],
+          [737,67,(737,78,739,84,752,85),(766,80,802,77,840,89)],
+          [735,64,(735,76,740,80,753,81),(767,69,803,68,840,82)]])
+        base=_map_path(q,lambda x,y:(x,y+7))
+        base.extend([(824,q[1]-2,789,q[1]-5,q[0]+5,q[1]-8),
+                     (q[0]-3,q[1]-5,q[0]-3,q[1],q[0],q[1]+7),'Z'])
+        p.path(base,'0a0b19',None)
+        _surface_reflection(p,base,q,17.5,'e4c08e',.92)
+        if frame>=8123:
+            left=_frame_path(frame,(8123,8125,8127),[
+              [652,98,(651,109,655,113,665,114),(677,114,683,112,689,111)],
+              [652,96,(651,110,657,117,669,118),(680,118,686,114,694,113)],
+              [651,83,(650,96,656,102,667,104),(679,105,685,103,693,102)]])
+            _surface_reflection(p,_chest_path(frame,CHEST),left,12.,'e4c08e',.84)
         return
-    q=_lobe_visible_path(frame)
-    p.line(q,INK,10)
-    _soft_ribbon(p,q,11.8,'e4c08e',.94,True)
-    # A thin vertical reveal edge is visible at the source's left endpoint.
-    # It remains localized, unlike the rigidly moved whole-shape assumption.
-    p.line([q[0],q[1],(q[0],q[1]+13)],'d8bd92c4',1.25)
+    q=_reveal_lower_path(frame)
+    base=_map_path(q,lambda x,y:(x,y+7.5))
+    base.extend(_reveal_roof(frame,q));base.append('Z')
+    p.path(base,'090a18',None)
+    _reveal_caps(p,frame)
+    # No black open-path understroke and no cap at the old crop boundary.
+    # The asymmetrical field is inside the authored lower edge; the right arm
+    # is drawn over its continuing far end, exactly at the observed overlap.
+    _surface_reflection(p,base,q,20.5,'e4c08e',.94)
+    if 8135<=frame<=8138:
+        # A different upper edge leaves the actual crop while the lower form
+        # is exposed. Joining them through the occluded span drew a false tube.
+        upper=_frame_path(frame,(8135,8136,8137,8138),[
+          [656,-5,(654,12,661,22,680,24),(703,24,722,24,735,31)],
+          [655,-13,(654,4,661,11,681,12),(705,12,725,12,738,18)],
+          [655,-26,(654,-9,661,-3,681,-2),(705,-2,726,-2,740,4)],
+          [655,-38,(654,-22,661,-17,681,-16),(705,-16,726,-16,740,-10)]])
+        _surface_reflection(p,_chest_path(frame,CHEST),upper,19.,'e4c08e',.9)
+
+
+def _reveal_corner_marks(p,frame):
+    # Thin observed L marks remain separate from the broader surface light.
+    # In particular the final mark is atx660; it is not the warm lobe atx686.
+    marks=[]
+    if frame in (8118,8119,8122):
+        marks.append([652,101,(652,116),(674,116)])
+    if frame<=8127:
+        marks.append(_frame_path(frame,(8118,8122,8124,8126,8127),[
+            [762,83,(762,95),(774,98)],[760,81,(760,94),(773,97)],
+            [746,75,(746,89),(764,90)],[737,67,(737,84),(758,84)],
+            [735,64,(735,79),(752,80)]]))
+    if 8125<=frame<=8126:
+        marks.append(_frame_path(frame,(8125,8126),[
+            [702,81,(702,98),(720,98)],[697,78,(697,94),(716,94)]]))
+    if 8128<=frame<=8133:
+        marks.append(_frame_path(frame,(8128,8130,8131,8132,8133),[
+            [737,72,(737,85),(755,85)],[737,73,(738,83),(756,83)],
+            [743,63,(743,88),(769,88)],[745,67,(745,89),(773,89)],
+            [743,65,(743,84),(770,91)]]))
+    if frame>=8138:
+        marks.append(_frame_path(frame,(8138,8139,8140,8141,8142,8143),[
+            [703,59,(703,78),(727,78)],[699,58,(699,78),(717,78)],
+            [689,51,(689,72),(712,72)],[689,46,(689,71),(709,71)],
+            [687,47,(687,73),(709,73)],[660,62,(660,79),(678,79)]]))
+    for q in marks:
+        _soft_ribbon(p,q,2.2,'efcea0',.80,False)
+        p.line(q,'dfc292d9',1.1)
+
+
+def _split_wrist_reflections(p,frame):
+    # Exact8127--32 source separates the small knuckle facet from the warm
+    # upper forearm. R05 joined them with a returning curve; its broad ribbon
+    # folded over itself at8130 and produced a bright mottled triangle.
+    # These source-coordinate anchors are converted back into the existing
+    # complete-arm projection, so the measured x deformation is not doubled.
+    frames=(8127,8128,8129,8130,8131,8132)
+    q=_frame_path(frame,frames,[
+      [167,97,(173,88,178,85,190,83),(218,75,251,59,280,47),
+       (295,40,304,32,310,28),(337,21,366,14,390,13),
+       (404,23,418,39,430,41),(442,41,450,27,460,26),
+       (483,23,508,20,524,13)],
+      [163,82,(168,72,175,64,190,59),(218,49,250,33,280,20),
+       (295,11,304,5,310,1),(337,-8,366,-18,390,-18),
+       (404,-8,418,10,430,12),(442,13,450,-2,460,-3),
+       (483,-6,508,-11,524,-17)],
+      [162,79,(167,69,175,61,190,56),(218,46,250,30,280,16),
+       (295,8,304,1,310,-3),(337,-12,366,-22,390,-22),
+       (404,-12,418,7,430,9),(442,10,450,-5,460,-6),
+       (483,-9,508,-14,524,-20)],
+      [163,74,(167,65,175,57,190,52),(218,42,250,26,280,12),
+       (295,3,304,-3,310,-7),(337,-16,366,-26,390,-26),
+       (404,-16,418,3,430,6),(442,7,450,-9,460,-10),
+       (483,-13,508,-18,524,-24)],
+      [159,65,(164,57,175,50,190,45),(218,35,250,19,280,5),
+       (295,-4,304,-10,310,-14),(337,-23,366,-31,390,-31),
+       (404,-21,418,-2,430,1),(442,2,450,-14,460,-15),
+       (483,-18,508,-23,524,-29)],
+      [154,55,(160,47,175,40,190,35),(218,25,250,9,280,-5),
+       (295,-14,304,-20,310,-24),(337,-33,366,-41,390,-41),
+       (404,-31,418,-12,430,-9),(442,-8,450,-24,460,-25),
+       (483,-28,508,-33,524,-39)]])
+    inverse_scale=1./_left_arm_scale(frame)
+    local=lambda path:_map_path(path,lambda x,y:(430+(x-430)*inverse_scale,y))
+    _surface_reflection(p,_left_arm_path(frame),local(q),12.,'e4c08e',.92,False)
+    centers=((157.1,104.8),(134.4,115.6),(132.3,115.1),
+             (144.4,119.4),(140.4,120.),(136.1,121.5))
+    k=_frame_path(frame,frames,[[x,y] for x,y in centers]);x,y=k
+    facet=[x-3.8,y+2.5,(x-1.5,y-2.5,x+2.,y-3.,x+5.,y+.3)]
+    _surface_reflection(p,_hand_detail_path(frame,HAND_L),local(facet),5.8,
+                        'd6b884',.64,False,False)
 
 
 def _upper_crop(p, frame):
     # Only the source-visible cropped torso/arms are authored; no new head pose.
-    _lobe_caps(p,frame)
     _chest(p,frame)
+    _right_reveal_surface(p,frame)
     _arm_connector(p,frame)
-    p.path(_path_at(frame,ARM_R),p.grad((804,58,919,236),['a09aa6','a9a1ab','8b8498']),INK,10)
-    p.line(_path_at(frame,[
-      [841,175,(869,198,904,220,939,225)],
-      [854,132,(885,155,918,166,947,165)],
-      [866,66,(895,88,927,104,949,98)]]),'6f667f',5)
-    p.line(_path_at(frame,[
-      [812,130,(837,143,851,140,864,137)],
-      [810,104,(837,111,864,107,884,102)],
-      [807,51,(839,58,871,51,893,42)]]),'776c83',4)
-    _rim(p,_path_at(frame,[
-      [755,97,(798,89,825,108,854,124),(904,151,938,170,961,189)],
-      [758,41,(800,24,826,40,860,54),(904,74,942,101,969,116)],
-      [757,-31,(799,-41,833,-24,868,-8),(907,14,942,34,969,54)]]),4.2)
+    p.path(_right_arm_path(frame),p.grad((804,58,919,236),
+        ['a09aa6','a9a1ab','8b8498']),INK,10)
+    _right_arm_details(p,frame)
     p.c.save();p.c.translate(430,0);p.c.scale(_left_arm_scale(frame),1.);p.c.translate(-430,0)
     _underarm_opening(p,frame)
     bulge=8120<=frame<=8123
@@ -1095,7 +1418,7 @@ def _upper_crop(p, frame):
         _arm_rim(p,[151,69,(160,59,169,54,177,57),(193,61,207,89,222,94),
                 (267,79,315,54,350,52),(382,47,405,51,427,68),
                 (438,76,444,56,453,53),(476,48,500,47,518,45)],3.8,frame,hand_gain=True)
-    elif frame<8133:
+    elif frame<8127:
         _arm_rim(p,_path_at(frame,[
       [151,69,(160,59,169,53,177,56),(192,61,202,82,217,92),(230,103,249,87,271,78),(321,58,366,44,400,39),(414,43,423,60,430,62)],
       [135,122,(137,114,145,112,149,117),(154,124,156,131,159,134),
@@ -1105,6 +1428,8 @@ def _upper_crop(p, frame):
           [430,62,(437,62,443,51,450,49),(474,46,497,45,518,43)],
           [411,-22,(421,-19,429,-8,440,-8),(465,-14,489,-16,512,-17)],
           [384,-103,(394,-98,408,-84,420,-80),(444,-86,469,-89,491,-92)]]),3.8,frame,shift=True)
+    elif frame<8133:
+        _split_wrist_reflections(p,frame)
     else:
         # Late source retains a small warm knuckle edge while the broad
         # reflection moves to the separate underside opening from8133.
@@ -1115,7 +1440,7 @@ def _upper_crop(p, frame):
           [107,125,(109,118,119,113,126,110),(130,105,133,102,136,100)]])
         _soft_ribbon(p,q,8.3,'d6b884',.68,True)
     p.c.restore()
-    _lobed_ridge(p,frame)
+    _reveal_corner_marks(p,frame)
     # Source f8118 contains only the large chin/lower-head arc at top. It moves
     # entirely out of view by the last key, independently of the lifting hips.
     chin_dy=_pose_value(frame,[0,-69,-151])
@@ -1158,6 +1483,13 @@ LEFT_BONE_LAST=[144,126,(146,117,158,117,162,123),(165,130,162,135,172,137),
 LEFT_CAP_EDGE_X=(167.5,167.5,173.,173.,173.5,173.,170.5,169.,176.,175.,
                  158.,156.,170.,166.5,161.5,159.5,148.,146.5,150.5,149.5,
                  141.5,140.5,140.,139.5,142.,142.)
+# Source chalk centerline branch at each actual post-flip contact. These are
+# attained contour endpoints, not Bézier handles mistaken for extrema. The
+# source strokes are irregular; measurement uncertainty is approximately1.5px.
+# Neither the circle anchors nor the corrected proximal-cap trajectory moves.
+LEFT_DISTAL_CONTACT=((342.60,176.85),(343.50,175.75),(344.25,171.50),
+                     (343.62,161.00),(344.50,157.50),(344.62,155.50),
+                     (347.27,152.77))
 
 
 def _left_bone_path(frame):
@@ -1165,6 +1497,12 @@ def _left_bone_path(frame):
     if frame<=8130:q=_mix_paths(LEFT_BONE,LEFT_BONE_MID,(320-bottom)/27.)
     elif frame<=8136:q=_mix_paths(LEFT_BONE_MID,LEFT_BONE_PRE,(293-bottom)/20.5)
     else:q=_mix_paths(LEFT_BONE_POST,LEFT_BONE_LAST,(268-bottom)/24.)
+    if frame>=8137:
+        position=max(0.,min(6.,frame-8137));i=int(position);j=min(6,i+1)
+        t=position-i
+        x,y=(a+(b-a)*t for a,b in zip(LEFT_DISTAL_CONTACT[i],LEFT_DISTAL_CONTACT[j]))
+        q[6]=(*q[6][:2],x+6.,y-16.,x,y)
+        q[7]=(x-3.,y-3.,*q[7][2:])
     # Source cap deformation is not a similarity transform of the first
     # icon. Use authored observed contour keys, then its independently
     # measured local displacement; shaft/circle anchors remain unaffected.

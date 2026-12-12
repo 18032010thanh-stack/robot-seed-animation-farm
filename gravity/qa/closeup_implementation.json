@@ -17,7 +17,7 @@
     "file": "gravity/closeup_native.py",
     "entrypoint": "draw_closeup(p, frame)",
     "camera": "Fixed 960-wide orthographic design view centered at(480,-270). Insert camera/push and body key changes are authored inside the drawing; do not apply wide_camera.",
-    "integration": "Use the insert drawing alone for8118–8143. It includes its own background, contact basin, feet, trousers, cropped torso/arms/chin, foreground contact lip and chalk. Do not also draw the wide room/character/rise FX/contact lip.",
+    "integration": "Use the insert drawing alone for8118\u20138143. It includes its own background, contact basin, feet, trousers, cropped torso/arms/chin, foreground contact lip and chalk. Do not also draw the wide room/character/rise FX/contact lip.",
     "caller_owns": [
       "scene setup",
       "camera",
@@ -59,7 +59,7 @@
   },
   "first_gate_targets_observed": {
     "frame": 8118,
-    "coordinates": "960x540 top-left origin; manual measurements±2–4px, basin±8px",
+    "coordinates": "960x540 top-left origin; manual measurements\u00b12\u20134px, basin\u00b18px",
     "left_foot_bbox": [
       220,
       375,
@@ -117,7 +117,7 @@
       "Right forefoot is partly occluded by the near basin slope; left bare outline stays visible.",
       "Basin has a broad muted gray interior, separate dark loaded contact pockets and asymmetric slab cracks.",
       "White bone diagrams are hollow rough strokes; circles move independently of the shaft contours.",
-      "Dense exact-frame review refines the first chalk centers/radii to(375,179,r15.5) and(435,150,r27), with about1–2px uncertainty; earlier sparse manual values were approximate."
+      "Dense exact-frame review refines the first chalk centers/radii to(375,179,r15.5) and(435,150,r27), with about1\u20132px uncertainty; earlier sparse manual values were approximate."
     ]
   },
   "implemented_from_observation": [
@@ -132,7 +132,7 @@
     "motion": "Base foot/pants contours use measured seat progress; near arm has observed8137/8139 keys and local scalar source-edge fits. All26 native frames and normal-speed playback still require comparison. Discrete observed crease/reflection/bulge/diagram/ring events are explicit, not proof of motion fidelity.",
     "camera": "Floor scale/translation and foot bbox transforms are projected fits, not recovered original 3D camera parameters.",
     "upper_crop": "The pointed folded occluder is the front/chest, separate from the round head arc. Lobed warm surface is reproduced only as observed projected contour, caps and exposure; anatomical identity and hidden contours remain unspecified.",
-    "small_ring": "Exact source shows a small mark8130, expanding ellipse8131–8134 with four flecks, then a fade through8140 and absence by8141. Physical cause remains unspecified; no extra incoming stream is invented.",
+    "small_ring": "Exact source shows a small mark8130, expanding ellipse8131\u20138134 with four flecks, then a fade through8140 and absence by8141. Physical cause remains unspecified; no extra incoming stream is invented.",
     "lighting": "R02 uses one native feathered UV ribbon per warm highlight; a three-Gaussian floor light field fitted to sparse clear source anchors; and a y-gradient with analytic lateral basin falloff. No reference image/pixel array is loaded by the scene."
   },
   "verification_performed": {
@@ -253,7 +253,7 @@
     "observed_failures": [
       "Four nested warm stroke meshes appear as distinct bright bands, particularly on calves, insteps and forearms.",
       "Complete bright halo ellipse is conspicuous; source has local slope shadows and diffuse floor light, without that isolated ring.",
-      "Basin center at y350–380 is already close in color, but its side slopes are 48–64 RGB units too bright at selected clear points and near half is too warm/bright.",
+      "Basin center at y350\u2013380 is already close in color, but its side slopes are 48\u201364 RGB units too bright at selected clear points and near half is too warm/bright.",
       "Sharp pale floor strokes and parallel crack highlights overstate the ground pattern.",
       "Right scuff pattern remains too regular/polygonal; arm/cloth contour and shading differences remain visible."
     ],
@@ -645,7 +645,7 @@
         246,
         244
       ],
-      "method": "Median of lowest dark silhouette pixel per column over x370–419 in y180–344; normalized960x540; checked against source panels. Contour interpolation using this track is an inference."
+      "method": "Median of lowest dark silhouette pixel per column over x370\u2013419 in y180\u2013344; normalized960x540; checked against source panels. Contour interpolation using this track is an inference."
     },
     "circle_track": [
       {
@@ -1091,7 +1091,7 @@
         ]
       }
     ],
-    "circle_method": "Bright neutral chalk mask and ring-kernel search generated candidate centers/radii, then all26 annotated source crops were visually inspected. Center/radius uncertainty approximately1–2px; search score is not a similarity metric.",
+    "circle_method": "Bright neutral chalk mask and ring-kernel search generated candidate centers/radii, then all26 annotated source crops were visually inspected. Center/radius uncertainty approximately1\u20132px; search score is not a similarity metric.",
     "upper_crop_observed": {
       "reviewer": "analysis_middle independently inspected8118,8130,8143 source frames",
       "front_chest_tip": {
@@ -1113,7 +1113,7 @@
         ]
       },
       "head_distinction": "Round head lower arc is separate; visible at top in8118/8130 and above crop by8143. Early chat identification of pointed chest as chin was corrected after full-frame inspection.",
-      "uncertainty_pixels": "3–5 for manually read contour points; hidden anatomy not specified."
+      "uncertainty_pixels": "3\u20135 for manually read contour points; hidden anatomy not specified."
     }
   },
   "r03_changes": {
@@ -1128,7 +1128,7 @@
     ],
     "motion_repairs": [
       "Replaced evenly spaced pose timing with the measured seat-bottom track.",
-      "Added explicit arm bulge8120–8123, including seam disappearance and palm occlusion.",
+      "Added explicit arm bulge8120\u20138123, including seam disappearance and palm occlusion.",
       "Added per-frame observed chalk circle anchors, left flip8137 and right flip8139; right bone has a dedicated preflip contour.",
       "Added observed impact-ring expansion/fade and four visible flecks without inferring an unseen cause."
     ],
@@ -1349,7 +1349,7 @@
         ]
       }
     ],
-    "foot_column_method": "Median of3 original columns, maxRGB below33 within y410–457; actual source/native crop inspected. Empty ranges mean no near-black pixels under this diagnostic threshold, not absence of the foot.",
+    "foot_column_method": "Median of3 original columns, maxRGB below33 within y410\u2013457; actual source/native crop inspected. Empty ranges mean no near-black pixels under this diagnostic threshold, not absence of the foot.",
     "forearm_shadow_anchor_rgb": [
       {
         "xy": [
@@ -1527,7 +1527,7 @@
     ],
     "preserved": [
       "Outer foot proportions, asymmetry and bbox tracks",
-      "Discrete arm-bulge frames8120–8123",
+      "Discrete arm-bulge frames8120\u20138123",
       "Exact left/right chalk flips8137/8139 and all26 circle anchors",
       "Observed impact-ring expansion/fade",
       "Frozen driver, native canvas, room, wide character and head source"
@@ -1587,7 +1587,7 @@
       },
       {
         "severity": "UNASSESSED_TEMPORAL_GATE",
-        "region": "Whole8118–8143 insert",
+        "region": "Whole8118\u20138143 insert",
         "observed": "Root is rendering8122/8130/8137/8139/8143 of this same frozen source. No native motion or whole-insert pass follows from8118."
       }
     ],
@@ -1756,7 +1756,7 @@
       "A single x deformation about the source connectionx430 applies to the near arm, hand, planes and reflections together. Its scalar trajectory fits the measured hand outer edge; it prevents a shifted hand separating from its wrist.",
       "The blue underside opening and its warm U are separately authored. The reflection starts8133 as observed; the broad prior outer-forearm reflection is not carried into the late frames.",
       "Observed cropped warm ridge/caps, front shadow and branched chest creases are added. Visible ridge endpoints follow measured exposure; the earlier mistaken occluder name is corrected to front/chest, distinct from the separate round head.",
-      "Long chest folds start8126, paired branches start8128, and the separate outer forearm crease starts8142. The earlier arm bulge8120–8123, left/right diagram flips8137/8139 and ring envelope are preserved.",
+      "Long chest folds start8126, paired branches start8128, and the separate outer forearm crease starts8142. The earlier arm bulge8120\u20138123, left/right diagram flips8137/8139 and ring envelope are preserved.",
       "Left bone uses observed pre/post-flip contour keys and a measured local cap-edge trajectory, replacing an insufficient similarity transform. Circles and right bone controls are unchanged."
     ],
     "measured_source_events": [
@@ -1773,8 +1773,8 @@
       },
       {
         "frame": 8133,
-        "event": "Warm underarm U appears; absent8130–8132",
-        "measurement": "Cached source ROIx220..275,y55..115: count R-B>40 withR>100,G>90 is0 at8129–8132,311 at8133,562 at8134. This is supporting detection, not an image-quality score."
+        "event": "Warm underarm U appears; absent8130\u20138132",
+        "measurement": "Cached source ROIx220..275,y55..115: count R-B>40 withR>100,G>90 is0 at8129\u20138132,311 at8133,562 at8134. This is supporting detection, not an image-quality score."
       },
       {
         "frame": 8142,
@@ -1786,7 +1786,7 @@
       "left_cap": "gravity/private_reference/qa/insert_motion/MEASURED_LEFT_CAP_EDGES.json",
       "hand_outer_edge": "gravity/private_reference/qa/insert_motion/MEASURED_HAND_OUTER_EDGE.json",
       "coordinate_system": "960x540 normalized design units measured from decoded1920x1080 FFV1, without enlarging960 source previews.",
-      "uncertainty": "Approx0.5–1.5px edge threshold/anti-alias uncertainty; hand-component correspondence visually confirmed at inspected risk keys, provisionally inferred at intermediate frames. Production retains only scalar contour anchors."
+      "uncertainty": "Approx0.5\u20131.5px edge threshold/anti-alias uncertainty; hand-component correspondence visually confirmed at inspected risk keys, provisionally inferred at intermediate frames. Production retains only scalar contour anchors."
     },
     "independent_source_geometry_note": "gravity/qa/insert_lobed_source_observations.json",
     "verification": {
@@ -1907,5 +1907,17 @@
       "next": "Separate R06 candidate for source-contour/occlusion highlight repair and observed distal junction restoration, preserving R05 gains."
     },
     "source_edits_during_renders": false
+  },
+  "repair_r06_candidate": {
+    "status": "FROZEN_CANDIDATE_NOT_INTEGRATED_NOT_RENDERED",
+    "candidate": {
+      "path": "qa/reproposals/closeup_r06.py",
+      "sha256": "1863a8406ad8bae8390248bb297ee73b13369b8390692357630fc4604ee93a04",
+      "integration_interface": "draw_closeup(p,frame); driver/shared dependencies unchanged"
+    },
+    "review_path": "qa/reproposals/closeup_r06_review.json",
+    "review_sha256": "3a4965798b1ab9902012045cceab6e4f059962ebd611cca8a21ef9ff659688f1",
+    "geometry_path": "qa/reproposals/closeup_r06_geometry.json",
+    "render_status": "No R06 render performed; R05 actual review remains frozen and not passed."
   }
 }

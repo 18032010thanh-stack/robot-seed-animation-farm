@@ -1,7 +1,11 @@
-"""Authored chalk/pressure effects for actual source frames8058–8117.
+"""R09 FX proposal; actual-source8058–8117, NOT visually approved.
 
-The timing audit is qa/rise_timing.md. This evaluates geometry from explicit
-paths and deterministic trajectories. Source frames are never render inputs.
+Base rise_fx.py SHA256:434b8b8c4fcb499c9103291d7f2285d56607e8bd2690a7d4432e70e2954bf01f.
+Targets only confirmed R08 dust density/distribution, premature chalk joins,
+and pressure streak positions/lengths/white tone. Mature paths/pose landmarks,
+body impacts/camera and shared head/chalk/label helpers are unchanged.
+Evidence:qa/rise_r08_motion_actual_review.json plus private original PNG crops.
+No source image, pixel buffer or external artwork is used at render time.
 """
 import math
 import random
@@ -147,45 +151,67 @@ def _posed_bones(frame):
     return _map_path(LEFT_BONE,left),_map_path(RIGHT_BONE,right),circle(HIP_CIRCLE,'large_circle'),circle(SMALL_CIRCLE,'small_circle')
 
 
+# Lower, unequal groups observed during8071–8083. These are authored centres,
+# not extracted pixels; jitter/trajectories remain deterministic for all frames.
+_DUST_CLUSTERS=((404,287,4.5,4),(426,298,5.5,5),(441,311,6,4),
+                (461,307,7,4.5),(486,299,8,3.5),(508,291,7,4),(529,282,4,6))
+
+
 def _particles(p,frame):
     if not 8071<=frame<=8097:return
     rng=random.Random(8071)
     bone_points=_flatten(LEFT_BONE)[0]+_flatten(RIGHT_BONE)[0]
     arrow_points=_flatten(ARROW_L)[0]+_flatten(ARROW_R)[0]
-    batches=[[],[],[]]
-    # Three populations stay in the cloth, rise into the arrows and collect
-    # around the label. The source cloud grows in brightness/size before its
-    # fragments join; it is not a fixed sparse sprinkle of identical points.
-    for i in range(310):
-        if i<175:
-            birth=8070+rng.uniform(0,5);end=8089+rng.uniform(0,4)
+    batches=[[],[],[],[]]
+    # R08 had310 nearly simultaneous, similarly bright specks. The source
+    # starts on8071 but builds the lower clusters in stages; only a few early
+    # scouts reach the future label before the main columns rise.
+    for i in range(218):
+        if i<146:
+            birth=8070.2+11*rng.random()**.72
+            end=8089.5+rng.uniform(0,4.2);arrival=end
             target=bone_points[rng.randrange(len(bone_points))]
-            arrival=end
-        elif i<240:
-            birth=8072+rng.uniform(0,5);end=8093+rng.uniform(0,4)
-            target=arrow_points[rng.randrange(len(arrow_points))]
+            ci=rng.randrange(len(_DUST_CLUSTERS))
+        elif i<188:
+            birth=8076+rng.uniform(0,6.5)
+            end=8093+rng.uniform(0,4.5)
             arrival=8088+rng.uniform(0,5)
+            target=arrow_points[rng.randrange(len(arrow_points))]
+            ci=0 if target[0]<460 else 5
         else:
-            birth=8073+rng.uniform(0,7);end=8094+rng.uniform(0,4)
+            early=i<194
+            birth=(8074.5+rng.uniform(0,2)) if early else (8079+rng.uniform(0,4))
+            end=8094+rng.uniform(0,3.8)
+            arrival=(8083+rng.uniform(0,2)) if early else (8087+rng.uniform(0,4))
             target=(rng.uniform(434,488),rng.uniform(178,202))
-            arrival=8083+rng.uniform(0,5)
-        start=(rng.uniform(395,539),rng.uniform(276,317))
-        radius=rng.uniform(.26,1.08)
-        phase=rng.uniform(0,2*math.pi)
+            ci=rng.choice((1,2,4))
+        cx,cy,sx,sy=_DUST_CLUSTERS[ci]
+        start=(cx+max(-2,min(2,rng.gauss(0,1)))*sx,
+               cy+max(-2,min(2,rng.gauss(0,1)))*sy)
+        # Few broad flakes amongst fine grains, with uneven orientation/alpha.
+        radius=rng.uniform(.28,1.20)*(1.38 if rng.random()<.12 else 1)
+        phase=rng.uniform(0,2*math.pi);stretch=rng.uniform(.54,1.18)
+        shape=[rng.uniform(.68,1.18) for _ in range(6)]
+        tone=rng.choices(range(4),weights=(.29,.34,.28,.09))[0]
         if frame<birth or frame>end:continue
         u=clamp((frame-birth)/(arrival-birth))
-        t=u**1.35 if i<175 else smooth(u)
+        t=u**1.6 if i<146 else smooth(u)
         scatter=1-t
-        x=start[0]*(1-t)+target[0]*t+scatter*math.sin(phase+u*5)*9
-        y=start[1]*(1-t)+target[1]*t+scatter*math.cos(phase+u*4)*7
-        r=radius*(.18+.82*smooth((frame-8071)/11))
-        r*=min(1,(end-frame)*1.4)*min(1,(frame-birth)*1.4)
-        contour=[(x-r*.85,y-r*.42),(x-r*.22,y-r),(x+r*.62,y-r*.72),
-                 (x+r,y+r*.10),(x+r*.32,y+r*.87),(x-r*.68,y+r*.64)]
-        batches[i%3].extend([((x,y),contour[j],contour[(j+1)%6]) for j in range(6)])
+        x=start[0]*(1-t)+target[0]*t+scatter*math.sin(phase+u*4)*4
+        y=start[1]*(1-t)+target[1]*t+scatter*math.cos(phase+u*3)*3
+        r=radius*(.22+.78*smooth((frame-8071)/10))
+        r*=min(1,(end-frame)*1.25)*min(1,(frame-birth)*1.1)
+        if r<=0:continue
+        contour=[]
+        for j in range(6):
+            theta=phase+j*math.pi/3
+            contour.append(_world(frame,x+math.cos(theta)*r*shape[j],
+                                  y+math.sin(theta)*r*shape[j]*stretch))
+        centre=_world(frame,x,y)
+        batches[tone].extend([(centre,contour[j],contour[(j+1)%6]) for j in range(6)])
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
-    for tri,col in zip(batches,['eef2f6ef','f9fbffff','d8e0efde']):
+    for tri,col in zip(batches,('dbe1ed9c','e7edf5cf','f7faffed','ffffffff')):
         if tri:p._emit([tuple(transform(v) for v in t) for t in tri],col,p.c.matrix,p.c.clips,'chalk_dust')
 
 
@@ -203,25 +229,101 @@ def _windows(frame,seeds,complete=8092):
     return out
 
 
+# Source-native pixel landmarks (1920x1080); y is the TOP of each streak.
+# Each key is(frame,x,top,length). Early thin marks partly overlap the bone:
+# unmeasurable intervals use adjacent trajectory interpolation, not an image.
+# Unequal arrivals replace the former common8107 stop at y350 design units.
+_PRESSURE_TRACKS=(
+    (.55,.93,((8100,1002.5,542,10),(8101,1003.9,550,14),(8103,1004,605,14),
+              (8104,1004.5,638,25),(8105,1004.5,692,27),(8106,1005.4,702,28),
+              (8107,1005.5,703,28),(8108,1004.4,705,26),(8110,1006.4,707,26),(8114,1007,710,26))),
+    (.53,.96,((8101,1033.1,522,12),(8102,1033.5,534,15),(8103,1033.6,556,12),
+              (8104,1033.9,595,26),(8105,1034,634,27),(8106,1035,687,29),
+              (8107,1035.4,704,27),(8108,1033.9,704,27),(8111,1036.4,707,27),(8114,1037,710,26))),
+    (.48,.88,((8102,1044.5,571,8),(8103,1044.5,589,10),(8104,1044.7,608,23),
+              (8105,1045,647,27),(8106,1045.5,698,28),(8107,1046.2,704,27),
+              (8108,1044.5,704,27),(8111,1046.8,707,27),(8114,1047,710,26))),
+    (.46,.80,((8102,1026.5,577,7),(8103,1026.5,580,7),(8104,1026.5,598,11),
+              (8105,1027.4,616,22),(8106,1028,672,29),(8107,1028.4,701,29),
+              (8108,1026.6,704,27),(8111,1029.5,707,27),(8114,1030,710,26))),
+    (.48,.92,((8102,776.5,572,7),(8103,776.8,574,11),(8104,774,587,8),
+              (8105,774.1,620,11),(8106,773.2,646,23),(8107,773.1,692,29),
+              (8108,775.7,704,27),(8110,777.2,706,27),(8114,776.5,710,25))),
+    (.51,.85,((8104,768,578,13),(8105,768,620,13),(8106,766.5,658,26),
+              (8107,766.5,704,27),(8108,769.7,707,24),(8110,771.3,708,25),(8114,771,711,24))),
+    (.49,.83,((8104,801.7,588,20),(8105,802,624,24),(8106,800.5,674,28),
+              (8107,800.5,704,27),(8108,803.9,704,28),(8110,805.4,706,27),(8114,805,710,25))),
+    (.55,.95,((8102,819,601,16),(8103,819.5,628,20),(8104,816.5,666,24),
+              (8105,816.5,703,26),(8106,815.6,704,26),(8107,815.5,705,26),
+              (8108,818,705,27),(8110,819.4,707,25),(8114,819.5,711,24))),
+    (.43,.77,((8103,839.6,586,6),(8104,838,603,10),(8105,836.5,627,20),
+              (8106,835.5,665,25),(8107,836,704,27),(8108,837.5,705,27),
+              (8110,839,707,27),(8114,839.5,711,24))),
+)
+
+
+def _key_value(frame,keys):
+    if frame<=keys[0][0]:return keys[0][1:]
+    for a,b in zip(keys,keys[1:]):
+        if frame<=b[0]:
+            t=(frame-a[0])/(b[0]-a[0])
+            return tuple(x+(y-x)*t for x,y in zip(a[1:],b[1:]))
+    return keys[-1][1:]
+
+
 def _pressure(p,frame):
     if not 8100<=frame<=8114:return
-    # The actual source streaks first cross the lower torso and then settle
-    # at the contact around8107. Their endpoints differ; no four static ticks.
-    streaks=[(381.0,8102,299,350,6.5),(384.5,8103,308,353,8),
-             (389.0,8102,290,350,11),(404.0,8101,285,348,8.5),
-             (412.0,8103,314,352,12),(420.0,8102,299,351,12.5),
-             (500.5,8100,272,350,8),(507.0,8102,292,353,9.5),
-             (514.0,8101,279,350,11),(519.0,8103,309,352,12),
-             (524.0,8103,300,354,9)]
-    fade=1-smooth((frame-8110)/5)
-    for i,(x,birth,start,end,length) in enumerate(streaks):
-        if frame<birth:continue
-        travel=clamp((frame-birth)/(8107-birth))
-        y=start+(end-start)*travel
-        # Early moving marks are brighter; the late contact cluster fades.
-        alpha=fade*(.75 if frame<=8107 else .58)*(1 if i%3 else .72)
-        color='e7e0d8'+f'{round(alpha*255):02x}'
-        p.line([x,y,(x+.10,y+length)],color,.47 if i%2 else .58)
+    opacity=_key_value(frame,((8100,.62),(8105,.69),(8106,.60),(8107,.40),
+                              (8109,.35),(8111,.27),(8112,.18),(8113,.10),(8114,.035)))[0]
+    for width,strength,keys in _PRESSURE_TRACKS:
+        if frame<keys[0][0]:continue
+        x,y,length=_key_value(frame,keys)
+        # White, unequal, narrow marks. Camera inverse uses measured SCREEN
+        # landmarks without changing the camera or following the impact body.
+        start=_world(frame,x*.5,y*.5)
+        end=_world(frame,(x+.15)*.5,(y+length)*.5)
+        alpha=round(255*opacity*strength)
+        p.line([*start,end],'f8faff'+f'{alpha:02x}',width)
+
+
+# Normalized arc-length windows of the unchanged full geometry. R08's
+# growing intervals overlapped before8092; these keep the actually visible
+# shaft/cap and lower-right circle gaps until the source joins them.
+_LEFT_REVEAL={
+    8085:((.012,.06),),
+    8086:((0,.13),(.24,.31),(.79,.88),(.96,1)),
+    8087:((0,.18),(.24,.34),(.49,.54),(.74,.90),(.96,1)),
+    8088:((0,.34),(.36,.44),(.47,.57),(.71,.92),(.96,1)),
+    8089:((0,.44),(.46,.62),(.69,1)),
+    8090:((0,.66),(.68,1)),
+}
+_RIGHT_REVEAL={
+    8085:((.39,.42),(.61,.64),(.70,.73)),
+    8086:((.125,.155),(.36,.43),(.60,.65),(.69,.76)),
+    8087:((.105,.16),(.33,.43),(.59,.65),(.69,.79)),
+    8088:((.075,.17),(.29,.44),(.47,.51),(.58,.67),(.69,.86)),
+    8089:((.055,.175),(.25,.445),(.47,.55),(.575,.675),(.69,.93)),
+    8090:((.035,.18),(.22,.447),(.46,.56),(.57,.675),(.688,.945)),
+    8091:((.02,.19),(.208,.45),(.456,.565),(.57,.68),(.684,.975)),
+}
+_CIRCLE_REVEAL={
+    8085:(),8086:((.43,.66),),8087:((.31,.82),),8088:((.28,.89),),
+    8089:((.27,1),(0,.015)),8090:((.22,1),(0,.035)),8091:((.18,1),(0,.06)),
+}
+_ARROW_SHAFT_REVEAL={
+    8090:((.02,.035),),
+    8091:((0,.035),(.10,.12),(.28,.30),(.58,.59)),
+    8092:((0,.12),(.26,.31),(.43,.46),(.57,.60)),
+    8093:((0,.32),(.42,.46),(.56,.62),(.80,.82)),
+    8094:((0,.70),(.78,.83),(.90,.92)),
+    8095:((0,.92),(.97,1)),
+}
+_ARROW_HEAD_REVEAL={
+    8090:(),8091:(),8092:(),8093:(),8094:(),
+    8095:((.44,.46),(.53,.56)),
+    8096:((.26,.48),(.53,.63)),
+    8097:((.03,.495),(.51,.98)),
+}
 
 
 def draw_rise_fx(p,frame):
@@ -230,10 +332,9 @@ def draw_rise_fx(p,frame):
     if frame>=8085:
         bone_l,bone_r,hip,small_joint=_posed_bones(frame)
         tones=('e2e7f0','fafcfd','bac5d9','dbe3f0')
-        left=_windows(frame,[(.03,8084.5,.22),(.49,8086,.27),(.83,8087,.28)])
-        right=_windows(frame,[(.22,8088,.35),(.42,8084.5,.20),(.59,8084.2,.20),(.70,8084.8,.20),(.06,8088.5,.20)])
-        circle={8085:[],8086:[(.44,.68)],8087:[(.25,.85)],
-                8088:[(.12,.96)],8089:[(.02,.99)]}.get(frame)
+        left=_LEFT_REVEAL.get(frame)
+        right=_RIGHT_REVEAL.get(frame)
+        circle=_CIRCLE_REVEAL.get(frame)
         small=_windows(frame,[(.56,8088,.52)],8092)
         draw_chalk_path(p,bone_l,2.05,seed=118,reveal_windows=left,tones=tones)
         draw_chalk_path(p,bone_r,2.15,seed=119,reveal_windows=right,tones=tones)
@@ -241,14 +342,14 @@ def draw_rise_fx(p,frame):
         draw_chalk_path(p,small_joint,1.65,seed=121,reveal_windows=small,tones=tones)
     if frame>=8090:
         draw_force_label(p,432,202,'×50',34,source_frame=frame)
-        shaft=smooth((frame-8089)/6)
-        head=smooth((frame-8094)/4)
+        shaft=_ARROW_SHAFT_REVEAL.get(frame)
+        head=_ARROW_HEAD_REVEAL.get(frame)
         def arrow(q,base,index):
             if frame<8098:return q
             x,y=_world(frame,*_ARROW_TIPS[frame][index]);dx=x-base[0];dy=y-base[1]
             return _map_path(q,lambda a,b:(a+dx,b+dy))
-        draw_chalk_path(p,arrow(ARROW_L,(415,271.2),0),1.95,seed=125,progress=shaft)
-        draw_chalk_path(p,arrow(ARROW_R,(494,269),1),1.95,seed=126,progress=shaft)
-        draw_chalk_path(p,arrow([408,262.5,(415,271.2),(422,262.5)],(415,271.2),0),2.05,seed=127,progress=head)
-        draw_chalk_path(p,arrow([487,261,(494,269),(501,261)],(494,269),1),2.05,seed=128,progress=head)
+        draw_chalk_path(p,arrow(ARROW_L,(415,271.2),0),1.95,seed=125,reveal_windows=shaft)
+        draw_chalk_path(p,arrow(ARROW_R,(494,269),1),1.95,seed=126,reveal_windows=shaft)
+        draw_chalk_path(p,arrow([408,262.5,(415,271.2),(422,262.5)],(415,271.2),0),2.05,seed=127,reveal_windows=head)
+        draw_chalk_path(p,arrow([487,261,(494,269),(501,261)],(494,269),1),2.05,seed=128,reveal_windows=head)
     _pressure(p,frame)

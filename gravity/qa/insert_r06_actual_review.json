@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_FIRST_FRAME_MATERIAL_COMPILED_CRITICAL_DUPLICATE_ARM_EDGE_FAIL",
+  "source_frame": 8118,
+  "source_sha256": "bafe57e2476483db8dc79f0b718049ab1f0467c2d5d25fa19d57e114e428aadb",
+  "candidate_sha256": "1863a8406ad8bae8390248bb297ee73b13369b8390692357630fc4604ee93a04",
+  "actual_receipt": {
+    "objects": 171,
+    "triangles": 28984,
+    "opacity_groups": 0,
+    "render_layers": 0,
+    "frame": 8118,
+    "source_time_seconds": 270.6,
+    "shot": "G_RISE_LEGS_CLOSE",
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "mesh_objects": 171,
+    "font_objects": 0,
+    "image_backed_inputs": 0,
+    "external_reference_images": 0,
+    "visual_status": "NOT_REVIEWED",
+    "build_seconds": 0.7759722190021421,
+    "source_sha256": "bafe57e2476483db8dc79f0b718049ab1f0467c2d5d25fa19d57e114e428aadb",
+    "commit": "local-uncommitted",
+    "run_id": null,
+    "render_seconds": 10.845730782999453,
+    "png_sha256": "694a84237d01675e5413d64f029e2520491a6bd4bd85fcf42521cc43387b7de7",
+    "bytes": 2323266
+  },
+  "comparison": "outputs/compare-closeup-r06/RIGHT_F008118.png",
+  "observed": [
+    "Old right open-path hook no longer appears; scalar field renders through Blender without image inputs.",
+    "New heavy inner-arm crease appears as a separate rounded black diagonal stroke beneath the warm upper rim; source first-frame bright edge belongs to the outer boundary and lacks this detached-looking interior mark.",
+    "No claim on later wrist or bone fixes because no later R06 frame has been rendered."
+  ],
+  "next": "Hold remaining key renders. Correct contour layering/placement only after actual source-edge review; preserve frozen R06 evidence.",
+  "visual_gate": "FAIL",
+  "full_motion_render_authorized_by_gate": false
+}

@@ -1,0 +1,555 @@
+"""Authored reference-specific crouch contours, evaluated as native meshes.
+
+The first shot is source frames 8058–8117. Coordinates are observed in the
+960-wide reference view. Closed silhouettes are authored per visible limb;
+there is no generic tube around a sharply bent skeleton and no image input.
+"""
+from math import sin, cos, pi
+from tools2 import tx, ease, at
+from head_native import draw_head
+
+INK='090817'
+
+
+def wide_camera(frame):
+    # Window/panel landmarks show a small downward drift and final push-in.
+    # Separating this from anatomical movement keeps the feet planted.
+    cx,cy,width=at(frame,(8058,480,273,960),(8074,480,272,960),
+        (8087,480,271.5,960),(8098,480,270,960),(8117,476.5,265,941))
+    return cx,cy,width,0,0
+
+
+def _world(frame,x,y):
+    cx,cy,width,*_=wide_camera(frame);scale=960/width
+    return cx+(x-480)/scale,cy+(y-270)/scale
+
+
+# Source8098–8117 screen-y residuals after removing the R07 smooth endpoint
+# trend. Channels: head, near shoulder, near fist, far arm, garment hem.
+# The fist responds separately; feet/legs must not receive a whole-body shake.
+_LATE_LOAD_KEYS=(
+    (8098,0,0,0,0,0),
+    (8099,5.25,4.5,-1.5,4.5,5),
+    (8100,5.5,5,-1,5,4.5),
+    (8101,4.25,3.5,-1,3,2.5),
+    (8102,3.25,2.5,-0.5,2.5,2.5),
+    (8103,3.5,3,-1,2.5,3),
+    (8104,4,3.5,-1.5,3,3),
+    (8105,3.75,3.5,-1.5,3,2.5),
+    (8106,1,1,-1,0.5,1),
+    (8107,0.5,0,-1,-0.5,0.5),
+    (8108,3.25,3,-2,2.5,2),
+    (8109,3,2.5,-2,2,2),
+    (8110,1.25,1,-1.5,0.5,1),
+    (8111,1,0.5,-1.5,0.5,0.5),
+    (8112,0.25,0.5,-1,0,0.5),
+    (8113,0,0,-1.5,-0.5,0.5),
+    (8114,-1,-1,-0.5,-1,-0.5),
+    (8115,-1,-1,-0.5,-1.5,-1),
+    (8116,-0.25,0,-1,-0.5,-0.5),
+    (8117,0,0,0,0,0),
+ )
+
+
+def late_load_offsets(frame):
+    """Observed load/settle beats, not a synthetic periodic shake.
+
+    The table is source2D motion, not hidden anatomical joint measurements.
+    Zero endpoints retain the reviewed R07 poses and source camera trajectory.
+    """
+    values=at(frame,*_LATE_LOAD_KEYS)
+    return dict(zip(('head_y','near_shoulder_y','near_fist_y','far_arm_y','hem_y'),values))
+
+
+def wide_layout(frame):
+    """Measured screen landmarks converted to the shared chamber camera."""
+    h=at(frame,(8058,526.5,181.5,57),(8074,534.75,198,56.88),(8087,537.5,211.25,56.88),
+         (8098,539.5,217.5,57.5),(8117,543.5,221.75,58.12))
+    load=late_load_offsets(frame)
+    h=(h[0],h[1]+load['head_y'],h[2])
+    camera=wide_camera(frame)
+    h=(*_world(frame,*h[:2]),h[2]*camera[2]/960)
+    return camera,{'Skull':h,'Hip':(449,313,1),
+        'KneeL':(399,288,1),'KneeR':(531,294,1),
+        'FootL':(409,349,1),'FootR':(482,349,1)}
+
+
+def _deform(q, fn):
+    result=list(fn(q[0],q[1]))
+    for part in q[2:]:
+        if isinstance(part,str):result.append(part)
+        else:
+            values=[]
+            for i in range(0,len(part),2):values.extend(fn(part[i],part[i+1]))
+            result.append(tuple(values))
+    return result
+
+
+def _keyshape_delta(current, initial, target, weight):
+    """Add an authored first-pose contour correction, without moving anchors.
+
+    Each cubic keeps its own control points. The correction becomes exactly
+    zero at the established 8098 pose; it is not a straight limb/skeleton warp.
+    """
+    if not (len(current)==len(initial)==len(target)):
+        raise ValueError('Body key contours must have the same cubic topology')
+    result=[]
+    for now,before,want in zip(current,initial,target):
+        if isinstance(now,str):
+            if now!=before or now!=want:raise ValueError('Body key contour command mismatch')
+            result.append(now)
+        elif isinstance(now,(tuple,list)):
+            if not (len(now)==len(before)==len(want)):
+                raise ValueError('Body key contour control point mismatch')
+            result.append(tuple(n+weight*(b-a) for n,a,b in zip(now,before,want)))
+        else:result.append(now+weight*(want-before))
+    return result
+
+
+def draw_character(p,frame,controls):
+    if not 8058<=frame<=8117:
+        raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
+    hx,hy,r=controls['Skull'];dx=hx-539.5;dy=hy-217.5
+    load=late_load_offsets(frame)
+    # Observed silhouette anchors: the loaded fist moves differently from the
+    # descending shoulder. Hidden anatomical joint positions are not assumed.
+    left=at(frame,(8058,459,228),(8074,459,238.5),(8087,461,250),
+            (8098,463,255.5),(8117,465,260.5))
+    hand=at(frame,(8058,396.25,278.75),(8074,396,273.25),(8087,396.75,272.25),
+            (8098,398,271),(8117,397,276.5))
+    right=at(frame,(8058,531,245,596,291),(8074,533,255,594,302),
+             (8087,535,267,592,308.5),(8098,538,273,590,313),(8117,541,279,595,319))
+    # Source load impacts couple the front/shoulders but change the near
+    # elbow bend around a separately responding fist. Both far-arm endpoints
+    # share their measured translation. Lower legs and feet below stay fixed.
+    left=(left[0],left[1]+load['near_shoulder_y'])
+    hand=(hand[0],hand[1]+load['near_fist_y'])
+    right=(right[0],right[1]+load['far_arm_y'],right[2],right[3]+load['far_arm_y'])
+    left=_world(frame,*left);hand=_world(frame,*hand)
+    right=(*_world(frame,*right[:2]),*_world(frame,*right[2:]))
+    hip_screen=at(frame,(8058,449,321),(8074,450,328.5),(8087,450,330.5),
+                  (8098,450,332),(8117,451,337.5))
+    hip_screen=(hip_screen[0],hip_screen[1]+load['hem_y'])
+    hipdy=_world(frame,*hip_screen)[1]-332
+    # The first frame has a visibly bent elbow and a broad loose shirt front.
+    # Keep the already established late pose instead of straightening the
+    # early arm by interpolating only hand and shoulder translations.
+    early_weight=at(frame,(8058,1),(8074,.6),(8087,.18),(8098,0),(8117,0))[0]
+    warp_group='torso'
+    def upper(x,y):
+        if warp_group=='left':
+            t=max(0,min(1,(x-406)/55))
+            return (x+(hand[0]-398)*(1-t)+(left[0]-463)*t,
+                    y+(hand[1]-271)*(1-t)+(left[1]-255.5)*t)
+        if warp_group=='right':
+            return (right[0]+(x-538)*(right[2]-right[0])/52,
+                    right[1]+(y-273)*(right[3]-right[1])/40)
+        t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
+        sx=(left[0]-463)*(1-mix)+dx*.75*mix
+        sy=(left[1]-255.5)*(1-mix)+dy*.75*mix
+        body=(x+sx*t,y+sy*t+hipdy*(1-t))
+        if warp_group=='junction':
+            # The visible front surface and the far shoulder share a real
+            # contour point. Couple their right edge to the same pose warp;
+            # a height-damped torso warp separated them during the crouch.
+            j=max(0,min(1,(x-510)/25))
+            arm=(right[0]+(x-538)*(right[2]-right[0])/52,
+                 right[1]+(y-273)*(right[3]-right[1])/40)
+            return body[0]*(1-j)+arm[0]*j,body[1]*(1-j)+arm[1]*j
+        return body
+    def initial_upper(x,y):
+        # R03's exact 8058 mapping, including camera offset, is the reference
+        # for the correction. Targets below are observed SCREEN coordinates.
+        if warp_group=='left':
+            t=max(0,min(1,(x-406)/55))
+            return x-1.75*(1-t)-4*t,y+10.75*(1-t)-24.5*t
+        if warp_group=='right':
+            return 531+(x-538)*65/52,248+(y-273)*46/40
+        t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
+        body=(x+(-4*(1-mix)-9.75*mix)*t,
+              y+(-24.5*(1-mix)-24.75*mix)*t-8*(1-t))
+        if warp_group=='junction':
+            j=max(0,min(1,(x-510)/25))
+            arm=(531+(x-538)*65/52,248+(y-273)*46/40)
+            return body[0]*(1-j)+arm[0]*j,body[1]*(1-j)+arm[1]*j
+        return body
+    def grad(xy,cols,early=None):
+        a=(*upper(*xy[:2]),*upper(*xy[2:]))
+        if early is not None and early_weight>0:
+            b=(*initial_upper(*xy[:2]),*initial_upper(*xy[2:]))
+            target=(*_world(8058,*early[:2]),*_world(8058,*early[2:]))
+            a=_keyshape_delta(a,b,target,early_weight)
+        return p.grad(a,cols)
+    def path(q,fill=None,stroke=INK,width=2.2,warp=False,early=None):
+        current=_deform(q,upper) if warp else q
+        if early is not None and early_weight>0:
+            before=_deform(q,initial_upper) if warp else q
+            target=_deform(early,lambda x,y:_world(8058,x,y))
+            current=_keyshape_delta(current,before,target,early_weight)
+        p.path(current,fill,stroke,width)
+    def line(q,col,w=1.2,warp=False,early=None):
+        path(q,None,col,w,warp,early)
+
+    # The far foot is observed between the trouser cuff and foreground bank.
+    # Preserve its planted toe anchor (472,350); the wide dark left edge is
+    # authored separately from the gray interior so the warm rim cannot
+    # replace that silhouette. Hidden sole anatomy is not reconstructed.
+    path([493,329,(488,329,484.5,331.5,484.0,334.7),
+          (484.0,337.3,480.1,339.9,476.5,342.2),
+          (474.2,344.2,472.9,347.0,472,350),
+          (480,350,489,350,497.8,349.5),
+          (497.8,347.0,497.1,344.4,501,337),
+          (498,333,496,330,493,329),'Z'],INK,INK,2.3)
+    # Source8098 dark-band inner edge: roughly x485 at y338, x481 at
+    # y342, x477 at y345 and x475 at y348. The gray surface remains visibly
+    # narrow beneath the cuff; the bank still performs the sole occlusion.
+    path([486.3,335.6,(486.1,338.9,484.3,340.4,480.6,342.6),
+          (478.2,343.8,476.0,346.2,474.9,349.1),
+          (474.8,350.0),(481,350.2,490,350.1,497.0,349.6),
+          (496.3,347.5,495.9,345.8,497.4,342.4),
+          (493.9,339.5,490.4,336.7,486.3,335.6),'Z'],
+         p.grad((486,336,489,349),['59566b','5a586e','656379']),None,0)
+    # The pale interior highlight is confined to the descending middle
+    # section, not a golden line running from the cuff to the floor.
+    rim=[484.2,340.5,(484.0,341.8,481.7,343.5,480.0,344.2),
+         (478.7,344.9,477.6,346.2,476.8,347.4)]
+    line(rim,p.grad((484.2,340.5,476.8,347.4),
+         [(0,'b9aaa500'),(.20,'b9aaa521'),(.52,'c5b6ab54'),
+          (.78,'c6bcb45c'),(1,'bbb2b000')]),3.7)
+    line(rim,p.grad((484.2,340.5,476.8,347.4),
+         [(0,'bdb1ab00'),(.20,'bcb0ab55'),(.50,'c2b3a8d0'),
+          (.78,'c5b9b0fa'),(1,'b9b0af00')]),1.85)
+    # A separate short warm return is visible at the right arch beside the
+    # dark cuff. It brightens downward and is partly buried by the bank.
+    return_rim=[495.4,343.9,(494.9,345.5,495.0,347.0,496.2,348.6)]
+    line(return_rim,p.grad((495.4,343.9,496.2,348.6),
+         [(0,'b4a38a00'),(.42,'b9a88e3b'),(.78,'d1bfa965'),
+          (1,'ddd0c75c')]),3.4)
+    line(return_rim,p.grad((495.4,343.9,496.2,348.6),
+         [(0,'baaa9200'),(.40,'b6a28b8c'),(.75,'d8c8b9eb'),
+          (1,'e1d6cde6')]),1.9)
+    path([420,338,(418.5,342,418.5,347,419,350),(423,351,427,351,428,349),
+          (424,347,423,343,423,338),'Z'],'676274',INK,1.9)
+    line([420,339,(420,344,422,347,425,349)],'cbb38e',1.5)
+
+    # Source-visible far trouser cuff: its outer edge turns downward earlier
+    # and its lower opening is left of the old long, pointed wedge. Keep the
+    # upper knee anchor and planted foot; only the observed cloth changes.
+    path([488,305,(504,296,522,289,539,291),(541,292,541,294,538,298),
+          (528,314,515,333,506,344),(503,347,500,348,498,345),
+          (491,339,485,334,481,330),(485,322,491,313,488,305),'Z'],
+         p.grad((503,305,511,345),['434252','3b3b49','292a39']),INK,2.5)
+    # A low-contrast lit plane replaces the old hard diagonal slab and the
+    # long interior cuff stroke that is not evident in the source frames.
+    path([530,301,(522,314,514,327,501,339),(502,342,504,344,505,344),
+          (516,329,528,312,536,298),'Z'],
+         p.grad((521,311,505,340),[(0,'655c6810'),(.5,'6b626b50'),
+                                      (1,'8d7a7a35')]),None)
+
+    # Near/left trouser leg with cloth taper, cuff stitching and the very thin
+    # gold light on its inner contact edge.
+    path([389,275,(386,279,388,299,390,312),(391,328,393,341,396,346),
+          (400,349,410,351,416,347),(420,344,421,335,420,326),
+          (418,309,417,297,413,283),(406,276,396,273,389,275),'Z'],
+         p.grad((389,285,418,326),['4a4857','393743','2c2c39']),INK,2.8)
+    path([390,287,(390,309,394,337,398,343),(401,346,409,347,414,344),
+          (409,345,402,339,401,328),(398,311,399,299,401,291)],'292a38',None)
+    line([418,315,(420,333,420,341,416,346)],'e4c298',2)
+    line([399,342,(405,344),(412,343)],'171822',1.05)
+
+    # One broad folded shirt front bridges the visible legs. A separately
+    # outlined pelvis band is not present in the source; it created the R04
+    # bag-like seam. Keep both trouser contours/contact positions above intact.
+    warp_group='torso'
+    path([477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
+          (542,296,536,301,527,305),(505,313,482,321,462,329),
+          (450,334,439,334,428,326),(419,319,414,310,412,299),
+          (417,281,450,270,477,264),'Z'],
+         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5,True,
+         early=[475,238,(478,254,486,274,505,276),(517,275,529,269,537,268),
+          (543,272,541,278,532,284),(508,294,484,305,464,315),
+          (456,321,449,323,441,321),(428,319,419,313,416,305),
+          (408,291,432,267,475,238),'Z'])
+    path([425,286,(418,294,418,310,425,321),(432,327,440,330,449,329),
+          (434,326,429,317,429,306),(424,298,422,291,425,286)],'292d43',None,warp=True,
+         early=[430,268,(421,275,416,289,418,301),(421,311,435,316,446,319),
+          (430,315,426,309,425,299),(422,288,426,276,430,268)])
+    line([474,308,(481,308,490,304,497,301)],'313548',1.2,True,
+         early=[474,287,(480,285,484,284,488,283)])
+
+    # Observed U-shaped front below the head. Its exact anatomical label is
+    # uncertain; the source outline, contact and occlusion are the evidence.
+    # R06's small isolated neck oval ended too high. The source front reaches
+    # y278 at 8058 and about y306 at 8098, then joins a shaded shoulder fold.
+    warp_group='junction'
+    path([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287),
+          (540,282,544,277,547,273),(543,277,538,278,535,276),
+          (536,270,539,265,542,259),(523,257,500,251,488,251),
+          (484,254,480,258,478,261),'Z'],
+         grad((492,270,527,302),['44475e','55596f','777384'],early=(489,242,519,274)),None,warp=True,
+         early=[475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267),
+          (531,263,534,255,535,250),(532,253,524,253,521,251),
+          (518,249,521,239,524,234),(511,235,491,227,484,224),
+          (481,228,478,231,475,233),'Z'])
+    # Only the visible U contour is inked. The upper-right surface reaches
+    # the shared shoulder point without an invented closing capsule edge.
+    # Start the visible ink below the sleeve; preserve the covering fill.
+    line([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287)],INK,2.1,True,
+         early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267)])
+    # Two short folds remain visible in the relaxed front. The extra long
+    # strain branches appear in the exact source at8070, persist through8115,
+    # and disappear at8116. This changes surface marks, not the body motion.
+    strained=8070<=frame<=8115
+    fold_color='2c3048' if strained else '3b3d53'
+    fold_left=[496,289,(500,289.7,504,292,508,293.5)]
+    fold_left_early=[491.8,260.5,(497,261.2,502,264.5,506.4,266.0)]
+    fold_right=[519,293,(523,290,527,286,531,284)]
+    fold_right_early=[513.5,266,(518,263,523,258,528,255.5)]
+    line(fold_left,'30364d30',3.5,True,early=fold_left_early)
+    line(fold_left,fold_color,1.5,True,early=fold_left_early)
+    line(fold_right,'30364d30',3.5,True,early=fold_right_early)
+    line(fold_right,fold_color,1.5,True,early=fold_right_early)
+    if strained:
+        # Early targets are interpolation controls for the observed8070+
+        # branch, not a claim of a visible crease in the hidden8058 state.
+        long_fold=[509.5,273.5,(509.5,280,506.7,288.5,508,293.5)]
+        long_early=[503.916,239.271,(504.031,244.494,500.284,257.228,506.4,266.0)]
+        line(long_fold,grad((509.5,273.5,508,293.5),
+             [(0,'242a4000'),(.18,'242a4050'),(.8,'242a4068'),
+              (1,'30364c38')],early=(503.916,239.271,506.4,266.0)),
+             4.5,True,early=long_early)
+        line(long_fold,grad((509.5,273.5,508,293.5),
+             [(0,'25283f00'),(.15,'25283fa0'),(.45,'20253df0'),
+              (.8,'242a42ee'),(1,'30364cb0')],
+             early=(503.916,239.271,506.4,266.0)),1.85,True,early=long_early)
+        right_branch=[528,279,(527,284,524,290,519,293)]
+        right_early=[519.697,251.469,(518.647,257.613,515.417,262.621,513.5,266.0)]
+        line(right_branch,'252b4140',4.0,True,early=right_early)
+        line(right_branch,'2e324ac9',1.5,True,early=right_early)
+    # The warm rim turns from below the head into the shoulder. Its source
+    # path is an inward turn, not a straight segment closing a neck capsule.
+    line([542,268,(540,272,540,275,544,275),(545,275,546,274,547,273)],
+         'e5c895',2.1,True,
+         early=[523,236,(520,241,518,247,520,250),(523,252,530,253,534,252)])
+
+    # Loose U-shaped cloth below the loaded sleeve, observed in both exact
+    # source poses. Draw before the arm/cuff so its upper part is occluded.
+    warp_group='left'
+    path([471,264,(478,268,480,271,478,277),(476,286,473,291,466,292),
+          (459,293,453,287,454,282),(459,279,462,272,464,266),
+          (467,266,469,265,471,264),'Z'],
+         grad((465,266,465,292),['86818c','777584','686c80'],early=(467,240,464,265)),INK,2.0,True,
+         early=[468,239,(474,240,477,243,474,250),(472,261,470,265,464,265),
+          (458,266,454,263,454,257),(458,254,461,246,462,240),
+          (465,241,466,240,468,239),'Z'])
+
+    # Source-visible far shoulder/arm overlap, authored as connected surfaces.
+    # R06 left a narrow background gap and a fully closed oval outline.
+    # The shared source surface and compact dark overlap repair that junction.
+    # Preserve that observed dark overlap, without asserting a hidden joint.
+    warp_group='right'
+    path([543,270,(543,274,540,277,540,280),(540,284,542,287,546,288),
+          (548,289,546,284,546,281),(545,277,547,274,548,272),
+          (547,271,545,270,543,270),'Z'],'111020',None,warp=True,
+         early=[535,254,(533,257,533,260,531,263),(529,266,530,268,536,269),
+          (541,270,541,267,539,264),(537,261,536,257,535,254),
+          (535,254,535,254,535,254),'Z'])
+    path([541,277,(542,277,543,278,544,278),(542,278,542,280,542,281),
+          (541,280,540,279,541,277),'Z'],'48465a',None,warp=True,
+         early=[533,260,(534,260,535,261,536,263),(534,264,532,264,531,263),
+          (531,262,532,261,533,260),'Z'])
+    line([541,269,(543,269,546,269,548,269)],'d8bd94',2.0,True,
+         early=[529,265,(528,269,533,270,538,269)])
+
+    # The far sleeve has a rounded lit upper plane and a bent lower fold.
+    # Retain its shared shoulder start and the established overlap surfaces;
+    # only the source-visible outer/lower contour is stroked.
+    far_outline=[547,273,(549,268.0,556,268.5,562,275.5),
+          (571,282,580,291,585,298),(589,303,589,308,584,311.5),
+          (575,312.5,562,306.2,553,300.5),(548,297,544,292,542,288.5)]
+    far_early=[535,250,(539,245,547,243,556,247),
+          (566,252,578,261.7,587.8,270),(594.1,275,596.4,283.6,590.2,287.8),
+          (581.1,291,565.9,288.8,553.8,284.6),(546.9,282,541.1,278.8,540,273)]
+    path(far_outline+[(544,288.5,547,285,546,281),(545,278,546,275,547,273),'Z'],
+         grad((546,282,582,297),['7b798d','c9bec4','b8a7af'],early=(539,264,580,266)),None,warp=True,
+         early=far_early+[(541,270,540,269,538,267),(540,262,536,256,535,250),'Z'])
+    # The alpha ramp runs across the shadow leading edge, not along the
+    # sleeve. Its zero-alpha edge removes the hard cut seen in actual065c.
+    # This local material refinement leaves the shared shoulder unchanged.
+    path([546.5,283,(552,287,564,292,574,298),(579,301,584,301,586,302),
+          (587,306,583,309,577,310),(565,307,552,302,545,293),'Z'],
+         grad((546.5,283,541.8,292.75),
+              [(0,'625f7600'),(.15,'625f7612'),(.45,'6b627965'),
+               (.8,'71637baa'),(1,'71637bb8')],early=(541,271,538.5,284.3)),None,warp=True,
+         early=[541,271,(550,272.5,562,275,578,278),(586,277,592,279,594,281),
+          (593,286,585,289,579,289),(563,287,548,282,542,276),'Z'])
+    line(far_outline,INK,2.6,True,early=far_early)
+    sleeve_rim=[550,270,(556,270.5,562,274,568,280),(574,286,579,290,583,296)]
+    sleeve_rim_early=[539,247,(546,244.5,555,247,562,251.5),
+                      (574,258,584,267,590,274)]
+    line(sleeve_rim,'e2c8ab42',4.1,True,early=sleeve_rim_early)
+    line(sleeve_rim,'f1d8b2',2.35,True,early=sleeve_rim_early)
+    line([544,275,(551,276,560,279,568,281)],'211d31',1.95,True,
+         early=[539,266,(550,264,565,262,576,264.5)])
+    bent_fold=[550,290,(556,294,563,297,570,299),(565,297,562,294,560,291)]
+    bent_fold_early=[550,277,(557,280.5,566,282,578,278),
+                    (573,275,568,271,564,268)]
+    line(bent_fold,'675b753e',3.8,True,early=bent_fold_early)
+    line(bent_fold,'746879',1.45,True,early=bent_fold_early)
+
+    # Loaded near hand / forearm, with explicit knuckle and finger lines.
+    warp_group='left'
+    # Source-specific hand cap and angular lower block. The upper forearm
+    # and motion controls stay fixed. The observed lower return below is
+    # authored at intermediate poses so the wrist band meets its surface.
+    hand_outline=[388.2,262.9,(389.8,260.8,391.8,259.3,394.0,259.5),
+          (395.5,257.9),(398.0,258.0,401.0,262.0,404,267),
+          (412,270,425,262,436,259),(441,257,446,257,449,260),
+          (454,266,454,274,450,278),(439,282,425,286,411,288),
+          (404,290,400,286,399,283),(393.0,284.7),
+          (390.5,281.6,387.6,276.6,386.4,272.2),
+          (385.9,268.4,386.9,265.4,388.2,262.9),'Z']
+    hand_early=[386.25,269.75,(387.7,267.7,389.0,266.1,389.9,265.8),
+          (396.6,265.7),(398.2,266.2,399.0,270.8,402.25,274.75),
+          (399,268,399.5,252,407,247),(418,242,432,236,443,234.5),
+          (448,238,451,248,447,254),(437,256,427,257,420,260),
+          (416,268,408,286,397.25,290.75),(390.3,287.6),
+          (386.6,284.5,384.5,279.4,384.0,275.7),
+          (384.1,273.7,385.2,271.5,386.25,269.75),'Z']
+    hand_current=_deform(hand_outline,upper)
+    if early_weight>0:
+        hand_current=_keyshape_delta(hand_current,
+            _deform(hand_outline,initial_upper),
+            _deform(hand_early,lambda x,y:_world(8058,x,y)),early_weight)
+    if frame<8098:
+        # Source-visible lower-edge landmarks constrain these fitted cubics.
+        # Rows: lower elbow return under the cuff, first lower cubic, second
+        # lower cubic. This is a projected contour, not an anatomical joint.
+        # The two controls before the cuff endpoint remain exactly as before.
+        # At8087 chalk hides part of the lower hand; retain its old controls.
+        lower=at(frame,
+            (8058,447,254,437,256,427,257,420,260,
+                  416,270,408,288,397.25,290.75),
+            (8070,446.772,264.6,436.544,267.1236,425.334,265.3504,
+                  422.3,267.6,418.7,275.022,407.8,288.0255,397.039,287.6),
+            (8074,446.73,267.6,436.46,270.3047,425.025,269.4691,
+                  423.2,270.4,419.5,280.4653,407,281.1858,397,286.4),
+            (8077,446.935,270.5,436.6,271.8088,424.928,274.5629,
+                  423,273.3,419.7,285.5582,407,278.5501,397.101,286.6),
+            (8080,447.402,273,436.919,275.3008,424.707,275.3833,
+                  423,277.8,419.7,285.5782,407.5,280.9712,397.332,284.808),
+            (8087,448.249,280.7,437.498,283.5201,424.306,281.7796,
+                  417,287.8,405.225,285.895,400.505,285.855,397.75,284.25),
+            (8098,450,278,439,282,425,286,411,288,
+                  404,290,400,286,399,283))
+        lower_world=[]
+        for i in range(0,len(lower),2):
+            lower_world.extend(_world(frame,lower[i],lower[i+1]))
+        hand_current[7]=(*hand_current[7][:4],*lower_world[:2])
+        hand_current[8]=tuple(lower_world[2:8])
+        hand_current[9]=tuple(lower_world[8:14])
+    p.path(hand_current,
+         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f'],early=(423,242,413,276)),INK,2.3)
+    path([399,276,(411,282,427,276,445,273),(449,271,452,270,452,270),
+          (452,279,429,284,411,288),(404,289,401,284,399,281)],'9d94a6',None,warp=True,
+         early=[397.25,283.75,(410,276,410,264,421,260),(433,255,445,253,447,253),
+          (445,257,425,260,418,270),(410,282,403,287,397.25,288.75)])
+    # Keep the existing forearm light segment. The hand's light is inset
+    # separately so it no longer replaces the dark knuckle silhouette.
+    hand_rim=[388.8,265.2,(391.0,263.5,392.4,264.0,394.8,261.4),
+              (396.5,260.0,398.6,261.6,400,263)]
+    hand_rim_early=[386.4,275.5,(389.1,274.3,389.2,268.8,392.0,268.8),
+                    (394.7,268.9,397.0,270.0,398.25,270.75)]
+    line(hand_rim,'dfc4a64d',3.7,True,early=hand_rim_early)
+    line(hand_rim,'e9d1b1',1.8,True,early=hand_rim_early)
+    line([400,263,(405,268,411,268,418,266),(437,259),(444,259)],
+         'edd0a0',2.6,True,
+         early=[398.25,270.75,(401,271,397.5,257,406,247),
+                (438,235.5),(443,234.5)])
+
+    # Internal folded marks receive their own observed8058 target, matching
+    # the outer hand's pose correction rather than only its generic arm warp.
+    line([391.3,263.8,(392.6,264.8,394.0,268.5,396.2,270.7),
+          (398.6,272.4),(397.3,275.0),
+          (394.1,273.2,391.9,269.4,390.3,266.1)],'292638',1.35,True,
+         early=[388.8,275.5,(389.8,276.8,391.2,279.0,392.6,280.1),
+          (394.1,281.1),(393.0,282.7),
+          (390.7,281.8,388.8,279.7,387.4,277.1)])
+    line([396.1,262.8,(398.0,264.0,400.0,267.3,401.5,270.0),
+          (400.4,272.2)],'292638',1.3,True,
+         early=[391.6,271.6,(393.1,272.9,396.0,275.1,397.0,276.7),
+          (395.7,279.2)])
+    line([387.8,267.5,(389.0,271.3,390.9,275.6,393.9,277.2),
+          (395.8,276.4)],'292638',1.4,True,
+         early=[386.3,277.4,(387.8,280.5,390.0,283.2,392.6,284.6),
+          (393.6,282.8)])
+    # The source shows a short folded return, not the former large oval.
+    # Its obscured late portion is not assigned hidden anatomical detail.
+    line([397.5,275.0,(400.0,274.6),(401.5,271.5),(403.0,270.2)],
+         '302a3d',1.25,True,
+         early=[393.0,281.7,(395.0,279.9),(396.0,277.7),(397.2,275.8)])
+
+    # Visible hand/forearm surface boundary, measured in the source screen.
+    # Its oblique8058/8077 band rotates nearly vertical at8082; explicit
+    # source8078..8086 keys retain that turn rather than a visibility switch.
+    # The lower late endpoint is where chalk occludes it, not hidden anatomy.
+    sx,sy,txw,tyw,ex,ey=at(frame,
+        (8058,400.5,269.0,398.8,273.7,410.0,280.0),
+        (8070,403.0,267.0,400.5,273.0,410.4,280.6),
+        (8074,403.7,266.4,400.7,271.6,409.2,280.7),
+        (8077,404.0,266.7,401.0,271.4,408.5,281.5),
+        (8078,404.0,266.7,401.0,271.5,407.8,281.3),
+        (8079,404.2,266.8,401.2,271.5,407.4,281.3),
+        (8080,404.4,267.0,401.5,271.6,406.8,281.0),
+        (8081,404.7,267.6,401.7,271.6,406.5,280.6),
+        (8082,405.3,268.5,402.9,272.0,404.8,279.8),
+        (8083,405.7,269.1,403.2,271.8,404.4,279.3),
+        (8084,407.0,269.7,405.1,272.4,406.7,280.8),
+        (8085,407.5,270.0,405.3,272.5,406.5,280.3),
+        (8086,407.0,269.9,405.1,272.5,406.0,279.0),
+        (8087,407.2,270.0,405.1,272.2,405.8,279.5),
+        (8098,409.5,271.4,406.4,273.3,405.8,279.5),
+        (8117,408.5,276.3,405.6,278.6,404.8,285.7))
+    wrist_band=[sx,sy,(sx-.35,sy+.75,txw-.25,tyw-1.3,txw,tyw),
+        (txw+(ex-txw)*.2,tyw+(ey-tyw)*.25,
+         txw+(ex-txw)*.75,tyw+(ey-tyw)*.85,ex,ey)]
+    def wrist_world(x,y):
+        # Use the existing independently responding fist/forearm load,
+        # without altering either joint trajectory or the planted contacts.
+        bend=max(0,min(1,(x-406)/55))
+        return _world(frame,x,y+load['near_fist_y']*(1-bend)
+                      +load['near_shoulder_y']*bend)
+    wrist_band=_deform(wrist_band,wrist_world)
+    wrist_scale=wide_camera(frame)[2]/960
+    wrist_width=at(frame,(8058,2.7),(8077,2.6),(8083,2.4),
+                   (8098,2.9),(8117,2.8))[0]*wrist_scale
+    line(wrist_band,'18132270',wrist_width+.75*wrist_scale)
+    line(wrist_band,INK,wrist_width)
+
+    # Near short sleeve, deliberately layered over the arm at its correct seam.
+    path([440,257,(448,258,450,254,457,255),(463,256,469,255,475,261),
+          (474,268,473,275,467,279),(459,281,450,283,444,282),
+          (446,276,445,264,440,257),'Z'],
+         grad((448,256,467,279),['8a8388','706d78','565a6e'],early=(447,231,462,254)),INK,2.2,True,
+         early=[439,232,(448,231,451,230,458,228),(464,228,467,234,471,233),
+          (471,238,472,245,465,249),(459,252,452,254,448,254),
+          (450,246,447,237,439,232),'Z'])
+    # Keep the cuff silhouette/arm seam, but inset the warm ridge. In the
+    # source it follows a dark rolled edge; it does not paint over that edge.
+    cuff_rim=[443,263,(448,261,454,260,460,259),(465,256.5,467,260,472,260.5)]
+    cuff_rim_early=[442,233.2,(448,231.8,452,230.6,456,230.5),
+                    (461,229.8,464,234,469,235.2)]
+    cuff_shadow=_deform(cuff_rim,lambda x,y:(x,y+2.35))
+    cuff_shadow_early=_deform(cuff_rim_early,lambda x,y:(x,y+2.35))
+    line(cuff_shadow,'34273736',5.0,True,early=cuff_shadow_early)
+    line(cuff_shadow,'352b3b74',2.8,True,early=cuff_shadow_early)
+    line(cuff_rim,'d9b99145',4.2,True,early=cuff_rim_early)
+    line(cuff_rim,'f0d6b5',2.1,True,early=cuff_rim_early)
+    line([442,259,(447,266,447,277,445,280)],'3f3a4d',1.5,True,
+         early=[441,234,(448,238,450,248,447,253)])
+
+    draw_head(p,hx,hy,r,source_frame=frame)

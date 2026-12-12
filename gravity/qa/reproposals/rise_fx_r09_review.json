@@ -1,0 +1,309 @@
+{
+  "schema": "gravity-fx-proposal/1",
+  "status": "FROZEN_PROPOSAL_AWAITING_ACTUAL_BLENDER_KEYFRAME_GATE",
+  "file": "qa/reproposals/rise_fx_r09.py",
+  "sha256": "5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df",
+  "base": {
+    "file": "rise_fx.py",
+    "sha256": "434b8b8c4fcb499c9103291d7f2285d56607e8bd2690a7d4432e70e2954bf01f"
+  },
+  "review": {
+    "file": "qa/rise_r08_motion_actual_review.json",
+    "sha256": "6a4adabe1cdd76e015eb7bdc35c222906b96666ad3b51b96e0f8ef33c99d5373"
+  },
+  "source_frames": [
+    8058,
+    8117
+  ],
+  "rendered_proposal_frames": [],
+  "changes": [
+    {
+      "fail": "PARTICLE_FIELD_R08",
+      "delta": "Keep8071 onset and8097 end.218 authored grains replace310; staged births,7 lower clusters, unequal size/orientation/opacity,6 early label scouts and later main upper migration. Screen landmarks use the existing camera inverse; camera itself unchanged.",
+      "numeric_filter_not_source_counts": {
+        "8076_native_grains": [
+          262,
+          70
+        ],
+        "8083_native_grains_above_y250": [
+          74,
+          6
+        ]
+      },
+      "uncertainty": "Populations and colours are authored approximations from original-frame observation, not measured source counts.8071 new5 grains may be too subtle after sampling; actual render must establish visible onset."
+    },
+    {
+      "fail": "CHALK_JOIN_R08",
+      "delta": "Separated deterministic windows follow the unchanged full bone contours. Large circle retains lower-right gap through8091 and becomes full8092. Long-bone cap/shaft junctions remain separate until8092. Short bone becomes full8091. All window sets only grow, so revealed contour pixels do not intentionally retract.",
+      "uncertainty": "Arc windows reflect observed gap locations, with finite manual placement uncertainty. The native mature chalk width/grain residual is retained and still needs its own appearance decision."
+    },
+    {
+      "fail": "ARROW_REVEAL_R08",
+      "delta": "Replace one continuous top-down prefix with separated shaft fragments8090–8095; mature shaft8096. Two head branches grow separately8095–8097; full8098. Label helper and mature arrow anchors unchanged.",
+      "uncertainty": "Both shafts share normalized reveal schedule although their individual source grains differ. Verify original-pixel visibility and lengths at8091/8093/8096."
+    },
+    {
+      "fail": "PRESSURE_APPEARANCE_R08",
+      "delta": "Nine unequal white streak trajectories replace11 warm, similarly spaced fixed-length tracks. Source-native pixel knots set different heights and landing times; lengths grow to~26–29px, floor positions follow the observed groups, and faint tails remain through8114.",
+      "uncertainty": "Unoccluded knots are observed within~1–3native pixels. Occluded/missing short intervals interpolate adjacent landmarks; alpha/width are authored values and require native-image comparison. No claim of exact opacity recovery."
+    }
+  ],
+  "preserved": [
+    "body impact8099/8108",
+    "camera",
+    "all mature bone/arrow paths and landmarks",
+    "_map_path/_lerp_point/_bone_targets/_posed_bones",
+    "shared head/chalk/label helpers",
+    "active production files"
+  ],
+  "source_evidence": [
+    {
+      "path": "private_reference/qa/r08_motion_independent/manifest.json",
+      "sha256": "00a901d3ebf49d807942d9f91b52205cf4213b15f79053ed25973b1211564d36"
+    },
+    {
+      "path": "private_reference/qa/r08_motion_independent/CIRCLE_CLOSURE_008087_008093.png",
+      "sha256": "3f0b24cfe8dcc74ba705dc83fdc836d1b23f15dcde69c07fec98c1abe80a35d4"
+    },
+    {
+      "path": "private_reference/qa/r08_motion_independent/BONE_SOURCE_008085_008093.png",
+      "sha256": "17a9d3c89080ee72bf1c7fde114c31b29a051c96bda38affa4628c039923b1ae"
+    },
+    {
+      "path": "private_reference/qa/r08_motion_independent/PRESSURE_SOURCE_008100_008114_GRID.png",
+      "sha256": "bc47c686ac077c1c4b0361c0a369e993b23e7cc746d711401529205405212c04"
+    },
+    {
+      "path": "private_reference/qa/r08_motion_independent/PRESSURE_SOURCE_DETAIL_008101_008106.png",
+      "sha256": "98b07590c81dc098c926a42991c4c2d740631f63f9151b1853afe2672755c50c"
+    }
+  ],
+  "source_command_filter": {
+    "status": "SOURCE_COMMAND_FILTER_ONLY_NOT_VISUAL_PASS",
+    "frames_checked": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "unchanged_constants": [
+      "LEFT_BONE",
+      "RIGHT_BONE",
+      "HIP_CIRCLE",
+      "SMALL_CIRCLE",
+      "ARROW_L",
+      "ARROW_R",
+      "_BONE_NAMES",
+      "_BONE_BASE",
+      "_BONE_SCREEN_KEYS",
+      "_ARROW_TIPS"
+    ],
+    "unchanged_functions": [
+      "_map_path",
+      "_lerp_point",
+      "_bone_targets",
+      "_posed_bones"
+    ],
+    "exact_mature_native_emission_equal_frames": [
+      8098,
+      8099,
+      8115,
+      8116,
+      8117
+    ],
+    "reveals_valid_nested_intervals": true,
+    "all_commands_finite": true,
+    "particle_command_comparison": [
+      {
+        "frame": 8071,
+        "r08": {
+          "grains": 34,
+          "above_design_y250": 0,
+          "above_design_y215": 0
+        },
+        "r09": {
+          "grains": 5,
+          "above_design_y250": 0,
+          "above_design_y215": 0
+        }
+      },
+      {
+        "frame": 8076,
+        "r08": {
+          "grains": 262,
+          "above_design_y250": 0,
+          "above_design_y215": 0
+        },
+        "r09": {
+          "grains": 70,
+          "above_design_y250": 0,
+          "above_design_y215": 0
+        }
+      },
+      {
+        "frame": 8080,
+        "r08": {
+          "grains": 310,
+          "above_design_y250": 32,
+          "above_design_y215": 0
+        },
+        "r09": {
+          "grains": 171,
+          "above_design_y250": 4,
+          "above_design_y215": 0
+        }
+      },
+      {
+        "frame": 8083,
+        "r08": {
+          "grains": 310,
+          "above_design_y250": 74,
+          "above_design_y215": 48
+        },
+        "r09": {
+          "grains": 218,
+          "above_design_y250": 6,
+          "above_design_y215": 6
+        }
+      },
+      {
+        "frame": 8086,
+        "r08": {
+          "grains": 310,
+          "above_design_y250": 93,
+          "above_design_y215": 70
+        },
+        "r09": {
+          "grains": 218,
+          "above_design_y250": 42,
+          "above_design_y215": 11
+        }
+      },
+      {
+        "frame": 8090,
+        "r08": {
+          "grains": 272,
+          "above_design_y250": 103,
+          "above_design_y215": 71
+        },
+        "r09": {
+          "grains": 197,
+          "above_design_y250": 60,
+          "above_design_y215": 30
+        }
+      },
+      {
+        "frame": 8095,
+        "r08": {
+          "grains": 93,
+          "above_design_y250": 73,
+          "above_design_y215": 50
+        },
+        "r09": {
+          "grains": 40,
+          "above_design_y250": 32,
+          "above_design_y215": 15
+        }
+      },
+      {
+        "frame": 8097,
+        "r08": {
+          "grains": 18,
+          "above_design_y250": 18,
+          "above_design_y215": 18
+        },
+        "r09": {
+          "grains": 11,
+          "above_design_y250": 10,
+          "above_design_y215": 5
+        }
+      }
+    ],
+    "pressure_counts": [
+      {
+        "frame": 8100,
+        "pressure_streaks": 1
+      },
+      {
+        "frame": 8101,
+        "pressure_streaks": 2
+      },
+      {
+        "frame": 8102,
+        "pressure_streaks": 6
+      },
+      {
+        "frame": 8103,
+        "pressure_streaks": 7
+      },
+      {
+        "frame": 8104,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8105,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8106,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8107,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8108,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8109,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8110,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8111,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8112,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8113,
+        "pressure_streaks": 9
+      },
+      {
+        "frame": 8114,
+        "pressure_streaks": 9
+      }
+    ],
+    "limitation": "Commands use actual current camera inverse and unchanged shared chalk/label helper, captured without Blender rasterization. No render, silhouette/pixel/temporal/quality PASS is implied."
+  },
+  "next_actual_frame_gate": {
+    "frames": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ],
+    "focus": [
+      "8071 visible unchanged onset",
+      "8077 density/gaps/larger flakes",
+      "8083 sparse upper spray and lower clusters",
+      "8090/8091 lower-right circle and long-bone connection gaps",
+      "8093 shaft fragmentation",
+      "8103 high/low pressure positions and unequal lengths",
+      "8107 floor cluster positions/white brightness"
+    ],
+    "followup": "If representative still corrections are material, inspect actual consecutive formation8085–8097 and impact/pressure8099–8114 in the next justified full60artifact. Confirm closed circle8092, arrowheads8095–8098, body/camera preservation and late fade. No extra unrelated scene.",
+    "comparison_rule": "Same global frame, zero offset, original PNG crops; source left/current native right. No PASS from command checks or best-frame selection."
+  },
+  "runtime_inputs": "Native geometry only. Reference PNGs appear only in private QA evidence and are not opened by proposal code."
+}

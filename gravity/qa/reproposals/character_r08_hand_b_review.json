@@ -1,0 +1,126 @@
+{
+  "status": "FROZEN_PROPOSAL_NOT_RENDERED_NO_VISUAL_PASS",
+  "candidate_path": "qa/reproposals/character_r08_hand_b.py",
+  "candidate_sha256": "6959bf95602475a2da2e71a3e75cbc2a06dbbd788c66661ca860c88c3c8120b9",
+  "base_character_sha256": "48d23a5ea0cc1b3eb95f2025bf2b3f5a174b12163681aa3591d718c5ab93b002",
+  "actual_base_review": "qa/hand_r08_actual_review.json",
+  "source_frames_inspected_for_wrist": [
+    8058,
+    8070,
+    8074,
+    8077,
+    8078,
+    8079,
+    8080,
+    8081,
+    8082,
+    8083,
+    8084,
+    8085,
+    8086,
+    8087,
+    8098,
+    8117
+  ],
+  "separate_diff_hunks": [
+    {
+      "id": "B1_PROJECTED_WRIST_BAND",
+      "scope": "Two native strokes, dark core plus narrow soft edge, behind later chalk FX.",
+      "change": "Add the source-visible hand/forearm boundary. Exact observed8078..8086 shape keys preserve its oblique-to-vertical rotation. The late endpoint stops at the observed chalk occlusion; no hidden continuation is asserted. Existing fist/shoulder load channels drive late response.",
+      "coordinate_uncertainty_design_px": "approximately1 for visible band; greater for antialiased/partly occluded endpoints"
+    },
+    {
+      "id": "B2_EARLY_FINGER_TARGETS",
+      "scope": "Only four8058 internal-line targets; existing late lines stay byte-for-byte unchanged.",
+      "change": "Spread and reposition the early folded marks using source pixel contours: lower return reaches aroundx392.6,y284.6; upper return starts aroundx391.6,y271.6. No whole-hand scale or generic anatomy test."
+    },
+    {
+      "id": "B3_LOWER_RETURN_DEPENDENCY",
+      "scope": "Two lower hand/forearm cubics and their preceding lower endpoint under the cuff, source frames8058..8097.",
+      "cause": "The correct source band endpoint was outside the former fill by up to3.7373designpx at8070. Cropping the band to that wrong silhouette would hide the actual defect.",
+      "change": "Use observed projected lower-edge targets at8058/8070/8074/8077/8080/8087, returning exactly to original8098 geometry. Only the lower endpoint of the preceding curve changes; its two existing controls and all upper forearm cubics are retained. At8058 two lower-return control y values move2px; at8087 the partly chalk-hidden lower-hand controls are retained.",
+      "observed_landmark_examples": [
+        {
+          "frame": 8070,
+          "edge": [
+            412,
+            280.5
+          ],
+          "old_native_edge_at_same_x_y": 272.737
+        },
+        {
+          "frame": 8077,
+          "edge": [
+            412,
+            281.3
+          ],
+          "old_native_edge_at_same_x_y": 273.755
+        },
+        {
+          "frame": 8077,
+          "edge": [
+            430,
+            273.2
+          ]
+        },
+        {
+          "frame": 8087,
+          "edge": [
+            426,
+            284.2
+          ]
+        }
+      ],
+      "inference_limit": "Displayed edge landmarks are observations; cubic control values between them are fitted implementation parameters, not measured anatomical joints. Several thin warm-edged portions have about1-1.5px uncertainty. The filled continuation under the cuff is only occlusion support."
+    }
+  ],
+  "preserved": [
+    "All camera/layout functions, body deformation and coupled load table; head call/expression timing.",
+    "Existing forearm upper contour, gradients, forearm shading and warm rim; only source-observed lower-return geometry changes.",
+    "All existing paths from8098 through8117 are numerically identical to48d; only the new wrist band is added there.",
+    "48d sleeve shadow/tip improvements, cloth/cuff/foot and neck/shoulder surfaces; active source, room/cache/helper/FX and contact producer are untouched."
+  ],
+  "numeric_checks": {
+    "frames": 60,
+    "syntax_compile": "passed",
+    "finite": true,
+    "retained_upper_forearm_cubics_except_lower_cuff_endpoint": true,
+    "unchanged_other_paths_except_four_early_finger_targets": true,
+    "all_existing_paths_identical_8098_8117": true,
+    "max_hand_crossings": 0,
+    "max_finger_outside": 0,
+    "max_band_outside": 0.75395,
+    "worse_shadow_spill": [],
+    "risk_frames": [],
+    "candidate_sha256": "6959bf95602475a2da2e71a3e75cbc2a06dbbd788c66661ca860c88c3c8120b9",
+    "active_sha256": "48d23a5ea0cc1b3eb95f2025bf2b3f5a174b12163681aa3591d718c5ab93b002"
+  },
+  "numeric_limit": "These are sampled contour/centerline and exact-path equivalence checks, not rendered visual approval. The wrist centerline may overlap the existing2.3px silhouette stroke by up to0.75395px; actual stroke join must still be inspected. The unchanged forearm shadow had pre-existing fill outside the original contour in early poses; the candidate does not worsen it, but source-matched actual images must assess the visible blend.",
+  "private_evidence": [
+    "private_reference/body_qa/hand_r08/SOURCE_WRIST_BOUNDARY_5KEYS.png",
+    "private_reference/body_qa/hand_r08/SOURCE_WRIST_8078_8086_GRID.png",
+    "private_reference/body_qa/hand_r08/SOURCE_WRIST_8070_8074.png",
+    "private_reference/body_qa/hand_r08/SOURCE_NATIVE_48D_EARLY_HAND_GRID.png",
+    "private_reference/body_qa/hand_r08/lower_wrist_source_targets.json",
+    "private_reference/body_qa/hand_r08/hand_b_geometry_checks.json"
+  ],
+  "actual_render_gate": {
+    "frames": [
+      8058,
+      8070,
+      8077,
+      8087,
+      8098,
+      8117
+    ],
+    "why_8070_added": "Largest measured band-to-fill mismatch occurs there, between the former five stills.",
+    "inspect": [
+      "Source band joins the actual hand/forearm boundary without a dark spur or floating seam.",
+      "The source-specific lower return remains continuous through the cuff; no extra gray lobe or black hook is created.",
+      "Early fingers are less compact but remain nested, with distinct gray gaps and the retained dark shelf.",
+      "Unchanged shade/lit surfaces blend across the enlarged lower return.",
+      "Late shape/hand contact and all body junctions remain unchanged apart from the added source boundary."
+    ]
+  },
+  "motion_limit": "No normal-speed Hand B render or motion review exists. The prior cloud run used the older cloth source and cannot validate this proposal."
+}
