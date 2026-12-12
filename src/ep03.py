@@ -12,17 +12,17 @@ from .ep02 import track
 from . import ep03_rope as rope_geometry
 CONFIG=json.loads((Path(__file__).resolve().parents[1]/"data/ep03_timeline.json").read_text())
 FPS=base.FPS
-# Remove source story frames 1506..2195 (Day100) completely.
-CUT_START=1506/FPS;CUT_LENGTH=690/FPS
-N_FRAMES=base.N_FRAMES-690;DURATION=N_FRAMES/FPS
+# R08 restores the original story clock, including Day100.
+N_FRAMES=base.N_FRAMES;DURATION=N_FRAMES/FPS
+CUT_START=1506/FPS;CUT_LENGTH=0.
 def source_time(t):
-    return t if t<CUT_START else t+CUT_LENGTH
+    return t
 CENTRES=base.CENTRES;G=base.GROUND_Y
 FLOOR=G+2.
 ANKLE_FLOOR=FLOOR-base.LINE_WIDTH/2
 DETACH=float("inf") # no amputation, no one-arm jump in this revision
 smooth=base.smooth;clamp=base.clamp;mix=base.mix;ramp=base.ramp;pm=base.point_mix
-STYLES={"single":(1,51.),"step":(1,49.),"double":(2,89.),"cross":(2,96.),"open":(2,91.),"triple":(3,113.),"cross_triple":(3,113.),"open_triple":(3,113.),"quad":(4,120.),"power_cross_quad":(4,142.),"power_open_quad":(4,142.),"one_arm":(1,69.)}
+STYLES={"single":(1,51.),"step":(1,49.),"double":(2,89.),"cross":(2,96.),"open":(2,91.),"triple":(3,113.),"cross_triple":(3,113.),"open_triple":(3,113.),"quad":(4,120.),"quad_switch":(4,120.),"power_cross_quad":(4,142.),"power_open_quad":(4,142.),"one_arm":(1,69.)}
 ONSET=CONFIG["onsets"]
 def sequence(start,end,n,style,initial=()):
     # Landings chosen once, nearest measured onset only if cadence stays stable.
@@ -79,6 +79,8 @@ SCHEDULE={
  30:{"motivation":[],"discipline":cadence(16.30,18.00,(.45,),"step")+cadence(20.40,22.50,(.65,),"step"),
      "obsession":finish_open(cadence(16.30,23.35,periods(base.O_DAY30)[:10]+(.24,),
         ("cross_triple",)*5+("open_triple",)*5))},
+ 100:{"motivation":[],"discipline":cadence(25.80,28.90,(.49,),"step")+cadence(30.10,34.60,(.68,),"double"),
+      "obsession":cadence(25.80,29.50,(.42,.40,.38,.36,.34),"quad_switch")+cadence(29.80,34.90,(.37,.35,.33,.32),"quad_switch")},
  365:{"motivation":[],"discipline":cadence(36.72,40.80,(.65,),"double")+cadence(43.20,45.40,(.75,),"double"),
       "obsession":burst()}
 }
@@ -88,7 +90,7 @@ def jump_amplitude(e):
         return min(57.,max(26.,period*112.))
     if st=="double":return min(76.,max(42.,period*155.))
     if st in ("cross","open"):return min(80.,max(45.,period*180.))
-    if st=="quad":return min(110.,max(90.,period*290.))
+    if st in ("quad","quad_switch"):return min(110.,max(90.,period*290.))
     if st.startswith("power_"):return min(158.,max(105.,period*350.))
     return min(91.,max(65.,period*250.))
 def rest_amount(name,t,day):
@@ -142,18 +144,19 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     compression=(7*sin(pi*u/g)**2 if e and u<g else 3*sin(pi*a)**2 if e else 0.)
     # Small ankle/knee articulation in addition to vertical movement.
     power=style.startswith("power_")
+    switch=style=="quad_switch"
     lift_phase=sin(pi*a)**2
-    tuck=(4 if style in ("single","step") else 35 if power else 19 if style=="quad" else 12)*lift_phase if e else 0.
+    tuck=(4 if style in ("single","step") else 35 if power else 22 if switch else 19 if style=="quad" else 12)*lift_phase if e else 0.
     direction=(-1. if e and e["index"]%2 else 1.)
     # Anticipation/effort expressed in posture, not changes of bone length.
-    lean=(direction*11*lift_phase if power else 3*lift_phase if e else 0.)+12*rest
+    lean=(direction*11*lift_phase if power else direction*7*lift_phase if switch else 3*lift_phase if e else 0.)+12*rest
     dx=.9*sin(t*4.0)+(direction*4*lift_phase if power else 0.)
     step=style=="step" and e is not None
     step_phase=(-1 if e and e["index"]%2 else 1)*sin(pi*a)**2
     feet={}
     for side,sign in (("l",-1),("r",1)):
-        feet[side]=(x+sign*(25+(15 if style=="power_open_quad" else 5 if power else -7 if style=="quad" else 3)*sin(pi*a)**2)+(sign*step_phase*7 if step else 0.),
-                    ANKLE_FLOOR-h-(max(0.,sign*step_phase)*12 if step else 0.)-(max(0.,sign*direction)*31*lift_phase if style=="power_open_quad" else 0.))
+        feet[side]=(x+sign*(25+(15 if style=="power_open_quad" else 5 if power else 10 if switch else -7 if style=="quad" else 3)*sin(pi*a)**2)+(sign*step_phase*7 if step else 0.),
+                    ANKLE_FLOOR-h-(max(0.,sign*step_phase)*12 if step else 0.)-(max(0.,sign*direction)*31*lift_phase if style=="power_open_quad" else max(0.,sign*direction)*16*lift_phase if switch else 0.))
     py=ANKLE_FLOOR-h-163.+compression+tuck+(17+2*sin(t*8.))*rest
     hy=py-162.+7*rest;sy=hy+48.;sx=x+dx;upper_x=sx+lean
     p={"head":(upper_x+flinch*8,hy+flinch*6),"neck":(upper_x,hy+38),"chest":(upper_x,sy),"pelvis":(sx,py),
@@ -180,7 +183,7 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
         p["elbow_"+side]=base.two_bone(p["shoulder_"+side],w,side)
     state=("air_"+style if h>1e-6 else "ground_"+style) if e else ("transfer" if transfer else "ready")
     if one:state="air_one_arm" if h>1e-6 else "ground_one_arm"
-    strain=(.80 if base.chapter(t)==365 else .58+.17*ramp(t,18.15,20.0) if base.chapter(t)==30 else .48*ramp(t,3.3,4.7)) if name=="obsession" else 0.
+    strain=(.80 if base.chapter(t)==365 else .74 if base.chapter(t)==100 else .58+.17*ramp(t,18.15,20.0) if base.chapter(t)==30 else .48*ramp(t,3.3,4.7)) if name=="obsession" else 0.
     if rest>.01:state="recover"
     r=base._record(name,state,p,strain=strain,hidden=("arm_l",) if one else ())
     r.update(style=style,phase=mix(angle,0.,rest),cross=cross,jump_height=h,airborne=h>1e-6,
@@ -274,8 +277,8 @@ def detached(t):
     return []
 @lru_cache(maxsize=128)
 def emission(day,k):
-    start=18.15 if day==30 else 38.35
-    step=.82 if day==30 else .58
+    start={30:18.15,100:27.3,365:38.35}[day]
+    step={30:.82,100:.76,365:.58}[day]
     t=start+k*step
     side="l" if k%2==0 else "r"
     return obsession_pose(t,day)["points"]["wrist_"+side]
@@ -283,9 +286,9 @@ def emission(day,k):
 def blood_particles(t,day):
     # Flat symbolic droplets inspired by EP01, anchored to actual wrist
     # positions at emission. Ballistic fall and persistent tiny floor marks.
-    if day not in (30,365):return [],[]
-    start=18.15 if day==30 else 38.35
-    step=.82 if day==30 else .58
+    if day not in (30,100,365):return [],[]
+    start={30:18.15,100:27.3,365:38.35}[day]
+    step={30:.82,100:.76,365:.58}[day]
     drops=[];marks=[]
     count=max(0,int((t-start)/step)+1) if t>=start else 0
     for k in range(count):
@@ -299,22 +302,17 @@ def blood_particles(t,day):
         hit=(-vy+sqrt(vy*vy+2*acc*max(0,G+3-y)))/acc
         q=min(age,hit);xx=x+vx*q;yy=y+vy*q+.5*acc*q*q
         if age<hit:
-            drops.append({"x":xx,"y":yy,"length":4+min(10.,(vy+acc*age)*.015),"radius":2.5 if day==30 else 3.1})
+            drops.append({"x":xx,"y":yy,"length":4+min(10.,(vy+acc*age)*.015),"radius":2.5 if day==30 else 2.8 if day==100 else 3.1})
         else:
-            marks.append({"x":xx,"y":G+3+(k%3)*2,"radius":3.2 if day==30 else 4.2})
+            marks.append({"x":xx,"y":G+3+(k%3)*2,"radius":3.2 if day==30 else 3.7 if day==100 else 4.2})
     return drops,marks
 def story_cards(t):
-    # Use original EP01 fade function and duration, but omit its Day100 card.
-    out=[v for v in base._cards(t) if v["text"]=="30 DAYS LATER"]
-    if 23.55<=t<26.3:
-        alpha=ramp(t,23.55,23.75)*(1-ramp(t,25.05,26.3))
-        out.append({"text":"365 DAYS LATER","alpha":alpha})
-    return out
+    return base._cards(t)
 def counts(t,day):
     return {n:(len(SCHEDULE[1]["motivation"]) if n=="motivation" and day!=1 else CONFIG["chapter_bases"][str(day)][i])+sum(e["end"]<=t+1e-9 for e in SCHEDULE[day][n]) for i,n in enumerate(CENTRES)}
 def evaluate_story(t):
     day=base.chapter(t)
-    assert day in (1,30,365),("removed chapter",day,t)
+    assert day in (1,30,100,365),("chapter",day,t)
     c=counts(t,day);actors=[motivation(t,day),discipline(t,day),obsession(t,day)]
     for a in actors:
         a.update(day=day,counter=c[a["name"]])
@@ -325,7 +323,7 @@ def evaluate_story(t):
     drops,marks=blood_particles(t,day)
     return {"time":t,"day":day,"scene_alpha":base._scene_alpha(t,day),"counters":c,"actors":actors,
             "detached_arms":[],"cards":[],"blood_drops":drops,"blood_marks":marks,
-            "weather":"snow" if day==365 else "none"}
+            "weather":"snow" if day==365 else "rain" if day==100 else "none"}
 def evaluate(t):
     if not isfinite(t):raise ValueError(t)
     t=clamp(t,0,DURATION);f=evaluate_story(source_time(t));f["output_time"]=t
@@ -333,6 +331,9 @@ def evaluate(t):
     return f
 def evaluate_frame(n):
     if not isinstance(n,int) or not 0<=n<N_FRAMES:raise ValueError(n)
+    if n>=2196:
+        # Exact R07 floating-point source clock for reused post-cut frames.
+        t=n/FPS;f=evaluate_story((n-690)/FPS+11.5);f["output_time"]=t;f["cards"]=story_cards(t);return f
     return evaluate(n/FPS)
 def y_at_x(points,x):
     ys=[]
@@ -391,7 +392,7 @@ def numeric_checks():
                     delta=dist(a["points"][k],b["points"][k])
                     if delta>max_step:max_step=delta;step_at=(n,a["name"],k,a["state"],b["state"])
         prev=sc
-    for f in (0,123,1131,1499,1506,1661,1750,2308):
+    for f in (0,123,1131,1499,1506,1661,1750,2196,2286,2998):
         a=evaluate_frame(f);evaluate_frame(N_FRAMES-1-f);assert a==evaluate_frame(f)
     assert max_arm<1e-6 and max_leg<1e-6 and max_floor<=1e-6 and max_end<1e-7
     assert max_step<55.,(max_step,step_at)
@@ -403,16 +404,18 @@ def numeric_checks():
     assert {"cross_triple","open_triple"}=={e["style"] for e in SCHEDULE[30]["obsession"]}
     assert {e["turns"] for e in SCHEDULE[365]["obsession"]}=={4}
     assert {"power_cross_quad","power_open_quad"}.issubset({e["style"] for e in SCHEDULE[365]["obsession"]})
-    assert {evaluate_frame(n)["day"] for n in range(N_FRAMES)}=={1,30,365}
+    assert {evaluate_frame(n)["day"] for n in range(N_FRAMES)}=={1,30,100,365}
+    assert {e["style"] for e in SCHEDULE[100]["obsession"]}=={"quad_switch"}
+    assert {e["turns"] for e in SCHEDULE[100]["obsession"]}=={4}
     assert any(evaluate_frame(n)["blood_drops"] for n in range(1800,1900))
-    for day in (30,365):
+    for day in (30,100,365):
         for e in SCHEDULE[day]["obsession"]:
             ang0=cycle(e,e["start"])[3];ang1=cycle(e,e["end"])[3]
             assert abs((ang1-ang0)/(2*pi)-e["turns"])<1e-8
-    return {"frames_checked":N_FRAMES,"removed_chapter":100,"cut_source_frames":[1506,2196],"landings":landings,"landings_near_measured_onset_80ms":align,
+    return {"frames_checked":N_FRAMES,"restored_chapter":100,"cut_source_frames":[],"landings":landings,"landings_near_measured_onset_80ms":align,
             "underfoot_passes_by_style":turns,"minimum_projected_sole_clearance_px":min_clear,
             "arm_bone_error_px":max_arm,"leg_bone_error_px":max_leg,"rope_endpoint_error_px":max_end,
             "max_ankle_ground_penetration_px":max_floor,"max_visible_frame_joint_delta_px":max_step,
-            "amputation":False,"obsession_progression":{str(day):{"skills":sorted(set(e["style"] for e in SCHEDULE[day]["obsession"])),"jumps":len(SCHEDULE[day]["obsession"]),"rope_turns":sum(e["turns"] for e in SCHEDULE[day]["obsession"]),"fastest_cycle_seconds":round(min(e["end"]-e["start"] for e in SCHEDULE[day]["obsession"]),6)} for day in (1,30,365)},"cadence_reference":"EP01 M_PEAKS/D_PEAKS/O_EARLY/O_DAY30","ending":evaluate_frame(N_FRAMES-1)["counters"],
+            "amputation":False,"obsession_progression":{str(day):{"skills":sorted(set(e["style"] for e in SCHEDULE[day]["obsession"])),"jumps":len(SCHEDULE[day]["obsession"]),"rope_turns":sum(e["turns"] for e in SCHEDULE[day]["obsession"]),"fastest_cycle_seconds":round(min(e["end"]-e["start"] for e in SCHEDULE[day]["obsession"]),6)} for day in (1,30,100,365)},"cadence_reference":"EP01 M_PEAKS/D_PEAKS/O_EARLY/O_DAY30","ending":evaluate_frame(N_FRAMES-1)["counters"],
             "visual_status":"requires rendered motion review; 2D projected checks do not prove physical rope simulation"}
 if __name__=="__main__":print(json.dumps(numeric_checks(),indent=2))

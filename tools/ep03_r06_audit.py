@@ -46,7 +46,7 @@ def audit():
                     d=hypot(point_segment(x,y,p[j],p[k]),z)-a['line_width']/2-2.4
                     min_clear=min(min_clear,d)
                     if d<-.02:collisions.append((n,a['name'],j+'-'+k,d))
-    assert days=={1,30,365}
+    assert days=={1,30,100,365}
     assert floor_error<1e-7 and sole_error<1e-7 and grip_error<1e-7,(floor_error,sole_error,grip_error)
     assert max_flat<=5 and max_curve<15,(max_flat,max_curve,worst_frame)
     assert not collisions,collisions[:20]

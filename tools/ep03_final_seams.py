@@ -16,9 +16,9 @@ def main():
     paths=discover_frames(a.frames)
     n=ep03.N_FRAMES;assert sorted(paths)==list(range(n))
     chunks=json.loads((a.frames/'selected_chunks.json').read_text())
-    assert len(chunks)==18
-    boundaries=[c['first_frame'] for c in chunks[1:]]
-    assert boundaries==list(range(128,2304,128))[:17],boundaries
+    assert chunks[0]["first_frame"]==0 and chunks[-1]["last_frame"]==n-1
+    assert all(a["last_frame"]+1==b["first_frame"] for a,b in zip(chunks,chunks[1:]))
+    boundaries=[c["first_frame"] for c in chunks[1:]]
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-show_frames','-show_entries','stream=time_base,avg_frame_rate,width,height:frame=best_effort_timestamp','-of','json',str(a.video)]))
     stream=probe['streams'][0];tb=Fraction(stream['time_base'])
     ts=[int(x['best_effort_timestamp']) for x in probe['frames']]
@@ -40,7 +40,7 @@ def main():
     sd=np.abs(np.diff(s,axis=0)).mean(axis=(1,2))
     dd=np.abs(np.diff(d,axis=0)).mean(axis=(1,2))
     assert float(errors.max())<8.,float(errors.max())
-    seams=[];sheet=Image.new('RGB',(6*180,17*340),(17,19,23));draw=ImageDraw.Draw(sheet)
+    seams=[];sheet=Image.new('RGB',(6*180,len(boundaries)*340),(17,19,23));draw=ImageDraw.Draw(sheet)
     for row,k in enumerate(boundaries):
         before,after=ep03.evaluate_frame(k-1),ep03.evaluate_frame(k)
         # Exact re-evaluation after unrelated frame ensures no chunk restart.

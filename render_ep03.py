@@ -23,10 +23,29 @@ class Episode03(ParkPreviewRenderer):
         p=skia.Paint(AntiAlias=True)
         p.setShader(skia.GradientShader.MakeLinear([(0,1570),(0,1620)],[rgba((top,top+1,top+3)),rgba((round(26+14*q),)*3),rgba((10,10,10))],[0,.6,1]))
         c.drawRect(skia.Rect.MakeLTRB(0,1570,1080,1620),p)
+    def rain_surface(self,c,t,actors):
+        # Wet rubber court: soft lamp reflection and sparse impact rings.
+        c.save();c.clipRect(skia.Rect.MakeLTRB(0,1567,1080,1780))
+        p=skia.Paint(AntiAlias=True)
+        p.setShader(skia.GradientShader.MakeLinear([(0,1567),(0,1780)],[rgba((31,41,52),.72),rgba((11,16,23),.12)]))
+        c.drawRect(skia.Rect.MakeLTRB(0,1567,1080,1780),p)
+        for x in (108,972):
+            self.radial(c,x,1585,148,(155,116,66),.19)
+            for k in range(8):
+                y=1580+k*13;w=12+k*3
+                c.drawLine(x-w,y,x+w,y,paint((147,113,72),.12*(1-k/10),1.3,blur=1.2))
+        for a in actors:
+            age=a.get("impact_age",100.)
+            if age<.23:
+                x=a["points"]["pelvis"][0];q=age/.23
+                for side in (-1,1):
+                    xx=x+side*(18+q*22);yy=1573+2*q
+                    c.drawOval(skia.Rect.MakeLTRB(xx-7-15*q,yy-2-3*q,xx+7+15*q,yy+2+3*q),paint((155,178,195),.34*(1-q),1.1))
+        c.restore()
     def headers(self,c,f):
         original.Renderer.headers(self,c,f)
         self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,color=(184,187,192),glow=0)
-        lab={1:"SINGLE UNDER",30:"CROSSOVER TRIPLE",365:"QUADRUPLE UNDER"}[f["day"]]
+        lab={1:"SINGLE UNDER",30:"CROSSOVER TRIPLE",100:"QUAD FOOT SWITCH",365:"QUADRUPLE UNDER"}[f["day"]]
         if f["day"]==365 and f["time"]>=39.44:lab="CROSSOVER QUAD BURST"
         self.text(c,lab,900,527,26,tracking=3,max_width=303,color=(212,75,85),glow=4)
     def captions(self,c,f):
@@ -48,6 +67,7 @@ class Episode03(ParkPreviewRenderer):
         c.saveLayerAlpha(None,round(f["scene_alpha"]*255))
         c.save();c.translate(540,SCENE_GROUND);c.scale(SCENE_SCALE,SCENE_SCALE);c.translate(-540,-1570)
         c.drawImage(self.background(f["day"]==365),0,0)
+        if f["day"]==100:self.rain_surface(c,t,f["actors"])
         if f["day"]==365:
             self.winter_surface(c,t)
             pulse=smooth(39.25,39.44,t)*(1-smooth(39.68,40.4,t))
