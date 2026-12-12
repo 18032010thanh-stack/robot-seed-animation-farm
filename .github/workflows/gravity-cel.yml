@@ -29,15 +29,20 @@ jobs:
           sudo apt-get -qq update
           sudo apt-get -qq install --no-install-recommends blender python3-venv espeak-ng python3-cairo python3-pil python3-numpy ffmpeg > /dev/null
           blender -b --python-exit-code 1 --python-expr 'import bpy,cairo,PIL,numpy;print(bpy.app.version_string,cairo.version,PIL.__version__)' | tee -a result/host.txt
+      - name: Select only missing components
+        id: select
+        working-directory: cel
+        run: python3 -c 'import json; r=json.load(open("request.json")); print("mode="+r.get("mode","all"))' >> "$GITHUB_OUTPUT"
       - name: Isolated Cycles shot
+        if: steps.select.outputs.mode != 'voice' 
         working-directory: cel
         run: /usr/bin/python3 RENDER/canary.py
       - name: Motion on the same runner
         working-directory: cel
-        if: hashFiles('cel/RENDER/motion.sh') != ''
+        if: steps.select.outputs.mode == 'all' || steps.select.outputs.mode == 'motion'
         run: bash RENDER/motion.sh
       - name: Record separate lines for the mix
-        if: hashFiles('cel/RENDER/voice.sh') != ''
+        if: steps.select.outputs.mode == 'all' || steps.select.outputs.mode == 'voice'
         working-directory: cel
         run: bash RENDER/voice.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
