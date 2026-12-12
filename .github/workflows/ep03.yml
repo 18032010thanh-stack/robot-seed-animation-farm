@@ -1,7 +1,7 @@
-name: WILLFORGE EP03 R06 complete quality audit preview
+name: WILLFORGE EP03 approved R06 full continuous render
 on:
   push:
-    branches: [willforge-ep03-quality-preview-r06]
+    branches: [willforge-ep03-approved-r06-final]
     paths:
       - 'src/ep03.py'
       - 'src/ep03_rope.py'
@@ -37,7 +37,7 @@ jobs:
           PYTHONPATH=. python tools/ep03_r06_audit.py > out/check/rope_audit.json
           python -c 'from src.ep03 import SCHEDULE; import json; print(json.dumps(SCHEDULE,indent=2))' > out/check/locked_schedule.json
       - id: mode
-        run: python -c 'import json; m=json.load(open("ep03_request.json"))["mode"]; assert m == "proof"; print("mode="+m)' >> "$GITHUB_OUTPUT"
+        run: python -c 'import json; m=json.load(open("ep03_request.json"))["mode"]; assert m == "full"; print("mode="+m)' >> "$GITHUB_OUTPUT"
       - name: Publish ep03-check-${{ github.run_id }}
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -47,55 +47,24 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
-  proof:
+  full:
     needs: check
-    if: needs.check.outputs.mode == 'proof'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements-render.txt
-      - name: Install Blender and approved compositor
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
-          python -m pip install --only-binary=:all: -r requirements-render.txt
-          python tools/fetch_fonts.py
-          blender --version
-      - name: Native Blender still proof of repaired details
-        run: |
-          python render_ep03.py --frames 50,180,181,230,294,318,516,522,640,1018,1024,1085,1230,1445,1530,1669,1680,1690,1710,1858,1900,2280 --output out/proof --save-scene
-          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 22 --title 'EP03 R06 arc rope and power poses'
-      - name: Publish ep03-blender-proof-${{ github.run_id }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep03-blender-proof-${{ github.run_id }}
-          path: out/proof/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-  motion:
-    needs: check
-    if: needs.check.outputs.mode == 'proof'
+    if: needs.check.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
-      max-parallel: 6
       fail-fast: false
+      max-parallel: 8
       matrix:
         include:
-          - {label: day01, start: 120, end: 240}
-          - {label: snag, start: 252, end: 366}
-          - {label: recovery, start: 480, end: 660}
-          - {label: day30, start: 990, end: 1158}
-          - {label: day365, start: 1644, end: 1848}
-          - {label: ending, start: 2190, end: 2309}
+          - {start: 0, end: 288}
+          - {start: 288, end: 576}
+          - {start: 576, end: 864}
+          - {start: 864, end: 1152}
+          - {start: 1152, end: 1440}
+          - {start: 1440, end: 1728}
+          - {start: 1728, end: 2016}
+          - {start: 2016, end: 2309}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -112,16 +81,71 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements-render.txt
           python tools/fetch_fonts.py
           blender --version
-      - name: Render Blender motion clip
+      - name: Render globally indexed PNG chunk 0
         run: |
-          python render_ep03.py --start ${{ matrix.start }} --end ${{ matrix.end }} --output out/frames
-          python tools/assemble.py --frames out/frames --start ${{ matrix.start }} --end ${{ matrix.end }} --output out/clip/${{ matrix.label }}.mp4 --preset fast
-          cp out/frames/blender_receipt.json out/clip/
-      - name: Publish ep03-motion-${{ github.run_id }}-${{ matrix.label }}
+          first=$(( ${{ matrix.start }} + 0 * 144 ))
+          last=$(( first + 144 ))
+          if [ "$last" -gt ${{ matrix.end }} ]; then last=${{ matrix.end }}; fi
+          python render_ep03.py --start "$first" --end "$last" --output out/chunk-0
+          python tools/frame_manifest.py --input out/chunk-0 --start "$first" --end "$last" --output out/chunk-0/manifest.json
+      - name: Publish ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+        if: always() && hashFiles('out/chunk-0/manifest.json') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ep03-motion-${{ github.run_id }}-${{ matrix.label }}
-          path: out/clip/
+          name: ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
+          path: out/chunk-0/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Render globally indexed PNG chunk 1
+        run: |
+          first=$(( ${{ matrix.start }} + 1 * 144 ))
+          last=$(( first + 144 ))
+          last=${{ matrix.end }}
+          python render_ep03.py --start "$first" --end "$last" --output out/chunk-1
+          python tools/frame_manifest.py --input out/chunk-1 --start "$first" --end "$last" --output out/chunk-1/manifest.json
+      - name: Publish ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+        if: always() && hashFiles('out/chunk-1/manifest.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
+          path: out/chunk-1/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    needs: [check, full]
+    if: needs.full.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install only final encoder and verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: ep03-r06-full-${{ github.run_id }}-a*-*
+          path: received
+          merge-multiple: false
+      - name: Validate and encode continuous global frames
+        run: |
+          python tools/collect_chunks.py --input received --output selected
+          python tools/assemble.py --frames selected --start 0 --end 2309 --require-manifests --output out/final/WILLFORGE_EP03_R06_VISUAL.mp4 --preset medium
+          PYTHONPATH=. python tools/ep03_final_continuity.py --frames selected --video out/final/WILLFORGE_EP03_R06_VISUAL.mp4 --out out/final
+          python tools/contact_sheet.py --input selected --output out/final/contact.jpg --columns 5 --max-frames 20 --title 'WILLFORGE EP03 R06 final'
+      - name: Publish ep03-r06-final-${{ github.run_id }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ep03-r06-final-${{ github.run_id }}
+          path: out/final/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
