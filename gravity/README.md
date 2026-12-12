@@ -48,3 +48,4 @@ The native archive records below contain exact file IDs, SHA256, source commits 
 
 - `qa/native_outputs_checkpoint_r08_hand.json`: five hand48d actual frames and editable scenes; cache dependency recorded.
 - `qa/github_motion_r08.json`: all60 cloud R08 PNGs/receipts, native scene/cache, MP4 and synchronized full-interval comparison.
+- `qa/native_outputs_checkpoint_r08_r09_repairs.json`:20actual HandB/contactB/basinD/E/insertR06/FXR09 frames,20editable scenes and exact source overrides; no new visual approval.

@@ -1,0 +1,100 @@
+{
+  "archive": "outputs/delivery/GRAVITY_R08_R09_REPAIR_NATIVE_CHECKPOINT.zip",
+  "bytes": 60860841,
+  "sha256": "50e13d78945c80ff0ea539b59ff74a38a25b6b7a8c7d24fae4f92123f7e253bf",
+  "files": 61,
+  "native_frames": 20,
+  "source_commit": "4af224fdbc97fa7e85125126eb38bfa6ad7458e6",
+  "groups": [
+    {
+      "label": "hand_b",
+      "frames": [
+        8058,
+        8070,
+        8077,
+        8087,
+        8098,
+        8117
+      ],
+      "source_sha256": "31b4d936c4d0ae6816677b299242ef8c9a40adce4233028afc9e0376cdd4e717",
+      "source_overrides": {
+        "character_native.py": "qa/reproposals/character_r08_hand_b.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "contact_b_failed",
+      "frames": [
+        8058,
+        8098,
+        8117
+      ],
+      "source_sha256": "28b009944e06458b1c10b1b2037c45da85735aeb714393397955d71e58769ae3",
+      "source_overrides": {
+        "character_native.py": "qa/reproposals/character_r08_hand.py",
+        "contact_native.py": "qa/reproposals/contact_r08b.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "basin_d_failed",
+      "frames": [
+        8098
+      ],
+      "source_sha256": "77aafeb00ff3648987d0a75cf9bb8b1e402023a433ae473352de8d6df50486e5",
+      "source_overrides": {
+        "character_native.py": "qa/reproposals/character_r08_hand.py",
+        "room_native.py": "qa/reproposals/room_r08d.py",
+        "contact_native.py": "qa/reproposals/contact_r08c.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "basin_e_unapproved",
+      "frames": [
+        8098
+      ],
+      "source_sha256": "abb9ca92f8009617a3d7988605bf9fdadf43fdff1e08c88e53419892b85f25f5",
+      "source_overrides": {
+        "character_native.py": "qa/reproposals/character_r08_hand.py",
+        "room_native.py": "qa/reproposals/room_r08e.py",
+        "contact_native.py": "qa/reproposals/contact_r08c.py",
+        "rise_fx.py": "80bbc54159a052f38c756f5c7f817647a022ca1b:gravity/rise_fx.py"
+      }
+    },
+    {
+      "label": "insert_r06_failed",
+      "frames": [
+        8118
+      ],
+      "source_sha256": "bafe57e2476483db8dc79f0b718049ab1f0467c2d5d25fa19d57e114e428aadb",
+      "source_overrides": {}
+    },
+    {
+      "label": "wide_fx_r09_unapproved",
+      "frames": [
+        8071,
+        8077,
+        8083,
+        8090,
+        8091,
+        8093,
+        8103,
+        8107
+      ],
+      "source_sha256": "4a6765bc84e42f664d02e8a0f7e19adbeba68afe6e3d0aa4e76cabcd9654dc30",
+      "source_overrides": {}
+    }
+  ],
+  "cache_dependency": {
+    "library_file_id": "libfile_40f5639286208191aa51030643d2e682",
+    "sha256": "fa768e2cb72c9a799b68a00870cb91a05d29f8be77eb7583f1b740bce6239775",
+    "record": "qa/native_outputs_checkpoint_r08_cloth_r05.json",
+    "identity": "b1677123f52e694e50b799f9ff237b6cd2df30d5e4b997ff26b7bb37d1fc3906",
+    "exr_sha256": "9cc075c1fb7d5e94fa514c7ab1cc695551be55a8a4b20f372685c51ea8bf2ba9",
+    "restore": "Cached wide .blend files require this native EXR. Relink their sole image to the verified EXR if the old absolute scratch path is unavailable. Basin D/E and insert R06 have no images."
+  },
+  "state": "PERSISTENT_ARCHIVE_SAVED_SHA_AND_CRC_VERIFIED_NOT_VISUAL_PASS",
+  "library_file_id": "libfile_21e55b70ac288191a00cd33e3f536b51",
+  "restore": "Retrieve archive by library_file_id; verify bytes/SHA256 and ZIP CRC; MANIFEST.json binds all20nativeframes/20receipts/20editableblends to source. Checkout source_commit and apply specified source_overrides. For cached .blend relink only the verified native EXR from cache_dependency. No reference media included."
+}

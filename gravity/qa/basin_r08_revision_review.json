@@ -86,5 +86,321 @@
     "No extra samples or quality reduction introduced. Native images remain render-only0fileimageinputs."
   ],
   "comparison_library_file_id": "libfile_20fe205aa7bc81918dc1a2b6bacb7c4d",
-  "next": "Preserve E illumination gain; correct rim geometry/material before adopting background producer or baking cache."
+  "next": "Independent full-crop source review before another appearance patch; do not bake cache or multiply imperfect bank into shots.",
+  "F": {
+    "room_proposal": "qa/reproposals/room_r08f.py",
+    "room_sha256": "d3942285c0a13d5864adfe03592754523be4a367c35be7d7fb406583c4f71da9",
+    "actual_receipt": {
+      "objects": 1273,
+      "triangles": 96567,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1273,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 2.0455987469977117,
+      "source_sha256": "0b12188397fee90c587e113eb2151d2f9a8b66b443c8076a5b293c1cb3455ef6",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 24.67795368299994,
+      "png_sha256": "274be0669b1ce6871d42a400ea21bce917331e0516ef647032924f07903e3ec3",
+      "bytes": 2475194
+    },
+    "method": "Connected opaque native bank with variable inner/outer contours, per-vertex linear pigment, native material grain and geometry-only front/back split. E floor field unchanged.",
+    "observed": [
+      "Eliminates the pink alpha annulus and confines grain to pigment; broad front values match source substantially better.",
+      "The side banks remain smooth/feature-poor and the front surface reads like a clean saucer; source has connected small broken crests and interior seams.",
+      "Right-front face is too dark while left-front face remains too bright. Fixed old left basin crack sticks out as a straight bar beyond the new bank. These are concrete residuals, not a reason to change E floor shadow."
+    ],
+    "measurements": "outputs/compare-r08-contact/BASIN_F_MEASUREMENTS.json",
+    "state": "ACTUAL_8098_IMPROVED_COLOR_RELIEF_FAIL_UNADOPTED",
+    "comparison_library_file_id": "libfile_b6f2ec6882288191800c663f5beeb5f0",
+    "native_color_probes": [
+      {
+        "xy_design": [
+          450,
+          338
+        ],
+        "source": [
+          154.0,
+          143.0,
+          153.0
+        ],
+        "nativeF": [
+          146.0,
+          138.0,
+          149.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          343
+        ],
+        "source": [
+          145.0,
+          137.0,
+          146.0
+        ],
+        "nativeF": [
+          141.0,
+          139.0,
+          153.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          346
+        ],
+        "source": [
+          136.0,
+          133.0,
+          143.0
+        ],
+        "nativeF": [
+          133.0,
+          131.0,
+          145.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          349
+        ],
+        "source": [
+          102.0,
+          99.0,
+          109.0
+        ],
+        "nativeF": [
+          100.0,
+          96.0,
+          107.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          352
+        ],
+        "source": [
+          73.0,
+          70.0,
+          81.0
+        ],
+        "nativeF": [
+          75.0,
+          70.0,
+          82.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          355
+        ],
+        "source": [
+          61.0,
+          57.0,
+          70.0
+        ],
+        "nativeF": [
+          61.0,
+          59.0,
+          75.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          358
+        ],
+        "source": [
+          55.0,
+          53.0,
+          69.0
+        ],
+        "nativeF": [
+          55.0,
+          54.0,
+          69.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          361
+        ],
+        "source": [
+          55.0,
+          58.0,
+          74.0
+        ],
+        "nativeF": [
+          54.0,
+          55.0,
+          67.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          364
+        ],
+        "source": [
+          51.0,
+          54.0,
+          71.0
+        ],
+        "nativeF": [
+          51.0,
+          54.0,
+          69.0
+        ]
+      },
+      {
+        "xy_design": [
+          365,
+          343
+        ],
+        "source": [
+          135.0,
+          137.0,
+          150.0
+        ],
+        "nativeF": [
+          132.0,
+          133.0,
+          148.0
+        ]
+      },
+      {
+        "xy_design": [
+          365,
+          348
+        ],
+        "source": [
+          135.0,
+          138.0,
+          151.0
+        ],
+        "nativeF": [
+          136.0,
+          134.0,
+          145.0
+        ]
+      },
+      {
+        "xy_design": [
+          373,
+          341
+        ],
+        "source": [
+          136.0,
+          136.0,
+          148.0
+        ],
+        "nativeF": [
+          143.0,
+          140.0,
+          153.0
+        ]
+      },
+      {
+        "xy_design": [
+          386,
+          353
+        ],
+        "source": [
+          70.0,
+          66.0,
+          83.0
+        ],
+        "nativeF": [
+          85.0,
+          82.0,
+          96.0
+        ]
+      },
+      {
+        "xy_design": [
+          525,
+          341
+        ],
+        "source": [
+          134.0,
+          130.0,
+          144.0
+        ],
+        "nativeF": [
+          133.0,
+          134.0,
+          150.0
+        ]
+      },
+      {
+        "xy_design": [
+          532,
+          349
+        ],
+        "source": [
+          131.0,
+          129.0,
+          139.0
+        ],
+        "nativeF": [
+          112.0,
+          111.0,
+          124.0
+        ]
+      }
+    ]
+  },
+  "G": {
+    "room_proposal": "qa/reproposals/room_r08g.py",
+    "room_sha256": "9946bab61bf86b0a942c82a3e6bd96a3187123add70228d3984e39be8590a919",
+    "actual_receipt": {
+      "objects": 1273,
+      "triangles": 104043,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 1273,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "native_cached_background": false,
+      "external_reference_images": 0,
+      "background_only": false,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 2.6612637510006607,
+      "source_sha256": "b666de1c88a98b456c427f03c2fd46482d08da45d153766e964f4542a1bfcd1e",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 24.55639493000126,
+      "png_sha256": "3ced022c18a46d9b41e3e0ff6e7816cc1c3b1baa81f833560388c320aa7a048c",
+      "bytes": 2475606
+    },
+    "observed": [
+      "The unsupported straight left crack spur is removed. Pigment/geometry relief stays attached to the same bank surface and no detached fins return.",
+      "Asymmetric front values improve; E shadow and native no-image construction remain unchanged.",
+      "Overall bank still reads too smooth and uniform compared with source connected chipped ridge. G is a small local gain, not a bank graphics pass."
+    ],
+    "status": "ACTUAL_8098_LOCAL_GAIN_METHOD_REVIEW_REQUIRED_UNADOPTED",
+    "next": "Independent full-crop source review before another appearance patch; do not bake cache or multiply imperfect bank into shots."
+  }
 }

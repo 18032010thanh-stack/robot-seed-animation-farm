@@ -1,0 +1,270 @@
+{
+  "status": "READ_ONLY_SOURCE_REVIEW_NO_SCENE_PASS",
+  "scope": {
+    "frames": [
+      8058,
+      8098,
+      8117
+    ],
+    "native_source_size": [
+      1920,
+      1080
+    ],
+    "coordinates": "960x540 design units; sourcepixels are2x",
+    "source_paths": [
+      "private_reference/qa/r08_motion/SOURCE_F008058.png",
+      "private_reference/qa/r08_motion/SOURCE_F008098.png",
+      "private_reference/qa/r08_motion/SOURCE_F008117.png"
+    ]
+  },
+  "evidence": {
+    "source_native_crop": "private_reference/qa/basin_source_review/BASIN_SOURCE_F8058_8098_8117_NATIVE.png",
+    "source_grid": "private_reference/qa/basin_source_review/BASIN_SOURCE_F8058_8098_8117_GRID.png",
+    "actual_method_comparison": "outputs/compare-r08-contact/GRAVITY_R08_BASIN_METHOD_COMPARE.png",
+    "existing_actual_review": "qa/basin_r08_revision_review.json",
+    "existing_color_measurements": "qa/basin_source_measurements.json"
+  },
+  "observed": {
+    "shape_8098": {
+      "approximate_bank_envelope": [
+        359,
+        337,
+        538,
+        359
+      ],
+      "uncertainty_design_px": 2,
+      "structure": "A connected shallow displaced slab/ridge surrounds a depressed interior. The rear arc is interrupted by feet, the lateral banks have clustered chipped relief, and the front has a broad dark sloping face. It is not a uniformly luminous closed oval.",
+      "useful_visible_anchors_approx": {
+        "left_back_clumped_crest": [
+          [
+            364,
+            344
+          ],
+          [
+            376,
+            339
+          ],
+          [
+            390,
+            338
+          ]
+        ],
+        "open_rear_between_feet": [
+          [
+            430,
+            337
+          ],
+          [
+            450,
+            337
+          ],
+          [
+            469,
+            338
+          ]
+        ],
+        "right_bank_turn": [
+          [
+            517,
+            340
+          ],
+          [
+            531,
+            344
+          ],
+          [
+            535,
+            350
+          ]
+        ],
+        "front_dark_face": [
+          [
+            378,
+            353
+          ],
+          [
+            414,
+            356
+          ],
+          [
+            451,
+            357
+          ],
+          [
+            488,
+            356
+          ],
+          [
+            523,
+            352
+          ]
+        ]
+      },
+      "widths": "Lateral visible banks occupy roughly5\u201310px in projected depth; front transition occupies about7\u201312px before merging into the wider floor shadow. Edge chips/clumps vary about2\u20136px in size; long lateral patches extend roughly8\u201315px. Bounds are visual approximations, not hidden 3D measurements."
+    },
+    "color_and_depth": "Rear/lateral crest is desaturated gray-beige with limited warm accents; front face transitions through gray-violet into dark blue-violet floor shadow. The source center profile falls from145/137/146 at450,343 to75/72/82 at450,352 and51/54/71 at450,364 (existing exact-source measurements). E already improves this broad falloff; preserve it.",
+    "connected_relief": "The left outer bank slopes continuously into a bluish low ridge/lip and broad floor shadow. The central/front dark crack emerges from the depressed contact and continues into the foreground. Small pale ridges and dark seams remain attached to the mass, rather than isolated regularly spaced chips.",
+    "texture": "Source irregularity is dominated by connected patches and chipped edges of several pixels, with restrained fine texture. E still reads as a uniform pink noisy annulus. Source grain should modulate pigment lightly; it should not determine silhouette or drive alpha coverage.",
+    "camera": "All three source views retain the same recognizable bank and crack arrangement. Screen position drifts down and the final view is slightly larger, so the basin should stay in the common room coordinates and receive the chamber camera. This inspection did not establish a separate basin deformation. Existing wide_camera uses8058(480,273,960),8098(480,270,960),8117(476.5,265,941); these implementation values were read, not independently refitted here. They predict a canonical448.5,350.5 anchor at448.5,347.5 /448.5,350.5 /451.4,357.2. No source/native comparison was auto-registered."
+  },
+  "new_source_probes": [
+    {
+      "label": "left_back_crest",
+      "xy_design": [
+        373,
+        341
+      ],
+      "rgb_5x5_native_median": [
+        136.0,
+        136.0,
+        148.0
+      ]
+    },
+    {
+      "label": "left_outer_face",
+      "xy_design": [
+        365,
+        348
+      ],
+      "rgb_5x5_native_median": [
+        135.0,
+        138.0,
+        151.0
+      ]
+    },
+    {
+      "label": "left_front_face",
+      "xy_design": [
+        386,
+        353
+      ],
+      "rgb_5x5_native_median": [
+        70.0,
+        66.0,
+        83.0
+      ]
+    },
+    {
+      "label": "open_back_crest",
+      "xy_design": [
+        450,
+        337
+      ],
+      "rgb_5x5_native_median": [
+        154.0,
+        148.0,
+        159.0
+      ]
+    },
+    {
+      "label": "right_back_crest",
+      "xy_design": [
+        525,
+        341
+      ],
+      "rgb_5x5_native_median": [
+        134.0,
+        130.0,
+        144.0
+      ]
+    },
+    {
+      "label": "right_outer_face",
+      "xy_design": [
+        532,
+        349
+      ],
+      "rgb_5x5_native_median": [
+        131.0,
+        129.0,
+        139.0
+      ]
+    },
+    {
+      "label": "front_crown",
+      "xy_design": [
+        450,
+        349
+      ],
+      "rgb_5x5_native_median": [
+        102.0,
+        99.0,
+        109.0
+      ]
+    },
+    {
+      "label": "front_slope",
+      "xy_design": [
+        450,
+        352
+      ],
+      "rgb_5x5_native_median": [
+        73.0,
+        70.0,
+        81.0
+      ]
+    },
+    {
+      "label": "front_shadow",
+      "xy_design": [
+        450,
+        364
+      ],
+      "rgb_5x5_native_median": [
+        51.0,
+        54.0,
+        71.0
+      ]
+    }
+  ],
+  "source_texture_scale_measurements": [
+    {
+      "region": "left_bank",
+      "box_design": [
+        360,
+        336,
+        390,
+        357
+      ],
+      "luma_p10_p90": [
+        84.08,
+        142.31
+      ],
+      "fine_highpass_sigma1_native_px_rms": 3.479,
+      "middle_band_sigma1_to4_native_px_rms": 6.693,
+      "caution": "Includes authored relief edges, not a pure sensor-noise measurement."
+    },
+    {
+      "region": "clear_inner_surface",
+      "box_design": [
+        442,
+        340,
+        469,
+        347
+      ],
+      "luma_p10_p90": [
+        116.92,
+        143.35
+      ],
+      "fine_highpass_sigma1_native_px_rms": 1.816,
+      "middle_band_sigma1_to4_native_px_rms": 5.35,
+      "caution": "Includes authored relief edges, not a pure sensor-noise measurement."
+    }
+  ],
+  "diagnosis_from_proposal_and_actual": {
+    "E_good": "Keep opaque floor-material color multiplication: it preserves the broad shadow without the stochastic transparent-shadow grain ofD.",
+    "remaining_root_cause": "_basin_rim is still one elliptical radius field centered448.5,350.5 withradii87,9.5 and a y-only pink/violet gradient. Noise alters radial alpha, and a hardhalf-plane aty350.5 splits it before/after actor. This can vary opacity around the same ellipse but cannot supply asymmetric crest height, a sloping front face, attached lateral relief, or correct crest-to-shadow thickness. Its alpha annulus also retains low-sample stippling risk.",
+    "not_a_claim_about_original_technology": "These are observed image features and findings about the present proposal code. The original production renderer/material method is unknown."
+  },
+  "one_specific_repair": {
+    "geometry": "Replace only _basin_rim with one closed authored bank mesh between a measured irregular inner crest and an asymmetric outer toe, using about12\u201316 perimeter anchors. Model the rear/lateral crown and the front descending face as connected surface bands of variable width. Preserve existing foot-contact cutouts, but split geometry at actual occlusion boundaries instead of a universal y350.5 mask. Keep the basin in world/design coordinates under the existing shared camera.",
+    "material": "Use an opaque native pigment gradient tied to transverse surface distance/height: narrow desaturated light crown, broader muted side face, dark front slope. Modulate pigment with low-amplitude2\u20136px clustered wear and a weaker subpixel component; do not modulate whole-rim alpha with noise. Keep E floor shadow, existing validated contact positions, and the source-connected cracks.",
+    "first_actual_gate": "Reuse actual8098 comparison first: check crest-to-toe cross sections atleft365/right530 and front450, plus natural foot occlusion. Only if that improves, use8058/8117 to confirm the same bank survives the existing camera. No background cache or scene PASS until actual image review."
+  },
+  "limits": [
+    "Read-only analysis only; no renderer, source or proposal was modified.",
+    "Contours above are approximate source-visible anchors; two feet obscure part of the bank.",
+    "Source-frame texture measures include relief edges and compression; they do not identify an original procedural noise model.",
+    "Endpoint camera/shape agreement remains an actual-render check, not a claim based on source inspection alone."
+  ]
+}

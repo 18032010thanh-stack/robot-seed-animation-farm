@@ -1,0 +1,291 @@
+{
+  "schema": "gravity-actual-risk-review/1",
+  "status": "ACTUAL_R09_EIGHT_FRAMES_REVIEWED_PARTICLE_AND_CIRCLE_GAP_FAIL",
+  "source_sha256": "4a6765bc84e42f664d02e8a0f7e19adbeba68afe6e3d0aa4e76cabcd9654dc30",
+  "native_module_sha256": "5a889ab328f69aaa0cde4805ddcef3a9d52f92dadfaf96b0ae802cc54db087df",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "artifact_manifest": {
+    "path": "outputs/compare-r09-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "fe70f05b581dcece8a65e9b2d13e18aa965496475184581c4f9833368d05773b"
+  },
+  "native_directory": "outputs/local-r09-fx",
+  "comparison_directory": "outputs/compare-r09-fx",
+  "frames_inspected": [
+    8071,
+    8077,
+    8083,
+    8090,
+    8091,
+    8093,
+    8103,
+    8107
+  ],
+  "coverage": "8 selected actual risk frames out of60; no consecutive R09 video reviewed.",
+  "inspection": {
+    "full_same_frame_pairs": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ],
+    "native_pixel_body_three_way_crops": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ],
+    "native_pixel_fx_three_way_crops": [
+      8071,
+      8077,
+      8083,
+      8090,
+      8091,
+      8093,
+      8103,
+      8107
+    ],
+    "order": "SOURCE | actual cloud R08 | actual local R09. Full pairs are source left/R09 right. All have zero timestamp offset.",
+    "original_crop_enlargements": [
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09-review-crops/onset.png",
+        "sha256": "f61aa03230ac6bb521a21d108d803bafff8d16a9958eb8ab21530d776205b41f",
+        "frames": [
+          8071,
+          8077
+        ],
+        "box": [
+          800,
+          550,
+          1120,
+          670
+        ],
+        "scale": 3,
+        "interpolation": "nearest"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09-review-crops/circle.png",
+        "sha256": "1e2f8ca398ac789027f6e59d36ba161d1b2bd1cf650906964dfd30099db1a576",
+        "frames": [
+          8090,
+          8091
+        ],
+        "box": [
+          860,
+          555,
+          930,
+          635
+        ],
+        "scale": 4,
+        "interpolation": "nearest"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/r09-review-crops/pressure.png",
+        "sha256": "bed570dc9b6182023aef01bbd501f614e4fdd3b22444d00593ee8fc32d27bd36",
+        "frames": [
+          8103,
+          8107
+        ],
+        "box": [
+          745,
+          515,
+          1060,
+          738
+        ],
+        "scale": 2,
+        "interpolation": "nearest"
+      }
+    ]
+  },
+  "integrity": {
+    "native_receipt_sha256_all8_match": true,
+    "source_all8_RGB_identical_to_verified_R08_source_frames": true,
+    "no_render_performed_by_reviewer": true,
+    "no_production_source_modified": true
+  },
+  "findings": [
+    {
+      "id": "ONSET8071_VISIBILITY",
+      "status": "FAIL_VISIBLE_SCALE_AND_COVERAGE",
+      "frames": [
+        8071
+      ],
+      "observed": "Original-pixel3x crop shows a few real R09 specks, but they are minute and barely readable. Source has larger faint irregular grains across the lower torso. The existing first-frame event is not wholly absent, yet matching the8071 frame number or emitting5grains does not establish matching visual onset.",
+      "action": "Keep8071 onset; increase the initial grains visible footprint/uneven shape and calibrate brightness against actual source crop. Do not solve by retiming or by restoring the full R08 population."
+    },
+    {
+      "id": "PARTICLE8077_PROFILE",
+      "status": "FAIL_REMAINING_FINE_DIM_GRAINS",
+      "frames": [
+        8077
+      ],
+      "observed": "R09 removes the dense, nearly uniform R08 sprinkle and gives clearer gaps. Its cloud still reads as small fine dots; source has coarser irregular flakes and brighter/larger local clumps. The3x nearest crop confirms a footprint/edge-profile difference, not merely an overview count impression.",
+      "action": "Retain the reduced/staged population. Adjust size distribution and local clump footprint; raising all opacity alone would retain the wrong pinpoint appearance."
+    },
+    {
+      "id": "PARTICLE8083_UPPER_DISTRIBUTION",
+      "status": "FAIL_OVER_CORRECTED_UPPER_SPRAY",
+      "frames": [
+        8083
+      ],
+      "observed": "The large early R08 spray beside the face is substantially reduced. R09 now leaves the upper left arrow/label area almost empty, whereas source already has sparse visible grains in the rising left column and near the window/label region. The lower native cloud remains prominent.",
+      "action": "Restore a small, spatially specific early upper population along the observed columns; do not restore the previous broad dense face-side spray. Use actual grain positions/size hierarchy rather than a single global count adjustment."
+    },
+    {
+      "id": "CIRCLE8090_8091_GAP",
+      "status": "IMPROVED_NOT_CLOSED_EARLY_BUT_GAP_ANGLE_FAIL",
+      "frames": [
+        8090,
+        8091
+      ],
+      "observed": "R09 remains open at8090/8091, correcting the clear R08 premature closed ring. The4x original crop shows that the opening lies too far toward the right/lower-right. The source opening is predominantly beneath the circle at these frames; R09 at8091 keeps a right-lower opening while joining more of the bottom to the descending bone.",
+      "precision_note": "The earlier overview phrase lower-right gap was too broad. Original-pixel inspection resolves the remaining angular mismatch; do not call the circle reveal matched merely because it is still open.",
+      "action": "Keep the8092 full-closure target, but shift the partial reveal gap toward the observed bottom sector and reproduce its fragment-shaped ends. Preserve the mature contour/anchors.8092 itself was not included in this R09 actual sample."
+    },
+    {
+      "id": "BONE_FORMATION",
+      "status": "PARTIAL_IMPROVEMENT_JUNCTION_APPEARANCE_UNFINISHED",
+      "frames": [
+        8090,
+        8091,
+        8093
+      ],
+      "observed": "R09 exposes separated long-bone sections rather than the fully joined R08 path at the same early frames. This is a visible correction in the intended direction. Source junctions and grain are still more irregular/thicker, and the source circle-to-shaft region has a different partially joined reading. At8093 the native mature lines remain cleaner and thinner in appearance than source.",
+      "action": "Retain separated-fragment control and unchanged mature anchors; refine only the observed junction/reveal differences. Mature grain/width residual remains an explicit later appearance decision, not an approved result."
+    },
+    {
+      "id": "ARROW8093_FORMATION",
+      "status": "PARTIAL_IMPROVEMENT_LOWER_FRAGMENT_DISTRIBUTION_FAIL",
+      "frames": [
+        8090,
+        8091,
+        8093
+      ],
+      "observed": "R09 no longer draws the long continuous shaft as early as R08. At8093 its short upper core is much closer to the source stage. Lower fragments remain a neat, straight dotted alignment; source uses irregular scattered clumps with wider off-axis placement and unequal gaps near the wrist/neck. Adjacent8092/8094–8098 stages were not rendered in this risk set.",
+      "action": "Keep the shortened core/reveal schedule; improve the lower particle/fragment distribution without changing mature shaft tips or the shared label helper."
+    },
+    {
+      "id": "PRESSURE8103_8107",
+      "status": "CLEAR_TARGETED_IMPROVEMENT_RETAIN_PENDING_SEQUENCE_CHECK",
+      "frames": [
+        8103,
+        8107
+      ],
+      "observed": "Compared with R08, R09 shows unequal white streaks at more faithful heights/positions on8103 and substantially closer left/right floor groups and longer marks on8107. The two regular warm bands are removed. Original-pixel2x crops support retaining this pressure version; no new major pressure defect was identified in these two stills.",
+      "limits": "These two images do not establish every trajectory, brightening phase, landing step or fade through8114. Do not label the complete pressure animation passed.",
+      "action": "Preserve this pressure repair while correcting particles/circle; verify the existing late consecutive source/native range when a justified sequence artifact is available."
+    },
+    {
+      "id": "OTHER_COMPONENTS",
+      "status": "NOT_REAPPROVED_BY_FX_REVIEW",
+      "frames": [
+        8071,
+        8077,
+        8083,
+        8090,
+        8091,
+        8093,
+        8103,
+        8107
+      ],
+      "observed": "Head/body/hand and room/material residual differences remain visible in the same-frame full images. The R09 current hand differs from frozen cloud R08, so the three-way comparison is not a controlled whole-image FX-only pixel experiment.",
+      "limits": "No new gross body separation was apparent in these8stills.8099/8108 coupled impacts and full60camera/contact continuity cannot be revalidated from this subset."
+    }
+  ],
+  "decision": {
+    "scene_final_pass": false,
+    "full_motion_pass": false,
+    "audio_reviewed": false,
+    "normal_speed_playback_reviewed": false,
+    "retain": [
+      "staged lower particle population rather than R08 uniform density",
+      "separated chalk/arrow reveal mechanism",
+      "R09 pressure repair at sampled frames"
+    ],
+    "repair_next": [
+      "particle visible footprint and first-frame readability",
+      "small early upper particle column without broad spray",
+      "circle gap angular placement",
+      "late arrow dust distribution"
+    ],
+    "do_not_repeat": [
+      "background/cache production or render of already sufficient pressure stills solely to report progress",
+      "full60cloud render before these specific particle/circle still failures are addressed"
+    ],
+    "next_bounded_actual_gate": [
+      8071,
+      8077,
+      8083,
+      8091,
+      8093
+    ]
+  },
+  "evidence": [
+    {
+      "frame": 8071,
+      "native_png_sha256": "df0eca5651516585104cc5c6d1d16b4c9783d17b86ded4f494ab06cdcf61bba4",
+      "reference_png_sha256": "84c19fff0938bd4e7678d6d588054926f0ff3119cb65cb00dec0d4af0c398b92",
+      "paired_png_sha256": "bcf9f46d63afc123988255c22b26a8defdbbb850d39a3aea5a2b44b6e90baf42"
+    },
+    {
+      "frame": 8077,
+      "native_png_sha256": "3b972c6292247ab45de7e8cc04a71d109bce4e84994df50ed8f8c056dfceb7a0",
+      "reference_png_sha256": "b93318395a14921230862c6b54e7c9c41807f9899f1b91d4e39d8d2de1434d51",
+      "paired_png_sha256": "aa5cac6c3e8f5d5d56bc6e8e227a60715abca20c40f16f208407a85a23137062"
+    },
+    {
+      "frame": 8083,
+      "native_png_sha256": "4d5c300875076910b63c587265863c974087bf7c474f1a1bf1e805d08105c84e",
+      "reference_png_sha256": "d68fa8b1af62c492be8d4a2d2c208e29284fed7df2d48f781f78e627245ea102",
+      "paired_png_sha256": "601249038f0faec850e8f17332dbb9bfbf2cf9c44456152531887e38a98918ee"
+    },
+    {
+      "frame": 8090,
+      "native_png_sha256": "106b1de2ca0a17a961bbd3dd92683898326f9b891b8dbbc33236412167b93e75",
+      "reference_png_sha256": "dc39f0e2834dfa53d63b46454ab129fde4251beda73348f96cbd9bef86d65d27",
+      "paired_png_sha256": "93d4ec8c53aed1dd536d23ae3969adf4b56a94391a2bc97819b0d7c2bb21bbf3"
+    },
+    {
+      "frame": 8091,
+      "native_png_sha256": "2a168e6723c0a588791f99806c3661002adc88859f17059d64c9228d0a0a4bb4",
+      "reference_png_sha256": "745ad080f14ac0dbc5d188ee2741027ae3bf50d538c277d49cdfa8e0a0e6390e",
+      "paired_png_sha256": "a4cb735b704621b7de9c3406caf36bbf29f1908b14b7fbd5a93d7379f7e16592"
+    },
+    {
+      "frame": 8093,
+      "native_png_sha256": "0617f3f4b1f7100281cb081f90680416db5639b6c7d284f19d578476fbb5da90",
+      "reference_png_sha256": "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1",
+      "paired_png_sha256": "cdbfc67b353e8f5a0aee8ef285bd8cc0be6797a7523738dac531b391948b3bba"
+    },
+    {
+      "frame": 8103,
+      "native_png_sha256": "21b5aa41649dc274fec6d7365f49cc8f2438dd0d5c842a2d48cfc0c959bb8b03",
+      "reference_png_sha256": "60c52b9570e455ef4eb109a221434955f8ca1e13768234c07d342d5b8b71774e",
+      "paired_png_sha256": "1c4e7d545bd4cf3f515f708c2f74af1c4af50853a60bdd149c68d2bd0784b2e3"
+    },
+    {
+      "frame": 8107,
+      "native_png_sha256": "5c372328ace18da1f873f41387308c5f19131c548d9fe6b921eba67e133af4bc",
+      "reference_png_sha256": "07c822e1feae327ab74d7de88bfa0f989f6ed24bece320031a4d560b4e483645",
+      "paired_png_sha256": "492123e21de760eb09e04918450e6ce1affaba881aee6614d9adf6490dc9fe89"
+    }
+  ],
+  "limits": [
+    "Eight risk stills were inspected, not all60R09frames or real-time playback.",
+    "Original-pixel enlargements use nearest-neighbor solely for QA; no source image is a native render input.",
+    "Automated receipt/RGB checks establish provenance and alignment, not similarity.",
+    "All findings are observations from supplied source and actual Blender output; original production technology is not asserted."
+  ],
+  "native_archive_record": "qa/native_outputs_checkpoint_r08_r09_repairs.json",
+  "comparison_library_files": {
+    "8091": "libfile_74c74a836ba481918940f3f6fd0bf690",
+    "8107": "libfile_5ddc6527500c8191ba1bbc6f0ca80b00"
+  }
+}
