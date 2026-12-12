@@ -1,0 +1,77 @@
+name: House - Blender
+on:
+  push:
+    branches: [house-film-1212]
+permissions:
+  contents: write
+jobs:
+  segments:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - first: 0
+            last: 84
+          - first: 85
+            last: 160
+          - first: 161
+            last: 219
+          - first: 220
+            last: 261
+          - first: 262
+            last: 326
+          - first: 327
+            last: 412
+          - first: 413
+            last: 474
+          - first: 475
+            last: 530
+          - first: 531
+            last: 598
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Blender runtime
+        run: |
+          python -m pip install -q bpy==4.3.0 numpy==1.26.4 opencv-python-headless==4.10.0.84 imageio-ffmpeg==0.6.0
+      - name: Blender Cycles | picture negative
+        run: python render.py 2 ${{ matrix.first }} ${{ matrix.last }} >/tmp/log 2>&1 || { tail -40 /tmp/log && exit 1; }
+      - run: grep -E '^(SHOT|MODEL|SPORT|LOOKUP|BANK|PACKED)' /tmp/log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: negative-${{ matrix.first }}
+          path: delivery/
+          retention-days: 5
+          compression-level: 0
+  assemble:
+    needs: segments
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: negative-*
+          path: parts
+          merge-multiple: true
+      - run: |
+          python -m pip install -q imageio-ffmpeg==0.6.0 numpy==1.26.4 opencv-python-headless==4.10.0.84
+          python assemble.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Picture-Master
+          path: |
+            House_Silent.mp4
+            review/board*.jpg
+          retention-days: 14
+          compression-level: 0
+      - name: Export review to run-specific branch
+        run: |
+          git config user.name "House film render"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f review
+          git commit -m "Review for Actions run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/house-review-$GITHUB_RUN_ID"

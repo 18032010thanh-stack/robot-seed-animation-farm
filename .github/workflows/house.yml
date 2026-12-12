@@ -33,6 +33,7 @@ jobs:
           python -m pip install -q imageio-ffmpeg==0.6.0 numpy==1.26.4 opencv-python-headless==4.10.0.84
           python -u audit.py
           cp picture.mp4 review/House_Picture.mp4
+          zip -9 review/House_Source.zip *.py *.md house.yml
       - name: Export review to run-specific branch
         run: |
           git config user.name "House film render"

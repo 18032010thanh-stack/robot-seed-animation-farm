@@ -69,8 +69,16 @@ def grade(file,crf):
  c=cv.VideoCapture('master.mp4')
  for n in range(599):
   ok,img=c.read();assert ok
-  out=cv.transform(img,mat.T)
+  # Decoding with cv2 uses BT.601 in this build; calibrate inside source ranges
+  m=mat.copy()
+  m[3]+=np.array([1.8,1.45,2.0])
+  out=cv.transform(img,m.T)
+  dark=img.max(2)<7
+  out[dark]=img[dark]
+  if 588<=n<=596:
+   out=img.copy()
   out[284:370,220:860]=img[284:370,220:860]
+  if n in (4,18,43,81,104,134,146,190,215,254,267,304,335,365,377,421,437,469,496,516,535,555,574,585,588,593,598):cv.imwrite(str(D/f'still{n:03}.jpg'),cv.resize(out,(540,960),interpolation=cv.INTER_AREA),[1,96])
   pipe.stdin.write(out.tobytes())
  pipe.stdin.close();assert pipe.wait()==0;c.release()
 def check709(file,tag):
@@ -94,7 +102,7 @@ def check709(file,tag):
 check709('master.mp4','base')
 # AV1/AVC sample offsets are left relative to the leading mdat so that audio can be added privately.
 grade('picture.mp4',18)
-t=check709('picture.mp4','R4')
+t=check709('picture.mp4','R5')
 raw=Path('picture.mp4').read_bytes()
 sz=675000
 for i in range(0,len(raw),sz):(D/f'piece{i//sz:03}').write_bytes(raw[i:i+sz])
