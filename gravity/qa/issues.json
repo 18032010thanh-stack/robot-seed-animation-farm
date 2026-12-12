@@ -29,9 +29,10 @@
       "id": "RISE-GRAPHICS-002",
       "scope": "8058\u20138117 shared crouch",
       "severity": "blocking-scene",
-      "status": "R08_ACTUAL_RISK_REPAIRS_IMPROVED_FAR_ANKLE_OPEN",
-      "finding": "Actual8099/8108 coupled impact and independent bone controls improve motion; no new critical junction gap found. Sole occlusion improved, but upper far ankle/rim and existing shading residuals remain. No new full-motion pass.",
-      "repair": "Repair observed upper farfoot contour/rim; render actualriskframe then complete60-frame GitHub comparison."
+      "status": "R08_HAND_AND_SLEEVE_ACTUAL_REPAIRS_IMPROVED_STATIC_RESIDUALS_OPEN",
+      "finding": "Five actual hand/sleeve riskframes improve folded finger marks, dark knuckle boundary and soft sleeve shadow. Source wrist boundary needs specific review; room wear/contact-bank appearance remain different. Full R08 cloud motion run uses prior cloth version.",
+      "repair": "Validate measured hand/wrist correction; retain corrected foot/cloth/neck, review full cloud sequence without transferring approval across source revisions.",
+      "evidence": "qa/cloth_r08_gate.json; qa/reproposals/character_r08_hand_review.json; qa/github_motion_r08.json"
     },
     {
       "id": "CI-QUEUE-001",
@@ -53,10 +54,10 @@
       "id": "INSERT-GRAPHICS-001",
       "scope": "8118\u20138143 feet insert",
       "severity": "blocking-scene",
-      "status": "R04_SIX_ACTUAL_RISKFRAMES_FAIL",
-      "finding": "First-key forearm light and toe occlusion improved. Native worn banks have faceted ends; late fist/forearm visibility and proximal bonecap differ. Circle flips retain observed timing.",
-      "repair": "Fix native ribbon/occlusion construction and source-specific late contours; validate affected realkeys before26-frame batch.",
-      "evidence": "qa/insert_r04_gate.json"
+      "status": "R05_SEVEN_ACTUAL_RISKFRAMES_FAIL_NEW_JUNCTION_AND_HIGHLIGHTS",
+      "finding": "Worn bank caps, first-arm and late pose improved. R05 has a small-bone/circle gap after8137, overlapping wrist highlight and false outlined right light tube/endcap.",
+      "repair": "Restore actual distal curve-circle contact and repair highlight surface/occlusion construction in separate R06 candidate; preserve proximal cap/feet/circle events. No26framebatch yet.",
+      "evidence": "qa/insert_r05_gate.json"
     }
   ]
 }

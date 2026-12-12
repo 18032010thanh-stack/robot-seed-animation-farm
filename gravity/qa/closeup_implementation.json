@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "status": "R05_SOURCE_FROZEN_GEOMETRY_CHECKED_AWAITING_ACTUAL_RENDER_GATES",
+  "status": "R05_ACTUAL_SEVEN_KEYS_REVIEWED_G1_FAILED_R06_SEPARATE_CANDIDATE_NEXT",
   "scope": {
     "frames_inclusive": [
       8118,
@@ -1885,6 +1885,27 @@
       "Bicep shadow transfer, late palm shading, native calf/foot material, basin surface variation and upper-crop fill ordering require actual R05 inspection. Existing smooth-surface differences are not declared resolved.",
       "First8118 plus risk8122/8130/8137/8139/8143 should be visually compared before any26-frame batch. The newly explicit onsets8126/8133/8142 require actual sequence review afterward."
     ],
-    "visual_status": "AWAITING_ROOT_NATIVE_R05_RENDER; NO_G1_OR_G2_PASS"
+    "visual_status": "ACTUAL_SEVEN_KEYS_VIEWED; G1_NOT_PASSED, G2_NOT_PASSED"
+  },
+  "visual_review_r05": {
+    "frozen_review": "gravity/outputs/compare-closeup-r05/R05_REVIEW.json",
+    "sha256": "f41bc2d4c9048643808a63b18092a57168c3c7cb76bf27421ff5d7ba9e879de6",
+    "source_sha256": "12d3418ccecda518bd4bfb18a4486c7dece879271672c4a6eba0bac70740f1dc",
+    "frames": [
+      8118,
+      8122,
+      8130,
+      8133,
+      8137,
+      8139,
+      8143
+    ],
+    "decision": {
+      "G1": "NOT_PASSED",
+      "G2": "NOT_PASSED; only selected actual states reviewed, no complete26-frame native motion comparison",
+      "batch26": "DO_NOT_START",
+      "next": "Separate R06 candidate for source-contour/occlusion highlight repair and observed distal junction restoration, preserving R05 gains."
+    },
+    "source_edits_during_renders": false
   }
 }

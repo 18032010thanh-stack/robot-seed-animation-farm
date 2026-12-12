@@ -185,10 +185,104 @@
     "Small left bone has visible distal gap to unchanged circle at8137/8139/8143; source andR04touch. R05 mistook a curve control point for attained endpoint; restore distalcurve without undoing proximalcap fix."
   ],
   "root_reviewed": [
-    8118
+    8118,
+    8130,
+    8137,
+    8139,
+    8143
   ],
   "independent_review": "analysis_end completed seven actual riskkeys; all6dependency hashes unchanged. No26-framebatch requested. R06localproposal will address highlight and junction causes.",
   "source_snapshot": "outputs/source-snapshots/insert-r05",
   "limits": "Remaining geometry-only onset evidence is not actual motion approval; bank appearance, hand/cloth shading and room still differ.",
-  "native_scene_directory": "outputs/native-insert-12d3418ccecda518"
+  "native_scene_directory": "outputs/native-insert-12d3418ccecda518",
+  "root_reviewed_scope": {
+    "8118": "overview from prior session",
+    "8130": "source/R04/R05 native wrist crop",
+    "8137": "source/R04/R05 leftbone-circle native crop",
+    "8139": "source/R04/R05 leftbone-circle native crop",
+    "8143": "leftbone-circle and right-ridge native crops"
+  },
+  "per_frame_independent_findings": [
+    {
+      "frame": 8118,
+      "findings": [
+        "Bank closed-strip caps/facets removed. False early vertical chest folds removed; diagonal branches retained.",
+        "New right warm fragment has a visible black terminal hook/double stroke. Smooth basin/contact and baseline hand/cloth differences remain."
+      ]
+    },
+    {
+      "frame": 8122,
+      "findings": [
+        "Observed sleeve-free bulge is present; near hand outer edge follows source.",
+        "Early right fragment repeats the black-hook artifact. Bulge surface shading remains simplified."
+      ]
+    },
+    {
+      "frame": 8130,
+      "findings": [
+        "Side-on palm/wrist overlap, proximal white-cap placement and branched chest folds improve over R04.",
+        "HIGH: near-wrist reflection has a bright speckled/triangular overlap at its tight return.",
+        "HIGH: right lobed reflection is a standalone luminous tube with exposed dark endcap instead of a source-contour rim."
+      ]
+    },
+    {
+      "frame": 8133,
+      "findings": [
+        "Underside reflection onset and impact ring are present at the observed real state.",
+        "New left reflection extends farther toward the upper arm than the actually exposed source segment at this onset.",
+        "Right warm ridge contour/occlusion is incorrect; interpolating visible endpoint curves did not recover the intervening exposed surface."
+      ]
+    },
+    {
+      "frame": 8137,
+      "findings": [
+        "Near hand/cuff placement and source blue underside opening are closer. Source left-circle flip is retained.",
+        "HIGH NEW: small left bone does not meet its circle; R04 and source meet.",
+        "Right ridge has incorrect base surface and overly regular luminous-ribbon treatment."
+      ]
+    },
+    {
+      "frame": 8139,
+      "findings": [
+        "Near wrist shape and local displacement are closer. Source right-circle flip is retained.",
+        "HIGH NEW: small left bone-circle junction remains separated.",
+        "Right ridge has a bright irregular overlap at the crest, false under-stroke/endcap and incomplete source occlusion."
+      ]
+    },
+    {
+      "frame": 8143,
+      "findings": [
+        "Late side-on hand, forearm contour and outer crease are closer; original feet/pressure-lip controls retained.",
+        "HIGH NEW: small left bone-circle junction remains separated.",
+        "Two gray tips are exposed instead of the clearly observed source tip; right rim still appears as an outlined tube."
+      ]
+    }
+  ],
+  "root_cause_assessment": [
+    {
+      "finding": "Distal small-bone gap",
+      "observed": "R05 separates the bone and circle at all three sampled post-flip frames; R04 and source have contact.",
+      "cause": "New cubic control-point maxima were treated as attained boundary points; the authored distal curve ends short. Correct proximal-cap fitting must not move the circle or sacrifice the prior junction."
+    },
+    {
+      "finding": "Wrist speckled bright wedge",
+      "observed": "Native8130 tight return path creates a bright triangular/mottled patch absent in source.",
+      "cause_inference": "Wide ribbon geometry likely self-overlaps where the new path doubles back; this requires source-visible contour/occlusion correction rather than blur or extra brightness."
+    },
+    {
+      "finding": "Right luminous tube and black hook",
+      "observed": "Exposed black endcaps, a thick symmetrical bright tube, wrong gray-tip exposure and wrong intermediate contour are visible.",
+      "cause": "An open black-understroked symmetric highlight was used without the correct underlying filled surface and occlusion boundary. Independent visible endpoint interpolation is not sufficient."
+    }
+  ],
+  "native_archive_record": "qa/native_outputs_checkpoint_r08_cloth_r05.json",
+  "all_six_dependencies": {
+    "build_closeup.py": "b998bffccb8149aee653779b6c3b632f89dbfa921a7fd1fd31dd7d8641cadc14",
+    "closeup_native.py": "5d4158eae53f5d8d8b5852da1cf63d9d0dd9f81cd32809dc6ec8725eede3281a",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+    "room_native.py": "658b04fe5dc5fa74a75c43ba737f9d6e22b9ab9e02bd02c5ea35d93f4750456c",
+    "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00"
+  },
+  "render_source_immutability_verified": true
 }

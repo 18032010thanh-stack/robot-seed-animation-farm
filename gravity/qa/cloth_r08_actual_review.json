@@ -1,0 +1,94 @@
+{
+  "status": "ACTUAL_STILLS_REVIEWED_GRAPHICS_NEEDS_LOCAL_REFINEMENT_NOT_FINAL",
+  "character_sha256": "065c8b3e00280e271c43cf36b280d32dff8c91a0d651f2418ea25e9f4335a55b",
+  "renderer_hash_prefix_reported": "2406e83c",
+  "native_directory": "outputs/local-r08-cloth",
+  "frame_evidence": [
+    {
+      "frame": 8058,
+      "native_sha256": "bbe4e9276af08466229611eb34eb516e752a37f02cb8bb2ae190a6178b9c0075",
+      "reference_frame_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "comparison_sha256": "5b572b16b4adc257c61281ca123635009381de0d5b938f7e92052efb3ea3533f"
+    },
+    {
+      "frame": 8077,
+      "native_sha256": "edfcfd274d18fd5d8929252128b05edb26a88e6f4dc8d4d4649aa3bd92322a66",
+      "reference_frame_sha256": "3030f08e87115333400a8621d3a52d62e4a385310341b9bb8dcae6b2f32bc31d",
+      "comparison_sha256": "ca3c557f3e72ca3c74686f9889dd25dcd7f05ff70a07fabc00bb3be682a602ff"
+    },
+    {
+      "frame": 8087,
+      "native_sha256": "b394d4d273b830a2ffadd8c1ef8a6a88b0a2bcb4086a2bd5f4dd8695fc629e74",
+      "reference_frame_sha256": "0ab9ff80d01060db6383494f0e48afb4ef4d561c28db36184dbea60334921bbc",
+      "comparison_sha256": "5f47f6716be661eedd0d7219cbd607b1cc77bc0d936fe2669c6472fb86b7b761"
+    },
+    {
+      "frame": 8098,
+      "native_sha256": "7a0c0ce3e54bba53fe8ebecbb3bcdc5177e1f2d333378e1f7f0ee29358ba79a9",
+      "reference_frame_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "comparison_sha256": "6153ee353aae54bf5a0082db70981f9b9bdd50f8c26a8126fcd7a600307c2664"
+    },
+    {
+      "frame": 8117,
+      "native_sha256": "6284eb53d73d1764657c2f1b073b8fb57bb9e07a3390d16acb68b8caf35da766",
+      "reference_frame_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "comparison_sha256": "124a35c6c6b9d413678dcfc07633db9a86210bb78dcd6c070c99cbe9b2e36e28"
+    }
+  ],
+  "private_same_frame_crops": [
+    "private_reference/body_qa/cloth_r08/ACTUAL_CLOTH_SOURCE_F8058.png",
+    "private_reference/body_qa/cloth_r08/ACTUAL_CLOTH_SOURCE_F8077.png",
+    "private_reference/body_qa/cloth_r08/ACTUAL_CLOTH_SOURCE_F8087.png",
+    "private_reference/body_qa/cloth_r08/ACTUAL_CLOTH_SOURCE_F8098.png",
+    "private_reference/body_qa/cloth_r08/ACTUAL_CLOTH_SOURCE_F8117.png"
+  ],
+  "critical_junction_review": "At all five actual source-matched frames, no new visible critical neck/shoulder gap, detached sleeve, cuff-foot separation or extra limb/form was found. This is a still-frame scope, not motion/final approval.",
+  "improvements": [
+    "Far trouser lower contour/cuff placement is substantially closer; repaired planted foot stays attached.",
+    "Front strain creases now represent the source-visible extended fold and its shape more convincingly.",
+    "Inset cuff light leaves the dark outer edge visible; the hand itself remains unchanged.",
+    "Far sleeve upper light plane and bent lower fold are more differentiated than the previous flat fill."
+  ],
+  "residuals": [
+    {
+      "id": "SLEEVE_SHADOW_EDGE",
+      "severity": "visible_material_residual",
+      "frames": [
+        8058,
+        8077,
+        8087,
+        8098,
+        8117
+      ],
+      "description": "The new sleeve shadow has a hard diagonal leading edge, strongest8077/8087 and still evident8098/8117. Alpha currently ramps along the arm, leaving nonzero opacity on that boundary.",
+      "bounded_next_fix": "Orient existing gradient normal to leading edge with zero-alpha start; keep it native/local."
+    },
+    {
+      "id": "SLEEVE_TIP_HEIGHT",
+      "severity": "local_contour_residual",
+      "frames": [
+        8087,
+        8117
+      ],
+      "description": "Lower sleeve/tip is approximately1-2designpx high relative to source after late contour correction.",
+      "bounded_next_fix": "Restore approximately1designpx to the distal lower late contour, retaining shared shoulder and exact early endpoint."
+    },
+    {
+      "id": "TROUSER_LIGHT_PLANE",
+      "severity": "visible_material_residual",
+      "description": "The light plane is less harsh than baseline but still geometric relative to source soft/worn shading. No final graphics pass."
+    },
+    {
+      "id": "NEAR_HAND",
+      "severity": "visible_shape_residual",
+      "description": "Hand remains unchanged and visibly differs; see near_hand_r08_readonly_review.json."
+    },
+    {
+      "id": "PRESERVED_NECK_WARM_TURN",
+      "severity": "local_appearance_residual",
+      "description": "Intermediate warm turn retains the earlier short parallel-strip appearance; shared filled contact remains intact. Not addressed by this candidate."
+    }
+  ],
+  "scope_limit": "No normal-speed playback or new full60-frame pass in this review. Root is using this frozen version for explicitly non-final motion QA while independent local refinement proceeds.",
+  "next_candidate": "Parent authorized the small sleeve-shadow/tip correction together with a separately identified hand-only proposal, leaving active source frozen."
+}

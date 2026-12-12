@@ -9,7 +9,7 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R08_FIVE_RISKFRAMES_REVIEWED_FULL_MOTION_REQUEST_READY_STATIC_RESIDUALS_OPEN"
+    "gate": "R08_FULL_MOTION_CLOUD_RUNNING_HAND_REFINEMENT_ACTUAL_GATE_IN_PROGRESS"
   },
   "completed": [
     "Read supplied MASTER and audited reusable controller",
@@ -49,13 +49,16 @@
     "Farfoot and roomABC native checkpoints saved:6actualframes/19files/23.9MB, retrieval inqa/native_outputs_checkpoint_r08_foot_room.json",
     "Exact source map12600\u201314699 completed:46contiguous segments,52candidate checks,453unique inspectedframes",
     "RoomC cache1133native meshes baked91.20s; actual fivecachedframes inspected, external referenceinputs0, filtering difference documented",
-    "Cloth actual8058/8077/8087/8098/8117 inspected: cuff/front folds improve, no newcriticaljoint gap; hand/sleeve shadow residuals remain"
+    "Cloth actual8058/8077/8087/8098/8117 inspected: cuff/front folds improve, no newcriticaljoint gap; hand/sleeve shadow residuals remain",
+    "Exact source map14700\u201316799 completed:53segments,54candidate checks,469in-range frames",
+    "Exact source map16800\u201318899 completed:52segments,57candidate checks,550in-range frames; layered window/costume/coat evidence recorded",
+    "114987449-byte clothR08/insertR05 native archive preserved:12actualframes/6savedblend scenes/nativeEXR, retrieval inqa/native_outputs_checkpoint_r08_cloth_r05.json"
   ],
   "in_progress": [
-    "Launch R08 full60frame GitHub motionQA from frozen source; no graphics/final approval",
-    "Separate hand+far-sleeve shadow refinement from actualsource measurements",
-    "R05 insert actualriskframes: first8118 improved bank caps; wrist/right-rim artifacts require repair",
-    "Independent source map16800\u201318899;14700\u201316799 complete awaitingcheckpoint"
+    "R08 full60frame GitHub motionQA run49018062680 from commit02051e808a63094492298965686afcac018d6f44; native render step in progress, no graphics/final approval",
+    "Hand+far-sleeve proposal48d23 integrated; five actual riskframes rendering with unchanged room cache",
+    "R05 insert seven actual riskframes FAIL; R06 separate candidate under construction",
+    "Independent source map18900\u201320999; previous maps through18899 complete"
   ],
   "next": [
     "Download/verify new60-frame GitHub artifacts; compare exactfullsequence/timing",
@@ -69,6 +72,16 @@
     "No human-like listening pass; original AAC PCM/packets/timing preservation verified"
   ],
   "run": {
+    "id": 49018062680,
+    "commit": "02051e808a63094492298965686afcac018d6f44",
+    "runner": "ubuntu-22.04",
+    "state_last_observed": "in_progress; plan successful, native render step active",
+    "plan_job": 150772808260,
+    "render_job": 150772857193,
+    "qa": "qa/github_motion_r08.json"
+  },
+  "steering_note": "Mistaken V1/V2 instruction explicitly withdrawn by user; continue full100xGravity task. No V1/V2 mutation occurred.",
+  "previous_run": {
     "id": 49011259577,
     "commit": "01c0d1341191dfe25da30b4548246259c2f40917",
     "runner": "ubuntu-22.04",
@@ -78,6 +91,5 @@
     "prior_native_frame_run": 49006447824,
     "assemble_job": 150753972232,
     "qa": "qa/github_motion_r07.json"
-  },
-  "steering_note": "Mistaken V1/V2 instruction explicitly withdrawn by user; continue full100xGravity task. No V1/V2 mutation occurred."
+  }
 }
