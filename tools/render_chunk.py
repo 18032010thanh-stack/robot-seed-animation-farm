@@ -14,7 +14,7 @@ from frame_manifest import build_manifest
 
 
 def chunk_range(start: int, end: int, chunk: int, size: int) -> tuple[int, int]:
-    if not (0 <= start < end <= 2999) or chunk < 0 or size < 1:
+    if not (0 <= start < end <= 3000) or chunk < 0 or size < 1:
         raise ValueError("Invalid frame range/chunk")
     first = start + chunk * size
     last = min(first + size, end)
@@ -34,7 +34,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     first, last = chunk_range(args.start, args.end, args.chunk, args.chunk_size)
-    command = [sys.executable, "render.py", "--start", str(first), "--end", str(last),
+    command = [sys.executable, "render_ep02.py", "--start", str(first), "--end", str(last),
                "--output", str(args.output), "--scale", str(args.scale)]
     if args.dry_run:
         print(json.dumps({"start": first, "end_exclusive": last, "count": last-first, "command": command}))

@@ -86,7 +86,7 @@ def main() -> None:
     parser.add_argument("--frames", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--start", type=int, default=0)
-    parser.add_argument("--end", type=int, default=2999, help="Exclusive end frame")
+    parser.add_argument("--end", type=int, default=3000, help="Exclusive end frame")
     parser.add_argument("--fps", type=int, default=60)
     parser.add_argument("--width", type=int, default=1080)
     parser.add_argument("--height", type=int, default=1920)
@@ -97,7 +97,7 @@ def main() -> None:
     parser.add_argument("--require-manifests", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Print numeric/command plan; do not read or encode media")
     args = parser.parse_args()
-    if not (0 <= args.start < args.end <= 2999) or args.fps <= 0:
+    if not (0 <= args.start < args.end <= 3000) or args.fps <= 0:
         parser.error("Invalid frame range or FPS")
     count = args.end - args.start
     if args.dry_run:
