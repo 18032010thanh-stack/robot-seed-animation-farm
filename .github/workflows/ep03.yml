@@ -1,74 +1,27 @@
-name: WILLFORGE EP03 R06 approved full render
+name: WILLFORGE EP03 R07 environment proof only
 on:
   push:
-    branches: [willforge-ep03-r06-final]
+    branches: [willforge-ep03-r07-rooftop-preview]
     paths:
-      - 'src/ep03.py'
-      - 'src/ep03_rope.py'
-      - 'tools/ep03_r06_audit.py'
-      - 'src/ep03_geometry.py'
-      - 'render_ep03.py'
-      - 'data/ep03_timeline.json'
-      - 'tools/ep03_blender.py'
-      - 'ep03_request.json'
+      - 'rooftop_ep03_r07.py'
+      - 'render_ep03_r07.py'
+      - 'tools/ep03_r07_proof.py'
       - '.github/workflows/ep03.yml'
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: ep03-${{ github.ref }}
+  group: ep03-r07-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  check:
+  proof:
     runs-on: ubuntu-24.04
-    outputs:
-      mode: ${{ steps.mode.outputs.mode }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Regression and EP03 cadence and intact-limb motion tests
-        run: |
-          mkdir -p out/check
-          git diff --exit-code 7fcaf4c1824d79ce3f88318da625cdd75f2b0caa HEAD -- src render.py render_ep03.py render_ep02_park.py rooftop_ep03.py assets data tools/ep03_blender.py requirements-render.txt
-          git archive --format=zip --output=out/check/source.zip HEAD
-          python -m src.motion > out/check/ep01.json
-          python -m src.ep02 > out/check/ep02.json
-          python -m src.ep03 > out/check/ep03.json
-          PYTHONPATH=. python tools/ep03_r06_audit.py > out/check/rope_audit.json
-          python -c 'from src.ep03 import SCHEDULE; import json; print(json.dumps(SCHEDULE,indent=2))' > out/check/locked_schedule.json
-      - id: mode
-        run: python -c 'import json; m=json.load(open("ep03_request.json"))["mode"]; assert m == "full"; print("mode="+m)' >> "$GITHUB_OUTPUT"
-      - name: Publish ep03-check-${{ github.run_id }}
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep03-check-${{ github.run_id }}
-          path: out/check/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-  full:
-    needs: check
-    if: needs.check.outputs.mode == 'full'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        include:
-          - {start: 0, end: 384}
-          - {start: 384, end: 768}
-          - {start: 768, end: 1152}
-          - {start: 1152, end: 1536}
-          - {start: 1536, end: 1920}
-          - {start: 1920, end: 2309}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -81,92 +34,22 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements-render.txt
           python tools/fetch_fonts.py
           blender --version
-      - name: Render absolute frame chunk 0
+      - name: Check approved creative code is identical
         run: |
-          first=$(( ${{ matrix.start }} + 0 * 128 ))
-          last=$(( first + 128 ))
-          if [ 0 -eq 2 ]; then last=${{ matrix.end }}; fi
-          python render_ep03.py --start "$first" --end "$last" --output out/chunk-0
-          python tools/frame_manifest.py --input out/chunk-0 --start "$first" --end "$last" --output out/chunk-0/manifest.json
-          python -c 'import json; from pathlib import Path; p=Path("out/chunk-0"); a=json.loads((p/"manifest.json").read_text()); b=json.loads((p/"render_manifest.json").read_text()); assert [(x["frame"],x["sha256"],x["bytes"]) for x in a["frames"]]==[(x["frame"],x["sha256"],x["bytes"]) for x in b["frames"]]; r=json.loads((p/"blender_receipt.json").read_text()); assert r["engine"]=="CYCLES" and r["samples"]==4 and r["blender"]=="4.0.2"'
-      - name: Publish ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
-        if: always() && hashFiles('out/chunk-0/manifest.json') != ''
+          git diff --exit-code 99f95adb2c19e95517ee36867a199b1533cee0f5 HEAD -- src render.py render_ep03.py rooftop_ep03.py render_ep02_park.py assets data requirements-render.txt tools/ep03_blender.py
+          mkdir -p out/check
+          python -m src.ep03 > out/check/ep03.json
+          PYTHONPATH=. python tools/ep03_r06_audit.py > out/check/rope_audit.json
+      - name: Render native shared Blender layers and compare composites
+        run: |
+          PYTHONPATH=. python tools/ep03_r07_proof.py
+          git archive --format=zip --output=out/r07/source.zip HEAD
+          cp out/check/*.json out/r07/
+      - name: Publish proof
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c0
-          path: out/chunk-0/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render absolute frame chunk 1
-        run: |
-          first=$(( ${{ matrix.start }} + 1 * 128 ))
-          last=$(( first + 128 ))
-          if [ 1 -eq 2 ]; then last=${{ matrix.end }}; fi
-          python render_ep03.py --start "$first" --end "$last" --output out/chunk-1
-          python tools/frame_manifest.py --input out/chunk-1 --start "$first" --end "$last" --output out/chunk-1/manifest.json
-          python -c 'import json; from pathlib import Path; p=Path("out/chunk-1"); a=json.loads((p/"manifest.json").read_text()); b=json.loads((p/"render_manifest.json").read_text()); assert [(x["frame"],x["sha256"],x["bytes"]) for x in a["frames"]]==[(x["frame"],x["sha256"],x["bytes"]) for x in b["frames"]]; r=json.loads((p/"blender_receipt.json").read_text()); assert r["engine"]=="CYCLES" and r["samples"]==4 and r["blender"]=="4.0.2"'
-      - name: Publish ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
-        if: always() && hashFiles('out/chunk-1/manifest.json') != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c1
-          path: out/chunk-1/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render absolute frame chunk 2
-        run: |
-          first=$(( ${{ matrix.start }} + 2 * 128 ))
-          last=$(( first + 128 ))
-          if [ 2 -eq 2 ]; then last=${{ matrix.end }}; fi
-          python render_ep03.py --start "$first" --end "$last" --output out/chunk-2
-          python tools/frame_manifest.py --input out/chunk-2 --start "$first" --end "$last" --output out/chunk-2/manifest.json
-          python -c 'import json; from pathlib import Path; p=Path("out/chunk-2"); a=json.loads((p/"manifest.json").read_text()); b=json.loads((p/"render_manifest.json").read_text()); assert [(x["frame"],x["sha256"],x["bytes"]) for x in a["frames"]]==[(x["frame"],x["sha256"],x["bytes"]) for x in b["frames"]]; r=json.loads((p/"blender_receipt.json").read_text()); assert r["engine"]=="CYCLES" and r["samples"]==4 and r["blender"]=="4.0.2"'
-      - name: Publish ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
-        if: always() && hashFiles('out/chunk-2/manifest.json') != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep03-r06-full-${{ github.run_id }}-a${{ github.run_attempt }}-s${{ matrix.start }}-c2
-          path: out/chunk-2/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-  assemble:
-    needs: [check, full]
-    if: needs.full.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - name: Install encoder and seam auditor
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          python -m pip install --only-binary=:all: Pillow==13.0.0 numpy==2.3.5
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: ep03-r06-full-${{ github.run_id }}-a*-*
-          path: received
-          merge-multiple: false
-      - name: Select complete chunks and encode once
-        run: |
-          python tools/collect_chunks.py --input received --output selected
-          python tools/assemble.py --frames selected --start 0 --end 2309 --require-manifests --output out/final/WILLFORGE_EP03_R06_VISUAL.mp4
-      - name: Audit every decoded frame, timestamps, and chunk seams
-        run: |
-          PYTHONPATH=. python tools/ep03_final_seams.py --frames selected --video out/final/WILLFORGE_EP03_R06_VISUAL.mp4 --output out/final
-          ffmpeg -v error -xerror -i out/final/WILLFORGE_EP03_R06_VISUAL.mp4 -f null -
-      - name: Publish ep03-r06-final-${{ github.run_id }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ep03-r06-final-${{ github.run_id }}
-          path: out/final/
+          name: ep03-r07-proof-${{ github.run_id }}
+          path: out/r07/
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
