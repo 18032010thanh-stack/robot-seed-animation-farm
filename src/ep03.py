@@ -13,7 +13,7 @@ FPS=base.FPS;N_FRAMES=base.N_FRAMES;DURATION=base.DURATION
 CENTRES=base.CENTRES;G=base.GROUND_Y
 DETACH=float("inf") # no amputation, no one-arm jump in this revision
 smooth=base.smooth;clamp=base.clamp;mix=base.mix;ramp=base.ramp;pm=base.point_mix
-STYLES={"single":(1,51.),"step":(1,49.),"double":(2,89.),"cross":(2,96.),"open":(2,91.),"triple":(3,113.),"one_arm":(1,69.)}
+STYLES={"single":(1,51.),"step":(1,49.),"double":(2,89.),"cross":(2,96.),"open":(2,91.),"triple":(3,113.),"cross_triple":(3,113.),"open_triple":(3,113.),"quad":(4,120.),"one_arm":(1,69.)}
 ONSET=CONFIG["onsets"]
 def sequence(start,end,n,style,initial=()):
     # Landings chosen once, nearest measured onset only if cadence stays stable.
@@ -55,11 +55,11 @@ SCHEDULE={
     "discipline":cadence(.12,14.45,periods(base.D_PEAKS[1])[:7]+(.48,),"single"),
     "obsession":cadence(.12,14.45,periods(base.O_EARLY)+(.30,),"single")},
  30:{"motivation":[],"discipline":cadence(16.30,23.35,(.45,),"step"),
-     "obsession":cadence(16.30,23.35,periods(base.O_DAY30)[:10]+(.24,),"double")},
+     "obsession":cadence(16.30,23.35,periods(base.O_DAY30)[:10]+(.24,),"triple")},
  100:{"motivation":[],"discipline":cadence(25.22,34.95,(.43,),"step"),
-      "obsession":cadence(25.22,34.95,(.32,)*6+(.30,)*100,("cross","open"),True)},
+      "obsession":cadence(25.22,34.95,(.32,)*6+(.30,)*100,("cross_triple","open_triple"),True)},
  365:{"motivation":[],"discipline":cadence(36.72,49.83,(.40,),"double"),
-      "obsession":cadence(36.72,49.83,(.31,)*8+(.25,)*5+(.23,)*100,"triple")}
+      "obsession":cadence(36.72,49.83,(.31,)*8+(.25,)*5+(.23,)*100,"quad")}
 }
 # Faster jumping requires smaller, springier vertical travel, not teleporting.
 # Heights remain sufficient for the existing two-dimensional sole-clearance test.
@@ -69,6 +69,7 @@ def jump_amplitude(e):
     if st in ("single","step"):return min(49.,max(19.,period*100.))
     if st=="double":return min(72.,max(37.,period*155.))
     if st in ("cross","open"):return min(80.,max(45.,period*180.))
+    if st=="quad":return min(98.,max(90.,period*290.))
     return min(91.,max(65.,period*250.))
 def vec_lerp(a,b,u):return tuple(mix(x,y,u) for x,y in zip(a,b))
 def bezier(points,u):
@@ -99,7 +100,7 @@ def cycle(e,t):
     u=clamp((t-e["start"])/(e["end"]-e["start"]))
     g=.19 if e["turns"]==1 else .13
     air=clamp((u-g)/(1-g))
-    height=jump_amplitude(e)*sin(pi*air)**2
+    height=jump_amplitude(e)*sin(pi*air)**(1.5 if e["style"]=="quad" else 2)
     compression=7*sin(pi*u/g)**2 if u<g else 3*sin(pi*air)**2
     # Turn exactly n revolutions during the air; rope moves very slightly
     # during anticipation. End phase and next start phase are identical.
@@ -111,13 +112,13 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     g=.19 if not e or e["turns"]==1 else .13
     compression=(7*sin(pi*u/g)**2 if e and u<g else 3*sin(pi*a)**2 if e else 0.)
     # Small ankle/knee articulation in addition to vertical movement.
-    tuck=(4 if style in ("single","step") else 9)*sin(pi*a)**2 if e else 0.
+    tuck=(4 if style in ("single","step") else 19 if style=="quad" else 9)*sin(pi*a)**2 if e else 0.
     dx=.9*sin(t*4.0)
     step=style=="step" and e is not None
     step_phase=(-1 if e and e["index"]%2 else 1)*sin(pi*a)**2
     feet={}
     for side,sign in (("l",-1),("r",1)):
-        feet[side]=(x+sign*(25+3*sin(pi*a)**2)+(sign*step_phase*7 if step else 0.),
+        feet[side]=(x+sign*(25+(-7 if style=="quad" else 3)*sin(pi*a)**2)+(sign*step_phase*7 if step else 0.),
                     G-h-(max(0.,sign*step_phase)*12 if step else 0.))
     py=G-h-163.+compression+tuck
     hy=py-162.;sy=hy+48.;sx=x+dx
@@ -126,9 +127,10 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     for side in ("l","r"):
         p["ankle_"+side]=feet[side]
         p["knee_"+side]=base.two_bone(p["hip_"+side],feet[side],side,84.,84.)
-    cross=1. if style=="cross" else 0.
-    if e and prev_style is not None and prev_style!=style and (prev_style in ("cross","open") and style in ("cross","open")):
-        cross=mix(1. if prev_style=="cross" else 0.,cross,smooth(u/.34))
+    cross=1. if style in ("cross","cross_triple") else 0.
+    cross_styles=("cross","open","cross_triple","open_triple")
+    if e and prev_style is not None and prev_style!=style and (prev_style in cross_styles and style in cross_styles):
+        cross=mix(1. if prev_style in ("cross","cross_triple") else 0.,cross,smooth(u/(.25 if e["turns"]>=3 else .34)))
     if cross_override is not None:cross=cross_override
     circ=sin(angle)*2.2
     left=(sx+mix(-88,31,cross),sy+103-10*cross+circ)
@@ -215,7 +217,7 @@ def discipline(t,day):
     a=standing("discipline",t,e);a["rope"]=rope_for(a);return a
 def obsession(t,day):
     i,e=event_at("obsession",t,day)
-    prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("open" if day==100 and i==0 else None)
+    prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("open_triple" if day==100 and i==0 else None)
     a=standing("obsession",t,e,prev_style=prev)
     a["rope"]=rope_for(a)
     return a
@@ -293,10 +295,18 @@ def numeric_checks():
     assert all(not a["hidden_limbs"] for a in evaluate_frame(2998)["actors"])
     assert SCHEDULE[1]["obsession"][0]["end"]<SCHEDULE[1]["discipline"][0]["end"]
     assert min(e["end"]-e["start"] for e in SCHEDULE[30]["obsession"])<.17
+    assert {e["turns"] for e in SCHEDULE[30]["obsession"]}=={3}
+    assert {e["style"] for e in SCHEDULE[100]["obsession"]}=={"cross_triple","open_triple"}
+    assert {e["turns"] for e in SCHEDULE[100]["obsession"]}=={3}
+    assert {e["turns"] for e in SCHEDULE[365]["obsession"]}=={4}
+    for day in (30,100,365):
+        for e in SCHEDULE[day]["obsession"]:
+            ang0=cycle(e,e["start"])[3];ang1=cycle(e,e["end"])[3]
+            assert abs((ang1-ang0)/(2*pi)-e["turns"])<1e-8
     return {"frames_checked":N_FRAMES,"landings":landings,"landings_near_measured_onset_80ms":align,
             "underfoot_passes_by_style":turns,"minimum_projected_sole_clearance_px":min_clear,
             "arm_bone_error_px":max_arm,"leg_bone_error_px":max_leg,"rope_endpoint_error_px":max_end,
             "max_ankle_ground_penetration_px":max_floor,"max_visible_frame_joint_delta_px":max_step,
-            "amputation":False,"cadence_reference":"EP01 M_PEAKS/D_PEAKS/O_EARLY/O_DAY30","ending":evaluate_frame(2998)["counters"],
+            "amputation":False,"obsession_progression":{str(day):{"skills":sorted(set(e["style"] for e in SCHEDULE[day]["obsession"])),"jumps":len(SCHEDULE[day]["obsession"]),"rope_turns":sum(e["turns"] for e in SCHEDULE[day]["obsession"]),"fastest_cycle_seconds":round(min(e["end"]-e["start"] for e in SCHEDULE[day]["obsession"]),6)} for day in (1,30,100,365)},"cadence_reference":"EP01 M_PEAKS/D_PEAKS/O_EARLY/O_DAY30","ending":evaluate_frame(2998)["counters"],
             "visual_status":"requires rendered motion review; 2D projected checks do not prove physical rope simulation"}
 if __name__=="__main__":print(json.dumps(numeric_checks(),indent=2))

@@ -23,8 +23,7 @@ class Episode03(ParkPreviewRenderer):
     def headers(self,c,f):
         original.Renderer.headers(self,c,f)
         self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,color=(184,187,192),glow=0)
-        lab={1:"SINGLE UNDER",30:"DOUBLE UNDER",100:"CROSSOVER DOUBLE",365:"TRIPLE UNDER"}[f["day"]]
-        if f["day"]==365 and f["time"]>=39.44:lab="TRIPLE SPEED"
+        lab={1:"SINGLE UNDER",30:"TRIPLE UNDER",100:"CROSSOVER TRIPLE",365:"QUADRUPLE UNDER"}[f["day"]]
         self.text(c,lab,900,527,26,tracking=3,max_width=303,color=(212,75,85),glow=4)
     def captions(self,c,f):
         t=f["time"]

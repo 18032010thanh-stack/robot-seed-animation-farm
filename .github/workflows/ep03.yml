@@ -1,7 +1,7 @@
-name: WILLFORGE EP03 faster rooftop preview only
+name: WILLFORGE EP03 R04 advanced skill preview only
 on:
   push:
-    branches: [willforge-ep03-fast-preview]
+    branches: [willforge-ep03-skill-preview-r04]
     paths:
       - 'src/ep03.py'
       - 'src/ep03_geometry.py'
@@ -66,8 +66,8 @@ jobs:
           blender --version
       - name: Native Blender still proof all four chapters
         run: |
-          python render_ep03.py --frames 28,50,100,240,1000,1040,1100,1580,1790,2260,2440,2800 --output out/proof --save-scene
-          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 12 --title 'EP03 R03 rooftop preview'
+          python render_ep03.py --frames 1018,1021,1024,1085,1596,1603,1610,2344,2350,2356,2428,2434 --output out/proof --save-scene
+          python tools/contact_sheet.py --input out/proof --output out/proof/contact.jpg --columns 5 --max-frames 12 --title 'EP03 R04 triple and quadruple preview'
       - name: Publish ep03-blender-proof-${{ github.run_id }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -86,8 +86,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {label: day01, start: 12, end: 162}
-          - {label: day30, start: 982, end: 1132}
+          - {label: day30, start: 1008, end: 1128}
+          - {label: day100, start: 1590, end: 1710}
           - {label: day365, start: 2340, end: 2460}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
