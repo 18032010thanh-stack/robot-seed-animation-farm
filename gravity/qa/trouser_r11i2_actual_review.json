@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "status": "THREE_VALID_ACTUAL_KEYS_NEAR_GLINT_REGRESSION_8117_BLOCKS_INTEGRATION",
+  "candidate_sha256": "bf77221199199593343e4198cea459673e6289600d71291fb7df9cab8e455664",
+  "native_source_sha256": "bf53235ee4c9752e63ae26a880e27d75afff1c72f67c63668f37b1088a3b4c38",
+  "snapshot": "outputs/source-snapshots/wide-r11-trouser-i2",
+  "snapshot_manifest_sha256": "e97c6a5f9a21d655e73f94dbbb970a6025edd8f472b9ab09bb5f35a4fd966903",
+  "parent_I_actual_review": "qa/trouser_r11i_actual_review.json",
+  "source_mp4_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reviewed_frames": [
+    8058,
+    8098,
+    8117
+  ],
+  "temporal_shift_frames": 0,
+  "spatial_alignment": "none; exact original-pixel crops",
+  "native_cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+  "native_cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+  "threads": 3,
+  "samples": 16,
+  "external_reference_inputs": 0,
+  "actuals": [
+    {
+      "frame": 8058,
+      "baseline_label": "I frozen",
+      "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "baseline_png_sha256": "94886b16fbeaf1051665fd77e8feed658e6be753579212b76e8cf43c8c0a7edd",
+      "native_I_png_sha256": "0bb24adf90217df5e8e3ce5ba77cd0c5b4764bc7d5e2b318ef42f848a5857e0e",
+      "native_receipt": "outputs/source-snapshots/wide-r11-trouser-i2/outputs/native-bf53235ee4c9752e/F008058.json",
+      "native_receipt_sha256": "673075a6513050780658e017681b74685d560b8273e1f9625046ec3c14cd0811",
+      "comparisons": [
+        {
+          "path": "outputs/compare-r11-trouser-i2/NEAR_F008058.png",
+          "sha256": "d55bba23edc56c25f72a633c28438a33eca88030b9f6c888f5a2fde2b4152fd2",
+          "crop_native_xyxy": [
+            766,
+            550,
+            870,
+            719
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/FAR_F008058.png",
+          "sha256": "873f183caee9cf71a0f47ebbaae19443e15d0bac57488797b7f5b2b32d7a1f71",
+          "crop_native_xyxy": [
+            943,
+            566,
+            1098,
+            727
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/BODY_F008058.png",
+          "sha256": "458f6009da659bfa26719c732899ca7dcd284bb88f94805c592cd23aec2e6ea9",
+          "crop_native_xyxy": [
+            748,
+            430,
+            1218,
+            735
+          ],
+          "scale": 1
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/ANKLES_F008058.png",
+          "sha256": "00e4abb40f3727dcc3424134f5b6186bf3229d4c4f2e970f478f04bd70dc0022",
+          "crop_native_xyxy": [
+            820,
+            646,
+            1054,
+            729
+          ],
+          "scale": 3
+        }
+      ],
+      "pixel_scope": {
+        "expected_mask": "union of original/new trouser filled polygons and authored ink plus3 native pixel AA margin; no post-render widening",
+        "outside_changed_pixels": 10,
+        "outside_max_RGB_delta": 2,
+        "outside_bbox_native_xyxy": [
+          881,
+          705,
+          891,
+          727
+        ],
+        "inside_changed_pixels": 1957,
+        "near_bare_ankle": {
+          "changed_pixels_in_original_foot_polygon": 0,
+          "max_RGB_delta": 0,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        },
+        "far_bare_foot": {
+          "changed_pixels_in_original_foot_polygon": 94,
+          "max_RGB_delta": 19,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        }
+      },
+      "visually_reviewed": true
+    },
+    {
+      "frame": 8098,
+      "baseline_label": "R11 frozen",
+      "source_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "baseline_png_sha256": "81d4e823b6b76d59538c695c88ea1684ed4b3ce95a012291626255a365a75fbf",
+      "native_I_png_sha256": "d903b22d68f95403f0d29bec51b7d3d98497619239ddef1d2719a1f3148c0013",
+      "native_receipt": "outputs/source-snapshots/wide-r11-trouser-i2/outputs/native-bf53235ee4c9752e/F008098.json",
+      "native_receipt_sha256": "fb9a8f222f05691ffddaedf69e5b3fc6778f48753b9f4e12ce64dee8bb7c3938",
+      "comparisons": [
+        {
+          "path": "outputs/compare-r11-trouser-i2/NEAR_F008098.png",
+          "sha256": "a88968a509fa091cd19c5a535f26f70559ea16e092c48704b0d45bc3b7686dc7",
+          "crop_native_xyxy": [
+            766,
+            550,
+            870,
+            719
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/FAR_F008098.png",
+          "sha256": "2d23f52548e05a4d863ec8c8b2f4bdfe0e6920eecc13490b4bd17e568df2b60d",
+          "crop_native_xyxy": [
+            943,
+            566,
+            1098,
+            727
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/BODY_F008098.png",
+          "sha256": "69b1db9152263de08eeb171f610d753e8881d44499d1d0ff4b0d5cc8595a3e39",
+          "crop_native_xyxy": [
+            748,
+            430,
+            1218,
+            735
+          ],
+          "scale": 1
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/ANKLES_F008098.png",
+          "sha256": "5e44d8a4ca85aac39e59b087bad802aa58ad5cb7500130b1fc98208c73523ed1",
+          "crop_native_xyxy": [
+            820,
+            646,
+            1054,
+            729
+          ],
+          "scale": 3
+        }
+      ],
+      "pixel_scope": {
+        "expected_mask": "union of original/new trouser filled polygons and authored ink plus3 native pixel AA margin; no post-render widening",
+        "outside_changed_pixels": 148,
+        "outside_max_RGB_delta": 18,
+        "outside_bbox_native_xyxy": [
+          880,
+          578,
+          1136,
+          734
+        ],
+        "inside_changed_pixels": 11181,
+        "near_bare_ankle": {
+          "changed_pixels_in_original_foot_polygon": 81,
+          "max_RGB_delta": 8,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        },
+        "far_bare_foot": {
+          "changed_pixels_in_original_foot_polygon": 574,
+          "max_RGB_delta": 92,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        }
+      },
+      "visually_reviewed": true
+    },
+    {
+      "frame": 8117,
+      "baseline_label": "R11 frozen",
+      "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "baseline_png_sha256": "960da098821a10242491bbe6ca8c4b93f3b1c71227e458a3168cfd5d74abafb2",
+      "native_I_png_sha256": "ba37637bab893f2d2cb7a3be89f9690564265001679f1a1385cfacef9065ad37",
+      "native_receipt": "outputs/source-snapshots/wide-r11-trouser-i2/outputs/native-bf53235ee4c9752e/F008117.json",
+      "native_receipt_sha256": "41032d0282f456aa3f69c97a0ad2306caf3a0654485697e17790307a64111f3c",
+      "comparisons": [
+        {
+          "path": "outputs/compare-r11-trouser-i2/NEAR_F008117.png",
+          "sha256": "629b928fc9ed4d063f9b34576e073500d2d55737791663f46d1341738c87b8d1",
+          "crop_native_xyxy": [
+            766,
+            550,
+            870,
+            719
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/FAR_F008117.png",
+          "sha256": "7752fa87439da928022e23489dc2bfa409b993eeeebd64c4bc3bef36614d6821",
+          "crop_native_xyxy": [
+            943,
+            566,
+            1098,
+            727
+          ],
+          "scale": 3
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/BODY_F008117.png",
+          "sha256": "df9757d5a211e827cbd76186173f735f1f62949e50be9efddd4375806905315c",
+          "crop_native_xyxy": [
+            748,
+            430,
+            1218,
+            735
+          ],
+          "scale": 1
+        },
+        {
+          "path": "outputs/compare-r11-trouser-i2/ANKLES_F008117.png",
+          "sha256": "0a69125da72125ea59d4fe73bce932b9a2c26a68656b57886fdb14787cffd16d",
+          "crop_native_xyxy": [
+            820,
+            646,
+            1054,
+            729
+          ],
+          "scale": 3
+        }
+      ],
+      "pixel_scope": {
+        "expected_mask": "union of original/new trouser filled polygons and authored ink plus3 native pixel AA margin; no post-render widening",
+        "outside_changed_pixels": 108,
+        "outside_max_RGB_delta": 20,
+        "outside_bbox_native_xyxy": [
+          883,
+          590,
+          1144,
+          747
+        ],
+        "inside_changed_pixels": 11228,
+        "near_bare_ankle": {
+          "changed_pixels_in_original_foot_polygon": 104,
+          "max_RGB_delta": 71,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        },
+        "far_bare_foot": {
+          "changed_pixels_in_original_foot_polygon": 722,
+          "max_RGB_delta": 159,
+          "note": "Foot geometry/draw records are exact; any changes here still require inspection for overlying cloth occlusion/depth effects, not automatic approval."
+        }
+      },
+      "visually_reviewed": true
+    }
+  ],
+  "inspection": {
+    "per_frame": [
+      "NEAR",
+      "FAR",
+      "BODY",
+      "ANKLES"
+    ],
+    "additional": [
+      "NEAR_ANKLE_DETAIL_F008117.png",
+      "OFF_TROUSER_SLEEVE_F008098.png"
+    ],
+    "normal_speed_playback_review": false,
+    "audio_review": false,
+    "frame60_geometry_only": "qa/reproposals/character_r11_trouser_i2_geometry.json"
+  },
+  "findings": [
+    {
+      "id": "NEAR_CLOTH_CONTOUR_GAIN",
+      "state": "OBSERVED_GAIN_THREE_KEYS",
+      "observed": "Near left shaft is closer to the source outline in all inspected keys; lower-left fabric hem is tighter. New contours remain joined to the unchanged right cuff/foot surfaces. This does not excuse the ink-overlap regression below.",
+      "numeric_example_8058": {
+        "world_y": 340,
+        "source_ink_x": [
+          395.5,
+          398.5
+        ],
+        "R11_ink_x": [
+          392.5,
+          394.5
+        ],
+        "I2_ink_x": [
+          395.5,
+          398.5
+        ]
+      }
+    },
+    {
+      "id": "NARROW_CREASE_HATCH_GAIN",
+      "state": "OBSERVED_GAIN_WITH_OCCLUSION_LIMIT",
+      "observed": "The visible near crease and separate low marks now have source-like filled width and position rather than weak hairlines or the old continuous low curve. Far hem marks are clearer but remain cleaner/more regular than source.",
+      "8058_points": [
+        {
+          "world_xy": [
+            409,
+            342
+          ],
+          "source_rgb": [
+            32,
+            32,
+            44
+          ],
+          "I_rgb": [
+            52,
+            53,
+            66
+          ],
+          "I2_rgb": [
+            32,
+            34,
+            48
+          ]
+        },
+        {
+          "world_xy": [
+            410,
+            293
+          ],
+          "source_rgb": [
+            27,
+            27,
+            39
+          ],
+          "I_rgb": [
+            63,
+            62,
+            76
+          ],
+          "I2_rgb": [
+            31,
+            35,
+            50
+          ]
+        }
+      ],
+      "dependency": "The source tip at world(414,292) is covered by the unchanged native front silhouette. SourceRGB25/25/37, I2RGB59/64/86. G2 changes paint only and does not itself prove this coverage fixed. Do not overpaint a trouser crease on top of the shirt. Late source chalk hides parts of the crease while the current native overlay exposes more; exact hidden matching is unapproved."
+    },
+    {
+      "id": "FAR_INK_LAYER_REPAIR",
+      "state": "CONFIRMED_8058_AND_NO_REPEAT_OBSERVED_LATE",
+      "observed": "Far outline now sits above its paint. The interior field no longer brightens the black contour as in I8058. Far plane palette is closer and the old hard triangular slab is gone.",
+      "8058_world_529_310": {
+        "source_rgb": [
+          8,
+          9,
+          16
+        ],
+        "I_rgb": [
+          37,
+          34,
+          37
+        ],
+        "I2_rgb": [
+          10,
+          9,
+          24
+        ]
+      },
+      "remaining": "The short inner-left reflection and portions of the right edge are still too weak/regular after proper ink occlusion; their receiver placement must be evaluated on the visible cloth, not restored by painting light over ink. A small lower far-hem fringe at8098 is still too dark: world(496,345) source72/67/64, R11102/95/98, I2 10/9/24. At8117 the corresponding most changed far-foot sample becomes closer to the dark source edge, so this is not a uniform foot-shift fix."
+    },
+    {
+      "id": "NEAR_LOW_GLINT_REGRESSION",
+      "state": "FAIL_BLOCK_INTEGRATION",
+      "frame": 8117,
+      "native_xy": [
+        839,
+        705
+      ],
+      "world_xy": [
+        417.19739583333336,
+        345.8671875
+      ],
+      "source_rgb": [
+        165,
+        150,
+        138
+      ],
+      "R11_rgb": [
+        80,
+        73,
+        72
+      ],
+      "I2_rgb": [
+        9,
+        8,
+        23
+      ],
+      "observed": "The new4.0-wide left trouser stroke continues through the final hem curve to(416,347). At the late ankle offset this thicker hem ink covers extra pixels at the top of the previously preserved F low glint. Bare-ankle source functions are unchanged, but actual occlusion is not preserved.",
+      "affected_observed_world_y": [
+        345.377,
+        346.847
+      ],
+      "required_fix": "Taper/reduce ink on the final hem return to the previous2.8 support while preserving the corrected shaft contour/thickness. Keep F glint underneath the real cloth; do not draw it over ink.",
+      "old_F_limit": "The source low glint is still wider/brighter than R11 F. Restoring F is a regression repair, not final source likeness."
+    },
+    {
+      "id": "CONTACT_AND_OTHER_BODY",
+      "state": "NO_NEW_DETACHMENT_SEEN_EXCEPT_IDENTIFIED_GLINT_COVERAGE",
+      "observed": "No new body gap, floating cloth corner or detached bare foot was seen in the3 actual poses. Source feet/ground are not relocated. The enlarged/differently positioned fabric ink changes some pixels inside original foot polygons, so unchanged foot code must not be called pixel-equivalent.",
+      "scope_proof": "All nontrouser body records, pose/load/camera, bare ankle drawing, F right cuff/ridge controls and ContactD code remain unchanged in the all60 geometry proof."
+    },
+    {
+      "id": "OUTSIDE_TROUSER_MASK",
+      "state": "NONZERO_RETAIN_OPEN_FOR_INTEGRATED_QA",
+      "cumulative_R11_to_I2": {
+        "8058": {
+          "far_sleeve": {
+            "pixels": 0,
+            "max_RGB_delta": 0,
+            "bbox_native_xyxy": null
+          },
+          "foreground_crack": {
+            "pixels": 16,
+            "max_RGB_delta": 4,
+            "bbox_native_xyxy": [
+              871,
+              705,
+              889,
+              727
+            ]
+          },
+          "unclassified": {
+            "pixels": 0,
+            "max_RGB_delta": 0,
+            "bbox_native_xyxy": null
+          }
+        },
+        "8098": {
+          "far_sleeve": {
+            "pixels": 119,
+            "max_RGB_delta": 18,
+            "bbox_native_xyxy": [
+              1092,
+              578,
+              1136,
+              599
+            ]
+          },
+          "foreground_crack": {
+            "pixels": 29,
+            "max_RGB_delta": 3,
+            "bbox_native_xyxy": [
+              880,
+              709,
+              896,
+              734
+            ]
+          },
+          "unclassified": {
+            "pixels": 0,
+            "max_RGB_delta": 0,
+            "bbox_native_xyxy": null
+          }
+        },
+        "8117": {
+          "far_sleeve": {
+            "pixels": 92,
+            "max_RGB_delta": 20,
+            "bbox_native_xyxy": [
+              1098,
+              590,
+              1144,
+              610
+            ]
+          },
+          "foreground_crack": {
+            "pixels": 16,
+            "max_RGB_delta": 3,
+            "bbox_native_xyxy": [
+              883,
+              725,
+              902,
+              747
+            ]
+          },
+          "unclassified": {
+            "pixels": 0,
+            "max_RGB_delta": 0,
+            "bbox_native_xyxy": null
+          }
+        }
+      },
+      "observed": "Late changes are concentrated on the unchanged old far-sleeve folded alpha stroke; small changes also occur on foreground crack strokes. The mask was not enlarged. The8058 main comparison is I→I2; these cumulative counts use R11→I2.",
+      "attribution": "Additional draw order shifts native Z; prior G2 saved-blend audit proved overlapping transparent triangles in these same stroke classes. The I2 classification is consistent with that mechanism, but no new controlled rerender isolated it. Root H4 replacement and the actual combined render must be checked; this is not a harmless-noise declaration."
+    }
+  ],
+  "pixel_support": "qa/trouser_r11i2_pixel_support.json",
+  "pixel_support_sha256": "e4b922a8209c865e2359d3c8d08dae8b9187860fdf955f068b233a9cf7f2ac50",
+  "collector": "qa/reproposals/collect_trouser_i_gate.py",
+  "collector_sha256": "6268b5e17f3e781b5583b906989cbd27d71301d2253d2e4c8489733a06efeae8",
+  "manifest": "outputs/compare-r11-trouser-i2/manifest.json",
+  "manifest_sha256": "2cd99f47e41b4d3eb0654301b4a89f6417aaa615d8e4078930a6ef461005e7d5",
+  "decision": {
+    "integrate_I2": false,
+    "scene_final": false,
+    "next": "Freeze I/I2, create isolated I3 hem-ink taper correction. Actual8117 first, then8058; preserve all I2 contour/material gains and existing bare ankle/contact.",
+    "no_60_frame_render": true
+  },
+  "limits": [
+    "Only3 actual poses, not motion or final scene approval.",
+    "All60 source-state check is geometry/scope only.",
+    "No listening or normal-speed playback claim.",
+    "Source H264 softness and overlay coverage limit exact subpixel/hidden contours."
+  ]
+}

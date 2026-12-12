@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_I2_LAYER_HATCH_CORRECTION_BEFORE_ACTUAL8058",
+  "candidate_sha256": "bf77221199199593343e4198cea459673e6289600d71291fb7df9cab8e455664",
+  "source_sha256": "bf53235ee4c9752e63ae26a880e27d75afff1c72f67c63668f37b1088a3b4c38",
+  "snapshot": "outputs/source-snapshots/wide-r11-trouser-i2",
+  "snapshot_manifest_sha256": "e97c6a5f9a21d655e73f94dbbb970a6025edd8f472b9ab09bb5f35a4fd966903",
+  "parent_I_actual_review": "qa/trouser_r11i_actual_review.json",
+  "parent_I_actual_review_sha256": "39eaccbb85e6de298749f66ebcf40bc8c5962703478e5733e31858742b9f5273",
+  "proof": "qa/reproposals/character_r11_trouser_i2_geometry.json",
+  "proof_sha256": "54d2bb309a17e0c991dd6ab29bf35cdc065267307ed1c60251ebc762bade8882",
+  "scope": [
+    "Move far outline after all its paint, retaining the exact I cloth silhouette and thickness.",
+    "Keep native bounded fields but make the far reflected tint less yellow from source RGB profiles.",
+    "Replace narrow near crease scalar fields with two source-positioned tapered closed tonal fills each; keep the real front occlusion.",
+    "Widen/reposition the separate hem marks using the measured8058 rows, no new pose or visibility keys."
+  ],
+  "preserved": [
+    "I contour/base palette",
+    "Bare foot/ankle drawing and F cuff/ridge",
+    "ContactD",
+    "Front/sleeve/HandF/head/FX/body/camera/load",
+    "Native helpers and W5 cache"
+  ],
+  "observed_new_support": {
+    "crease_world": {
+      "source_x405_y295_meanRGB": 29,
+      "I_meanRGB": 68,
+      "source_x410_y293_meanRGB": 31,
+      "I_meanRGB_at_that_point": 69,
+      "source_x414_y292_meanRGB": 29,
+      "x414_point_occluded_by_unchanged_front": true
+    },
+    "hem": {
+      "source_x409_dark_peak_y": 342.0,
+      "I_x409_dark_peak_y": 340.5,
+      "source_x414_dark_peak_y": 341.0,
+      "I_x414_dark_peak_y": 339.0
+    },
+    "far_field": {
+      "source_world_527_310_rgb": [
+        74,
+        73,
+        82
+      ],
+      "I_rgb": [
+        82,
+        77,
+        82
+      ],
+      "source_world_529_310_ink_rgb": [
+        8,
+        9,
+        16
+      ],
+      "I_painted_ink_rgb": [
+        37,
+        34,
+        37
+      ]
+    }
+  },
+  "gate_order": [
+    8058,
+    8098,
+    8117
+  ],
+  "active_source_modified": false,
+  "quality_status": "NO_VISUAL_OR_MOTION_APPROVAL"
+}

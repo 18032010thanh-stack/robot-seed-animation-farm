@@ -7,7 +7,7 @@ from check_character_r11_cloth_g import load,record,flatten
 
 R=Path(__file__).resolve().parents[2]
 f=int(sys.argv[1]);tag=sys.argv[2] if len(sys.argv)>2 else 'i'
-assert tag in ('i','i2')
+assert tag in ('i','i2','i3')
 out=R/f'outputs/compare-r11-trouser-{tag}';out.mkdir(parents=True,exist_ok=True)
 snap=R/f'outputs/source-snapshots/wide-r11-trouser-{tag}'
 s=json.loads((snap/'SNAPSHOT_MANIFEST.json').read_text());sid=s['source_sha256']
@@ -22,6 +22,10 @@ if tag=='i2' and f==8058:
     baseline=R/f'outputs/local-r11-trouser-i/frame_{f:06d}.png'
     base_receipt=R/f'outputs/source-snapshots/wide-r11-trouser-i/outputs/native-e3de03274661598a/F{f:06d}.json'
     baseline_label='I frozen'
+if tag=='i3':
+    baseline=R/f'outputs/local-r11-trouser-i2/frame_{f:06d}.png'
+    base_receipt=R/f'outputs/source-snapshots/wide-r11-trouser-i2/outputs/native-bf53235ee4c9752e/F{f:06d}.json'
+    baseline_label='I2 frozen'
 br=json.loads(base_receipt.read_text());assert br['png_sha256']==sha(baseline)
 actual=R/f'outputs/local-r11-trouser-{tag}/frame_{f:06d}.png'
 receipt=snap/f'outputs/native-{sid[:16]}/F{f:06d}.json';rec=json.loads(receipt.read_text())
