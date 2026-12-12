@@ -79,3 +79,6 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 - `qa/native_outputs_checkpoint_abd_jk_k_uvw3.json`:12 native ankleA/B/B+contactD, FXJ/K, insertK and roomU/V/W3 key scenes. Editable scenes and exact source/cache retrieval are preserved; contactC build failure remains a separate no-render record.
 
 - `qa/native_outputs_checkpoint_ed_lm_w45.json`:10 native E4/L2/M2/W4/W5 scenes, exact committed source, editable blends, actual PNGs/receipts and linked M-cache retrieval; includes rejected early material behavior.
+
+- `qa/native_outputs_checkpoint_ankle_f.json`:four loaded/endpoint ankleF+contactD native scenes, exact old-M dependency bindings and linked cache retrieval.
+- `qa/native_outputs_checkpoint_r11_integrated.json`:four integratedR11 native scenes plus the new W5EXR/provenance, bound to source`a1adb472`; full60GitHub motion review remains pending.

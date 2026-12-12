@@ -9,7 +9,7 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R11_FOUR_ACTUAL_KEYS_REVIEWED_CLOUD60_REQUEST_READY_NOT_FINAL",
+    "gate": "R11_CLOUD60_RENDERING_FOUR_LOCAL_KEYS_REVIEWED_NOT_FINAL",
     "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
     "qa": "qa/wide_r11_integration_gate.json"
   },
@@ -20,14 +20,15 @@
     "native_method": "Editable native contour meshes/materials. Direct mode has no image input; cached mode admits only verified Blender EXR, never reference pixels.",
     "source_analysis": "analysis/shotmap_index.json:16 frozen maps plus3 active-interval shots,892 editorial segments indexed over all34015frames with no gap/overlap.7563 explicit inspected source frames after dedup; sampling/blur/audio limitations remain. This is not production completion.",
     "current_repairs": "AnkleF/contactD four actual keys improve loaded ridge and retain contact. W5/ankleF/contactD/HandF/FXK now integrated in four source-aligned actual keys8058/8089/8098/8117, including changed wall/FX interaction. No new missing layer, cache border or endpoint contact gap was observed; body/face/chalk/wear/floor details remain defects. InsertM preserves full8137 and corrects8126 lower bone/C occlusion; N is independently repairing hand/forearm/wrist geometry. No final approval.",
-    "audio": "Original AAC packet/PCM/timestamp preservation technically verified. No subjective listening PASS.",
-    "preservation": "The new10key archive preserves E4/L2/M2/W4/W5 against source9b8053c, exact PNG/receipt/blend and linked M-cache retrieval. Durable record qa/native_outputs_checkpoint_ed_lm_w45.json. Prior12key/11key archives and full R10 remain unchanged. F4 and R11 integrated4/nativeW5cache await their exact source-commit archive binding.",
+    "audio": "Original AAC packet/PCM/timestamp preservation technically verified. Active-model audio input is explicitly unsupported; no subjective listening PASS. See qa/audio_input_capability_probe.json.",
+    "preservation": "All closed repair evidence is durable. E4/L2/M2/W4/W5 archive10 binds source9b8053c; new F4 archive and integratedR11 four-key archive bind sourcea1adb472. R11 archive includes exact W5EXR/provenance; F4 links priorMcache. See native_outputs_checkpoint_ed_lm_w45.json, native_outputs_checkpoint_ankle_f.json and native_outputs_checkpoint_r11_integrated.json underqa. All prior native archives and fullR10 remain unchanged.",
     "native_cache": "W5 has1274 background meshes and head_native.py in producer dependencies. One new local native EXR e87923b7\u2026/a727911e\u2026 baked96.835s; canonical direct/cache comparison and endpoint layout reviewed in qa/cache_room_w5_r11.json. Native cached edges are softer; this is not pixel identity or visual PASS."
   },
   "in_progress": [
-    "Submit the concrete R11 source8058\u20138117 request with all active dependencies and the workflow cache hash update; one runner,60frames.",
-    "Preserve F4 and integratedR11 four native key scenes plus W5EXR in two exact-cache archives.",
-    "InsertN: correct projected fist/forearm and actual body occlusion under wrist from frozenM; preserve cap/material/chalk/head/feet."
+    "R11 GitHub run49035705925 rendering the exact60frame interval with verified native W5 cache. Download and inspect when artifacts exist.",
+    "Independent G front-garment correction from frozenR11, preserving hand/ankle/contact/load/camera; real8058 first and later anchors only after gain.",
+    "Independent N insert hand/forearm/wrist projected geometry from frozenM; retain cap/material/chalk/head/feet.",
+    "Environment audit of remaining ground/crack differences; no extra background render until the specific cause/method is settled."
   ],
   "next": [
     "Download R11 native60frames, receipts, scene, roomEXR and motionMP4; create exact zero-offset source comparison.",
@@ -41,6 +42,15 @@
     "No human-like listening pass; original AAC PCM/packets/timing preservation verified"
   ],
   "run": {
+    "id": 49035705925,
+    "commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
+    "state_last_observed": "Plan SUCCESS; Blender/runtime/cache setup SUCCESS; exact60 rendering step in_progress. Native cloud artifact not downloaded yet.",
+    "plan_job": 150829922974,
+    "render_job": 150829967333,
+    "qa": "qa/wide_r11_integration_gate.json"
+  },
+  "new_request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
+  "previous_run": {
     "id": 49026649120,
     "commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
     "state_last_observed": "All3 jobsSUCCESS;60native frames and exact comparison downloaded, hash/source/cache verified; all60 visually reviewed, FAIL with targeted fixes.",
@@ -48,13 +58,6 @@
     "render_job": 150800706536,
     "qa": "qa/github_motion_r10.json",
     "assemble_job": 150806981061
-  },
-  "new_request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
-  "previous_run": {
-    "id": 49018062680,
-    "commit": "02051e808a63094492298965686afcac018d6f44",
-    "state_last_observed": "All60 native/source pairs reviewed; visual FAIL retained",
-    "qa": "qa/github_motion_r08.json"
   },
   "steering_note": "Mistaken V1/V2 instruction explicitly withdrawn by user; continue full100xGravity task. No V1/V2 mutation occurred.",
   "history": "Earlier detailed iteration milestones remain in Git history and the linked QA records. This checkpoint records current state only."

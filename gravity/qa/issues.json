@@ -13,26 +13,28 @@
       "id": "TIMELINE-001",
       "scope": "all 1133.9 seconds",
       "severity": "blocking",
-      "status": "OPEN",
-      "finding": "Sparse sampled observations are not an exhaustive cut and action specification",
-      "repair": "Record detected cuts as candidates and visually verify scene boundaries/actions"
+      "status": "FULL_FRAME_INDEXED_ACTION_DETAIL_OPEN",
+      "finding": "16 frozen maps and3 current shots cover34015frames without gap/overlap;892 editorial segments and7563 explicitly viewed source frames are indexed. Unsampled motion and exhaustive production action details remain open.",
+      "repair": "Use analysis/shotmap_index.json and frozen maps; refine actions only where production needs missing evidence, rather than redo full mapping.",
+      "evidence": "analysis/shotmap_index.json"
     },
     {
       "id": "AUDIO-001",
       "scope": "soundtrack QA",
       "severity": "blocking-final",
       "status": "OPEN",
-      "finding": "Current model cannot hear tool audio output",
-      "repair": "Preserve source sync and report listening limit; never claim audible quality reviewed"
+      "finding": "Original AAC packets/PCM/timing verified technically. An audio-only probe returned source audio but active-model input explicitly omitted it as unsupported. No listening review is possible with the current audio input capability.",
+      "repair": "Preserve original audio synchronization and retain the explicit subjective-listening limit. Do not repeat unsupported audio probes without a capability change.",
+      "evidence": "qa/audio_input_capability_probe.json"
     },
     {
       "id": "RISE-GRAPHICS-002",
       "scope": "8058\u20138117 shared crouch",
       "severity": "blocking-scene",
-      "status": "HAND_C_SIX_ACTUAL_GAIN_D_BOUNDED_REPAIR_BASIN_I_UNAPPROVED",
-      "finding": "Wrist band and lower-return improved; all6actualframes still show wrong forearm gray/shadow/innerelbow opening and latecap. Original head/farsleeve/feetROIs unchanged in5sharedframes. Roomwear and basin remain open.",
-      "repair": "D measured crease/lower contour/cap refinements. Basin J contracts incorrect shared right bank and interrupts left highlight; no dependent scene propagation.",
-      "evidence": "qa/hand_r08b_actual_review.json;qa/basin_r08_revision_review.json;qa/rise_r08_motion_actual_review.json"
+      "status": "HAND_F_ANKLE_F_CONTACT_D_INTEGRATED_R11_CLOUD60_PENDING",
+      "finding": "Four real integrated keys retain hand-return/ankle/contact gains. Front-garment shading/hem/creases, far sleeve, some head/face detail and residual ridge material still differ visibly.",
+      "repair": "Review complete R11 body/feet sequence; independently correct front-garment surface and directional creases while preserving coupled load, feet, hand and camera. Do not propagate to dependent scenes.",
+      "evidence": "qa/wide_r11_integration_gate.json;qa/near_ankle_r10fd_actual_review.json;qa/wide_r10_body_motion_actual_review.json"
     },
     {
       "id": "CI-QUEUE-001",
@@ -54,19 +56,28 @@
       "id": "INSERT-GRAPHICS-001",
       "scope": "8118\u20138143 feet insert",
       "severity": "blocking-scene",
-      "status": "R06C_RETAINED_R06D_ACTUAL_LAYER_REGRESSION_REJECTED",
-      "finding": "D material/carrier trial at8126/8130/8137 regresses visible band due to global chest layering. Remaining3 held; activeC retains guarded field and bone joints.",
-      "repair": "E from C layer arrangement, local observed occlusion and width. Actual8130 first.",
-      "evidence": "qa/insert_r06c_actual_review.json;qa/insert_r06d_actual_review.json"
+      "status": "INSERT_M_TWO_ACTUAL_GAIN_HAND_FOREARM_WRIST_OPEN",
+      "finding": "M corrects early lower bone/C occlusion and retains all8137 pixels from L. Whole insert still has wrong fist/forearm/wrist/body occlusion and remaining cap/cloth/basin differences.",
+      "repair": "Separate N real projected hand/forearm and lower-wrist body geometry; retain M cap/material/chalk/head/feet. Actual8126 then8137 after no regression; full26 still required.",
+      "evidence": "qa/insert_r06m_actual_review.json;qa/insert_r06l_actual_review.json"
     },
     {
       "id": "RISE-FX-003",
       "scope": "8058\u20138117chalk/pressure",
       "severity": "blocking-scene",
-      "status": "R09C_ACTUAL_PROFILE_GAIN_DISTRIBUTION_OPEN",
-      "finding": "R09b bottom circle gap improves. Flat grain profile, faint onset and premature axis clustering remain. R09c native UV core/fringe method rendered at3keys; actual QA pending.",
-      "repair": "R09d source-measured sparse particle distribution/trajectory; preserve C native UV profiles and completed chalk/pressure phases.",
-      "evidence": "qa/rise_r09c_actual_review.json"
+      "status": "FX_K_INTEGRATED_R11_CLOUD60_PENDING",
+      "finding": "Actual8089 native compound fragments and middle-wall coverage improve; full60 timing of additions/handback remains unverified for this revision.",
+      "repair": "Review R11 all60, especially8084\u20138087 emergence and8090\u20138092 return; keep stable IDs and exact source times. No midpoint changes without a visible sequence defect.",
+      "evidence": "qa/rise_r10k_actual_review.json;qa/wide_r11_integration_gate.json"
+    },
+    {
+      "id": "RISE-ENV-004",
+      "scope": "8058\u20138117 room and ground",
+      "severity": "blocking-scene",
+      "status": "W5_NATIVE_CACHE_FOUR_KEYS_REVIEWED_GRAPHICS_OPEN",
+      "finding": "W5 retains corrected room props/tallies/sun/seam/scuff gains. Native abrasion distribution, some scuff contrast, floor lighting/marking and the clean rounded front crack still differ from source.",
+      "repair": "Retain W5 wall component gains; audit the exact remaining floor/contact geometry and material scope before a new bounded candidate. Evaluate camera on full60R11.",
+      "evidence": "qa/room_r10w5_actual_review.json;qa/cache_room_w5_r11.json;qa/wide_r11_integration_gate.json"
     }
   ]
 }
