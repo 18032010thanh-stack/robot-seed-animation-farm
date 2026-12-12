@@ -1,0 +1,11 @@
+{
+  "schema": "renderctl/1", "authorized": false, "stage": "motion",
+  "fps": "30/1", "size": [320,180],
+  "runtime": {"kind":"external","identity":"Python/Pillow fixture only; set exact runtime for real projects"},
+  "quality_identity":"fixture-rgb-v1", "shared_dependencies":["examples/render_fixture.py"],
+  "limits":{"runners":4,"batch_seconds":60,"runner_setup_seconds":5,"matrix_cap":256},
+  "shots":[
+    {"id":"a","frames":[1,30],"range_mode":"independent","dependencies":["examples/palette_a.txt"],"seconds_per_frame":0.05,"command":["python","examples/render_fixture.py","--start","{start}","--end","{end}","--out","{out}","--palette","examples/palette_a.txt"]},
+    {"id":"b","frames":[1,30],"range_mode":"independent","dependencies":["examples/palette_b.txt"],"seconds_per_frame":0.05,"command":["python","examples/render_fixture.py","--start","{start}","--end","{end}","--out","{out}","--palette","examples/palette_b.txt"]}
+  ]
+}

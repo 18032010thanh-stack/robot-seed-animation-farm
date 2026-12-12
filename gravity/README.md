@@ -1,0 +1,30 @@
+# Gravity — full reference reconstruction
+
+**Status: IN PROGRESS. No scene is visually approved. No final film exists.**
+
+This project reconstructs the entire supplied *What If You Grew Up in 100x Gravity* reference in native Blender. Target: 1920×1080, 30 fps, approximately 18:53.9 including the source audio tail. The reference file is private user input and is not redistributed in this public repository.
+
+Start with `CHECKPOINT.json`, then `docs/PRODUCTION.md`, `analysis/source.json`, and `qa/issues.json`. The supplied controller is preserved in `control/`; read its `MASTER.md`. All frame identities use zero-based reference video frame numbers; source time is `frame / 30`. Blender's timeline can use those same integers.
+
+## Current production decision
+
+Observed: outlined drawn characters, cel shadow shapes, expressive faces and hands, perspective environments, atmosphere, bloom and extensive action. The original authoring software is unknown. The recreation will use actual Blender geometry/curves/materials and camera rendering. The old `staging/` custom Cairo/PIL render engine is preserved as prior work and is not a native-render quality baseline.
+
+An existing authored contour library may be ported into native geometry after inspection. Reference pixels and AI-generated images are forbidden as scene/render substitutes. Reference images may only appear in clearly labeled QA comparisons.
+
+## Work and render order
+
+1. Analyze the full reference and record verified cut/action intervals.
+2. Validate the difficult real timeline interval 268.6–275.6 s, gravity rise.
+3. Fix character, room, camera and interaction defects before applying the foundation to dependent shots.
+4. Complete each actual shot, synchronized still/sequence comparison and visual gates.
+5. Assemble only after full reference coverage and per-shot gates pass.
+6. Perform graphics, motion and full-cut QA; deliver final film and full synchronized comparison.
+
+Run manifests, receipts and cache keys bind source/asset/runtime/settings to output. Workflow success never means visual success. Native outputs are stored as Actions artifacts with hashes and expiry in `qa/artifacts.json`; media binaries are not committed to git.
+
+## Reuse and provenance
+
+- Control toolkit: uploaded `GITHUB_RENDER_CONTROL_OPTIMIZED(5).zip`, unmodified initial copy; all supplied checksum entries verified.
+- Prior authored contours: original project branch `gravity-staging-r2-fa3e`, commit `5476a23a159a685a83b78c3fbafa16f09a6e36bb`; no original source assets from the reference filmmaker are present.
+- This work uses isolated branch `gravity-full-native-20261213` in the user's existing public animation farm. Other project branches remain unchanged.
