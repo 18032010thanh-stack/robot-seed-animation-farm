@@ -28,3 +28,7 @@
 ## Đọc trạng thái đúng
 
 `VERIFIED_REUSABLE` chỉ cho kỹ thuật nguồn đã có bằng chứng phù hợp; không bảo đảm mọi cách phối hợp mới đều đạt. Tách `TECHNICAL_PASS`, `VISUAL_PASS`, `MOTION_PASS`, `VERIFIED_REUSABLE`, `EXPERIMENTAL`, `REJECTED`, `BLOCKED`. Xem registry cho phạm vi. Mọi tập mới cần ít nhất ba vòng QA và kiểm MP4 thật; các vòng không đồng nghĩa ba lượt full render. Không gọi chất lượng hoàn hảo chỉ vì SUCCESS. Không đưa đề xuất AI chưa được duyệt thành luật.
+
+## Đóng gói phiên bản kế tiếp
+
+Sau khi có evidence và cập nhật các registry/source lock cho revision mới (không đổi hash revision cũ), chạy `python tools/seal_master.py --output ../STICKMAN_SERIES_MASTER_NEXT.zip` trong bản private đang tích lũy. Tool chỉ niêm phong checksum, không tự nâng status. Giữ ZIP cũ; verify bằng cách giải nén sang thư mục sạch. Public GitHub: `willforge-production-master-v4`; bằng chứng clean runs 49011528374 và 49011856879 trong `qa/MASTER_VERIFICATION.json`.

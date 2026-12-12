@@ -18,3 +18,5 @@ Không đưa giả thuyết thành bằng chứng. Phạm vi chứng minh ghi ri
 | Quyền tài nguyên | Asset/license nguồn có thể thiếu, nhạc quyền chưa rõ, font không tự share. | `ASSET_MANIFEST.json` / original notices; prepared fence có hash; SVG mesh nguồn không kèm. Không công khai MP4/reference/audio; lưu private ZIP checksum. |
 
 **Các giới hạn chưa giải quyết:** Armature/Actions 3D toàn tập không tồn tại; procedural source là nền tảng thật. Kỹ thuật chạy/leo/cầu thang/động tác mới, Madness riêng chưa chứng minh; camera 3D/tracking chưa được dùng trong series này; chân/motion mới phải kiểm. Không có solver dây 3D bảo toàn chiều dài, numeric capsule là xấp xỉ. Không có quyền nhạc công bố đã xác nhận. Không mặc định revision mới hơn tốt hơn về mỹ thuật.
+
+**Lỗi tiếp quản phát hiện khi kiểm V4:** Blender 4.0 dùng `PWD` kế thừa để tìm đường dẫn script tương đối khi workspace ở thư mục tạm. Căn chỉnh `cwd` + `env["PWD"]` trong `shared/render/episode_runner.py`, không sửa builder frozen. Run 49011528374 lỗi 2 job EP03; run 49011856879 chạy lại đúng 2 case, PASS.
