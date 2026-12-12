@@ -127,7 +127,7 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         include:
           - {start: 0, end: 750}
@@ -244,13 +244,11 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-render.txt
-      - name: Install Blender and approved compositor
+      - name: Install encoder and verifier only
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
-          python -m pip install --only-binary=:all: -r requirements-render.txt
-          python tools/fetch_fonts.py
-          blender --version
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: ep03-full-${{ github.run_id }}-a*-*
