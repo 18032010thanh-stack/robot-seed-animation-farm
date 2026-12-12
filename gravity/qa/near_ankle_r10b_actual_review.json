@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL8098_CUFF_OCCLUSION_IMPROVED_LOCAL_BANK_DEPENDENCY_OPEN",
+  "candidate_sha256": "005e6087b1f32a46581ac901468178c300ecd46da925beee99ccebb9dfc7a809",
+  "native_source_sha256": "7aa648a1bdeb994a79c06a0b986ed3b3baaab8034e0d1fca900788bdce436711",
+  "reviewed_frames": [
+    8098
+  ],
+  "receipt": "outputs/source-snapshots/wide-r10-ankle-b/outputs/native-7aa648a1bdeb994a/F008098.json",
+  "receipt_sha256": "a5385afa5d97d976dcec47b5de1fa6885ff0ced0666623defcad499c3c955570",
+  "blend": "outputs/source-snapshots/wide-r10-ankle-b/outputs/native-7aa648a1bdeb994a/F008098.blend",
+  "png_sha256": "fb2540bfddf284e91d3ff671b5a3a14352d564f011418a467432250206fa559a",
+  "comparison_manifest": "outputs/compare-r10-ankle-b/manifest.json",
+  "comparison_manifest_sha256": "88491f976a7767b6036861779417447a2d770ce5fbdf23f610ad166bc8e84496",
+  "observed": [
+    "The source low ankle stem is visible again after correcting the cuff opening/layering. A upper ridge gain is retained; the fork does not recur.",
+    "No new gap, outside reflection or detached form is visible in NEAR_ANKLE/FEET/BODY crops. F hand and far foot appear retained.",
+    "The current M foreground still cuts off the low source glint too early. This is an actual local contact dependency, not a reason to raise the glint."
+  ],
+  "remaining": [
+    "Cuff stitching and gray texture remain smoother/more regular than source.",
+    "Low light/ground edge must be tested with a separately fingerprinted local contact correction before endpoint review.",
+    "Only8098 is actualB; no60frame motion claim."
+  ],
+  "source_bank_support": "private_reference/body_qa/near_ankle_b/CONTACT_EDGE_SUPPORTS.json",
+  "outside_ROI_delta": {
+    "nonzero_rgb_values": 419,
+    "max_RGB_delta": 26,
+    "status": "UNEXPLAINED_SCATTERED_VALUES; no causal attribution"
+  },
+  "decision": {
+    "first_B_key_shows_gain": true,
+    "critical_new_gap_observed": false,
+    "render_B_endpoints_now": false,
+    "next": "FreezeB; authorized separate contact candidate lowers only observed local inner bank. Composite8098 then8058/8117 avoids knowingly clipped endpoint renders.",
+    "graphics_pass": false,
+    "motion_pass": false,
+    "final_scene_pass": false
+  },
+  "F_and_A_immutable": true,
+  "active_source_modified": false,
+  "external_reference_inputs": 0
+}

@@ -1,0 +1,83 @@
+{
+  "status": "ACTUAL8098_PIGMENT_AND_SUN_GAIN_SEAM_WEAR_SCOPE_IDENTIFIED",
+  "frame": 8098,
+  "proposal": "qa/reproposals/room_r10v.py",
+  "proposal_sha256": "ba9317e199efdfe32ec82ff5c54fbf2dc87b35590af28c6ed831d12770101c6a",
+  "source_sha256": "5e971b8e19b5abfbf7698fb0f38fe07e3b288e389fda0e4f6adf052188b23123",
+  "native_png_sha256": "84c045873adcbaf4e34f640c0031ed348a75be8971ae195c4f3f757b610d64e7",
+  "receipt": "outputs/source-snapshots/room-r10v/outputs/native-5e971b8e19b5abfb/F008098.json",
+  "mesh_objects": 1386,
+  "triangles": 235216,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "build_seconds": 20.175734141001158,
+  "render_seconds": 26.953641244999744,
+  "actual_viewed": [
+    "outputs/compare-r10-v/GRAVITY_WALL_LEFT_V_F008098.png",
+    "outputs/compare-r10-v/GRAVITY_SUN_V_F008098.png",
+    "outputs/compare-r10-v/COMPARE_F008098.png",
+    "outputs/compare-r10-v/SEAM_DETAIL_SOURCE_V_F008098.png"
+  ],
+  "gains": [
+    "Reduced the U wall-loss contrast failure and softened the hard polygon boundary with native unsigned edge-distance opacity.",
+    "Sun right/bottom arc is now weak and worn rather than a uniform bright loop. Retain this helper.",
+    "U upright/slash tally geometry and previous picture/vent/props/window/vault gains remain.",
+    "Upper light spill no longer forms a broad cyan band."
+  ],
+  "remaining": [
+    "Whole room remains cleaner than source, particularly worn joints. Exact close crop shows source chips spread well away from the black seam while native chips remain small beads beside it.",
+    "Measured black-seam centre differs by no more than about1nativepixel across6bins, so translating the seam line is not supported. Source pale-chip contrast/normal reach are the distinct missing factors.",
+    "Sparse authored peel correspondence and subtle lighting are approximations; no overall visual PASS.",
+    "Full-frame body/floor residuals remain; this room-only render intentionally uses active HandD/FXR09d/contactC, not the latest independent candidate gates."
+  ],
+  "next_scope": "Retain V controlled paint body/sun/tally method; revise only seam-chip displacement/size/pigment with different observed reach on horizontal and vertical joints. Do not reintroduce rejected wall-wide W1 fractured noise.",
+  "seam_diagnostic": {
+    "frame": 8098,
+    "span_native_x": [
+      460,
+      679
+    ],
+    "seam_design_endpoints": [
+      [
+        226,
+        142.36
+      ],
+      [
+        509,
+        190
+      ]
+    ],
+    "method": "Per-column R/G median baseline from offsets10..14nativepx above/below seam; positive difference>12 in +/-9px strip. Source compression and unrelated scratches contaminate support. Diagnostic only.",
+    "results": {
+      "source": {
+        "positive_support_count_delta12": 702,
+        "abs_offset_p50_p90_p95": [
+          6.0,
+          8.0,
+          9.0
+        ],
+        "contrast_p50_p90_p95": [
+          32.0,
+          59.0,
+          68.47499999999997
+        ],
+        "all_positive_mean_contrast": 7.503468899521531
+      },
+      "V": {
+        "positive_support_count_delta12": 172,
+        "abs_offset_p50_p90_p95": [
+          2.0,
+          3.0,
+          4.0
+        ],
+        "contrast_p50_p90_p95": [
+          18.0,
+          40.0,
+          45.5
+        ],
+        "all_positive_mean_contrast": 1.9232057416267943
+      }
+    }
+  },
+  "source_input_prohibition": "Native geometry/materials only. Reference crops remain QA, never scene inputs."
+}

@@ -1,0 +1,616 @@
+{
+  "schema": "gravity-particle-proposal/1",
+  "status": "FROZEN_ACTUAL1_REVIEWED_COVERAGE_GAIN_MOTION_OPEN",
+  "proposal": {
+    "status": "FROZEN_BEFORE_FIRST_ACTUAL_RENDER",
+    "snapshot": "outputs/source-snapshots/wide-r10k-fx",
+    "base_snapshot": "outputs/source-snapshots/wide-r10j-fx",
+    "files": {
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "room_native.py": "9122260071c01c3e28b36775412087d27cdb9b2364830d47a077676be80495a3",
+      "contact_native.py": "9deacd007bf6286be8f6aec4f6442520ee6c3139d73bada945302fd88997b5d5",
+      "character_native.py": "282a260072ee80c5a027d47cb11cfc99630a315cbbd92b748140cfb7266be6e6",
+      "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+      "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "native_room_cache.py": "b3223dd3e1a6946ee748378ab461206a1c0562e4984f81a73b2856728eb7a091",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28"
+    },
+    "source_sha256": "44a1109932ed887c984c2871a93915384df0a18984d4725fb461171a2248c990",
+    "proposal": "qa/reproposals/rise_r10k.py",
+    "proposal_sha256": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+    "only_changed_dependency_vs_baseline": "rise_fx.py",
+    "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+    "cache_background_dependencies_verified_equal": true,
+    "first_actual_gate": [
+      8089
+    ],
+    "render_engine": "CYCLES",
+    "samples": 16,
+    "threads": 3,
+    "source_reference_inputs": 0
+  },
+  "base_proposal_sha256": "b911514b84f228f54295c51bad5ec4cb27f9471c058542d5b5987e0435382142",
+  "actual_evidence": "qa/rise_r10j_actual_review.json",
+  "actual_evidence_sha256": "39013bfaf8a29318d7556c97b1f1e4fc6f8bb43350ecac0a1bb141e37364e3c5",
+  "method_reassessment": {
+    "observation": "J middle-wall pieces remain smaller/thinner and less visibly numerous than source despite scalar size/alpha gains. Monitor scalar growth risks merging and is frozen.",
+    "bounded_coverage_evidence": "Same fixed QA threshold: middle wall J275 selected highlight pixels versus source338. Components are not source particles or production input.",
+    "method": "Six detached native flakes with constrained deterministic offsets and six small lobes overlapping existing child1 compounds. Existing parents/children stay unchanged. New identities parent:3/parent:4 are stable; no source-centroid list, image, or extra RNG."
+  },
+  "new_middle_wall_island_budget": {
+    "maximum": 12,
+    "detached_parent_ids": [
+      192,
+      195,
+      200,
+      207,
+      210,
+      217
+    ],
+    "support_lobe_parent_ids": [
+      191,
+      193,
+      196,
+      204,
+      208,
+      213
+    ],
+    "detached_offset_design": "3.15\u20133.70 from parent; choose clearance from other fixed I centres inside coarse wall polygon",
+    "lobe_offset_design": ".65\u2013.83 from existing child1",
+    "nominal_peak_detached_radius_design": "about1.33\u20131.47 after unchanged J helper",
+    "monitor_head_additions": 0
+  },
+  "spatial_temporal_guard": {
+    "window_frames_inclusive": [
+      8084,
+      8091
+    ],
+    "middle_wall_centre_bounds_design": [
+      449,
+      178,
+      482,
+      213
+    ],
+    "boundary_fade_design": 2,
+    "reason": "A few retained parent tracks still cross the lower field at8084 or converge above at8091. New island visibility is gated spatially so those existing tracks are not expanded outside the middle wall.",
+    "all_existing_tracks_and_visibility_unchanged": true
+  },
+  "preservation": {
+    "status": "COMMAND_AST_FILTER_ONLY_NO_NATIVE_VISUAL_PASS",
+    "frame_range_inclusive": [
+      8058,
+      8117
+    ],
+    "frames_checked": 60,
+    "base_sha256": "b911514b84f228f54295c51bad5ec4cb27f9471c058542d5b5987e0435382142",
+    "candidate_sha256": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+    "all218_parent_geometry_material_equal_to_J": true,
+    "all24_existing_child_geometry_material_equal_to_J": true,
+    "original_identity_birth_end_centres_shape_and_RNG_unchanged": true,
+    "all_nonparticle_commands_equal": true,
+    "monitor_head_body_plume_source_unchanged": true,
+    "all_added_centres_in_middle_wall_region": true,
+    "added_middle_wall_island_max": 12,
+    "allowed_added_identity_count": 12,
+    "added_frame_rows": [
+      {
+        "frame": 8084,
+        "added_native_islands": 5,
+        "stable_added_ids": [
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          459.77132952145007,
+          184.53637271806258,
+          470.4094853661473,
+          197.26980871281617
+        ]
+      },
+      {
+        "frame": 8085,
+        "added_native_islands": 11,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          454.0606681766803,
+          182.3973029479383,
+          472.98472471296685,
+          202.4828494358753
+        ]
+      },
+      {
+        "frame": 8086,
+        "added_native_islands": 12,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          450.6504264015653,
+          181.99634404895156,
+          472.6514319146839,
+          203.5598779176643
+        ]
+      },
+      {
+        "frame": 8087,
+        "added_native_islands": 12,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          451.2250860910039,
+          180.91757431213082,
+          477.3344527138155,
+          204.63433873394155
+        ]
+      },
+      {
+        "frame": 8088,
+        "added_native_islands": 12,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          451.45414390087063,
+          181.16604438977546,
+          477.56208206354955,
+          204.9028901432202
+        ]
+      },
+      {
+        "frame": 8089,
+        "added_native_islands": 12,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          451.68465757056174,
+          181.41704566541867,
+          477.79029190145724,
+          205.17205805068932
+        ]
+      },
+      {
+        "frame": 8090,
+        "added_native_islands": 12,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            210,
+            3
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          450.83776900305213,
+          182.36853344877542,
+          473.7543394126301,
+          203.02239247688252
+        ]
+      },
+      {
+        "frame": 8091,
+        "added_native_islands": 10,
+        "stable_added_ids": [
+          [
+            191,
+            4
+          ],
+          [
+            192,
+            3
+          ],
+          [
+            193,
+            4
+          ],
+          [
+            195,
+            3
+          ],
+          [
+            196,
+            4
+          ],
+          [
+            204,
+            4
+          ],
+          [
+            207,
+            3
+          ],
+          [
+            208,
+            4
+          ],
+          [
+            213,
+            4
+          ],
+          [
+            217,
+            3
+          ]
+        ],
+        "screen_centre_bbox_design": [
+          454.4949396568519,
+          180.76417487855042,
+          477.7275771462694,
+          199.87054942034513
+        ]
+      }
+    ],
+    "exact_complete_command_equal_frames": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "limits": [
+      "Added/retained source geometry is not a pixel-footprint or source-similarity proof.",
+      "Native batch/layer changes can cause small actual pixel differences outside the edited field; verify the real render.",
+      "No unrelated fixture or render."
+    ]
+  },
+  "first_actual_gate": [
+    8089
+  ],
+  "additional_gate": "Only a concrete transition issue after this actual image warrants an extra frame.",
+  "background": "Unchanged native roomM cache isolates FX. SunV belongs to root room integration, not this candidate.",
+  "limits": [
+    "Only source-command proof so far, not native visual/motion approval.",
+    "The J15 outside-window pixel differences remain unexplained; inspect K actual deltas rather than declare pixel identity.",
+    "New islands are an authored compound representation, not a claim about original particle identities."
+  ],
+  "actual_review": {
+    "path": "qa/rise_r10k_actual_review.json",
+    "sha256": "3db519087129ce55e2c4888c3726ab8e8310ec9dc03b5748fa3a2d9f710cb7dd"
+  }
+}

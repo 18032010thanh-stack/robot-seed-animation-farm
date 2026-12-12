@@ -1,0 +1,92 @@
+{
+  "status": "ACTUAL8098_SEAM_REACH_AND_COVERAGE_GAIN_MEDIUM_PANEL_SCARS_REMAIN",
+  "frame": 8098,
+  "proposal": "qa/reproposals/room_r10w3.py",
+  "proposal_sha256": "7410f569329f38b4ee78bbac830aee84763f70a5f398f78360aa09524b54e0b6",
+  "source_sha256": "172e9125d3c91961a14ecdd04195ecd1eea25bf36984d0b99ccc6cf636230c17",
+  "native_png_sha256": "397f112c8410fd13388982eb0426cbd7acbc1fd2649ea93f3f45e42426db50ea",
+  "receipt": "outputs/source-snapshots/room-r10w3/outputs/native-172e9125d3c91961/F008098.json",
+  "mesh_objects": 1386,
+  "triangles": 236278,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "build_seconds": 20.743261724997865,
+  "render_seconds": 27.286248725002224,
+  "actual_viewed": [
+    "outputs/compare-r10-w3/GRAVITY_SEAM_W3_F008098.png",
+    "outputs/compare-r10-w3/GRAVITY_WALL_LEFT_W3_F008098.png"
+  ],
+  "gains": [
+    "Source-like separation and normal reach of pale seam chips replaces V small beads on the black seam. Black joint positions remain unchanged.",
+    "U/V tally, soft paint, sun, picture, window and static prop gains retained."
+  ],
+  "remaining": [
+    "Chips retain a repeated pointed template; source coarse clusters vary more in shape and weight. Preserve reach/placement gains while reducing the visible template repetition.",
+    "Source medium-size directional scars/paint loss cover panel interiors more continuously. Existing41 source-directed scuffs read mostly as thin hairlines; they should become bounded worn ribbons/patches, not global W1 noise.",
+    "No scene-level graphics or motion approval; this room-only gate retains active old HandD/FXR09d/contactC."
+  ],
+  "independent_peer_review": "render_audit viewed source/V left/right walls and seam crop; agrees seam displacement/extent is distinct from base tone. Also identified missing medium panel scars. No background-wide noise recommendation.",
+  "diagnostic": {
+    "frame": 8098,
+    "span_native_x": [
+      460,
+      679
+    ],
+    "seam_design_endpoints": [
+      [
+        226,
+        142.36
+      ],
+      [
+        509,
+        190
+      ]
+    ],
+    "method": "Per-column R/G median baseline from offsets10..14nativepx above/below seam; positive difference>12 in +/-9px strip. Source compression and unrelated scratches contaminate support. Diagnostic only.",
+    "results": {
+      "source": {
+        "positive_support_count_delta12": 702,
+        "abs_offset_p50_p90_p95": [
+          6.0,
+          8.0,
+          9.0
+        ],
+        "contrast_p50_p90_p95": [
+          32.0,
+          59.0,
+          68.47499999999997
+        ],
+        "all_positive_mean_contrast": 7.503468899521531
+      },
+      "V": {
+        "positive_support_count_delta12": 172,
+        "abs_offset_p50_p90_p95": [
+          2.0,
+          3.0,
+          4.0
+        ],
+        "contrast_p50_p90_p95": [
+          18.0,
+          40.0,
+          45.5
+        ],
+        "all_positive_mean_contrast": 1.9232057416267943
+      },
+      "W3": {
+        "positive_support_count_delta12": 537,
+        "abs_offset_p50_p90_p95": [
+          5.0,
+          7.0,
+          8.0
+        ],
+        "contrast_p50_p90_p95": [
+          25.5,
+          48.0,
+          54.5
+        ],
+        "all_positive_mean_contrast": 4.7424641148325355
+      }
+    }
+  },
+  "next_scope": "W4 assigned independently: preserve black seams and W3 coverage, vary chip morphology if supported, repair observed medium scuffs with native geometry/materials. Root prepares preservation/cache integration in parallel."
+}

@@ -1,0 +1,33 @@
+{
+  "status": "FROZEN_NATIVE_PROPOSAL_PENDING_ACTUAL8098",
+  "candidate": "qa/reproposals/room_r10w3.py",
+  "sha256": "7410f569329f38b4ee78bbac830aee84763f70a5f398f78360aa09524b54e0b6",
+  "parent": "qa/reproposals/room_r10v.py",
+  "parent_sha256": "ba9317e199efdfe32ec82ff5c54fbf2dc87b35590af28c6ed831d12770101c6a",
+  "combined_source_sha256": "172e9125d3c91961a14ecdd04195ecd1eea25bf36984d0b99ccc6cf636230c17",
+  "snapshot": "outputs/source-snapshots/room-r10w3",
+  "source_frame": 8098,
+  "changes": [
+    "Only seam paint-loss helper changes. Move/broaden irregular pigment bodies beside the observed joints; horizontal reach differs from vertical reach.",
+    "Keep black seam lines/geometry fixed. Increase seam-only opacity gain1.7 to2.2 while retaining native two-scale breakup.",
+    "Use a broader unequal crest in the simple local shape instead of one narrow triangular peak."
+  ],
+  "evidence": [
+    "qa/room_r10v_actual_review.json",
+    "outputs/compare-r10-v/SEAM_DETAIL_SOURCE_V_F008098.png",
+    "outputs/compare-r10-v/SEAM_SUPPORT_DIAGNOSTICS.json"
+  ],
+  "preservation": {
+    "draw_room_function_byte_identical": true,
+    "all_after_skirting_byte_identical": true,
+    "V_paint_body_material_and_sun_retained": true,
+    "U_tally_geometry_retained": true,
+    "original_room_RNG_unchanged": true,
+    "active_room_modified": false,
+    "reference_image_inputs_added": 0
+  },
+  "limits": [
+    "Procedural chip positions are coarse seam-local placement, not copied source centroids/pixels.",
+    "Actual8098 still required. New source cannot use the previous roomM cache. No visual or motion PASS."
+  ]
+}

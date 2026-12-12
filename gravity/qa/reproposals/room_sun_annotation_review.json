@@ -1,0 +1,209 @@
+{
+  "schema": "gravity-source-wall-detail/1",
+  "status": "SOURCE_CONFIRMED_NATIVE_HELPER_NOT_RENDERED",
+  "helper": "qa/reproposals/room_sun_annotation.py",
+  "helper_sha256": "dbf96548ee95cbcf224b06a1d4d39e9ca85a64854e554b097f3d55bacdb58933",
+  "scope": "Background annotation only; not integrated into active room or FX",
+  "observation": {
+    "frames_inspected": [
+      8058,
+      8059,
+      8060,
+      8061,
+      8062,
+      8063,
+      8064,
+      8065,
+      8066,
+      8067,
+      8068,
+      8069,
+      8070,
+      8071,
+      8072,
+      8073,
+      8074,
+      8075,
+      8076,
+      8077,
+      8078,
+      8079,
+      8080,
+      8081,
+      8082,
+      8083,
+      8084,
+      8085,
+      8086,
+      8087,
+      8088,
+      8089,
+      8090,
+      8091,
+      8092,
+      8093,
+      8094,
+      8095,
+      8096,
+      8097,
+      8098,
+      8099,
+      8100,
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106,
+      8107,
+      8108,
+      8109,
+      8110,
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116,
+      8117
+    ],
+    "frame_count": 60,
+    "reference": "Exact source PNGs8058\u20138117,source-only crops; no normal-speed claim",
+    "native": "R10cloud60exactframes(native roomM) and Iactual8089; no claim that I has60renders",
+    "finding": "Ochre irregular sun outline and short rays are visible from8058 before particle onset8071, remain attached to wall through8117, and are partly covered by moving head/whiteFX/x50. Native roomM has no corresponding drawing in any of60frames.",
+    "classification": "Static wall drawing supported by sequence; original medium/technology unknown",
+    "roomM_source_missing_geometry": true,
+    "no_source_light_emission_change_observed": true
+  },
+  "canonical_design8098": {
+    "coordinates": "960x540worldcanvas,y-down",
+    "approximate_outline_bounds": [
+      466.0,
+      201.5,
+      477.5,
+      215.0
+    ],
+    "approximate_ray_bounds": [
+      462.4,
+      198.2,
+      480.0,
+      219.1
+    ],
+    "centre_approx": [
+      471.9,
+      208.5
+    ],
+    "contour": "Small uneven vertically elongated loop; four authored cubic pieces, nine short unequal rays",
+    "reference8078_to8098_y_offset": 1.8871187983614,
+    "uncertainty_design_units": "About0.5\u20131.0for visible strokes; partly occluded right-ray endpoints more uncertain",
+    "native_source_width_observation": "Roughly1.5\u20133nativepixels for visible core,with wider softened edge; compression/blur limits exact width",
+    "helper_widths_design": {
+      "outline_core": 0.76,
+      "outline_soft": 1.55,
+      "ray_core": 0.7,
+      "ray_soft": 1.4
+    }
+  },
+  "source_colour_QA": {
+    "method": "QA-only loose warm-color support,includes antialiasing/background contamination; not geometry extraction",
+    "source_frame": 8078,
+    "crop_native": [
+      920,
+      388,
+      966,
+      446
+    ],
+    "selected_pixels": 172,
+    "selected_median_rgb": [
+      91.0,
+      76.0,
+      64.0
+    ],
+    "selected_p10_rgb": [
+      81.0,
+      64.0,
+      54.1
+    ],
+    "selected_p90_rgb": [
+      101.0,
+      84.9,
+      76.0
+    ],
+    "bbox_native": [
+      928,
+      392,
+      952,
+      434
+    ]
+  },
+  "material_interpretation": {
+    "core_srgb_rgba": [
+      0.408,
+      0.341,
+      0.216,
+      0.72
+    ],
+    "soft_srgb_rgba": [
+      0.53,
+      0.43,
+      0.24,
+      0.18
+    ],
+    "not_direct_original_paint_colour": true,
+    "reason": "Source composite warm support has medianRGB91/76/64; native material opacity depends on room wall colour. Actual room comparison is still required."
+  },
+  "occlusion_and_integration": {
+    "draw_before_actor_and_FX": true,
+    "world_position_static": true,
+    "occlusion": "Head hides portions in early/lateframes; whiteparticles andx50 cross in front. Do not keyframe drawing opacity to these occlusions.",
+    "cache": "This helper has not been used in any current cache. Root must include its source in producer dependency identity or inline into the frozen room candidate before generating its next native cache.",
+    "no_extra_renderer_run_by_agent": true
+  },
+  "evidence": {
+    "all60manifest_private": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_MANIFEST.json",
+    "all60manifest_sha256": "9f57292772dcc7673078ea6cad7da9c2094354c6402578826bf8ef9df2376997",
+    "paired_crop_box_native": [
+      890,
+      370,
+      1004,
+      492
+    ],
+    "boards_viewed": [
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008058_008067.png",
+        "sha256": "565e027f5677c55d9d5cefd420efdf33a6a73b206819bf28339f5e4b36a8f22e"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008068_008077.png",
+        "sha256": "aed6348555ea76ae5e4396cbe15456ca0293c9168160db4cbb1404bcfece1f1a"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008078_008087.png",
+        "sha256": "2779d92ebdbe2812edf61f6970b1cb08ab645d0d425d3d720e41245ae5362b8f"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008088_008097.png",
+        "sha256": "05cf20fcf139ca43c44d652bfd356107d39c4681819152c78cbe8e198891d66d"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008098_008107.png",
+        "sha256": "cc25fc2a386bb69400bf1329f158d443c18071c4683adee33e236dad578412bd"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r10j/GOLD_ALL60_F008108_008117.png",
+        "sha256": "094478a93cec5410f72e1e1de375072cee8a0223f5833d10fad366f2e0fcb8d1"
+      }
+    ],
+    "detail_frames_viewed": [
+      8078,
+      8089,
+      8098
+    ],
+    "source_images_QA_only": true
+  },
+  "limits": [
+    "No helper render exists yet; no visualPASS.",
+    "Observed strokes only; no assertion about hidden complete sun geometry.",
+    "Existing room/FX/active files were not modified."
+  ]
+}

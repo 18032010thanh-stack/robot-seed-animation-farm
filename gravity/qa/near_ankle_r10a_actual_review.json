@@ -1,0 +1,50 @@
+{
+  "status": "ACTUAL8098_UPPER_GAIN_LOWER_OCCLUSION_FAIL_ENDPOINTS_HELD",
+  "candidate_sha256": "382f13bb50e50d908326929ca12e1de6392653113a987b9d360519062d7e18e7",
+  "native_source_sha256": "94eca96cc13ebd0507fef35c607e0941b3fe3ff6b163892bf5d499710c50fd6a",
+  "reviewed_frames": [
+    8098
+  ],
+  "png_sha256": "55add3744931405362f349ea49aca8d697c6e75c4ac5f7b6058ecca302fe62c4",
+  "receipt": "outputs/source-snapshots/wide-r10-ankle-a/outputs/native-94eca96cc13ebd05/F008098.json",
+  "receipt_sha256": "57999665b1d6d2d85c604ac1ffc3a909a21529cfbceb1ece476311081fd68379",
+  "blend": "outputs/source-snapshots/wide-r10-ankle-a/outputs/native-94eca96cc13ebd05/F008098.blend",
+  "comparison": "outputs/compare-r10-ankle-a/NEAR_ANKLE_F008098.png",
+  "observed_gain": "Upper ridge location/width and softness move toward source; the former two bright branches disappear.",
+  "observed_failure": "The wider gray cuff and its low diagonal ink cover the source-visible ankle glint aroundy344..346. Only a small bright fragment remains near the floor. Endpoints must not be rendered before this is corrected.",
+  "root_cause_reassessment": "The source dark right boundary is a combined projected cuff/ankle shadow. It cannot all be assigned to the filled gray trouser contour. The visible lower opening requires gray cuff boundary and ankle layering to be authored separately inside the common dark silhouette.",
+  "ground_dependency": {
+    "evidence": "Frozen M _BANK_INNER includes(418,348.2); actualA glint reaches213/193/168 at(420,347.5), then is replaced by bank color byy348.5 despite source continuing bright toy349..349.5.",
+    "current_action": "Ground kept unchanged. Do not raise the glint to hide this discrepancy. Parent permits a separately evidenced local contact candidate after B."
+  },
+  "outside_ROI_pixels": {
+    "roi_native": [
+      775,
+      620,
+      880,
+      725
+    ],
+    "nonzero_rgb_values": 432,
+    "pixels": 166,
+    "max_RGB_delta": 33,
+    "bbox_native": [
+      827,
+      578,
+      1135,
+      733
+    ],
+    "status": "UNEXPLAINED_SMALL_SCATTERED_DIFFERENCES",
+    "note": "No causal attribution to layer order or random sampling is established. Non-owned draw commands remain exact F."
+  },
+  "decision": {
+    "first_actual_pass": false,
+    "render8058_8117": false,
+    "retain_A_immutable": true,
+    "next": "Bounded B corrects the lower cuff surface/opening and ankle occlusion; upper ridge gain, hand F and contact anchors stay."
+  },
+  "external_reference_inputs": 0,
+  "active_source_modified": false,
+  "graphics_pass": false,
+  "motion_pass": false,
+  "final_scene_pass": false
+}

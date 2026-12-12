@@ -1,0 +1,80 @@
+{
+  "status": "THREE_ACTUAL_KEYS_REVIEWED_CONTACT_D_RETAIN_UPPER_RIDGE_CORRECTION_OPEN",
+  "native_source_sha256": "4935a099e19253f199fc03bf45a7074bc690eb9db2afe803f8de1ff4cc43ad6b",
+  "character_B_sha256": "005e6087b1f32a46581ac901468178c300ecd46da925beee99ccebb9dfc7a809",
+  "contact_D_sha256": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+  "reviewed_frame_indices": [
+    8058,
+    8098,
+    8117
+  ],
+  "review_method": "Exact source/global-index NEAR_ANKLE, FEET and BODY crops from original1920 render pixels; no retiming or alignment. Still-image review only, not playback.",
+  "comparison_manifest": "outputs/compare-r10-ankle-b-contact-d/manifest.json",
+  "comparison_manifest_sha256": "2ed9674fd8a2f727799c0ee5fd6fb3c12195404480df6c2596c15017858bf621",
+  "actuals": [
+    {
+      "frame": 8098,
+      "png_sha256": "aadc37073ddffe467bb57a4b06421d32e051c4856e3f3749580dbcc132401f88",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-b-contact-d/outputs/native-4935a099e19253f1/F008098.json",
+      "receipt_sha256": "74790df94f13d9748ed7083c3c6ad506ca9656d049628637f3701366d3f4ab4f"
+    },
+    {
+      "frame": 8058,
+      "png_sha256": "832affada9cbc70b0c2f0a2e30a0601a9266985461e37c71614fdc70aca67976",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-b-contact-d/outputs/native-4935a099e19253f1/F008058.json",
+      "receipt_sha256": "6d27e3dc3fda3ba83b45e4c24ae02f100cc6c0f8a7ef83698d185910d683f814"
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "e5cfd655739ecda574e3a81a56bc70040b6a29f1b8b80fa62c82a14e6179824d",
+      "receipt": "outputs/source-snapshots/wide-r10-ankle-b-contact-d/outputs/native-4935a099e19253f1/F008117.json",
+      "receipt_sha256": "0dfb6e8e845709f468eed6cbac3816696c84b8f113ea4505e3931c121be284b9"
+    }
+  ],
+  "observed_common": [
+    "The old bright fork remains removed. The low ankle light is visible beneath the separate gray cuff; source-consistent inner bank recession does not reveal an extra sole/toe.",
+    "No new background gap, detached ankle, floating contact or ridge outside its filled surface is visible at the three reviewed keys.",
+    "Hand F, far ankle and remaining body are not changed by these candidates. Endpoint baseline has older R10 hand marks; those differences are excluded from this ankle assessment."
+  ],
+  "frame_findings": {
+    "8058": [
+      "Low glint and cuff width are closer than R10. The upper bright ridge is too short: native paint begins aroundscreeny322 and ramps below it, while source visibly warms aroundy315..316 and peaks byy318. Source peakx421..422 is to the right of the old narrow upper leg boundary.",
+      "Upper material support/placement is a concrete correction dependency; do not simply extend paint outside the old filled contour."
+    ],
+    "8098": [
+      "ContactD preserves the B upper ridge gain and exposes the lower source glint to the actual bank edge. A small dark hem notch and cleaner/angular bank edge remain visible, without a confirmed background hole."
+    ],
+    "8117": [
+      "Low glint remains connected to the planted foot. Upper ridge starts a little low and reads wider/softer than the source; confirms that the start/material support requires review rather than an early-only alpha key.",
+      "Low glint is narrower and the cuff seam more regular than source; no claim of complete visual match."
+    ]
+  },
+  "contact_scope_evidence": "private_reference/body_qa/near_ankle_b/CONTACT_EDGE_SUPPORTS.json",
+  "contact_render_locality_8098": {
+    "excluded_native_roi": [
+      775,
+      620,
+      880,
+      725
+    ],
+    "outside_max_RGB_delta": 1,
+    "outside_nonzero_rgb_values": 50,
+    "outside_mae": 8.080514243926483e-06
+  },
+  "prior_unexplained_delta": "A/F166pixels and A/B419RGBvalues outside the earlier ROI remain unexplained; no causal attribution is made. This contactD versus B comparison has only50RGBvalues,max1 outsideROI.",
+  "decision": {
+    "retain_contact_D_for_next_candidate": true,
+    "new_critical_contact_defect_observed": false,
+    "graphics_pass": false,
+    "motion_pass": false,
+    "final_scene_pass": false,
+    "next": "Frozen characterE from B: source-supported upper cuff ridge length/placement and bounded surface support if needed, with shirt naturally occluding it. Keep D, fixed sole, ankle opening, HandF and all other surfaces."
+  },
+  "external_reference_inputs": 0,
+  "active_source_modified": false,
+  "cache": {
+    "identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+    "background_M_unchanged": true,
+    "foreground_contact_is_outside_cached_EXR": true
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "BOUNDED_MIDDLE_WALL_COVERAGE_GAIN_MOTION_AND_FINE_PROFILE_REMAIN_OPEN",
+  "proposal": "qa/reproposals/rise_r10k.py",
+  "proposal_sha256": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+  "source_sha256": "44a1109932ed887c984c2871a93915384df0a18984d4725fb461171a2248c990",
+  "actual_frame": {
+    "frame": 8089,
+    "png": "outputs/local-r10k-fx/frame_008089.png",
+    "png_sha256": "3692e3077b6bd883c259b2690be208414955379797c1e687143fc74027154ba1",
+    "receipt": "outputs/source-snapshots/wide-r10k-fx/outputs/native-44a1109932ed887c/F008089.json",
+    "receipt_sha256": "5862d255c87c79398ef608e076acdbf2037e0e79868f002737c9ac8e9c653da3",
+    "blend": "outputs/source-snapshots/wide-r10k-fx/outputs/native-44a1109932ed887c/F008089.blend",
+    "blend_sha256": "0dc9ce17f42a4c1ee217d76c60639588c5030ec4755c77fe6373e571ddd07c8d",
+    "build_seconds": 8.266271175001748,
+    "render_seconds": 4.243654312998842,
+    "mesh_objects": 193,
+    "triangles": 83937
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+  "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "comparison": {
+    "manifest": "outputs/compare-r10k-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "35ba319bdfe5209b15eebb782c8b9f458070d7d7fe3de4f2626852f3b85daa8e",
+    "all_board_and_input_hashes_verified": true,
+    "frames_inspected": [
+      8089
+    ],
+    "offset": 0,
+    "boards_viewed": [
+      "COMPARE_F008089.png",
+      "BODY_F008089.png",
+      "UPPER_F008089.png",
+      "WINDOW_F008089.png"
+    ],
+    "window_crop_native": [
+      830,
+      344,
+      1006,
+      428
+    ],
+    "window_zoom": "5x nearest",
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "K_MIDDLE_COVERAGE",
+      "status": "CONFIRMED_LOCAL_GAIN",
+      "observation": "Distinct flecks now occupy more of the previously weak middle-wall field. Six detached native islands and six small compound lobes create meaningful local gain without raising the whole population or moving existing parents. Selected highlight support rises275 to335 native pixels; source338. Fine support rises102 to126; source134. These coarse values support the observed gain but do not establish similarity.",
+      "metrics_are_not_similarity_or_particle_count": true
+    },
+    {
+      "id": "K_FINE_PROFILE",
+      "status": "RESIDUAL_OPEN",
+      "observation": "Source fine flecks remain fuller and somewhat brighter. The raw median selected footprint is3x3 native pixels in K versus4x4 in source; mean fine peak187.44 versus202.07. K still has smaller/less soft bright impressions in parts of the field. The detached additions are visible, so this is progress rather than a repetition of J scalar-only brightness adjustment."
+    },
+    {
+      "id": "K_UNCHANGED_SUBGROUPS",
+      "status": "PRESERVED_AT_THIS_STILL_WITH_PIXEL_CAVEAT",
+      "observation": "Monitor and head-edge region metrics are unchanged from J, and the broad bent left plume/body pose are visually retained. All old parent/child geometry/material commands are exactly J across60 source frames. Tiny outside-window actual differences prevent a claim of complete pixel identity."
+    },
+    {
+      "id": "K_OUTSIDE_PATCH",
+      "status": "UNRESOLVED_ACTUAL_DIFFERENCE",
+      "observation": "J-to-K changes188 RGB pixels:179 within the window and9 outside. Five outside pixels near(828,442) change by up to28 RGB; four near the inherited shaft patch around(1018,590) change by at most3. Alpha is unchanged. The cause has not been demonstrated.",
+      "inference": "A changed native batch can change evaluation, but this is only a possible explanation. The discrepancy is not dismissed as noise and no backend repair is attempted."
+    },
+    {
+      "id": "K_NEW_VISIBILITY",
+      "status": "ACTUAL_TIMELINE_UNVERIFIED",
+      "observation": "New parts3/4 preserve their parent IDs and trajectories but have a spatial guard within the middle wall. Command proof shows5 added islands at8084,11 at8085,12 at8086-8090 and10 at8091, with none before/after. Only8089 has been rendered as K. Their appearance and removal need actual adjacent-frame/motion review, especially8084-8087 and8090-8092."
+    }
+  ],
+  "diagnostic": {
+    "pixel_path": "outputs/compare-r10k-fx/ACTUAL_WINDOW_DIAGNOSTIC.json",
+    "pixel_sha256": "962cfb1e7b357f4eb39acab512e5337682b7a6aa88492eace77e732a9bbb2d7d",
+    "pixel_values": {
+      "status": "ACTUAL_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8089,
+      "window_crop_native": [
+        830,
+        344,
+        1006,
+        428
+      ],
+      "comparisons": {
+        "J_to_K": {
+          "changed_rgb_pixels": 188,
+          "changed_bbox_native": [
+            827,
+            361,
+            1020,
+            593
+          ],
+          "max_rgb_channel_difference": 197,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 9,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                828,
+                441
+              ],
+              "delta": [
+                -4,
+                -3,
+                -3,
+                0
+              ]
+            },
+            {
+              "xy": [
+                829,
+                441
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                827,
+                442
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                442
+              ],
+              "delta": [
+                -28,
+                -26,
+                -23,
+                0
+              ]
+            },
+            {
+              "xy": [
+                829,
+                442
+              ],
+              "delta": [
+                -23,
+                -23,
+                -19,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                -2,
+                -3,
+                -2,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                592
+              ],
+              "delta": [
+                0,
+                0,
+                -1,
+                0
+              ]
+            }
+          ]
+        },
+        "F_to_K": {
+          "changed_rgb_pixels": 1787,
+          "changed_bbox_native": [
+            811,
+            355,
+            1021,
+            593
+          ],
+          "max_rgb_channel_difference": 206,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 16,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                828,
+                441
+              ],
+              "delta": [
+                -4,
+                -3,
+                -3,
+                0
+              ]
+            },
+            {
+              "xy": [
+                829,
+                441
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                827,
+                442
+              ],
+              "delta": [
+                -1,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                442
+              ],
+              "delta": [
+                -29,
+                -28,
+                -24,
+                0
+              ]
+            },
+            {
+              "xy": [
+                829,
+                442
+              ],
+              "delta": [
+                -23,
+                -23,
+                -19,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                443
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                811,
+                568
+              ],
+              "delta": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                -2,
+                -2,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                -1,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                591
+              ],
+              "delta": [
+                8,
+                8,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                591
+              ],
+              "delta": [
+                10,
+                10,
+                9,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1020,
+                591
+              ],
+              "delta": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1016,
+                592
+              ],
+              "delta": [
+                7,
+                6,
+                5,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                592
+              ],
+              "delta": [
+                1,
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                592
+              ],
+              "delta": [
+                9,
+                9,
+                8,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "all_comparison_artifacts_hash_verified": 4
+    },
+    "brightness_path": "outputs/compare-r10k-fx/ACTUAL_FRAGMENT_BRIGHTNESS.json",
+    "brightness_sha256": "9659fde3a323cc7b82ba482e57316ca5b564638cd62440cc4a179f158a464344",
+    "brightness_method": "Same fixed diagnostic threshold as G:neutral RGBspread<55,minRGB>110,local9x9mediancontrast>12,connected area2..80nativepixels; no per-result tuning",
+    "coarse_metrics": {
+      "source8087": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 13,
+          "selected_highlight_pixels": 121,
+          "median_component_area": 7.0,
+          "median_component_wh_native": [
+            3.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 207.66666666666666,
+          "fine_components_area_le12": 10,
+          "fine_highlight_pixels": 63,
+          "mean_peak_for_fine": 198.5
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 21,
+          "selected_highlight_pixels": 239,
+          "median_component_area": 9.0,
+          "median_component_wh_native": [
+            3.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 186.0,
+          "fine_components_area_le12": 13,
+          "fine_highlight_pixels": 90,
+          "mean_peak_for_fine": 168.87179487179486
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 9,
+          "selected_highlight_pixels": 87,
+          "median_component_area": 12.0,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 154.0,
+          "fine_components_area_le12": 5,
+          "fine_highlight_pixels": 29,
+          "mean_peak_for_fine": 146.73333333333332
+        }
+      },
+      "source8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 13,
+          "selected_highlight_pixels": 138,
+          "median_component_area": 6.0,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 229.33333333333334,
+          "fine_components_area_le12": 9,
+          "fine_highlight_pixels": 48,
+          "mean_peak_for_fine": 200.33333333333334
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 32,
+          "selected_highlight_pixels": 338,
+          "median_component_area": 10.0,
+          "median_component_wh_native": [
+            4.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 210.16666666666669,
+          "fine_components_area_le12": 20,
+          "fine_highlight_pixels": 134,
+          "mean_peak_for_fine": 202.06666666666666
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 11,
+          "selected_highlight_pixels": 106,
+          "median_component_area": 9.0,
+          "median_component_wh_native": [
+            4.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 180.66666666666666,
+          "fine_components_area_le12": 8,
+          "fine_highlight_pixels": 56,
+          "mean_peak_for_fine": 171.375
+        }
+      },
+      "J8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 6,
+          "selected_highlight_pixels": 92,
+          "median_component_area": 13.5,
+          "median_component_wh_native": [
+            5.0,
+            4.5
+          ],
+          "median_peak_rgb_mean": 223.0,
+          "fine_components_area_le12": 3,
+          "fine_highlight_pixels": 23,
+          "mean_peak_for_fine": 199.55555555555557
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 28,
+          "selected_highlight_pixels": 275,
+          "median_component_area": 5.5,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 188.33333333333331,
+          "fine_components_area_le12": 20,
+          "fine_highlight_pixels": 102,
+          "mean_peak_for_fine": 182.0
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 5,
+          "selected_highlight_pixels": 48,
+          "median_component_area": 5.0,
+          "median_component_wh_native": [
+            2.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 177.0,
+          "fine_components_area_le12": 4,
+          "fine_highlight_pixels": 19,
+          "mean_peak_for_fine": 179.66666666666666
+        }
+      },
+      "K8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 6,
+          "selected_highlight_pixels": 92,
+          "median_component_area": 13.5,
+          "median_component_wh_native": [
+            5.0,
+            4.5
+          ],
+          "median_peak_rgb_mean": 223.0,
+          "fine_components_area_le12": 3,
+          "fine_highlight_pixels": 23,
+          "mean_peak_for_fine": 199.55555555555557
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 34,
+          "selected_highlight_pixels": 335,
+          "median_component_area": 7.0,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 196.33333333333331,
+          "fine_components_area_le12": 24,
+          "fine_highlight_pixels": 126,
+          "mean_peak_for_fine": 187.44444444444446
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 5,
+          "selected_highlight_pixels": 48,
+          "median_component_area": 5.0,
+          "median_component_wh_native": [
+            2.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 177.0,
+          "fine_components_area_le12": 4,
+          "fine_highlight_pixels": 19,
+          "mean_peak_for_fine": 179.66666666666666
+        }
+      }
+    },
+    "meaning": "Connected QA components can merge and include background/face features; they are not original particles or a visual-pass score."
+  },
+  "preservation": {
+    "all218_parent_geometry_material_commands_equal_J_60frames": true,
+    "all24_existing_child_geometry_material_commands_equal_J_60frames": true,
+    "original_centres_shape_birth_end_visibility_and_RNG_unchanged": true,
+    "added_stable_parts": [
+      3,
+      4
+    ],
+    "maximum_added_islands": 12,
+    "only_middle_wall_envelope_modified": true,
+    "all_added_centres_within_design_bounds": [
+      449,
+      178,
+      482,
+      213
+    ],
+    "nonparticle_commands_equal_60frames": true,
+    "active_source_modified": false,
+    "J_and_previous_frozen_candidates_modified": false,
+    "source_only_proof": "qa/reproposals/rise_r10k_review.json"
+  },
+  "early_frame_reuse": {
+    "frame": 8083,
+    "actual_K_render_created": false,
+    "reused_actual_evidence": "outputs/local-r10f-fx/frame_008083.png",
+    "reason": "Complete command streams remain J/I/H/G/F through8083 and from8092. No K PNG is claimed for8083."
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_started": false,
+    "freeze_K_unchanged": true,
+    "additional_local_frame_scheduled": false,
+    "reason": "Coverage improves materially at8089. Repeating more scalar adjustments at the same midpoint would not resolve the new temporal visibility risk. The next useful gate is actual current-scene motion including8084-8087 and8090-8092, with fine brightness/fullness residuals explicitly retained.",
+    "recommendation": "K can be handed to root as the current candidate for an actual motion gate, not as an approved scene or final particle system. No automatic active adoption or new render is performed."
+  },
+  "limits": [
+    "One actual K frame only; no normal-speed or full60 K approval.",
+    "All source crops/masks/metrics are QA-only and never render inputs.",
+    "Nine new outside-window differences remain unexplained; previous J evidence stays immutable.",
+    "The frozen M room cache remains deliberately unchanged for FX isolation; this image is not the latest integrated room.",
+    "The source sun annotation is independently handed to root as a static room feature, not part of K."
+  ]
+}

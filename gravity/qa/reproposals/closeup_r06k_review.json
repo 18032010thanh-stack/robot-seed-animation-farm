@@ -1,0 +1,64 @@
+{
+  "status": "K_FROZEN_PENDING_ACTUAL_8137_THEN_8126",
+  "candidate": "qa/reproposals/closeup_r06k.py",
+  "candidate_sha256": "1c7cc5147905828e7b00af374335d17d7d0d8cb376a8f47f49106c4e5a5cf53c",
+  "combined_source_sha256": "007c5774b099d67456789d518992782d096f831172d7de88b63fa691a9ecbc81",
+  "parent_actual_review": "qa/insert_r06j_actual_review.json",
+  "parent_actual_review_sha256": "a84be5523d3819fb5aabc44dadc4e8be9a7d0e952030cf3b1c9734727628ebac",
+  "scope": "Only separately observed L mark position/tone, source aperture joins and lower tip, late crease B visible start. No broad-field width reduction, new scene, or global layer inversion.",
+  "changes": [
+    "L8137 moves fromx726,y50 to sourcex723.5,y48, with the observed pale, less saturated core. L8136 is refined from the adjacent exact source so the single-frame correction does not create a motion jump.",
+    "For actual8136--38, all three opaque faces surrounding the room opening derive their shared edges from one source-measured analytic aperture contour. The native hole remains an opening onto the already existing background; no raster or blue cover polygon. Other opening phases remain J.",
+    "Trim only the unsupported late crease B start at the8137key to(778,169); the rounded H/J core method, endpoint near the cap and source8126 placement remain."
+  ],
+  "source_evidence": [
+    "outputs/compare-closeup-r06j/J_F008137_PROFILE_DIAGNOSTICS.json",
+    "outputs/compare-closeup-r06j/FOLDS_F008137_GRID.png",
+    "private_reference/qa/insert_h_shape_audit/SOURCE_OPENING_L_8136_8138_GRID.png"
+  ],
+  "source_frames_newly_checked_only": [
+    8136,
+    8138
+  ],
+  "observed_vs_inferred": {
+    "observed": "8137 marker peak columns/tones and aperture blue-support rows are exact1920source measurements, visually checked. Adjacent8136/38 opening/marker projection is visible in exact crops.",
+    "inferred": "Smooth cubic interpolation between observed boundary anchors and hidden continuation behind arm/chest are construction choices. Blue-support threshold edges are approximate1--2px, not a claim about original renderer."
+  },
+  "geometry_report": "qa/reproposals/closeup_r06k_geometry.json",
+  "preserved_functions": [
+    "_surface_reflection",
+    "_round_head",
+    "_head_tonal_material",
+    "_feet",
+    "_chalk",
+    "_left_hand",
+    "_left_arm_path",
+    "_arm_planes",
+    "_reveal_lower_path",
+    "_reveal_material",
+    "_underarm_opening",
+    "_split_wrist_reflections",
+    "_foreground_contact",
+    "_background",
+    "_chest_path",
+    "_right_arm_details",
+    "_right_edge_shadow",
+    "_right_arm_path",
+    "_right_body_path",
+    "_late_reveal_profile",
+    "_reveal_caps",
+    "_chest_fill_outline",
+    "_chest",
+    "_right_opening_backdrop",
+    "_right_reveal_surface"
+  ],
+  "unchanged_function_count": 66,
+  "actual_gates_authorized_in_order": [
+    8137,
+    8126
+  ],
+  "no_full26_batch": true,
+  "active_source_modified": false,
+  "rendered": false,
+  "pending_motion_limits": "Crease B key modification interpolates into neighboring actual frames. Only the two requested component gates are authorized now; whole26-frame motion remains unapproved."
+}

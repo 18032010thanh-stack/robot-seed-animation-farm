@@ -1,0 +1,94 @@
+{
+  "status": "K_FROZEN_TWO_COMPONENT_GATES_REVIEWED_WHOLE_SCENE_NOT_FINAL",
+  "candidate": "qa/reproposals/closeup_r06k.py",
+  "candidate_sha256": "1c7cc5147905828e7b00af374335d17d7d0d8cb376a8f47f49106c4e5a5cf53c",
+  "source_sha256": "007c5774b099d67456789d518992782d096f831172d7de88b63fa691a9ecbc81",
+  "snapshot": "outputs/source-snapshots/insert-r06k",
+  "same_five_dependencies_as_J_H_G_F": true,
+  "active_source_modified": false,
+  "rendered_in_order": [
+    8137,
+    8126
+  ],
+  "samples": 16,
+  "threads": 3,
+  "image_backed_inputs": 0,
+  "artifact_manifest": "outputs/compare-closeup-r06k/ARTIFACT_MANIFEST.json",
+  "artifact_manifest_sha256": "e3f57548c6fd6e7c806d94e5301dd1536aded811857f5b6b7f92c896e441f744",
+  "viewed": [
+    "outputs/compare-closeup-r06k/RIGHT_F008137.png",
+    "outputs/compare-closeup-r06k/CAP_F008137.png",
+    "outputs/compare-closeup-r06k/COMPARE_F008137.png",
+    "outputs/compare-closeup-r06k/CAP_F008126.png"
+  ],
+  "reused_visual_evidence": {
+    "reference": "qa/insert_r06j_actual_review.json",
+    "reason": "The independently rendered K8126 and reviewed J8126 have identical1920x1080 RGBA pixels, changed_pixels=0 and max_channel_difference=0. The full J8126 pair and RIGHT crop review therefore apply exactly to K8126. PNG container metadata differs.",
+    "diagnostic": "outputs/compare-closeup-r06k/K_F008126_PRESERVATION.json"
+  },
+  "component_results": [
+    {
+      "component": "separate_L_position_and_tone_at8137",
+      "decision": "LOCAL_TARGET_GAIN_ACCEPTABLE_WITH_SUBPIXEL_EDGE_RESIDUAL",
+      "evidence": "Source(723.5,50)=[154,143,141], J=[9,8,20], K=[150,140,139]. Source(723.5,55)=[157,139,132], K=[155,138,130]. Old misplaced bright pixel(726,50): source[42,31,29], J[211,184,139], K[37,31,33].",
+      "remaining": "K has two neighboring similarly bright raster samples where the source has a narrower single peak; edge alignment uncertainty is~0.5designpx. Main broad-field onset is a separate unresolved material issue."
+    },
+    {
+      "component": "aperture_shared_boundary_at8137",
+      "decision": "LOCAL_GEOMETRY_TARGET_GAIN_ACCEPTABLE",
+      "evidence": "Source/J/K blue-support row35:757..768.5 /750.5..766.5 /756.5..768.5. Row75:778..803.5 /800.5..801 /778.5..803.5. The new left notch is gone; the formerly clipped lower tip is visible.",
+      "remaining": "Selected rows around55/65 retain~2--2.5designpx differences. Interior blue-band tone and source antialiasing/texture remain imperfect. Threshold edges are diagnostic, not exact silhouette truth."
+    },
+    {
+      "component": "late_crease_B_visible_start_at8137",
+      "decision": "LOCAL_STUB_REGRESSION_REMOVED",
+      "evidence": "CAP source/J/K crop shows the unsupported short branch/Y below the diagram shaft removed by trimming the actual start. The rounded core method and the connected gray cap are retained.",
+      "remaining": "Other crease A/C lengths, curvature and endpoints still differ from source; they were intentionally kept outside this bounded fix."
+    },
+    {
+      "component": "early_cap_return_and_palette_at8126",
+      "decision": "EXACT_PRESERVATION_OF_REVIEWED_J_IMAGE",
+      "evidence": "Independently rendered actual K and J have0 changed RGBA pixels over the entire1920x1080 image. The early return, connected fill, diagram, feet and room are preserved.",
+      "remaining": "This preserves existing J/source differences and is not a claim of source fidelity or whole-scene graphic approval."
+    }
+  ],
+  "remaining_priorities": [
+    {
+      "part": "broad_warm_field_onset_at8137",
+      "observed": "After the separate L is corrected, source(726,55) remains[71,53,46] versusK[158,133,102], and source(730,55)=[125,104,86] versusK[162,137,104]. Source(740,65)=[201,171,130] is already close toK[197,168,133].",
+      "implication": "Any next repair should fit only the early local field distribution/peak position. Global band width reduction is contradicted by source support measurements and would damage the matched return."
+    },
+    {
+      "part": "reflected_gray_cloth_and_other_folds",
+      "observed": "Source has a broader subtle reflected gray patch beneath the warm return. Native gray surface still reads more uniformly, and crease A/C endpoints differ."
+    },
+    {
+      "part": "full_insert_visuals",
+      "observed": "The full same-frame pairs still show substantial forearm/hand shape and material, floor basin/scuff and background differences. These are pre-existing and not resolved by K."
+    },
+    {
+      "part": "motion_and_neighbor_keys",
+      "observed": "K uses exact-source8136/8138 aperture anchors for continuity, but only actual8137/8126 were rendered. Interpolated B-start changes and neighboring marker/aperture phases have not passed continuous motion QA."
+    }
+  ],
+  "render_receipts": {
+    "8137": {
+      "png_sha256": "ee7be01974330e8ceb9e3dbac7ba097f8f2679c1a6f0f0cedf7b247d70aca1b0",
+      "blend_sha256": "a2816a2fa7ff49b805cde54a2e569a24eb831eed433500f3ded9e7ff05cc842d",
+      "render_seconds": 9.508752666999499,
+      "mesh_objects": 198
+    },
+    "8126": {
+      "png_sha256": "a7cc151a26579d6bc43ac1f13f49ba02f0a1f7c7770fb680776fbe96e44b401f",
+      "blend_sha256": "64613d5b0bcf19a881b0cddfcbe15a9347b558fa12a79a7eeb6edede051105bc",
+      "render_seconds": 9.792387911998958,
+      "mesh_objects": 190
+    }
+  },
+  "diagnostic_file": "outputs/compare-closeup-r06k/K_F008137_PROFILE_DIAGNOSTICS.json",
+  "decision": "Keep K immutable for parent integration/review. The three bounded local repairs have actual evidence and the early key is exactly preserved. Do not mark the scene final, do not imply whole graphics or motion PASS. No26-frame batch was run by this agent.",
+  "local_regressions_addressed_at_requested_keys": true,
+  "graphics_pass": false,
+  "motion_pass": false,
+  "whole_video_pass": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "C_BUILD_REFUSED_FACE_INVERSION_NO_RENDER_OR_RECEIPT",
+  "candidate_sha256": "3e01133d0e9f744cd00f5e7f0f3510706d07ff1902761edcb074ba8c35578ce3",
+  "source_sha256": "0a73b1b6baedaecc45418dae783ec651c7ba930e4b137ffc8d18b6bab52eedac",
+  "log": "private_reference/body_qa/ankle_contact_c/render8098.log",
+  "exception": "ValueError: Near ankle contact deformation folded a bank face",
+  "actual_frames": [],
+  "root_cause": "Nonlinear displacement of already-triangulated skinny bank facets can invert a straight triangle despite a continuous coordinate map. Existing mesh is unsuitable for this post-deformation.",
+  "decision": "Retain C/log immutable. D applies the identical measured inner-boundary mapping before the existing producer boundary validation and triangulation. Do not lower amplitude or ignore face errors.",
+  "active_source_modified": false
+}

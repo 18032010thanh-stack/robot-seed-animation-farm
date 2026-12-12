@@ -1,0 +1,35 @@
+{
+  "status": "ACTUAL8098_TALLY_TOPOLOGY_GAIN_WEAR_CONTRAST_FAIL",
+  "frame": 8098,
+  "proposal": "qa/reproposals/room_r10u.py",
+  "proposal_sha256": "b935bff8a4348773194f2b599b82bc53d6ccc06502b4d4b09e9870076497418f",
+  "source_sha256": "bcbd2eedc64f7d585b7f68c8644a92d736a9d87034394436b59e37debc2c2978",
+  "native_png_sha256": "034336f4ca4df53a8853c402f901704e125f8eb933ead94ef21f8830e3f24118",
+  "receipt": "outputs/source-snapshots/room-r10u/outputs/native-bcbd2eedc64f7d58/F008098.json",
+  "mesh_objects": 1369,
+  "triangles": 234456,
+  "image_inputs": 0,
+  "external_reference_inputs": 0,
+  "build_seconds": 13.107922881998093,
+  "render_seconds": 27.167177280000033,
+  "actual_viewed": [
+    "outputs/compare-r10-u/GRAVITY_TALLIES_U_F008098.png",
+    "outputs/compare-r10-u/GRAVITY_WALL_LEFT_U_F008098.png",
+    "outputs/compare-r10-u/GRAVITY_WALL_RIGHT_U_F008098.png",
+    "outputs/compare-r10-u/GRAVITY_SUN_U_F008098.png"
+  ],
+  "gains": [
+    "Upright/slash tally groups now visibly follow the source morphology; retain the10-row layout. Exact individual stick count/brightness remains approximate.",
+    "Missing static sun drawing is now native room geometry with correct actor/FX layer relationship.",
+    "T picture projection, vent, rails, bench and other successful room components remain."
+  ],
+  "remaining": [
+    "Wear is now too contrasty, solid and angular. Broad coverage cannot be solved by opacity gain alone; sparse coarse shapes need softened/eroded borders and restrained pigment contrast.",
+    "Coarse source/T/U diagnostics support visual finding: L_LONG high-frequency mean red1.20/1.77/2.23 and standard deviation5.41/7.58/11.24. R_MID values are1.02/3.39/4.86 and5.49/11.75/18.42. These boxes mix the underlying wall, marks and source compression; they are diagnostic, never a similarity score.",
+    "Added upper spill is too broad/green; lower added lobe overbrightens the centre. Source measured patch values constrain a smaller warmer upper lobe and weak lower-left spill.",
+    "Sun right/bottom arc is too uniformly warm/strong; the separate helper review distinguishes visible arcs from x50/head occlusion."
+  ],
+  "method_reassessment": "T narrow procedural strips and U higher-opacity coarse polygons both fail the wall-wear style. Next candidate changes native boundary treatment and measured contrast, retaining successful geometry rather than continuing density/opacity increases.",
+  "decision": "Keep U tally topology and T retained assets; repair wall-loss material boundaries/contrast and local light field, and refine sun strokes. No final or motion approval.",
+  "diagnostic": "qa/room_r10u_material_observations.json"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_NATIVE_PROPOSAL_PENDING_ACTUAL8098",
+  "candidate": "qa/reproposals/room_r10v.py",
+  "sha256": "ba9317e199efdfe32ec82ff5c54fbf2dc87b35590af28c6ed831d12770101c6a",
+  "parent": "qa/reproposals/room_r10u.py",
+  "parent_sha256": "b935bff8a4348773194f2b599b82bc53d6ccc06502b4d4b09e9870076497418f",
+  "source_frame": 8098,
+  "combined_source_sha256": "5e971b8e19b5abfbf7698fb0f38fe07e3b288e389fda0e4f6adf052188b23123",
+  "snapshot": "outputs/source-snapshots/room-r10v",
+  "changes": [
+    "Reassess paint as a soft eroded native boundary with unsigned clamped edge distance, retaining coarse authored envelopes.",
+    "Reduce excessive U pigment contrast, with four observed local exceptions; no added paint objects or noise over the whole wall.",
+    "Replace overbroad cyan U lobes with constrained warm-grey upper and weak lower-left light fields.",
+    "Inline sunV uneven pigment/softness and small observed left/bottom correction."
+  ],
+  "preservation": {
+    "U_tally_function_byte_identical": true,
+    "all_after_skirting_byte_identical": true,
+    "original_room_RNG_unchanged": true,
+    "picture_props_window_vault_vent_geometry_retained": true,
+    "active_room_modified": false,
+    "reference_image_inputs_added": 0
+  },
+  "evidence": [
+    "qa/room_r10u_actual_review.json",
+    "qa/room_r10u_material_observations.json",
+    "qa/reproposals/room_sun_annotation_v_review.json"
+  ],
+  "inlined_sun_helper_sha256": "0ac487051157fc2ea8afd7ef770df475f1fc5e069dadfaac98093c84cba9e2c7",
+  "limits": [
+    "Native boundary treatment and material calibration require actual8098 review; no graphic or motion PASS.",
+    "Source paint detail is approximated by native geometry/materials, not sampled image texture or pixel geometry."
+  ],
+  "cache_note": "Actual background count and head_native.py producer dependency must be verified before new cache."
+}

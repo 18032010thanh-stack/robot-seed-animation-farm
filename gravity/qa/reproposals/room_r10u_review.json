@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN_NATIVE_PROPOSAL_PENDING_ACTUAL8098",
+  "candidate": "qa/reproposals/room_r10u.py",
+  "sha256": "b935bff8a4348773194f2b599b82bc53d6ccc06502b4d4b09e9870076497418f",
+  "parent": "qa/reproposals/room_r10t.py",
+  "parent_sha256": "55f7e9910e11f9ea5abd98e795f133c1d5f92ebb5087dc95ddd3a738007fe612",
+  "source_frame": 8098,
+  "changes": [
+    "Replace mistaken horizontal tally gesture topology with uneven upright/slash groups; keep observed10rows.",
+    "Reassess coarse wall paint-body scale/opacity, preserving sparse observed W2 layout and replacing rejected46 narrow strips with16 authored broad groups.",
+    "Add two bounded native gradient spill lobes around the existing observation window.",
+    "Inline source-confirmed static sun wall drawing; native strokes precede actor/FX, no timed opacity."
+  ],
+  "preservation": {
+    "all_after_skirting_byte_identical": true,
+    "original_room_RNG_unchanged": true,
+    "T_picture_projection_and_props_retained": true,
+    "vault_window_vent_geometry_retained": true,
+    "reference_image_inputs_added": 0,
+    "active_room_modified": false
+  },
+  "evidence": [
+    "qa/room_r10t_actual_review.json",
+    "outputs/compare-r10-t/SOURCE_TALLY_GESTURES_NEAREST.png",
+    "outputs/compare-r10-t/SOURCE_WALL_LEFT_DESIGN_GRID.png",
+    "outputs/compare-r10-t/SOURCE_WALL_RIGHT_DESIGN_GRID.png",
+    "qa/reproposals/room_sun_annotation_review.json"
+  ],
+  "inlined_sun_helper_sha256": "dbf96548ee95cbcf224b06a1d4d39e9ca85a64854e554b097f3d55bacdb58933",
+  "limits": [
+    "Individual tally stroke counts are uncertain; coarse upright/slash morphology is directly visible.",
+    "Paint shapes/lighting are authored approximations; actual8098 required, no final or motion PASS."
+  ],
+  "cache_note": "New actual background count and head_native.py producer dependency required before cache integration.",
+  "combined_source_sha256": "bcbd2eedc64f7d585b7f68c8644a92d736a9d87034394436b59e37debc2c2978",
+  "snapshot": "outputs/source-snapshots/room-r10u"
+}

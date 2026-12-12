@@ -1,0 +1,748 @@
+{
+  "schema": "gravity-actual-native-fx-review/1",
+  "status": "FINE_FRAGMENT_GAIN_LOCAL_MERGING_AND_BRIGHTNESS_RESIDUAL_OPEN",
+  "proposal": "qa/reproposals/rise_r10j.py",
+  "proposal_sha256": "b911514b84f228f54295c51bad5ec4cb27f9471c058542d5b5987e0435382142",
+  "source_sha256": "8fd660ace58779242c07631362f5a78d77fb7088811cfb5d82fb3a8317c8c2d0",
+  "actual_frame": {
+    "frame": 8089,
+    "png": "outputs/local-r10j-fx/frame_008089.png",
+    "png_sha256": "3b774f8496f72379a3a811849810b7f36a75dd3d6c52a086ff5859b1804d0c86",
+    "receipt": "outputs/source-snapshots/wide-r10j-fx/outputs/native-8fd660ace5877924/F008089.json",
+    "receipt_sha256": "f1b07e95b6d4e92518778fd5f1340417f96868b701e0e4ddf62bb66c8f513c2d",
+    "blend": "outputs/source-snapshots/wide-r10j-fx/outputs/native-8fd660ace5877924/F008089.blend",
+    "blend_sha256": "e4e922929782811a0e2739057b424984a13a25148fb835ca740637fef56884fd",
+    "build_seconds": 8.436649154999031,
+    "render_seconds": 4.5167278590015485,
+    "mesh_objects": 192,
+    "triangles": 83865
+  },
+  "engine": "CYCLES CPU",
+  "blender": "4.3.2",
+  "samples": 16,
+  "threads": 3,
+  "cache_identity": "5137684e8f69e97a592f59dd2046d0506f251f674267dbfec6fd523a36d0d07c",
+  "cache_sha256": "d16b3d5768cb1f3b1a3f689ea11e69b2809d184e1e22179d10c7650a794c1de0",
+  "background_rerendered": false,
+  "external_reference_inputs": 0,
+  "comparison": {
+    "manifest": "outputs/compare-r10j-fx/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "1650ce9ba7e7e02df95e1b627ce81de2187cb75cc949e12fcf8ced4fb166f108",
+    "all_board_and_input_hashes_verified": true,
+    "frames_inspected": [
+      8089
+    ],
+    "offset": 0,
+    "boards_viewed": [
+      "COMPARE_F008089.png",
+      "BODY_F008089.png",
+      "UPPER_F008089.png",
+      "WINDOW_F008089.png"
+    ],
+    "window_crop_native": [
+      830,
+      344,
+      1006,
+      428
+    ],
+    "window_zoom": "5x nearest",
+    "normal_speed_review": false
+  },
+  "findings": [
+    {
+      "id": "J_FINE_SUPPORT",
+      "status": "CONFIRMED_LOCAL_GAIN",
+      "observation": "Small fragments around middle-wall parent cores are more visible than I while the broader I layout remains. Fixed-threshold fine highlight area rises from77 to102 native pixels, versus134 in source; mean detected fine peak rises166.5 to182 versus202.1. The image still has a weaker fine bright impression than source.",
+      "metrics_are_not_similarity_or_particle_count": true
+    },
+    {
+      "id": "J_MONITOR_MERGING",
+      "status": "RESIDUAL_AND_OVERGROWTH_RISK",
+      "observation": "Monitor-side small highlights reach source-like detected brightness, but do not form as many separated flecks. Some joined footprints become larger. Raw components fall7 to6 and median area rises9 to13.5; this is consistent with child/parent merging rather than a need for more uniform brightness.",
+      "next_method_boundary": "Do not raise monitor opacity/radius globally again. If pursued, inspect local compound separation/visibility with unchanged parent layout; no further candidate is automatically authored."
+    },
+    {
+      "id": "J_HEAD",
+      "status": "PRESERVED_LOCALLY",
+      "observation": "Head-edge child shapes/materials remain I by source proof and coarse actual metrics are unchanged; the region was not brightened."
+    },
+    {
+      "id": "J_OUTSIDE_PATCH",
+      "status": "UNRESOLVED_ACTUAL_DIFFERENCE",
+      "observation": "I-to-J changes317 RGB pixels:302 in the window and15 outside. Three plume pixels change by at most2 RGB, one hand pixel by1, and11 pixels near the inherited shaft patch around(1018,591) by at most20. Alpha unchanged. No visible pose shift appears on the board, but body pixel identity is not claimed.",
+      "inference": "Material batching changes mesh count195 to192 while all parent geometry/material commands remain equal. Absolute depth/sample evaluation may be involved, but no cause has been demonstrated and the difference is not dismissed as noise."
+    }
+  ],
+  "diagnostic": {
+    "pixel_path": "outputs/compare-r10j-fx/ACTUAL_WINDOW_DIAGNOSTIC.json",
+    "pixel_sha256": "e8bee97db0a7338134a068b753d56d39cbae887eb29bdac77cfbf8140715c928",
+    "pixel_values": {
+      "status": "ACTUAL_SAME_FRAME_PIXEL_DIAGNOSTIC_NOT_VISUAL_PASS",
+      "frame": 8089,
+      "window_crop_native": [
+        830,
+        344,
+        1006,
+        428
+      ],
+      "comparisons": {
+        "I_to_J": {
+          "changed_rgb_pixels": 317,
+          "changed_bbox_native": [
+            811,
+            355,
+            1021,
+            593
+          ],
+          "max_rgb_channel_difference": 66,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 15,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                827,
+                442
+              ],
+              "delta": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                442
+              ],
+              "delta": [
+                -1,
+                -2,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                443
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                811,
+                568
+              ],
+              "delta": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                590
+              ],
+              "delta": [
+                7,
+                7,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                19,
+                20,
+                19,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                591
+              ],
+              "delta": [
+                8,
+                8,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                591
+              ],
+              "delta": [
+                11,
+                11,
+                9,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1020,
+                591
+              ],
+              "delta": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1016,
+                592
+              ],
+              "delta": [
+                7,
+                6,
+                5,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                592
+              ],
+              "delta": [
+                1,
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                592
+              ],
+              "delta": [
+                9,
+                9,
+                8,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                592
+              ],
+              "delta": [
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "F_to_J": {
+          "changed_rgb_pixels": 1663,
+          "changed_bbox_native": [
+            811,
+            355,
+            1021,
+            593
+          ],
+          "max_rgb_channel_difference": 206,
+          "alpha_changed_pixels": 0,
+          "outside_window_count": 14,
+          "outside_window_pixels": [
+            {
+              "xy": [
+                827,
+                442
+              ],
+              "delta": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                442
+              ],
+              "delta": [
+                -1,
+                -2,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                828,
+                443
+              ],
+              "delta": [
+                -1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                811,
+                568
+              ],
+              "delta": [
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                590
+              ],
+              "delta": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                590
+              ],
+              "delta": [
+                0,
+                -1,
+                -1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                591
+              ],
+              "delta": [
+                8,
+                8,
+                7,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                591
+              ],
+              "delta": [
+                10,
+                10,
+                9,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                591
+              ],
+              "delta": [
+                1,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1020,
+                591
+              ],
+              "delta": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1016,
+                592
+              ],
+              "delta": [
+                7,
+                6,
+                5,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1017,
+                592
+              ],
+              "delta": [
+                1,
+                2,
+                1,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1018,
+                592
+              ],
+              "delta": [
+                9,
+                9,
+                8,
+                0
+              ]
+            },
+            {
+              "xy": [
+                1019,
+                592
+              ],
+              "delta": [
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "all_comparison_artifacts_hash_verified": 4
+    },
+    "brightness_path": "outputs/compare-r10j-fx/ACTUAL_FRAGMENT_BRIGHTNESS.json",
+    "brightness_sha256": "6f7563e257c6657895e91bbaa8a35039d23d26c81a09f87c92076fba9a1b20c3",
+    "brightness_method": "Same fixed diagnostic threshold as G:neutral RGBspread<55,minRGB>110,local9x9mediancontrast>12,connected area2..80nativepixels; no per-result tuning",
+    "coarse_metrics": {
+      "source8087": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 13,
+          "selected_highlight_pixels": 121,
+          "median_component_area": 7.0,
+          "median_component_wh_native": [
+            3.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 207.66666666666666,
+          "fine_components_area_le12": 10,
+          "fine_highlight_pixels": 63,
+          "mean_peak_for_fine": 198.5
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 21,
+          "selected_highlight_pixels": 239,
+          "median_component_area": 9.0,
+          "median_component_wh_native": [
+            3.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 186.0,
+          "fine_components_area_le12": 13,
+          "fine_highlight_pixels": 90,
+          "mean_peak_for_fine": 168.87179487179486
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 9,
+          "selected_highlight_pixels": 87,
+          "median_component_area": 12.0,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 154.0,
+          "fine_components_area_le12": 5,
+          "fine_highlight_pixels": 29,
+          "mean_peak_for_fine": 146.73333333333332
+        }
+      },
+      "source8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 13,
+          "selected_highlight_pixels": 138,
+          "median_component_area": 6.0,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 229.33333333333334,
+          "fine_components_area_le12": 9,
+          "fine_highlight_pixels": 48,
+          "mean_peak_for_fine": 200.33333333333334
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 32,
+          "selected_highlight_pixels": 338,
+          "median_component_area": 10.0,
+          "median_component_wh_native": [
+            4.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 210.16666666666669,
+          "fine_components_area_le12": 20,
+          "fine_highlight_pixels": 134,
+          "mean_peak_for_fine": 202.06666666666666
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 11,
+          "selected_highlight_pixels": 106,
+          "median_component_area": 9.0,
+          "median_component_wh_native": [
+            4.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 180.66666666666666,
+          "fine_components_area_le12": 8,
+          "fine_highlight_pixels": 56,
+          "mean_peak_for_fine": 171.375
+        }
+      },
+      "I8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 7,
+          "selected_highlight_pixels": 86,
+          "median_component_area": 9.0,
+          "median_component_wh_native": [
+            3.0,
+            4.0
+          ],
+          "median_peak_rgb_mean": 198.66666666666666,
+          "fine_components_area_le12": 4,
+          "fine_highlight_pixels": 20,
+          "mean_peak_for_fine": 184.75
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 26,
+          "selected_highlight_pixels": 225,
+          "median_component_area": 5.0,
+          "median_component_wh_native": [
+            3.0,
+            2.0
+          ],
+          "median_peak_rgb_mean": 172.5,
+          "fine_components_area_le12": 18,
+          "fine_highlight_pixels": 77,
+          "mean_peak_for_fine": 166.49999999999997
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 5,
+          "selected_highlight_pixels": 48,
+          "median_component_area": 5.0,
+          "median_component_wh_native": [
+            2.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 177.0,
+          "fine_components_area_le12": 4,
+          "fine_highlight_pixels": 19,
+          "mean_peak_for_fine": 179.66666666666666
+        }
+      },
+      "J8089": {
+        "monitor": {
+          "coarse_design_box": [
+            430,
+            179,
+            449,
+            213
+          ],
+          "raw_components_NOT_particle_count": 6,
+          "selected_highlight_pixels": 92,
+          "median_component_area": 13.5,
+          "median_component_wh_native": [
+            5.0,
+            4.5
+          ],
+          "median_peak_rgb_mean": 223.0,
+          "fine_components_area_le12": 3,
+          "fine_highlight_pixels": 23,
+          "mean_peak_for_fine": 199.55555555555557
+        },
+        "wall": {
+          "coarse_design_box": [
+            449,
+            178,
+            482,
+            213
+          ],
+          "raw_components_NOT_particle_count": 28,
+          "selected_highlight_pixels": 275,
+          "median_component_area": 5.5,
+          "median_component_wh_native": [
+            3.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 188.33333333333331,
+          "fine_components_area_le12": 20,
+          "fine_highlight_pixels": 102,
+          "mean_peak_for_fine": 182.0
+        },
+        "head_edge": {
+          "coarse_design_box": [
+            482,
+            189,
+            503,
+            214
+          ],
+          "raw_components_NOT_particle_count": 5,
+          "selected_highlight_pixels": 48,
+          "median_component_area": 5.0,
+          "median_component_wh_native": [
+            2.0,
+            3.0
+          ],
+          "median_peak_rgb_mean": 177.0,
+          "fine_components_area_le12": 4,
+          "fine_highlight_pixels": 19,
+          "mean_peak_for_fine": 179.66666666666666
+        }
+      }
+    },
+    "meaning": "Fixed QA components can merge and include background/face features; they are not original particles or a visual-pass score."
+  },
+  "preservation": {
+    "all218_parent_geometry_material_commands_equal_I_60frames": true,
+    "all_parent_and_child_centres_equal_I_60frames": true,
+    "nonhead_child_shape_uniform_scale_only": true,
+    "head_children_equal_I": true,
+    "island_birth_end_count_and_RNG_unchanged": true,
+    "nonparticle_commands_equal_60frames": true,
+    "active_source_modified": false,
+    "I_and_previous_frozen_candidates_modified": false,
+    "source_only_proof": "qa/reproposals/rise_r10j_review.json"
+  },
+  "early_frame_reuse": {
+    "frame": 8083,
+    "actual_J_render_created": false,
+    "reused_actual_evidence": "outputs/local-r10f-fx/frame_008083.png",
+    "reason": "Full command streams remain I/H/G/F through8083 and from8092. No J PNG is claimed for8083."
+  },
+  "sun_annotation": {
+    "classification": "Static wall doodle confirmed by all60 source frames and missing from native roomM. It is not a timed FX.",
+    "source_review": "qa/reproposals/room_sun_annotation_review.json",
+    "U_actual_review_and_V_helper": "qa/reproposals/room_sun_annotation_v_review.json",
+    "current_J_background": "Uses unchanged M cache to isolate FX; sun helper is intentionally not part of J and has been handed separately to root."
+  },
+  "decision": {
+    "final_or_scene_pass": false,
+    "full60_started": false,
+    "freeze_J_unchanged": true,
+    "additional_frame_scheduled": false,
+    "reason": "The remaining issues are visible static fine-fragment balance and local joining at8089. Another8087/8091 render is not used to avoid those observations. The eventual I/J handback needs actual-timeline review, but no new timing change was introduced by J.",
+    "next": "Hand off actual J and separate V annotation to root. Preserve inherited/outside pixel evidence and do not claim full-scene or motion approval."
+  },
+  "limits": [
+    "One actual J frame only; no normal-speed or full60 J approval.",
+    "All source crops/masks/metrics are QA-only and never render inputs.",
+    "The15 outside-window differences remain unexplained.",
+    "Current frozen roomM is intentionally retained for this FX comparison, not presented as the latest integrated room."
+  ]
+}
