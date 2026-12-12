@@ -140,9 +140,9 @@ def advanced(rec,style,t):
     elif style=="one_arm":
         # Keep the right grip from EP01; the whole intact body shifts under it.
         for k,(xx,yy) in list(p.items()):
-            if not k.startswith(("wrist_","elbow_")):p[k]=(xx+28.,yy)
+            if not k.startswith(("wrist_","elbow_")):p[k]=(xx+12.,yy)
         p["wrist_r"]=(x+70.,BAR_Y)
-        p["elbow_r"],depth["r"]=elbow_projected(p["shoulder_r"],p["wrist_r"],"r",.75*sin(pi*q))
+        p["elbow_r"],depth["r"]=elbow_projected(p["shoulder_r"],p["wrist_r"],"r",1.48*sin(pi*q)**.70)
         sx,sy=p["shoulder_l"]
         # Free arm bends outward as a counterbalance, not a hidden limb.
         p["wrist_l"]=(sx-65.-35*q,sy+113.-55*q)
