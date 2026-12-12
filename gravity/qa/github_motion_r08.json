@@ -1,5 +1,5 @@
 {
-  "status": "CLOUD_RENDER_IN_PROGRESS_NOT_REVIEWED",
+  "status": "PASS_TECHNICAL_60_FRAMES_VISUAL_MOTION_REVIEW_IN_PROGRESS",
   "run_id": 49018062680,
   "head_sha": "02051e808a63094492298965686afcac018d6f44",
   "url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49018062680",
@@ -12,7 +12,7 @@
   "fps": 30,
   "plan_job": 150772808260,
   "render_job": 150772857193,
-  "last_observed_step": "Render exact missing ranges; preserve valid partial outputs",
+  "last_observed_step": "All60nativeframes and assembled MP4 downloaded, hashed and decoded",
   "final_scene_pass": false,
   "limitation": "Cloud source is the previous cloth065c version; pending hand48d23 source is not covered by this run.",
   "plan_artifact": {
@@ -21,5 +21,115 @@
     "lock_id": "09c52aafc1c9e25d08b91623b50be1c0648d71a1fd2139d7a0a1c58f547dd75c",
     "plan_id": "a96c632a88091f22ede58faf1fca7b75a33d8b6cffacd0d515a99e14c52987b4",
     "verified": "ZIP CRC/SHA, exact source dependencies and60missing/0reuse validated"
-  }
+  },
+  "native_source_sha256": "2406e83cdfe2d88ddd82bab2a3c636cb61947cb365e1cee9ac2d293363a8198b",
+  "render_seconds": {
+    "min": 5.840250040000001,
+    "median": 5.895796316999963,
+    "max": 6.0219790429999875,
+    "sum": 354.349531429001
+  },
+  "technical_verification": [
+    "Archive CRC/SHA,60controllerreceipts/PNGsha,60native receipts/source commit/sourceid",
+    "Exact8058..8117 coverage and1920x1080",
+    "Native cache SHA/provenance1133meshes, zero reference inputs",
+    "MP4 decode/frame count/time base/size"
+  ],
+  "assemble_job": 150776076119,
+  "video": {
+    "filename": "GRAVITY_R08_GITHUB_MOTION.mp4",
+    "sha256": "384fb367e671db3ab8bb1fb5e85c4fd03d94f55fe3a777141b096b50ec696b16",
+    "duration_seconds": 2.0,
+    "frame_count": 60,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "audio": false,
+    "library_file_id": "libfile_8568ec2566048191bf7ef63ca6fafae7"
+  },
+  "comparison": {
+    "source_start_frame": 8058,
+    "frame_count": 60,
+    "fps": 30,
+    "temporal_shift_frames": 0,
+    "comparison_sha256": "2d5a8e732490d9a23eda194bb1b9c3404d8cb36f5a092f2a829ba22272cc2648",
+    "audio": "omitted in motion QA comparison",
+    "status": "NOT_REVIEWED",
+    "technical_decode": "PASS",
+    "size": [
+      3840,
+      1080
+    ],
+    "duration_seconds": 2.0,
+    "source_file_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "native_source_commit": "02051e808a63094492298965686afcac018d6f44",
+    "filename": "GRAVITY_R08_MOTION_COMPARE.mp4",
+    "library_file_id": "libfile_627a809d73048191818eb4a7d7ad0a51"
+  },
+  "archive": {
+    "artifact_id": 16636485017,
+    "filename": "GRAVITY_R08_GITHUB_NATIVE_FRAMES.zip",
+    "bytes": 227769780,
+    "sha256": "b014f8e78aa0c689cd7664f884cab7f15a633e03f55604111e89ba18663ec17f",
+    "library_file_id": "libfile_6a8822dc54488191be12f73c2c8d57c9",
+    "contains": "60nativePNG/controllerreceipts/native receipts, actualfirstblend,1133mesh native roomEXR/manifest; no source imagery/audio",
+    "retrieval": "Use Library ID after Actions expiration; verify archiveSHA, extract into gravity root. Saved blend paths refer to the included native room cache."
+  },
+  "room_cache": {
+    "cache_identity": "68c11259c4a6340ce078dec9ae12b723566b96878c3531ecd4588e2d5b4a6f78",
+    "cache_sha256": "fc001170d333a43dd9429d308583923cd5bf3bcb7a1f959357a051ac439da590",
+    "native_only": true,
+    "external_reference_inputs": [],
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "room_mesh_objects": 1133,
+    "cache_render_seconds": 123.50343776599993
+  },
+  "frame_coverage": {
+    "first": 8058,
+    "last": 8117,
+    "count": 60,
+    "missing": [],
+    "all_controller_native_png_hashes_match": true,
+    "external_reference_inputs": 0
+  },
+  "review_limit": "Complete synchronized clip exists. Exact all-frame visual review ongoing; normal-speed perception and audio are not established by frame tools. This run does not include later hand edits.",
+  "root_overview_review": {
+    "method": "Video tool 10fps grid over complete2s synchronized MP4,3840x1080 source displayed1920x540;20paired samples inspected",
+    "frames": [
+      8058,
+      8061,
+      8064,
+      8067,
+      8070,
+      8073,
+      8076,
+      8079,
+      8082,
+      8085,
+      8088,
+      8091,
+      8094,
+      8097,
+      8100,
+      8103,
+      8106,
+      8109,
+      8112,
+      8115
+    ],
+    "normal_speed_perceptual_pass": false,
+    "findings": [
+      "Frozen cloth version retains recorded hard far-sleeve shadow and near-hand/wrist residuals; later48d fixes are separate actual evidence.",
+      "Particles are substantially visible now, but native populations appear denser and more uniform around torso/shoulders in8076\u20138085; requires native-pixel fullsequence review.",
+      "Around8088\u20138091 bone/circle closure looks ahead of the source and more uniformly complete; candidate shape/timing discrepancy to check at all adjacentframes.",
+      "Late pressure marks move toward contacts; exact length/phase still requires all-frame review.",
+      "Room has insufficient discrete painted wear and flat basin construction; staticFAIL persists."
+    ]
+  },
+  "workflow_result": "SUCCESS"
 }
