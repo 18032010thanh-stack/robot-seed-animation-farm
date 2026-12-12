@@ -576,12 +576,60 @@
       "png_sha256": "94b1f414cff4e614e9fe6283100052822f7a081f2d44a0ebb1c747f7507b3111",
       "bytes": 2276370,
       "id": "native-insert-r01-f8118-local",
-      "source_commit": "INSERT_R01_CHECKPOINT_PENDING",
+      "source_commit": "4562dcfafc761a72cd908ab2e8809dd02cd13082",
       "visual_gate": "FAIL_BASIN_RIM_FLOOR_AND_SHADING_DIFFERENCES",
       "comparison_library_file_id": "libfile_a3c9389995a081918269180af64a8171",
       "comparison_filename": "GRAVITY_INSERT_R01_F008118_COMPARE.png",
-      "source_snapshot": "outputs/source-snapshots/insert-r01"
+      "source_snapshot": "outputs/source-snapshots/insert-r01",
+      "source_reproduction": "Committed closeup_native.py at source_commit; qa/repro_insert_r01.py retained."
+    },
+    {
+      "id": "native-r07-8058-8117-github",
+      "record": "qa/github_motion_r07.json",
+      "source_commit": "01c0d1341191dfe25da30b4548246259c2f40917",
+      "source_sha256": "d1c02966d56934c80485e6ec86095faee2a0ce317f21cfd8fb21023d08633cdd",
+      "run_id": 49011259577,
+      "frame_count": 60,
+      "range": [
+        8058,
+        8117
+      ],
+      "technical_gate": "PASS_60_FRAME_RECEIPTS_SHA_SOURCE_AND_DECODE",
+      "visual_gate": "FAIL_MOTION_AND_GRAPHIC_RESIDUALS",
+      "native_video_library_file_id": "libfile_1fd8c9741bc88191a8b66c6be000c9fc",
+      "comparison_library_file_id": "libfile_c160e25c8768819181adc75a5079d7ee",
+      "native_archive_library_file_id": "libfile_c36b8a49aea081918a9837a008d4c139"
+    },
+    {
+      "objects": 128,
+      "triangles": 22737,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "frame": 8118,
+      "source_time_seconds": 270.6,
+      "shot": "G_RISE_LEGS_CLOSE",
+      "renderer": "CYCLES",
+      "blender_version": "4.3.2",
+      "samples": 16,
+      "mesh_objects": 128,
+      "font_objects": 0,
+      "image_backed_inputs": 0,
+      "external_reference_images": 0,
+      "visual_status": "NOT_REVIEWED",
+      "build_seconds": 0.4633600380002463,
+      "source_sha256": "fa17bafcc448da225d1b343858c8e69f251e4471eed6472c7e3b15c20c202966",
+      "commit": "local-uncommitted",
+      "run_id": null,
+      "render_seconds": 8.052751575000002,
+      "png_sha256": "0601761c29f4fe89ba0082efe39781ad12b73dfd629f15d5cb2d7207d5196aa3",
+      "bytes": 2266479,
+      "id": "native-insert-r02-f8118-local",
+      "visual_gate": "FAIL_IMPROVED_RIM_HALO_REMAINING_STRUCTURE_AND_CONTACT",
+      "comparison_library_file_id": "libfile_788eb976907c81918d3a7e616b7fe53f",
+      "comparison_filename": "GRAVITY_INSERT_R01_R02_COMPARE.png",
+      "source_reproduction": "qa/repro_insert_r02.py replaces closeup_native.py; remaining dependencies match4562dcfafc761a72cd908ab2e8809dd02cd13082",
+      "qa": "qa/insert_r02_review.json"
     }
   ],
-  "note": "R06 exactkeyframes rendered. Floating seam fixed, but root observes weak neck/shoulder continuity; independent anatomical review is pending. No motion/final pass."
+  "note": "Zero final-approved scenes. Actual R07 60-frame motion and insert R02 remain visual FAIL; exact evidence and next repairs are recorded."
 }

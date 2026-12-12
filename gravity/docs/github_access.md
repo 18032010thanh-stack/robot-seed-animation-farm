@@ -61,3 +61,7 @@ The whole run may return to `queued` while the downstream assemble job waits for
 ## Subsequent assembly finding
 
 Run49006447824 native rendering and artifact retrieval succeeded, but assemble job150740408004 failed at18:12:22UTC because the clean assembly runner had noFFmpeg. The workflow now conditionally installsFFmpeg in that job. The60-frame R07 motion request will verify the corrected assembly path; no already-verified R02 frame is rerendered for this dependency fix. See `qa/github_canary_r02.json`.
+
+## Verified full-shot assembly
+
+Run49011259577 at commit01c0d1341191dfe25da30b4548246259c2f40917 completed SUCCESS. All60 frames8058–8117 passed receipt/source/coverage checks. Assemble job150753972232 produced a2.000-second30fps native clip, downloaded and decoded without error. The FFmpeg dependency fix is resolved. Actual motion/graphic comparison FAILS; see `qa/github_motion_r07.json`. The full225MB frames/native-cache archive is durably preserved with its Library ID and SHA256 in that record, independently of Actions expiry.

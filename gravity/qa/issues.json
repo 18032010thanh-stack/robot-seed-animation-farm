@@ -29,9 +29,9 @@
       "id": "RISE-GRAPHICS-002",
       "scope": "8058–8117 shared crouch",
       "severity": "blocking-scene",
-      "status": "R07_KEYFRAME_REPAIRS_REVIEWED_MOTION_PENDING",
-      "finding": "R07 closes actual neck/shoulder background gap and corrects folded far-arm contour. Minor stylization/shading differences remain; continuous motion not yet reviewed.",
-      "repair": "Complete actual60-frame motion comparison before finalscene assessment or dependent reuse."
+      "status": "R07_MOTION_RENDER_REVIEWED_FAIL",
+      "finding": "No new critical interpolation gap seen across60frames; coupled impact, chalk appearance and descending pressure streaks are missing. Material/style residuals remain.",
+      "repair": "Apply evidence-based R08 coupled controls/FX; inspect actual riskframes before reusing the rig."
     },
     {
       "id": "CI-QUEUE-001",
@@ -45,9 +45,9 @@
       "id": "CI-ASSEMBLY-002",
       "scope": "GitHub clean assembly runner",
       "severity": "blocking-cloud-delivery",
-      "status": "FIX_STAGED_AWAITING_ACTUAL_RUN",
-      "finding": "Run49006447824 render succeeded; assemble job150740408004 failed because ffmpeg was absent.",
-      "repair": "Installffmpeg only when absent in assemble job, then verify real60-frame delivery."
+      "status": "RESOLVED_ACTUAL_CLEAN_RUNNER_SUCCESS",
+      "finding": "R07 run49011259577 assemble job150753972232 succeeded;60-frame proof.mp4 downloaded and decoded.",
+      "repair": "Conditional FFmpeg install verified. No further dependency rerender required."
     }
   ]
 }

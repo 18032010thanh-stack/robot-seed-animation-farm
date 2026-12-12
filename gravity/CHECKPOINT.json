@@ -9,7 +9,7 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R07_KEYFRAME_CRITICAL_JUNCTION_REPAIRED_MOTION_PENDING"
+    "gate": "R07_ACTUAL_60FRAME_TECHNICAL_PASS_VISUAL_FAIL"
   },
   "completed": [
     "Read supplied MASTER and audited reusable controller",
@@ -33,19 +33,23 @@
     "R05/R06 body changes saved as distinct native keyposes with remaining visual errors recorded",
     "R07 actual8058/8098/8117 stills inspected; exposed neck/shoulder gap removed, final scene gate remains pending",
     "Opening0–2099 map completed:86 contiguous editorial segments, all104 detected candidates checked and additional cuts recorded",
-    "Native-room cache plane validated at actual camera endpoints; integrated R07 frame8098 rendered in3.800s and inspected"
+    "Native-room cache plane validated at actual camera endpoints; integrated R07 frame8098 rendered in3.800s and inspected",
+    "R07 actual60-frame GitHub clip downloaded; all frame receipts/source SHA/coverage/decode verified; clean-runner FFmpeg assembly succeeded",
+    "R07 native clip and synchronous comparison delivered; complete225MB native frame/cache archive preserved by Library ID",
+    "Exact source map2100–4199 completed:47 contiguous editorial segments,42 detected candidates checked",
+    "Exact source map4200–6299 completed:47 contiguous editorial segments,45 candidates checked; four missed hard cuts and three TV slide starts recorded"
   ],
   "in_progress": [
-    "Full60-frame GitHub motion render8058–8117",
-    "Native actual feet insert8118–8143, independent contours from measured source poses"
+    "Repair coupled8099/8108 body impacts and chalk/pressure FX from actual R07 comparison",
+    "Repair real feet insert8118–8143 structural/material/timing faults after actual R01/R02 comparisons",
+    "Extend exact source map6300–8057"
   ],
   "next": [
-    "Retrieve60-frame artifact and exact-time side-by-side clip",
-    "Inspect continuous head/body/contact/chalk/camera motion and repair observed faults",
-    "Validate next actual8118 insert before completing its contiguous range"
+    "Render R08 actual impact/chalk riskframes before next full60-frame GitHub motion gate",
+    "Render revised actual8118 insert then8130/8143 if improved; do not batch26frames while visible structural faults remain"
   ],
   "limitations": [
-    "GitHub native render/download verified. Missingffmpeg in assemble corrected in workflow; next60-frame run must verify clean-runner assembly.",
+    "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",
     "Zero scenes have final graphics+motion approval",
     "Full action specification and production remain incomplete",
     "No human-like listening pass; original AAC PCM/packets/timing preservation verified"
@@ -54,10 +58,12 @@
     "id": 49011259577,
     "commit": "01c0d1341191dfe25da30b4548246259c2f40917",
     "runner": "ubuntu-22.04",
-    "state_last_observed": "plan succeeded; actual60-frame render job in progress",
+    "state_last_observed": "completed SUCCESS; actual60-frame clip and archives downloaded/verified; visual FAIL",
     "plan_job": 150750866430,
     "render_job": 150750921602,
-    "prior_native_frame_run": 49006447824
+    "prior_native_frame_run": 49006447824,
+    "assemble_job": 150753972232,
+    "qa": "qa/github_motion_r07.json"
   },
   "steering_note": "Mistaken V1/V2 instruction explicitly withdrawn by user; continue full100xGravity task. No V1/V2 mutation occurred."
 }

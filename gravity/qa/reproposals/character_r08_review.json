@@ -1,0 +1,296 @@
+{
+  "schema": "body-head-proposal/1",
+  "status": "HEAD_ONLY_PROPOSAL_INSUFFICIENT_AFTER_ACTUAL_MOTION_REVIEW_DO_NOT_APPLY",
+  "base_character_sha256": "f6bc6b3dd66b846bbf1a5fd245aa5ab3202b4e47c8ca836b6dc149cbe18b1b2a",
+  "proposal_file": "qa/reproposals/character_r08.py",
+  "proposal_sha256": "9c4d13320f6632526eb357601ba7afe42e4fe42ae489ada43899cf583c9802eb",
+  "scope": "Measured late head vertical hold/jolts and small near-shoulder outline hook only. Active character_native.py remains frozen.",
+  "source_clip_private_path": "private_reference/qa/source_8058_8117.mkv",
+  "source_clip_sha256": "d6f2bb7335e73eb99630e1ad489423f5d844f47e5bdcfc5219776fc78c616836",
+  "observed": [
+    "Whole skull/curl/rim moves down about5.5 design px at8098→8099, with subsequent rebounds/holds.",
+    "8106–8107 are nearly held, then8108 moves down about3 design px.",
+    "The small R07 near-shoulder hook begins higher and protrudes farther than the source visible collar turn."
+  ],
+  "measurement_method": "Native RGB, crop[950,250,280,330], frames8098–8117. Sample72 radial rays at5-degree increments with0.25native-pixel radial steps; find persistent dark-ink runs; fit circle, reject radial residual>2.2native px, then recenter and repeat. Track ink-circle centers, not anatomical joints. Compare three RGB threshold sets[30,30,45],[38,38,55],[46,46,65]. Measurements support visual source crop inspection; fit RMS is not total uncertainty.",
+  "uncertainty_design_px": 1.0,
+  "motion_choice": "Only screen-y residual is proposed. Subtract smoothstep interpolation of the measured endpoint y values, round residual to0.25design px, and add at the final head draw. The R07 head at8058/8098/8117, head radius/x, facial states and all body control coordinates stay unchanged. Small x differences and original camera/rig decomposition are not asserted.",
+  "measurements": [
+    {
+      "source_frame": 8098,
+      "fitted_ink_circle_center_design": [
+        539.04,
+        216.442
+      ],
+      "inner_ink_radius_design": 54.797,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.227,
+      "threshold_y_spread_design_px": 0.15,
+      "proposed_screen_y_residual": 0.0
+    },
+    {
+      "source_frame": 8099,
+      "fitted_ink_circle_center_design": [
+        539.798,
+        221.74
+      ],
+      "inner_ink_radius_design": 54.879,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.23,
+      "threshold_y_spread_design_px": 0.068,
+      "proposed_screen_y_residual": 5.25
+    },
+    {
+      "source_frame": 8100,
+      "fitted_ink_circle_center_design": [
+        539.997,
+        222.224
+      ],
+      "inner_ink_radius_design": 54.907,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.23,
+      "threshold_y_spread_design_px": 0.066,
+      "proposed_screen_y_residual": 5.5
+    },
+    {
+      "source_frame": 8101,
+      "fitted_ink_circle_center_design": [
+        540.047,
+        221.02
+      ],
+      "inner_ink_radius_design": 54.943,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.247,
+      "threshold_y_spread_design_px": 0.069,
+      "proposed_screen_y_residual": 4.25
+    },
+    {
+      "source_frame": 8102,
+      "fitted_ink_circle_center_design": [
+        540.185,
+        220.179
+      ],
+      "inner_ink_radius_design": 54.95,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.216,
+      "threshold_y_spread_design_px": 0.086,
+      "proposed_screen_y_residual": 3.25
+    },
+    {
+      "source_frame": 8103,
+      "fitted_ink_circle_center_design": [
+        540.302,
+        220.795
+      ],
+      "inner_ink_radius_design": 55.044,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.228,
+      "threshold_y_spread_design_px": 0.131,
+      "proposed_screen_y_residual": 3.5
+    },
+    {
+      "source_frame": 8104,
+      "fitted_ink_circle_center_design": [
+        540.518,
+        221.722
+      ],
+      "inner_ink_radius_design": 55.089,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.211,
+      "threshold_y_spread_design_px": 0.103,
+      "proposed_screen_y_residual": 4.0
+    },
+    {
+      "source_frame": 8105,
+      "fitted_ink_circle_center_design": [
+        540.628,
+        221.849
+      ],
+      "inner_ink_radius_design": 55.155,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.219,
+      "threshold_y_spread_design_px": 0.137,
+      "proposed_screen_y_residual": 3.75
+    },
+    {
+      "source_frame": 8106,
+      "fitted_ink_circle_center_design": [
+        540.61,
+        219.477
+      ],
+      "inner_ink_radius_design": 55.2,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.215,
+      "threshold_y_spread_design_px": 0.071,
+      "proposed_screen_y_residual": 1.0
+    },
+    {
+      "source_frame": 8107,
+      "fitted_ink_circle_center_design": [
+        540.798,
+        219.347
+      ],
+      "inner_ink_radius_design": 55.28,
+      "kept_rays": 70,
+      "fit_rms_design_px": 0.261,
+      "threshold_y_spread_design_px": 0.167,
+      "proposed_screen_y_residual": 0.5
+    },
+    {
+      "source_frame": 8108,
+      "fitted_ink_circle_center_design": [
+        541.122,
+        222.587
+      ],
+      "inner_ink_radius_design": 55.277,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.223,
+      "threshold_y_spread_design_px": 0.12,
+      "proposed_screen_y_residual": 3.25
+    },
+    {
+      "source_frame": 8109,
+      "fitted_ink_circle_center_design": [
+        541.215,
+        222.677
+      ],
+      "inner_ink_radius_design": 55.357,
+      "kept_rays": 67,
+      "fit_rms_design_px": 0.183,
+      "threshold_y_spread_design_px": 0.123,
+      "proposed_screen_y_residual": 3.0
+    },
+    {
+      "source_frame": 8110,
+      "fitted_ink_circle_center_design": [
+        541.463,
+        221.318
+      ],
+      "inner_ink_radius_design": 55.418,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.223,
+      "threshold_y_spread_design_px": 0.065,
+      "proposed_screen_y_residual": 1.25
+    },
+    {
+      "source_frame": 8111,
+      "fitted_ink_circle_center_design": [
+        541.647,
+        221.427
+      ],
+      "inner_ink_radius_design": 55.491,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.228,
+      "threshold_y_spread_design_px": 0.172,
+      "proposed_screen_y_residual": 1.0
+    },
+    {
+      "source_frame": 8112,
+      "fitted_ink_circle_center_design": [
+        541.69,
+        221.061
+      ],
+      "inner_ink_radius_design": 55.529,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.227,
+      "threshold_y_spread_design_px": 0.175,
+      "proposed_screen_y_residual": 0.25
+    },
+    {
+      "source_frame": 8113,
+      "fitted_ink_circle_center_design": [
+        541.923,
+        221.134
+      ],
+      "inner_ink_radius_design": 55.641,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.189,
+      "threshold_y_spread_design_px": 0.179,
+      "proposed_screen_y_residual": 0.0
+    },
+    {
+      "source_frame": 8114,
+      "fitted_ink_circle_center_design": [
+        542.156,
+        220.277
+      ],
+      "inner_ink_radius_design": 55.71,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.233,
+      "threshold_y_spread_design_px": 0.044,
+      "proposed_screen_y_residual": -1.0
+    },
+    {
+      "source_frame": 8115,
+      "fitted_ink_circle_center_design": [
+        542.346,
+        220.443
+      ],
+      "inner_ink_radius_design": 55.734,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.216,
+      "threshold_y_spread_design_px": 0.092,
+      "proposed_screen_y_residual": -1.0
+    },
+    {
+      "source_frame": 8116,
+      "fitted_ink_circle_center_design": [
+        542.637,
+        221.544
+      ],
+      "inner_ink_radius_design": 55.855,
+      "kept_rays": 69,
+      "fit_rms_design_px": 0.237,
+      "threshold_y_spread_design_px": 0.081,
+      "proposed_screen_y_residual": -0.25
+    },
+    {
+      "source_frame": 8117,
+      "fitted_ink_circle_center_design": [
+        542.801,
+        221.729
+      ],
+      "inner_ink_radius_design": 55.927,
+      "kept_rays": 68,
+      "fit_rms_design_px": 0.17,
+      "threshold_y_spread_design_px": 0.107,
+      "proposed_screen_y_residual": 0.0
+    }
+  ],
+  "outline_choice": "Change only the visible U-front stroke start/first cubic:8058 start(475,233)→(477,237),8098(478,261)→(480,266), with a smaller first turn. All filled contours and remaining U contour segments stay unchanged. No mask or reference image is used.",
+  "unchanged": [
+    "Active source",
+    "All body fills, gradients and shared contact anchor",
+    "Clothes, legs, ankles, feet, near arm, fist and U cloth fold",
+    "Camera, room, FX",
+    "Head shapes, radius, horizontal position and expression logic"
+  ],
+  "limits": [
+    "Exact original rig and hidden joints remain unknown.",
+    "Head tracking supplies observed2D movement only.",
+    "Proposal is not visually approved and must be evaluated after the actual R07 motion review."
+  ],
+  "validation": {
+    "frames_checked_inclusive": [
+      8058,
+      8117
+    ],
+    "finite_body_paths_per_frame": 39,
+    "only_changed_body_path_index": 15,
+    "changed_path_is_unfilled_visible_outline": true,
+    "all_filled_body_paths_and_gradients_identical": true,
+    "all_layout_camera_contact_controls_identical": true,
+    "head_x_radius_expression_args_identical": true,
+    "head_y_identical_through8098_and_at8117": true,
+    "max_head_translation_world_units": 5.497,
+    "head_front_fill_overlap_sample_step_world_units": 0.5,
+    "minimum_head_front_fill_overlap_world_area": [
+      8115,
+      410.5
+    ],
+    "overlap_check_limit": "Positive sampled native-contour overlap is a connectivity safeguard, not visual approval or full intersection QA.",
+    "active_source_unchanged": true
+  },
+  "superseding_evidence": "qa/rise_r07_motion_review.json",
+  "actual_review_update": "The source shoulders/hem/folded arm also respond to8099/8108 impacts, while the near fist responds differently. Head-only placement cannot reproduce this coupled action."
+}

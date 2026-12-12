@@ -1,0 +1,53 @@
+{
+  "schema": "gravity-insert-still-review/1",
+  "frame": 8118,
+  "source_time_seconds": 270.6,
+  "native_receipt": {
+    "objects": 128,
+    "triangles": 22737,
+    "opacity_groups": 0,
+    "render_layers": 0,
+    "frame": 8118,
+    "source_time_seconds": 270.6,
+    "shot": "G_RISE_LEGS_CLOSE",
+    "renderer": "CYCLES",
+    "blender_version": "4.3.2",
+    "samples": 16,
+    "mesh_objects": 128,
+    "font_objects": 0,
+    "image_backed_inputs": 0,
+    "external_reference_images": 0,
+    "visual_status": "NOT_REVIEWED",
+    "build_seconds": 0.4633600380002463,
+    "source_sha256": "fa17bafcc448da225d1b343858c8e69f251e4471eed6472c7e3b15c20c202966",
+    "commit": "local-uncommitted",
+    "run_id": null,
+    "render_seconds": 8.052751575000002,
+    "png_sha256": "0601761c29f4fe89ba0082efe39781ad12b73dfd629f15d5cb2d7207d5196aa3",
+    "bytes": 2266479,
+    "id": "native-insert-r02-f8118-local",
+    "visual_gate": "FAIL_IMPROVED_RIM_HALO_REMAINING_STRUCTURE_AND_CONTACT",
+    "comparison_library_file_id": "libfile_788eb976907c81918d3a7e616b7fe53f",
+    "comparison_filename": "GRAVITY_INSERT_R01_R02_COMPARE.png",
+    "source_reproduction": "qa/repro_insert_r02.py replaces closeup_native.py; remaining dependencies match4562dcfafc761a72cd908ab2e8809dd02cd13082",
+    "qa": "qa/insert_r02_review.json"
+  },
+  "result": "FAIL_WITH_MATERIAL_IMPROVEMENT",
+  "improved": [
+    "Four-band neon rim replaced by soft feathered highlight",
+    "Complete bright halo removed; surrounding floor/basin exposure closer"
+  ],
+  "remaining": [
+    "Near forearm/sleeve and upper crop connector not structurally faithful",
+    "Right toe/basin overlap still reads as crisp bright sole",
+    "Ground fissures too thin/uniform; lower-right wear pattern too polygonal",
+    "Arm and torso shading flatter than source"
+  ],
+  "exact_motion_observations": {
+    "8120_8123": "Bulging rounded near-forearm with seam absent; usual sleeve returns8124",
+    "8137": "Left chalk circle moves from above shaft to below",
+    "8139": "Right circle follows later",
+    "upper_crop": "Pointed crop appears to be chest/shirt with fold lines; not enough evidence to call it chin/face. Preserve visible silhouette without inventing face."
+  },
+  "next": "R03 structural/occlusion/irregular floor fixes plus discrete observed timing; render8118 before other keys or26-frame batch."
+}

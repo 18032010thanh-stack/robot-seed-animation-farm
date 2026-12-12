@@ -1,0 +1,102 @@
+{
+  "run": 49011259577,
+  "lock_id": "f8467885b9e176604dda28d2c9fc59edb9b2f2d2cae47ad857ba026509c91b3e",
+  "count": 60,
+  "range": [
+    8058,
+    8117
+  ],
+  "native_source_sha256": "d1c02966d56934c80485e6ec86095faee2a0ce317f21cfd8fb21023d08633cdd",
+  "image_inputs": [
+    1
+  ],
+  "external_reference_images": 0,
+  "render_seconds": {
+    "min": 5.941439687999946,
+    "median": 6.0413057844999685,
+    "p75": 6.081481223999845,
+    "max": 6.1763609950000955,
+    "sum": 362.6877917050001
+  },
+  "native_cache_identities": [
+    "ff2c50603cb581647e8cfba2b60ef28ed0ddd614fdeb8d95dd9fc20f0ac3d45b"
+  ],
+  "visual_status": "FAIL_MOTION_AND_GRAPHIC_RESIDUALS",
+  "schema": "gravity-native-motion-qa/1",
+  "source_commit": "01c0d1341191dfe25da30b4548246259c2f40917",
+  "workflow_result": "SUCCESS",
+  "assembly_job": 150753972232,
+  "technical_gate": "PASS_60_FRAME_RECEIPTS_SHA_SOURCE_AND_DECODE",
+  "video": {
+    "filename": "GRAVITY_R07_GITHUB_MOTION.mp4",
+    "library_file_id": "libfile_1fd8c9741bc88191a8b66c6be000c9fc",
+    "sha256": "b589dd60eb3736877d79c4563c9aac8c391d4f6536a3e11ea6ec385c47f806b9",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frame_count": 60,
+    "duration": 2.0,
+    "audio": false
+  },
+  "comparison": {
+    "filename": "GRAVITY_R07_MOTION_COMPARE.mp4",
+    "library_file_id": "libfile_c160e25c8768819181adc75a5079d7ee",
+    "sha256": "ca953a21b89834a47b3a007a7fd5fe7e7c98e59f72a7d3b4ea85d6bdd5ce19f9",
+    "size": [
+      3840,
+      1080
+    ],
+    "temporal_shift_frames": 0,
+    "source_start_frame": 8058,
+    "fps": 30,
+    "frame_count": 60
+  },
+  "archive": {
+    "artifact_id": 16632807250,
+    "bytes": 225321982,
+    "sha256": "fdd48592c26efacca1857c3351ff26e1da5027117cc817a711e35b8408f9abaa",
+    "library_file_id": "libfile_c36b8a49aea081918a9837a008d4c139",
+    "contents": "All60 PNGs with controller/native receipts, first actual .blend, native room cache EXR/manifest; no reference imagery or audio",
+    "retrieval": "Use Library ID if Actions artifact has expired; verify SHA256 then unpack. Source commit and render-lock are recorded above."
+  },
+  "review": {
+    "all60_paired_frames": "Independent body/contact reviewer inspected exact source/native pairs; detailed review in qa/rise_r07_motion_review.json when written",
+    "root_sequence_crops": "Exact native-scale pairs8070–8103 chalk;8100–8117 pressure/contact",
+    "synchronized_video": "2s,30fps clip created and sampled through full duration; source/native timestamp alignment verified",
+    "normal_speed_perceptual_review": "Not established by frame-only tools; do not claim human-like real-time viewing",
+    "audio": "Omitted for this short visual gate; original full soundtrack preserved privately"
+  },
+  "failures": [
+    {
+      "id": "COUPLED_BODY_IMPACT",
+      "frames": [
+        8099,
+        8108
+      ],
+      "finding": "Source head, shoulders and central hem visibly drop together; planted contact/fist do not follow as a rigid translation. R07 lacks both impact beats. Head-only correction rejected."
+    },
+    {
+      "id": "CHALK_APPEARANCE",
+      "frames": [
+        8071,
+        8095
+      ],
+      "finding": "Native particles too sparse/faint; bone shape appears as an arc prefix rather than multiple simultaneous fragments. Mature strokes remain thinner than source."
+    },
+    {
+      "id": "PRESSURE_TRAJECTORY",
+      "frames": [
+        8100,
+        8114
+      ],
+      "finding": "Native four static/faint ticks omit source descending streaks and late foot-contact cluster."
+    },
+    {
+      "id": "GRAPHIC_RESIDUALS",
+      "finding": "Arm/cloth shading and room wear/floor light remain visibly different. No full graphic PASS."
+    }
+  ],
+  "next": "Repair confirmed movement and FX, render actual riskframes, then rerender affected60-frame range using unchanged native-room cache."
+}

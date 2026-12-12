@@ -16,9 +16,9 @@
       "start_seconds": 268.6,
       "end_exclusive_seconds": 270.6,
       "boundary_status": "Verified adjacent-frame cuts; see analysis/verified_cuts.json",
-      "state": "NATIVE_IMPLEMENTATION",
+      "state": "REPAIRING_FROM_RENDERED_MOTION",
       "g1": "R07_CRITICAL_JUNCTION_REPAIRED_KEYFRAMES_REVIEWED",
-      "g2": "GITHUB_60FRAME_MOTION_REQUEST_READY"
+      "g2": "R07_ACTUAL60_FRAME_FAIL_COUPLED_IMPACT_AND_FX"
     },
     {
       "id": "G_RISE_LEGS_CLOSE",
@@ -27,8 +27,8 @@
       "start_seconds": 270.6,
       "end_exclusive_seconds": 271.46666666666664,
       "boundary_status": "Verified adjacent-frame cuts; see analysis/verified_cuts.json",
-      "state": "NATIVE_CONTOURS_IN_PROGRESS",
-      "g1": "NOT_REVIEWED",
+      "state": "REPAIRING_FROM_R01_R02_STILLS",
+      "g1": "R02_FAIL_REMAINING_ARM_CONTACT_AND_FLOOR_DETAILS",
       "g2": "NOT_REVIEWED",
       "spec": "qa/next_chamber_shots.json"
     },
@@ -56,5 +56,10 @@
     ]
   ],
   "note": "All reference content remains in scope. Unimplemented does not mean omitted; active intervals remain unapproved.",
-  "verified_opening_map": "analysis/shotmap_00000_02099.json"
+  "verified_opening_map": "analysis/shotmap_00000_02099.json",
+  "verified_source_maps": [
+    "analysis/shotmap_00000_02099.json",
+    "analysis/shotmap_02100_04199.json",
+    "analysis/shotmap_04200_06299.json"
+  ]
 }

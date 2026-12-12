@@ -1,0 +1,394 @@
+{
+  "schema": "motion-review/1",
+  "status": "ACTUAL_R07_MOTION_NEEDS_COUPLED_REPAIR_NOT_SCENE_PASS",
+  "run_id": 49011259577,
+  "native_source_sha256": "d1c02966d56934c80485e6ec86095faee2a0ce317f21cfd8fb21023d08633cdd",
+  "render_lock_id": "f8467885b9e176604dda28d2c9fc59edb9b2f2d2cae47ad857ba026509c91b3e",
+  "source_frames_inspected": [
+    8058,
+    8059,
+    8060,
+    8061,
+    8062,
+    8063,
+    8064,
+    8065,
+    8066,
+    8067,
+    8068,
+    8069,
+    8070,
+    8071,
+    8072,
+    8073,
+    8074,
+    8075,
+    8076,
+    8077,
+    8078,
+    8079,
+    8080,
+    8081,
+    8082,
+    8083,
+    8084,
+    8085,
+    8086,
+    8087,
+    8088,
+    8089,
+    8090,
+    8091,
+    8092,
+    8093,
+    8094,
+    8095,
+    8096,
+    8097,
+    8098,
+    8099,
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117
+  ],
+  "source_frame_interval_inclusive": [
+    8058,
+    8117
+  ],
+  "fps": 30,
+  "clip_frames": 60,
+  "clip_seconds": 2,
+  "native_png_directory": "outputs/github-49011259577/ordered",
+  "native_clip": "outputs/github-49011259577/delivery/proof.mp4",
+  "frame_index": "outputs/github-49011259577/frame_index.json",
+  "frame_index_sha256": "d0cd16fec7ddde0186cdb7867e789ee268f8ee22b41190e8b4e68f040a8c2924",
+  "inspection_method": "All60 actual GitHub PNGs were viewed in chronological exact-source/native pairs. Body/head/contact overview crops use the same native[750,180,464,570] rectangle and uniform0.5 inspection scale on both sides. Critical crops below are native pixels, without temporal shift. Source MKV mapping was previously verified RGB-identical to cached8058/8098/8117 reference images.",
+  "overview_evidence": [
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8058_8063.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8064_8069.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8070_8075.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8076_8081.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8082_8087.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8088_8093.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8094_8099.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8100_8105.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8106_8111.png",
+    "private_reference/body_qa/cloud_r07_motion/BODY_ALL_8112_8117.png"
+  ],
+  "native_scale_critical_evidence": [
+    "private_reference/body_qa/cloud_r07_motion/MID_BODY_8074_8087.png",
+    "private_reference/body_qa/cloud_r07_motion/IMPACT_BODY_8098_8100.png",
+    "private_reference/body_qa/cloud_r07_motion/EARLY_FACE_8066_8071.png",
+    "private_reference/body_qa/cloud_r07_motion/LATE_EYES_8107_8112.png"
+  ],
+  "findings": [
+    {
+      "id": "BODY_MOTION_01",
+      "severity": "high",
+      "frames": [
+        8098,
+        8099,
+        8100,
+        8101,
+        8102,
+        8103,
+        8106,
+        8107,
+        8108,
+        8109
+      ],
+      "observed": "Source impact/settling is coupled upper-body deformation. At8098→8099 the head, shoulders and central hem descend abruptly while the near fist moves slightly upward relative to its loaded bend. A second beat occurs8107→8108. R07 smooth interpolation misses both impacts and their rebounds/holds.",
+      "screen_space_diagnostic_design_px": {
+        "8098_to_8099": {
+          "source_hem_y": [
+            331,
+            336
+          ],
+          "native_hem_y": [
+            332.5,
+            332.5
+          ],
+          "source_near_shoulder_warm_rim_y": [
+            257,
+            262
+          ],
+          "native_near_shoulder_warm_rim_y": [
+            253.5,
+            253.5
+          ],
+          "source_far_shoulder_warm_rim_y": [
+            272.5,
+            277
+          ],
+          "native_far_shoulder_warm_rim_y": [
+            273,
+            273
+          ],
+          "source_near_fist_warm_rim_y": [
+            259.5,
+            258
+          ],
+          "native_near_fist_warm_rim_y": [
+            257.5,
+            257.5
+          ]
+        }
+      },
+      "measurement_limit": "Threshold-assisted visible edges/rims, about1 design-pixel uncertainty; not anatomical joints and not a camera solve. Native-scale crops visually confirm the differential motion.",
+      "action": "Replace the head-only R08 proposal with coupled source-specific head/shoulder/front/hem controls. Keep planted contacts and separate near-fist response; attach bone deformation to its actual source movement rather than translating every graphic with the head."
+    },
+    {
+      "id": "BODY_CONTINUITY_02",
+      "severity": "no_new_critical_defect_seen",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "Across all60 reviewed frames the repaired front/far-arm junction remains connected. No new critical background slit, detached filled region, self-intersection, black spur or foot lift was seen. The near elbow remains bent and the U cloth fold remains present through8074/8087.",
+      "limit": "This is a narrow continuity finding, not graphic similarity approval."
+    },
+    {
+      "id": "BODY_APPEARANCE_03",
+      "severity": "remaining_visible_difference",
+      "frames_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "Small near-shoulder outline hook remains, including at intermediate poses. Hand/forearm silhouette, some garment folds and flatter surface shading still differ from source. These are visible appearance residuals; no new detachment was found.",
+      "action": "Keep the proposed local outline correction isolated. Reassess appearance after the coupled motion correction; do not mark final scene quality achieved."
+    },
+    {
+      "id": "FACE_EVENTS_04",
+      "severity": "timing_matches_at_inspected_events",
+      "frames": [
+        8068,
+        8069,
+        8070,
+        8071,
+        8072,
+        8111,
+        8112,
+        8115,
+        8116,
+        8117
+      ],
+      "observed": "Eye lead before mouth switch, first grit8070, developed vein and sweat disappearance8072, flattened lids by8112, and late pant8116 are consistent in the actual sequence. Teeth remain at8115 and vein persists into late pant.",
+      "correction_to_initial_overview": "Native-scale crops do not substantiate the initially suspected early eyelid relaxation. The native eye geometry itself looks different. Do not retime the mature expression/vein logic based on the overview.",
+      "appearance_limit": "Early blue sweat looks fuller/brighter than source; this is not proven to be a timing error."
+    }
+  ],
+  "impact_landmark_diagnostics": [
+    {
+      "frame": 8098,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 331.0,
+          "native": 332.5
+        },
+        "near_shoulder_rim_y": {
+          "source": 257.0,
+          "native": 253.5
+        },
+        "fist_rim_y": {
+          "source": 259.5,
+          "native": 257.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 272.5,
+          "native": 273.0
+        }
+      }
+    },
+    {
+      "frame": 8099,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 336.0,
+          "native": 332.5
+        },
+        "near_shoulder_rim_y": {
+          "source": 262.0,
+          "native": 253.5
+        },
+        "fist_rim_y": {
+          "source": 258.0,
+          "native": 257.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 277.0,
+          "native": 273.0
+        }
+      }
+    },
+    {
+      "frame": 8100,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 335.5,
+          "native": 333.0
+        },
+        "near_shoulder_rim_y": {
+          "source": 262.0,
+          "native": 254.0
+        },
+        "fist_rim_y": {
+          "source": 258.0,
+          "native": 257.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 277.5,
+          "native": 273.0
+        }
+      }
+    },
+    {
+      "frame": 8101,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 334.0,
+          "native": 333.0
+        },
+        "near_shoulder_rim_y": {
+          "source": 261.0,
+          "native": 254.0
+        },
+        "fist_rim_y": {
+          "source": 259.0,
+          "native": 257.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 276.0,
+          "native": 273.0
+        }
+      }
+    },
+    {
+      "frame": 8102,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 334.0,
+          "native": 333.5
+        },
+        "near_shoulder_rim_y": {
+          "source": 260.0,
+          "native": 254.0
+        },
+        "fist_rim_y": {
+          "source": 259.0,
+          "native": 258.0
+        },
+        "far_shoulder_rim_y": {
+          "source": 275.5,
+          "native": 273.5
+        }
+      }
+    },
+    {
+      "frame": 8103,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 335.0,
+          "native": 333.5
+        },
+        "near_shoulder_rim_y": {
+          "source": 261.0,
+          "native": 254.5
+        },
+        "fist_rim_y": {
+          "source": 259.5,
+          "native": 258.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 276.0,
+          "native": 274.0
+        }
+      }
+    },
+    {
+      "frame": 8106,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 334.5,
+          "native": 335.0
+        },
+        "near_shoulder_rim_y": {
+          "source": 259.5,
+          "native": 255.5
+        },
+        "fist_rim_y": {
+          "source": 260.5,
+          "native": 259.5
+        },
+        "far_shoulder_rim_y": {
+          "source": 275.0,
+          "native": 275.0
+        }
+      }
+    },
+    {
+      "frame": 8107,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 334.5,
+          "native": 335.0
+        },
+        "near_shoulder_rim_y": {
+          "source": 259.0,
+          "native": 256.0
+        },
+        "fist_rim_y": {
+          "source": 261.0,
+          "native": 260.0
+        },
+        "far_shoulder_rim_y": {
+          "source": 275.0,
+          "native": 275.5
+        }
+      }
+    },
+    {
+      "frame": 8108,
+      "threshold_landmarks_design": {
+        "hem_edge_y": {
+          "source": 336.0,
+          "native": 335.5
+        },
+        "near_shoulder_rim_y": {
+          "source": 262.5,
+          "native": 256.0
+        },
+        "fist_rim_y": {
+          "source": 260.5,
+          "native": 260.0
+        },
+        "far_shoulder_rim_y": {
+          "source": 278.0,
+          "native": 275.5
+        }
+      }
+    }
+  ],
+  "review_limits": [
+    "Frame-by-frame sequence inspection was completed; this agent does not certify normal-speed perceptual playback.",
+    "No audio QA.",
+    "FX and camera review are owned separately by root.",
+    "The interval is only60 frames of the source, not full-video approval."
+  ],
+  "production_source_modified": false,
+  "proposal_decision": "Do not apply qa/reproposals/character_r08.py as a complete fix. Its head-only residual is insufficient; prepare a coupled candidate in a separate proposal file."
+}
