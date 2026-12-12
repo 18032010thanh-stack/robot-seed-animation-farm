@@ -1,0 +1,1314 @@
+{
+  "schema": "source-rise-keyposes/1",
+  "source_ref": "sediment://file_00000000930881f5a09d639e9b853288",
+  "source_frame_interval_inclusive": [
+    8058,
+    8117
+  ],
+  "coordinate_system": {
+    "origin": "top_left",
+    "width": 960,
+    "height": 540,
+    "native_width": 1920,
+    "native_height": 1080,
+    "scale_to_native": 2,
+    "units": "design pixels",
+    "side_labels": "screen-left and screen-right, not anatomical left/right"
+  },
+  "measurement_status": "VISUAL_TARGET_ESTIMATES_FROM_NATIVE_REFERENCE; NOT_PIXEL_SEGMENTATION_OR_NATIVE_RENDER_PASS",
+  "method": "Five exact requested source frames inspected at full native resolution. F8098 existing QA reference/landmarks reused. No character code or render changed. Coordinates are manually read landmarks with explicit uncertainty, not a motion-capture solve.",
+  "key_motion_findings": [
+    "Across these frames the head descends and shifts right, with approximately stable radius. This is deepening/compressing crouch under load, not the later upward standing action.",
+    "Head bbox centers are 8058:[526.5,181.5], 8074:[534.75,198], 8087:[537.5,211.25], 8098:[539.5,217.5], 8117:[543.5,221.75].",
+    "Screen-left fist stays near knee while shoulders/head settle downward. Lower legs remain loaded into shallow depressed floor; do not draw fully exposed sideways shoes.",
+    "F8117 at 270.566667s is still the wide view. Earlier coarse note at 270.6s identified a close insert. Do not introduce that insert before the observed last wide frame. Exact cut frame is not established by this five-frame set alone.",
+    "F8117 also has modest room/framing scale/vertical drift. Foot-contact y shift is partly framing; preserve contact in scene space and account for camera before inferring sliding.",
+    "Expression changes from pained open mouth/sweat at 8058 to anger/clenched teeth at 8074–8098, then weary open mouth/flat brows at 8117. Red anger mark remains at 8117.",
+    "Bone graphics draw progressively: absent/unfinished 8058, particles 8074, partial bones 8087, complete text/arrows/bones 8098 and 8117."
+  ],
+  "limitations": [
+    "Only these five frames were measured; intermediate easing, exact expression-switch frame and overlay drawing timing require source animation inspection.",
+    "Foot heel/toe centers and anatomical hips/knees are not directly visible. Null/explicit inferred hints must remain distinct from observed silhouette targets.",
+    "No audible content or normal-speed motion pass was performed in this measurement task.",
+    "Head-center/feature coordinates are 2D screen targets and should not be interpreted as proof of original rig or renderer."
+  ],
+  "poses": [
+    {
+      "source_frame_zero_based": 8058,
+      "source_time_seconds": 268.6,
+      "source_evidence": "Native 1920x1080 exact-time Video Understanding frame",
+      "head": {
+        "outer_contour_bbox": [
+          469,
+          125,
+          584,
+          238
+        ],
+        "bbox_center": [
+          526.5,
+          181.5
+        ],
+        "ellipse_radii": [
+          57.5,
+          56.5
+        ],
+        "circle_radius_hint": 57.0,
+        "curl_bbox": [
+          524.5,
+          103.5,
+          550.5,
+          127.5
+        ],
+        "uncertainty_px": 2,
+        "shape_note": "Approximate near-circle; bounding-box center is not a fitted 3D head joint. Preserve slight contour irregularity and thick dark outline; curl excluded from head bbox."
+      },
+      "visible_landmarks": {
+        "screen_left_shoulder_outer_apex": {
+          "xy": [
+            459,
+            228
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette/sleeve apex, not proven anatomical joint"
+        },
+        "screen_right_shoulder_outer_apex": {
+          "xy": [
+            547,
+            246
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette of bent arm under/right of head; head/torso partly occlude attachment"
+        },
+        "screen_left_closed_fist_bbox": {
+          "bbox": [
+            383.5,
+            265.5,
+            409,
+            292
+          ],
+          "uncertainty_px": 2.5,
+          "meaning": "fist/knuckles resting against screen-left knee area; no circular separate wrist"
+        },
+        "screen_right_bent_arm_bbox": {
+          "bbox": [
+            531,
+            245,
+            596,
+            291
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible silhouette; right hand mostly occluded and not measured"
+        },
+        "torso_clothed_bbox": {
+          "bbox": [
+            410,
+            232,
+            543,
+            323
+          ],
+          "uncertainty_px": 4,
+          "meaning": "visible dark folded torso/garment mass, partly obscured by chalk"
+        },
+        "pelvis_lower_silhouette": {
+          "xy": [
+            449,
+            321
+          ],
+          "uncertainty_px": 3,
+          "meaning": "lowest central garment contour, not anatomical hip center"
+        },
+        "screen_left_trouser_lower_leg_bbox": {
+          "bbox": [
+            389,
+            282,
+            426,
+            347
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_right_trouser_lower_leg_bbox": {
+          "bbox": [
+            479,
+            278,
+            541,
+            346
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_left_visible_foot_fragment": {
+          "bbox": [
+            418,
+            338,
+            428,
+            349
+          ],
+          "contact_edge": [
+            [
+              419,
+              347
+            ],
+            [
+              428,
+              349
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "very small pale sliver at cuff/rim; most foot buried/occluded",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        },
+        "screen_right_visible_foot_fragment": {
+          "bbox": [
+            471,
+            331,
+            500,
+            349
+          ],
+          "contact_edge": [
+            [
+              472,
+              347
+            ],
+            [
+              499,
+              349
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "bare ankle/foot fragment emerges beside diagonal cuff into depressed floor; full foot hidden",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        }
+      },
+      "occluded_rig_hints_not_observed_joints": {
+        "hip_center": {
+          "xy": [
+            450,
+            302
+          ],
+          "uncertainty_px": 10,
+          "status": "inferred behind clothing/foreshortened torso; do not use as exact measured joint"
+        },
+        "screen_left_knee": {
+          "xy": [
+            401,
+            285
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred under fist and garment, constrained by visible leg bend"
+        },
+        "screen_right_knee": {
+          "xy": [
+            530,
+            279
+          ],
+          "uncertainty_px": 7,
+          "status": "inferred beneath folded arm/thigh silhouette; graphic bone is schematic, not a certified joint"
+        },
+        "shoulder_joint_centers": null,
+        "note": "Screen-left/right only. Anatomical left/right assignment is not asserted; no confident joint center is visible through the clothing."
+      },
+      "expression": {
+        "description": "Pained and breathless: inner eyebrow ends high, half-lidded dark pupils, rounded open mouth with dark cavity and pink lower tongue; two pink cheek patches and blue sweat on screen-left temple.",
+        "eyes_pupil_centers": [
+          [
+            533,
+            181.5
+          ],
+          [
+            567.5,
+            182
+          ]
+        ],
+        "brow_stroke_endpoints": [
+          [
+            [
+              522.5,
+              165.5
+            ],
+            [
+              541.5,
+              157
+            ]
+          ],
+          [
+            [
+              559,
+              157
+            ],
+            [
+              573.5,
+              165.5
+            ]
+          ]
+        ],
+        "mouth_bbox": [
+          542.5,
+          191.5,
+          556.5,
+          208.5
+        ],
+        "anger_mark_bbox": null,
+        "sweat_bboxes": [
+          [
+            479,
+            147,
+            489,
+            162
+          ],
+          [
+            469,
+            168,
+            475,
+            177
+          ]
+        ],
+        "pink_cheek_bboxes": [
+          [
+            509,
+            190,
+            529,
+            199
+          ],
+          [
+            567,
+            188,
+            579,
+            199
+          ]
+        ],
+        "feature_uncertainty_px": 2
+      },
+      "overlays_observed": "No completed bones, arrows or x50 label. A few faint drifting marks are not a full overlay.",
+      "camera_reference": {
+        "observation_window_outer_quad": [
+          [
+            347,
+            108.5
+          ],
+          [
+            450,
+            130
+          ],
+          [
+            450.5,
+            217
+          ],
+          [
+            347,
+            203.5
+          ]
+        ],
+        "uncertainty_px": 3,
+        "note": "Reference for separating framing drift from actor motion; compare actual window/panels rather than assuming every coordinate delta is skeletal motion."
+      }
+    },
+    {
+      "source_frame_zero_based": 8074,
+      "source_time_seconds": 269.1333333333333,
+      "source_evidence": "Native 1920x1080 exact-time Video Understanding frame",
+      "head": {
+        "outer_contour_bbox": [
+          477.5,
+          141.5,
+          592,
+          254.5
+        ],
+        "bbox_center": [
+          534.75,
+          198.0
+        ],
+        "ellipse_radii": [
+          57.25,
+          56.5
+        ],
+        "circle_radius_hint": 56.88,
+        "curl_bbox": [
+          532,
+          120.5,
+          559,
+          145
+        ],
+        "uncertainty_px": 2,
+        "shape_note": "Approximate near-circle; bounding-box center is not a fitted 3D head joint. Preserve slight contour irregularity and thick dark outline; curl excluded from head bbox."
+      },
+      "visible_landmarks": {
+        "screen_left_shoulder_outer_apex": {
+          "xy": [
+            459,
+            238.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette/sleeve apex, not proven anatomical joint"
+        },
+        "screen_right_shoulder_outer_apex": {
+          "xy": [
+            546,
+            256
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette of bent arm under/right of head; head/torso partly occlude attachment"
+        },
+        "screen_left_closed_fist_bbox": {
+          "bbox": [
+            383.5,
+            259.5,
+            408.5,
+            287
+          ],
+          "uncertainty_px": 2.5,
+          "meaning": "fist/knuckles resting against screen-left knee area; no circular separate wrist"
+        },
+        "screen_right_bent_arm_bbox": {
+          "bbox": [
+            533,
+            255,
+            594,
+            302
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible silhouette; right hand mostly occluded and not measured"
+        },
+        "torso_clothed_bbox": {
+          "bbox": [
+            411,
+            242,
+            543,
+            330
+          ],
+          "uncertainty_px": 4,
+          "meaning": "visible dark folded torso/garment mass, partly obscured by chalk"
+        },
+        "pelvis_lower_silhouette": {
+          "xy": [
+            450,
+            328.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "lowest central garment contour, not anatomical hip center"
+        },
+        "screen_left_trouser_lower_leg_bbox": {
+          "bbox": [
+            388.5,
+            281,
+            426,
+            348.5
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_right_trouser_lower_leg_bbox": {
+          "bbox": [
+            478.5,
+            290,
+            540,
+            347.5
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_left_visible_foot_fragment": {
+          "bbox": [
+            418.5,
+            339,
+            428.5,
+            350
+          ],
+          "contact_edge": [
+            [
+              419,
+              348
+            ],
+            [
+              428,
+              350
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "very small pale sliver at cuff/rim; most foot buried/occluded",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        },
+        "screen_right_visible_foot_fragment": {
+          "bbox": [
+            471,
+            332,
+            500,
+            350
+          ],
+          "contact_edge": [
+            [
+              472,
+              348
+            ],
+            [
+              499,
+              350
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "bare ankle/foot fragment emerges beside diagonal cuff into depressed floor; full foot hidden",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        }
+      },
+      "occluded_rig_hints_not_observed_joints": {
+        "hip_center": {
+          "xy": [
+            451,
+            308
+          ],
+          "uncertainty_px": 10,
+          "status": "inferred behind clothing/foreshortened torso; do not use as exact measured joint"
+        },
+        "screen_left_knee": {
+          "xy": [
+            400,
+            284
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred under fist and garment, constrained by visible leg bend"
+        },
+        "screen_right_knee": {
+          "xy": [
+            532,
+            291
+          ],
+          "uncertainty_px": 7,
+          "status": "inferred beneath folded arm/thigh silhouette; graphic bone is schematic, not a certified joint"
+        },
+        "shoulder_joint_centers": null,
+        "note": "Screen-left/right only. Anatomical left/right assignment is not asserted; no confident joint center is visible through the clothing."
+      },
+      "expression": {
+        "description": "Determined/angry: brows slope down toward the middle, open black pupils under upper lids, clenched rectangular teeth. Mouth has a rounded black contour, center horizontal divider and two vertical dividers. Red angular anger symbol at screen-left upper forehead.",
+        "eyes_pupil_centers": [
+          [
+            541.5,
+            196.5
+          ],
+          [
+            574,
+            196.5
+          ]
+        ],
+        "brow_stroke_endpoints": [
+          [
+            [
+              531,
+              176
+            ],
+            [
+              550.5,
+              189.5
+            ]
+          ],
+          [
+            [
+              567.5,
+              189.5
+            ],
+            [
+              580,
+              176
+            ]
+          ]
+        ],
+        "mouth_bbox": [
+          546,
+          211.5,
+          568.5,
+          222
+        ],
+        "anger_mark_bbox": [
+          503.5,
+          160.5,
+          513.5,
+          171
+        ],
+        "sweat_bboxes": [],
+        "pink_cheek_bboxes": [],
+        "feature_uncertainty_px": 2
+      },
+      "overlays_observed": "Scattered pale particles across lower torso/thighs; no complete x50 label or arrows yet.",
+      "camera_reference": {
+        "observation_window_outer_quad": [
+          [
+            347,
+            109.5
+          ],
+          [
+            451,
+            131
+          ],
+          [
+            451,
+            218
+          ],
+          [
+            347,
+            204.5
+          ]
+        ],
+        "uncertainty_px": 3,
+        "note": "Reference for separating framing drift from actor motion; compare actual window/panels rather than assuming every coordinate delta is skeletal motion."
+      }
+    },
+    {
+      "source_frame_zero_based": 8087,
+      "source_time_seconds": 269.56666666666666,
+      "source_evidence": "Native 1920x1080 exact-time Video Understanding frame",
+      "head": {
+        "outer_contour_bbox": [
+          480.5,
+          154.5,
+          594.5,
+          268
+        ],
+        "bbox_center": [
+          537.5,
+          211.25
+        ],
+        "ellipse_radii": [
+          57.0,
+          56.75
+        ],
+        "circle_radius_hint": 56.88,
+        "curl_bbox": [
+          535,
+          133,
+          563,
+          158
+        ],
+        "uncertainty_px": 2,
+        "shape_note": "Approximate near-circle; bounding-box center is not a fitted 3D head joint. Preserve slight contour irregularity and thick dark outline; curl excluded from head bbox."
+      },
+      "visible_landmarks": {
+        "screen_left_shoulder_outer_apex": {
+          "xy": [
+            461,
+            250
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette/sleeve apex, not proven anatomical joint"
+        },
+        "screen_right_shoulder_outer_apex": {
+          "xy": [
+            549,
+            269
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette of bent arm under/right of head; head/torso partly occlude attachment"
+        },
+        "screen_left_closed_fist_bbox": {
+          "bbox": [
+            384,
+            257,
+            409.5,
+            287.5
+          ],
+          "uncertainty_px": 2.5,
+          "meaning": "fist/knuckles resting against screen-left knee area; no circular separate wrist"
+        },
+        "screen_right_bent_arm_bbox": {
+          "bbox": [
+            535,
+            267,
+            592,
+            308.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible silhouette; right hand mostly occluded and not measured"
+        },
+        "torso_clothed_bbox": {
+          "bbox": [
+            412,
+            253,
+            543,
+            332
+          ],
+          "uncertainty_px": 4,
+          "meaning": "visible dark folded torso/garment mass, partly obscured by chalk"
+        },
+        "pelvis_lower_silhouette": {
+          "xy": [
+            450,
+            330.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "lowest central garment contour, not anatomical hip center"
+        },
+        "screen_left_trouser_lower_leg_bbox": {
+          "bbox": [
+            389,
+            282.5,
+            426,
+            349.5
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_right_trouser_lower_leg_bbox": {
+          "bbox": [
+            479,
+            299,
+            539,
+            348.5
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_left_visible_foot_fragment": {
+          "bbox": [
+            419,
+            340,
+            429,
+            351
+          ],
+          "contact_edge": [
+            [
+              419,
+              349
+            ],
+            [
+              429,
+              351
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "very small pale sliver at cuff/rim; most foot buried/occluded",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        },
+        "screen_right_visible_foot_fragment": {
+          "bbox": [
+            471,
+            332.5,
+            500,
+            351
+          ],
+          "contact_edge": [
+            [
+              472,
+              349
+            ],
+            [
+              499,
+              351
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "bare ankle/foot fragment emerges beside diagonal cuff into depressed floor; full foot hidden",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        }
+      },
+      "occluded_rig_hints_not_observed_joints": {
+        "hip_center": {
+          "xy": [
+            452,
+            309
+          ],
+          "uncertainty_px": 10,
+          "status": "inferred behind clothing/foreshortened torso; do not use as exact measured joint"
+        },
+        "screen_left_knee": {
+          "xy": [
+            400,
+            285
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred under fist and garment, constrained by visible leg bend"
+        },
+        "screen_right_knee": {
+          "xy": [
+            533,
+            299
+          ],
+          "uncertainty_px": 7,
+          "status": "inferred beneath folded arm/thigh silhouette; graphic bone is schematic, not a certified joint"
+        },
+        "shoulder_joint_centers": null,
+        "note": "Screen-left/right only. Anatomical left/right assignment is not asserted; no confident joint center is visible through the clothing."
+      },
+      "expression": {
+        "description": "Angry clenched-teeth expression persists. Facial pattern translates with descending head; do not replace pupils with closed eye chevrons.",
+        "eyes_pupil_centers": [
+          [
+            545,
+            209
+          ],
+          [
+            577,
+            209
+          ]
+        ],
+        "brow_stroke_endpoints": [
+          [
+            [
+              534,
+              188
+            ],
+            [
+              553,
+              201
+            ]
+          ],
+          [
+            [
+              571,
+              201
+            ],
+            [
+              583,
+              188
+            ]
+          ]
+        ],
+        "mouth_bbox": [
+          548.5,
+          224,
+          571.5,
+          235
+        ],
+        "anger_mark_bbox": [
+          506,
+          173.5,
+          516.5,
+          183.5
+        ],
+        "sweat_bboxes": [],
+        "pink_cheek_bboxes": [],
+        "feature_uncertainty_px": 2
+      },
+      "overlays_observed": "Partially drawn hollow bone contours across thighs plus loose white particles extending above/left. Complete text/arrows are not yet visible.",
+      "camera_reference": {
+        "observation_window_outer_quad": [
+          [
+            347,
+            110
+          ],
+          [
+            451,
+            131.5
+          ],
+          [
+            451,
+            218.5
+          ],
+          [
+            347,
+            205
+          ]
+        ],
+        "uncertainty_px": 3,
+        "note": "Reference for separating framing drift from actor motion; compare actual window/panels rather than assuming every coordinate delta is skeletal motion."
+      }
+    },
+    {
+      "source_frame_zero_based": 8098,
+      "source_time_seconds": 269.93333333333334,
+      "source_evidence": "outputs/compare-r01/REFERENCE_F008098.png, inspected full image and source_character_crop.png; existing source_8098_targets.json reused",
+      "head": {
+        "outer_contour_bbox": [
+          482,
+          160,
+          597,
+          275
+        ],
+        "bbox_center": [
+          539.5,
+          217.5
+        ],
+        "ellipse_radii": [
+          57.5,
+          57.5
+        ],
+        "circle_radius_hint": 57.5,
+        "curl_bbox": [
+          536,
+          138,
+          564,
+          163
+        ],
+        "uncertainty_px": 2,
+        "shape_note": "Approximate near-circle; bounding-box center is not a fitted 3D head joint. Preserve slight contour irregularity and thick dark outline; curl excluded from head bbox."
+      },
+      "visible_landmarks": {
+        "screen_left_shoulder_outer_apex": {
+          "xy": [
+            463,
+            255.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette/sleeve apex, not proven anatomical joint"
+        },
+        "screen_right_shoulder_outer_apex": {
+          "xy": [
+            550,
+            274
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette of bent arm under/right of head; head/torso partly occlude attachment"
+        },
+        "screen_left_closed_fist_bbox": {
+          "bbox": [
+            385,
+            258,
+            411,
+            284
+          ],
+          "uncertainty_px": 2.5,
+          "meaning": "fist/knuckles resting against screen-left knee area; no circular separate wrist"
+        },
+        "screen_right_bent_arm_bbox": {
+          "bbox": [
+            538,
+            273,
+            590,
+            313
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible silhouette; right hand mostly occluded and not measured"
+        },
+        "torso_clothed_bbox": {
+          "bbox": [
+            414,
+            259,
+            542,
+            332
+          ],
+          "uncertainty_px": 4,
+          "meaning": "visible dark folded torso/garment mass, partly obscured by chalk"
+        },
+        "pelvis_lower_silhouette": {
+          "xy": [
+            450,
+            332
+          ],
+          "uncertainty_px": 3,
+          "meaning": "lowest central garment contour, not anatomical hip center"
+        },
+        "screen_left_trouser_lower_leg_bbox": {
+          "bbox": [
+            389,
+            282,
+            426,
+            350
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_right_trouser_lower_leg_bbox": {
+          "bbox": [
+            479,
+            302,
+            537,
+            348
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_left_visible_foot_fragment": {
+          "bbox": [
+            419,
+            341,
+            429,
+            352
+          ],
+          "contact_edge": [
+            [
+              419,
+              350
+            ],
+            [
+              429,
+              352
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "very small pale sliver at cuff/rim; most foot buried/occluded",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        },
+        "screen_right_visible_foot_fragment": {
+          "bbox": [
+            471,
+            333,
+            501,
+            352
+          ],
+          "contact_edge": [
+            [
+              472,
+              350
+            ],
+            [
+              500,
+              352
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "bare ankle/foot fragment emerges beside diagonal cuff into depressed floor; full foot hidden",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        }
+      },
+      "occluded_rig_hints_not_observed_joints": {
+        "hip_center": {
+          "xy": [
+            452,
+            310
+          ],
+          "uncertainty_px": 10,
+          "status": "inferred behind clothing/foreshortened torso; do not use as exact measured joint"
+        },
+        "screen_left_knee": {
+          "xy": [
+            401,
+            286
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred under fist and garment, constrained by visible leg bend"
+        },
+        "screen_right_knee": {
+          "xy": [
+            533,
+            301
+          ],
+          "uncertainty_px": 7,
+          "status": "inferred beneath folded arm/thigh silhouette; graphic bone is schematic, not a certified joint"
+        },
+        "shoulder_joint_centers": null,
+        "note": "Screen-left/right only. Anatomical left/right assignment is not asserted; no confident joint center is visible through the clothing."
+      },
+      "expression": {
+        "description": "Angry half-lidded pupils and sloping brows; clenched light teeth in horizontal rounded black mouth. Red angular anger mark remains.",
+        "eyes_pupil_centers": [
+          [
+            545,
+            215
+          ],
+          [
+            578,
+            216
+          ]
+        ],
+        "brow_stroke_endpoints": [
+          [
+            [
+              536,
+              194
+            ],
+            [
+              553,
+              206
+            ]
+          ],
+          [
+            [
+              572,
+              206
+            ],
+            [
+              584,
+              195
+            ]
+          ]
+        ],
+        "mouth_bbox": [
+          550,
+          230,
+          573,
+          240
+        ],
+        "anger_mark_bbox": [
+          507,
+          179,
+          518,
+          189
+        ],
+        "sweat_bboxes": [],
+        "pink_cheek_bboxes": [],
+        "feature_uncertainty_px": 2
+      },
+      "overlays_observed": "Completed rough white x50 label, two downward arrows, and two hollow femur outlines. Source_8098_targets.json contains existing detailed overlay shapes.",
+      "camera_reference": {
+        "observation_window_outer_quad": [
+          [
+            347,
+            111
+          ],
+          [
+            451,
+            132
+          ],
+          [
+            451,
+            219
+          ],
+          [
+            347,
+            205
+          ]
+        ],
+        "uncertainty_px": 3,
+        "note": "Reference for separating framing drift from actor motion; compare actual window/panels rather than assuming every coordinate delta is skeletal motion."
+      }
+    },
+    {
+      "source_frame_zero_based": 8117,
+      "source_time_seconds": 270.56666666666666,
+      "source_evidence": "Native 1920x1080 exact-time Video Understanding frame",
+      "head": {
+        "outer_contour_bbox": [
+          485,
+          164,
+          602,
+          279.5
+        ],
+        "bbox_center": [
+          543.5,
+          221.75
+        ],
+        "ellipse_radii": [
+          58.5,
+          57.75
+        ],
+        "circle_radius_hint": 58.12,
+        "curl_bbox": [
+          540.5,
+          142,
+          568,
+          167
+        ],
+        "uncertainty_px": 2,
+        "shape_note": "Approximate near-circle; bounding-box center is not a fitted 3D head joint. Preserve slight contour irregularity and thick dark outline; curl excluded from head bbox."
+      },
+      "visible_landmarks": {
+        "screen_left_shoulder_outer_apex": {
+          "xy": [
+            465,
+            260.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette/sleeve apex, not proven anatomical joint"
+        },
+        "screen_right_shoulder_outer_apex": {
+          "xy": [
+            554,
+            280
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible top silhouette of bent arm under/right of head; head/torso partly occlude attachment"
+        },
+        "screen_left_closed_fist_bbox": {
+          "bbox": [
+            384,
+            262,
+            410,
+            291
+          ],
+          "uncertainty_px": 2.5,
+          "meaning": "fist/knuckles resting against screen-left knee area; no circular separate wrist"
+        },
+        "screen_right_bent_arm_bbox": {
+          "bbox": [
+            541,
+            279,
+            595,
+            319
+          ],
+          "uncertainty_px": 3,
+          "meaning": "visible silhouette; right hand mostly occluded and not measured"
+        },
+        "torso_clothed_bbox": {
+          "bbox": [
+            414,
+            265,
+            547,
+            339
+          ],
+          "uncertainty_px": 4,
+          "meaning": "visible dark folded torso/garment mass, partly obscured by chalk"
+        },
+        "pelvis_lower_silhouette": {
+          "xy": [
+            451,
+            337.5
+          ],
+          "uncertainty_px": 3,
+          "meaning": "lowest central garment contour, not anatomical hip center"
+        },
+        "screen_left_trouser_lower_leg_bbox": {
+          "bbox": [
+            389,
+            290,
+            427,
+            357
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_right_trouser_lower_leg_bbox": {
+          "bbox": [
+            480,
+            308,
+            541,
+            355
+          ],
+          "uncertainty_px": 3
+        },
+        "screen_left_visible_foot_fragment": {
+          "bbox": [
+            419,
+            347,
+            430,
+            359
+          ],
+          "contact_edge": [
+            [
+              420,
+              357
+            ],
+            [
+              430,
+              359
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "very small pale sliver at cuff/rim; most foot buried/occluded",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        },
+        "screen_right_visible_foot_fragment": {
+          "bbox": [
+            472,
+            339,
+            502,
+            359
+          ],
+          "contact_edge": [
+            [
+              473,
+              357
+            ],
+            [
+              501,
+              359
+            ]
+          ],
+          "uncertainty_px": 3.5,
+          "visibility": "bare ankle/foot fragment emerges beside diagonal cuff into depressed floor; full foot hidden",
+          "heel_xy": null,
+          "toe_xy": null,
+          "foot_center_xy": null
+        }
+      },
+      "occluded_rig_hints_not_observed_joints": {
+        "hip_center": {
+          "xy": [
+            453,
+            316
+          ],
+          "uncertainty_px": 10,
+          "status": "inferred behind clothing/foreshortened torso; do not use as exact measured joint"
+        },
+        "screen_left_knee": {
+          "xy": [
+            401,
+            292
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred under fist and garment, constrained by visible leg bend"
+        },
+        "screen_right_knee": {
+          "xy": [
+            536,
+            307
+          ],
+          "uncertainty_px": 7,
+          "status": "inferred beneath folded arm/thigh silhouette; graphic bone is schematic, not a certified joint"
+        },
+        "shoulder_joint_centers": null,
+        "note": "Screen-left/right only. Anatomical left/right assignment is not asserted; no confident joint center is visible through the clothing."
+      },
+      "expression": {
+        "description": "Returns to weary half-lids and nearly horizontal brows with an open rounded mouth/dark cavity and pink lower tongue. Red anger symbol persists despite expression change.",
+        "eyes_pupil_centers": [
+          [
+            548.5,
+            221.5
+          ],
+          [
+            583,
+            222
+          ]
+        ],
+        "brow_stroke_endpoints": [
+          [
+            [
+              537.5,
+              203
+            ],
+            [
+              558.5,
+              203.5
+            ]
+          ],
+          [
+            [
+              576,
+              202.5
+            ],
+            [
+              592,
+              203
+            ]
+          ]
+        ],
+        "mouth_bbox": [
+          557.5,
+          234.5,
+          574,
+          249.5
+        ],
+        "anger_mark_bbox": [
+          510,
+          183.5,
+          520,
+          193.5
+        ],
+        "sweat_bboxes": [],
+        "pink_cheek_bboxes": [],
+        "feature_uncertainty_px": 2
+      },
+      "overlays_observed": "Completed x50, two downward arrows and two femurs remain. Label/actor/room shift slightly with framing.",
+      "camera_reference": {
+        "observation_window_outer_quad": [
+          [
+            349,
+            115
+          ],
+          [
+            455,
+            137
+          ],
+          [
+            455,
+            225
+          ],
+          [
+            348.5,
+            210
+          ]
+        ],
+        "uncertainty_px": 3,
+        "note": "Reference for separating framing drift from actor motion; compare actual window/panels rather than assuming every coordinate delta is skeletal motion."
+      }
+    }
+  ],
+  "related_targets": "qa/source_8098_targets.json"
+}

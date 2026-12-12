@@ -9,16 +9,18 @@
   ],
   "runtime": {
     "kind": "blender",
-    "identity": "Blender 4.3.2 official Linux x64; Cycles CPU; software geometry emission",
+    "identity": "Blender 4.3.2 official Linux x64 on ubuntu-22.04; Cycles CPU; native geometry emission",
     "version": "4.3.2",
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "native-geometry-r01-cycles-cpu-16spp-Standard-1920x1080",
+  "quality_identity": "native-geometry-r02-cycles-cpu-16spp-Standard-1920x1080",
   "shared_dependencies": [
     "native_canvas.py",
     "build_scene.py",
     "room_native.py",
+    "character_native.py",
+    "head_native.py",
     "legacy_contours/*.py",
     "render_config.json"
   ],
@@ -39,8 +41,8 @@
       "dependencies": [
         "render_config.json"
       ],
-      "seconds_per_frame": 90,
-      "startup_seconds": 60,
+      "seconds_per_frame": 15,
+      "startup_seconds": 10,
       "command": [
         "blender",
         "-b",

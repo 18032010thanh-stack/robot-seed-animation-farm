@@ -21,6 +21,7 @@ sys.modules['ink']=native_canvas
 import tools2
 import weight
 from room_native import draw_room
+from character_native import draw_character, wide_layout
 
 
 def chalk_label(p,x,y,text,size,col='fff9d6',stroke='342b42',bold=False):
@@ -44,7 +45,7 @@ weight.lettering=chalk_label
 
 
 def source_id():
-    files=[ROOT/'native_canvas.py',ROOT/'build_scene.py',ROOT/'room_native.py',ROOT/'render_config.json']
+    files=[ROOT/n for n in ('native_canvas.py','build_scene.py','room_native.py','character_native.py','head_native.py','render_config.json')]
     files+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()
     for p in files:
@@ -75,12 +76,13 @@ def build(frame,cfg):
     s.frame_start=8058;s.frame_end=8265;s.frame_set(frame)
     canvas=native_canvas.Canvas((0,0,960,540),2,name='ReferenceRise',scene=s,depth=1,layer_step=.003)
     canvas.box(-4000,-4000,8000,8000,'0d1228')
-    camera,controls=weight.rise_layout(frame)
+    camera,controls=wide_layout(frame) if frame<=8117 else weight.rise_layout(frame)
     cx,cy,width,roll,tilt=camera
     with tools2.tx(canvas,480,270,960/width,-roll):
         with tools2.tx(canvas,-cx,-cy):
             draw_room(canvas)
-            weight.press(canvas,frame,controls)
+            if frame<=8117:draw_character(canvas,frame,controls)
+            else:weight.press(canvas,frame,controls)
     stats=canvas.finalize()
     # These named controls expose the authored contact/pose coordinates in .blend.
     for name,(x,y,scale) in controls.items():

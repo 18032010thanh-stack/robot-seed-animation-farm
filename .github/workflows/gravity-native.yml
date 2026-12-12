@@ -21,11 +21,12 @@ permissions:
   actions: read
 concurrency:
   group: gravity-native-${{ github.ref }}
-  cancel-in-progress: false
+  # Explicit marker is reserved for replacing an observed unexecuted request.
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[supersede-queued]') }}
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -59,7 +60,7 @@ jobs:
   render:
     needs: plan
     if: needs.plan.outputs.count != '0'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -105,7 +106,7 @@ jobs:
   assemble:
     needs: [plan,render]
     if: always() && needs.plan.result == 'success' && !cancelled()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

@@ -1,8 +1,45 @@
 {
   "schema": "gravity-qa/1",
   "issues": [
-    {"id":"FOUNDATION-001","scope":"native renderer","severity":"blocking","status":"OPEN","finding":"Prior custom INK_STAGE raster engine is not the required native Blender recreation","repair":"Port authored paths to native mesh/curve geometry and validate rendered source poses"},
-    {"id":"TIMELINE-001","scope":"all 1133.9 seconds","severity":"blocking","status":"OPEN","finding":"Sparse sampled observations are not an exhaustive cut and action specification","repair":"Record detected cuts as candidates and visually verify scene boundaries/actions"},
-    {"id":"AUDIO-001","scope":"soundtrack QA","severity":"blocking-final","status":"OPEN","finding":"Current model cannot hear tool audio output","repair":"Preserve source sync and report listening limit; never claim audible quality reviewed"}
+    {
+      "id": "FOUNDATION-001",
+      "scope": "native renderer",
+      "severity": "blocking",
+      "status": "STRUCTURAL_NATIVE_PASS_VISUAL_REPAIR_REQUIRED",
+      "finding": "NativeCycles images R01/R02 contain genuine geometry and zero imageinputs; R02 improves but misses visual gate",
+      "repair": "Port authored paths to native mesh/curve geometry and validate rendered source poses"
+    },
+    {
+      "id": "TIMELINE-001",
+      "scope": "all 1133.9 seconds",
+      "severity": "blocking",
+      "status": "OPEN",
+      "finding": "Sparse sampled observations are not an exhaustive cut and action specification",
+      "repair": "Record detected cuts as candidates and visually verify scene boundaries/actions"
+    },
+    {
+      "id": "AUDIO-001",
+      "scope": "soundtrack QA",
+      "severity": "blocking-final",
+      "status": "OPEN",
+      "finding": "Current model cannot hear tool audio output",
+      "repair": "Preserve source sync and report listening limit; never claim audible quality reviewed"
+    },
+    {
+      "id": "RISE-GRAPHICS-002",
+      "scope": "8058\u20138117 shared crouch",
+      "severity": "blocking-scene",
+      "status": "OPEN",
+      "finding": "R02 head gradient, anatomy/contact and room material/projection still differ from exact source",
+      "repair": "Refine observed silhouettes and light falloff; inspect same-frame and motion before propagation"
+    },
+    {
+      "id": "CI-QUEUE-001",
+      "scope": "native GitHub integration",
+      "severity": "blocking-cloud",
+      "status": "OPEN",
+      "finding": "Run49005003266 plan job remains queued with runner_id0, no steps, no artifacts; multiple unrelatedubuntu24 jobs alsoqueued",
+      "repair": "Preserve source; supersede own unexecutedR01 request with improvedR02 onubuntu22, then inspect actualresult. Rootcause ofqueueunknown"
+    }
   ]
 }

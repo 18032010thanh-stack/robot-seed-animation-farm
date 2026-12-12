@@ -1,0 +1,38 @@
+{
+  "schema": "gravity-assets/1",
+  "reference": {
+    "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "redistributed": false,
+    "usage": "private reference analysis and labeled user-delivered QA only"
+  },
+  "assets": [
+    {
+      "id": "native-chamber",
+      "path": "room_native.py",
+      "origin": "newly authored native geometry based on visible reference layout",
+      "external_binary_dependencies": [],
+      "status": "NOT_VISUALLY_REVIEWED"
+    },
+    {
+      "id": "protagonist-contours",
+      "path": "legacy_contours",
+      "origin": "prior user project authored code at commit 5476a23a159a685a83b78c3fbafa16f09a6e36bb",
+      "original_reference_source_asset": false,
+      "render_method": "ported paths into native Blender mesh geometry",
+      "status": "NOT_VISUALLY_REVIEWED"
+    },
+    {
+      "id": "chalk-force-labels",
+      "path": "build_scene.py:chalk_label",
+      "origin": "newly authored vector strokes",
+      "external_binary_dependencies": [],
+      "status": "NOT_VISUALLY_REVIEWED"
+    }
+  ],
+  "runtime": {
+    "blender_archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "distribution_url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
+    "license": "Blender distributed under GPL; fetched by workflow, no installer binary committed"
+  },
+  "font_note": "First native render uses authored chalk stroke geometry; no font file is required or redistributed."
+}

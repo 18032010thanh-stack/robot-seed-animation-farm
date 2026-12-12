@@ -30,7 +30,7 @@ Each family is a reuse opportunity only after a representative real scene passes
 
 ## First real interval: gravity rise
 
-Source window 268.6–275.6 s (frames 8058–8267). Verify exact cut boundaries, including the close-up around 270.6 s, against dense samples. Prior authored layout covers frames 8058–8265 but is NOT approved.
+Source window 268.6–275.533333 s (frames 8058–8265). Adjacent-frame visual inspection verified the close-up cut at frame 8118, return at frame 8144 and next-scene cut at frame 8266; start 8058 was also confirmed against frame8057. Prior authored layout covers frames 8058–8265 but is NOT approved.
 
 Required details: large round pale head, single curl, tense changing brows/eyes/mouth, sweat and red effort mark, grey shirt with short sleeve folds, dark pants with cuffs, bare feet, fingers around knees, visibly bent/loaded legs. Off-axis vault at left, small framed window, tally marks, horizontal pipes, radiator at right, floor rings and cracks. Cool blue-violet room, warm top/side contour highlights. Chalk thigh bones and ×50 appear over the crouch; camera cuts inward to the legs. Foot contact and body rise must use source frame identities.
 

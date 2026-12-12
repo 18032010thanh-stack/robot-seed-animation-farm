@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "source_ref": "sediment://file_00000000930881f5a09d639e9b853288",
+  "source_frame": 8098,
+  "source_time_seconds": 269.93333333333334,
+  "coordinate_system": {
+    "origin": "top_left",
+    "design_width": 960,
+    "design_height": 540,
+    "source_width": 1920,
+    "source_height": 1080,
+    "conversion": "Multiply design coordinates by 2 for full-resolution pixels"
+  },
+  "measurement_status": "Visual landmark coordinates estimated from full-resolution exact source frame; RGB medians measured from decoded source PNG. Not a native-render approval.",
+  "source_extraction": {
+    "qa_only": true,
+    "path": "/workspace/scratch/44fca4c34926/source_8098_QA_ONLY.png",
+    "method": "ffmpeg accurate -ss 269.933333333 then one PNG; same image inspected using video_view at 269.933333333",
+    "distribution": "Reference image stays private; do not use as render input."
+  },
+  "landmarks": [
+    {
+      "id": "head_outer",
+      "bbox": [
+        482,
+        160,
+        597,
+        275
+      ],
+      "uncertainty": 2,
+      "detail": "Slightly irregular almost-circular head; chin bottom near540,273. Thick near-black contour."
+    },
+    {
+      "id": "hair_curl",
+      "bbox": [
+        536,
+        138,
+        564,
+        163
+      ],
+      "uncertainty": 2,
+      "detail": "Single thick black clockwise curled stroke above head, rounded outline; not a filled hair cap."
+    },
+    {
+      "id": "left_brow_screen",
+      "polyline": [
+        [
+          536,
+          194
+        ],
+        [
+          553,
+          206
+        ]
+      ],
+      "uncertainty": 2
+    },
+    {
+      "id": "right_brow_screen",
+      "polyline": [
+        [
+          572,
+          206
+        ],
+        [
+          584,
+          195
+        ]
+      ],
+      "uncertainty": 2
+    },
+    {
+      "id": "eyes_screen",
+      "centers": [
+        [
+          545,
+          215
+        ],
+        [
+          578,
+          216
+        ]
+      ],
+      "uncertainty": 2,
+      "detail": "Black pupils beneath sloping upper lids, angry half-lidded; not closed chevrons."
+    },
+    {
+      "id": "mouth",
+      "bbox": [
+        550,
+        230,
+        573,
+        240
+      ],
+      "uncertainty": 1.5,
+      "detail": "Rounded horizontal black box, pale teeth with central horizontal and two vertical dark dividers."
+    },
+    {
+      "id": "red_anger_mark",
+      "bbox": [
+        507,
+        179,
+        518,
+        189
+      ],
+      "uncertainty": 2,
+      "detail": "Small red four-lobed/angular mark with lighter center, not circular red dot."
+    },
+    {
+      "id": "left_hand_screen",
+      "bbox": [
+        385,
+        258,
+        411,
+        284
+      ],
+      "uncertainty": 2,
+      "detail": "Closed fist resting on knee; three curved parallel finger creases and thumb notch. Integrated hand silhouette, no ball-joint wrist."
+    },
+    {
+      "id": "left_forearm_screen",
+      "contour_hint": [
+        [
+          407,
+          276
+        ],
+        [
+          439,
+          263
+        ],
+        [
+          451,
+          260
+        ],
+        [
+          459,
+          278
+        ],
+        [
+          431,
+          288
+        ],
+        [
+          413,
+          290
+        ]
+      ],
+      "uncertainty": 3,
+      "detail": "Cream upper light, broad lavender shadow, gold rim across upper edge. Dark sleeve band near451."
+    },
+    {
+      "id": "right_bent_arm_screen",
+      "bbox": [
+        538,
+        273,
+        590,
+        313
+      ],
+      "uncertainty": 3,
+      "detail": "Sloping elbow lower-right, tapered bulb silhouette, only short internal forearm crease. Hand mostly occluded by pose."
+    },
+    {
+      "id": "torso",
+      "bbox": [
+        414,
+        259,
+        542,
+        332
+      ],
+      "uncertainty": 4,
+      "detail": "Compact curled dark torso behind chalk bones, clear curved lower silhouette; no disconnected circular joint."
+    },
+    {
+      "id": "left_trouser_leg_screen",
+      "bbox": [
+        389,
+        282,
+        426,
+        350
+      ],
+      "uncertainty": 3,
+      "detail": "Near-vertical loaded lower leg. Foot mostly buried/occluded at floor contact; no fully exposed sideways cartoon shoe."
+    },
+    {
+      "id": "right_trouser_leg_screen",
+      "bbox": [
+        479,
+        302,
+        537,
+        348
+      ],
+      "uncertainty": 3,
+      "detail": "Strong diagonal pant cuff; bare ankle/foot fragment contacts depressed floor around484–500,347–352."
+    },
+    {
+      "id": "ground_contact",
+      "bbox": [
+        356,
+        339,
+        536,
+        365
+      ],
+      "uncertainty": 4,
+      "detail": "Shallow irregular depressed floor ellipse, contact shadows, chipped rim and branches of cracks."
+    },
+    {
+      "id": "chalk_label",
+      "bbox": [
+        431,
+        175,
+        490,
+        204
+      ],
+      "uncertainty": 2,
+      "detail": "Hand-drawn x50 with chalk grain, cool near-white; no smooth thin font."
+    },
+    {
+      "id": "chalk_arrows",
+      "polylines": [
+        [
+          [
+            416,
+            221
+          ],
+          [
+            414,
+            270
+          ],
+          [
+            407,
+            261
+          ]
+        ],
+        [
+          [
+            495,
+            218
+          ],
+          [
+            494,
+            270
+          ],
+          [
+            488,
+            263
+          ]
+        ]
+      ],
+      "uncertainty": 3,
+      "detail": "Two down arrows; arrowheads end at arms/body, correct downward weight direction."
+    },
+    {
+      "id": "chalk_bones",
+      "bbox": [
+        397,
+        269,
+        543,
+        317
+      ],
+      "uncertainty": 3,
+      "detail": "Two hollow rough white outlined femurs with rounded joint rings; no opaque cyan fill."
+    },
+    {
+      "id": "vault",
+      "bbox": [
+        0,
+        0,
+        233,
+        323
+      ],
+      "uncertainty": 3,
+      "detail": "Large offscreen circular metal door, hazard rim visible right; dark blue, thick perspective ring and bolt brackets."
+    },
+    {
+      "id": "window",
+      "quad": [
+        [
+          347,
+          111
+        ],
+        [
+          451,
+          132
+        ],
+        [
+          451,
+          219
+        ],
+        [
+          347,
+          205
+        ]
+      ],
+      "uncertainty": 2,
+      "detail": "Taupe pane recessed within dark top/right bevel; diagonal double reflection on left. Outer light metal frame."
+    },
+    {
+      "id": "tallies",
+      "bbox": [
+        239,
+        174,
+        345,
+        285
+      ],
+      "uncertainty": 3,
+      "detail": "Dense worn clusters with varying stroke strengths/spacing, over visibly bluer lit wall panel."
+    },
+    {
+      "id": "vent",
+      "quad": [
+        [
+          379,
+          47
+        ],
+        [
+          426,
+          60
+        ],
+        [
+          425,
+          94
+        ],
+        [
+          379,
+          82
+        ]
+      ],
+      "uncertainty": 2
+    },
+    {
+      "id": "corner_post",
+      "bbox": [
+        508,
+        0,
+        545,
+        294
+      ],
+      "uncertainty": 4,
+      "detail": "Multi-plane vertical corner, inner edges around518 and527; plate seams join with perspective."
+    },
+    {
+      "id": "right_hanging_object",
+      "bbox": [
+        732,
+        190,
+        791,
+        256
+      ],
+      "uncertainty": 3,
+      "detail": "Mustard hanging fabric/slatted silhouette, vertical creases and rounded uneven bowed hem; no bright industrial radiator fins."
+    },
+    {
+      "id": "right_pipe",
+      "polyline": [
+        [
+          593,
+          213
+        ],
+        [
+          735,
+          200
+        ],
+        [
+          960,
+          177
+        ]
+      ],
+      "uncertainty": 3,
+      "detail": "Dark parallel pipe rails with soft cool edges."
+    },
+    {
+      "id": "floor_main_crack",
+      "polyline": [
+        [
+          444,
+          356
+        ],
+        [
+          438,
+          362
+        ],
+        [
+          444,
+          366
+        ],
+        [
+          433,
+          373
+        ],
+        [
+          425,
+          385
+        ]
+      ],
+      "uncertainty": 3,
+      "detail": "Irregular central branch, black/darkblue; larger branch runs toward lower-left around108,436."
+    },
+    {
+      "id": "floor_large_circle",
+      "ellipse": [
+        630,
+        368,
+        291,
+        36
+      ],
+      "uncertainty": 10,
+      "detail": "Extremely faint low-contrast wide floor circle, not dominant concentric wire rings."
+    }
+  ],
+  "appearance": {
+    "outline_width_960": [
+      2,
+      4
+    ],
+    "fine_contour_width_960": [
+      0.5,
+      1.5
+    ],
+    "lighting": "Cream/gold rim at top head and selected upper-facing limb/pant edges. Strong cool navy/lavender shadow, blue spill behind tallies, desaturated warm gray light pool at feet. Outer room edges substantially darker than center.",
+    "surface_wear": "Broad irregular peeled paint islands and vertical rusty drips mixed with small chipped seam marks. Tiny evenly scattered squiggles alone do not match.",
+    "floor": "Few broad perspective tile divisions with restrained pale strokes, wide faint arcs and actual irregular cracks/depressed contact zone. Must remain legible but subordinate to character.",
+    "native_R01_observed_failures": [
+      "Whole room shifted down/shrunk by camera interpolation despite source initial wide being effectively locked.",
+      "Room edges too bright and neutral, tally panel insufficient blue.",
+      "Uniform tiny scratches replace major peeling/rust shapes.",
+      "Floor perspective lines and circles too bright and numerous; actor-generated radial crack spokes also contribute.",
+      "Vault hazard/metal values too bright and clean; oversized window reflection strips and insufficient recessed top/right depth.",
+      "Character/face/hand/bone issues owned by root; room fixes cannot validate them."
+    ]
+  },
+  "pixel_sampling": {
+    "method": "Median RGB over 5x5 source pixels at design-space point, sRGB PNG, no color correction. A point may sample shading; not a whole-material color.",
+    "samples": [
+      {
+        "name": "head_warm_top",
+        "xy_960": [
+          540,
+          166
+        ],
+        "hex": "#c8b5b0"
+      },
+      {
+        "name": "head_upper_face",
+        "xy_960": [
+          542,
+          185
+        ],
+        "hex": "#a49ea6"
+      },
+      {
+        "name": "head_mid_left",
+        "xy_960": [
+          521,
+          210
+        ],
+        "hex": "#4a4c63"
+      },
+      {
+        "name": "head_lower_shadow",
+        "xy_960": [
+          522,
+          250
+        ],
+        "hex": "#41455e"
+      },
+      {
+        "name": "dark_head_outline",
+        "xy_960": [
+          484,
+          223
+        ],
+        "hex": "#0a0616"
+      },
+      {
+        "name": "torso_mid",
+        "xy_960": [
+          470,
+          289
+        ],
+        "hex": "#5c5c6c"
+      },
+      {
+        "name": "pants_left",
+        "xy_960": [
+          410,
+          326
+        ],
+        "hex": "#2a2d3a"
+      },
+      {
+        "name": "pants_right",
+        "xy_960": [
+          501,
+          321
+        ],
+        "hex": "#30303e"
+      },
+      {
+        "name": "skin_forearm",
+        "xy_960": [
+          434,
+          271
+        ],
+        "hex": "#b1a5a3"
+      },
+      {
+        "name": "vault_blue",
+        "xy_960": [
+          90,
+          209
+        ],
+        "hex": "#151c44"
+      },
+      {
+        "name": "wall_tally_backing",
+        "xy_960": [
+          258,
+          248
+        ],
+        "hex": "#364279"
+      },
+      {
+        "name": "upper_wall",
+        "xy_960": [
+          324,
+          81
+        ],
+        "hex": "#2d2943"
+      },
+      {
+        "name": "right_wall",
+        "xy_960": [
+          827,
+          264
+        ],
+        "hex": "#121227"
+      },
+      {
+        "name": "floor_lit",
+        "xy_960": [
+          550,
+          349
+        ],
+        "hex": "#737385"
+      },
+      {
+        "name": "floor_mid",
+        "xy_960": [
+          655,
+          402
+        ],
+        "hex": "#293357"
+      },
+      {
+        "name": "floor_foreground",
+        "xy_960": [
+          674,
+          480
+        ],
+        "hex": "#1f2647"
+      },
+      {
+        "name": "chalk",
+        "xy_960": [
+          452,
+          188
+        ],
+        "hex": "#d0d5e9"
+      }
+    ]
+  },
+  "interval": {
+    "frames_inclusive": [
+      8058,
+      8265
+    ],
+    "time_first": 268.6,
+    "time_last": 275.5,
+    "sampled_timestamps": [
+      268.6,
+      269.1,
+      269.6,
+      269.933333333,
+      270.1,
+      270.6,
+      271.1,
+      271.6,
+      272.1,
+      272.6,
+      273.1,
+      273.6,
+      274.1,
+      274.6,
+      275.1,
+      275.5
+    ],
+    "observations": [
+      {
+        "t": 268.6,
+        "detail": "Low squat, pained half-lidded/open mouth, sweat and pink cheeks; no complete chalk bone overlay. Head center~526,181, feet at345."
+      },
+      {
+        "t": 269.1,
+        "detail": "Angry eyes and red anger mark; body still low, head~535,198. Initial wide room layout stable."
+      },
+      {
+        "t": 269.6,
+        "detail": "Chalk bone marks appear by particle drawing; head~540,211. Room still stable."
+      },
+      {
+        "t": 269.933333333,
+        "detail": "Complete x50 plus two arrows and two bone outlines; target image above."
+      },
+      {
+        "t": 270.1,
+        "detail": "Same initial wide, small pose motion; complete chalk overlays."
+      },
+      {
+        "t": 270.6,
+        "detail": "Hard insert/zoom cut to lower-body/feet closeup. Bare feet and depressed circular ground fill lower frame; head cropped out, bone overlay remains."
+      },
+      {
+        "t": 271.1,
+        "detail": "Closeup continues; body rises slightly, bare feet remain loaded at floor, small chalk/droplet rings near ground."
+      },
+      {
+        "t": 271.6,
+        "detail": "Returned wide, character rising. Floor contact now around378, window moves lower around124; angry face."
+      },
+      {
+        "t": 272.1,
+        "detail": "Rising with bent knees and hands on legs, neutral/pained face. Separate chalk femur diagram draws at right."
+      },
+      {
+        "t": 272.6,
+        "detail": "Same rising wide, separate right femur fully visible, x50/arrows remain."
+      },
+      {
+        "t": 273.1,
+        "detail": "Torso more upright, angry face, right femur graphic persists."
+      },
+      {
+        "t": 273.6,
+        "detail": "Right femur now includes broken middle and x30; nearly standing but knees remain bent."
+      },
+      {
+        "t": 274.1,
+        "detail": "Pained face with blue tears and squeezed eyes; right femur/x30 and x50 no longer visible; thigh bone overlay remains."
+      },
+      {
+        "t": 274.6,
+        "detail": "Eyes open/worried; hands lower; body shifts under load. Floor contact lower in frame as camera moves."
+      },
+      {
+        "t": 275.1,
+        "detail": "Left knee and lower leg collapsed onto floor, right leg bent upright. Thigh overlay transforms to L-like leg alignment; face half-lidded."
+      },
+      {
+        "t": 275.5,
+        "detail": "Begins pushing up/repositioning collapsed left leg, angry eyes; right foot still loaded. Both hands lower by legs."
+      }
+    ],
+    "uncertainty": "Sampling establishes action and cut existence, not exact first/last frame of every transition. No normal-speed audio/motion review or exhaustive all-frame QA claimed. Exact source cut indices should be checked before animation approval."
+  },
+  "next_gate": "Re-render native R02 at exact f8098 after root actor and room changes; compare same composition without retiming. Then inspect contact/closeup and rising/collapse states across the real interval."
+}

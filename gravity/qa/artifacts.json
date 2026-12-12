@@ -1,1 +1,65 @@
-{"schema":"gravity-artifacts/1","artifacts":[],"note":"No native recreation artifact has been produced or approved yet."}
+{
+  "schema": "gravity-artifacts/1",
+  "artifacts": [
+    {
+      "id": "native-r01-f8098-local",
+      "kind": "native_blender_frame",
+      "frame": 8098,
+      "source_time": 269.93333333333334,
+      "source_commit": "1382bb24ef32bf3ba999d31ac5377e237352a4a7",
+      "native_source_sha256": "ec12ad2afcedac07399d75b095a50185d56269385871e944be1933ec9579916a",
+      "png_sha256": "6488826df0dc3782141104797d492baeef3b445a7b55c2691cf668e26d987497",
+      "environment": "local Blender 4.3.2 Cycles CPU, 3 threads, 16 samples",
+      "render_seconds": 10.039145552,
+      "build_seconds": 1.74412842,
+      "counts": {
+        "meshes": 606,
+        "triangles": 104210,
+        "image_inputs": 0
+      },
+      "visual_gate": "FAIL",
+      "comparison_library_file_id": "libfile_b39d82b757488191bd74cda8ecc1e311",
+      "comparison_filename": "COMPARE_F008098.png",
+      "known_issues": [
+        "wrong half-lidded eyes",
+        "self-crossing authored knee outlines",
+        "hands/feet insufficient anatomy and wrong contact",
+        "wrong head palette",
+        "chalk fill and missing second arrow",
+        "room palette, wall weathering and floor projection"
+      ]
+    },
+    {
+      "id": "native-r02-f8098-local",
+      "frame": 8098,
+      "source_time": 269.93333333333334,
+      "native_source_sha256": "3a226f892a0b67eebc69944cbdbc89ae005e6f2100e7495a6c1ffa9156c883c0",
+      "png_sha256": "142f0c8afdf704a67b464f21ce5d8907d9a280c98d4efbc668930462f2eb1327",
+      "environment": "local Blender 4.3.2 Cycles CPU, 3 threads, 16 samples",
+      "build_seconds": 1.608138054,
+      "render_seconds": 11.056763517,
+      "counts": {
+        "meshes": 727,
+        "triangles": 88733,
+        "image_inputs": 0
+      },
+      "visual_gate": "FAIL_IMPROVED",
+      "improvements": [
+        "Knee self-crossing spurs removed",
+        "Open narrowed eyes and divided mouth corrected",
+        "Explicit fist and bent-arm contours replace limb tubes",
+        "Hollow chalk bones and both arrows present",
+        "Room color, wall wear and floor projection improved"
+      ],
+      "remaining": [
+        "Head gradient has visible narrow patch transition",
+        "Pants/foot contact and shoulder silhouette require further refinement",
+        "Room projection and floor light/texture differ from reference"
+      ],
+      "source_commit": "pending R02 snapshot",
+      "comparison_library_file_id": "libfile_05e887dda88881919aaf72ad41b07aa7",
+      "comparison_filename": "GRAVITY_R02_F008098_COMPARE.png"
+    }
+  ],
+  "note": "R01 diagnostic is a genuine native Blender render and is visually FAILED. Cloud run is still queued, not the source of this local image."
+}

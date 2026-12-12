@@ -1,0 +1,2297 @@
+{
+  "schema": "content-production-blocks/1",
+  "status": "PROVISIONAL_FULL_TIMELINE_GROUPING_NOT_EXHAUSTIVE_SHOTLIST",
+  "source": {
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "fps": 30,
+    "video_frame_count": 34015,
+    "video_frame_range_zero_based_inclusive": [
+      0,
+      34014
+    ],
+    "video_duration_seconds": 1133.8333333333333,
+    "container_audio_duration_seconds_metadata": 1133.9000453514739
+  },
+  "coverage_contract": {
+    "temporal_partition": "Contiguous half-open source-frame intervals cover all 34015 video frames exactly once. This is an indexing property, not evidence that every frame/action was inspected.",
+    "boundaries": "Broad narrative block hints from ASR, snapped to nearest scene-change candidate within 0.8 s when available. None is certified as a visual shot cut.",
+    "visual_evidence": "Existing sparse/targeted observations only; no additional scan performed. Largest sample gaps do not imply motion review within smaller gaps.",
+    "audio_evidence": "Private local ASR draft, 298 segments; no manual listening. Public content is paraphrased context only, no full transcript.",
+    "candidate_scan": "1001 change candidates are not 1001 verified shots; rapid motion/flashes and transitions may trigger multiple candidates.",
+    "terminal_sync": "34015/30 gives 1133.833333 s video; audio/container is~1133.900045 s. Preserve both stream timings; final mux/tail policy still requires verification.",
+    "completion": "No block represents an implemented/final scene or a quality PASS."
+  },
+  "input_evidence_files": [
+    "analysis/analysis_begin.json",
+    "analysis/analysis_middle.json",
+    "analysis/analysis_end.json",
+    "analysis/candidate_cuts.json",
+    "analysis/audio_status.json"
+  ],
+  "material_scope_clarifications": [
+    {
+      "issue": "Bags versus weights",
+      "times_seconds": [
+        630,
+        633,
+        639,
+        642,
+        645
+      ],
+      "resolution": "Visual middle analysis used provisional weight/vest labels. ASR identifies paper bags with gas concealed in layered clothes. This file preserves the distinction; inspect native frames before building material/mechanism."
+    },
+    {
+      "issue": "Opening reprise",
+      "block_ids": [
+        "B01",
+        "B17"
+      ],
+      "resolution": "ASR explicitly recalls the opening confrontation. Reuse same reconstruction only after exact source cut/pose/camera correspondence is proved; repetition alone does not certify pixel identity."
+    },
+    {
+      "issue": "Names and science",
+      "resolution": "Daybreak/Vesper/Flicker/Uplift are ASR/context labels; parental/captive spellings vary. Scientific/medical explanations in dialogue are fictional source content and have not been fact-checked."
+    }
+  ],
+  "blocks": [
+    {
+      "title": "Cold open: broadcast fight and reversal",
+      "observed_visual_summary": "White/gold halo fighter above night city; strong foreshortening, ruined street and rooftop; round-headed protagonist with bare torso and gray arm band. By 60 s protagonist stands beneath a huge horizontal structure on a high roof.",
+      "asr_inferred_context": "Opening presents the celebrated fighter attacking the protagonist on a live broadcast, with little visible concern from the target. The protagonist reverses the confrontation; this is a flash-forward later revisited.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist bare torso, gray trousers/upper-arm tie",
+        "Daybreak intact white/gold suit, sun emblem, belt, cape and circular halo"
+      ],
+      "major_action_requirements": [
+        "Aerial grapple and tower/ground impacts",
+        "Energy/large-prop attacks and unimpressed reactions",
+        "Protagonist counterattack, city-scale prop trajectory"
+      ],
+      "unresolved": "Only 0,15,30,45,60 s sampled in the broad begin file. Exact opening attacks, cuts and alignment to the later reprise require dense inspection.",
+      "id": "B01",
+      "source_frame_range": {
+        "start_inclusive": 0,
+        "end_exclusive": 1945
+      },
+      "source_time_range_seconds": [
+        0.0,
+        64.833333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              0,
+              15,
+              30,
+              45,
+              60
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 101,
+        "largest_gap_between_sample_or_boundary_seconds": 15.0
+      },
+      "boundary_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "title": "Origin: abnormal gravity, abduction and captive child",
+      "observed_visual_summary": "Falling gold/pale droplet with 200 KM/H annotation; round industrial vault; small protagonist carried through doorway; halo-man face closeup; child in tall sepia gravity chamber with window, gauge, pipes and floor rings.",
+      "asr_inferred_context": "Narration explains the protagonist regenerates, was taken as a child, and was selected as a source for others seeking prolonged life. Family history and early captivity are spoken context, not fully established by sparse images.",
+      "reuse_group_ids": [
+        "protagonist_child",
+        "daybreak",
+        "gravity_chamber",
+        "guards_medical",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Child-scale protagonist and held doll/prop need exact inspection",
+        "Daybreak early/intact appearance",
+        "Uniformed carrier"
+      ],
+      "major_action_requirements": [
+        "Droplet descent and explanatory graphic",
+        "Carry child through vault",
+        "Window confrontation and chamber scale"
+      ],
+      "unresolved": "Child face/body proportions, parents/house event coverage, prop design, exact dial readings and timing remain unmeasured. Proper-name spelling is ASR-dependent.",
+      "id": "B02",
+      "source_frame_range": {
+        "start_inclusive": 1945,
+        "end_exclusive": 3779
+      },
+      "source_time_range_seconds": [
+        64.833333,
+        125.966667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              75,
+              90,
+              105,
+              120
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 40,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Gravity conditioning and concealed adaptation",
+      "observed_visual_summary": "Child prone, then pushing on hands/knee; chalk aircraft/particle diagrams, cracked floor, anatomy overlay and pain/sweat. Chamber observation window and gauge recur.",
+      "asr_inferred_context": "Narration describes escalating gravity and repeated recovery; the protagonist learns to endure it and conceals improving movement when observed.",
+      "reuse_group_ids": [
+        "protagonist_child",
+        "gravity_chamber",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Child/young protagonist; fatigue and pressure expressions",
+        "Exact age/garment transitions not sampled"
+      ],
+      "major_action_requirements": [
+        "Progressive pressure and collapse",
+        "Subtle finger lift then concealment",
+        "Bone/anatomy overlays aligned to pose"
+      ],
+      "unresolved": "Do not treat narrated science claims as verified physical facts. Timing, progression of gauge values, hand/floor contact and internal overlays need shot-level inspection.",
+      "id": "B03",
+      "source_frame_range": {
+        "start_inclusive": 3779,
+        "end_exclusive": 4886
+      },
+      "source_time_range_seconds": [
+        125.966667,
+        162.866667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              135,
+              150
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 24,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Public heroes, private cruelty and neighboring captive",
+      "observed_visual_summary": "TV in a deep observation recess; purple woman in doorway with glowing hand beads; tally marks/sun doodle on wall; young figure behind a facing window.",
+      "asr_inferred_context": "The broadcast praises four public heroes while narration recounts their conduct in captivity. A neighboring captive provides comfort, then disappears after the purple woman practices her power.",
+      "reuse_group_ids": [
+        "gravity_chamber",
+        "vesper",
+        "flicker",
+        "uplift",
+        "daybreak",
+        "television_graphics",
+        "captive_support"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist age progression unresolved",
+        "Vesper black/purple high-neck outfit and bob",
+        "Neighboring captive appearance based on210s sample"
+      ],
+      "major_action_requirements": [
+        "TV/corridor contrast",
+        "Vesper star erasure effect and Flicker visit",
+        "Window exchange, rain imitation context, empty-cell aftermath"
+      ],
+      "unresolved": "The neighbor’s exact name/spelling and sound imitation are ASR evidence. Short cruelty/erasure shots and disappearance are not exhaustively visually sampled.",
+      "id": "B04",
+      "source_frame_range": {
+        "start_inclusive": 4886,
+        "end_exclusive": 6577
+      },
+      "source_time_range_seconds": [
+        162.866667,
+        219.233333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              165,
+              180,
+              195,
+              210
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 33,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Regeneration fluctuation and harvesting cycle",
+      "observed_visual_summary": "Prone distressed protagonist closeup; hands tearing cloth/sheet; observation TV with four portraits. Source samples include detailed fingers, knuckles, jagged tear and layered reflections.",
+      "asr_inferred_context": "Narration connects a temporary slowdown in regeneration with loss of hope, describes repeated invasive procedures and grafts supplied to four recipients, and states a rule they believe about depletion.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "gravity_chamber",
+        "guards_medical",
+        "television_graphics",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Transition to older protagonist",
+        "Medical/restraint context not fully visible in this sampled block"
+      ],
+      "major_action_requirements": [
+        "Injury/recovery timing graphics",
+        "Medical extraction montage",
+        "Public hero footage and laboratory observation"
+      ],
+      "unresolved": "Do not invent surgery actions from narration alone. Exact wounds, clothing state, overlays and transplant imagery need direct visual confirmation.",
+      "id": "B05",
+      "source_frame_range": {
+        "start_inclusive": 6577,
+        "end_exclusive": 7692
+      },
+      "source_time_range_seconds": [
+        219.233333,
+        256.4
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              225,
+              240,
+              255
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 20,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Caretaker alliance, standing under gravity and escape plan",
+      "observed_visual_summary": "At 270 s protagonist crouches in blue chamber with effort mark, thighbone drawing and×50 load annotation. TV/window imagery appears at 285 s. This includes the currently selected native pose interval 268.6–275.6 s.",
+      "asr_inferred_context": "Narration introduces the caretaker’s covert help, his witnessing the protagonist stand, concealment of evidence and information that the purple woman will return for treatment.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "gravity_chamber",
+        "caretaker",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist gray100G garment/condition needs native match",
+        "Caretaker brown patched coat, mop and bread inferred here; later appearances visually sampled"
+      ],
+      "major_action_requirements": [
+        "Crouch-to-stand with repeated bone-failure/recovery explanation",
+        "Mop/window warning and footprint concealment",
+        "Duty-board reveal"
+      ],
+      "unresolved": "Representative interval is actual source content, not an added demo. Neither this block nor the canary is declared complete. Caretaker action/board text and exact full transition remain to inspect.",
+      "id": "B06",
+      "source_frame_range": {
+        "start_inclusive": 7692,
+        "end_exclusive": 8744
+      },
+      "source_time_range_seconds": [
+        256.4,
+        291.466667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              270,
+              285
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 23,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Ordinary-gravity medical procedure becomes ambush",
+      "observed_visual_summary": "Protagonist escorted between two muscular guards; strapped hand closeup; detailed instrument tray; protagonist lying back; tiled medical room and woman in depth near 360 s.",
+      "asr_inferred_context": "The protagonist feigns weakness during a routine treatment visit, signals the caretaker, and begins an escape. Narration describes instruments/fruit moving and unusually strong restraints failing.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "vesper",
+        "guards_medical",
+        "medical_lab",
+        "caretaker"
+      ],
+      "wardrobe_and_damage_states": [
+        "Ragged gray100G shirt/trousers, bare feet",
+        "Uniformed guards/doctors",
+        "Vesper intact black/purple suit"
+      ],
+      "major_action_requirements": [
+        "Two-person escort and medical restraint contact",
+        "Finger-tap signal",
+        "Fruit/instrument movement, restraint break and staff displacement"
+      ],
+      "unresolved": "Orange, cuff mechanics and impacts need dense visual confirmation; some are ASR-derived. Hand anatomy, table geometry and room contact are high-risk dependencies.",
+      "id": "B07",
+      "source_frame_range": {
+        "start_inclusive": 8744,
+        "end_exclusive": 10802
+      },
+      "source_time_range_seconds": [
+        291.466667,
+        360.066667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              300,
+              315,
+              330,
+              345,
+              360
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 60,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        6,
+        7
+      ]
+    },
+    {
+      "title": "Vesper first attack and rapid counterstrike",
+      "observed_visual_summary": "Wide medical lab; startled woman face; protagonist near foreground; at 381 s woman and protagonist are close beside a 6 M annotation; extended protagonist arm at 384 s and pierced corridor walls at 387 s.",
+      "asr_inferred_context": "Narration describes the purple woman combining her stars, the protagonist deflecting the attack and crossing the room rapidly before sending her through several walls.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "vesper",
+        "medical_lab",
+        "damaged_corridor_shaft",
+        "gravity_star_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist gray torn100G shirt",
+        "Vesper initially intact then impact/recovery state"
+      ],
+      "major_action_requirements": [
+        "Combined-star projectile and hand deflection",
+        "Fast6-meter traversal/contact",
+        "Wall traversal and recovery"
+      ],
+      "unresolved": "Exact strike/contact frames and wall count cannot be certified from sparse samples. Use geometry-consistent damage across reverse views.",
+      "id": "B08",
+      "source_frame_range": {
+        "start_inclusive": 10802,
+        "end_exclusive": 11710
+      },
+      "source_time_range_seconds": [
+        360.066667,
+        390.333333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_begin.json",
+            "timestamps_seconds": [
+              375
+            ]
+          },
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              378,
+              381,
+              384,
+              387,
+              390
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          98,
+          99,
+          100,
+          101,
+          102,
+          103
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 22,
+        "largest_gap_between_sample_or_boundary_seconds": 14.933
+      },
+      "boundary_indices": [
+        7,
+        8
+      ]
+    },
+    {
+      "title": "Large gravity star, destruction and complete regeneration",
+      "observed_visual_summary": "Woman generates orbit rings, raises glowing hands and a huge dark/purple overhead field; protagonist walks away and stands beneath it. Overhead shaft view, rising debris, clustered fragments around protagonist, torn-strip hand closeup, bare torso and glowing dark orb follow.",
+      "asr_inferred_context": "Narration presents an extreme attack intended to leave nothing to regenerate; the protagonist nevertheless returns and exploits the opponent’s expenditure of power.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "vesper",
+        "medical_lab",
+        "damaged_corridor_shaft",
+        "gravity_star_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Gray100G shirt → fragments/removed upper garment",
+        "Bare torso and tied upper-arm band by435s",
+        "Vesper increasing strain/shock"
+      ],
+      "major_action_requirements": [
+        "Field expansion and room/shaft destruction",
+        "Protagonist six-step repositioning",
+        "Body/garment reformation and orb interaction"
+      ],
+      "unresolved": "Destruction/reformation mechanism and attack geometry need continuous video inspection. Source observations are 3-second samples in much of this block, not full animation review.",
+      "id": "B09",
+      "source_frame_range": {
+        "start_inclusive": 11710,
+        "end_exclusive": 13494
+      },
+      "source_time_range_seconds": [
+        390.333333,
+        449.8
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              393,
+              396,
+              399,
+              402,
+              405,
+              408,
+              411,
+              414,
+              417,
+              420,
+              423,
+              426,
+              429,
+              432,
+              435,
+              438,
+              441,
+              444,
+              447
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 48,
+        "largest_gap_between_sample_or_boundary_seconds": 3
+      },
+      "boundary_indices": [
+        8,
+        9
+      ]
+    },
+    {
+      "title": "Aftermath, caretaker rescue, coat and departure",
+      "observed_visual_summary": "Woman’s open palm produces a fading streak, shadow exchange, staff approach a broken corridor, old man beneath/near bench, coat exchange, GAS doorway, huge shaft and crouched launch; city skyline emerges.",
+      "asr_inferred_context": "Narration says the opponent is depleted, escapees fail to leave, the caretaker survived because of prior positioning, and the protagonist obtains clothing and visits a gas room before escaping the shaft.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "vesper",
+        "guards_medical",
+        "caretaker",
+        "damaged_corridor_shaft",
+        "night_city"
+      ],
+      "wardrobe_and_damage_states": [
+        "Bare torso/armband → patched brown coat",
+        "Caretaker brown coat/cane and bald/stubbled head",
+        "Staff white coats/gray outfit"
+      ],
+      "major_action_requirements": [
+        "Final palm effect and silhouette action",
+        "Staff run/lift sequence",
+        "Reach to caretaker, clothing exchange, gas-room visit, launch"
+      ],
+      "unresolved": "Staff fate, gas acquisition and exact departure are mainly ASR context between samples. Keep caretaker survival positioning, sleeve patch and coat transfer coherent.",
+      "id": "B10",
+      "source_frame_range": {
+        "start_inclusive": 13494,
+        "end_exclusive": 15214
+      },
+      "source_time_range_seconds": [
+        449.8,
+        507.133333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              450,
+              453,
+              459,
+              462,
+              465,
+              471,
+              474,
+              477,
+              483,
+              486,
+              489,
+              495,
+              498,
+              501,
+              507
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 45,
+        "largest_gap_between_sample_or_boundary_seconds": 6
+      },
+      "boundary_indices": [
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Sunset interlude, public report and surviving heroes",
+      "observed_visual_summary": "Sunset conifer/rock clearing with protagonist; city billboard/promenade; PANORA news anchor and four cards; yellow speedster beside broad light-blue figure; light-blue palms; halo-man reflection.",
+      "asr_inferred_context": "Narration/public-report context moves from the mountain escape to news of the purple woman’s death and the remaining heroes’ response. A short direct-to-viewer interlude appears in this section.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "sunset_forest",
+        "night_city",
+        "television_graphics",
+        "flicker",
+        "uplift",
+        "daybreak"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist brown coat over shirt/bow-like collar",
+        "Flicker yellow/black appearance",
+        "Uplift pale-blue suit",
+        "Daybreak white/gold suit"
+      ],
+      "major_action_requirements": [
+        "Landscape/skyline transitions and talking gestures",
+        "Broadcast graphics/ticker",
+        "Hero-room exchange and mirror shot"
+      ],
+      "unresolved": "Exact broadcast text, interlude timing, character names and room relationships need native frame checks. ASR is imperfect and some short lines are flagged.",
+      "id": "B11",
+      "source_frame_range": {
+        "start_inclusive": 15214,
+        "end_exclusive": 16103
+      },
+      "source_time_range_seconds": [
+        507.133333,
+        536.766667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              510,
+              513,
+              519,
+              522,
+              525,
+              531,
+              534
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 20,
+        "largest_gap_between_sample_or_boundary_seconds": 6
+      },
+      "boundary_indices": [
+        10,
+        11
+      ]
+    },
+    {
+      "title": "Flicker public image and intrusion at home",
+      "observed_visual_summary": "City branding, billboard and fans by flyer wall; dark trophy room; speedster in black/yellow sleeveless home outfit, lamp, chair, awards, FLICKER poster; glass drinking, reflection and gold pose echoes.",
+      "asr_inferred_context": "Narration contrasts the speedster’s public persona with careless harm, then describes his home arrival and a confrontation with the person he had abused and forgotten.",
+      "reuse_group_ids": [
+        "flicker",
+        "protagonist_adult",
+        "night_city",
+        "trophy_room",
+        "speedster_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Flicker home variant: black tank, yellow waistband/visor",
+        "Protagonist damaged/open-shoulder brown coat and bow-like collar"
+      ],
+      "major_action_requirements": [
+        "Street/fan interaction",
+        "Fast home turns and pose echoes",
+        "Drink/reflection/reveal, hand/glass electrical detail"
+      ],
+      "unresolved": "Street interaction and fast turns are undersampled. Window reflection and held glass must match action; clean closeups reveal individual fingers and face-shadow planes.",
+      "id": "B12",
+      "source_frame_range": {
+        "start_inclusive": 16103,
+        "end_exclusive": 17599
+      },
+      "source_time_range_seconds": [
+        536.766667,
+        586.633333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              537,
+              543,
+              546,
+              549,
+              555,
+              558,
+              561,
+              567,
+              570,
+              573,
+              579,
+              582,
+              585
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 34,
+        "largest_gap_between_sample_or_boundary_seconds": 6
+      },
+      "boundary_indices": [
+        11,
+        12
+      ]
+    },
+    {
+      "title": "Flicker fight and gas-bag trap",
+      "observed_visual_summary": "Wet boulevard, repeated speedster punch poses and gold circular trails; fist contact, road deformation, worried face/eye insert; protagonist layered garment with rectangular objects; hands manipulating material; particle inset and exhausted kneel.",
+      "asr_inferred_context": "ASR describes a trap in which the opponent’s blows puncture concealed paper bags containing gas, while repeated exertion and injury make him vulnerable. This clarifies the provisional visual identification of the rectangular chest objects.",
+      "reuse_group_ids": [
+        "flicker",
+        "protagonist_adult",
+        "night_city",
+        "speedster_fx",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Flicker yellow/black fight suit, gloves, visor and shoes",
+        "Protagonist patched brown coat → exposed gray layered garment with bags",
+        "Bare feet/gray trousers; upper-body garment damage evolves"
+      ],
+      "major_action_requirements": [
+        "High-frequency punches and regeneration",
+        "Circular running path and street shockwave",
+        "Garment/bag reveal, explanatory inset, weakening and kneel"
+      ],
+      "unresolved": "Earlier visual-only notes called bags weights/weighted vest. Bag identity and gas mechanism are ASR-supported, not fully visually verified. Do not build weights from that provisional label. Micro timing, punched-bag damage and inhalation effects need direct inspection.",
+      "id": "B13",
+      "source_frame_range": {
+        "start_inclusive": 17599,
+        "end_exclusive": 20092
+      },
+      "source_time_range_seconds": [
+        586.633333,
+        669.733333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              591,
+              594,
+              597,
+              603,
+              606,
+              609,
+              615,
+              618,
+              621,
+              627,
+              630,
+              633,
+              639,
+              642,
+              645,
+              651,
+              654,
+              666
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 59,
+        "largest_gap_between_sample_or_boundary_seconds": 12
+      },
+      "boundary_indices": [
+        12,
+        13
+      ]
+    },
+    {
+      "title": "Launch to space, release and landing",
+      "observed_visual_summary": "Pair above vertical trail inside large shock ring; tiny figures above Earth horizon/moon; medium Earth/space pose; speedster alone in gold atmospheric trail; protagonist landing in wet city.",
+      "asr_inferred_context": "Narration follows a leap carrying the weakened opponent, a brief weightless interval, release/descent and the protagonist’s return. Spoken numerical claims are story content, not a physics validation.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "flicker",
+        "night_city",
+        "space_atmosphere",
+        "flight_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Two-character flight poses",
+        "Flicker visor/frost and atmosphere states require confirmation",
+        "Protagonist bare/gray upper-body landing state with tied band"
+      ],
+      "major_action_requirements": [
+        "Knee bend and city compression before launch",
+        "Grapple in ascent/space",
+        "Release, heated descent and crouched landing"
+      ],
+      "unresolved": "Launch/release and garment changes between 666–726 s are sparsely sampled. Flight orientation, Earth design, scales, heat effects and landing contact need full timing specification.",
+      "id": "B14",
+      "source_frame_range": {
+        "start_inclusive": 20092,
+        "end_exclusive": 21833
+      },
+      "source_time_range_seconds": [
+        669.733333,
+        727.766667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              678,
+              690,
+              702,
+              714,
+              726
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 58,
+        "largest_gap_between_sample_or_boundary_seconds": 12
+      },
+      "boundary_indices": [
+        13,
+        14
+      ]
+    },
+    {
+      "title": "Public crisis and conference accusation",
+      "observed_visual_summary": "Three humans with long hanging lines/gold spheres in shaft, then THE FOUR stage; auditorium crowd, microphones, smiling halo man and pale-blue figure. Source samples show branding, rows of teal chairs and red carpet.",
+      "asr_inferred_context": "ASR describes reporting on two deaths, a public reassurance event, and the protagonist speaking his parents’ names from the audience, interrupting the hero’s practiced response.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "uplift",
+        "damaged_corridor_shaft",
+        "auditorium",
+        "crowd",
+        "broadcast_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Daybreak intact formal heroic appearance",
+        "Uplift pale-blue zip suit",
+        "Protagonist hood/gray oval surround appears before next confrontation"
+      ],
+      "major_action_requirements": [
+        "News/shaft aftermath transition",
+        "Audience response and public stage gestures",
+        "Audience challenge and reaction pause"
+      ],
+      "unresolved": "Rescue/shaft figures and exact hood disguise need confirmation. Parents’ ASR spelling varies and must not be locked into graphics without verification. Exact crowd layout/count not measured.",
+      "id": "B15",
+      "source_frame_range": {
+        "start_inclusive": 21833,
+        "end_exclusive": 23648
+      },
+      "source_time_range_seconds": [
+        727.766667,
+        788.266667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_middle.json",
+            "timestamps_seconds": [
+              738,
+              750
+            ]
+          },
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              756,
+              771,
+              786
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 39,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        14,
+        15
+      ]
+    },
+    {
+      "title": "Uplift revealed and auditorium gravity confrontation",
+      "observed_visual_summary": "Gray oval-ring/hood protagonist crouches among chairs; pale-blue adult hand/face closeups; chalk trajectories/numerals;×100 display and later higher ambiguous multiplier; damaged seating; exterior plaza ring and enormous spiral cloud funnel.",
+      "asr_inferred_context": "Narration identifies the pale-blue figure as the source of the childhood gravity rather than a machine, escalates the pressure and describes the protagonist overcoming him.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "uplift",
+        "auditorium",
+        "night_city",
+        "gravity_star_fx",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist hood/oval surround → gray sleeveless garment → pale torso/armband",
+        "Uplift pale-blue suit with cloud sleeve badge"
+      ],
+      "major_action_requirements": [
+        "Crouch under pressure and palm-down gestures",
+        "Gravity diagrams/displays and environmental crushing",
+        "Protagonist stands, counteracts opponent, city-scale storm"
+      ],
+      "unresolved": "Exact multipliers beyond visible×100, critical finishing action and transitions need inspection. Keep intact/destroyed hall topology consistent; do not mistake pose-specific distortion for random anatomy error.",
+      "id": "B16",
+      "source_frame_range": {
+        "start_inclusive": 23648,
+        "end_exclusive": 25120
+      },
+      "source_time_range_seconds": [
+        788.266667,
+        837.333333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              791,
+              793,
+              795,
+              797,
+              799,
+              801,
+              803,
+              805,
+              807,
+              809,
+              811,
+              813,
+              815,
+              816,
+              817,
+              819,
+              821,
+              831
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 52,
+        "largest_gap_between_sample_or_boundary_seconds": 10
+      },
+      "boundary_indices": [
+        15,
+        16
+      ]
+    },
+    {
+      "title": "Daybreak rematch and opening reprise",
+      "observed_visual_summary": "Night tower and LIVE/PANORA flight, vertical city canyon, protagonist atop rubble, hero down on pavement, hero face/chest closeup. Opening visual motifs recur.",
+      "asr_inferred_context": "ASR brings the protagonist into view of a news helicopter and explicitly returns to the opening confrontation before continuing beyond it. The hero’s painful recovery is emphasized.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx",
+        "flight_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Bare-torso protagonist, gray trousers and band",
+        "Daybreak suit/cape/halo progressing to damage"
+      ],
+      "major_action_requirements": [
+        "Broadcast approach and aerial impact sequence",
+        "Reprise of tower/crater/light/large-prop beats",
+        "Hero landing and recovery reactions"
+      ],
+      "unresolved": "Opening-to-rematch reuse is a hypothesis until corresponding cuts and poses are directly compared. Do not retime identical-looking frames to hide mismatches; source camera/glow differences may be intentional.",
+      "id": "B17",
+      "source_frame_range": {
+        "start_inclusive": 25120,
+        "end_exclusive": 26724
+      },
+      "source_time_range_seconds": [
+        837.333333,
+        890.8
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              846,
+              861,
+              876
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 82,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        16,
+        17
+      ]
+    },
+    {
+      "title": "Matched strength, pain contrast and aerial struggle",
+      "observed_visual_summary": "Dense 901–909.5 s samples show successive punches, protagonist forearm/chest circular forms, bell icon, caught wrist, hero forced into kneel, bracing hand and distressed face. Later protagonist high above city and dark bubble-like environment.",
+      "asr_inferred_context": "Narration contrasts similar strength/regeneration with unequal experience of pain, then follows the hero trying to use flight and the protagonist maintaining a grip.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "flight_fx",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist calm bare torso with temporary circular openings/marks",
+        "Daybreak chest-suit hole, sweat, cape and halo"
+      ],
+      "major_action_requirements": [
+        "Repeated exchange with exact hand contact",
+        "Held wrist and forced crouch",
+        "Aerial carry/grapple and return downward"
+      ],
+      "unresolved": "Chest/forearm circular forms are intentional observed content; causal mechanism needs playback. The 936 s dark scene looks underwater-like but location is unresolved. Avoid substituting a generic fistfight.",
+      "id": "B18",
+      "source_frame_range": {
+        "start_inclusive": 26724,
+        "end_exclusive": 28359
+      },
+      "source_time_range_seconds": [
+        890.8,
+        945.3
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              891,
+              901,
+              901.5,
+              902,
+              902.5,
+              903,
+              903.5,
+              904,
+              904.5,
+              905,
+              905.5,
+              906,
+              906.5,
+              907,
+              907.5,
+              908,
+              908.5,
+              909,
+              909.5,
+              921,
+              936
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 91,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        17,
+        18
+      ]
+    },
+    {
+      "title": "Regeneration slows and the camera becomes the target",
+      "observed_visual_summary": "Opposing characters across broken plaza; hero halo in foreground facing flying camera/helicopter; wound/energy details and stopwatch-like overlay.",
+      "asr_inferred_context": "Narration describes widening regeneration delays and the hero’s concern about being seen. The protagonist preserves the recording device rather than allowing it to fall.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx",
+        "regeneration_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Daybreak increasing suit damage and strain",
+        "Protagonist stable gray trousers/torso with marks"
+      ],
+      "major_action_requirements": [
+        "Large object/ground combat continuation",
+        "Regeneration delay graphic",
+        "Camera/craft intervention and placement"
+      ],
+      "unresolved": "The named large-object strike and craft handling are ASR context, not fully observed. Helicopter versus drone identity and exact regeneration numbers must be verified per native shot.",
+      "id": "B19",
+      "source_frame_range": {
+        "start_inclusive": 28359,
+        "end_exclusive": 29400
+      },
+      "source_time_range_seconds": [
+        945.3,
+        980.0
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              951,
+              966
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 53,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        18,
+        19
+      ]
+    },
+    {
+      "title": "Crater, public appeal and reversal of status",
+      "observed_visual_summary": "POV gold-cuffed reaching hand toward slabs; hero slumped in deep rubble cavity, LIVE overlay; torn chest and gold energy; dark angular walls and directional light.",
+      "asr_inferred_context": "ASR places the exhausted hero at the bottom of the crater, unable to escape, attempting a public appeal before the protagonist approaches and begins an explanation.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx",
+        "regeneration_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Daybreak severe chest tear, weakened posture, halo absent in sampled cavity views",
+        "Protagonist walking slowly/standing above"
+      ],
+      "major_action_requirements": [
+        "Desperate reach and failed rise",
+        "Slow approach across rubble",
+        "Camera-facing plea and retreat against statue/cavity"
+      ],
+      "unresolved": "Full slab/bronze-statue geometry and transitions are not reconstructed. Mouth timing, breathing/distress and crowd-screen reactions require audio/continuous review.",
+      "id": "B20",
+      "source_frame_range": {
+        "start_inclusive": 29400,
+        "end_exclusive": 31124
+      },
+      "source_time_range_seconds": [
+        980.0,
+        1037.466667
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              981,
+              996,
+              1011,
+              1026
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 41,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        19,
+        20
+      ]
+    },
+    {
+      "title": "Power explanation and memory connection",
+      "observed_visual_summary": "Protagonist gesturing with one open hand, other pocket; chest-wound closeup with REGEN31 s HUD; electronic panel with REGEN1.0 s and scanlines.",
+      "asr_inferred_context": "ASR explains that the fictional regeneration depends on the will to continue and links an earlier slowdown to grief, followed by renewed determination. Any medical analogy in narration is story text, not independently verified guidance.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "regeneration_fx",
+        "explanatory_graphics"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist bare torso and tied gray band",
+        "Hero chest wound with gold strands"
+      ],
+      "major_action_requirements": [
+        "Measured gesture and reaction dialogue",
+        "Regeneration comparison/HUD",
+        "Earlier-memory connection if present visually"
+      ],
+      "unresolved": "Flashback coverage and exact HUD timing need verification. Recreate narrative content without presenting its health/science assertions as production-verified facts.",
+      "id": "B21",
+      "source_frame_range": {
+        "start_inclusive": 31124,
+        "end_exclusive": 32401
+      },
+      "source_time_range_seconds": [
+        1037.466667,
+        1080.033333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              1041,
+              1056,
+              1071
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 24,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        20,
+        21
+      ]
+    },
+    {
+      "title": "Recorded confession and public loss of trust",
+      "observed_visual_summary": "Hero crying/pleading with white tear tracks and sweat; huge building screen repeats his face; hovering recording craft/red light; protagonist closeup with restrained expression.",
+      "asr_inferred_context": "ASR describes the hero admitting responsibility for the protagonist’s family tragedy while forgetting the live camera, followed by the protagonist framing revenge as loss of public adoration.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx",
+        "crowd"
+      ],
+      "wardrobe_and_damage_states": [
+        "Hero tear/sweat detail, damaged suit, golden hair cracks later",
+        "Protagonist calm/firm minimal facial pose"
+      ],
+      "major_action_requirements": [
+        "Confession facial performance and mouth sync",
+        "Screen/camera feed match",
+        "Public reaction montage and final address"
+      ],
+      "unresolved": "This is automatic speech context with flagged lines; exact wording and proper names need listening review. Crowd montage and full-screen sync remain only sparsely observed.",
+      "id": "B22",
+      "source_frame_range": {
+        "start_inclusive": 32401,
+        "end_exclusive": 33774
+      },
+      "source_time_range_seconds": [
+        1080.033333,
+        1125.8
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              1086,
+              1101,
+              1116
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298
+        ],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 29,
+        "largest_gap_between_sample_or_boundary_seconds": 15
+      },
+      "boundary_indices": [
+        21,
+        22
+      ]
+    },
+    {
+      "title": "Final aftermath and pullback",
+      "observed_visual_summary": "City hero panel develops interference bands and darkens; hero looks upward in crater; protagonist walks away on slabs beside small gold sun-face object; inset-border pullback into final wide plaza/skyline.",
+      "asr_inferred_context": "ASR speech ends around 1124.72 s. Remaining visual tail carries the aftermath; its sound effects/music are not classified.",
+      "reuse_group_ids": [
+        "protagonist_adult",
+        "daybreak",
+        "night_city",
+        "broadcast_fx"
+      ],
+      "wardrobe_and_damage_states": [
+        "Protagonist bare torso/gray trousers from behind",
+        "Hero slumped with hairline gold cracks, no visible halo",
+        "Gold sun-face object requires native design inspection"
+      ],
+      "major_action_requirements": [
+        "Display glitch/shutoff",
+        "Walk-away and gold-object accompaniment",
+        "Border/pullback and final wide hold"
+      ],
+      "unresolved": "Last visual sample is 1133 s; remaining~0.83 s of video and~0.067 s additional audio must be preserved. Exact object motion, final frame and sound tail require direct review.",
+      "id": "B23",
+      "source_frame_range": {
+        "start_inclusive": 33774,
+        "end_exclusive": 34015
+      },
+      "source_time_range_seconds": [
+        1125.8,
+        1133.833333
+      ],
+      "evidence": {
+        "visual_samples": [
+          {
+            "file": "analysis_end.json",
+            "timestamps_seconds": [
+              1126,
+              1127,
+              1128,
+              1129,
+              1130,
+              1131,
+              1132,
+              1133
+            ]
+          }
+        ],
+        "asr_segment_ids_private": [],
+        "asr_has_listening_verification": false,
+        "candidate_change_count_in_interval": 3,
+        "largest_gap_between_sample_or_boundary_seconds": 1
+      },
+      "boundary_indices": [
+        22,
+        23
+      ]
+    }
+  ],
+  "reuse_groups": {
+    "protagonist_child": {
+      "assets": [
+        "round-headed child proportions",
+        "hair curl and simple face",
+        "child hands/body/garments",
+        "doll or held prop"
+      ],
+      "notes": "Age progression and child-to-adult transition must be specified; do not scale adult geometry uniformly.",
+      "block_ids": [
+        "B02",
+        "B03"
+      ]
+    },
+    "protagonist_adult": {
+      "assets": [
+        "white round head/curl",
+        "minimal eyes/brows/mouth plus anatomy-drawn hands/torso",
+        "gray100G garments",
+        "armband",
+        "brown patched coat and layered bag clothing",
+        "hood/oval surround"
+      ],
+      "notes": "Pose-specific shape/foreshortening, fingers, expression and wardrobe continuity are common critical dependencies.",
+      "block_ids": [
+        "B01",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23"
+      ]
+    },
+    "daybreak": {
+      "assets": [
+        "mature blond drawn face",
+        "muscular white/gold suit",
+        "sun chest emblem",
+        "gold belt/cuffs/cape",
+        "luminous halo",
+        "damage/sweat/tear variants"
+      ],
+      "notes": "ASR character name; face contours, cape silhouette and recovery states cannot be generic mannequin deformation.",
+      "block_ids": [
+        "B01",
+        "B02",
+        "B04",
+        "B11",
+        "B15",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23"
+      ]
+    },
+    "vesper": {
+      "assets": [
+        "black bob with purple highlights",
+        "purple/black sleeveless suit",
+        "long purple gloves",
+        "eyes/mouth expression variants",
+        "orbit beads/star field"
+      ],
+      "notes": "ASR name supported by news sample text; keep angular skin-shadow planes and distinctive hand poses.",
+      "block_ids": [
+        "B04",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ]
+    },
+    "flicker": {
+      "assets": [
+        "short dark hair with yellow stripe/visor",
+        "home black tank/yellow waistband",
+        "yellow/black fight suit/gloves/shoes",
+        "gold pose-echo library"
+      ],
+      "notes": "Home/fight wardrobes differ. Afterimage spacing/opacity/pose are authored effects, not incidental blur.",
+      "block_ids": [
+        "B04",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ]
+    },
+    "uplift": {
+      "assets": [
+        "curly-haired broad face/body",
+        "pale-blue suit",
+        "cloud sleeve badge",
+        "palm-down hand poses"
+      ],
+      "notes": "ASR name; exact facial distortion/shape changes require frame-level reference.",
+      "block_ids": [
+        "B04",
+        "B11",
+        "B15",
+        "B16"
+      ]
+    },
+    "caretaker": {
+      "assets": [
+        "elderly bald/stubbled face",
+        "brown patched coat",
+        "cane",
+        "mop",
+        "bread"
+      ],
+      "notes": "Preserve coat ownership/transfer and safe position under bench.",
+      "block_ids": [
+        "B06",
+        "B07",
+        "B10"
+      ]
+    },
+    "guards_medical": {
+      "assets": [
+        "muscular guards",
+        "two white-coat doctor variants",
+        "gray staff outfit",
+        "medical restraints/instruments"
+      ],
+      "notes": "Different supporting silhouettes; separate carry, strap, run and recoil poses.",
+      "block_ids": [
+        "B02",
+        "B05",
+        "B07",
+        "B10"
+      ]
+    },
+    "captive_support": {
+      "assets": [
+        "neighboring captive behind window",
+        "cell/window variants"
+      ],
+      "notes": "ASR proper-name spelling unresolved; visual design must follow sampled actor, not generated description.",
+      "block_ids": [
+        "B04"
+      ]
+    },
+    "crowd": {
+      "assets": [
+        "auditorium audience",
+        "city pedestrians/fans",
+        "public screen reaction groups"
+      ],
+      "notes": "Clothing, age, hair, gestures and staging need variation tied to observed composition.",
+      "block_ids": [
+        "B15",
+        "B22"
+      ]
+    },
+    "gravity_chamber": {
+      "assets": [
+        "vault",
+        "tall room/steel floor",
+        "high observation window",
+        "pipes/gauge",
+        "TV recess",
+        "tally marks/sun doodle"
+      ],
+      "notes": "Reuse exact topology/damage/camera solve; age and pressure sequences change character/effects.",
+      "block_ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06"
+      ]
+    },
+    "medical_lab": {
+      "assets": [
+        "tiled floor/walls",
+        "operating table",
+        "straps",
+        "green trolley",
+        "cabinets",
+        "observation glazing",
+        "medical lamps"
+      ],
+      "notes": "Shared coordinate system with corridor needed for strike paths, reverse views and destruction.",
+      "block_ids": [
+        "B07",
+        "B08",
+        "B09"
+      ]
+    },
+    "damaged_corridor_shaft": {
+      "assets": [
+        "GAS/ACID doors",
+        "bench/rails/pipes",
+        "broken walls/floor",
+        "deep concentric shaft",
+        "cables/debris"
+      ],
+      "notes": "Geometry must preserve cause and location of destruction; do not replace with unrelated room each shot.",
+      "block_ids": [
+        "B08",
+        "B09",
+        "B10",
+        "B15"
+      ]
+    },
+    "night_city": {
+      "assets": [
+        "glass towers/window arrays",
+        "hero billboards",
+        "wet boulevard/cars/lamps",
+        "plaza/fountain/trees",
+        "rooftops",
+        "progressive crater/slabs"
+      ],
+      "notes": "Large reuse opportunity but layout, lens and damage states are source-specific; common city kit is not proof of matching.",
+      "block_ids": [
+        "B01",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23"
+      ]
+    },
+    "sunset_forest": {
+      "assets": [
+        "faceted conifers",
+        "rocks/ground",
+        "pink-purple sky and peach clouds"
+      ],
+      "notes": "Brief distinct setting; keep warm palette and posture/story beat.",
+      "block_ids": [
+        "B11"
+      ]
+    },
+    "trophy_room": {
+      "assets": [
+        "chair/table lamp",
+        "trophy shelves",
+        "FLICKER poster",
+        "display cabinet",
+        "tall windows/pendants"
+      ],
+      "notes": "Reflection shots require correct interior/exterior and character synchronization.",
+      "block_ids": [
+        "B12"
+      ]
+    },
+    "auditorium": {
+      "assets": [
+        "teal chairs/red carpet",
+        "paneled walls/sconces",
+        "stage/podium/microphones",
+        "THE FOUR backdrop",
+        "gravity monitors"
+      ],
+      "notes": "Intact and flattened seating share topology; crowd and destruction states need explicit continuity.",
+      "block_ids": [
+        "B15",
+        "B16"
+      ]
+    },
+    "space_atmosphere": {
+      "assets": [
+        "Earth curvature/cloud map",
+        "moon/star field",
+        "atmospheric/cloud layers"
+      ],
+      "notes": "Match the stylized planetary view in the source and character scale; no generic stock background.",
+      "block_ids": [
+        "B14"
+      ]
+    },
+    "television_graphics": {
+      "assets": [
+        "PANORA layout/cards/ticker",
+        "hero advertisements",
+        "news/screens",
+        "pastel lightning flyers"
+      ],
+      "notes": "Authored recreation of each graphic, never source-frame textures.",
+      "block_ids": [
+        "B04",
+        "B05",
+        "B11"
+      ]
+    },
+    "broadcast_fx": {
+      "assets": [
+        "LIVE/PANORA brackets",
+        "camera/helicopter/drone and red light",
+        "building screen feed",
+        "scanline/glitch",
+        "opening/reprise framing"
+      ],
+      "notes": "Screen imagery must be genuine recreated scene output, synchronized to its source event.",
+      "block_ids": [
+        "B01",
+        "B15",
+        "B17",
+        "B19",
+        "B20",
+        "B22",
+        "B23"
+      ]
+    },
+    "explanatory_graphics": {
+      "assets": [
+        "chalk anatomy/trajectory/numerals",
+        "speed/weight labels",
+        "particle magnifier",
+        "bell/pain icon",
+        "cartoon sweat/hearts"
+      ],
+      "notes": "These are story content, not optional decoration; exact wording/design/native timing still needs inspection.",
+      "block_ids": [
+        "B02",
+        "B03",
+        "B05",
+        "B06",
+        "B13",
+        "B16",
+        "B18",
+        "B21"
+      ]
+    },
+    "gravity_star_fx": {
+      "assets": [
+        "orbiting beads/rings",
+        "large black/purple sphere",
+        "debris/shafts of light",
+        "gravity crush/tornado"
+      ],
+      "notes": "Bake/authored state and temporal dependencies must be established before independent-frame rendering.",
+      "block_ids": [
+        "B08",
+        "B09",
+        "B16"
+      ]
+    },
+    "speedster_fx": {
+      "assets": [
+        "gold arcs/trails",
+        "translucent repeated poses",
+        "contact sparks",
+        "electric hand markings",
+        "gas puffs"
+      ],
+      "notes": "ASR distinguishes gas puffs from road dust; visual implementation must verify this reveal.",
+      "block_ids": [
+        "B12",
+        "B13"
+      ]
+    },
+    "flight_fx": {
+      "assets": [
+        "vertical/radial speedlines",
+        "shock ring",
+        "gold/cyan aura",
+        "aerial/grapple poses",
+        "re-entry streaks"
+      ],
+      "notes": "Cross-scale body orientation, effect growth and camera motion require native clips.",
+      "block_ids": [
+        "B14",
+        "B17",
+        "B18"
+      ]
+    },
+    "regeneration_fx": {
+      "assets": [
+        "torn chest/damage states",
+        "gold repair strands",
+        "stopwatch/REGEN displays",
+        "earlier recovery callbacks"
+      ],
+      "notes": "Source-specific elapsed labels and emotional/mouth timing, not a generic healing loop.",
+      "block_ids": [
+        "B19",
+        "B20",
+        "B21"
+      ]
+    }
+  },
+  "required_next_refinement": [
+    "Convert each production block into verified shot ranges at native source frame IDs before mass implementation.",
+    "Measure specific poses, hands, face construction, prop contact, camera and palette in the scene being implemented.",
+    "Close wardrobe/damage/asset identity uncertainties at their source timestamps.",
+    "Review normal-speed movement and accessible audio; ASR does not establish mouth/SFX/music synchronization.",
+    "Validate shared character/render foundation on actual native source scenes before propagating it."
+  ],
+  "boundary_candidates_not_verified_cuts": [
+    {
+      "frame": 0,
+      "time_seconds": 0.0,
+      "basis": "video_stream_boundary",
+      "nominal_content_time_seconds": 0
+    },
+    {
+      "frame": 1945,
+      "time_seconds": 64.83333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 65.54,
+      "candidate_scene_score": 0.943103,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 3779,
+      "time_seconds": 125.96666666666667,
+      "basis": "rounded_asr_content_hint",
+      "nominal_content_time_seconds": 125.97,
+      "candidate_scene_score": null,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 4886,
+      "time_seconds": 162.86666666666667,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 163.21,
+      "candidate_scene_score": 0.319007,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 6577,
+      "time_seconds": 219.23333333333332,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 218.97,
+      "candidate_scene_score": 0.539579,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 7692,
+      "time_seconds": 256.4,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 256.79,
+      "candidate_scene_score": 0.301603,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 8744,
+      "time_seconds": 291.46666666666664,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 291.55,
+      "candidate_scene_score": 0.356674,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 10802,
+      "time_seconds": 360.06666666666666,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 360.21,
+      "candidate_scene_score": 0.237498,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 11710,
+      "time_seconds": 390.3333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 390.33,
+      "candidate_scene_score": 0.396487,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 13494,
+      "time_seconds": 449.8,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 450.19,
+      "candidate_scene_score": 0.262135,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 15214,
+      "time_seconds": 507.1333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 507.16,
+      "candidate_scene_score": 0.419488,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 16103,
+      "time_seconds": 536.7666666666667,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 537.12,
+      "candidate_scene_score": 0.689586,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 17599,
+      "time_seconds": 586.6333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 587,
+      "candidate_scene_score": 0.423953,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 20092,
+      "time_seconds": 669.7333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 669.93,
+      "candidate_scene_score": 0.364966,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 21833,
+      "time_seconds": 727.7666666666667,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 728.02,
+      "candidate_scene_score": 0.561054,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 23648,
+      "time_seconds": 788.2666666666667,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 788.34,
+      "candidate_scene_score": 0.308991,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 25120,
+      "time_seconds": 837.3333333333334,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 837.5,
+      "candidate_scene_score": 0.190582,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 26724,
+      "time_seconds": 890.8,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 891.24,
+      "candidate_scene_score": 0.334672,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 28359,
+      "time_seconds": 945.3,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 945.4,
+      "candidate_scene_score": 0.283752,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 29400,
+      "time_seconds": 980.0,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 980.37,
+      "candidate_scene_score": 0.310652,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 31124,
+      "time_seconds": 1037.4666666666667,
+      "basis": "rounded_asr_content_hint",
+      "nominal_content_time_seconds": 1037.48,
+      "candidate_scene_score": null,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 32401,
+      "time_seconds": 1080.0333333333333,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 1080.09,
+      "candidate_scene_score": 0.679952,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 33774,
+      "time_seconds": 1125.8,
+      "basis": "nearest_unverified_scene_change_candidate",
+      "nominal_content_time_seconds": 1125,
+      "candidate_scene_score": 0.463057,
+      "verified_visual_cut": false
+    },
+    {
+      "frame": 34015,
+      "time_seconds": 1133.8333333333333,
+      "basis": "video_stream_boundary",
+      "nominal_content_time_seconds": 1133.8333333333333
+    }
+  ],
+  "all_blocks_production_status": "ANALYSIS_ONLY_NO_SHOT_COMPLETION_OR_QUALITY_PASS"
+}
