@@ -17,7 +17,7 @@
     "no_main_warehouse_or_whole_rubble": true,
     "source_rights_check_required": true
   },
-  "notes": "Status schema migrated to user-defined gates. Recovered two actual CC0 source models from prior GitHub artifact; checked all dependencies, SHA256, texture decode and geometry locally. No new asset visual PASS. Old reference-projection film not used as visual evidence. Current runner blocked; never treat source images as ready. For exact count, some entries still group multiple props and must be decomposed as needed.",
+  "notes": "Status schema migrated to user-defined gates. Recovered two actual CC0 source models from prior GitHub artifact; checked all dependencies, SHA256, texture decode and geometry locally. No new asset visual PASS. Old reference-projection film not used as visual evidence. Current runner blocked; never treat source images as ready. For exact count, some entries still group multiple props and must be decomposed as needed. Added two real self-contained minor-prop glTF files using authored geometry (not image generation), stored durably in the repository; Blender import and visual QA pending.",
   "assets": [
     {
       "id": "CAR-01",
@@ -913,7 +913,7 @@
         540,
         564
       ],
-      "fit_and_changes": "Broken boards, blocks, corrugated scrap, grate, steel pipes, wheel display, remote with red button, small plant, 2 speakers, keyboard, mouse. Need source and visibility checks. f264: push broom with dark long shaft and broad rectangular worn head, both hands grip shaft; f480: clean display of four distinctive wheel rims (silver/dark) in black polygonal wall frames, distinct from rusted wheel assets. f432: black remote with red button.",
+      "fit_and_changes": "Broken boards, blocks, corrugated scrap, grate, steel pipes, wheel display, remote with red button, small plant, 2 speakers, keyboard, mouse. Need source and visibility checks. f264: push broom with dark long shaft and broad rectangular worn head, both hands grip shaft; f480: clean display of four distinctive wheel rims (silver/dark) in black polygonal wall frames, distinct from rusted wheel assets. f432: black remote with red button. Broom and remote have independent entries PROP-BROOM and PROP-REMOTE, so do not duplicate these.",
       "status": "SEARCHING",
       "acquire": null,
       "actual_file": null,
@@ -933,7 +933,8 @@
         22.5,
         23.5
       ],
-      "license_url": null
+      "license_url": null,
+      "notes": "Remaining group includes wall-mounted clean wheel display, speakers, plant, keyboard/mouse if visible, and loose scrap."
     },
     {
       "id": "RUB-01",
@@ -1090,6 +1091,130 @@
       ],
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "blocker": "Source preview compared; actual binary download and individual part separation blocked by current network/runner."
+    },
+    {
+      "id": "PROP-REMOTE",
+      "priority": "P1",
+      "name": "Garage roller shutter remote",
+      "source": "Project-authored procedural geometry from independent visual observation; no frame pixels used, no third-party model or texture",
+      "author": "Dreamhouse asset research",
+      "license": "Original project geometry; no external asset dependencies or third-party license claimed",
+      "reference_frames": [
+        432,
+        438,
+        444
+      ],
+      "reference_timestamps_s": [
+        18,
+        18.25,
+        18.5
+      ],
+      "status": "CANDIDATE",
+      "visual_gate": "NOT_PASSED",
+      "actual_file": {
+        "repository_path": "dreamhouse_asset_research/assets/PROP-REMOTE/PROP-REMOTE.gltf",
+        "download_url": "https://raw.githubusercontent.com/18032010thanh-stack/robot-seed-animation-farm/dreamhouse-asset-research-v1/dreamhouse_asset_research/assets/PROP-REMOTE/PROP-REMOTE.gltf",
+        "format": "glTF 2.0 embedded buffer",
+        "storage": "durable Git repository"
+      },
+      "actual_dimensions_m": {
+        "axes": "+Y up, +Z front",
+        "xyz": [
+          0.0572,
+          0.0842,
+          0.027499999999999997
+        ]
+      },
+      "actual_geometry": {
+        "triangles": 1604,
+        "meshes": 6,
+        "positions_finite": true,
+        "embedded_buffer_bytes": 115488
+      },
+      "actual_textures": {
+        "external_dependencies": 0,
+        "texture_maps": 0,
+        "materials": [
+          "Matte graphite ABS",
+          "Black case seam",
+          "Graphite face",
+          "Red button",
+          "Dark button bezel",
+          "White label"
+        ],
+        "notes": "PBR constant materials; not yet rendered or imported in Blender"
+      },
+      "origin": "Center of body; +Z front face, +Y long axis; red button is independently named mesh.",
+      "fit_and_changes": "Black rounded rectangle, large red raised circular button near top, tiny white mark below. 57 mm wide and 84 mm tall estimate from hand. Label approximated as DOOR; check actual frame, grip and button press with engineer.",
+      "interaction": "Separate Red_Button_Movable mesh; translate local -Z on press (~1.5 mm); no animation authored.",
+      "changes_applied": [
+        "Created distinct mesh parts and materials",
+        "Applied estimated scale and origin in meters"
+      ],
+      "blocker": "No GitHub Blender render yet; independent visual QA and actual Blender import remain mandatory. This is an original minor-prop fallback, not a downloaded external candidate."
+    },
+    {
+      "id": "PROP-BROOM",
+      "priority": "P0",
+      "name": "Worn push broom",
+      "source": "Project-authored procedural geometry from independent visual observation; no frame pixels used, no third-party model or texture",
+      "author": "Dreamhouse asset research",
+      "license": "Original project geometry; no external asset dependencies or third-party license claimed",
+      "reference_frames": [
+        262,
+        264,
+        270,
+        282
+      ],
+      "reference_timestamps_s": [
+        10.916666666666666,
+        11,
+        11.25,
+        11.75
+      ],
+      "status": "CANDIDATE",
+      "visual_gate": "NOT_PASSED",
+      "actual_file": {
+        "repository_path": "dreamhouse_asset_research/assets/PROP-BROOM/PROP-BROOM.gltf",
+        "download_url": "https://raw.githubusercontent.com/18032010thanh-stack/robot-seed-animation-farm/dreamhouse-asset-research-v1/dreamhouse_asset_research/assets/PROP-BROOM/PROP-BROOM.gltf",
+        "format": "glTF 2.0 embedded buffer",
+        "storage": "durable Git repository"
+      },
+      "actual_dimensions_m": {
+        "axes": "+Y up, +Z front",
+        "xyz": [
+          0.358,
+          1.396,
+          0.085
+        ]
+      },
+      "actual_geometry": {
+        "triangles": 2268,
+        "meshes": 6,
+        "positions_finite": true,
+        "embedded_buffer_bytes": 163296
+      },
+      "actual_textures": {
+        "external_dependencies": 0,
+        "texture_maps": 0,
+        "materials": [
+          "Dark worn wooden shaft",
+          "Oxidized steel ferrule",
+          "Dull weathered olive head",
+          "Dirty bristles A",
+          "Dirty bristles B",
+          "Dirty bristles C"
+        ],
+        "notes": "PBR constant materials; not yet rendered or imported in Blender"
+      },
+      "origin": "Ground contact centered at brush footprint; +Y up, brush spans X, +Z front. Blender glTF importer converts Y-up to Z-up.",
+      "fit_and_changes": "Long dark shaft, broad worn olive-brown rectangular brush head and dark bristles. Size is reference-based estimate; adjust relative to character scale. Bristle clumps included as geometry, not video-derived textures.",
+      "interaction": "Grip marks on shaft at local Y=0.75 and Y=1.08m (estimated); brush base around Y=0.004m; align to actual hand positions and floor, no rig authored.",
+      "changes_applied": [
+        "Created distinct mesh parts and materials",
+        "Applied estimated scale and origin in meters"
+      ],
+      "blocker": "No GitHub Blender render yet; independent visual QA and actual Blender import remain mandatory. This is an original minor-prop fallback, not a downloaded external candidate."
     }
   ],
   "status_schema": [
@@ -1130,7 +1255,7 @@
   "status_counts": {
     "BLOCKED": 4,
     "SEARCHING": 4,
-    "CANDIDATE": 17,
+    "CANDIDATE": 19,
     "DOWNLOADED": 2
   },
   "rejected_sources": [
