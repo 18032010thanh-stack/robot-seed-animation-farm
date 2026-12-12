@@ -27,6 +27,22 @@ jobs:
           python tools/fetch_fonts.py
       - name: Prepare exact original EP02 foreground
         run: python tools/blender_demo_foreground.py
+      - name: Render Blender variant C
+        env:
+          PREVIEW_VARIANT: C
+        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
+      - name: Publish variant C
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stickman-blender-design-C
+          path: |
+            out/blender_demo/C_preview.png
+            out/blender_demo/C_scene.blend
+            out/blender_demo/blender_render_receipt_C.json
+            out/blender_demo/foreground_info.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Render Blender variant A
         env:
           PREVIEW_VARIANT: A
@@ -55,22 +71,6 @@ jobs:
             out/blender_demo/B_preview.png
             out/blender_demo/B_scene.blend
             out/blender_demo/blender_render_receipt_B.json
-            out/blender_demo/foreground_info.json
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render Blender variant C
-        env:
-          PREVIEW_VARIANT: C
-        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
-      - name: Publish variant C
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: stickman-blender-design-C
-          path: |
-            out/blender_demo/C_preview.png
-            out/blender_demo/C_scene.blend
-            out/blender_demo/blender_render_receipt_C.json
             out/blender_demo/foreground_info.json
           if-no-files-found: error
           compression-level: 0

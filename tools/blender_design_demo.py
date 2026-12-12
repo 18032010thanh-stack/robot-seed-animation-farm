@@ -99,7 +99,7 @@ def building_layer(tag,y,n,rng,wall,roof,window_mats,h_range,w_range,lit_prob,ac
             for j in range(rows):
                 if rng.random()>lit_prob:continue
                 xx=cx-width/2+(i+.5)*width/cols;zz=.23+(j+.5)*(h-.47)/rows
-                ww=min(.18,width/cols*.45);hh=.22 if tag!="Far" else .18
+                ww=min(.12,width/cols*.32);hh=.17 if tag!="Far" else .13
                 yy=cy-depth/2-.012
                 vs,fs=batches[rng.choices(range(len(window_mats)),weights=[5,3,2])[0]];idx=len(vs)
                 vs.extend([(xx-ww/2,yy,zz-hh/2),(xx+ww/2,yy,zz-hh/2),(xx+ww/2,yy,zz+hh/2),(xx-ww/2,yy,zz+hh/2)]);fs.append((idx,idx+1,idx+2,idx+3))
@@ -110,8 +110,8 @@ def building_layer(tag,y,n,rng,wall,roof,window_mats,h_range,w_range,lit_prob,ac
 def scene_for(key):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rng=random.Random({"A":125,"B":126,"C":127}[key]);s=bpy.context.scene
-    s.render.engine='CYCLES';s.cycles.samples=48;s.cycles.use_denoising=False;s.cycles.use_preview_denoising=False
-    s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.04
+    s.render.engine='CYCLES';s.cycles.samples=16;s.cycles.use_denoising=False;s.cycles.use_preview_denoising=False
+    s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.055
     s.cycles.sample_clamp_indirect=2.0
     s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2;s.cycles.glossy_bounces=2
     s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100
@@ -148,15 +148,15 @@ def scene_for(key):
     # A soft actual area light establishes the cool architectural fill.
     light=bpy.data.lights.new("Cool city ambient",'AREA');light.energy=650;light.shape='DISK';light.size=22;light.color=(.49,.65,1.)
     o=bpy.data.objects.new("Cool city ambient",light);bpy.context.collection.objects.link(o);o.location=(0,-3,13);o.rotation_euler=(Vector((0,12,0))-o.location).to_track_quat('-Z','Y').to_euler()
-    far=mat("Far blue grey facades","263743",.36,.85)
+    far=mat("Far blue grey facades","20303b",.27,.85)
     f_roof=mat("Far roof silhouettes","202e39",.40)
-    near=mat("Near city facade","172630",.20,.86)
+    near=mat("Near city facade","14232c",.16,.86)
     n_roof=mat("Near roof","14212b",.20)
     wins=[em("Window amber","9c7047",.85),em("Window pale blue","597283",.85),em("Window dim","344a56",.85)]
     skyline=em("Subtle roof edge","6c9aaf",.8)
     if key=="A":
-        building_layer("Far",35,18,rng,far,f_roof,wins,(2.8,5.8),(.8,1.9),.20)
-        building_layer("Mid",21,15,rng,near,n_roof,wins,(1.8,4.1),(1.0,2.1),.14)
+        building_layer("Far",35,18,rng,far,f_roof,wins,(2.4,4.6),(.8,1.9),.29)
+        building_layer("Mid",21,15,rng,near,n_roof,wins,(1.5,3.6),(1.0,2.1),.24)
         for i,x in enumerate([-4.0,3.75]):lamp("Front lamp "+str(i),x,3.8,3.25,warm,pole,92)
         for i,x in enumerate([-5.2,-1.9,1.9,5.5]):lamp("Distant lamp "+str(i),x,13.5,2.45,warm,pole,24)
         for i,x in enumerate([-5.2,5.2]):tree("Edge tree "+str(i),x,8.6,2.0,rng,trunk,leaves)
@@ -169,8 +169,8 @@ def scene_for(key):
         bench("Center park bench",.0,6.9,pole,wood)
         for i,x in enumerate([-4.7,-3.8,3.7,4.7]):ico("Low shrub "+str(i),(x,6.9,.36),(.75,.5,.5),leaves[i%3])
     else:
-        building_layer("Far",38,19,rng,far,f_roof,wins,(3.4,6.8),(.8,1.9),.24,skyline)
-        building_layer("Mid",23,16,rng,near,n_roof,wins,(2.0,4.3),(1.0,2.05),.18,skyline)
+        building_layer("Far",38,19,rng,far,f_roof,wins,(3.0,5.4),(.8,1.9),.29,skyline)
+        building_layer("Mid",23,16,rng,near,n_roof,wins,(1.8,3.8),(1.0,2.05),.24,skyline)
         # Low receding promenade and restrained park details.
         box("Distant promenade",(0,13.2,.07),(22,1.9,.12),path)
         for y in [12.25,14.15]:box("Promenade curb",(0,y,.16),(22,.08,.12),border)
@@ -186,8 +186,12 @@ def scene_for(key):
     image=bpy.data.images.load(str(OUT/"foreground.png"),check_existing=False);image.name="Original EP02 pose & UI / demo branding";image.pack()
     img=nt.nodes.new('CompositorNodeImage');img.image=image
     glare=nt.nodes.new('CompositorNodeGlare');glare.glare_type='FOG_GLOW';glare.quality='MEDIUM';glare.threshold=.7;glare.size=7
-    over=nt.nodes.new('CompositorNodeAlphaOver');over.inputs[0].default_value=1
-    nt.links.new(render.outputs['Image'],glare.inputs[0]);nt.links.new(glare.outputs[0],over.inputs[1]);nt.links.new(img.outputs[0],over.inputs[2])
+    # Image node provides straight RGB. Explicit RGB mix with PNG alpha
+    # avoids the distro Alpha Over node's incorrect straight-alpha handling.
+    image.alpha_mode='STRAIGHT'
+    over=nt.nodes.new('CompositorNodeMixRGB');over.blend_type='MIX';over.use_alpha=False
+    nt.links.new(render.outputs['Image'],glare.inputs[0]);nt.links.new(img.outputs['Alpha'],over.inputs[0])
+    nt.links.new(glare.outputs[0],over.inputs[1]);nt.links.new(img.outputs[0],over.inputs[2])
     co=nt.nodes.new('CompositorNodeComposite');nt.links.new(over.outputs[0],co.inputs[0])
     render.location=(-620,120);glare.location=(-390,120);img.location=(-390,-120);over.location=(-100,120);co.location=(150,120)
     s.render.filepath=str(OUT/f"{key}_preview.png")
