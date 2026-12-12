@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_RIDGE_ONLY_CANDIDATE_ACTUAL_IMPACT_GATE_PENDING",
+  "character_F_sha256": "d17d05d56ac4cefbc05608d8d220c8f45e9f854dc42cd26109e3c058dc8d58cf",
+  "parent_E_sha256": "8f4509dcff0735aa1f93434e7ddef2da0e0afd39602c469e80ae6f86ae3ab3d2",
+  "contact_D_sha256": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+  "native_source_sha256": "323b23f8c7389244b5b72f4c2e85445767034c841b570ada10b73b4159403659",
+  "actual_evidence": "qa/near_ankle_r10ed_actual_review.json",
+  "numerical_source_native_profiles": "qa/near_ankle_r10ed_material_probes.json",
+  "geometry_check": "qa/reproposals/character_r10_ankle_f_geometry.json",
+  "geometry_check_sha256": "3fc2bac39425d3a5dd30d3ae579dbc91b298d4886210a9ee4862fa23245d35e9",
+  "changes": [
+    "Only the existing three cuff-ridge paint calls change; filled support and clips remain exact E.",
+    "A continuous hipdy-based center curve shifts the compressed upper peak right, preserving the extended lower placement.",
+    "Width scale=.75-.01*hipdy, within .7001.. .83 for this60frame interval.",
+    "Top delay=.15+.10*positive_load+.01875*negative_load; tail pull=.60+.10*positive_load; no new temporal pose/visibility keys.",
+    "The top4.8units blend toward neutral color with cubic distance falloff; the middle retains the existing measured RGB keys."
+  ],
+  "preserved": [
+    "E filled cuff/ankle contours, clips and dark fields",
+    "Low ankle light, toe/sole and ContactD",
+    "HandF, all other body, camera/load/head/FX and M cacheproducer"
+  ],
+  "actual_gate_order": [
+    8099,
+    8058,
+    8117,
+    8098
+  ],
+  "gate_note": "8098 material is deliberately changed, so actual baseline verification is still required. Other keys follow only if8099 shows progress without critical defect.",
+  "snapshot_manifest": "outputs/source-snapshots/wide-r10-ankle-f-contact-d/SNAPSHOT_MANIFEST.json",
+  "snapshot_manifest_sha256": "aae10ef813ae7f69ea8ab2f4dd80b1d339cd0f474c4848a21e7cc4228796960c",
+  "active_source_modified": false,
+  "quality_status": "GEOMETRY_PROOF_ONLY_NOT_VISUAL_OR_MOTION_PASS",
+  "uncertainty": "Profile thresholds/blur do not identify an exact material; coefficient fit is a source-informed interpolant and must pass actual images."
+}

@@ -9,9 +9,9 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R10_ALL60_ACTUAL_PAIRS_REVIEWED_VISUAL_FAIL_TARGETED_REPAIRS",
-    "source_sha256": "0aaf006bde29411f4ea3386907956a6e6423fb845a8b84228e4a61765ea31b6c",
-    "qa": "qa/wide_r10_overall_actual_review.json"
+    "gate": "R11_FOUR_ACTUAL_KEYS_REVIEWED_CLOUD60_REQUEST_READY_NOT_FINAL",
+    "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+    "qa": "qa/wide_r11_integration_gate.json"
   },
   "verified_milestones": {
     "controller": "Supplied MASTER read;18 supplied checksums verified; original toolkit retained in control.",
@@ -19,22 +19,20 @@
     "cloud": "R07,R08,R10 complete60-frame native runs downloaded and validated. R10 all60 pairs and body/feet/FX details reviewed; visual FAIL remains.",
     "native_method": "Editable native contour meshes/materials. Direct mode has no image input; cached mode admits only verified Blender EXR, never reference pixels.",
     "source_analysis": "analysis/shotmap_index.json:16 frozen maps plus3 active-interval shots,892 editorial segments indexed over all34015frames with no gap/overlap.7563 explicit inspected source frames after dedup; sampling/blur/audio limitations remain. This is not production completion.",
-    "current_repairs": "E+contactD has four actual keys: restored upper-ridge length and retained low contact, with impact ridge width/placement residual. Separate F material correction is frozen and its four-key gate is finishing. FXK is frozen for the next60 motion gate. InsertL/M have two actual keys each: M corrects early lower bone/C occlusion and preserves the entire8137 image exactly; fist/forearm/wrist layering remains open. RoomW4/W5 actual8098 reduce repeated seam peaks and restore scuff bodies; contrast/distribution residuals remain. No visual final approval.",
+    "current_repairs": "AnkleF/contactD four actual keys improve loaded ridge and retain contact. W5/ankleF/contactD/HandF/FXK now integrated in four source-aligned actual keys8058/8089/8098/8117, including changed wall/FX interaction. No new missing layer, cache border or endpoint contact gap was observed; body/face/chalk/wear/floor details remain defects. InsertM preserves full8137 and corrects8126 lower bone/C occlusion; N is independently repairing hand/forearm/wrist geometry. No final approval.",
     "audio": "Original AAC packet/PCM/timestamp preservation technically verified. No subjective listening PASS.",
-    "preservation": "Complete R10 cloud output and prior native archives remain durable. The latest12key archive binds ankleA/B/B+contactD, FXJ/K, insertK and roomU/V/W3 to source3e0d0ce; exact PNG/receipt/blend and M-cache retrieval verified. ContactC failed before rendering and is preserved separately in Git. See qa/native_outputs_checkpoint_abd_jk_k_uvw3.json. No final approval.",
-    "native_cache": "W5 background independently counted1274meshes; candidate cache helper adds head_native.py to producer dependencies. New local native EXR e87923b7\u2026/a727911e\u2026 baked in96.835s from the locked producer; direct/cached and integrated endpoint review still pending. Active cloud source remains R10."
+    "preservation": "The new10key archive preserves E4/L2/M2/W4/W5 against source9b8053c, exact PNG/receipt/blend and linked M-cache retrieval. Durable record qa/native_outputs_checkpoint_ed_lm_w45.json. Prior12key/11key archives and full R10 remain unchanged. F4 and R11 integrated4/nativeW5cache await their exact source-commit archive binding.",
+    "native_cache": "W5 has1274 background meshes and head_native.py in producer dependencies. One new local native EXR e87923b7\u2026/a727911e\u2026 baked96.835s; canonical direct/cache comparison and endpoint layout reviewed in qa/cache_room_w5_r11.json. Native cached edges are softer; this is not pixel identity or visual PASS."
   },
   "in_progress": [
-    "Finish frozen ankleF+contactD actual8058/8098/8099/8117 gate; do not add another midpoint without an observed defect.",
-    "Root integrates W5/ankleF/contactD/FXK in a frozen snapshot and validates four actual keys8058/8089/8098/8117 against the exact source; camera/cache artifacts pending.",
-    "InsertN begins fist/forearm/wrist silhouette and occlusion work from frozenM; preserve late cap/material and reference action.",
-    "Preserve E4/L2/M2/W4/W5 native scenes through exact source bindings, then submit the real60-frame R11 request only when integrated gate is reviewable."
+    "Submit the concrete R11 source8058\u20138117 request with all active dependencies and the workflow cache hash update; one runner,60frames.",
+    "Preserve F4 and integratedR11 four native key scenes plus W5EXR in two exact-cache archives.",
+    "InsertN: correct projected fist/forearm and actual body occlusion under wrist from frozenM; preserve cap/material/chalk/head/feet."
   ],
   "next": [
-    "Commit and archive ten closed native key scenes E4/L2/M2/W4/W5; keep incomplete proposals excluded.",
-    "Verify the new W5 cache outside changed foreground against the existing direct8098 render and inspect camera endpoints; do not rebake unchanged producer.",
-    "Publish R11 active source and workflow head_native.py cache dependency together with the complete concrete render request. Review every exact source frame, especially FX8084\u20138092 and body impacts8099/8108.",
-    "Finish the representative wide shot and insert before propagating unapproved components."
+    "Download R11 native60frames, receipts, scene, roomEXR and motionMP4; create exact zero-offset source comparison.",
+    "Review all60 pairs with FX8084\u20138092 and hand/body impacts8099/8108 checks; inspect unresolved visible detail without assuming workflow SUCCESS means PASS.",
+    "Continue real-scene repairs and normal-speed validation before dependent shots; retain all verified parts and native output/source bindings."
   ],
   "limitations": [
     "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",
@@ -51,7 +49,7 @@
     "qa": "qa/github_motion_r10.json",
     "assemble_job": 150806981061
   },
-  "new_request": "G_RISE_WIDE_A_R10_INTEGRATED_MOTION_8058_8117",
+  "new_request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
   "previous_run": {
     "id": 49018062680,
     "commit": "02051e808a63094492298965686afcac018d6f44",

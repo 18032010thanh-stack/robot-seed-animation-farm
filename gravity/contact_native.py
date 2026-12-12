@@ -3,7 +3,65 @@
 The continuous basin field shares its material construction with the native
 background. Existing near/far-foot occlusion patches remain unchanged.
 """
-from room_native import _basin_rim
+from room_native import _basin_rim, _bank_point, _bank_crest_point, _BANK_INNER
+from types import FunctionType
+
+
+def _near_ankle_recession(x,y):
+    """Source8058/8098/8117 supports a1.45unit local inner-edge recession.
+
+    The source-visible low glint continues below M's old foreground cut.
+    The compact x envelope has zero value/slope at both ends. The linear
+    cross-section shift vanishes at the existing crest; outer bank stays exact.
+    """
+    if not 415.5<x<424.5:return 0.
+    def ease(v):
+        v=max(0.,min(1.,v));return v*v*(3-2*v)
+    gain=ease((x-415.5)/2.)*ease((424.5-x)/3.)
+    def boundary_y(fn):
+        lo,hi=13.,14.2
+        for _ in range(32):
+            mid=(lo+hi)*.5
+            if fn(mid)[0]>x:lo=mid
+            else:hi=mid
+        return fn((lo+hi)*.5)[1]
+    inner=boundary_y(lambda u:_bank_point(_BANK_INNER,u))
+    crest=boundary_y(_bank_crest_point)
+    # Native mesh coordinates arefloat32. Keep crest/outer vertices exact
+    # even when their stored value is microscopically below the analytic row.
+    if y>=crest-1.e-4:return 0.
+    vertical=max(0.,min(1.,(crest-y)/(crest-inner)))
+    return 1.45*gain*vertical
+
+
+def _draw_bank_with_near_ankle_opening(p):
+    """Alter the inner boundary before the existing native triangulation.
+
+    C's post-mesh displacement inverted a skinny face and was refused. D
+    supplies the one local boundary mapping to the existing producer, so
+    every related inner-face row and pigment follows the same control.
+    The temporary function namespace is private to this invocation: the
+    room module/global producer and its background cache are not mutated.
+    Both this file and room_native.py are explicit source-id dependencies.
+    """
+    changed_points={}
+    def inner_point(anchors,u):
+        x,y=_bank_point(anchors,u)
+        if anchors is _BANK_INNER and u>=9:
+            dy=_near_ankle_recession(x,y)
+            if dy>0:
+                changed_points[round(u,8)]=(x,y,dy)
+                return x,y+dy
+        return x,y
+    namespace=dict(_basin_rim.__globals__)
+    namespace['_bank_point']=inner_point
+    native_front=FunctionType(_basin_rim.__code__,namespace,
+        _basin_rim.__name__,_basin_rim.__defaults__,_basin_rim.__closure__)
+    native_front(p,foreground=True)
+    print('NEAR_ANKLE_CONTACT_D',{'boundary_points':len(changed_points),
+        'max_dy':max((v[2] for v in changed_points.values()),default=0.),
+        'room_globals_unchanged':_basin_rim.__globals__['_bank_point'] is _bank_point,
+        'method':'boundary_before_existing_native_triangulation'})
 
 
 def draw_contact_foreground(p):
@@ -14,7 +72,7 @@ def draw_contact_foreground(p):
     upper ankle is intentionally not masked: its contour/rim discrepancy
     requires a separate geometric/material review, not a larger cover.
     """
-    _basin_rim(p,foreground=True)
+    _draw_bank_with_near_ankle_opening(p)
     # Retain the established near-foot patch exactly.
     p.path([415,350.4,(420,348.8,425,349.1,429,351.8),
             (421,352.5),(415,351.8),'Z'],'5b4d59e8',None,0)

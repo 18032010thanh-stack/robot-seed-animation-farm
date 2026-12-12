@@ -26,12 +26,13 @@ import bpy
 ROOT=Path(__file__).resolve().parent
 CACHE_ROOT=ROOT/'outputs'/'native-room-cache'
 DEPENDENCIES=('room_native.py','native_canvas.py','render_config.json',
-              'native_room_cache.py','build_scene.py','legacy_contours/tools2.py')
+              'native_room_cache.py','build_scene.py','legacy_contours/tools2.py',
+              'head_native.py')
 SCHEMA='native-room-cache-v1'
-# Current Room M native background, independently counted at the actual
-# canonical source frame. See qa/room_m_background_geometry.json. Preserve
-# the strict count/order gate when the authored producer gains detail.
-EXPECTED_ROOM_MESH_COUNT=1135
+# Current W5 native background, independently counted without rendering.
+# See qa/room_w5_background_geometry.json. Chalk uses head_native.py, so
+# that material/geometry dependency is part of the strict producer identity.
+EXPECTED_ROOM_MESH_COUNT=1274
 TRANSITION_ORIGIN='0fc122a9c1e1a93a5612d53289ba91b0eb8d4ee2f2357e40a743eb396c6c6f6d'
 TRANSITION_PROOF=ROOT/'qa'/'native_room_cache_transition.json'
 ORIGIN_HELPER=ROOT/'qa'/'repro_native_cache'/'origin_helper_0fc122.py'

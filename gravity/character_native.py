@@ -373,9 +373,39 @@ def draw_character(p,frame,controls):
     line(return_rim,p.grad((495.4,343.9,496.2,348.6),
          [(0,'baaa9200'),(.40,'b6a28b8c'),(.75,'d8c8b9eb'),
           (1,'e1d6cde6')]),1.9)
-    path([420,338,(418.5,342,418.5,347,419,350),(423,351,427,351,428,349),
-          (424,347,423,343,423,338),'Z'],'676274',INK,1.9)
-    line([420,339,(420,344,422,347,425,349)],'cbb38e',1.5)
+    # Near cuff/ankle A: the source has a shaded, almost upright low
+    # return, not the old two opaque strokes diverging into a bright fork.
+    # Only its upper visible contour bends; the planted lower curve/toe
+    # (419,350)..(428,349), floor patch and all camera keys remain exact F.
+    cuff_dx=at(frame,(8058,0),(8098,0),(8117,-2.3))[0]
+    ankle_dx=at(frame,(8058,0),(8098,0),(8117,-2.5))[0]
+    ankle_outer=[420.2+ankle_dx,338,
+        (419.0+ankle_dx,341.5,417.9+ankle_dx,347.8,419,350),
+        (423,351,427,351,428,349),
+        (421.6+ankle_dx,347.2,421.8+ankle_dx,341.5,423.2+ankle_dx,338),'Z']
+
+    def near_clip(q):
+        # Existing Canvas native polygon clipping; no raster or hidden mask.
+        p.c.save();p.c.new_path();p.c.move_to(*q[:2])
+        for item in q[2:]:
+            if item=='Z':p.c.close_path()
+            elif len(item)==6:p.c.curve_to(*item)
+            else:p.c.line_to(*item)
+        p.c.clip()
+
+    def draw_near_ankle():
+        path(ankle_outer,p.grad((419,342,424,349),['24212e','302a38','211d2a']),None,0)
+        near_clip(ankle_outer)
+        ankle_ridge=[419.6+ankle_dx,342.8,
+            (419.0+ankle_dx,345.1,419.6+ankle_dx,347.3,420.4+ankle_dx,349.4)]
+        ar,ag,ab=at(frame,(8058,241/255,220/255,187/255),
+            (8098,222/255,201/255,174/255),(8117,239/255,222/255,209/255))
+        ankle_stops=[(0,0),(.16,.08),(.36,.42),(.58,.76),(.78,.98),(1,.90)]
+        for width,gain in ((4.5,.18),(3.15,.30),(2.05,.98)):
+            line(ankle_ridge,p.grad((420,343,420,349.4),
+                [(t,(ar,ag,ab,a*gain)) for t,a in ankle_stops]),width)
+        p.c.restore()
+        path(ankle_outer,None,INK,1.9)
 
     # Source-visible far trouser cuff: its outer edge turns downward earlier
     # and its lower opening is left of the old long, pointed wedge. Keep the
@@ -391,15 +421,91 @@ def draw_character(p,frame,controls):
          p.grad((521,311,505,340),[(0,'655c6810'),(.5,'6b626b50'),
                                       (1,'8d7a7a35')]),None)
 
-    # Near/left trouser leg with cloth taper, cuff stitching and the very thin
-    # gold light on its inner contact edge.
-    path([389,275,(386,279,388,299,390,312),(391,328,393,341,396,346),
-          (400,349,410,351,416,347),(420,344,421,335,420,326),
-          (418,309,417,297,413,283),(406,276,396,273,389,275),'Z'],
-         p.grad((389,285,418,326),['4a4857','393743','2c2c39']),INK,2.8)
+    # The source cuff's right shaded boundary is wider than F's around
+    # y330..340. Reauthor that filled return, not a light outside its surface.
+    # E retains the left leg/hem and planted lower return.  The observed
+    # upper cuff edge/ridge length responds to the same hem load as the
+    # overlying shirt; the B surface was too short/narrow in the early pose.
+    near_leg=[389,275,(386,279,388,299,390,312),(391,328,393,341,396,346),
+        (400,349,410,351,416,347),
+        (421.8+cuff_dx,346.4,425.3+cuff_dx,342.1,426.0+cuff_dx,336.8),
+        (426.7+cuff_dx,331.7,424.6+cuff_dx*.6,325.6,419.30669744,320.0),
+        (417.71200429,306.04811599,416.51296114,295.295364,413,283),
+        (406,276,396,273,389,275),'Z']
+    # Move only the upper-right support (y300..336.8).  The lower cubic,
+    # opening, ankle and ground anchors remain B.  No new pose/alpha keys.
+    def cuff_support(q):
+        result=[]
+        for x,y in zip(q[::2],q[1::2]):
+            weight=max(0,min((y-300)/20,(336.8-y)/16.8,1))
+            result.extend((x,y+hipdy*weight))
+        return tuple(result)
+    near_leg[6]=cuff_support(near_leg[6])
+    near_leg[7]=cuff_support(near_leg[7])
+    # B separates the common dark silhouette from the gray cuff opening.
+    # Sourcey344..346 exposes the low ankle; A's whole gray return covered
+    # it. The existing sole/ground contour is retained behind both surfaces.
+    path(near_leg,'151321',INK,2.8)
+    draw_near_ankle()
+    near_surface=list(near_leg)
+    near_surface[3]=(391,328,393,340.5,396,344.6)
+    near_surface[4]=(400,346.6,410,347.4,416,344.6)
+    near_surface[5]=(421.8+cuff_dx,343.6,425.3+cuff_dx,341.4,426.0+cuff_dx,336.8)
+    path(near_surface,p.grad((389,285,418,326),['4a4857','393743','2c2c39']),None,0)
+    near_clip(near_surface)
     path([390,287,(390,309,394,337,398,343),(401,346,409,347,414,344),
           (409,345,402,339,401,328),(398,311,399,299,401,291)],'292a38',None)
-    line([418,315,(420,333,420,341,416,346)],'e4c298',2)
+    p.c.restore()
+    cuff_edge=[416,344.6,near_surface[5],near_surface[6]]
+    _surface_reflection(p,near_surface,cuff_edge,3.8,'1c1a27',
+        strength=.62,surface_profile=False,start_gain=False)
+    _surface_reflection(p,near_surface,[396,344.6,near_surface[4]],1.6,'151321',
+        strength=.85,surface_profile=False,start_gain=False)
+    # Native softly layered paint follows one observed ridge. Its alpha
+    # fades before the low ankle glint, retaining the source dark interruption.
+    near_clip(near_surface)
+    # The source top moves with the loaded shirt while the dark lower
+    # interruption stays above the fixed ankle glint.  Length/placement
+    # change on the same filled surface; the shirt still occludes it.
+    # F fits the visible ridge distribution to the measured source
+    # profiles.  Continuous load controls shift its upper peak right under
+    # compression and slightly left while extended.  Filled contours,
+    # the lower ankle/sole and the existing load/pose controls are unchanged.
+    ridge_extend=min(0.,hipdy)
+    ridge_compress=max(0.,hipdy)
+    cuff_ridge=[423.0+cuff_dx+.15*ridge_extend+.20*ridge_compress,324.8+hipdy,
+        (423.1+cuff_dx+.15*ridge_extend+.15*ridge_compress,328.8+.75*hipdy,
+         423.1+cuff_dx+.05*ridge_extend+.10*ridge_compress,334.1+.18*hipdy,
+         422.8+cuff_dx+.025*ridge_extend,337.2),
+        (423.0+cuff_dx,339.5,422.3+cuff_dx,341.4,421.0+cuff_dx,343.1)]
+    cr,cg,cb=at(frame,(8058,241/255,212/255,173/255),
+        (8098,222/255,203/255,176/255),(8117,227/255,208/255,189/255))
+    # Retain the source-coupled light length, then refine its onset and
+    # shorter lower taper using the measured E/source profile differences.
+    # Source onset is less saturated than its middle; its compressed
+    # field is narrower and ends sooner.  These are material coordinates,
+    # not per-frame visibility keys or changes to the supporting surface.
+    ridge_delay=.15+.10*ridge_compress+.01875*ridge_extend
+    ridge_tail=.60+.10*ridge_compress
+    ridge_width=.75-.01*hipdy
+    cuff_top=325+hipdy+ridge_delay
+    cuff_bottom=343-ridge_tail
+    cuff_peak=max(333.64,cuff_top+4.93)
+    cuff_stops_world=[(cuff_top,0),(cuff_top+2.16,.38),
+        (cuff_top+4.68,.87),(cuff_peak,.98),(336.88-ridge_tail,.85),
+        (339.58-ridge_tail,.52),(341.56-ridge_tail,.15),(cuff_bottom,0)]
+    for width,gain in ((4.6,.18),(2.7,.35),(1.65,.98)):
+        stops=[]
+        for y,a in cuff_stops_world:
+            cool=max(0.,1.-(y-cuff_top)/4.8)**3
+            stops.append(((y-cuff_top)/(cuff_bottom-cuff_top),
+                (cr,cg+(cr*.94-cg)*cool,cb+(cr*.98-cb)*cool,a*gain)))
+        line(cuff_ridge,p.grad((422,cuff_top,422,cuff_bottom),stops),width*ridge_width)
+    p.c.restore()
+    # Retain the old left/ground and upper ink; do not draw A's low
+    # diagonal cuff stroke over the now-visible ankle surface again.
+    line([*near_leg[:2],near_leg[2],near_leg[3],near_leg[4]],INK,2.8)
+    line([*near_leg[6][-2:],near_leg[7],near_leg[8]],INK,2.8)
     line([399,342,(405,344),(412,343)],'171822',1.05)
 
     # One broad folded shirt front bridges the visible legs. A separately
@@ -639,6 +745,20 @@ def draw_character(p,frame,controls):
         hand_current[7]=(*hand_current[7][:4],*lower_world[:2])
         hand_current[8]=tuple(lower_world[2:8])
         hand_current[9]=tuple(lower_world[8:14])
+    # F: source8082/84 has a lower gray-to-ink boundary at x414..418,
+    # not merely a darker material. Correct the existing return's controls
+    # and its shared start, preserving cuff and wrist endpoints. The narrow
+    # temporal bulge is measured within the actual turn, not an extra patch.
+    lower_turn=at(frame,(8058,0,0,0,0,0),(8080,0,0,0,0,0),
+        (8082,0,-2.819825,6.401772,3.101633,-4.300809),
+        (8084,1.6,1.539359,1.871619,.127347,-2.726140),
+        (8086,0,0,0,0,0),(8117,0,0,0,0,0))
+    if any(lower_turn):
+        scale=wide_camera(frame)[2]/960
+        q8=hand_current[8];q9=hand_current[9]
+        hand_current[8]=(*q8[:5],q8[5]+lower_turn[0]*scale)
+        hand_current[9]=(q9[0]+lower_turn[1]*scale,q9[1]+lower_turn[2]*scale,
+            q9[2]+lower_turn[3]*scale,q9[3]+lower_turn[4]*scale,*q9[4:])
     # The same actual frames reveal a shallow, prematurely flattened upper
     # contour. Merely moving the light into that wrong gray area would hide
     # the error. Correct the wrist return and two upper cubics, keeping the
@@ -754,24 +874,27 @@ def draw_character(p,frame,controls):
 
     # Internal folded marks receive their own observed8058 target, matching
     # the outer hand's pose correction rather than only its generic arm warp.
-    line([391.3,263.8,(392.6,264.8,394.0,268.5,396.2,270.7),
+    middle_fingers=posed([391.3,263.8,(392.6,264.8,394.0,268.5,396.2,270.7),
           (398.6,272.4),(397.3,275.0),
-          (394.1,273.2,391.9,269.4,390.3,266.1)],'292638',1.35,True,
+          (394.1,273.2,391.9,269.4,390.3,266.1)],
          early=[388.8,275.5,(389.8,276.8,391.2,279.0,392.6,280.1),
           (394.1,281.1),(393.0,282.7),
           (390.7,281.8,388.8,279.7,387.4,277.1)])
-    line([396.1,262.8,(398.0,264.0,400.0,267.3,401.5,270.0),
-          (400.4,272.2)],'292638',1.3,True,
+    # Retain E's corrected outside crease through the mid-shot turn. F
+    # brings all three internal strokes into that same wrist coordinate
+    # system; late source poses retain this correction instead of reverting
+    # to D's narrow, left-shifted marks. This is visible projected ink only.
+    outer_finger=posed([396.1,262.8,(398.0,264.0,400.0,267.3,401.5,270.0),
+          (400.4,272.2)],
          early=[391.6,271.6,(393.1,272.9,396.0,275.1,397.0,276.7),
           (395.7,279.2)])
-    line([387.8,267.5,(389.0,271.3,390.9,275.6,393.9,277.2),
-          (395.8,276.4)],'292638',1.4,True,
+    inner_finger=posed([387.8,267.5,(389.0,271.3,390.9,275.6,393.9,277.2),
+          (395.8,276.4)],
          early=[386.3,277.4,(387.8,280.5,390.0,283.2,392.6,284.6),
           (393.6,282.8)])
-    # The source shows a short folded return, not the former large oval.
-    # Its obscured late portion is not assigned hidden anatomical detail.
-    line([397.5,275.0,(400.0,274.6),(401.5,271.5),(403.0,270.2)],
-         '302a3d',1.25,True,
+    # One existing folded return joins the common finger controls. No new
+    # bridging line or inferred hidden finger geometry is introduced.
+    folded_return=posed([397.5,275.0,(400.0,274.6),(401.5,271.5),(403.0,270.2)],
          early=[393.0,281.7,(395.0,279.9),(396.0,277.7),(397.2,275.8)])
 
     # Visible hand/forearm surface boundary, measured in the source screen.
@@ -810,6 +933,60 @@ def draw_character(p,frame,controls):
     wrist_scale=wide_camera(frame)[2]/960
     wrist_width=at(frame,(8058,2.7),(8077,2.6),(8083,2.4),
                    (8098,2.9),(8117,2.8))[0]*wrist_scale
+    join_weight=at(frame,(8058,0),(8077,0),(8081,1),(8086,1),
+                   (8098,0),(8117,0))[0]
+    finger_weight=at(frame,(8058,0),(8077,0),(8081,1),(8117,1))[0]
+    if finger_weight>0:
+        # Existing E outer-crease controls remain exact at8081/82/84/86.
+        # Source8098/8117 also needs the wider curved finger edge, but its
+        # gray gap before the mature wrist band must remain visible.
+        offsets=_contour_keys(frame,[
+          (8077,[-5.2,-6.3,(-2.9,-5.5,.4,-3.4,-.1,-1.2),(-1.1,.8)]),
+          (8081,[-7.7,-8.6,(-5.1,-7.4,-.5,-5.2,-.7,-3.8),(-1.9,-1.5)]),
+          (8082,[-7.8,-8.5,(-5.0,-7.5,-1.2,-5.5,-1.6,-3.0),(-2.4,-1.2)]),
+          (8084,[-7.8,-9.4,(-5.0,-8.0,-.8,-5.5,-1.2,-3.3),(-2.5,-1.0)]),
+          (8086,[-7.6,-9.0,(-5.2,-7.4,-1.0,-5.0,-1.1,-2.8),(-2.4,-1.0)]),
+          (8098,[-9.0,-10.1,(-6.0,-9.3,-1.9,-6.6,-2.2,-3.9),(-3.7,-1.0)]),
+          (8117,[-9.2,-10.2,(-6.2,-9.4,-2.1,-6.7,-2.4,-4.0),(-3.9,-1.1)])])
+        outer_target=_deform(offsets,lambda x,y:wrist_world(txw+x,tyw+y))
+        # Source-visible centerlines constrained by the dark runs at rows
+        # 265..277 (and late270..282). Coordinates are offsets from txw/tyw;
+        # they share the independently responding near-fist load.
+        middle_offsets=_contour_keys(frame,[
+          (8077,[-8.1, -5.8, (-7.3, -3.2, -4.9, -0.1, -2.2, 2.5), (-3.35, 3.85), (-4.5, 5.2), (-7, 2.9, -9.7, -0.8, -11.3, -4.0)]),
+          (8080,[-8.0, -7.1, (-7.2, -4.1, -4.5, -0.6, -1.9, 1.4), (-3.2, 2.7), (-4.5, 4.0), (-7.2, 1.6, -9.9, -1.8, -11.7, -5.2)]),
+          (8082,[-9.4, -8.1, (-8.8, -5.2, -5.2, -1.7, -3.6, 0.1), (-4.95, 1.55), (-6.3, 3), (-8.5, 1.1, -11.7, -3.2, -13.1, -6.9)]),
+          (8084,[-8.3, -8.6, (-8.0, -5.9, -4.9, -2.3, -2.8, -0.2), (-4.2, 1.2), (-5.6, 2.6), (-8.3, 0.6, -11.4, -3.6, -12.5, -7.3)]),
+          (8086,[-8.5, -8.8, (-8.1, -6.0, -5.2, -2.4, -3.0, -0.4), (-4.45, 1.05), (-5.9, 2.5), (-8.5, 0.4, -11.5, -3.8, -12.7, -7.6)]),
+          (8098,[-9.7, -9.6, (-9.0, -6.6, -5.9, -3.2, -3.8, -1.0), (-5.35, 0.35), (-6.9, 1.7), (-9.5, -0.2, -12.7, -4.8, -13.9, -8.9)]),
+          (8117,[-9.9, -9.7, (-9.2, -6.7, -6.1, -3.3, -4.0, -1.1), (-5.55, 0.25), (-7.1, 1.6), (-9.7, -0.3, -12.9, -4.9, -14.1, -9.0)])])
+        inner_offsets=_contour_keys(frame,[
+          (8077,[-13.6, -0.4, (-11.3, 1.6, -9.9, 6.1, -6.6, 7.6), (-4.5, 5.2)]),
+          (8080,[-13.4, -1.6, (-11.8, 0.6, -10.5, 5.3, -7.4, 6.7), (-4.5, 4.0)]),
+          (8082,[-14.2, -2.8, (-13.3, -0.7, -12.0, 3.0, -9.4, 5.5), (-6.3, 3)]),
+          (8084,[-13.8, -3.3, (-12.9, -1.0, -11.4, 2.8, -9.0, 5.1), (-5.6, 2.6)]),
+          (8086,[-14.2, -3.7, (-13.3, -1.4, -11.7, 2.5, -9.3, 4.7), (-5.9, 2.5)]),
+          (8098,[-15.6, -4.5, (-14.5, -2.1, -12.8, 2.0, -10.3, 4.3), (-6.9, 1.7)]),
+          (8117,[-15.8, -4.6, (-14.7, -2.2, -13.0, 1.9, -10.5, 4.2), (-7.1, 1.6)])])
+        middle_target=_deform(middle_offsets,lambda x,y:wrist_world(txw+x,tyw+y))
+        inner_target=_deform(inner_offsets,lambda x,y:wrist_world(txw+x,tyw+y))
+        # Shared diagonal return: the lower finger junction, the end of the
+        # middle U and E's outside end are single common controls. At late
+        # poses the source has a small gray gap before the separate cap.
+        inner_target[-1]=middle_target[4]
+        outer_end=outer_target[-1]
+        wrist_join=wrist_world(txw-.35,tyw-.65)
+        return_end=tuple(outer_end[i]+join_weight*(wrist_join[i]-outer_end[i]) for i in (0,1))
+        return_target=[*middle_target[4],middle_target[2][-2:],outer_end,return_end]
+        middle_fingers=_keyshape_delta(middle_fingers,middle_fingers,middle_target,finger_weight)
+        inner_finger=_keyshape_delta(inner_finger,inner_finger,inner_target,finger_weight)
+        outer_finger=_keyshape_delta(outer_finger,outer_finger,outer_target,finger_weight)
+        folded_return=_keyshape_delta(folded_return,folded_return,return_target,finger_weight)
+    # Preserve the original emission order, ink widths and materials.
+    line(middle_fingers,'292638',1.35)
+    line(outer_finger,'292638',1.3)
+    line(inner_finger,'292638',1.4)
+    line(folded_return,'302a3d',1.25)
     if cap_mix==0:
         line(wrist_band,'18132270',wrist_width+.75*wrist_scale)
         line(wrist_band,INK,wrist_width)

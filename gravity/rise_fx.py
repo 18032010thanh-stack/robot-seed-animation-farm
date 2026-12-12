@@ -1,19 +1,17 @@
-"""R09d sparse particle-field proposal; source8058–8117, NOT approved.
+"""R10k middle-wall compound/detached fragments; NOT visually approved.
 
-Base frozen R09c SHA256:b7e02cca413863c9b36b13e04437b6ab658c1fd565c3f0b74bce421f606eedb5.
-Actual C improved soft core/fringe rendering, but its end-target interpolation
-packs early dust into the middle cloth and makes a bright curved upper chain.
-Sparse manually selected QA areas confirm left-fold/right-leg undercoverage.
-This version authors a few screen-space cloud regions and five main onset
-landmarks. Random identities provide local variation, not the global path.
-Observed region extents guide positions; identity correspondence/interpolation
-are production assumptions, not recovered original particle simulation.
+Base J SHA256:b911514b84f228f54295c51bad5ec4cb27f9471c058542d5b5987e0435382142.
+Actual J8089 improves fine brightness but the middle-wall fragments remain
+small/thin. Fixed QA coverage is275native highlight pixels versus338source;
+these values bound a coarse morphology deficit, not source particle IDs.
+K adds at most12native islands:6detached flakes and6overlapping support
+lobes, only in the middle-wall subgroup. No source centroids or pixels are
+copied. New identity IDs are(parent,3)/(parent,4), with deterministic offsets.
 
-Keep the218 C identities, all RNG calls, radii, shader profiles and lifetimes.
-Keep all nonparticle effects, body/camera and mature anchors. The new field
-blends back to exact C positions/opacity by8089. Reference pixels are QA only;
-this module loads no images or source-derived raster/mesh. Actual8077/8083
-are required next; geometry filters cannot establish visual/motion approval.
+All218parents, Iparent spacing, all existing Jchildren, monitor/head groups,
+body/left/right plumes, RNG, birth/end/arrival and nonparticleFX stay fixed.
+New pieces only exist in the already-observed8084–8091formation window,
+follow parent visibility, and retain native UV core/fringe materials.
 """
 import math
 import random
@@ -276,13 +274,313 @@ def _particle_field(frame,i,ci,start,phase):
         opacity+= (cloud_alpha-opacity)*release
     return x,y,opacity,weight
 
+# Sparse manually observed plume bends in source screen units (960x540).
+# Six guide points describe a continuous region, not a list of image pixels.
+# Individual ID correspondence and interpolation are authored assumptions.
+_E_LEFT_GUIDES={
+    8083:((411.,254.),(398.,248.),(402.,241.),(411.,236.),(400.,228.),(407.,222.)),
+    8087:((417.,265.),(416.,253.),(403.,245.),(407.,233.),(417.,226.),(413.,220.)),
+    8089:((418.,266.),(414.,251.),(407.,242.),(411.,232.),(415.,225.),(413.,218.)),
+    8092:((416.,266.),(416.,253.),(412.,242.),(413.,233.),(414.,224.),(414.,218.)),
+}
+_E_RIGHT_GUIDES={
+    8083:((508.,268.),(502.,260.),(498.,251.),(495.,240.),(493.,231.),(477.,222.)),
+    8087:((505.,275.),(500.,263.),(495.,249.),(495.,238.),(493.,228.),(496.,220.)),
+    8089:((501.,275.),(497.,263.),(493.,250.),(495.,240.),(493.,229.),(495.,219.)),
+    8092:((497.,275.),(495.,263.),(494.,250.),(494.,240.),(494.,229.),(494.,219.)),
+}
+_E_WINDOW_AREAS={
+    8083:((427.,196.,7.5,3.5),(445.,193.,4.8,5.),(466.,185.,6.5,5.5)),
+    8087:((441.,192.,4.5,5.5),(459.,191.,5.8,7.5),(479.,197.,4.8,6.)),
+    8089:((441.,191.5,4.5,5.5),(459.,190.,5.8,7.),(478.,195.,5.2,6.)),
+    8092:((440.,191.,5.,9.),(459.,186.,9.,10.),(478.,190.,9.,10.)),
+}
+# Unequal inter-clump spacing; two IDs share each loose clump, with different
+# offsets and footprints. No new RNG draws or duplicate particle islands.
+_E_LEFT_SAMPLES=(.025,.105,.155,.245,.305,.395,.435,.505,.585,.635,.735,.815,.905,.985)
+_E_RIGHT_SAMPLES=(.035,.155,.325,.455,.625,.805,.975)
+
+
+def _e_key(frame,keys):
+    frames=sorted(keys)
+    if frame<=frames[0]:return keys[frames[0]]
+    for a,b in zip(frames,frames[1:]):
+        if frame<=b:
+            t=smooth((frame-a)/(b-a))
+            return tuple(tuple(x+(y-x)*t for x,y in zip(u,v)) for u,v in zip(keys[a],keys[b]))
+    return keys[frames[-1]]
+
+
+def _e_curve(points,u):
+    """A small Catmull-Rom guide gives a bend without a faceted path."""
+    q=clamp(u)*(len(points)-1);j=min(len(points)-2,int(q));t=q-j
+    p0=points[max(0,j-1)];p1=points[j];p2=points[j+1];p3=points[min(len(points)-1,j+2)]
+    return tuple(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)
+                 for a,b,c,d in zip(p0,p1,p2,p3))
+
+
+# Coarse source-observed cloud envelopes in960x540screen coordinates.
+# Point locations below are generated from low-discrepancy candidates; none
+# is a measured image centroid. Child islands may extend beyond the envelope.
+_I_WINDOW_ENVELOPES=(
+    ((431.,182.),(446.,182.),(446.,199.),(433.,201.)),
+    ((449.,180.),(474.,179.),(482.,188.),(480.,207.),(454.,210.),(448.,196.)),
+    ((484.,192.),(494.,191.),(498.,204.),(491.,209.),(483.,204.)),
+)
+_I_MONITOR_IDS=(189,194,197,203,205,215)
+_I_HEAD_IDS=(190,199,202,214)
+_I_BRIGHT_PARENTS=(189,194,200,205,211)
+
+
+def _i_weight(frame):
+    return smooth((frame-8083)/4)*(1-smooth((frame-8089)/3))
+
+
+def _i_inverse(n,base):
+    result=0.;power=1./base
+    while n:
+        n,digit=divmod(n,base);result+=digit*power;power/=base
+    return result
+
+
+def _i_window_layout():
+    """Spaced, deterministic composition; independent of body Gaussian seeds.
+
+    Each parent chooses among128new Halton candidates. Boundary clearance
+    prevents the brightest cores from escaping upward. Maximin selection
+    spreads coverage within an envelope instead of piling profiles together.
+    The layout is generated once, not resampled per frame.
+    """
+    groups=(_I_MONITOR_IDS,
+            tuple(i for i in range(188,218) if i not in _I_MONITOR_IDS+_I_HEAD_IDS),
+            _I_HEAD_IDS)
+    result={};all_points=[]
+    for group,(polygon,parents) in enumerate(zip(_I_WINDOW_ENVELOPES,groups)):
+        xmin=min(p[0] for p in polygon);xmax=max(p[0] for p in polygon)
+        ymin=min(p[1] for p in polygon);ymax=max(p[1] for p in polygon)
+        edges=tuple(zip(polygon,polygon[1:]+polygon[:1]))
+        chosen=[];serial=1+group*137
+        # Fixed permutation balances existing profile classes without a new
+        # random draw or a position list for individual source particles.
+        order=sorted(parents,key=lambda i:((i-188)*17+7)%31)
+        for identity in order:
+            candidates=[]
+            while len(candidates)<128:
+                u=_i_inverse(serial,2);v=_i_inverse(serial,3);serial+=1
+                point=(xmin+(xmax-xmin)*u,ymin+(ymax-ymin)*v)
+                clearance=min(((b[0]-a[0])*(point[1]-a[1])-
+                               (b[1]-a[1])*(point[0]-a[0]))/
+                              math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in edges)
+                if clearance>=1.2:candidates.append(point)
+            def score(point):
+                if not chosen:
+                    # First member starts away from envelope boundaries.
+                    return min(((b[0]-a[0])*(point[1]-a[1])-
+                                (b[1]-a[1])*(point[0]-a[0]))/
+                               math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in edges)
+                return min((point[0]-q[0])**2+(point[1]-q[1])**2
+                           for q in all_points)
+            point=max(candidates,key=score)
+            result[identity]=point;chosen.append(point);all_points.append(point)
+    return result
+
+
+_I_WINDOW_LAYOUT=_i_window_layout()
+
+
+def _i_window(frame,i,phase,x,y,opacity):
+    weight=_i_weight(frame)
+    if not weight:return x,y,opacity
+    px,py=_I_WINDOW_LAYOUT[i]
+    # Shared slow drift preserves empty-space control. Small bounded phase
+    # motion avoids a rigid translation without collapsing parent spacing.
+    drift=smooth((frame-8087)/2)
+    px+=.5*drift+.15*math.sin(phase+(frame-8087)*.15)
+    py+=.5*drift+.15*math.cos(phase*1.2+(frame-8087)*.13)
+    x+=(px-x)*weight;y+=(py-y)*weight
+    if i in _I_BRIGHT_PARENTS:opacity=min(1.,opacity+.08*weight)
+    return x,y,opacity
+
+
+def _i_primary_scale(frame,i):
+    return 1.+.12*_i_weight(frame) if i==194 else 1.
+
+
+def _e_upper_field(frame,i,ci,start,birth,phase):
+    """Position, opacity, shape controls; zero outside the bounded plume edit."""
+    weight=smooth((frame-8080)/3)*(1-smooth((frame-8091)/3))
+    weight*=smooth((frame-birth)/2.5)
+    if i<146 or weight<=0:return None
+    nx=(start[0]-_DUST_CLUSTERS[ci][0])/_DUST_CLUSTERS[ci][2]
+    ny=(start[1]-_DUST_CLUSTERS[ci][1])/_DUST_CLUSTERS[ci][3]
+    growth=smooth((frame-8083)/4)
+    if i<188:
+        j=i-146;side=0 if j%3!=2 else 1
+        rank=(j//3)*2+j%3 if side==0 else j//3
+        samples=_E_LEFT_SAMPLES if side==0 else _E_RIGHT_SAMPLES
+        group=rank//2;member=rank%2
+        u=samples[group]+(.010 if member else -.013)+.009*math.sin(phase+(frame-8083)*.17)
+        guides=_e_key(frame,_E_LEFT_GUIDES if side==0 else _E_RIGHT_GUIDES)
+        x,y=_e_curve(guides,u)
+        # The early region has real lateral breadth; its later crooked
+        # centreline remains independent of the terminal straight arrow.
+        spread=(3.9-2.6*growth) if side==0 else (4.4-2.1*growth)
+        x+=spread*(.62*nx+.30*math.sin(phase*1.4))
+        y+=1.5*ny+.45*math.cos(phase+(frame-8083)*.11)
+        xa,ya=_e_curve(guides,u-.025);xb,yb=_e_curve(guides,u+.025)
+        angle=math.atan2(yb-ya,xb-xa)+.55*math.sin(phase*1.3)
+        opacity=(.54+.42*growth)*(.72+.28*(.5+.5*math.sin(phase*1.7)))
+    else:
+        group=(i-188)%3
+        x,y,sx,sy=_e_key(frame,_E_WINDOW_AREAS)[group]
+        x+=nx*sx+.7*math.sin(phase+(frame-8083)*.15)
+        y+=ny*sy+.7*math.cos(phase*1.2+(frame-8083)*.13)
+        angle=phase+.30*math.sin((frame-8083)*.16)
+        opacity=(.35+.54*growth)*(.72+.28*(.5+.5*math.sin(phase*1.7)))
+        # A few existing bright-core IDs carry the source's compact white
+        # clumps; the diffuse/small profiles retain their weaker alpha.
+        if i%11 in (2,4,7):
+            opacity=(.58+.42*growth)*(.88+.12*(.5+.5*math.sin(phase*1.7)))
+        # Keep the same E handover timing after8089. Region and opacity
+        # refinements return continuously to the existing8092 state.
+        handover=smooth((frame-8089)/3)
+        e_alpha=(.37+.50*growth)*(.67+.33*(.5+.5*math.sin(phase*1.7)))
+        opacity+=(e_alpha-opacity)*handover
+        x,y,opacity=_i_window(frame,i,phase,x,y,opacity)
+    # Footprint refinement is phase-specific: no new anisotropy at8083,
+    # only moderate aspect changes once the actual late plume develops.
+    # Keep E's later handover unchanged rather than retiming chalk reveal.
+    mode=(i*7)%13
+    e_major=1.85 if mode<4 else (1.28 if mode<9 else .84)
+    e_minor=.65 if mode<4 else (.83 if mode<9 else 1.12)
+    shape_growth=smooth((frame-8083)/6)
+    major=1+((1.42 if mode<4 else (1.18 if mode<9 else .94))-1)*shape_growth
+    minor=1+((.88 if mode<4 else (.94 if mode<9 else 1.05))-1)*shape_growth
+    shape_return=smooth((frame-8089)/3)
+    major+=(e_major-major)*shape_return;minor+=(e_minor-minor)*shape_return
+    angle*=shape_growth+(1-shape_growth)*shape_return
+    return x,y,opacity,weight,angle,major,minor
+
+
+def _window_subfragments(frame,i,r,phase,level,tone):
+    """Bounded compound footprint for an existing window parent only.
+
+    A semantic parent may have a small core neighbour and/or a detached chip.
+    Birth/arrival/death still belong to the unchanged parent. The deterministic
+    identity selector makes54maximum window islands, not54new particles.
+    """
+    if i<188 or frame<=8083 or frame>=8092:return ()
+    growth=smooth((frame-8083)/4)*(1-smooth((frame-8089)/3))
+    mode=(i-188)%5
+    parts=2 if mode==0 else (1 if mode in (1,3) else 0)
+    result=[]
+    for part in range(1,parts+1):
+        alpha=.90 if part==1 else .76
+        child_level=max(0,min(32,round(level*growth*alpha)))
+        if not child_level:continue
+        angle=phase+part*2.11+.15*math.sin((frame-8083)*.20+phase)
+        distance=min(2.6,max(1.4,r*(1.10 if part==1 else 1.75)))
+        # These design-unit caps correspond to a few native pixels. They
+        # do not alter the parent radius or any body/arrow dust footprint.
+        child_radius=min(1.15,max(.62,r*(.74 if part==1 else .56)))
+        ox=distance*math.cos(angle);oy=distance*math.sin(angle)
+        aspect=.65+.35*abs(math.sin(i*.31+part))
+        result.append((part,ox,oy,child_radius,angle,aspect,child_level,max(2,tone)))
+    return result
+
+
+def _j_window_fragment(frame,i,part,radius,level):
+    """Correct fine-pixel support only; keep centre/shape/identity/timing."""
+    if i in _I_HEAD_IDS:return radius,level
+    weight=_i_weight(frame)
+    if weight<=0:return radius,level
+    monitor=i in _I_MONITOR_IDS
+    # Source fine highlights typically occupy3–4native pixels across,
+    # versus I's weak2–3pixel child islands. This bounded scale/floor acts
+    # only on existing small children, not30parent cores or the full field.
+    goal=min(1.50 if monitor else 1.55,
+             max(.90,radius*(1.32 if monitor else 1.34)))
+    radius+=(goal-radius)*weight
+    # Detached second chips were deliberately weaker inG. A modest extra
+    # gain helps them survive pixel integration; oldzero-level children
+    # are still omitted upstream, so no onset/end or island count changes.
+    gain=(.12 if part==1 else .20) if monitor else (.18 if part==1 else .28)
+    level=min(32,max(1,round(level*(1+gain*weight))))
+    return radius,level
+
+
+# Six parents without a Gchild get one detached visible flake. Six existing
+# middle-wall compounds receive one supporting lobe near child1. Budgets
+# derive from the coarse missing coverage, not a source-centroid list.
+_K_DETACHED_IDS=(192,195,200,207,210,217)
+_K_LOBED_IDS=(191,193,196,204,208,213)
+
+
+def _k_detached_offset(i,phase):
+    """Find an interior offset with room from other fixed Iparent centres."""
+    px,py=_I_WINDOW_LAYOUT[i];polygon=_I_WINDOW_ENVELOPES[1]
+    edges=tuple(zip(polygon,polygon[1:]+polygon[:1]));candidates=[]
+    for j in range(36):
+        angle=phase+j*2.399963229728653
+        distance=3.15+.55*(.5+.5*math.sin(i*.61+j*1.7))
+        ox,oy=distance*math.cos(angle),distance*math.sin(angle)
+        point=(px+ox,py+oy)
+        clearance=min(((b[0]-a[0])*(point[1]-a[1])-
+                       (b[1]-a[1])*(point[0]-a[0]))/
+                      math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in edges)
+        if clearance<1.15:continue
+        separation=min(math.hypot(point[0]-q[0],point[1]-q[1])
+                       for identity,q in _I_WINDOW_LAYOUT.items() if identity!=i)
+        candidates.append((separation,ox,oy,angle))
+    if not candidates:raise RuntimeError('No valid middle-wall native flake offset')
+    _,ox,oy,angle=max(candidates)
+    return ox,oy,angle
+
+
+def _k_window_visibility(x,y,ox,oy):
+    # Added islands are specifically middle-wall details. A few original
+    # parents still cross the lower field in8084 or converge above it in8091;
+    # preserve those tracks without adding new lobes outside this region.
+    margin=min(x+ox-449.,482.-x-ox,y+oy-178.,213.-y-oy)
+    return smooth(margin/2.)
+
+
+def _k_window_subfragments(frame,i,r,phase,level,tone,x,y):
+    parts=list(_window_subfragments(frame,i,r,phase,level,tone))
+    if frame<=8083 or frame>=8092:return parts
+    growth=_i_weight(frame)
+    if i in _K_DETACHED_IDS:
+        ox,oy,angle=_k_detached_offset(i,phase)
+        presence=_k_window_visibility(x,y,ox,oy)
+        child_level=max(0,min(32,round(level*growth*.79*presence)))
+        if child_level:
+            # Values are pre-J: that unchanged fine-support helper produces
+            # radiusabout1.33–1.47 at peak. Aspect avoids long thin slivers.
+            radius=.99+.11*abs(math.sin(i*.73))
+            aspect=.80+.15*abs(math.sin(phase))
+            parts.append((3,ox,oy,radius,angle,aspect,child_level,max(2,tone)))
+    elif i in _K_LOBED_IDS:
+        first=next((part for part in parts if part[0]==1),None)
+        if first is not None:
+            _,ox,oy,_,angle,_,child_level,child_tone=first
+            turn=angle+.90+.25*math.sin(phase)
+            distance=.65+.18*abs(math.sin(i*.43))
+            ox+=distance*math.cos(turn);oy+=distance*math.sin(turn)
+            presence=_k_window_visibility(x,y,ox,oy)
+            child_level=max(0,min(32,round(child_level*.78*presence)))
+            if child_level:
+                radius=.69+.08*abs(math.sin(i*.41))
+                parts.append((4,ox,oy,radius,turn,.90,child_level,child_tone))
+    return parts
+
+
 def _particles(p,frame):
     if not 8071<=frame<=8097:return
     rng=random.Random(8071)
     bone_points=_flatten(LEFT_BONE)[0]+_flatten(RIGHT_BONE)[0]
     arrow_paths=(_flatten(ARROW_L)[0],_flatten(ARROW_R)[0])
     arrow_points=arrow_paths[0]+arrow_paths[1]
-    batches={}
+    batches={};identities={}
     # Same218 identities and RNG draws as R09b. Core/fringe support is
     # assigned by stable identity; there is no global radius/count increase.
     for i in range(218):
@@ -352,30 +650,65 @@ def _particles(p,frame):
         field_x,field_y,field_alpha,field_weight=_particle_field(frame,i,ci,start,phase)
         if field_weight:
             x+=(field_x-x)*field_weight;y+=(field_y-y)*field_weight
+        field_opacity=1+(field_alpha-1)*field_weight
+        upper=_e_upper_field(frame,i,ci,start,birth,phase)
+        shape_weight=0.;shape_angle=0.;shape_major=1.;shape_minor=1.
+        if upper is not None:
+            ex,ey,ea,ew,shape_angle,shape_major,shape_minor=upper
+            x+=(ex-x)*ew;y+=(ey-y)*ew
+            field_opacity+=(ea-field_opacity)*ew
+            shape_weight=ew
         kind=0 if i%11<2 else (1 if i%11<8 else 2)
         r=radius*(.70+.30*smooth((frame-8071)/12))*_DUST_PROFILE_SUPPORT[kind]
         # Source8071 remains faint; its support must nevertheless survive
         # pixel integration. Birth/death alter opacity, not the grain radius.
         visibility=.22+.78*smooth((frame-8071)/5)
         visibility*=min(1,(end-frame)*1.25)*(.55+.45*smooth((frame-birth)*1.1))
-        visibility*=1+(field_alpha-1)*field_weight
+        visibility*=field_opacity
         level=max(0,min(32,round(visibility*32)))
         if not level:continue
         contour=[];uv=[]
         for j in range(6):
             theta=phase+j*math.pi/3
-            contour.append(_world(frame,x+math.cos(theta)*r*shape[j],
-                                  y+math.sin(theta)*r*shape[j]*stretch))
+            dx=math.cos(theta)*r*shape[j];dy=math.sin(theta)*r*shape[j]*stretch
+            if shape_weight:
+                ca=math.cos(shape_angle*shape_weight);sa=math.sin(shape_angle*shape_weight)
+                major=1+(shape_major-1)*shape_weight;minor=1+(shape_minor-1)*shape_weight
+                along=dx*major;across=dy*minor
+                dx,dy=along*ca-across*sa,along*sa+across*ca
+            primary_scale=_i_primary_scale(frame,i)
+            contour.append(_world(frame,x+dx*primary_scale,y+dy*primary_scale))
             uv.append((math.cos(theta),math.sin(theta)))
         centre=_world(frame,x,y)
         tri,tex=batches.setdefault((tone,level,kind),([],[]))
         tri.extend((centre,contour[j],contour[(j+1)%6]) for j in range(6))
         tex.extend(((0,0),uv[j],uv[(j+1)%6]) for j in range(6))
+        identities.setdefault((tone,level,kind),[]).append((i,0))
+        for part,ox,oy,child_r,child_angle,aspect,child_level,child_tone in _k_window_subfragments(frame,i,r,phase,level,tone,x,y):
+            child_r,child_level=_j_window_fragment(frame,i,part,child_r,child_level)
+            cx=x+ox;cy=y+oy;vertices=[];child_uv=[]
+            for j in range(6):
+                theta=child_angle+j*math.pi/3
+                edge=shape[(j+2*part)%6]*(.82+.18*math.sin(i*.71+j*2.4+part))
+                vertices.append(_world(frame,cx+math.cos(theta)*child_r*edge,
+                                       cy+math.sin(theta)*child_r*edge*aspect))
+                child_uv.append((math.cos(theta),math.sin(theta)))
+            origin=_world(frame,cx,cy);key=(child_tone,child_level,1)
+            child_tri,child_tex=batches.setdefault(key,([],[]))
+            child_tri.extend((origin,vertices[j],vertices[(j+1)%6]) for j in range(6))
+            child_tex.extend(((0,0),child_uv[j],child_uv[(j+1)%6]) for j in range(6))
+            identities.setdefault(key,[]).append((i,part))
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
     for (tone,level,kind),(tri,uv) in sorted(batches.items()):
         gradient=_particle_profile(p,tone,level,kind)
-        _emit_particle_batch(p,[tuple(transform(v) for v in t) for t in tri],uv,gradient)
+        obj=_emit_particle_batch(p,[tuple(transform(v) for v in t) for t in tri],uv,gradient)
+        if obj is not None:
+            ids=identities[(tone,level,kind)]
+            if len(ids)*6!=len(tri):raise RuntimeError('Native fragment identity/island mismatch')
+            obj['particle_identity_scheme']='stable_parent_id:fragment_id'
+            obj['particle_parent_fragment_ids']=','.join(str(parent)+':'+str(part) for parent,part in ids)
+            obj['particle_child_islands']=sum(part>0 for parent,part in ids)
 
 
 def _windows(frame,seeds,complete=8092):

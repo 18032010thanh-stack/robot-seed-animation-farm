@@ -88,7 +88,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: gravity/outputs/native-room-cache
-          key: gravity-room-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}-${{ hashFiles('gravity/native_canvas.py', 'gravity/room_native.py', 'gravity/native_room_cache.py', 'gravity/build_scene.py', 'gravity/render_config.json', 'gravity/legacy_contours/tools2.py') }}
+          key: gravity-room-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}-${{ hashFiles('gravity/native_canvas.py', 'gravity/room_native.py', 'gravity/native_room_cache.py', 'gravity/build_scene.py', 'gravity/render_config.json', 'gravity/legacy_contours/tools2.py', 'gravity/head_native.py') }}
       - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
       - name: Runtime identity and native Blender
         run: |
