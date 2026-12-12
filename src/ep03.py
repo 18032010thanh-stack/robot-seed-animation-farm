@@ -54,10 +54,10 @@ SCHEDULE={
  1:{"motivation":cadence(.12,4.86,periods(base.M_PEAKS),"single"),
     "discipline":cadence(.12,14.45,periods(base.D_PEAKS[1])[:7]+(.48,),"single"),
     "obsession":cadence(.12,14.45,periods(base.O_EARLY)+(.30,),"single")},
- 30:{"motivation":[],"discipline":cadence(16.30,23.80,(.45,),"step"),
-     "obsession":cadence(16.30,23.80,periods(base.O_DAY30)[:10]+(.24,),"double")},
- 100:{"motivation":[],"discipline":cadence(25.22,35.28,(.43,),"step"),
-      "obsession":cadence(25.22,35.28,(.32,)*6+(.30,)*100,("cross","open"),True)},
+ 30:{"motivation":[],"discipline":cadence(16.30,23.35,(.45,),"step"),
+     "obsession":cadence(16.30,23.35,periods(base.O_DAY30)[:10]+(.24,),"double")},
+ 100:{"motivation":[],"discipline":cadence(25.22,34.95,(.43,),"step"),
+      "obsession":cadence(25.22,34.95,(.32,)*6+(.30,)*100,("cross","open"),True)},
  365:{"motivation":[],"discipline":cadence(36.72,49.83,(.40,),"double"),
       "obsession":cadence(36.72,49.83,(.31,)*8+(.25,)*5+(.23,)*100,"triple")}
 }
@@ -249,7 +249,7 @@ def numeric_checks():
             for i,e in enumerate(es):
                 if i:assert e["start"]>=es[i-1]["end"]-1e-8
                 assert base.chapter(e["start"])==day
-                assert base._scene_alpha(e["end"],day)>.05
+                assert base._scene_alpha(e["end"],day)>.05,(day,n,e["end"],base._scene_alpha(e["end"],day))
                 landings+=1;align+=abs(e["end"]-e["onset"])<=.08
                 g=.19 if e["turns"]==1 else .13
                 for k in range(e["turns"]):
