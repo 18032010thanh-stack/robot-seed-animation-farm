@@ -73,3 +73,5 @@ Local key-frame archives are created by `tools/archive_native_keys.py --spec PAT
 - `qa/room_r10p_actual_review.json`:same8098 integrated O/W2 background plus corrected window geometry, blue metal and reflection ribbons. Component gain only; depth-edge/material defects remain.
 
 - `qa/native_outputs_checkpoint_pqr_ef_h.json`:12 native P/Q/R, HandE, FXE/F and H key scenes, including rejected material behavior; editable scenes/receipts/PNG and exact source/cache retrieval bindings preserved.
+
+- `qa/native_outputs_checkpoint_f_ghi_ij_st.json`:11 native HandF, FXG/H/I, insertI/J and roomS/T key scenes; source bindings, editable scenes, actual receipts and linked M-cache retrieval verified. Rejected outcomes remain preserved as such.
