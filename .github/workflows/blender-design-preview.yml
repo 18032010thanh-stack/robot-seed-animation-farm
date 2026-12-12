@@ -1,14 +1,14 @@
-name: Stickman Blender 3D design previews
+name: Stickman 2D park design preview
 on:
   push:
     branches: [stickman-blender-design-preview]
-    paths: ['tools/blender_design_demo.py','tools/blender_demo_foreground.py','.github/workflows/blender-design-preview.yml']
+    paths: ['tools/blender_park_2d.py','.github/workflows/blender-design-preview.yml']
 permissions:
   contents: read
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -18,71 +18,28 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-render.txt
-      - name: Install Blender and existing EP02 renderer
+      - name: Install Blender and original locked EP02 renderer
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends blender libfontconfig1 libgl1 libegl1 fonts-dejavu-core
           blender --version
           python -m pip install --only-binary=:all: -r requirements-render.txt
           python tools/fetch_fonts.py
-      - name: Prepare exact original EP02 foreground
+      - name: Generate unchanged EP02 foreground
         run: python tools/blender_demo_foreground.py
-      - name: Render Blender variant C
-        env:
-          PREVIEW_VARIANT: C
-        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
-      - name: Publish variant C
+      - name: Render flat layered 2D park
+        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_park_2d.py
+      - name: Deliver actual preview and editable Blender scene
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: stickman-blender-design-C
+          name: stickman-park-2d-preview
           path: |
-            out/blender_demo/C_preview.png
-            out/blender_demo/C_scene.blend
-            out/blender_demo/blender_render_receipt_C.json
+            out/blender_demo/PARK_2D_PREVIEW.png
+            out/blender_demo/PARK_2D_SCENE.blend
+            out/blender_demo/park_2d_receipt.json
             out/blender_demo/foreground_info.json
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render Blender variant A
-        env:
-          PREVIEW_VARIANT: A
-        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
-      - name: Publish variant A
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: stickman-blender-design-A
-          path: |
-            out/blender_demo/A_preview.png
-            out/blender_demo/A_scene.blend
-            out/blender_demo/blender_render_receipt_A.json
-            out/blender_demo/foreground_info.json
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Render Blender variant B
-        env:
-          PREVIEW_VARIANT: B
-        run: blender -b -t 4 --python-exit-code 1 --python tools/blender_design_demo.py
-      - name: Publish variant B
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: stickman-blender-design-B
-          path: |
-            out/blender_demo/B_preview.png
-            out/blender_demo/B_scene.blend
-            out/blender_demo/blender_render_receipt_B.json
-            out/blender_demo/foreground_info.json
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
-      - name: Publish reusable demo scripts
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: stickman-blender-design-source
-          path: |
-            tools/blender_design_demo.py
+            tools/blender_park_2d.py
             tools/blender_demo_foreground.py
-            out/blender_demo/foreground_info.json
+          compression-level: 0
           if-no-files-found: error
           retention-days: 7
