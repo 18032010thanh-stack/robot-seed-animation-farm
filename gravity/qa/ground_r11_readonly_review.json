@@ -1,0 +1,288 @@
+{
+  "status": "READ_ONLY_GROUND_DIAGNOSIS_TWO_BOUNDED_REPAIR_TARGETS_NOT_IMPLEMENTED",
+  "scope": "Four actual integrated R11 exact-source still pairs; ground and contact bank only. No new render/cache/source edit. No wall micro re-audit.",
+  "native_source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
+  "source_files": {
+    "room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+    "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+    "native_room_cache.py": "0621f6ac1247cb6a5a3a42a70603c3fcbe634f6225bab9373a42ac77851767c2"
+  },
+  "evidence": [
+    {
+      "frame": 8058,
+      "full_pair": "outputs/compare-r11-integrated/COMPARE_F008058.png",
+      "contact_pair": "outputs/compare-r11-integrated/CONTACT_F008058.png",
+      "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "native_png_sha256": "10460040de4abb5233bab8b1f29030ef24dca3f35616cf6e859f898fa08356f5",
+      "full_pair_and_contact_viewed": true
+    },
+    {
+      "frame": 8089,
+      "full_pair": "outputs/compare-r11-integrated/COMPARE_F008089.png",
+      "contact_pair": "outputs/compare-r11-integrated/CONTACT_F008089.png",
+      "source_png_sha256": "98bed64339f43c7fbc71fe109eb2ed1349da90f9880d90312f5a909c3b2889e5",
+      "native_png_sha256": "2674ee41cc300fb16c7b9c39fb944fd2bd5fc57eaed9124a0a4d879af88371b9",
+      "full_pair_and_contact_viewed": true
+    },
+    {
+      "frame": 8098,
+      "full_pair": "outputs/compare-r11-integrated/COMPARE_F008098.png",
+      "contact_pair": "outputs/compare-r11-integrated/CONTACT_F008098.png",
+      "source_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "native_png_sha256": "81d4e823b6b76d59538c695c88ea1684ed4b3ce95a012291626255a365a75fbf",
+      "full_pair_and_contact_viewed": true
+    },
+    {
+      "frame": 8117,
+      "full_pair": "outputs/compare-r11-integrated/COMPARE_F008117.png",
+      "contact_pair": "outputs/compare-r11-integrated/CONTACT_F008117.png",
+      "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "native_png_sha256": "960da098821a10242491bbe6ca8c4b93f3b1c71227e458a3168cfd5d74abafb2",
+      "full_pair_and_contact_viewed": true
+    }
+  ],
+  "additional_private_qa": [
+    {
+      "path": "/workspace/scratch/44fca4c34926/private-qa-ground-r11/FLOOR_F008098.png",
+      "sha256": "59f04df215695a7b2296e41d492f3fd37602fa8578434170ebb142d37e6d2acf"
+    },
+    {
+      "path": "/workspace/scratch/44fca4c34926/private-qa-ground-r11/FISSURE_F008098.png",
+      "sha256": "9878d7f3aca26cfd35448c7aae90a37abad02128d4002e722efa736f9922260b"
+    },
+    {
+      "path": "/workspace/scratch/44fca4c34926/private-qa-ground-r11/RGB_DIAGNOSTIC.json",
+      "sha256": "1abd0f92957799b3a17cc85a0760f6f3715b027317f777c0320b9235e1fc05ac"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GROUND_1",
+      "severity": "visible_local_graphics_mismatch",
+      "observed": "At all four keys the central fissure has a rounded top cap, smooth repeated S turns and a nearly uniform dark core. Source has sharper changes of direction, an asymmetric widening at the middle elbow, a narrower upper connection and a more tapered broken-looking tail. The 4x exact8098 crop confirms this is contour/width structure, not a small hue difference.",
+      "layer": "CONTACT_FOREGROUND: room_native._basin_rim(foreground=True), called by contact_native._draw_bank_with_near_ankle_opening. The crack is not baked into the background-only scene.",
+      "present_cause": "The same five cubic segments are stroked twice at fixed widths4.8 and2.7design; vertical color ramps cannot change the width profile or the rounded joins.",
+      "bounded_repair": "Replace those two fixed-width strokes with a closed native irregular ribbon: sparse authored angular/short-curved left and right boundaries, narrow upper connection, wider asymmetric middle wedge and tapered lower tail. Keep the observed overall route and one lip crossing. Use a narrow native graded edge only, without a broad uniform halo. Preserve near-ankle recession, far-foot contact, bank inner/crest/toe positions and M pigment/shadow."
+    },
+    {
+      "id": "GROUND_2",
+      "severity": "visible_surface_structure_mismatch",
+      "observed": "The native lit floor and bank are too smooth and regular: long light marks retain clean continuous ellipse/arc shape; the right scrape is a set of isolated similarly shaped flecks; the bank front contains long clean tonal shelves. Source has interrupted/chipped marks, connected uneven scrape clusters and small local light/dark breaks. This changes the apparent light distribution even where broad median colors are already close.",
+      "layer": "Primarily BACKGROUND_CACHE: draw_room floor marks/scuffs/scraped patch and rear/side bank. Front bank surface is CONTACT_FOREGROUND because _basin_rim shares its construction. It is not an ankle silhouette error.",
+      "present_cause": "Background uses full p.el loops with repeated constant-width alpha layers, five regular floorline paths, low-amplitude floor grain plus42uniform hairline scratches, and66similarly structured right-scrape polygons. Bank pigment varies smoothly; local source-like connected chipped structure remains sparse. W5 is wall-only and did not address these inherited M ground details.",
+      "bounded_repair": "Keep the analytic floor fields and E opaque floor-color shadow first. Re-author only source-observed ground-mark segments and right scrape into attached uneven ribbon/patch groups with variable width, a few missing intervals and local pigment contrast, rather than whole closed uniform ellipses or global noise. On the existing bank, vary compact attached cut/pigment faces without moving the load-bearing inner boundary or making detached fins. Freeze the coherent background/front change before one eventual cache bake; inspect actual8098 then endpoint cameras."
+    }
+  ],
+  "lighting_diagnostic": {
+    "method": "11x11 original-pixel RGB medians at12preselected design points. No fitting or render input generated. Local marks can affect a median; this is not a graphics gate.",
+    "samples": [
+      {
+        "xy_design": [
+          250,
+          346
+        ],
+        "source_rgb11x11": [
+          87.0,
+          90.0,
+          111.0
+        ],
+        "native_rgb11x11": [
+          83.0,
+          86.0,
+          110.0
+        ]
+      },
+      {
+        "xy_design": [
+          320,
+          345
+        ],
+        "source_rgb11x11": [
+          119.0,
+          121.0,
+          137.0
+        ],
+        "native_rgb11x11": [
+          121.0,
+          123.0,
+          141.0
+        ]
+      },
+      {
+        "xy_design": [
+          360,
+          337
+        ],
+        "source_rgb11x11": [
+          130.0,
+          130.0,
+          143.0
+        ],
+        "native_rgb11x11": [
+          128.0,
+          129.0,
+          146.0
+        ]
+      },
+      {
+        "xy_design": [
+          560,
+          337
+        ],
+        "source_rgb11x11": [
+          122.0,
+          121.0,
+          136.0
+        ],
+        "native_rgb11x11": [
+          125.0,
+          126.0,
+          143.0
+        ]
+      },
+      {
+        "xy_design": [
+          700,
+          347
+        ],
+        "source_rgb11x11": [
+          60.0,
+          59.0,
+          87.0
+        ],
+        "native_rgb11x11": [
+          57.0,
+          63.0,
+          91.0
+        ]
+      },
+      {
+        "xy_design": [
+          310,
+          370
+        ],
+        "source_rgb11x11": [
+          68.0,
+          80.0,
+          115.0
+        ],
+        "native_rgb11x11": [
+          58.0,
+          68.0,
+          104.0
+        ]
+      },
+      {
+        "xy_design": [
+          600,
+          393
+        ],
+        "source_rgb11x11": [
+          49.0,
+          61.0,
+          95.0
+        ],
+        "native_rgb11x11": [
+          52.0,
+          63.0,
+          99.0
+        ]
+      },
+      {
+        "xy_design": [
+          400,
+          410
+        ],
+        "source_rgb11x11": [
+          56.0,
+          68.0,
+          102.0
+        ],
+        "native_rgb11x11": [
+          57.0,
+          70.0,
+          107.0
+        ]
+      },
+      {
+        "xy_design": [
+          580,
+          450
+        ],
+        "source_rgb11x11": [
+          44.0,
+          54.0,
+          88.0
+        ],
+        "native_rgb11x11": [
+          46.0,
+          56.0,
+          90.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          350
+        ],
+        "source_rgb11x11": [
+          81.0,
+          78.0,
+          88.0
+        ],
+        "native_rgb11x11": [
+          82.0,
+          79.0,
+          90.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          352
+        ],
+        "source_rgb11x11": [
+          72.0,
+          68.0,
+          80.0
+        ],
+        "native_rgb11x11": [
+          75.0,
+          71.0,
+          82.0
+        ]
+      },
+      {
+        "xy_design": [
+          450,
+          364
+        ],
+        "source_rgb11x11": [
+          51.0,
+          54.0,
+          73.0
+        ],
+        "native_rgb11x11": [
+          51.0,
+          54.0,
+          68.0
+        ]
+      }
+    ],
+    "interpretation": "Do not reset or globally strengthen the lighting from a clean-looking impression. At360,337 source130/130/143 vsnative128/129/146 and at450,350 source81/78/88 vs82/79/90; broad falloff is useful. A left-mid sample310,370 remains10–12RGB darker in native and can be revisited after mark/abrasion geometry. Exact material/light decomposition cannot be inferred from the source raster alone."
+  },
+  "prior_failure_constraints": [
+    "Read qa/basin_r08_revision_review.json D–M, qa/basin_source_rim_review.json, qa/contact_r08b_review.json, qa/floor_field_fit_r04.json and qa/cache_room_w5_r11.json.",
+    "Do not restore D transparent broad shadow: it produced Cycles alpha grain. Preserve E opaque floor emission multiplication.",
+    "Do not repeat foreground-only detached crest fins or merely raise continuous crest amplitude; those failed to repair the underlying surface.",
+    "Preserve M world-position front pigment and D near-ankle boundary-before-triangulation method. Do not apply post-mesh ankle displacement.",
+    "Cache review records aligned canonical/endpoints with only small edge filtering differences. Current visible ground contours are authored source features; no evidence here identifies cache projection as the cause."
+  ],
+  "preserve": [
+    "W5 walls, seam/scuff gains, sun, props and all existing non-ground source",
+    "camera and actor/FX timing",
+    "current ankle/contact occlusion",
+    "coherent connected bank topology and broad floor shadow"
+  ],
+  "limits": "Four exact still pairs plus local8098 native-pixel crops only. No normal-speed or all60-frame review in this ground audit, no claim about original production technology, no visual/scene/final PASS. Proposed corrections not implemented or rendered."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "ONE_ACTUAL_KEY_PARTIAL_LOWER_FIELD_GAIN_RIGHT_REFLECTION_RESIDUAL_OPEN",
+  "candidate": "qa/reproposals/head_r11a.py",
+  "candidate_sha256": "0b1b1ce5a558a72a23adda2ff7c1fc190d9d5eab8173859c72e4b8eecf3805f8",
+  "source_sha256": "5739d7e02fff51ae729be7b1cf450919692c50c79cf40978f0f31161c863fcf7",
+  "actuals": [
+    {
+      "frame": 8098,
+      "png_sha256": "0e4fba213c17ec4f4e9cc660e992d9e2f4a9b8a65bfff2f19c1910b317767716",
+      "receipt": "outputs/source-snapshots/head-r11a/outputs/native-5739d7e02fff51ae/F008098.json",
+      "receipt_sha256": "eac5bef34745d18d5f46d0074a3d6e79e82c42d1b6b2912c55adfc1600cb7b79",
+      "blend_sha256": "cf46b968a9832f19c9dd3d460196191d7a99e2598b15b458296ccb67fffe3926",
+      "build_seconds": 22.818182782000804,
+      "render_seconds": 26.816429750004318,
+      "mesh_objects": 1436,
+      "image_backed_inputs": 0
+    }
+  ],
+  "visual_inspected": [
+    "outputs/compare-head-r11a/HEAD_F008098.png"
+  ],
+  "observed_gain": "Lower central cool band has the source-like darker value and its boundary starts earlier. Center canonicaly44/46/48 actual A55/57/84 versus source55/57/84; old baseline was65/69/94 then61/65/92.",
+  "remaining": "The lower-right reflection still does not reach as far down/left as source. Atcanonical20,42 A56/58/85 versus source73/72/98; old baseline62/66/93, so this local error increased. At-20,38 source53/55/82 versus A65/69/94. Whole-head geometry, features and stroke style remain open.",
+  "cause_reassessment": "Moving the band before side-light is only part of the correction: the existing narrow upright ellipse supplies almost no light at20,38 or20,42. Fit a few ellipse geometry/opacity parameters to sparse source samples, preserving the original color stops and all facial geometry.",
+  "next": "Separate B corrected left band curve plus oriented analytical side illumination; actual8098 before endpoints. No automatic color-metric pass.",
+  "graphics_pass": false,
+  "motion_pass": false,
+  "final_scene_pass": false,
+  "source_image_inputs": 0,
+  "baseline_limit": "Baseline uses the verified native W5 cache; candidate is a direct native render. Outside-head background filtering can differ. Metrics do not assign graphics or motion PASS."
+}

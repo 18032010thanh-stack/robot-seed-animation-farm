@@ -1,0 +1,78 @@
+{
+  "status": "THREE_ACTUAL_KEYS_LOWER_FIELD_GAIN_RETAIN_FOR_INTEGRATION_NOT_FINAL",
+  "candidate": "qa/reproposals/head_r11b.py",
+  "candidate_sha256": "e461ffbe71c61b2993f77542a413941ca2a6a635f3f7d7c5fc5986d7d8c57f84",
+  "source_sha256": "4624831b7bbd38707fcd6f4382a41a709014edb52083531079e5d643ae9a10f7",
+  "actuals": [
+    {
+      "frame": 8058,
+      "png_sha256": "c7a37ce37ce25ea977e1e4de632a10d704d3e43746b67ea735750585d4fdbe96",
+      "receipt": "outputs/source-snapshots/head-r11b/outputs/native-4624831b7bbd3870/F008058.json",
+      "receipt_sha256": "a7b334f09391f1c7a6a885e9b72ff7517a5aedfd1493c135aa46802cbf1de7b7",
+      "blend_sha256": "d52d31b5bac7f09980393ed2734facdf08502d42e6dfa29ff5a111112635083c",
+      "build_seconds": 22.119726320001064,
+      "render_seconds": 27.446917688001122,
+      "mesh_objects": 1386,
+      "image_backed_inputs": 0
+    },
+    {
+      "frame": 8098,
+      "png_sha256": "04be15c2be6fce003c854a376f0e96f92cde1523d705fc1dccf7fe6ad96a3563",
+      "receipt": "outputs/source-snapshots/head-r11b/outputs/native-4624831b7bbd3870/F008098.json",
+      "receipt_sha256": "61ac494e9a11d0fa46fd6c101c278e204783ff29fc3fe428e1bdf6c54c6ec6e1",
+      "blend_sha256": "4eac78fec0ff8f6ace60fc898e5b97097772b990f01a938fc7b4226134ae6ed9",
+      "build_seconds": 23.32101502599835,
+      "render_seconds": 27.339614233002067,
+      "mesh_objects": 1436,
+      "image_backed_inputs": 0
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "0d5464918574d36dd437ead630b01e757a37b2bab63968403ccae86d2ddad037",
+      "receipt": "outputs/source-snapshots/head-r11b/outputs/native-4624831b7bbd3870/F008117.json",
+      "receipt_sha256": "3386a8cbfde08c2b83aa3d39e62d46672a9c98835b3456b451d274c762ac537e",
+      "blend_sha256": "c288b56c5aeee1a3eeaeaaeecf9b1d4e8564defd400e283fc328859c9d790fbb",
+      "build_seconds": 22.304450196999824,
+      "render_seconds": 26.414840696001193,
+      "mesh_objects": 1430,
+      "image_backed_inputs": 0
+    }
+  ],
+  "visual_inspected": [
+    "outputs/compare-head-r11b/HEAD_F008058.png",
+    "outputs/compare-head-r11b/HEAD_F008098.png",
+    "outputs/compare-head-r11b/HEAD_F008117.png"
+  ],
+  "comparison_manifest": "outputs/compare-head-r11b/ARTIFACT_MANIFEST.json",
+  "comparison_manifest_sha256": "7b52df7b5112ac8aca0a8270f57e98f0ab06c5524c230d9369ead4a905109571",
+  "same_source_frame": true,
+  "temporal_shift_frames": 0,
+  "observed_gain": [
+    "The lower crescent is darker on the center/left, with an earlier left boundary and brighter reflected field reaching down the right cheek. The previous A lower-right local regression is corrected at actual8098.",
+    "The same field remains attached at both actual endpoints8058/8117. No new missing facial layer, abrupt band seam or expression-shape change is visible in these three inspected keys.",
+    "Actual8098 canonical center y44/46/48 is55/57/84, matching the sampled source. At(-20,38) B54/56/83 versus source53/55/82, improved from baseline66/70/95. At(20,38) B84/84/105 versus source84/85/108, improved from baseline66/70/95."
+  ],
+  "residuals": [
+    "The band edge and upper illumination are still cleaner and more regular than source. Its lower-right values do not match every pose/sample; the sparse fit is diagnostic only.",
+    "Head outline/crown/curl, brows, eyes, mouth and sweat/stroke style retain inherited geometric discrepancies. This change preserves those authored functions; they are not approved by this material-only gate.",
+    "Only three actual keys have been inspected. Full intermediate field motion and integrated R12 behavior are untested. R11 cloud uses the unchanged old head."
+  ],
+  "method": "A single oriented native radial field reuses the original8 color stops, with ellipse pose and opacity fitted to43 sparse samples at3 observed source poses. Lower crescent is native Bezier geometry/material. No source texture, pixel mesh, reference backplate or generated imagery.",
+  "preserved": "Only draw_head changes; all other functions including draw_chalk_path and all other source files remain exact frozen R11.",
+  "image_backed_inputs": 0,
+  "source_image_inputs": 0,
+  "baseline_limit": "Baseline uses the verified native W5 cache; candidate is a direct native render. Outside-head background filtering can differ. Metrics do not assign graphics or motion PASS.",
+  "decision": {
+    "retain_frozen_candidate": true,
+    "proceed_to_integration_after_other_gates": true,
+    "graphics_pass": false,
+    "motion_pass": false,
+    "final_scene_pass": false,
+    "active_source_changed": false
+  },
+  "published_comparison": {
+    "path": "outputs/delivery/GRAVITY_R11_HEAD_B_COMPARE_F008098.png",
+    "library_file_id": "libfile_28e481ce58c881918849a626f37d167b",
+    "sha256": "0dc76be5b0f782e673c67eff8bf71dd25ccdad19bfaed31369e9fab7addb4c25"
+  }
+}

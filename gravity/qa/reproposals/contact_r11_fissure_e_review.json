@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_NATIVE_FOREGROUND_CANDIDATE_ACTUAL_REVIEW_SEPARATE",
+  "candidate": "qa/reproposals/contact_r11_fissure_e.py",
+  "candidate_sha256": "07a8b701a077cefb5c723d0dc6ce980ba7b23ad1bf5d13009da8e58d0ec0ef9e",
+  "base_contact_D_sha256": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+  "source_sha256": "22b1ac04cc1ba8d425a8062f614797e07afc8f56c2f40329a7bc94386f301618",
+  "snapshot": "outputs/source-snapshots/wide-r11-fissure-e",
+  "scope": "Central foreground fissure only; real reference shot8058\u20138117. Source-observed canonical shape at8098.",
+  "source_evidence": "qa/ground_r11_readonly_review.json",
+  "method": "Two closed native boundary polygons from19sparse design-space rows; variable width and asymmetrical angular turns, tapered lower tail. One narrow translucent outer contour and one graded dark interior. No source image textures, procedural pixel reconstruction, new RNG or background modification.",
+  "adapter_contract": "The frozen room M bank currently emits exactly two fissure strokes at its end. _FissureECanvas delegates every operation unchanged except that exact curve/width4.8+2.7 pair. It emits exactly two replacement native polygons at the same order; any other count/width raises. Near-ankle D producer, globals, bank meshes and subsequent patches are untouched.",
+  "geometry_evidence": "qa/reproposals/contact_r11_fissure_e_geometry.json",
+  "geometry_sha256": "7c45e68194a350d8fb9c822b2f8a368f5aa17206e85baccc722c9daf096adaed",
+  "preservation": "Removing added helpers and replacing the single wrapper call recovers ContactD byte-for-byte. All snapshot files other than contact_native.py equal frozen integratedR11. Native background cache dependency hashes/configuration match existingW5.",
+  "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+  "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+  "cache_rebaked": false,
+  "active_source_changed": false,
+  "renderer": "Blender 4.3.2 Cycles CPU, 3 threads, 16 samples",
+  "reproduction": "In the frozen snapshot: blender -b -t 3 --python-exit-code 1 --python build_scene.py -- --start FRAME --end FRAME --native-room-cache --save-scene --out ABSOLUTE_OUTPUT. Actual keys 8098 and 8117; SOURCE_FREEZE.json contains complete dependency hashes. The existing native W5 cache is required.",
+  "known_limits": "Source has compression/softness and irregular edge values that sparse vector boundaries cannot establish exactly. Actual endpoint/contour and pixel-scope reviews remain mandatory; geometric validity is not a visual PASS."
+}

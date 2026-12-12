@@ -1,0 +1,25 @@
+{
+  "status": "FROZEN_LOWER_FACE_FIELD_CANDIDATE_ACTUAL_PENDING",
+  "source_sha256": "5739d7e02fff51ae729be7b1cf450919692c50c79cf40978f0f31161c863fcf7",
+  "candidate_sha256": "0b1b1ce5a558a72a23adda2ff7c1fc190d9d5eab8173859c72e4b8eecf3805f8",
+  "parent_head_sha256": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+  "evidence": "qa/reproposals/head_r11a_source_field_probes.json",
+  "observed": "In actual8058/8098/8117, source lower-left/center is darker than native, while lower-right stays brighter than native. Current draw order paints a constant cool band after the right illumination, erasing the latter. Source central band begins around canonicaly43 instead of native45.",
+  "changes": [
+    "Move the existing cool surface before the existing right-light field.",
+    "Raise its left shoulder and central boundary using the same two cubic arcs.",
+    "Use a shallow native color gradient from RGB53/55/82 to55/57/84, measured over existing source keys."
+  ],
+  "preserved": [
+    "Head silhouette, pose, expression timing, eyes/brows/mouth/vein/sweat, curl, warm rim and all chalk implementation.",
+    "R11 characterF/contactD/FXK, roomW5, camera and render settings."
+  ],
+  "proof": {
+    "only_changed_head_function": [
+      "draw_head"
+    ],
+    "no_reference_raster_input": true
+  },
+  "gate": "Direct actual8098 first; avoid rebaking W5 merely for an unapproved head candidate. If gain is visible, actual8058/8117 check the unchanged expressions.",
+  "limits": "Current R11 baseline uses native cache; candidate is direct. Background pixels can differ due filtering. No automatic whole-frame locality or quality PASS follows from metrics."
+}
