@@ -6,21 +6,22 @@ def get(url):
  return ur.urlopen(ur.Request(url,headers={'User-Agent':'HouseFilm asset study +https://github.com/18032010thanh-stack/robot-seed-animation-farm'}),timeout=35).read()
 def read(url):
  return json.loads(get(url))
+def acquire(name):
+ if name in ['car-kit','city-kit-suburban','city-kit-industrial','furniture-kit']:
+  page=get('https://kenney.nl/assets/'+name).decode()
+  print(name,[l.strip()[:240] for l in page.splitlines() if '.zip' in l or 'download' in l.lower() or 'CC0' in l][:12])
+  return
+ dest=root/name;dest.mkdir(exist_ok=True)
+ data=read("https://api.polyhaven.com/files/"+name)['gltf']['1k']['gltf']
+ for fn,item in [(name+'.gltf',data),*data.get('include',{}).items()]:
+  target=dest/fn
+  assert dest.resolve() in target.resolve().parents and item['url'].startswith('https://dl.polyhaven.org/')
+  target.parent.mkdir(exist_ok=True,parents=True)
+  raw=get(item['url'])
+  assert hashlib.md5(raw).hexdigest()==item['md5']
+  target.write_bytes(raw)
+ print('VERIFIED',name,sum(i.stat().st_size for i in dest.rglob('*') if i.is_file()))
 def check(q):
- try:
-  if q=='poly':
-   cat=read('https://api.polyhaven.com/assets?t=models')
-   print('MODELS',sorted(k for k in cat if re.search('rock|rubble|debris|rust|garbage|cardboard|trash|barrel|bag|brick|tyre|tire|metal|scrap|pallet|chair|wheel|house|roof|building|car_|_car|garage|monitor|table|desk|concrete|cabinet',k)))
-   print('FORMAT',str(read('https://api.polyhaven.com/files/metal_trash_can').get('gltf',{}).get('1k',{}))[:540])
-  else:
-   page=get('https://kenney.nl/assets/'+q).decode()
-   urls=re.findall(r'href="(https?://[^"]+?\.zip)"',page)
-   print(q,'DOWNLOAD',urls[:1])
-   if urls:
-    payload=get(urls[0]);z=zipfile.ZipFile(io.BytesIO(payload))
-    ns=[m for m in z.namelist() if m.endswith('.glb')]
-    print(q,'MESHES',len(ns),[m.split('/')[-1] for m in ns[:70]])
-    print(q,'LICENSE',[m for m in z.namelist() if 'license' in m.lower()][:3])
-    (root/(q+'.zip')).write_bytes(payload)
- except Exception as e:print('LOOKUP',q,str(e))
-with cf.ThreadPoolExecutor(4) as pool:list(pool.map(check,['poly','car-kit','city-kit-suburban','city-kit-industrial','furniture-kit']))
+ try:acquire(q)
+ except Exception as e:print('LOOKUP',q,repr(e))
+with cf.ThreadPoolExecutor(5) as pool:list(pool.map(check,['car-kit','city-kit-suburban','city-kit-industrial','furniture-kit','trashbag','old_tyre','rusted_wheel_rim_01','metal_trash_can','can_rusted','metal_toolbox','rock_07','metal_office_desk','covered_car']))
