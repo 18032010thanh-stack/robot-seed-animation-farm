@@ -1,0 +1,42 @@
+name: Gravity cel canary
+on:
+  push:
+    branches: [gravity-cel-lab-1212-fa3e]
+    paths: [cel/request.json, .github/workflows/gravity-cel.yml]
+permissions:
+  contents: read
+concurrency:
+  group: gravity-cel-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.ref == 'refs/heads/gravity-cel-lab-1212-fa3e' && github.repository == '18032010thanh-stack/robot-seed-animation-farm'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: cel
+      - name: Preflight
+        working-directory: cel
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          { nproc; free -m; df -h .; } | tee result/host.txt
+          test "$(df -Pm . | awk 'END{print $4}')" -gt 3500
+          test "$(awk '/MemAvailable/{print $2}' /proc/meminfo)" -gt 2000000
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends blender python3-cairo python3-pil python3-numpy ffmpeg > /dev/null
+          blender -b --python-exit-code 1 --python-expr 'import bpy,cairo,PIL,numpy;print(bpy.app.version_string,cairo.version,PIL.__version__)' | tee -a result/host.txt
+      - name: Isolated Cycles shot
+        working-directory: cel
+        run: /usr/bin/python3 RENDER/canary.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cel-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cel/result
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
