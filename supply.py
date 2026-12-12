@@ -8,6 +8,12 @@ def read(url):
  return json.loads(get(url))
 ken={"debris-door":["packs/car-kit/debris-door.glb",19444],"race":["packs/car-kit/race.glb",179560],"sedan-sports":["packs/car-kit/sedan-sports.glb",189920],"wheel-racing":["packs/car-kit/wheel-racing.glb",41520],"building-b":["packs/city-kit-commercial/building-b.glb",117452],"building-c":["packs/city-kit-commercial/building-c.glb",113828],"building-type-b":["packs/city-kit-suburban/building-type-b.glb",158540],"building-type-e":["packs/city-kit-suburban/building-type-e.glb",157316],"beddouble":["packs/furniture-kit/beddouble.glb",23368],"chairdesk":["packs/furniture-kit/chairdesk.glb",39016],"computerkeyboard":["packs/furniture-kit/computerkeyboard.glb",3476],"computerscreen":["packs/furniture-kit/computerscreen.glb",6404],"desk":["packs/furniture-kit/desk.glb",15048]}
 def acquire(name):
+ if name=='car':
+  raw=get("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/CarConcept/GLB/CarConcept.glb")
+  assert raw[:4]==b'glTF'
+  (root/'car.glb').write_bytes(raw)
+  print('SPORT',len(raw),hashlib.sha256(raw).hexdigest())
+  return
  if name in ken:
   fn,size=ken[name]
   target=root/(name+'.glb')
@@ -29,4 +35,4 @@ def acquire(name):
 def check(q):
  try:acquire(q)
  except Exception as e:print('LOOKUP',q,repr(e))
-with cf.ThreadPoolExecutor(5) as pool:list(pool.map(check,list(ken)+['trashbag','old_tyre','rusted_wheel_rim_01','metal_trash_can','can_rusted','metal_toolbox','rock_07','metal_office_desk','covered_car']))
+with cf.ThreadPoolExecutor(5) as pool:list(pool.map(check,['car','building-type-b','building-c','computerscreen','computerkeyboard','chairdesk','beddouble','trashbag','old_tyre','rusted_wheel_rim_01','metal_trash_can','can_rusted','metal_toolbox','rock_07','metal_office_desk','covered_car']))
