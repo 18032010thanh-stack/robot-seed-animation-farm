@@ -229,7 +229,7 @@ def evaluate_frame(n):
     return evaluate(n/FPS)
 
 def numeric_checks():
-    max_contact=0.;max_bone=0.;max_step=0.;states=set();previous=None;events=0
+    max_contact=0.;max_bone=0.;max_step=0.;states=set();previous=None;events=0;step_peaks=[]
     for n in range(N_FRAMES):
         f=evaluate_frame(n)
         for a in f["actors"]:
@@ -251,7 +251,10 @@ def numeric_checks():
             for a,b in zip(previous["actors"],f["actors"]):
                 assert b["counter"]>=a["counter"]
                 if min(f["scene_alpha"],previous["scene_alpha"])>.9:
-                    max_step=max(max_step,max(dist(a["points"][k],b["points"][k]) for k in base.POINT_NAMES))
+                    for k in base.POINT_NAMES:
+                        step=dist(a["points"][k],b["points"][k])
+                        max_step=max(max_step,step)
+                        if step>54.:step_peaks.append((round(step,3),n,a["name"],k,a["state"],b["state"]))
         previous=f
     for ch in CHAPTERS:
         for name,es in ch["events"].items():
@@ -267,7 +270,7 @@ def numeric_checks():
                 events+=1
     assert evaluate_frame(N_FRAMES-1)["counters"]==CONFIG["ending"],evaluate_frame(N_FRAMES-1)["counters"]
     assert max_contact<1e-7 and max_bone<1e-6,(max_contact,max_bone)
-    assert max_step<60.,max_step
+    assert max_step<60.,sorted(step_peaks,reverse=True)[:12]
     for n in (0,47,1020,1562,2376,2436,2964,2998):
         f=evaluate_frame(n);evaluate_frame(2998-n);assert f==evaluate_frame(n)
     return {"frames_checked":N_FRAMES,"visible_lockouts":events,"max_active_contact_error_px":max_contact,"max_3d_arm_length_error_px":max_bone,"max_visible_frame_step_px":max_step,"states":sorted(states),"ending":CONFIG["ending"],"visual_status":"separate visual review required"}
