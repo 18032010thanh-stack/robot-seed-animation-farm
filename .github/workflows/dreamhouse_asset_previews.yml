@@ -1,0 +1,37 @@
+name: Dream House independent asset previews
+on:
+  push:
+    branches: [dreamhouse-asset-research-v1]
+    paths: ['dreamhouse_asset_research/**', '.github/workflows/dreamhouse_asset_previews.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - group: gym
+            ids: GYM-01 GYM-02 GYM-03
+          - group: interior
+            ids: BED-01 DESK-01 CHAIR-01
+          - group: scrap
+            ids: PROP-01 PROP-02
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Blender runtime
+        run: python -m pip install --quiet bpy==4.3.0 numpy==1.26.4
+      - name: Download, validate, pack and render individual assets
+        run: python dreamhouse_asset_research/preview.py ${{ matrix.ids }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dreamhouse-assets-${{ matrix.group }}
+          path: dreamhouse_asset_research/out/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
