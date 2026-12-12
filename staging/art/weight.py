@@ -16,7 +16,7 @@ def bone(p,a,b,w=6,opacity=1,split=0,flash=0):
 def room(p,cache,blue):
  if not 'room' in cache:cache['room']=chamber(236)
  z=cache['room'];p.box(-1500,-900,4000,2400,'24203a')
- with tx(p,992 if blue else -24,0,-1 if blue else 1,0,1):
+ with tx(p,1082 if blue else -24,0,-1 if blue else 1,0,1):
   with tx(p,*z.b[:2],1/z.z):
    p.c.set_source_surface(z.s,0,0);p.c.paint()
   for r,c in [(181,'252541'),(172,'252442')]:
@@ -37,8 +37,8 @@ def room(p,cache,blue):
    for i in range(13):
     for j in range(11):p.el(637+8*i,135+10*j,3,2,'bcbde2a2')
    p.box(7,12,199,81,'254440',K,7)
-   p.box(-380,-520,1940,1500,p.grad((548,344,549),['242a50ae','080e32c8','090b26ee']))
-   p.glow(550,351,354,145,'91c6ff86');p.glow(650,164,239,168,'4b91ef46')
+   p.box(-380,-520,1940,1500,p.grad((548,344,549),['242a5095','080e3282','090b2698']))
+   p.glow(550,351,354,145,'91c6ff63');p.glow(650,164,239,168,'4b91ef46')
   else:
    p.glow(273,174,327,286,'ef932156')
 def child_layout(f):
@@ -132,7 +132,9 @@ def weight(p,f,S,cx,cy,z,cache):
      else:
       t=ease((f-4461)/45)
       with tx(p,-910+577*t,-286+15*t,1.14-.2*t):room(p,cache,False)
-   else:room(p,cache,True)
+   else:
+    with tx(p,0,4):room(p,cache,True)
+    p.glow(296,171,348,216,'8878b221')
    if f<7000:
     rgen=random.Random(951)
     for i in range(12):
@@ -145,3 +147,82 @@ def weight(p,f,S,cx,cy,z,cache):
     crawl(p,f,S)
    else:press(p,f,S)
  if 4567<=f<4596:p.box(-2,0,972,25,'070616');p.box(-2,518,972,26,'070616')
+def rise_layout(f):
+ # Skeletal controls: cranium, hips, knees and foot pivots independently keyed at contacts.
+ h=at(f,(8058,526,179,56),(8074,533,198,56),(8087,542,205,56),(8117,535,221,55),(8145,552,211,56),(8178,518,157,61),(8203,506,125,62),(8226,499,100,64),(8237,500,109,64),(8246,502,116,64),(8251,486,163,66),(8265,507,164,65))
+ x,y,l,u,r,v=at(f,(8058,444,294,399,299,522,282),(8072,440,300,387,282,518,295),(8117,430,302,380,279,514,298),(8144,434,299,385,279,521,296),(8178,449,275,390,321,534,319),(8204,459,246,407,313,536,310),(8236,463,245,411,312,532,312),(8246,464,245,411,312,532,312),(8251,467,307,446,362,537,317),(8265,468,307,449,365,535,317))
+ j=ease((f-8245)/6);a=350+25*j
+ q=ease((f-8152)/50)
+ a+=28*q
+ y-=22*q*(1-j)
+ l+=9*q
+ if 8118<=f<8144:
+  m=ease((f-8120)/21);y-=24*m;l-=5*m;r+=12*m;u+=7*m;v-=13*m
+ if f>=8144 and f<8178:y-=24*(1-ease((f-8144)/34))
+ w,cx,cy=at(f,(8058,960,480,270),(8117,996,481,266),(8144,954,480,250),(8188,929,479,209),(8210,967,483,231),(8238,918,487,233),(8253,905,487,194))
+ cy=at(f,(8058,270),(8117,261),(8144,265),(8178,271),(8220,262),(8246,244),(8253,214))[0]
+ if 8118<=f<8144:w,cx,cy=at(f,(8118,250,445,311),(8143,211,443,307))
+ if 8250<=f<=8255:cy+=sin(f*3.8)*3
+ return (cx,cy,w,0,0),{'Skull':h,'Hip':(x,y,1),'KneeL':(l,u,1),'KneeR':(r,v,1),'FootL':(407-18*j,a,1),'FootR':(489,a,1)}
+def press(p,f,S):
+ hx,hy,r=S['Skull'];x,y=S['Hip'][:2];j=ease((f-8245)/6)
+ ash='b1a5aa';shadow='746d8a';rim='f5c48b';pt=(hx-20,hy+67);a,b=pt
+ p.glow(464,S['FootR'][1],211,71,'ebe3ce59');p.glow(448,S['FootL'][1],114,23,"1a1731b7")
+ for i in range(8):
+  angle=i*2*pi/8;xx=449;yy=353+j*17
+  for k in range(4):
+   xx1=xx+cos(angle)*37;yy1=yy+sin(angle)*14
+   p.line([xx,yy,(xx1,yy1)],'1420389b',1.7);xx,yy=xx1,yy1;angle+=.45*sin(k*3+i)
+ legs=[]
+ for side,i in [('L',-1),('R',1)]:
+  knee=S['Knee'+side][:2];foot=S['Foot'+side][:2];base=(x+12*i,y);legs.append((base,knee))
+  tx0,ty=foot;flop=i==-1 and j>.6
+  p.el(tx0+4,ty,19,4,'1c172ac7')
+  with tx(p,tx0,ty,-1 if flop else 1,0,1):
+   p.path([-7,-18,(-10,-5),(-11,1,-5,2,-4,1),(16,2),(29,0,22,-6,11,-11),(8,-19)],p.grad((3,-14,8,3),['dcc7b7','898298']),K,3)
+   p.line([10,-12,(21,-5)],rim,1.8)
+   for k in range(3):p.line([11+k*3,-2,(9+k*3,-5)],'3a3248',1)
+  joint(p,base,knee,(tx0,ty-15),[21,15.3,12],'484450','222236',None if i<0 and f<8160 else rim,3.4,True)
+  p.line([tx0-11,ty-17,(tx0+10,ty-16)],'222239',1.6)
+ p.path([a-28,b-7,(a+3,b-17,a+23,b-11,a+37,b+9),(x+26,y-9),(x+18,y+16,x-18,y+22,x-30,y-1),(a-47,b+12),(a-47,b-7,a-37,b-2,a-28,b-7)],p.grad((a+17,b-9,x-26,y),['b9a899','6c6375','31334e']),K,4)
+ p.line([a-29,b+2,(x-15,y-25)],'36354798',4)
+ for k in range(6):p.line([a-5+k*4,b+32,(a-12+k*4,b+43)],'393145cd',1.2)
+ p.path([hx-23,hy+28,(a-22,b+3),(a-11,b+18,a+14,b+24,a+23,b+3),(hx+11,hy+39)],ash,K,3)
+ effort=ease((f-8143)/35)
+ for side,i in [('L',-1),('R',1)]:
+  shoulder=a+32*i,b+4;knee=S['Knee'+side][:2]
+  hand=V((386,270) if i<0 else (470,272),(knee[0]-7*i,knee[1]-8 if i>0 else min(knee[1],y+46)),effort)
+  if 8118<=f<8144:hand=(hand[0],hand[1]-ease((f-8118)/12)*48)
+  elbow=V((424,250) if i<0 else (573,295),(a+57*i,b+62),effort)
+  if i<0:
+   shoulder=V((477,238),shoulder,effort)
+   elbow=V((437,248),elbow,effort)
+  if i>0 and effort<.97:
+   joint(p,shoulder,V(shoulder,elbow,.55),elbow,[15,15,12],ash,shadow,rim,2.7)
+   joint(p,elbow,V(elbow,hand,.55),hand,[12,12,9],ash,shadow,rim,2.7,True)
+  else:joint(p,shoulder,elbow,hand,[14,11,9],ash if i>0 else '877f93',shadow,rim,3.2,True)
+  with tx(p,*shoulder,1,atan2(elbow[1]-shoulder[1],elbow[0]-shoulder[0])-pi/2):
+   p.path([-15,19,(-16,-6,-13,-18,-2,-17),(15,-16,17,0,16,20),'Z'],'847785',K,3)
+   p.line([14,19,(12,3,15,-13,1,-15)],rim,1.8)
+  with tx(p,*hand,1,.35*i):
+   p.el(0,0,9,9,ash,K,2.8)
+   for n in range(4):p.line([-5+n*3,-6,(-6+n*3,1)],K,1.1)
+ ex='pant' if f<=8066 or 8165<f<8197 else 'grit' if f<8166 or 8197<=f<8226 or f>=8248 else 'pain' if f<8234 else 'fear'
+ head(p,hx,hy,r,.27 if f<8152 else .19,ex,.09 if f<8070 else -.08,'right','night',f<8120 or f>8220)
+ if f>=8077:p.el(hx-r*.61,hy-r*.52,4,4,'d65966',K,1)
+ if 8233<=f<8248:
+  for i in (-1,1):p.line([hx+9+23*i,hy+4,(hx+9+17*i,hy+39)],'81d3eece',4)
+ if f>=8083:
+  for h,k in legs:
+   bone(p,h,k,4,ease((f-8083)/9),f>=8244,exp(-((f-8242)/4)**2))
+   p.el(h[0],h[1]-7,4.2,4.2,'454354','fff7dd',1.55)
+ if 8098<=f<8220 and not 8118<=f<8144:
+  xx=min(x-17,hx-117);yy=hy+10+effort*52
+  lettering(p,xx,yy,'×50',34)
+  p.line([xx+9,yy+18,(xx+7,yy+63),(xx+2,yy+56)],'fffbf4cb',2)
+ if 8169<=f<=8222:
+  with tx(p,705,225,ease((f-8167)/9)):
+   bone(p,(0,0),(5,146),7.4);p.el(-22,-8,13,12,'23213c','eee6e9',2.3)
+   p.line([-10,-4,(0,6)],'e9effa',2.3)
+   if f>=8200:lettering(p,27,1,'×30',24)
+ if j>.4:p.glow(450,375,133,25,'e6d5c430')
