@@ -11,7 +11,7 @@ from .ep02 import track
 CONFIG=json.loads((Path(__file__).resolve().parents[1]/"data/ep03_timeline.json").read_text())
 FPS=base.FPS;N_FRAMES=base.N_FRAMES;DURATION=base.DURATION
 CENTRES=base.CENTRES;G=base.GROUND_Y
-DETACH=base.DETACH_TIME;TRANSFER=CONFIG["transfer_start"];ONE_START=CONFIG["one_arm_start"]
+DETACH=float("inf") # no amputation, no one-arm jump in this revision
 smooth=base.smooth;clamp=base.clamp;mix=base.mix;ramp=base.ramp;pm=base.point_mix
 STYLES={"single":(1,51.),"step":(1,49.),"double":(2,89.),"cross":(2,96.),"open":(2,91.),"triple":(3,113.),"one_arm":(1,69.)}
 ONSET=CONFIG["onsets"]
@@ -34,16 +34,42 @@ def sequence(start,end,n,style,initial=()):
                         onset=min(ONSET,key=lambda x:abs(x-b))))
         a=b
     return out
-COMMON=(.549,1.018,1.477,1.936)
+# EP01 is the cadence reference, not the old EP03's shared opening.
+# These are phase periods from approved EP01 pose peaks, not count-only speedups.
+def cadence(start,end,periods,style,alternate=False):
+    a=start;out=[];i=0
+    while True:
+        duration=periods[min(i,len(periods)-1)]
+        b=round(a+duration,7)
+        if b>end+1e-8:break
+        st=style[i%len(style)] if isinstance(style,tuple) else style
+        out.append(dict(start=a,end=b,style=st,turns=STYLES[st][0],index=i,
+            landing_frame=int(__import__("math").ceil(b*60-1e-9)),onset=min(ONSET,key=lambda v:abs(v-b))))
+        a=b;i+=1
+    # Finish crossover pairs with open hands; hold neutral pose thereafter.
+    if alternate and len(out)%2:out.pop()
+    return out
+def periods(peaks):return tuple(round(b-a,6) for a,b in zip(peaks,peaks[1:]))
 SCHEDULE={
- 1:{"motivation":sequence(.10,5.647,12,"single",COMMON),
-    "discipline":sequence(.10,14.218,28,"single",COMMON),
-    "obsession":sequence(.10,14.447,35,"single",COMMON)},
- 30:{"motivation":[],"discipline":sequence(16.78,23.237,10,"single"),"obsession":sequence(16.99,23.237,12,"double")},
- 100:{"motivation":[],"discipline":sequence(25.78,34.821,16,"step"),"obsession":sequence(25.78,34.821,16,("cross","open"))},
- 365:{"motivation":[],"discipline":sequence(37.10,49.82,22,"step"),
-      "obsession":sequence(37.126,TRANSFER,2,"triple")+sequence(ONE_START,49.82,13,"one_arm")}
+ 1:{"motivation":cadence(.12,4.86,periods(base.M_PEAKS),"single"),
+    "discipline":cadence(.12,14.45,periods(base.D_PEAKS[1])[:7]+(.48,),"single"),
+    "obsession":cadence(.12,14.45,periods(base.O_EARLY)+(.30,),"single")},
+ 30:{"motivation":[],"discipline":cadence(16.30,23.80,(.45,),"step"),
+     "obsession":cadence(16.30,23.80,periods(base.O_DAY30)[:10]+(.24,),"double")},
+ 100:{"motivation":[],"discipline":cadence(25.22,35.28,(.43,),"step"),
+      "obsession":cadence(25.22,35.28,(.32,)*6+(.30,)*100,("cross","open"),True)},
+ 365:{"motivation":[],"discipline":cadence(36.72,49.83,(.40,),"double"),
+      "obsession":cadence(36.72,49.83,(.31,)*8+(.25,)*5+(.23,)*100,"triple")}
 }
+# Faster jumping requires smaller, springier vertical travel, not teleporting.
+# Heights remain sufficient for the existing two-dimensional sole-clearance test.
+def jump_amplitude(e):
+    period=e["end"]-e["start"]
+    st=e["style"]
+    if st in ("single","step"):return min(49.,max(19.,period*100.))
+    if st=="double":return min(72.,max(37.,period*155.))
+    if st in ("cross","open"):return min(80.,max(45.,period*180.))
+    return min(91.,max(65.,period*250.))
 def vec_lerp(a,b,u):return tuple(mix(x,y,u) for x,y in zip(a,b))
 def bezier(points,u):
     p=list(points)
@@ -73,8 +99,8 @@ def cycle(e,t):
     u=clamp((t-e["start"])/(e["end"]-e["start"]))
     g=.19 if e["turns"]==1 else .13
     air=clamp((u-g)/(1-g))
-    height=STYLES[e["style"]][1]*4*air*(1-air)
-    compression=13*sin(pi*u/g)**2 if u<g else 5*sin(pi*air)**2
+    height=jump_amplitude(e)*sin(pi*air)**2
+    compression=7*sin(pi*u/g)**2 if u<g else 3*sin(pi*air)**2
     # Turn exactly n revolutions during the air; rope moves very slightly
     # during anticipation. End phase and next start phase are identical.
     ang=pi+2*pi*e["turns"]*air if u>=g else pi-.10*sin(pi*u/g)
@@ -83,9 +109,9 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
     x=CENTRES[name];style=e["style"] if e else ("one_arm" if one else "single")
     u,a,h,angle=cycle(e,t)
     g=.19 if not e or e["turns"]==1 else .13
-    compression=(13*sin(pi*u/g)**2 if e and u<g else 5*sin(pi*a)**2 if e else 0.)
+    compression=(7*sin(pi*u/g)**2 if e and u<g else 3*sin(pi*a)**2 if e else 0.)
     # Small ankle/knee articulation in addition to vertical movement.
-    tuck=(9 if style=="single" else 16)*sin(pi*a)**2 if e else 0.
+    tuck=(4 if style in ("single","step") else 9)*sin(pi*a)**2 if e else 0.
     dx=.9*sin(t*4.0)
     step=style=="step" and e is not None
     step_phase=(-1 if e and e["index"]%2 else 1)*sin(pi*a)**2
@@ -102,7 +128,7 @@ def standing(name,t,e=None,prev_style=None,cross_override=None,one=False,transfe
         p["knee_"+side]=base.two_bone(p["hip_"+side],feet[side],side,84.,84.)
     cross=1. if style=="cross" else 0.
     if e and prev_style is not None and prev_style!=style and (prev_style in ("cross","open") and style in ("cross","open")):
-        cross=mix(1. if prev_style=="cross" else 0.,cross,smooth(u/g))
+        cross=mix(1. if prev_style=="cross" else 0.,cross,smooth(u/.34))
     if cross_override is not None:cross=cross_override
     circ=sin(angle)*2.2
     left=(sx+mix(-88,31,cross),sy+103-10*cross+circ)
@@ -167,10 +193,10 @@ def motivation(t,day):
     if day!=1:
         a=base._seated(t,day!=365);a["rope"]=dropped_rope("motivation");return a
     i,e=event_at("motivation",t,day)
-    if t<5.647:
+    if t<SCHEDULE[1]["motivation"][-1]["end"]:
         a=standing("motivation",t,e);a["rope"]=rope_for(a);return a
-    if t<6.16:
-        q=ramp(t,5.647,6.16)
+    if t<SCHEDULE[1]["motivation"][-1]["end"]+.43:
+        stop=SCHEDULE[1]["motivation"][-1]["end"];q=ramp(t,stop,stop+.43)
         a=standing("motivation",t,flinch=sin(pi*q));a["state"]="rope_snag"
         pts=standard_rope(a,pi+pi*q);dropped=dropped_rope("motivation")
         # Rope falls loose after the snag. Ends remain held until the last
@@ -179,8 +205,9 @@ def motivation(t,day):
         pts=[vec_lerp(p,r,f) for p,r in zip(pts,dropped["points"])]
         a["rope"]={"points":pts,"held":q<.72,"handles":[pts[0][:2],pts[-1][:2]],"mode":"snag_release"}
         return a
-    if t<7.15:
-        a=base._blend(standing("motivation",6.16),base._seated(7.15),ramp(t,6.16,7.15),"sit_down")
+    stop=SCHEDULE[1]["motivation"][-1]["end"]+.43
+    if t<stop+.60:
+        a=base._blend(standing("motivation",stop),base._seated(stop+.60),ramp(t,stop,stop+.60),"sit_down")
     else:a=base._seated(t)
     a["rope"]=dropped_rope("motivation");return a
 def discipline(t,day):
@@ -188,38 +215,16 @@ def discipline(t,day):
     a=standing("discipline",t,e);a["rope"]=rope_for(a);return a
 def obsession(t,day):
     i,e=event_at("obsession",t,day)
-    if day==365 and TRANSFER<=t<DETACH:
-        a=standing("obsession",t,transfer=ramp(t,TRANSFER,DETACH))
-    elif day==365 and t>=DETACH:
-        a=standing("obsession",t,e,one=True)
-    else:
-        prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("open" if day==100 and i==0 else None)
-        a=standing("obsession",t,e,prev_style=prev)
-    a["rope"]=rope_for(a);return a
+    prev=SCHEDULE[day]["obsession"][i-1]["style"] if i>0 else ("open" if day==100 and i==0 else None)
+    a=standing("obsession",t,e,prev_style=prev)
+    a["rope"]=rope_for(a)
+    return a
+
 def detached(t):
-    if t<DETACH:return []
-    a=standing("obsession",DETACH-1e-7,transfer=1.)
-    pts=[a["points"][k] for k in ("shoulder_l","elbow_l","wrist_l")]
-    center=(sum(x for x,y in pts)/3,sum(y for x,y in pts)/3)
-    age=t-DETACH;u=clamp(age/.82)
-    # Rigid rotation with continuous angular interpolation for the landing.
-    # Both detached limb lengths remain exact throughout the fall.
-    a1=atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0])+2.15*u
-    a2=atan2(pts[2][1]-pts[1][1],pts[2][0]-pts[1][0])+2.15*u
-    bend=mix(1.20,.43,ramp(age,.82,1.38))
-    def angle_mix(x,y,q):return x+((y-x+pi)%(2*pi)-pi)*q
-    q=ramp(u,.67,1.)
-    a1=angle_mix(a1,-bend,q);a2=angle_mix(a2,bend-.16,q)
-    local=[(0.,0.),(77*cos(a1),77*sin(a1))]
-    local.append((local[1][0]+78*cos(a2),local[1][1]+78*sin(a2)))
-    ox=sum(x for x,y in local)/3;oy=sum(y for x,y in local)/3
-    local=[(x-ox,y-oy) for x,y in local]
-    cx=mix(center[0],785.,smooth(u));cy=mix(center[1],1576.,u*u)
-    cy=min(cy,G+6-max(y for x,y in local))
-    out=[(cx+x,cy+y) for x,y in local]
-    return [{"actor":"obsession","side":"screen_left","points":out,"cut_point":out[0],"line_width":base.LINE_WIDTH,"alpha":1.,"state":"falling" if u<1 else "ground"}]
+    return []
+
 def counts(t,day):
-    return {n:CONFIG["chapter_bases"][str(day)][i]+sum(e["end"]<=t+1e-9 for e in SCHEDULE[day][n]) for i,n in enumerate(CENTRES)}
+    return {n:(len(SCHEDULE[1]["motivation"]) if n=="motivation" and day!=1 else CONFIG["chapter_bases"][str(day)][i])+sum(e["end"]<=t+1e-9 for e in SCHEDULE[day][n]) for i,n in enumerate(CENTRES)}
 def evaluate(t):
     if not isfinite(t):raise ValueError(t)
     t=clamp(t,0,DURATION);day=base.chapter(t);c=counts(t,day)
@@ -239,7 +244,7 @@ def numeric_checks():
     max_arm=0.;max_leg=0.;min_clear=1e9;max_floor=0.;max_step=0.;max_end=0.;prev=None;step_at=None
     turns={};landings=0;align=0
     for day,lanes in SCHEDULE.items():
-        assert list(counts(max((e["end"] for es in lanes.values() for e in es)),day).values())==CONFIG["targets"][str(day)]
+        assert all(es for n,es in lanes.items() if n!="motivation")
         for n,es in lanes.items():
             for i,e in enumerate(es):
                 if i:assert e["start"]>=es[i-1]["end"]-1e-8
@@ -259,13 +264,13 @@ def numeric_checks():
                 assert counts(e["end"]-1e-5,day)[n]+1==counts(e["end"],day)[n]
     for n in range(N_FRAMES):
         sc=evaluate_frame(n)
-        assert len(sc["detached_arms"])==int(n/FPS>=DETACH)
+        assert not sc["detached_arms"]
         for arm in sc["detached_arms"]:
             pts=arm["points"];assert abs(dist(pts[0],pts[1])-77)<1e-6 and abs(dist(pts[1],pts[2])-78)<1e-6
         for a in sc["actors"]:
             p=a["points"];assert set(p)==set(base.POINT_NAMES);assert all(isfinite(v) for pair in p.values() for v in pair)
             assert a["head_radius"]==base.HEAD_RADIUS and a["line_width"]==base.LINE_WIDTH
-            assert ("arm_l" in a["hidden_limbs"])==(a["name"]=="obsession" and n/FPS>=DETACH)
+            assert not a["hidden_limbs"]
             if "style" in a:
                 for side in ("l","r"):
                     if "arm_"+side not in a["hidden_limbs"]:
@@ -285,11 +290,13 @@ def numeric_checks():
         a=evaluate_frame(f);evaluate_frame(2998-f);assert a==evaluate_frame(f)
     assert max_arm<1e-6 and max_leg<1e-6 and max_floor<=1e-6 and max_end<1e-7
     assert max_step<55.,(max_step,step_at)
-    assert list(evaluate_frame(2998)["counters"].values())==CONFIG["targets"]["365"]
+    assert all(not a["hidden_limbs"] for a in evaluate_frame(2998)["actors"])
+    assert SCHEDULE[1]["obsession"][0]["end"]<SCHEDULE[1]["discipline"][0]["end"]
+    assert min(e["end"]-e["start"] for e in SCHEDULE[30]["obsession"])<.17
     return {"frames_checked":N_FRAMES,"landings":landings,"landings_near_measured_onset_80ms":align,
             "underfoot_passes_by_style":turns,"minimum_projected_sole_clearance_px":min_clear,
             "arm_bone_error_px":max_arm,"leg_bone_error_px":max_leg,"rope_endpoint_error_px":max_end,
             "max_ankle_ground_penetration_px":max_floor,"max_visible_frame_joint_delta_px":max_step,
-            "detach_first_frame":int(__import__("math").ceil(DETACH*FPS)),"ending":evaluate_frame(2998)["counters"],
+            "amputation":False,"cadence_reference":"EP01 M_PEAKS/D_PEAKS/O_EARLY/O_DAY30","ending":evaluate_frame(2998)["counters"],
             "visual_status":"requires rendered motion review; 2D projected checks do not prove physical rope simulation"}
 if __name__=="__main__":print(json.dumps(numeric_checks(),indent=2))

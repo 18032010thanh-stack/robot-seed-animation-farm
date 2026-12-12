@@ -9,7 +9,9 @@ import render as original
 from render import paint,line_path,rgba,smooth,clamp
 from render_ep02_park import ParkPreviewRenderer
 from src import ep03
+from rooftop_ep03 import rooftop
 class Episode03(ParkPreviewRenderer):
+    def background(self,winter):return rooftop(self,winter)
     def asset(self,c,name,rect_,tint=None,alpha=1.,src=None,**kw):
         if getattr(self,"_park_background_active",False) and name=="bar":return
         return super().asset(c,name,rect_,tint=tint,alpha=alpha,src=src,**kw)
@@ -22,7 +24,7 @@ class Episode03(ParkPreviewRenderer):
         original.Renderer.headers(self,c,f)
         self.text(c,"WILLFORGE",540,111,25,tracking=8,target_width=258,color=(184,187,192),glow=0)
         lab={1:"SINGLE UNDER",30:"DOUBLE UNDER",100:"CROSSOVER DOUBLE",365:"TRIPLE UNDER"}[f["day"]]
-        if f["time"]>=ep03.DETACH:lab="ONE ARM"
+        if f["day"]==365 and f["time"]>=39.44:lab="TRIPLE SPEED"
         self.text(c,lab,900,527,26,tracking=3,max_width=303,color=(212,75,85),glow=4)
     def captions(self,c,f):
         t=f["time"]
@@ -84,7 +86,7 @@ def main():
     if a.save_scene:shutil.copy2(temp/"EP03_BLENDER_ATLAS.blend",a.output/"EP03_BLENDER_ATLAS.blend")
     del receipt["frames"]
     (a.output/"blender_receipt.json").write_text(json.dumps(receipt,indent=2))
-    (a.output/"render_manifest.json").write_text(json.dumps({"fps":60,"width":1080,"height":1920,"frames":records,"engine":"Blender Cycles planar actors + Skia approved background"},indent=2))
+    (a.output/"render_manifest.json").write_text(json.dumps({"fps":60,"width":1080,"height":1920,"frames":records,"engine":"Blender Cycles planar actors + native 2D rooftop compositor"},indent=2))
     shutil.rmtree(temp)
     print("EP03_COMPOSITE_COMPLETE",len(ns),flush=True)
 if __name__=="__main__":main()
