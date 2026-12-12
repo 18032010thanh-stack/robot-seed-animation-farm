@@ -6,7 +6,7 @@ there is no generic tube around a sharply bent skeleton and no image input.
 """
 from math import sin, cos, pi
 from tools2 import tx, ease, at
-from head_native import draw_head, draw_chalk_path, draw_force_label
+from head_native import draw_head
 
 INK='090817'
 
@@ -46,6 +46,27 @@ def _deform(q, fn):
     return result
 
 
+def _keyshape_delta(current, initial, target, weight):
+    """Add an authored first-pose contour correction, without moving anchors.
+
+    Each cubic keeps its own control points. The correction becomes exactly
+    zero at the established 8098 pose; it is not a straight limb/skeleton warp.
+    """
+    if not (len(current)==len(initial)==len(target)):
+        raise ValueError('Body key contours must have the same cubic topology')
+    result=[]
+    for now,before,want in zip(current,initial,target):
+        if isinstance(now,str):
+            if now!=before or now!=want:raise ValueError('Body key contour command mismatch')
+            result.append(now)
+        elif isinstance(now,(tuple,list)):
+            if not (len(now)==len(before)==len(want)):
+                raise ValueError('Body key contour control point mismatch')
+            result.append(tuple(n+weight*(b-a) for n,a,b in zip(now,before,want)))
+        else:result.append(now+weight*(want-before))
+    return result
+
+
 def draw_character(p,frame,controls):
     if not 8058<=frame<=8117:
         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
@@ -63,8 +84,14 @@ def draw_character(p,frame,controls):
     hip_screen=at(frame,(8058,449,321),(8074,450,328.5),(8087,450,330.5),
                   (8098,450,332),(8117,451,337.5))
     hipdy=_world(frame,*hip_screen)[1]-332
+    # The first frame has a visibly bent elbow and a broad loose shirt front.
+    # Keep the already established late pose instead of straightening the
+    # early arm by interpolating only hand and shoulder translations.
+    early_weight=at(frame,(8058,1),(8074,.6),(8087,.18),(8098,0),(8117,0))[0]
     warp_group='torso'
     def upper(x,y):
+        if warp_group=='seat':
+            return x,y+min(0,hipdy)*early_weight
         if warp_group=='left':
             t=max(0,min(1,(x-406)/55))
             return (x+(hand[0]-398)*(1-t)+(left[0]-463)*t,
@@ -76,12 +103,37 @@ def draw_character(p,frame,controls):
         sx=(left[0]-463)*(1-mix)+dx*.75*mix
         sy=(left[1]-255.5)*(1-mix)+dy*.75*mix
         return x+sx*t,y+sy*t+hipdy*(1-t)
-    def grad(xy,cols):
-        a=upper(*xy[:2]);b=upper(*xy[2:]);return p.grad((*a,*b),cols)
-    def path(q,fill=None,stroke=INK,width=2.2,warp=False):
-        p.path(_deform(q,upper) if warp else q,fill,stroke,width)
-    def line(q,col,w=1.2,warp=False):
-        path(q,None,col,w,warp)
+    def initial_upper(x,y):
+        # R03's exact 8058 mapping, including camera offset, is the reference
+        # for the correction. Targets below are observed SCREEN coordinates.
+        if warp_group=='left':
+            t=max(0,min(1,(x-406)/55))
+            return x-1.75*(1-t)-4*t,y+10.75*(1-t)-24.5*t
+        if warp_group=='right':
+            return 531+(x-538)*65/52,248+(y-273)*46/40
+        if warp_group=='seat':return x,y
+        t=max(0,min(1,(329-y)/71));mix=max(0,min(1,(x-475)/55))
+        return x+(-4*(1-mix)-9.75*mix)*t,y+(-24.5*(1-mix)-24.75*mix)*t-8*(1-t)
+    def grad(xy,cols,early=None):
+        a=(*upper(*xy[:2]),*upper(*xy[2:]))
+        if early is not None and early_weight>0:
+            b=(*initial_upper(*xy[:2]),*initial_upper(*xy[2:]))
+            target=(*_world(8058,*early[:2]),*_world(8058,*early[2:]))
+            a=_keyshape_delta(a,b,target,early_weight)
+        return p.grad(a,cols)
+    def path(q,fill=None,stroke=INK,width=2.2,warp=False,early=None):
+        current=_deform(q,upper) if warp else q
+        if early is not None and early_weight>0:
+            before=_deform(q,initial_upper) if warp else q
+            target=_deform(early,lambda x,y:_world(8058,x,y))
+            current=_keyshape_delta(current,before,target,early_weight)
+        p.path(current,fill,stroke,width)
+    def line(q,col,w=1.2,warp=False,early=None):
+        path(q,None,col,w,warp,early)
+    def pose_color(late,early):
+        if early_weight<=0:return late
+        return ''.join(f'{round(int(late[i:i+2],16)*(1-early_weight)+int(early[i:i+2],16)*early_weight):02x}'
+                       for i in (0,2,4))
 
     # Feet are partly embedded in the depressed floor in this exact source
     # shot. Only the exposed heel/ankle contours are visible.
@@ -115,26 +167,38 @@ def draw_character(p,frame,controls):
     line([399,342,(405,344),(412,343)],'171822',1.05)
 
     # Bent pelvis/seat bridges the two separately authored legs.
+    # Only this covered cloth mass follows the measured early hip lift. Feet
+    # and both lower-leg contours above remain exactly as in the R03 baseline.
+    warp_group='seat'
     path([401,285,(413,284,425,293,438,301),(458,302,479,296,500,291),
           (517,285,528,284,535,289),(533,299,525,305,510,310),
           (491,314,475,320,460,325),(448,329,437,330,425,324),
           (413,319,409,311,405,300),(403,294,400,290,401,285),'Z'],
-         p.grad((435,290,466,325),['444251','383746','272938']),INK,2.5)
+         grad((435,290,466,325),['444251','383746','272938']),INK,2.5,True)
     path([410,302,(425,320,439,323,453,322),(470,318,497,308,516,305),
-          (501,314,475,323,460,327),(441,333,423,326,417,317)],'222332',None)
-    line([413,301,(417,312,421,314,426,316)],'191b2a',1.5)
+          (501,314,475,323,460,327),(441,333,423,326,417,317)],'222332',None,warp=True)
+    line([413,301,(417,312,421,314,426,316)],'191b2a',1.5,True)
 
     # Torso and near collar are tilted into the crouch. Fold contours end
     # within the garment rather than continuing across occluded limbs.
+    warp_group='torso'
     path([480,258,(490,261,503,266,513,268),(526,269,535,273,544,278),
           (547,284,543,290,535,295),(523,303,504,312,486,315),
           (473,318,461,317,450,311),(454,304,463,296,470,284),
           (474,274,476,263,480,258),'Z'],
-         grad((488,263,483,311),['646173','42465e','2d3446']),INK,2.5,True)
+         grad((488,263,483,311),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5,True,
+         early=[475,238,(478,254,486,274,505,276),(517,275,529,269,537,268),
+          (543,272,541,278,532,284),(508,294,484,305,464,315),
+          (456,321,449,323,441,321),(428,319,419,313,416,305),
+          (408,291,432,267,475,238),'Z'])
     path([482,266,(480,277,477,287,469,295),(466,302,458,309,455,311),
-          (468,310,478,300,485,287),(489,277,490,270,482,266)],'292d43',None,warp=True)
-    line([476,261,(482,265),(477,279),(471,289)],'151526',2.3,True)
-    line([483,304,(491,307,504,302,513,299)],'8b8290',1.6,True)
+          (468,310,478,300,485,287),(489,277,490,270,482,266)],'292d43',None,warp=True,
+         early=[430,268,(421,275,416,289,418,301),(421,311,435,316,446,319),
+          (430,315,426,309,425,299),(422,288,426,276,430,268)])
+    line([476,261,(482,265),(477,279),(471,289)],'151526',2.3,True,
+         early=[471,240,(477,244),(473,253),(471,262)])
+    line([483,304,(491,307,504,302,513,299)],pose_color('8b8290','3d4051'),1.6,True,
+         early=[477,284,(483,286,486,283,491,282)])
 
     # Neck and collar opening: most of the right part is hidden by the head.
     path([497,252,(493,262,489,269,485,279),(489,289,503,296,518,289),
@@ -144,7 +208,8 @@ def draw_character(p,frame,controls):
           (519,290,501,296,489,284)],'3d435b',None,warp=True)
 
     # Far arm is folded back toward the chest. It is one clean silhouette
-    # with anatomical elbow, forearm shadow and short sleeve cap.
+    # with anatomical elbow and forearm shadow. The source has an exposed
+    # organic shoulder/forearm fold here, not a rectangular sleeve panel.
     warp_group='right'
     path([531,276,(540,273,550,276,559,282),(568,288,576,294,582,299),
           (589,306,590,311,584,314),(580,317,571,314,564,312),
@@ -154,9 +219,6 @@ def draw_character(p,frame,controls):
           (585,314,578,314,570,311),(551,306,540,301,529,295)],'7c7083',None,warp=True)
     line([539,280,(550,278,560,285,567,289),(579,300)],'f0d0a0',2.6,True)
     line([548,291,(555,298,564,301,568,302)],'746f83',1.4,True)
-    path([530,274,(539,274,548,278,551,283),(548,286,546,290,546,294),
-          (537,291,529,286,526,282),'Z'],'777280',INK,2.0,True)
-    line([531,274,(541,276,547,280,550,283)],'e5c298',2.3,True)
 
     # Loaded near hand / forearm, with explicit knuckle and finger lines.
     warp_group='left'
@@ -165,11 +227,22 @@ def draw_character(p,frame,controls):
           (454,266,454,274,450,278),(439,282,425,286,411,288),
           (404,290,400,286,399,283),(393,283,389,278,387,272),
           (386,268,386,265,388,262),'Z'],
-         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f']),INK,2.3,True)
+         grad((412,260,423,288),['d5c2ae','b9acaf','958d9f'],early=(423,242,413,276)),INK,2.3,True,
+         early=[386.25,269.75,(389.25,265.75,391.25,264.75,394.25,265.75),
+          (398.25,265.75,399.25,270.75,402.25,274.75),
+          (399,268,399.5,252,407,247),(418,242,432,236,443,234.5),
+          (448,238,451,248,447,254),(437,256,427,257,420,260),
+          (416,268,408,286,397.25,290.75),
+          (391.25,290.75,387.25,285.75,385.25,279.75),
+          (384.25,275.75,384.25,272.75,386.25,269.75),'Z'])
     path([399,276,(411,282,427,276,445,273),(449,271,452,270,452,270),
-          (452,279,429,284,411,288),(404,289,401,284,399,281)],'9d94a6',None,warp=True)
+          (452,279,429,284,411,288),(404,289,401,284,399,281)],'9d94a6',None,warp=True,
+         early=[397.25,283.75,(410,276,410,264,421,260),(433,255,445,253,447,253),
+          (445,257,425,260,418,270),(410,282,403,287,397.25,288.75)])
     line([388,262,(393,257,396,258,400,263),(405,268,411,268,418,266),
-          (437,259),(444,259)],'edd0a0',2.6,True)
+          (437,259),(444,259)],'edd0a0',2.6,True,
+         early=[386.25,269.75,(391.25,264.75,394.25,265.75,398.25,270.75),
+          (401,271,397.5,257,406,247),(438,235.5),(443,234.5)])
     line([392,262,(395,264,396,269,399,272),(397,276),(393,272),(390,266)],'3e374a',1.2,True)
     line([397,261,(400,263,402,268,403,271),(400,273)],'3e374a',1.1,True)
     line([387,266,(390,271,391,277,395,279),(398,277)],'3e374a',1.15,True)
@@ -179,34 +252,13 @@ def draw_character(p,frame,controls):
     path([440,257,(448,258,450,254,457,255),(463,256,469,255,475,261),
           (474,268,473,275,467,279),(459,281,450,283,444,282),
           (446,276,445,264,440,257),'Z'],
-         grad((448,256,467,279),['8a8388','706d78','565a6e']),INK,2.2,True)
-    line([443,257,(449,258,452,254,457,255),(469,257)],'f2d3a1',2.5,True)
-    line([442,259,(447,266,447,277,445,280)],'3f3a4d',1.5,True)
+         grad((448,256,467,279),['8a8388','706d78','565a6e'],early=(447,231,462,254)),INK,2.2,True,
+         early=[439,232,(448,231,451,230,458,228),(464,228,467,234,471,233),
+          (471,238,472,245,465,249),(459,252,452,254,448,254),
+          (450,246,447,237,439,232),'Z'])
+    line([443,257,(449,258,452,254,457,255),(469,257)],'f2d3a1',2.5,True,
+         early=[442,232.5,(448,231.5,452,229,458,228.5),(469,233)])
+    line([442,259,(447,266,447,277,445,280)],'3f3a4d',1.5,True,
+         early=[441,234,(448,238,450,248,447,253)])
 
-    expression='pant' if frame<=8069 or frame>=8108 else 'grit'
-    draw_head(p,hx,hy,r,expression=expression,sweat=(frame<8082 or frame>=8108),effort=frame>=8077)
-
-    # Authored chalk overlays. Native strokes and flecks only, no raster mask.
-    if frame>=8083:
-        alpha=ease((frame-8083)/8)
-        p.c.push_group()
-        draw_chalk_path(p,[401,286,(399,282,396,282,396,286),(394,290,398,292,402,290),
-            (419,304),(422,307,423,310,425,311),(428,312,430,308,427,305),
-            (430,305,430,302,427,301),(424,302,425,305,423,304),(406,288),
-            (405,283,401,282,401,286),'Z'],1.7,seed=118)
-        draw_chalk_path(p,[451,301,(447,294,444,299,446,307),(448,316,451,318,455,314),
-            (460,309,462,308,467,307),(490,300,513,294,528,291),
-            (531,293,535,296,538,292),(541,288,537,286,536,283),
-            (539,279,536,274,533,274),(529,272,528,278,528,281),
-            (507,285,480,292,457,298),(455,297,453,298,451,301),'Z'],1.75,seed=119)
-        draw_chalk_path(p,[445,290,(445,294,442,297,438,297),(434,297,431,293,431,289),
-            (431,285,435,282,439,283),(443,283,445,286,445,290),'Z'],1.7,seed=120)
-        draw_chalk_path(p,[431,307,(432,310,429,312,427,310),(425,308,427,305,429,305),
-            (430,305,431,306,431,307),'Z'],1.0,seed=121)
-        p.c.pop_group_to_source();p.c.paint_with_alpha(alpha)
-    if frame>=8090:
-        draw_force_label(p,432,202,'×50',34)
-        draw_chalk_path(p,[416,216,(415,233,416,253,415,265),(410,258),
-            (415,265),(421,258)],1.7,seed=125)
-        draw_chalk_path(p,[494,216,(493,236,495,254,494,269),(489,262),
-            (494,269),(500,261)],1.7,seed=126)
+    draw_head(p,hx,hy,r,source_frame=frame)

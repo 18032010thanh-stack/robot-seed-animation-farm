@@ -1,0 +1,53 @@
+{
+  "schema": "body-pose-repair/1",
+  "status": "IMPLEMENTED_AWAITING_NATIVE_R04_COMPARISON",
+  "source_frame_interval_inclusive": [
+    8058,
+    8117
+  ],
+  "baseline_commit": "3b0a2c8d103c681536a91601dc6e8536ee2a0b76",
+  "body_file": "character_native.py",
+  "body_file_sha256_at_handoff_before_root_head_chalk_integration": "a3c954c91392ee2440f619803f28db7f263fd856e5f5a5dc3fc0427c7cf61d32",
+  "evidence_inspected": [
+    "outputs/compare-r03/GRAVITY_R03_KEYPOSE_COMPARE.png",
+    "outputs/compare-r03/BODY_F8058_CROP.png",
+    "outputs/compare-r03/REFERENCE_F008058.png",
+    "outputs/compare-r03/REFERENCE_F008098.png"
+  ],
+  "observations": [
+    "At8058 the source arm turns upward nearx400–408 before running toward the sleeve atx439–448,y232–254. R03 interpolated only hand/shoulder offsets and straightened this bend.",
+    "At8058 the gray shirt front occupies the left-central hip region and curves down towardx441–460,y321. R03 narrow upper garment exposed a separate U-shaped dark pelvis band.",
+    "The source far bent arm has continuous skin/crease contours; the extra R03 rectangular sleeve cap does not match the visible source."
+  ],
+  "implemented": [
+    "Authored first-pose cubic control points for loaded arm silhouette, shadow and rim; existing fist/finger features retained.",
+    "Authored first-pose short sleeve, cuff and warm rim targets.",
+    "Authored broad early shirt-front and shadow shapes plus subdued early crease; covered seat follows the early measured hip lift.",
+    "First-pose contour corrections blend with weights8058:1,8074:0.6,8087:0.18,8098:0,8117:0. They do not alter the established late body path geometry/materials.",
+    "Removed two unsupported far-arm cap paths at all frames.",
+    "No camera, feet, lower-leg, head call or chalk-block edits."
+  ],
+  "code_level_verification": {
+    "syntax_parsed": true,
+    "source_poses_evaluated_without_render": [
+      8058,
+      8074,
+      8087,
+      8098,
+      8117
+    ],
+    "matching_cubic_topology_and_finite_coordinates": true,
+    "body_path_call_count_before": 36,
+    "body_path_call_count_after": 34,
+    "8098_and_8117_remaining_paths_and_materials_exactly_match_R03": true,
+    "8098_and_8117_only_differences": "Two far-arm cap paths removed.",
+    "head_call_and_old_chalk_suffix_byte_identical_at_handoff": true
+  },
+  "limits": [
+    "No Blender render was run for this body change; code-level contour checks are not visual quality approval.",
+    "The late8098/8117 garment baseline is intentionally retained except for the unsupported far cap; its remaining visual deviations still need native artifact review.",
+    "Keyshape correction is scoped to this reference interval and the established chamber camera/body anchors, not a validated general-purpose rig.",
+    "Private reference coordinate crops were analysis aids only; they are not render inputs or output artifacts."
+  ],
+  "next_gate": "Root integrates head/chalk corrections, freezes R04 and renders exact8058/8098/8117. Inspect elbow curvature, sleeve junction, shirt hem versus underlying seat, far-arm overlap and unchanged foot contacts. No scene-final flag until actual image and motion checks."
+}

@@ -115,6 +115,70 @@ def _material_wear(p, fill, amplitude=.12, scale=.5, alpha_variation=0):
     mat['room_surface_wear']=True
 
 
+FLOOR_FIELD = {
+    # Fitted against 401 median source samples, excluding actor and contact
+    # details. These are a few shader parameters, never source image pixels.
+    # Full method and predicted errors: qa/floor_field_fit_r04.json.
+    'y_knots': (320.,350.,410.,470.,550.),
+    'base_linear_rgb': (
+        (.0092159213,.0114165008,.0590097839),
+        (.0205963788,.0286006914,.0804386578),
+        (.0162114224,.0237611552,.0726698915),
+        (.0150536477,.0223487864,.0692305349),
+        (.0219204696,.0297185451,.0771585996)),
+    'warm': (452.8887414,343.4014880,196.5165409,21.1530374,3.6588816,
+             (.1978524995,.1829973587,.1612172754)),
+    'cool': (439.4966439,365.0,234.1409006,158.8653557,2.0,
+             (.0285559939,.0419452249,.0859369658)),
+}
+
+
+def _encode_linear_rgb(values):
+    return tuple(12.92*c if c<=.0031308 else 1.055*c**(1/2.4)-.055
+                 for c in values)+(1.,)
+
+
+def _floor_lighting(p, fill):
+    """Replace opaque glow overlays with two fitted fields in the floor shader.
+
+    Each field is exp(-elliptical_radius ** power), scaled in linear RGB.
+    The blue ambient field extends into the foreground; the warm field is
+    localized around the source contact area and has no opacity plateau.
+    """
+    if not hasattr(p,'_materials'):
+        return
+    mat=p._material(fill);nodes=mat.node_tree.nodes;links=mat.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    uv=next(n for n in nodes if n.bl_idname=='ShaderNodeUVMap')
+    separate=nodes.new('ShaderNodeSeparateXYZ');links.new(uv.outputs['UV'],separate.inputs[0])
+    old=emission.inputs['Color'].links[0]
+    color_socket=old.from_socket;links.remove(old)
+    def math_node(operation,a,b=None):
+        node=nodes.new('ShaderNodeMath');node.operation=operation
+        for index,value in enumerate((a,b)):
+            if value is None:continue
+            if isinstance(value,(int,float)):node.inputs[index].default_value=value
+            else:links.new(value,node.inputs[index])
+        return node.outputs[0]
+    for field in (FLOOR_FIELD['warm'],FLOOR_FIELD['cool']):
+        cx,cy,sx,sy,power,coefficient=field
+        dx=math_node('DIVIDE',math_node('SUBTRACT',separate.outputs['X'],cx),sx)
+        dy=math_node('DIVIDE',math_node('SUBTRACT',separate.outputs['Y'],cy),sy)
+        radius2=math_node('ADD',math_node('MULTIPLY',dx,dx),math_node('MULTIPLY',dy,dy))
+        exponent=radius2 if power==2 else math_node('POWER',radius2,power/2)
+        value=math_node('POWER',2.718281828459045,math_node('MULTIPLY',exponent,-1))
+        field_color=nodes.new('ShaderNodeMixRGB');field_color.blend_type='MULTIPLY'
+        field_color.inputs[0].default_value=1
+        field_color.inputs[1].default_value=(*coefficient,1)
+        links.new(value,field_color.inputs[2])
+        addition=nodes.new('ShaderNodeMixRGB');addition.blend_type='ADD'
+        addition.inputs[0].default_value=1
+        links.new(color_socket,addition.inputs[1]);links.new(field_color.outputs['Color'],addition.inputs[2])
+        color_socket=addition.outputs['Color']
+    links.new(color_socket,emission.inputs['Color'])
+    mat['analytic_floor_field']='R04: two fitted scalar fields; no raster inputs'
+
+
 def draw_room(p):
     """Emit the chamber at the original camera layout; caller owns finalize()."""
     r = random.Random(269933)
@@ -359,15 +423,12 @@ def draw_room(p):
     _poly(p,[(354,303),(416,302),(416,310),(354,310)],'735137','242538',1.5)
     p.line([358,295,(416,295)],'b091636e',1.1)
     floor_poly=[(-400,330),(536,306),(1360,319),(1360,900),(-400,900)]
-    floor_fill=p.grad((0,310,0,670),[
-        (0,'212641'),(.11,'202b4a'),(.25,'273253'),(.47,'1f2747'),(1,'111b34')])
+    floor_fill=p.grad((0,320,0,550),[
+        ((y-320)/230,_encode_linear_rgb(rgb))
+        for y,rgb in zip(FLOOR_FIELD['y_knots'],FLOOR_FIELD['base_linear_rgb'])])
     _poly(p,floor_poly,floor_fill,None)
+    _floor_lighting(p,floor_fill)
     _material_wear(p,floor_fill,.10,.63)
-    # Keep the far-left floor dark while retaining the source's brighter band
-    # around x240–550. One broad smooth white ellipse was the R02 error.
-    _soft_field(p,466,340,330,55,[(0,'bbb5c85b'),(.25,'bbb5c857'),
-                (.60,'bbb5c83e'),(.78,'bbb5c826'),(.88,'bbb5c800'),(1,'bbb5c800')])
-    p.glow(450,365,320,100,'7287bc2d')
 
     # Authored source floor divisions. Most apparent curves are broad, faint
     # perspective circles; a bright fan of radial grid lines is absent.
@@ -451,4 +512,24 @@ def draw_room(p):
     p.c.restore()
     p.box(-400,-400,1760,1300,p.grad((486,269,657),
           [(0,'07091d00'),(.42,'07091d00'),(.73,'070b232c'),(1,'0409208c')]))
+
+
+def draw_contact_foreground(p):
+    """Source-observed foreground earth lip, drawn after the actor.
+
+    Anchored to the verified initial-wide contact around (450,350). Later
+    contacts must be compared before reusing it under a different pose/camera.
+    It conceals only the bottom edge of the loaded feet; it does not replace
+    the foot geometry or cover upper ankle errors.
+    """
+    p.path([364,350.5,(373,352.5,394,354.4,415,354.5),
+            (438,355.5,463,356,484,354.5),(508,353.5,525,351.5,533,349.8),
+            (533,352.2),(523,355,508,356.5,485,357.5),
+            (462,359,435,359,414,358),(393,357.5,373,355,364,352.3),'Z'],
+           p.grad((375,354,530,354),['302c39e8','383342ec','6f6477d9']),None,0)
+    p.path([415,350.4,(420,348.8,425,349.1,429,351.8),
+            (421,352.5),(415,351.8),'Z'],'5b4d59e8',None,0)
+    p.path([484,350.0,(489,348.4,494,348.9,499,351.6),
+            (497,352.5),(485,352.0),'Z'],'7c7387e0',None,0)
+    p.path([373,352.2,(387,354.4,402,355.0,413,355.2)],None,'b3a1ad36',.55)
 

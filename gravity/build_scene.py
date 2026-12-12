@@ -20,8 +20,9 @@ import native_canvas
 sys.modules['ink']=native_canvas
 import tools2
 import weight
-from room_native import draw_room
+from room_native import draw_room, draw_contact_foreground
 from character_native import draw_character, wide_layout
+from rise_fx import draw_rise_fx
 
 
 def chalk_label(p,x,y,text,size,col='fff9d6',stroke='342b42',bold=False):
@@ -45,7 +46,7 @@ weight.lettering=chalk_label
 
 
 def source_id():
-    files=[ROOT/n for n in ('native_canvas.py','build_scene.py','room_native.py','character_native.py','head_native.py','render_config.json')]
+    files=[ROOT/n for n in ('native_canvas.py','build_scene.py','room_native.py','character_native.py','head_native.py','rise_fx.py','render_config.json')]
     files+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()
     for p in files:
@@ -81,7 +82,10 @@ def build(frame,cfg):
     with tools2.tx(canvas,480,270,960/width,-roll):
         with tools2.tx(canvas,-cx,-cy):
             draw_room(canvas)
-            if frame<=8117:draw_character(canvas,frame,controls)
+            if frame<=8117:
+                draw_character(canvas,frame,controls)
+                draw_contact_foreground(canvas)
+                draw_rise_fx(canvas,frame)
             else:weight.press(canvas,frame,controls)
     stats=canvas.finalize()
     # These named controls expose the authored contact/pose coordinates in .blend.

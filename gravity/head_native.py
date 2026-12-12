@@ -33,8 +33,12 @@ def _trace(c,q):
         else:c.line_to(*part)
 
 
-def _anger_mark(p):
+def _anger_mark(p,small=False):
     # Four-lobed red vein at source x507–516.5, y178.5–188; no black ring.
+    if small:
+        # First two grit frames have a compact red spot, before its lobes open.
+        p.el(-26.9,-33.6,2.7,2.8,'b34454',None)
+        return
     with _tx(p,-26.9,-33.6):
         p.path([-1.9,-4.7,(1.6,-4.8),(2.2,-2.8),(4.3,-2.0),
                 (4.5,1.0),(2.3,1.8),(1.6,4.2),(-1.6,4.3),
@@ -44,7 +48,7 @@ def _anger_mark(p):
         p.line([-1.8,-4.0,(1.2,-4.1)],'b54458',.45)
 
 
-def _grit_eyes(p):
+def _grit_eyes(p,draw_brows=True):
     # Both pupils are displaced to screen-right; this is a turned face, not a
     # symmetric emoji. The two eyes have different widths and lid slopes.
     p.path([1.0,-9.0,(12.0,-5.7),(12.0,.5,10.1,4.2,6.3,4.4),
@@ -54,6 +58,10 @@ def _grit_eyes(p):
             (37.1,4.4,35.7,.5,35.2,-6.1),'Z'],INK,None)
     p.path([39.0,-6.1,(41.8,-7.1),(40.6,-4.7),(39.1,-4.8),'Z'],'a69dab',None)
     p.line([32.6,-6.1,(36.3,-7.2,41.0,-9.6,44.6,-11.1)],INK,2.6)
+    if draw_brows:_grit_brows(p)
+
+
+def _grit_brows(p):
     # Thick rounded angry brows; the right one rises steeply towards the rim.
     p.line([-1.7,-22.5,(3.9,-19.1,10.7,-14.5,15.0,-10.8)],INK,3.7)
     p.line([32.8,-11.0,(36.9,-16.2,41.7,-20.4,45.1,-23.3)],INK,3.5)
@@ -74,7 +82,7 @@ def _grit_mouth(p):
     p.line([25.2,14.7,(25.2,21.5)],INK,1.0)
 
 
-def _pant_eyes(p,weary):
+def _pant_eyes(p,weary,draw_brows=True):
     # Both source states have heavy upper lids and visible dark pupils. Early
     # brows lift at their inner ends; late brows are almost level, not angry.
     shift=-1.4 if weary else 0
@@ -85,6 +93,10 @@ def _pant_eyes(p,weary):
         p.path([35.3,-4.4,(44.5,-1.8),(43.5,3.3,41.5,5.3,39.1,4.2),
                 (36.7,3.0,35.4,-.2,35.3,-4.4),'Z'],INK,None)
         p.line([33.1,-5.1,(37.3,-3.7,41.5,-2.1,45.8,-1.2)],INK,2.5)
+    if draw_brows:_pant_brows(p,weary)
+
+
+def _pant_brows(p,weary):
     if weary:
         p.line([-5.8,-18.2,(.5,-19.1,8.8,-18.8,14.6,-17.7)],INK,3.0)
         p.line([31.6,-18.7,(36.5,-19.8,42.5,-19.8,47.2,-18.2)],INK,2.9)
@@ -114,28 +126,30 @@ def _pant_mouth(p,weary):
                 (20.7,25.5,19.3,24.8,18.7,23.1),'Z'],'54293f',None)
 
 
-def _pant_cheeks(p):
+def _pant_cheeks(p,opacity=1):
     # Unequal color/size is intentional: the right cheek sits in the light.
     # A short alpha edge softens the marks without any image or raster mask.
     for x,y,rx,ry,color in [(-7.5,13,10,4.5,'44344d'),
                            (46,12.1,6,5.5,'ac7d8b')]:
         with _tx(p,x,y,rx,ry):
-            p.el(0,0,1,1,p.grad((0,0,1),[(0,color+'ff'),(.72,color+'f0'),
-                                        (.94,color+'80'),(1,color+'00')]),None)
+            p.el(0,0,1,1,p.grad((0,0,1),[
+                (stop,color+f'{round(alpha*opacity):02x}')
+                for stop,alpha in ((0,255),(.72,240),(.94,128),(1,0))]),None)
 
 
-def _sweat_marks(p,early):
+def _sweat_marks(p,early,large_scale=1,small_drop=True):
     if early:
         # Two observed drops at8058. The small drop overlaps the silhouette.
-        with _tx(p,-42.1,-27.0):
+        with _tx(p,-42.1,-27.0,large_scale):
             p.path([-.8,-7.2,(-3.0,-3.9,-4.8,.1,-4.6,3.1),
                     (-4.4,8.2,4.5,8.0,4.5,2.4),
                     (4.4,-1.4,1.8,-5.2,-.8,-7.2),'Z'],
                    p.grad((0,-5,0,6),['91a9bb','6d91a7','4d6b82']),INK,.9)
-        with _tx(p,-54,-8.9):
-            p.path([0,-4.0,(-1.5,-1.7,-2.4,1.0,-1.8,2.8),
-                    (-.9,4.9,2.4,3.5,2.3,1.0),
-                    (2.0,-.6,.9,-2.7,0,-4.0),'Z'],'4a5974',INK,.7)
+        if small_drop:
+            with _tx(p,-54,-8.9):
+                p.path([0,-4.0,(-1.5,-1.7,-2.4,1.0,-1.8,2.8),
+                        (-.9,4.9,2.4,3.5,2.3,1.0),
+                        (2.0,-.6,.9,-2.7,0,-4.0),'Z'],'4a5974',INK,.7)
     else:
         # Exact native8117 crop shows this tiny residual mark at(498,194).
         # It was missed by the initial keypose table, which listed no sweat.
@@ -145,14 +159,96 @@ def _sweat_marks(p,early):
                     (.8,-.4,.3,-1.5,0,-2.0),'Z'],'756d7c',INK,.35)
 
 
-def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False):
+def _mixed_path(a,b,t,shift_x=0):
+    """Interpolate corresponding authored contours, not rendered images."""
+    if len(a)!=len(b):raise ValueError('Face transition paths must correspond')
+    result=[a[0]+t*(b[0]+shift_x-a[0]),a[1]+t*(b[1]-a[1])]
+    for pa,pb in zip(a[2:],b[2:]):
+        if isinstance(pa,str):
+            if pa!=pb:raise ValueError('Face transition commands must correspond')
+            result.append(pa)
+        else:
+            if len(pa)!=len(pb):raise ValueError('Face transition controls must correspond')
+            result.append(tuple(va+t*(vb+(shift_x if i%2==0 else 0)-va)
+                                for i,(va,vb) in enumerate(zip(pa,pb))))
+    return result
+
+
+def _relaxing_eyes(p,eye_amount,brow_amount):
+    # The last four teeth frames relax the lids before the open-mouth state.
+    # End contours are the exact existing R03 grit and weary-pant geometry.
+    p.path(_mixed_path(
+        [1,-9,(12,-5.7),(12,.5,10.1,4.2,6.3,4.4),(2.1,4.6,.2,.9,1,-9),'Z'],
+        [1,-3,(11.8,-5),(11.4,.9,8.4,5.1,5.2,4.9),(2.7,4.5,.9,.8,1,-3),'Z'],
+        eye_amount,-1.4),INK,None)
+    p.line(_mixed_path(
+        [-1.4,-10.3,(3,-9.4,9.9,-7.4,14,-5.9)],
+        [-.2,-2.5,(3.9,-3.5,9.4,-4.4,13,-5)],eye_amount,-1.4),INK,2.6+.1*eye_amount)
+    p.path(_mixed_path(
+        [35.2,-6.1,(43.7,-9.7),(44.1,-1,42.9,4.1,40,4.3),
+         (37.1,4.4,35.7,.5,35.2,-6.1),'Z'],
+        [35.3,-4.4,(44.5,-1.8),(43.5,3.3,41.5,5.3,39.1,4.2),
+         (36.7,3,35.4,-.2,35.3,-4.4),'Z'],eye_amount,-1.4),INK,None)
+    p.line(_mixed_path(
+        [32.6,-6.1,(36.3,-7.2,41,-9.6,44.6,-11.1)],
+        [33.1,-5.1,(37.3,-3.7,41.5,-2.1,45.8,-1.2)],eye_amount,-1.4),INK,2.6-.1*eye_amount)
+    p.line(_mixed_path(
+        [-1.7,-22.5,(3.9,-19.1,10.7,-14.5,15,-10.8)],
+        [-5.8,-18.2,(.5,-19.1,8.8,-18.8,14.6,-17.7)],brow_amount),INK,3.7-.7*brow_amount)
+    p.line(_mixed_path(
+        [32.8,-11,(36.9,-16.2,41.7,-20.4,45.1,-23.3)],
+        [31.6,-18.7,(36.5,-19.8,42.5,-19.8,47.2,-18.2)],brow_amount),INK,3.5-.6*brow_amount)
+
+
+def source_face_state(source_frame):
+    """Independent feature timing observed in qa/rise_timing.md.
+
+    Only the source interval actually inspected is supported. Transition
+    amounts are authored interpolation controls, not measured optical flow.
+    """
+    f=int(source_frame)
+    if f!=source_frame or not 8058<=f<=8117:
+        raise ValueError('Source face timing is authored only for integer frames8058–8117')
+    return {
+        'mouth':'pant' if f<=8069 or f>=8116 else 'grit',
+        'eyes':'early' if f<=8067 else 'grit' if f<=8111 else 'relax' if f<=8115 else 'weary',
+        'brows':'early' if f<=8069 else 'grit' if f<=8115 else 'weary',
+        'cheeks':1.0 if f<=8069 else .5 if f<=8071 else 0.0,
+        'sweat':'pair' if f<=8069 else 'reduced' if f<=8071 else 'tiny' if f>=8116 else 'none',
+        'vein':'none' if f<=8069 else 'small' if f<=8071 else 'full',
+        'eye_relax':{8112:.65,8113:.85,8114:1.0,8115:1.0}.get(f,0),
+        'brow_relax':{8112:0,8113:0,8114:.22,8115:.22}.get(f,0),
+        'weary':f>=8116,
+    }
+
+
+def _timed_face(p,state):
+    if state['cheeks']:_pant_cheeks(p,state['cheeks'])
+    if state['eyes']=='early':_pant_eyes(p,False)
+    elif state['eyes']=='weary':_pant_eyes(p,True)
+    elif state['eyes']=='relax':_relaxing_eyes(p,state['eye_relax'],state['brow_relax'])
+    else:
+        _grit_eyes(p,draw_brows=state['brows']=='grit')
+        if state['brows']=='early':_pant_brows(p,False)
+    if state['mouth']=='pant':_pant_mouth(p,state['weary'])
+    else:_grit_mouth(p)
+    if state['vein']!='none':_anger_mark(p,small=state['vein']=='small')
+    if state['sweat']=='pair':_sweat_marks(p,True)
+    elif state['sweat']=='reduced':_sweat_marks(p,True,large_scale=.55,small_drop=False)
+    elif state['sweat']=='tiny':_sweat_marks(p,False)
+
+
+def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False,source_frame=None):
     """Draw the observed crouch head states with the caller's pose transform.
 
     f8098 uses grit, no sweat. Pant/effort=False is the pained8058 face;
     pant/effort=True is the weary8117 face with the persistent red vein.
     Radius is the intended outer radius, including the thick outline.
+    source_frame overrides the manual expression/sweat/effort switches with
+    independently timed observed features; it preserves the R03 key poses.
     """
-    if expression not in ('grit','angry','stern','pant'):
+    state=source_face_state(source_frame) if source_frame is not None else None
+    if state is None and expression not in ('grit','angry','stern','pant'):
         raise NotImplementedError('Head state must be authored against its source pose: '+str(expression))
     if r<=0:raise ValueError('Head radius must be positive')
     with _tx(p,cx,cy,r/56.5):
@@ -188,13 +284,16 @@ def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False):
                 (20,-50.3,38,-35.8,46.2,-20.4)],'f1dcb5',.9)
         p.c.restore()
         p.path(_HEAD,None,INK,3.5)
-        if expression=='pant':
+        if state is not None:
+            _timed_face(p,state)
+        elif expression=='pant':
             if not effort:_pant_cheeks(p)
             _pant_eyes(p,effort);_pant_mouth(p,effort)
         else:
             _grit_eyes(p);_grit_mouth(p)
-        if expression in ('grit','angry') or effort:_anger_mark(p)
-        if sweat:_sweat_marks(p,expression=='pant' and not effort)
+        if state is None:
+            if expression in ('grit','angry') or effort:_anger_mark(p)
+            if sweat:_sweat_marks(p,expression=='pant' and not effort)
 
 
 def _flatten(q,tolerance=.10):
@@ -220,16 +319,23 @@ def _flatten(q,tolerance=.10):
     return samples,closed
 
 
-def draw_chalk_path(p,q,width=1.4,seed=8098):
+def draw_chalk_path(p,q,width=1.4,seed=8098,progress=1):
     """Rough, hollow-capable chalk strokes made of native triangle ribbons.
 
     Every pore is omitted geometry, not a dark overlay or image texture, so
     skin/background remain visible through it. Three tone batches and a dust
     batch keep the object count small. The caller's current clipping applies.
+    progress reveals an arc-length prefix of the unchanged full stroke. Its
+    normals, jitter and pore samples are seeded from the entire original path,
+    so already exposed chalk does not resample or flicker as the prefix grows.
     """
-    if width<=0:return
+    if not math.isfinite(progress) or not 0<=progress<=1:
+        raise ValueError('Chalk progress must be between0 and1')
+    if width<=0 or progress==0:return
     points,closed=_flatten(q)
     if len(points)<2:return
+    lengths=[math.dist(a,b) for a,b in zip(points,points[1:])]
+    limit=sum(lengths)*progress;travelled=0.0;segment_fraction=1.0
     rng=random.Random(seed);batches=[[],[],[],[]]
     # A normal for every sample makes adjoining ribbons continuous; lateral
     # jitter and variable width create the irregular source chalk edges.
@@ -244,8 +350,15 @@ def draw_chalk_path(p,q,width=1.4,seed=8098):
         return centres[i][0]+normals[i][0]*radii[i]*t,centres[i][1]+normals[i][1]*radii[i]*t
     def strip(i,lo,hi,batch):
         a,b,c,d=pt(i,lo),pt(i,hi),pt(i+1,hi),pt(i+1,lo)
+        if segment_fraction<1:
+            c=tuple(v+segment_fraction*(w-v) for v,w in zip(b,c))
+            d=tuple(v+segment_fraction*(w-v) for v,w in zip(a,d))
         batches[batch].extend([(a,b,c),(a,c,d)])
     for i in range(len(points)-1):
+        if progress<1:
+            remaining=limit-travelled
+            if remaining<=0:break
+            segment_fraction=min(1,remaining/lengths[i]) if lengths[i]>0 else 1
         roll=rng.random();batch=0 if roll<.53 else 1 if roll<.94 else 2
         if rng.random()<.23:
             hole=rng.uniform(-.50,.50);half=rng.uniform(.12,.30)
@@ -256,6 +369,7 @@ def draw_chalk_path(p,q,width=1.4,seed=8098):
         if i%3==0 and rng.random()<.55:
             x,y=pt(i,rng.choice((-1,1))*rng.uniform(1.0,1.40));r=rng.uniform(.10,.24)
             batches[3].append(((x-r,y-r*.5),(x+r*.8,y-r),(x+r*.4,y+r)))
+        travelled+=lengths[i]
     colors=('d0d5e9','edf0f5','aab4ce','cad2e5')
     a,b,c,d,e,f=p.c.matrix
     def transform(v):return a*v[0]+c*v[1]+e,b*v[0]+d*v[1]+f
@@ -279,12 +393,32 @@ _GLYPHS={
 }
 
 
-def draw_force_label(p,x,y,text,size=34,seed=8050):
+def _path_length(q):
+    points,_=_flatten(q)
+    return sum(math.dist(a,b) for a,b in zip(points,points[1:]))
+
+
+def _label_progress(char,source_frame):
+    if source_frame is None:return 1.0
+    f=int(source_frame)
+    if f!=source_frame:raise ValueError('Label source_frame must be an integer')
+    if char=='x':return 0 if f<8090 else .25 if f==8090 else .55 if f==8091 else 1
+    if char=='5':return 0 if f<8093 else .18 if f==8093 else .55 if f==8094 else 1
+    if char=='0':return max(0,min(1,(f-8094)/4))
+    raise ValueError('Only the observed x50 label has source-frame timing')
+
+
+def draw_force_label(p,x,y,text,size=34,seed=8050,source_frame=None):
     """Draw x50/×50 or x30/×30. (x,y) is left edge and baseline.
 
     Source-f8098 placement: approximately x=431, baseline y=201, size=34.
     Width is about60 design units and digit cap height about26 design units.
+    Optional source_frame draws x during8090–8092,5 during8093–8095 and0
+    during8095–8098. Fractions interpolate the existing authored glyph paths;
+    individual dust particles are the character overlay's responsibility.
     """
+    if source_frame is not None and str(text).replace('×','x').replace(' ','')!='x50':
+        raise ValueError('Source-frame label timing is authored only for x50')
     with _tx(p,x,y,size/34):
         cursor=0
         for i,char in enumerate(str(text)):
@@ -292,6 +426,12 @@ def draw_force_label(p,x,y,text,size=34,seed=8050):
             if char==' ':cursor+=8;continue
             if char not in _GLYPHS:raise NotImplementedError('Author the actual source chalk glyph: '+char)
             advance,paths=_GLYPHS[char]
+            progress=_label_progress(char,source_frame)
+            lengths=[_path_length(q) for q in paths] if progress<1 else None
+            available=sum(lengths)*progress if lengths is not None else None
             with _tx(p,cursor,0):
-                for j,q in enumerate(paths):draw_chalk_path(p,q,2.9 if char!='x' else 3.0,seed+i*103+j*19)
+                for j,q in enumerate(paths):
+                    amount=1 if lengths is None else max(0,min(1,available/max(.00001,lengths[j])))
+                    draw_chalk_path(p,q,2.9 if char!='x' else 3.0,seed+i*103+j*19,progress=amount)
+                    if lengths is not None:available-=lengths[j]
             cursor+=advance

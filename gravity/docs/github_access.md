@@ -51,3 +51,9 @@ The `/actions/workflows` collection returned a connector allowlist error, althou
 - [Staging workflow](https://github.com/18032010thanh-stack/robot-seed-animation-farm/blob/gravity-staging-r2-fa3e/.github/workflows/gravity-ink.yml), staging source and latest branch run/job/artifact metadata.
 
 The old root AGENTS.md describes the original robot story and asks to use its local skill; the current user's explicit full-reference recreation requirements take precedence over those unrelated old story, quality and resolution defaults. Preserve the old project's sources.
+
+## Hosted execution checkpoint at 2026-12-12 18:13 UTC
+
+R01 run49005003266 received no runner/steps/artifacts and was explicitly replaced while still unexecuted. R02 run49006447824 completed its plan job150735065404 at18:03:55UTC and its render step produced artifact16630804524 at18:08:40UTC. The 5,092,801-byte archive was downloaded and its published SHA256 verified. It contains the actual native PNG, native.blend, Blender receipt and controller receipts. Native frame8098 took11.318 seconds to render on official Blender4.3.2/CyclesCPU. The cloud/local images from the same source differ by only0.0024/0.0021/0.0017 mean RGB levels, consistent with small runtime numerical differences. Both retain known R02 visual errors and are not final.
+
+The whole run may return to `queued` while the downstream assemble job waits for a runner. Inspect individual jobs and artifacts rather than treating run-level `queued` as evidence that no render occurred. Allocation delay cause was not established; no outage, billing or permission diagnosis is claimed. Source persists on the isolated branch. Artifact expiry and retrieval identity are recorded in `qa/github_canary_r02.json`; reference footage is private and never uploaded to the public repository.

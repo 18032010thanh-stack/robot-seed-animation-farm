@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_KEYFRAME_SPEC_ONLY_NOT_RENDERED_OR_APPROVED",
+  "scope": {
+    "frames_inclusive": [
+      8118,
+      8265
+    ],
+    "time_first": 270.6,
+    "time_last": 275.5,
+    "end_exclusive": 275.53333333333336,
+    "fps": 30
+  },
+  "source": {
+    "source_ref": "sediment://file_00000000930881f5a09d639e9b853288",
+    "video_path": "/workspace/scratch/44fca4c34926/upload/YTSave.to_YouTube_Media_JjM6StimdM4_What-If-You-Grew-Up-in-100x-Gravity_001_1080p(5).mp4",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "frame_numbering": "zero-based CFR30; timestamp = frame/30",
+    "extraction": "ffmpeg accurate input seek to frame/30, one full-resolution PNG; preview reduced to960x540 for inspection",
+    "evidence_manifest": "/workspace/scratch/44fca4c34926/private_chamber_reference/evidence_manifest.json",
+    "privacy": "All reference PNGs are private QA evidence, outside repository. Never use them as Blender render textures."
+  },
+  "coordinates": {
+    "units": "960x540 design pixels, top-left origin; multiply by2 for source pixels",
+    "bbox_format": "xmin,ymin,xmax,ymax",
+    "precision": "Manual visual estimates, typically±2–4 design pixels; basin bounds±5–10. Camera parameters below are inferences, not recovered 3D transforms."
+  },
+  "subshots": [
+    {
+      "id": "chamber_leg_insert",
+      "frames_inclusive": [
+        8118,
+        8143
+      ],
+      "duration_seconds": 0.8666666666666667,
+      "observed": "Lower-body insert: face cropped out, gray torso/thighs, both bare feet and depressed floor dominate; two chalk femur outlines remain.",
+      "boundary_evidence": {
+        "first_frame": 8118,
+        "last_frame": 8143,
+        "previous_frame_8117": "/workspace/scratch/44fca4c34926/gravity-reconstruction/gravity/outputs/compare-r03/GRAVITY_R03_KEYPOSE_COMPARE.png (source panel labelled8117 is wide)",
+        "next_frame": 8144
+      },
+      "camera_observed": "Substantially more downward view of ground than preceding wide; feet large and fully visible. During insert, feet shift approximately17px down while upper body rises and crop tightens.",
+      "camera_inference": "A distinct projected layout is required. Initial-wide contact basin aspect~179/26 versus insert~603/177 cannot be reproduced by a uniform crop alone. This could reflect different camera pitch, authored perspective or changed depression geometry; original technology cannot be determined. Apparent additional push-in8118→8143 is roughly1.07–1.10, not an exact camera solution."
+    },
+    {
+      "id": "chamber_rise_and_buckle",
+      "frames_inclusive": [
+        8144,
+        8265
+      ],
+      "duration_seconds": 4.066666666666666,
+      "observed": "Hard cut back to wide at8144. Protagonist rises under strain, explanatory right femur graphic appears, and final sample shows an asymmetric folded-left-leg stance. Background progressively shifts lower and grows modestly.",
+      "boundary_evidence": {
+        "previous_frame": 8143,
+        "first_frame": 8144,
+        "last_sample": 8265
+      },
+      "camera_inference": "Samples are consistent with one wide shot that reframes/pushes in. No additional cut was established in this six-frame review; do not claim exhaustive frame-by-frame cut detection."
+    }
+  ],
+  "keyframes": [
+    {
+      "frame": 8118,
+      "seconds": 270.6,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008118.png",
+      "observed": {
+        "crop": "Head only lower chin/neck at top; face, x50 label and downward arrows outside view. Right elbow extends past frame-right.",
+        "landmarks": {
+          "left_fist": [
+            132,
+            40,
+            218,
+            141
+          ],
+          "left_sleeved_forearm": [
+            190,
+            28,
+            438,
+            167
+          ],
+          "torso_bottom": [
+            263,
+            180,
+            653,
+            322
+          ],
+          "left_trouser_cuff": [
+            198,
+            351,
+            309,
+            391
+          ],
+          "right_trouser_cuff": [
+            575,
+            303,
+            693,
+            383
+          ],
+          "left_bare_foot": [
+            220,
+            375,
+            363,
+            457
+          ],
+          "right_bare_foot": [
+            535,
+            355,
+            700,
+            446
+          ],
+          "left_contact_anchor": [
+            286,
+            444
+          ],
+          "right_contact_anchor": [
+            625,
+            437
+          ],
+          "basin_bounds": [
+            145,
+            314,
+            749,
+            493
+          ]
+        },
+        "pose": "Deep squat; hands/forearms brace on raised knees. Left screen calf almost vertical, right screen calf diagonal. Both bare forefeet point predominantly screen-right; do not mirror them into two outward-pointing shoes.",
+        "details": "Three toe crease marks, purple ankle shadow bands, dashed stitched trouser hems, strong warm rim along inner calves/ankles. Black oval contact pockets contain tiny pale flecks; right scuffed ground patch is prominent.",
+        "fx": {
+          "left_femur_tip": [
+            181,
+            154
+          ],
+          "left_femur_joint_circle": [
+            376,
+            181,
+            15
+          ],
+          "right_joint_circle": [
+            436,
+            151,
+            29
+          ],
+          "right_femur_end": [
+            792,
+            148
+          ],
+          "style": "Hollow grainy white bone outlines, no cyan fill. Bone graphic positions are authored diagram anchors, not automatically identical to anatomical joints."
+        }
+      },
+      "uncertainty": "Foot contours±3px; basin bounds±8px. The single frame does not establish slipping speed or actual force."
+    },
+    {
+      "frame": 8130,
+      "seconds": 271,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008130.png",
+      "observed": {
+        "crop": "Head remains mostly above frame; more chest/neck replaces chin, torso lifts while knees remain spread.",
+        "landmarks": {
+          "left_hand": [
+            120,
+            108,
+            178,
+            178
+          ],
+          "left_bare_foot": [
+            209,
+            379,
+            359,
+            467
+          ],
+          "right_bare_foot": [
+            537,
+            362,
+            706,
+            454
+          ],
+          "left_contact_anchor": [
+            281,
+            457
+          ],
+          "right_contact_anchor": [
+            625,
+            446
+          ],
+          "torso_lowest": [
+            390,
+            290
+          ],
+          "basin_bounds": [
+            134,
+            319,
+            763,
+            500
+          ]
+        },
+        "pose": "Chest/pelvis higher than8118; forearms have reoriented. Feet remain loaded in the same two ground pockets, with apparent downward image displacement.",
+        "details": "Contact shadows deepen; tiny pale dots in both pockets. A small bright droplet/ring appears near(733,451).",
+        "fx": {
+          "left_joint_circle": [
+            365,
+            146,
+            15
+          ],
+          "right_joint_circle": [
+            439,
+            114,
+            29
+          ],
+          "right_femur_end": [
+            803,
+            149
+          ],
+          "label_visible": false
+        }
+      },
+      "uncertainty": "Whether the tiny ground ring depicts sweat, pressure or another effect is not established without motion/audio context."
+    },
+    {
+      "frame": 8143,
+      "seconds": 271.43333333333334,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008143.png",
+      "observed": {
+        "crop": "Last insert frame; face entirely above image, torso chest/neck edge at top. Left hand presses knee at far-left; right arm mostly cropped.",
+        "landmarks": {
+          "left_bare_foot": [
+            198,
+            382,
+            354,
+            475
+          ],
+          "right_bare_foot": [
+            538,
+            358,
+            714,
+            466
+          ],
+          "left_contact_anchor": [
+            277,
+            465
+          ],
+          "right_contact_anchor": [
+            629,
+            457
+          ],
+          "torso_lowest": [
+            395,
+            249
+          ],
+          "basin_bounds": [
+            125,
+            321,
+            780,
+            512
+          ]
+        },
+        "pose": "Pelvis/torso lifted roughly70px relative to8118; both knees still deeply bent. Feet remain planted, ankles and toe silhouettes remain clearly visible.",
+        "details": "Source calf hems stay irregular with dashed dark stitching. Ground basin occupies most of lower image; source contains long asymmetric slab cracks, no evenly spaced spokes.",
+        "fx": {
+          "left_joint_circle": [
+            357,
+            166,
+            17
+          ],
+          "right_joint_circle": [
+            439,
+            200,
+            30
+          ],
+          "right_femur_end": [
+            818,
+            149
+          ],
+          "note": "Joint circles now fall below the bone necks. The graphic has rotated/rearticulated during the lift."
+        }
+      },
+      "uncertainty": "Approximate camera push inferred from changing foot/plinth scale must be separated from actual pose deformation."
+    },
+    {
+      "frame": 8144,
+      "seconds": 271.46666666666664,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008144.png",
+      "observed": {
+        "crop": "First returned wide frame; full character and room visible.",
+        "landmarks": {
+          "head_bounds": [
+            486,
+            133,
+            605,
+            254
+          ],
+          "head_center": [
+            546,
+            194
+          ],
+          "curl_bounds": [
+            543,
+            109,
+            574,
+            134
+          ],
+          "left_hand": [
+            379,
+            295,
+            401,
+            319
+          ],
+          "right_elbow": [
+            581,
+            279,
+            610,
+            306
+          ],
+          "left_foot_contact": [
+            410,
+            376
+          ],
+          "right_foot_contact": [
+            491,
+            376
+          ],
+          "basin_bounds": [
+            356,
+            362,
+            546,
+            392
+          ],
+          "window_quad": [
+            [
+              347,
+              124
+            ],
+            [
+              457,
+              145
+            ],
+            [
+              457,
+              232
+            ],
+            [
+              347,
+              222
+            ]
+          ],
+          "vent_bounds": [
+            381,
+            54,
+            429,
+            103
+          ],
+          "vault_lower_edge_y": 339
+        },
+        "pose": "Still low squat, but body higher and knees/hips organized more upright than8098. Angry eyes, clenched teeth and red anger mark.",
+        "fx": {
+          "label_bounds": [
+            433,
+            193,
+            493,
+            222
+          ],
+          "down_arrow_ends": [
+            [
+              413,
+              292
+            ],
+            [
+              500,
+              289
+            ]
+          ],
+          "left_joint_circle": [
+            452,
+            326,
+            8
+          ],
+          "right_femur_end": [
+            548,
+            309
+          ],
+          "right_separate_femur_visible": false
+        }
+      },
+      "camera_inference": "Relative to8098, background landmarks are lower and somewhat larger. Simple screen-space fit is approximately1.05–1.08scale plus translation, but the values are not a solved 3D camera. Do not apply old initial-wide foreground lip without checking transformed contacts."
+    },
+    {
+      "frame": 8190,
+      "seconds": 273,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008190.png",
+      "observed": {
+        "crop": "Wide room retained; protagonist nearly upright but knees remain deeply bent. A second explanatory femur occupies right side.",
+        "landmarks": {
+          "head_bounds": [
+            447,
+            42,
+            575,
+            170
+          ],
+          "head_center": [
+            511,
+            106
+          ],
+          "curl_bounds": [
+            515,
+            20,
+            539,
+            44
+          ],
+          "left_shoulder": [
+            425,
+            197
+          ],
+          "right_shoulder": [
+            546,
+            207
+          ],
+          "left_hand": [
+            389,
+            302,
+            413,
+            327
+          ],
+          "right_hand": [
+            528,
+            295,
+            552,
+            322
+          ],
+          "left_foot_contact": [
+            412,
+            390
+          ],
+          "right_foot_contact": [
+            494,
+            390
+          ],
+          "basin_bounds": [
+            351,
+            376,
+            551,
+            408
+          ],
+          "window_visible_left_edge": [
+            [
+              349,
+              132
+            ],
+            [
+              348,
+              229
+            ]
+          ],
+          "vent_bounds": [
+            381,
+            59,
+            431,
+            106
+          ]
+        },
+        "pose": "Hands rest against lower thighs/knees, arms long and loaded; torso upright with modest lean, legs still spread. Angry brows/eyes and red mark, tooth-grid mouth. Faint chest stencil begins100…; final glyph not established from this inspection.",
+        "fx": {
+          "label_bounds": [
+            432,
+            168,
+            494,
+            197
+          ],
+          "down_arrow_ends": [
+            [
+              413,
+              262
+            ],
+            [
+              500,
+              264
+            ]
+          ],
+          "thigh_bones_bounds": [
+            392,
+            267,
+            553,
+            329
+          ],
+          "right_diagram_bounds": [
+            655,
+            173,
+            736,
+            370
+          ],
+          "right_diagram_head_circle": [
+            673,
+            190,
+            15
+          ],
+          "right_diagram_sparkle_region": [
+            702,
+            138,
+            714,
+            190
+          ],
+          "x30_visible": false
+        }
+      },
+      "camera_inference": "Background shifts down slightly versus8144 while head rises strongly: much of the change is body extension, not camera alone."
+    },
+    {
+      "frame": 8265,
+      "seconds": 275.5,
+      "evidence": "/workspace/scratch/44fca4c34926/private_chamber_reference/REFERENCE_F008265.png",
+      "observed": {
+        "crop": "Tighter/lower-background composition; full head and both asymmetric legs visible. Room remains same family.",
+        "landmarks": {
+          "head_bounds": [
+            451,
+            56,
+            593,
+            195
+          ],
+          "head_center": [
+            522,
+            126
+          ],
+          "curl_bounds": [
+            519,
+            29,
+            552,
+            57
+          ],
+          "left_shoulder": [
+            439,
+            219
+          ],
+          "right_shoulder": [
+            565,
+            246
+          ],
+          "left_open_hand": [
+            458,
+            347,
+            481,
+            391
+          ],
+          "left_knee_region": [
+            431,
+            384,
+            471,
+            417
+          ],
+          "left_foot_contact": [
+            404,
+            457
+          ],
+          "right_trouser_cuff": [
+            518,
+            426,
+            553,
+            444
+          ],
+          "right_foot_contact": [
+            536,
+            456
+          ],
+          "basin_bounds": [
+            347,
+            443,
+            579,
+            478
+          ],
+          "window_visible_left_edge": [
+            [
+              355,
+              171
+            ],
+            [
+              354,
+              269
+            ]
+          ],
+          "vent_bounds": [
+            390,
+            97,
+            434,
+            145
+          ],
+          "vault_lower_edge_y": 395
+        },
+        "pose": "Asymmetric recovery/buckled stance: screen-left thigh drops and lower leg folds back left, with a near-vertical distal foot/toe at ground; screen-right leg bears weight. Left hand hangs down near bent leg with visible fingers. This is not a symmetric squat pose.",
+        "details": "Head again angry with tooth-grid mouth; no long tear tracks visible. Shirt chest stencil remains dark and partly distorted. Feet are partly obscured by shallow ground depression.",
+        "fx": {
+          "thigh_bones_bounds": [
+            434,
+            302,
+            565,
+            415
+          ],
+          "left_joint_circle": [
+            465,
+            312,
+            9
+          ],
+          "right_joint_circle": [
+            468,
+            338,
+            9
+          ],
+          "label_x50_visible": false,
+          "right_separate_femur_visible": false
+        }
+      },
+      "camera_inference": "Window/vent/baseboard move markedly lower and grow relative to8190; observed reframe must be reproduced alongside collapse/recovery pose. A camera-only transform cannot account for the changed legs."
+    }
+  ],
+  "integration_constraints": [
+    "Reuse the approved character/room family assets, but author the insert's projected contours and ground view explicitly; no uniform source-frame crop substitute.",
+    "Keep feet bare with asymmetric, source-specific silhouettes. Their large insert views will expose generic shoe shapes or poorly joined ankles.",
+    "Bone overlays must follow the observed drawn graphic, including joint circles moving below necks; do not assume an anatomical X-ray rig automatically matches.",
+    "The source contact basin is much deeper/more visible in the insert. Initial-wide occlusion geometry is not yet validated for closeup or later shifted contacts.",
+    "Source remains private. Evidence PNGs are inspection assets only; Blender scene must contain no image-backed source input.",
+    "No scene implementation, room edits or renders were performed for this analysis."
+  ],
+  "remaining_precision_gaps": [
+    "Six requested exact keyframes were reviewed; intermediate motion, exact onset/disappearance of tears, x30, graphic fragmentation and left-leg buckle were not densely remeasured here.",
+    "Prior saved interval research includes sparse observations around273.6,274.1,274.6,275.1s; use those notes for continuity, then inspect only the necessary missing exact frames when implementing.",
+    "Camera focal length, world scale, tilt and original renderer cannot be uniquely recovered from these frames. Screen landmarks are evidence; proposed camera interpretations are explicitly uncertain.",
+    "No audio was analyzed. No normal-speed movement approval or visual quality gate is claimed."
+  ]
+}

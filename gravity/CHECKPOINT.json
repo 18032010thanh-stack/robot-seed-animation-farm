@@ -9,7 +9,7 @@
     "start_frame": 8058,
     "end_frame": 8117,
     "fps": 30,
-    "gate": "R03_KEYPOSES_REVIEWED_FAIL_NO_MOTION_RENDER_YET"
+    "gate": "R04_KEYPOSES_IMPROVED_REMAINING_GARMENT_AND_ANKLE_ERRORS"
   },
   "completed": [
     "Read supplied MASTER and audited reusable controller",
@@ -27,29 +27,33 @@
     "Five measured source poses recorded for8058\u20138117",
     "R03 first/middle/last source poses rendered and directly compared; no final PASS",
     "Exact expression switchframes8070/8116 and chalk reveal progression inspected",
-    "Private reference AAC extraction and no-trim stream-copy mux verified for packet, PCM and timestamp integrity"
+    "Private reference AAC extraction and no-trim stream-copy mux verified for packet, PCM and timestamp integrity",
+    "R04 exact8058/8098/8117 native stills rendered and compared; floor/early elbow improved, still not final",
+    "GitHub native R02 frame8098 artifact downloaded; SHA256, native receipt and near-identical local/cloud pixels verified"
   ],
   "in_progress": [
-    "R04 early bent elbow and shirt contour repair",
-    "R04 floor analytic light-field repair",
-    "Observed expression and progressive chalk timing implementation"
+    "R05 observed sleeve fold, broad shirt and ankle correction",
+    "Exact next subshot8118\u20138265 observations; no newscene implementation",
+    "Single bounded EEVEE performance check on existing real R03 scene; no production renderer change"
   ],
   "next": [
-    "Correct remaining first-cut pose/lighting/timing errors",
-    "Render real contiguous source interval after targeted fixes",
-    "Retrieve Github canary artifact when runner is allocated"
+    "Review R05 affected body regions at exact source frames",
+    "Render real contiguous source interval8058\u20138117 for motion and FX QA",
+    "Verify cloud assembly receipt and preserve versioned evidence"
   ],
   "limitations": [
-    "No scene has passed final graphics and motion gates",
-    "GitHub native R01 received no runner at last check; not a renderer failure",
-    "Full action specification remains incomplete",
-    "Audio listening is unavailable; ASR is an automatic draft"
+    "GitHub render now verified; queue delay cause was not diagnosed. Assembly waiting for its runner at last check.",
+    "Zero scenes have final graphics+motion approval",
+    "Full action specification and production remain incomplete",
+    "No human-like listening pass; original AAC PCM/packets/timing preservation verified"
   ],
   "run": {
     "id": 49006447824,
     "commit": "f65a407d84823944d7c48c661998d7fe2554d8d0",
     "runner": "ubuntu-22.04",
-    "state_last_observed": "queued",
-    "artifact_count_last_observed": 0
+    "state_last_observed": "render succeeded with artifact; assembly queued",
+    "artifact_count_last_observed": 2,
+    "frame_artifact_id": 16630804524,
+    "frame_artifact_verified": true
   }
 }
