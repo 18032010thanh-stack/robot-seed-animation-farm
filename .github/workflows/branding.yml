@@ -1,0 +1,26 @@
+name: WILLFORGE Blender branding
+on:
+  push:
+    branches: [willforge-branding-v1]
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender fonts-dejavu-core
+      - name: Render original geometry
+        run: blender -b -t 4 --python-exit-code 1 --python branding/render.py
+      - name: Verify
+        run: |
+          blender --version | head -1 > out/branding/receipt.txt
+          sha256sum out/branding/*.png >> out/branding/receipt.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-branding-${{ github.run_id }}
+          path: out/branding/
+          if-no-files-found: error
