@@ -1,6 +1,6 @@
 {
   "schema": "gravity-office-actors/1",
-  "version": "office_adult_pair_r12_1",
+  "version": "office_adult_pair_r13_1",
   "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
   "frames": [
     309,
@@ -31,11 +31,11 @@
     },
     {
       "frame": 311,
-      "x": 448,
-      "y": -176,
+      "x": 468,
+      "y": -114,
       "radius": 22,
       "edge_score": null,
-      "observation": "off-screen/insertion extrapolation or manually inspected key; not automated fit"
+      "observation": "R13 partial-entry control constrained by source feet at x427–469,y0–27; head is outside frame, so these are inferred staging controls, not a measured visible head."
     },
     {
       "frame": 312,
@@ -323,11 +323,11 @@
     },
     {
       "frame": 346,
-      "x": 700,
-      "y": -205,
+      "x": 712,
+      "y": -130,
       "radius": 48,
       "edge_score": null,
-      "observation": "off-screen/insertion extrapolation or manually inspected key; not automated fit"
+      "observation": "R13 partial-entry control constrained by source lower legs/feet at top edge ending around y140; head is outside frame, so these are inferred staging controls, not a measured visible head."
     },
     {
       "frame": 347,
@@ -447,8 +447,8 @@
     ],
     [
       311,
-      419,
-      -169
+      453,
+      -107
     ],
     [
       312,
@@ -552,8 +552,8 @@
     ],
     [
       346,
-      665,
-      -195
+      656,
+      -125
     ],
     [
       347,
@@ -651,7 +651,7 @@
   "stage_depth_track": {
     "309": 5.62923336,
     "310": 5.749493083,
-    "311": 5.37646703,
+    "311": 4.2,
     "312": 4.51015608,
     "316": 2.503681167,
     "317": 2.357362452,
@@ -699,5 +699,13 @@
     "method": "Native evaluated ray constraints on head extents, halo, chest, pelvis, arms and feet; retain environment occlusion; set depth and uniform illustration scale together; smooth inward within visible blocks",
     "numeric_external_obstructions": 0,
     "status": "REQUIRES_SAVED_REPLAY_AND_ACTUAL_GITHUB_RENDER"
-  }
+  },
+  "r13_candidate_repairs": [
+    "V1 goldface side portrait ported from confirmed5476a23 authored vectors to native Blender meshes on one curved head-bone support.",
+    "Main spherical head uses a broad native vertical pigment wash; front face is not invented on source rear views316/350. Corridor head yaw exposes the observed side facial chart.",
+    "Hero hovering ankle IK targets corrected separately for entry, first room/corridor and lower room; adult silhouette outlines strengthened.",
+    "Partial entry311/346 controls explicitly remeasured from visible feet rather than extrapolating unseen head tracks.",
+    "All world-depth stage tracks retained from R12. No architecture/chair/ceiling visibility disabled."
+  ],
+  "r13_partial_entry_depth_note": "F311 source feet now project in-frame; native saved-scene rays found ceiling before feet at4.60m. Joint illustration depth reduced to4.20m while preserving projected head/body scale, without disabling room occlusion."
 }

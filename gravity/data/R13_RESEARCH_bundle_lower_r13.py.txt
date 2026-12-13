@@ -1,0 +1,42 @@
+from pathlib import Path
+import numpy as np,json
+from scipy.optimize import least_squares
+O=Path('/workspace/scratch/0caf86e1af75/office_research')
+exec((O/'refit_source340_consistent.py').read_text().split('# Same rail center')[0])
+a=json.loads((O/'camera340_measured_True.json').read_text());b=json.loads((O/'candidate_lower_motion_r13.json').read_text())
+# Shared real room/props, two independent camera poses; same fixed lens.
+# Gauge: actual floor=0, ceiling=3.94, upper rail=1.25, window plane X=0.
+s340=np.array(a['source']);s350=np.array([[494,180],[778,288],[963,358],[414,754],[749,748],[952,744]])
+col340=np.array([[1323,457],[1407,447],[1437,462]]);col350=np.array([[1357,444],[1453,429],[1484,447]])
+part340=np.array([[1078,840],[1675,734],[653,1038],[1686,851]]);part350=np.array([[1398,972],[1905,743]])
+chair340=np.array([[700,747],[902,741]]);chair350=np.array([[528,709],[848,716]])
+p0=np.r_[np.array(a['camera'][:6])+np.array([0,0,.24,0,0,0]),b['camera'][:6],a['camera'][6],a['camera'][7],1.40368,9.50765,.89746,.69108,4.47895,.68923,4.37554,1.41501,2.51855,.84759,2.10395,1.58923,.70,1.4535]
+lo=np.r_[[1,-15,.3,.2,-.1,-.12]*2,700,1.0,.2,4.,.35,.30,3.,-5,2.,1.05,1.5,.60,.5,-2.,.4,.8]
+hi=np.r_[[15,5,3.3,1.3,.5,.12]*2,2200,3.5,3.,20.,1.6,1.8,8.,5,12.,2.0,4.2,1.15,5.,6.,1.5,2.2]
+def setup(p,which):
+ cam=np.r_[p[:6] if which==0 else p[6:12],p[12]];wp=p[13]
+ win=np.array([[0,j*wp,z] for z in [3.94,1.25] for j in ([0,1,2,3] if which==0 else [1,2,3])])
+ x,y,w,d=p[14:18];col=np.array([[x-w/2,y-d/2,3.94],[x+w/2,y-d/2,3.94],[x+w/2,y+d/2,3.94]])
+ x,y,L,z,width,top=p[18:24];part=np.array([[x,y,z],[x,y+L,z],[x-width/2,y,top],[x,y+L,top]])[:4 if which==0 else 2]
+ x,y,w,z=p[24:28];chair=np.array([[x,y-w/2,z],[x,y+w/2,z]])
+ return cam,[win,col,part,chair]
+def fun(p):
+ arr=[]
+ for n,sources in enumerate([(s340,col340,part340,chair340),(s350,col350,part350,chair350)]):
+  cam,groups=setup(p,n)
+  for w,s in zip(groups,sources):arr.extend(((project(cam,w)-s)/3).ravel())
+ # weak plausible dimensions and temporal lens/physical-scale anchors.
+ for i,value,sigma in [(13,1.7,.5),(16,.9,.3),(17,.7,.3),(21,1.45,.2),(22,2.6,.5),(23,.85,.15),(26,.72,.25),(27,1.5,.25)]:arr.append((p[i]-value)/sigma)
+ return np.array(arr)
+best=None
+for focal in [1007,1350,1700]:
+ start=p0.copy();start[12]=focal
+ r=least_squares(fun,start,bounds=(lo,hi),loss='soft_l1',f_scale=2,max_nfev=3000,x_scale='jac')
+ score=np.linalg.norm(r.fun)
+ if best is None or score<best[0]:best=(score,r)
+r=best[1];p=r.x;print('cost',best[0]);print('params',p.tolist())
+out={'version':'r13_shared_lower_room_two_frame_bundle','variables':['camera340_x_y_z_yaw_pitch_roll','camera350_x_y_z_yaw_pitch_roll','focal_px','window_pitch','column_x_y_width_depth','partition_x_y_length_top_width_worktop','chair_front_x_y_width_top'],'parameters':p.tolist(),'lens_mm':float(p[12])*36/1920,'geometry_global':True,'local_render_invoked':False,'reference_images_in_scene':False,'views':[]}
+for n,sources in enumerate([(s340,col340,part340,chair340),(s350,col350,part350,chair350)]):
+ cam,groups=setup(p,n);errs=[np.linalg.norm(project(cam,w)-s,axis=1).tolist() for w,s in zip(groups,sources)];print('frame',[340,350][n],cam.tolist(),'errors',errs)
+ out['views'].append({'frame':[340,350][n],'camera':cam.tolist(),'source':[s.tolist() for s in sources],'projected':[project(cam,w).tolist() for w in groups],'world':[w.tolist() for w in groups],'errors_px':errs})
+(O/'candidate_lower_bundle_r13.json').write_text(json.dumps(out,indent=2))

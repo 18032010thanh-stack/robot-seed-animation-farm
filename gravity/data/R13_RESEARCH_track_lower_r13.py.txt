@@ -1,0 +1,55 @@
+from pathlib import Path
+import numpy as np,json
+from PIL import Image
+from scipy.ndimage import sobel,uniform_filter
+from scipy.signal import correlate
+from scipy.optimize import least_squares
+O=Path('/workspace/scratch/0caf86e1af75/office_research');B=O.parent
+exec((O/'refit_source340_consistent.py').read_text().split('# Same rail center')[0])
+r=json.loads((O/'candidate_lower_bundle_r13.json').read_text());p=np.array(r['parameters']);data={}
+for f in range(340,355):
+ a=np.asarray(Image.open(B/'office_source'/f'F{f:06d}.png').convert('L'),dtype=float)/255
+ # Gradient magnitude keeps source lighting flashes from changing the tracked geometry.
+ data[f]=np.sqrt(sobel(a,0)**2+sobel(a,1)**2)
+world=np.array(r['views'][0]['world'][1]+r['views'][0]['world'][2][:2]+r['views'][0]['world'][3])
+anchors={340:np.array(r['views'][0]['source'][1]+r['views'][0]['source'][2][:2]+r['views'][0]['source'][3]),350:np.array(r['views'][1]['source'][1]+r['views'][1]['source'][2][:2]+r['views'][1]['source'][3])}
+z=json.loads((O/'candidate_lower_354_r13.json').read_text());anchors[354]=np.array(z['source'][8:13]+z['source'][15:17])
+def track(f,g,xy,range_):
+ im=data[f];nxt=data[g];rad=14;x,y=np.rint(xy).astype(int)
+ if x-rad<0 or y-rad<0 or x+rad>=1920 or y+rad>=1080:return xy,0.
+ temp=im[y-rad:y+rad+1,x-rad:x+rad+1];temp=temp-temp.mean();norm=np.linalg.norm(temp)
+ x0=max(rad,x-range_);x1=min(1919-rad,x+range_);y0=max(rad,y-range_);y1=min(1079-rad,y+range_)
+ crop=nxt[y0-rad:y1+rad+1,x0-rad:x1+rad+1];corr=correlate(crop,temp,mode='valid',method='fft')
+ # Per-patch variance using integral images.
+ k=2*rad+1
+ sums=uniform_filter(crop,k,mode='constant')*k*k;squares=uniform_filter(crop*crop,k,mode='constant')*k*k
+ den=np.sqrt(np.maximum(1e-12,squares[rad:-rad,rad:-rad]-sums[rad:-rad,rad:-rad]**2/(k*k)))*max(norm,1e-9)
+ score=corr/den;dy,dx=np.unravel_index(np.argmax(score),score.shape)
+ return np.array([x0+dx,y0+dy],float),float(score[dy,dx])
+observed={f:a.copy() for f,a in anchors.items()};conf={f:[1.]*len(a) for f,a in anchors.items()}
+for lo,hi in [(340,350),(350,354)]:
+ forward={lo:anchors[lo]};fc={lo:[1.]*7}
+ for f in range(lo+1,hi):
+  items=[track(f-1,f,xy,100 if f<=350 else 185) for xy in forward[f-1]];forward[f]=np.array([a for a,b in items]);fc[f]=[b for a,b in items]
+ backward={hi:anchors[hi]};bc={hi:[1.]*7}
+ for f in range(hi-1,lo,-1):
+  items=[track(f+1,f,xy,100 if f<350 else 185) for xy in backward[f+1]];backward[f]=np.array([a for a,b in items]);bc[f]=[b for a,b in items]
+ for f in range(lo+1,hi):
+  a=forward[f];b=backward[f];delta=np.linalg.norm(a-b,axis=1);c=(np.array(fc[f])+np.array(bc[f]))/2
+  # Reject inconsistent tracks rather than silently bend the 3D room.
+  okay=(delta<22)&(c>.50);t=(f-lo)/(hi-lo);guess=(1-t)*anchors[lo]+t*anchors[hi]
+  observed[f]=np.where(okay[:,None],(a+b)/2,guess);conf[f]=np.where(okay,c,.15).tolist()
+out={'source':'original zero-based PNGs, analysis only; no pixel inputs to runtime','method':'Bidirectional local gradient NCC, independent fixed source endpoint anchors; inconsistent tracks rejected; shared native3D landmark fit','local_render_invoked':False,'frames':[]}
+for f in range(340,355):
+ if f<=350:t=(f-340)/10;init=(1-t)*p[:6]+t*p[6:12]
+ else:t=(f-350)/4;init=(1-t)*p[6:12]+t*np.array(z['camera'][:6])
+ q=observed[f];weights=np.sqrt(np.array(conf[f]));solution=least_squares(lambda c:((project(np.r_[c,p[12]],world)-q)*weights[:,None]).ravel(),init,loss='soft_l1',f_scale=3,max_nfev=500)
+ # Keep independently bundled endpoints exactly rather than refit them from fewer landmarks.
+ if f==340:cam=p[:6]
+ elif f==350:cam=p[6:12]
+ elif f==354:cam=np.array(z['camera'][:6])
+ else:cam=solution.x
+ pred=project(np.r_[cam,p[12]],world);err=np.linalg.norm(pred-q,axis=1)
+ item={'frame':f,'camera':np.r_[cam,p[12]].tolist(),'source_observed':q.tolist(),'confidence':conf[f],'predicted':pred.tolist(),'error_px':err.tolist(),'rejected_count':int(sum(c==.15 for c in conf[f]))}
+ out['frames'].append(item);print(f,'cam',np.round(cam,4).tolist(),'confidence',np.round(conf[f],2).tolist(),'median',round(float(np.median(err)),2))
+(O/'candidate_lower_tracked_motion_r13.json').write_text(json.dumps(out,indent=2))

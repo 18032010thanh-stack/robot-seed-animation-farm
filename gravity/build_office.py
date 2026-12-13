@@ -23,7 +23,7 @@ def source_id():
     paths = [ROOT/name for name in ('build_office.py', 'illustrated_office.py',
              'office_actors.py', 'data/office_actors_309_354.json',
              'data/office_309_354.json', 'volumetric/character.py',
-             'volumetric/materials.py', 'render_config.json')]
+             'volumetric/materials.py', 'native_canvas.py', 'render_config.json')]
     for path in sorted(set(paths)):
         digest.update(path.relative_to(ROOT).as_posix().encode() + b'\0')
         digest.update(path.read_bytes())

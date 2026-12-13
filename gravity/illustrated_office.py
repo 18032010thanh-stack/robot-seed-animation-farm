@@ -30,7 +30,7 @@ from volumetric.materials import linear_rgba
 
 ROOT = Path(__file__).resolve().parent
 CONTRACT_PATH = ROOT / "data" / "office_309_354.json"
-VERSION = "office_native_r12_1"
+VERSION = "office_native_r13_1"
 FRAME_SCOPE = (309, 354)
 REFERENCE_SHA256 = "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b"
 INK = "3d354f"
@@ -112,11 +112,11 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
         mix = _node(t, "ShaderNodeMixRGB", "Subordinate ceiling grid")
         t.links.new(maximum.outputs[0], mix.inputs[0])
         t.links.new(pigment, mix.inputs[1])
-        mix.inputs[2].default_value = linear_rgba("726d6b")
+        mix.inputs[2].default_value = linear_rgba("7d735e")
         pigment = mix.outputs[0]
     if name in {'neutral architecture','chair cool','chair ochre','desk cool','desk warm',
                 'partition cool','partition warm','floor40 wall','column cool return',
-                'column warm face','carpet','ceiling'}:
+                'column warm face','carpet','ceiling'} or ceiling:
         # A common world-space illustration field casts the SAME diagonal
         # window-light shape over wall, column, desk and floor pigment. This
         # replaces disconnected yellow boxes and preserves parallax.
@@ -126,10 +126,10 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
         phase=_node(t,'ShaderNodeMath','Shared window light pitch');phase.operation='MULTIPLY';phase.inputs[1].default_value=1/4.8
         t.links.new(direction.outputs['Value'],phase.inputs[0])
         fract=_node(t,'ShaderNodeMath','Shared light fraction');fract.operation='FRACT';t.links.new(phase.outputs[0],fract.inputs[0])
-        band=_node(t,'ShaderNodeMath','Window light opening');band.operation='LESS_THAN';band.inputs[1].default_value=.37;t.links.new(fract.outputs[0],band.inputs[0])
+        band=_node(t,'ShaderNodeMath','Window light opening');band.operation='LESS_THAN';band.inputs[1].default_value=.25;t.links.new(fract.outputs[0],band.inputs[0])
         falloff=_node(t,'ShaderNodeMapRange','Light enters from actual window wall');falloff.clamp=True
         falloff.inputs['From Min'].default_value=4;falloff.inputs['From Max'].default_value=12
-        falloff.inputs['To Min'].default_value=.86;falloff.inputs['To Max'].default_value=.12
+        falloff.inputs['To Min'].default_value=.75;falloff.inputs['To Max'].default_value=.12
         t.links.new(sep.outputs['X'],falloff.inputs['Value'])
         mask=_node(t,'ShaderNodeMath','Source diagonal surface light');mask.operation='MULTIPLY'
         t.links.new(band.outputs[0],mask.inputs[0]);t.links.new(falloff.outputs['Result'],mask.inputs[1])
@@ -144,6 +144,21 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
         t.links.new(light_mask,wash.inputs[0]);t.links.new(pigment,wash.inputs[1])
         wash.inputs[2].default_value=linear_rgba('b3a899' if ceiling else 'f0dbab')
         pigment=wash.outputs[0]
+    if ceiling:
+        noise=_node(t,'ShaderNodeTexNoise','Native ceiling pigment variation')
+        noise.inputs['Scale'].default_value=1.9;noise.inputs['Detail'].default_value=2.2
+        noise.inputs['Roughness'].default_value=.65
+        t.links.new(geometry.outputs['Position'],noise.inputs['Vector'])
+        amount=_node(t,'ShaderNodeMapRange','Subtle painted ceiling modulation')
+        amount.inputs['To Min'].default_value=.91;amount.inputs['To Max'].default_value=1.06
+        t.links.new(noise.outputs['Fac'],amount.inputs['Value'])
+        mottled=_node(t,'ShaderNodeMixRGB','Native pigment on real ceiling')
+        mottled.blend_type='MULTIPLY';mottled.inputs[0].default_value=1.
+        t.links.new(pigment,mottled.inputs[1]);t.links.new(amount.outputs['Result'],mottled.inputs[2]);pigment=mottled.outputs[0]
+        seam=_node(t,'ShaderNodeMixRGB','Ceiling grid retained above broad illumination')
+        seam.blend_type='MULTIPLY';t.links.new(maximum.outputs[0],seam.inputs[0])
+        t.links.new(pigment,seam.inputs[1]);seam.inputs[2].default_value=(.87,.84,.68,1)
+        pigment=seam.outputs[0]
     if ao:
         occ = _node(t, "ShaderNodeAmbientOcclusion", "Geometry contact occlusion")
         occ.inputs["Distance"].default_value = .35
@@ -406,13 +421,14 @@ def _build_floor(state, level):
     z=-4.5*level
     corridor=level==1
     lower=level==2
+    layout=state['contract'].get('r13_layout',{}).get('lower_floor',{})
     ceiling_height=3.94 if lower else 3.7
-    window_pitch=1.7028142104 if lower else 2.4
+    window_pitch=float(layout.get('window_pitch',1.7028142104)) if lower else 2.4
     b=_Mesh(mats)
     # Open front edge is a deliberate cutaway needed to see the lower storey
     # through the source slab transition. It never uses a reference plate.
     b.box((10.75,38.25,z-.12),(21.5,79.5,.24),16)
-    b.box((10.75,38.25,z+ceiling_height+.04),(21.5,79.5,.08),17)
+    b.box((10.75,38.25,z+ceiling_height+.04),(21.5,79.5,.08),27 if lower else (28 if corridor else 17))
     # Dark structural section crosses the image during each downward wipe.
     # Its depth, seams and light ticks are actual editable 3D geometry.
     if level in (0,1):
@@ -427,40 +443,46 @@ def _build_floor(state, level):
         b.box((0,yy,z+ceiling_height/2),(.18,.13,ceiling_height),1,edge=0,width=.006)
     for zz,thick in ((.09,.17),(1.15 if lower else .91,.20),(ceiling_height-.07,.15)):
         b.box((0,38.25,z+zz),(.19,79.5,thick),1,edge=0,width=.006)
-    first_col=2.5 if corridor else (9.50765 if lower else 10.6)
-    for i in range(9):
+    first_col=2.5 if corridor else (layout.get('column_y',9.50765) if lower else 10.6)
+    for i in range(-1 if lower else 0,9):
         yy=first_col+i*(5.96 if lower else 8.4)
-        b.box((1.40368 if lower else 1.35,yy,z+ceiling_height/2),
-              (.89746 if lower else .78,.69108 if lower else .90,ceiling_height),1,edge=0,width=.009,
+        b.box((layout.get('column_x',1.40368) if lower else 1.35,yy,z+ceiling_height/2),
+              (layout.get('column_width',.89746) if lower else .78,layout.get('column_depth',.69108) if lower else .90,ceiling_height),1,edge=0,width=.009,
               face_mats=[1,1,21,1,22,1])
     # Three furniture banks, using shared chair/lamp meshes rather than copies
     # of source appearance. Only source-visible layout families are built.
-    centers=(4.80,12.0,18.0) if corridor else ((4.47895,10.9,17.2) if lower else (5.65,12.0,18.0))
-    first_y=.60 if corridor else (.68923 if lower else -1.50)
+    centers=(4.80,12.0,18.0) if corridor else ((layout.get('table_x',4.47895),10.9,17.2) if lower else (5.65,12.0,18.0))
+    first_y=.60 if corridor else (layout.get('table_y',.68923) if lower else -1.50)
     objects=[]
     for row in range(8):
         yy=first_y+row*(6.17554 if lower else 8.4)
         for bank,x in enumerate(centers):
             if corridor and bank==1 and row<2:
                 continue  # occupied by the source floor40 wall block
-            _table_bank(b,x,yy,z,length=4.37554 if lower else 6.5,
-                        width=2.51855 if lower else 2.75,top=.84759 if lower else .76,
-                        divider_top=1.41501 if lower else 1.435,warmth=(bank%2==0))
-            for step in ((.9,2.7) if lower else (1.0,3.65,5.75)):
+            _table_bank(b,x,yy,z,length=layout.get('table_length',4.37554) if lower else 6.5,
+                        width=layout.get('table_width',2.51855) if lower else 2.75,top=layout.get('table_top',.84759) if lower else .76,
+                        divider_top=layout.get('divider_top',1.41501) if lower else 1.435,warmth=(bank%2==0))
+            for step in ((layout.get('chair_first_step',.9),layout.get('chair_first_step',.9)+1.8) if lower else (1.0,3.65,5.75)):
                 for side in (-1,1):
                     angle=0 if side<0 else math.pi
                     chair=_instance(collection,state['chair_mesh'],
                         f'OFFICE Floor{level} chair {row}-{bank}-{step}-{side}',
-                        (x+side*2.12,yy+step+(.90 if level==0 else 0),z),angle)
-                    chair.scale.z=.80 if level==0 else (.95 if lower else 1.)
+                        (x+side*(layout.get('chair_side_offset',2.12) if lower else 2.12),yy+step+(.90 if level==0 else 0),z),angle)
+                    chair.scale.z=.80 if level==0 else (layout.get('chair_scale_z',.95) if lower else 1.)
+                    if lower:chair.scale.y=layout.get('chair_scale_y',1.)
                     objects.append(chair)
             for step in ((1.9,) if lower else (2.0,5.2)):
                 for side in (-1,1):
                     lamp=_instance(collection,state['lamp_mesh'],
                         f'OFFICE Floor{level} angle lamp {row}-{bank}-{step}-{side}',
-                        (x+side*.85,yy+step,z+(.89 if lower else .802)),0 if side<0 else math.pi)
+                        (x+side*.85,yy+step,z+(layout.get('table_top',.84759)+.04241 if lower else .802)),0 if side<0 else math.pi)
                     if lower:lamp.scale=(.82,)*3
                     objects.append(lamp)
+    if lower:
+        # Source-visible opaque facade return behind two glazing bays. This
+        # is actual thickness behind the mullions, not a painted window plate.
+        b.box((-.31,5.90,z+ceiling_height/2),(.44,2.30,ceiling_height),29,edge=0,width=.006)
+        b.box((-.31,8.10,z+ceiling_height/2),(.44,2.10,ceiling_height),30,edge=0,width=.006)
     if corridor:
         # Source has a cropped foreground bank in front of the first complete
         # work station. Omitting it exposed a full empty table front at F330.
@@ -506,7 +528,7 @@ def _sky_material():
     remap.inputs['From Min'].default_value=-165;remap.inputs['From Max'].default_value=330
     t.links.new(sep.outputs['Z'],remap.inputs['Value'])
     mix=_node(t,'ShaderNodeMixRGB','Blue dusk gradient')
-    mix.inputs[1].default_value=linear_rgba('546874');mix.inputs[2].default_value=linear_rgba('1d2b46')
+    mix.inputs[1].default_value=linear_rgba('46505f');mix.inputs[2].default_value=linear_rgba('283850')
     t.links.new(remap.outputs['Result'],mix.inputs[0]);t.links.new(mix.outputs[0],emit.inputs['Color'])
     return mat
 
@@ -565,7 +587,12 @@ def _build_city(state):
         (-212,-39,-173,-22,-143,-32),(-132,-72,-102,-68,-78,-52),
         (-42,-146,36,-118,48,-73),(70,-95,104,-75,117,-62),
         (151,-73,178,-60,194,-25),(236,-46,265,-29,277,10),
-        (312,-13,366,36,371,113)]
+        (312,-13,366,36,371,113),
+        (346,125,331,98,301,106),(278,113,287,145,250,143),
+        (225,155,210,132,188,145),(150,169,114,155,85,147),
+        (59,138,39,151,12,146),(-42,152,-66,132,-98,149),
+        (-157,159,-172,121,-203,130),(-252,137,-281,111,-306,122),
+        (-339,133,-356,130,-364,113)]
     curve=[(-364.,113.)];last=Vector(curve[0])
     for seg in segments:
         a=last.copy();c=Vector(seg[:2]);d=Vector(seg[2:4]);end=Vector(seg[4:])
@@ -581,16 +608,16 @@ def _build_city(state):
         def cloud_point(u,v,layer=0):
             return sky_point(cx+u*width/735,cy+v*height/260,-245+layer*.10)
         b.face([cloud_point(u,v) for u,v in curve],2)
-        for patch in range(22):
-            u=rng.uniform(-285,275);v=rng.uniform(45,100)
-            rx=rng.uniform(30,62);ry=rng.uniform(8,22)
-            points=[cloud_point(u+rx*math.cos(i*2*math.pi/40),v+ry*math.sin(i*2*math.pi/40),1+patch*.01) for i in range(40)]
-            b.face(points,3 if patch%4 else 4)
-        # The bottom wash is a smooth shallow crescent, with no hard angular
-        # mountain-shaped points or self-crossing zigzag cloud polygon.
-        points=[cloud_point(-350+i*700/48,104+10*math.sin(i*math.pi/48),2) for i in range(49)]
-        points.extend(cloud_point(350-i*700/48,119+6*math.sin(i*math.pi/48),2) for i in range(49))
-        b.face(points,5)
+        for patch in range(16):
+            u=rng.uniform(-275,270);v=rng.uniform(30,113)
+            rx=rng.uniform(35,84);ry=rng.uniform(9,28)
+            phase=rng.uniform(0,6.28)
+            points=[]
+            for i in range(54):
+                a=i*2*math.pi/54
+                edge=1+.16*math.sin(3*a+phase)+.09*math.sin(5*a-phase)
+                points.append(cloud_point(u+rx*math.cos(a)*edge,v+ry*math.sin(a)*edge,1+patch*.01))
+            b.face(points,3 if patch%5 else 4)
     return b.object(collection,'OFFICE native night skyline and clouds')
 
 
@@ -625,63 +652,71 @@ def _ray_window(camera,px,py,x=.18):
     return camera.location+t*d if t>0 else None
 
 
+def _native_point(values,px,py,*,depth=None,x=None,z=None):
+    right,up,forward=_camera_basis(values);origin=Vector(values['position'])
+    focal=1920*values['lens_mm']/36
+    ray=forward+right*((px-960)/focal)+up*((540-py)/focal)
+    if depth is not None:t=depth
+    elif x is not None:t=(x-origin.x)/ray.x
+    elif z is not None:t=(z-origin.z)/ray.z
+    else:raise ValueError('A real native support plane or depth is required')
+    if t<=0:raise ValueError('Authored office art is behind the construction camera')
+    return origin+ray*t
+
+
 def _fx_network(state,event):
-    mats=state['materials'];level=event['floor'];z=-4.5*level
+    mats=state['materials'];level=event['floor'];floor_z=-4.5*level
     ceiling=3.94 if level==2 else 3.7
     root=bpy.data.objects.new(f'OFFICE impact floor{level}',None)
     state['collection'].objects.link(root)
-    values=_camera_values(state['contract'],event['start']);right,up,forward=_camera_basis(values)
-    origin=Vector(values['position']);focal=1920*values['lens_mm']/36
-    px,py=((890,573),(555,410),(799,302))[level]
-    ray=forward+right*((px-960)/focal)+up*((540-py)/focal)
-    anchor=origin+ray*((.16-origin.x)/ray.x)
-    root.location=anchor
-    impact_height=anchor.z-z
-    rng=random.Random(209+level)
-    b=_Mesh(mats)
-    paths=[]
-    # Authored angular networks use shared anchors and branches. The paths
-    # stay on the glass plane; flying shards below are separate 3D geometry.
-    for branch in range(12):
-        angle=branch*2*math.pi/12+.13
-        length=1.2+1.8*rng.random()
-        pts=[(0,0,0)]
-        for step in range(1,5):
-            d=length*step/4
-            yy=math.cos(angle)*d+rng.uniform(-.24,.24)
-            zz=math.sin(angle)*d*.68+rng.uniform(-.14,.14)
-            zz=min(ceiling-.16-impact_height,max(.12-impact_height,zz))
-            pts.append((0,yy,zz))
-        paths.append(pts)
-        b.polyline(pts,.014+(branch%3)*.005,24)
-        if branch%2==0:
-            p=Vector(pts[2]);q=p+Vector((0,.52*(-1 if branch%4 else 1),.58))
-            b.line(p,q,.011,24)
-    crack=b.object(state['collection'],f'OFFICE floor{level} luminous window cracks');crack.parent=root
-    # The angular glass fragments keep thickness and silhouettes as they
-    # leave the window. Their deterministic motion is keyed in set_frame.
-    debris=[]
-    for i in range(18):
-        yy=rng.uniform(-2.1,2.1);zz=rng.uniform(-1.4,1.2)
-        shape=_Mesh(mats)
-        w=rng.uniform(.12,.50);h=rng.uniform(.10,.42)
-        pts=[(0,-w/2,-h/2),(.035,w/2,-h/4),(.018,w/5,h/2)]
-        shape.face(pts,22 if i%2 else 23);shape.polyline(pts,.006,24,True)
-        shard=shape.object(state['collection'],f'OFFICE floor{level} glass fragment{i}')
+    values=_camera_values(state['contract'],event['start'])
+    right,up,forward=_camera_basis(values);focal=1920*values['lens_mm']/36
+    root.location=(0,0,0)
+    # Each connected edge is authored in the source pane, then reconstructed
+    # once on its real wall plane. It stays in world space through all camera
+    # motion. No random radial branch pattern or source image is rendered.
+    graph=_Mesh(mats)
+    for i,path in enumerate(event.get('fracture_paths_px',[])):
+        points=[_native_point(values,*p,x=.16) for p in path]
+        for point in points:point.z=min(floor_z+ceiling-.08,max(floor_z+.10,point.z))
+        width=.014 if i%4 else .008
+        graph.polyline(points,width,24)
+    crack=graph.object(state['collection'],f'OFFICE floor{level} luminous pane fracture graph')
+    crack.parent=root
+    expanded=None
+    if event.get('expanded_paths_px'):
+        other=_Mesh(mats);iv=_camera_values(state['contract'],event['expanded_paths_frame'])
+        for i,path in enumerate(event['expanded_paths_px']):
+            points=[_native_point(iv,*p,x=.163) for p in path]
+            for point in points:point.z=min(floor_z+ceiling-.08,max(floor_z+.10,point.z))
+            other.polyline(points,.014 if i%4 else .008,24)
+        expanded=other.object(state['collection'],f'OFFICE floor{level} propagated glazing branches')
+        expanded.parent=root
+    # Source first collision frames already contain open wire triangles.
+    # Their actual 3D edge tubes remain transparent in the interior; warm
+    # opaque triangular faces were a different object than source glass.
+    debris=[];depth=float(event.get('wire_depth_m',3.0));rng=random.Random(209+level)
+    for i,points in enumerate(event.get('wire_triangles_px',[])):
+        world=[_native_point(values,*p,depth=depth*(1+.012*i)) for p in points]
+        centre=sum(world,Vector())/len(world);relative=[p-centre for p in world]
+        shape=_Mesh(mats);line_width=depth/focal
+        shape.polyline(relative,line_width*1.0,0,True)
+        shape.polyline([p-forward*line_width*1.03 for p in relative],line_width*.48,26,True)
+        shard=shape.object(state['collection'],f'OFFICE floor{level} source wire glass{i}')
+        shard.parent=root;shard.location=centre
         shard['gravity_expected_foreground_fx']=True
-        shard.parent=root;shard.location=(0,yy,zz)
-        debris.append({'object':shard,'origin':tuple(shard.location),'velocity':(rng.uniform(.8,3.8),rng.uniform(-1.4,1.4),rng.uniform(-.8,2.8)),
-                       'spin':(rng.uniform(-3,3),rng.uniform(-3,3),rng.uniform(-3,3))})
-    # Broad native ceiling slash polygons are floor-attached lighting art.
+        shard['gravity_fx_semantics']='detached native transparent wire glass, source event onset'
+        velocity=right*(.55+.20*i)-up*(3.4+.12*i)+forward*.20
+        debris.append({'object':shard,'origin':tuple(centre),'velocity':tuple(velocity),
+                       'spin':(rng.uniform(-.5,.5),rng.uniform(-.5,.5),rng.uniform(-.6,.6))})
     slash=_Mesh(mats)
-    for i in range(9):
-        yy=anchor.y+rng.uniform(-1,2.0)
-        end_y=yy+rng.uniform(2,8)
-        end_x=rng.uniform(8,19)
-        pts=[(.13,yy,z+ceiling-.008),(end_x,end_y,z+ceiling-.008),(end_x,end_y+rng.uniform(.18,1.0),z+ceiling-.008),(.13,yy+.25,z+ceiling-.008)]
-        slash.face(pts,23)
-    slashobj=slash.object(state['collection'],f'OFFICE floor{level} impact ceiling slashes')
-    return {'root':root,'cracks':crack,'debris':debris,'slashes':slashobj,'event':event}
+    for path in event.get('ceiling_light_polygons_px',[]):
+        points=[_native_point(values,*p,z=floor_z+ceiling-.012) for p in path]
+        slash.face(points,23)
+    slashobj=slash.object(state['collection'],f'OFFICE floor{level} source ceiling light polygons')
+    slashobj['gravity_expected_foreground_fx']=True
+    return {'root':root,'cracks':crack,'expanded':expanded,'debris':debris,
+            'slashes':slashobj,'event':event}
 
 
 def _impact_graphic(state):
@@ -718,12 +753,14 @@ def _make_materials():
             ('partition cool','93838d'),('partition warm','b48e7b'),('attached paper','b2a7bc'),
             ('white ceiling fixture','fffefa'),('floor40 wall','828298'),('floor40 sign','756b5b'),
             ('floor40 number','a7a8c7'),('sign ring','d0bc63'),('plant light','91b987'),
-            ('plant shadow','456963'),('carpet','8c929f'),('ceiling','726a6f'),
+            ('plant shadow','456963'),('carpet','8c929f'),('ceiling','797278'),
             ('structural slab','12121f'),('slab fine joints','1c1b29'),('slab light ticks','bbb9a8'),
             ('column cool return','565466'),('column warm face','a79378'),
-            ('warm light shape','ead1a3'),('luminous crack','fff0a7'),('unlit ceiling panel','8b8aa6')]
+            ('warm light shape','ead1a3'),('luminous crack','fff0a7'),('unlit ceiling panel','8b8aa6'),
+            ('wire glass pale edge','e7dec6'),('lower ceiling','6a6573'),('corridor ceiling','807675'),
+            ('opaque window amber','b6a477'),('opaque window return','6f6757')]
     return [_paint(name,color,far=(i not in (18,19,20,24)),ao=.22 if i in (4,5,16) else 0,
-                   checker=i==16,ceiling=i==17) for i,(name,color) in enumerate(colors)]
+                   checker=i==16,ceiling=i in (17,27,28)) for i,(name,color) in enumerate(colors)]
 
 
 def build(scene,frame=309):
@@ -827,6 +864,16 @@ def set_frame(state,frame,*,keyframe=False):
         mat=state['impact_materials'][i]
         mat.node_tree.nodes['sRGB palette converted once'].outputs[0].default_value=linear_rgba(color)
         if keyframe:mat.node_tree.nodes['sRGB palette converted once'].outputs[0].keyframe_insert(data_path='default_value',frame=frame)
+    if 339<=frame<=354:
+        keys=((340,'b6a477'),(346,'e5ce93'),(350,'e9d299'),(354,'efdfb0'))
+        left,right=keys[0],keys[-1]
+        for a,b in zip(keys,keys[1:]):
+            if a[0]<=frame<=b[0]:left,right=a,b;break
+        factor=max(0.,min(1.,(frame-left[0])/max(1,right[0]-left[0])))
+        color=tuple((1-factor)*a+factor*b for a,b in zip(linear_rgba(left[1]),linear_rgba(right[1])))
+        node=state['materials'][29].node_tree.nodes['sRGB palette converted once']
+        node.outputs[0].default_value=color
+        if keyframe:node.outputs[0].keyframe_insert(data_path='default_value',frame=frame)
     fx_receipts=[]
     animated=[]
     for fx in state['fx']:
@@ -839,11 +886,14 @@ def set_frame(state,frame,*,keyframe=False):
         fx['cracks'].scale=(1,growth,growth)
         fx['cracks'].hide_render=not active;fx['slashes'].hide_render=not active
         animated.extend([fx['cracks'],fx['slashes']])
+        if fx.get('expanded'):
+            fx['expanded'].hide_render=not active or frame<event['start']+2
+            animated.append(fx['expanded'])
         for shard in fx['debris']:
             obj=shard['object'];origin=Vector(shard['origin']);velocity=Vector(shard['velocity'])
             obj.location=origin+velocity*age+Vector((0,0,-4.9*age*age))
             obj.rotation_euler=tuple(v*age for v in shard['spin'])
-            obj.hide_render=not active or frame<event['start']+1
+            obj.hide_render=not active
             animated.append(obj)
         fx_receipts.append({'floor':event['floor'],'active':active,'age_seconds':age,'network_growth':growth})
     pair=_interpolated_pair(state['contract'],frame)

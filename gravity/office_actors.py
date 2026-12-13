@@ -24,7 +24,7 @@ from volumetric.materials import linear_rgba, add_outline, _make_ink
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'/'office_actors_309_354.json'
-VERSION='office_adult_pair_r12_1'
+VERSION='office_adult_pair_r13_1'
 RADIUS=.30
 # Source-visible hand wraps the rear/near surface of the narrow neck. The
 # old torso-center point was inside the body and overextended the arm on the
@@ -34,7 +34,7 @@ NECK_GRIP_LOCAL=Vector((.04,-.06,1.45))
 
 def source_id():
     h=hashlib.sha256()
-    for p in (Path(__file__),DATA,ROOT/'volumetric'/'character.py',ROOT/'volumetric'/'materials.py'):
+    for p in (Path(__file__),DATA,ROOT/'volumetric'/'character.py',ROOT/'volumetric'/'materials.py',ROOT/'native_canvas.py'):
         h.update(p.relative_to(ROOT).as_posix().encode()+b'\0');h.update(p.read_bytes())
     return h.hexdigest()
 
@@ -78,6 +78,18 @@ def _materials():
            'lip':('785557','534045'),'eyewhite':('e5dfcf','c0b9ba'),
            'iris':('637c95','344558')}
     m={k:_palette(k,*v,flat=k in ('hairline','anatomy','lip','eyewhite','iris')) for k,v in specs.items()}
+    # The observed rear round head has a broad warm vertical wash, not the
+    # body's hard world-normal diagonal split. It remains a genuine sphere.
+    m['head_skin']=_palette('head_skin','dcd4c8','b3afc0',light=(0.,0.,1.))
+    ramp=next(n for n in m['head_skin'].node_tree.nodes if n.bl_idname=='ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position=.19
+    ramp.color_ramp.elements[1].position=.79
+    tree=m['head_skin'].node_tree
+    normal_link=ramp.inputs[0].links[0];normal_socket=normal_link.from_socket
+    tree.links.remove(normal_link)
+    remap=tree.nodes.new('ShaderNodeMapRange');remap.name='Head native vertical wash coordinates'
+    remap.inputs['From Min'].default_value=-1;remap.inputs['From Max'].default_value=1
+    tree.links.new(normal_socket,remap.inputs['Value']);tree.links.new(remap.outputs['Result'],ramp.inputs[0])
     m['ink']=_make_ink('OFFICE ACTOR native ink')
     m['halo']=_palette('halo fine line','ffdc74','ffdc74',flat=True,strength=1.5)
     m['halo_soft']=_palette('halo soft outer','ffcf65','ffcf65',flat=True,alpha=.12,strength=1.25)
@@ -179,7 +191,7 @@ def _rest(hero):
         for s,sign in (('L',-1),('R',1)):
             j['shoulder.'+s]=Vector((sign*.175,0,1.39));j['elbow.'+s]=Vector((sign*.232,.035,1.15))
             j['wrist.'+s]=Vector((sign*.155,-.105,1.005))
-            j['hip.'+s]=Vector((sign*.09,0,.92));j['knee.'+s]=Vector((sign*.10,-.025,.51))
+            j['hip.'+s]=Vector((sign*.09,0,.92));j['knee.'+s]=Vector((sign*.10,-.095,.51))
             j['ankle.'+s]=Vector((sign*.115,.01,.12));j['toe.'+s]=Vector((sign*.115,-.17,.05))
     return j
 
@@ -417,7 +429,7 @@ def _face_fill(actor,name,xz,mat):
 def _head(actor):
     col=actor['collection'];m=actor['materials'];hero=actor['hero']
     if not hero:
-        head=_ellipse(actor['name']+' circular adult head',(0,0,0),(RADIUS,)*3,m['skin'],col,segments=64,rings=36)
+        head=_ellipse(actor['name']+' circular adult head',(0,0,0),(RADIUS,)*3,m['head_skin'],col,segments=64,rings=36)
     else:
         # Broad temples, cheek volume, tapered angular jaw and a firm chin.
         rows=[(-.183,.074,.071,.012),(-.167,.112,.097,.010),(-.12,.137,.119,.009),
@@ -538,15 +550,119 @@ def _cape(actor):
         actor['objects'].append(_stroke_skin(actor,'cape fold'+str(sign),pts,'cape.1',actor['materials']['hairline'],.0025))
 
 
+def _v1_goldface_cleanup(actor, original_head_objects):
+    """Port the proven V1 goldface contour chart onto the real head bone.
+
+    Provenance: staging/art/actors.py::goldface(mode='side'), confirmed V1
+    ancestor 5476a23a159a685a83b78c3fbafa16f09a6e36bb. Only authored vector
+    controls are ported; native_canvas emits Blender triangles/materials.
+    The chart is a curved, nonplanar side surface of the existing human head,
+    and inherits its pose/depth/occlusion. There is no image, raster surface,
+    custom renderer, camera parent, or independent actor compositing layer.
+    """
+    import native_canvas
+    p=native_canvas.Canvas((-60,-60,60,60),scale=1,scene=bpy.context.scene,
+                          name='OFFICE HERO V1 goldface native cleanup',
+                          tolerance=.12,depth=0.,layer_step=.00002)
+    K='302838'
+    # Retained V1 side portrait: jaw/nose, painted cheek, swept crown, ear,
+    # eye, brow, smile and lower-lip contours. Palette is matched to the
+    # observed indoor warm/cool values rather than the old outdoor orange.
+    p.path([-32,16,(-28,-20),(-12,-40,29,-38,32,-22),(33,-5),(42,10),(35,12),(32,26),(24,37),(13,38),(-15,25),(-25,38),(-39,30),'Z'],'c9ad91',K,2.5)
+    p.path([-29,-7,(-15,3),(7,21),(27,32),(22,38),(-13,26),(-25,38),(-38,30)],'80666a',None)
+    p.path([-36,14,(-42,-9,-32,-48,2,-48),(36,-52,56,-24,31,-14),(18,-22,3,-13,-13,-20),(-20,4),(-26,-6),(-32,16)],'c6b78e',K,2.3)
+    p.path([-31,-5,(-21,-35,5,-48,16,-21),(1,-15),(-18,-16),(-29,10)],'8c7c62',None)
+    for i in range(4):p.line([i*9,-40,(13+i*5,-36,17+i*6,-30,18+i*5,-21)],'79654d',1.6)
+    p.el(-14,-4,6,9,'b69a81','70554f',1.2,.38)
+    p.line([-16,-1,(-18,-13,-8,-8,-13,-2)],'6b4f54',1.4)
+    p.path([13,-6,(29,-3),(30,6),(22,4),'Z'],'e8decb','4b3940',1.3)
+    p.el(26,0,2.7,4.8,'2b2533')
+    p.line([11,-11,(30,-6)],'584338',3)
+    p.line([21,1,(25,9),(37,11)],'806655',1.3)
+    p.line([7,14,(21,21,25,18,34,18)],'4b303c',2.3)
+    p.line([23,26,(30,26)],'6f5155',1.6)
+    p.finalize()
+    # Retain the exact source impact insert palette through the same keyed
+    # native material control used by the adult support. Ink stays dark.
+    for i,mat in enumerate(p._materials.values()):
+        actor['materials']['v1_portrait_'+str(i)]=mat
+        if sum(mat.diffuse_color[:3])/3<.065:continue
+        tree=mat.node_tree
+        emit=next(n for n in tree.nodes if n.bl_idname=='ShaderNodeEmission')
+        mode=tree.nodes.new('ShaderNodeMixRGB');mode.name='Source graphic impact mode'
+        mode.inputs[0].default_value=0;mode.inputs[1].default_value=emit.inputs['Color'].default_value
+        mode.inputs[2].default_value=linear_rgba('f3e3be')
+        tree.links.new(mode.outputs[0],emit.inputs['Color'])
+    # Suppress only the superseded primitive portrait's camera appearance.
+    # Keep the native support volume and its shadows; all room occlusion and
+    # body geometry remain active. The replaced halo stays genuinely 3D.
+    for obj in original_head_objects:
+        if 'halo' not in obj.name:
+            obj.visible_camera=False
+            obj['gravity_role']='native_head_support_replaced_by_v1_curved_art'
+    scale=.00430
+    objects=list(p.collection.all_objects)
+    step=7.5
+    def support_vertex(u,v):
+        sx=u*scale;sz=v*scale
+        relief=.018*max(0.,1.-(sx/.21)**2-(sz/.25)**2)
+        return Vector((-.147-relief,-sx,sz+.012))
+    def weights(point,tri):
+        a,b,c=tri;x,y=point
+        den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
+        wa=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den
+        wb=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den
+        return wa,wb,1-wa-wb
+    for obj in objects:
+        order=int(obj.get('canvas_order',0));vertices=[];faces=[]
+        old=obj.data
+        for polygon in old.polygons:
+            tri=[(old.vertices[i].co.x,old.vertices[i].co.y) for i in polygon.vertices]
+            x0,y0,x1,y1=native_canvas._bounds(tri)
+            for ix in range(math.floor(x0/step),math.floor(x1/step)+1):
+                for iy in range(math.floor(y0/step),math.floor(y1/step)+1):
+                    a=(ix*step,iy*step);b=((ix+1)*step,iy*step)
+                    c=((ix+1)*step,(iy+1)*step);d=(ix*step,(iy+1)*step)
+                    for support in ((a,b,c),(a,c,d)):
+                        clipped=native_canvas._clip_convex(tri,support)
+                        if len(clipped)<3:continue
+                        base=len(vertices);world=[support_vertex(*v) for v in support]
+                        for point in clipped:
+                            w=weights(point,support)
+                            v=sum((q*t for q,t in zip(world,w)),Vector())
+                            v.x-=order*.000008
+                            vertices.append(tuple(v))
+                        for i in range(1,len(clipped)-1):faces.append((base,base+i,base+i+1))
+        mesh=bpy.data.meshes.new(old.name+' shared curved support')
+        mesh.from_pydata(vertices,[],faces);mesh.update()
+        for mat in old.materials:mesh.materials.append(mat)
+        obj.data=mesh
+        if old.users==0:bpy.data.meshes.remove(old)
+        obj.parent=actor['head'];obj.matrix_parent_inverse=Matrix.Identity(4)
+        obj.location=(0,0,0);obj.rotation_euler=(0,0,0);obj.scale=(1,1,1)
+        obj.name='OFFICE HERO V1 goldface '+obj.name
+        obj['gravity_reference_pixels']=0
+        obj['gravity_native_geometry']=True
+        obj['gravity_art_provenance']='V1 5476a23 staging/art/actors.py goldface side'
+        obj['gravity_art_support']='curved anatomical head surface, head bone'
+        obj['gravity_art_nonplanar_depth_m']=.018
+        obj['gravity_art_shared_support_grid_units']=step
+        actor['objects'].append(obj)
+    actor['native_v1_portrait_objects']=len(objects)
+
+
 def _actor(scene,collection,materials,hero):
     name='OFFICE HERO' if hero else 'OFFICE PROTAGONIST'
     joints=_rest(hero);rig,bones=_rig(collection,name,joints,hero)
     actor={'name':name,'hero':hero,'joints':joints,'rig':rig,'bones':bones,'collection':collection,
            'materials':materials,'objects':[],'outer':[],'head':None}
-    _torso(actor);_limbs(actor);_hands(actor);_head(actor)
-    if hero:_cape(actor)
+    _torso(actor);_limbs(actor);_hands(actor)
+    head_start=len(actor['objects']);_head(actor)
+    if hero:
+        _v1_goldface_cleanup(actor,actor['objects'][head_start:])
+        _cape(actor)
     for obj,width in actor['outer']:
-        actor['objects'].append(add_outline(obj,width))
+        actor['objects'].append(add_outline(obj,width*(1.55 if hero else 1.12)))
     actor['rest_matrices']={b.name:b.matrix_local.copy() for b in rig.data.bones}
     actor['bone_lengths']={b.name:b.length for b in rig.data.bones}
     actor['yaw']=math.pi/2 if hero else -math.pi/2
@@ -594,7 +710,7 @@ def _pose(actor,grip_world,frame,*,keyframe=False):
         # Entry/insert carries the hero closer behind the main character. A
         # deeper knee fold is observed; the upper/lower legs never stretch.
         entry=frame<=315
-        ankle_lift=.22 if entry else 0.
+        ankle_lift=.22 if entry else (.23 if frame>=346 else .075)
         for suffix in ('L','R'):
             hip=j['hip.'+suffix];goal=j['ankle.'+suffix]+Vector((0,.035,ankle_lift))
             knee,ankle,error=_solve_two(hip,goal,actor['bone_lengths']['thigh.'+suffix],actor['bone_lengths']['shin.'+suffix],hip+Vector((0,-1,0)))
@@ -617,7 +733,7 @@ def _pose(actor,grip_world,frame,*,keyframe=False):
             # Turn the actual head bone, retaining the same facial chart.
             rest=actor['rest_matrices']['head']
             actor['pose_targets']['head']=(Matrix.Translation(rest.translation)
-                @Matrix.Rotation(math.radians(30),4,'Z')@rest.to_3x3().to_4x4())
+                @Matrix.Rotation(math.radians(43),4,'Z')@rest.to_3x3().to_4x4())
     for name in actor['pose_targets']:
         if name.startswith(('finger','thumb')):
             rest=rig.data.bones[name];parent=rest.parent
@@ -822,7 +938,7 @@ def audit_scene_visibility(scene,frame=None):
 
 
 def validate(pair):
-    objects=list(pair['collection'].objects)
+    objects=list({o for o in pair['collection'].objects}|{o for role in ('hero','protagonist') for o in pair[role]['objects']})
     source=[(im.name,im.source) for im in bpy.data.images if im.source in {'FILE','MOVIE','SEQUENCE'}]
     if source:raise RuntimeError('External/reference image inputs are prohibited: '+str(source))
     image_nodes=[(m.name,n.name) for m in pair['materials'].values() if m.use_nodes for n in m.node_tree.nodes if n.bl_idname=='ShaderNodeTexImage']
@@ -836,6 +952,8 @@ def validate(pair):
     return {'version':VERSION,'source_sha256':source_id(),'render_invoked':False,
             'actor_rigs':2,'actor_bones':{k:len(pair[k]['rig'].data.bones) for k in ('protagonist','hero')},
             'mesh_objects':len(meshes),'curve_objects':sum(o.type=='CURVE' for o in objects),
+            'native_v1_goldface_objects':pair['hero'].get('native_v1_portrait_objects',0),
+            'portrait_binding':'V1 vector art on shared nonplanar head-bone support; real depth and environment occlusion retained',
             'external_images':source,'image_texture_nodes':image_nodes,'unweighted_skinned_meshes':unweighted,
             'actor_pair_renderable':True,'body_design':'independent_source_specific_adults',
             'structural_status':'NATIVE_GEOMETRY_ONLY_NOT_A_VISUAL_PASS',

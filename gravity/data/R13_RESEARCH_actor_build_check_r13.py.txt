@@ -1,0 +1,73 @@
+import sys,json,time,math,random
+sys.path.insert(0,'/workspace/scratch/0caf86e1af75/gravity_repo/gravity')
+import bpy
+from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
+import illustrated_office,office_actors
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene=bpy.context.scene
+start=time.perf_counter();env=illustrated_office.build(scene,309);pair=office_actors.build(scene,env)
+metrics=office_actors.validate(pair);frames=[];expected={}
+names={k:{'rig':pair[k]['rig'].name,'head':pair[k]['head'].name,'objects':[o.name for o in pair[k]['objects']]} for k in ('protagonist','hero')}
+grip_rest=pair['hero']['grip_center_rest'].copy();grip_target=office_actors.NECK_GRIP_LOCAL.copy()
+for frame in range(309,355):
+ illustrated_office.set_frame(env,frame,keyframe=True)
+ state=office_actors.set_frame(pair,frame,keyframe=True)
+ rows=dict(state)
+ rows['head_center_error_px']=math.hypot(state['protagonist_head_native_center_px'][0]-state['protagonist_head_source_px'][0],state['protagonist_head_native_center_px'][1]-state['protagonist_head_source_px'][1])
+ rows['hero_center_error_px']=math.hypot(state['hero_head_native_center_px'][0]-state['hero_head_source_px'][0],state['hero_head_native_center_px'][1]-state['hero_head_source_px'][1])
+ frames.append(rows)
+ expected[frame]={role:{b.name:[list(actor['rig'].matrix_world@b.head),list(actor['rig'].matrix_world@b.tail)] for b in actor['rig'].pose.bones} for role,actor in ((k,pair[k]) for k in names)}
+metrics['native_runtime']=bpy.app.version_string
+metrics['build_and_evaluate_seconds']=time.perf_counter()-start
+metrics['frame_evidence']=frames
+metrics['maximum_head_center_error_px']=max(row['head_center_error_px'] for row in frames)
+metrics['maximum_hero_head_center_error_px']=max(row['hero_center_error_px'] for row in frames)
+metrics['maximum_grip_gap_m']=max(row['native_grip_neck_gap_m'] for row in frames)
+metrics['visible_maximum_grip_gap_m']=max(row['native_grip_neck_gap_m'] for row in frames if not row['source_occlusion_hidden'])
+blend='/workspace/scratch/0caf86e1af75/office_research/office_actor_build_check_r13.blend'
+bpy.ops.wm.save_as_mainfile(filepath=blend)
+bpy.ops.wm.open_mainfile(filepath=blend)
+scene=bpy.context.scene;camera=scene.camera
+pr=bpy.data.objects[names['protagonist']['rig']];hr=bpy.data.objects[names['hero']['rig']]
+ph=bpy.data.objects[names['protagonist']['head']];hh=bpy.data.objects[names['hero']['head']]
+def px(obj):
+ v=world_to_camera_view(scene,camera,obj.matrix_world.translation);return [v.x*1920,(1-v.y)*1080]
+reload_rows=[];visibility_rows=[]
+for frame in range(309,355):
+ scene.frame_set(frame)
+ visibility_rows.append(office_actors.audit_scene_visibility(scene))
+ row=frames[frame-309];actual_grip=hr.matrix_world@hr.pose.bones['hand.L'].matrix@hr.data.bones['hand.L'].matrix_local.inverted()@grip_rest
+ p=px(ph);h=px(hh)
+ bone_error=0.
+ for role in names:
+  rig=bpy.data.objects[names[role]['rig']]
+  for b in rig.pose.bones:
+   old=expected[frame][role][b.name]
+   bone_error=max(bone_error,(rig.matrix_world@b.head-Vector(old[0])).length,(rig.matrix_world@b.tail-Vector(old[1])).length)
+ hidden=[bpy.data.objects[n].hide_render for role in names for n in names[role]['objects']]
+ reload_rows.append({'frame':frame,'head_error_px':math.dist(p,row['protagonist_head_source_px'][:2]),'hero_head_error_px':math.dist(h,row['hero_head_source_px']),
+                     'bone_world_replay_error_m':bone_error,'native_grip_neck_gap_m':(actual_grip-pr.matrix_world@grip_target).length,
+                     'visibility_matches_source':all(v==row['source_occlusion_hidden'] for v in hidden),'hidden':row['source_occlusion_hidden']})
+# Exercise the same saved Action out of order to catch dependency-history bugs.
+random_order=list(range(309,355));random.Random(1893).shuffle(random_order);shuffle_error=0.
+for frame in random_order:
+ scene.frame_set(frame)
+ for role in names:
+  rig=bpy.data.objects[names[role]['rig']]
+  for b in rig.pose.bones:
+   old=expected[frame][role][b.name]
+   shuffle_error=max(shuffle_error,(rig.matrix_world@b.head-Vector(old[0])).length,(rig.matrix_world@b.tail-Vector(old[1])).length)
+metrics['saved_blend_frame_set_only']={'frame_count':len(reload_rows),'row_evidence':reload_rows,
+ 'max_head_error_px':max(r['head_error_px'] for r in reload_rows),'max_hero_head_error_px':max(r['hero_head_error_px'] for r in reload_rows),
+ 'max_bone_world_replay_error_m':max(r['bone_world_replay_error_m'] for r in reload_rows),
+ 'max_visible_grip_gap_m':max(r['native_grip_neck_gap_m'] for r in reload_rows if not r['hidden']),
+ 'all_visibility_events_match':all(r['visibility_matches_source'] for r in reload_rows),'shuffle_replay_max_bone_error_m':shuffle_error,
+ 'method':'saved .blend reopened, only scene.frame_set (no environment or actor setter) used for all 46 frames, then same 46 frames in deterministic shuffled order'}
+metrics['environment_source_sha256']=illustrated_office.source_id()
+metrics['saved_native_visibility']={'all46frames':True,'unexpected_obstructions':sum(r['unexpected_environment_blocked_count'] for r in visibility_rows),'visible_sample_count':sum(r['visible_sample_count'] for r in visibility_rows),'rows':visibility_rows,'method':'Saved .blend reopened, scene.frame_set only, evaluated geometry rays for head extents, halo, chest/pelvis, arms and feet; real environment occlusion retained'}
+path='/workspace/scratch/0caf86e1af75/office_research/actor_native_build_receipt_r13.json';open(path,'w').write(json.dumps(metrics,indent=2)+'\n')
+print('OFFICE_ACTORS_BUILD '+json.dumps({k:v for k,v in metrics.items() if k not in ('frame_evidence','saved_blend_frame_set_only','saved_native_visibility')}))
+print('SAVED_VISIBILITY '+json.dumps({k:v for k,v in metrics['saved_native_visibility'].items() if k!='rows'}))
+print('SAVED_REPLAY '+json.dumps({k:v for k,v in metrics['saved_blend_frame_set_only'].items() if k!='row_evidence'}))
+print('KEY_FRAME_CONTACTS '+json.dumps([{k:r[k] for k in ('frame','native_grip_neck_gap_m','head_center_error_px','hero_center_error_px','source_occlusion_hidden')} for r in frames if r['frame'] in (309,312,313,316,319,320,321,326,330,335,350,354)]))
