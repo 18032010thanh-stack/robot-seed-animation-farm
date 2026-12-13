@@ -36,7 +36,7 @@
   },
   "current_implementation": {
     "revision": "R10C_RISE_FULL60_MOTION_DIAGNOSTIC",
-    "status": "NATIVE15FRAME_CHUNK_BUILD_VERIFIED_FULL60_GITHUB_REQUEST_READY",
+    "status": "FULL60_MOTION_RENDER_RUNNING_ON_GITHUB",
     "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
     "scope": [
       8058,
@@ -130,22 +130,22 @@
     "archive_live_api_verified": true
   },
   "parallel_private_work": [
-    "CUP bowl-local grasp family with real geometry support and proportion fitting; constant18degree tilt rejected",
-    "OFFICE46frame depth/scale occlusion and joint camera/furniture repair",
-    "Read-only RISE cloth/contact/room system investigation while motion source remains frozen"
+    "CUP shared volume-model reassessment: bowl-local grasp, constrained vessel/head support, preserve projected source face/camera/root",
+    "OFFICE grouped source-specific actor profile/silhouette and shared fracture/room/light repair",
+    "RISE isolated shared contour/hem/fold candidate and source-ground-footprint candidate; runtime motion source remains frozen"
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
     "revision": "R10C_RISE_FULL60_MOTION_DIAGNOSTIC",
-    "run": null,
-    "commit": null,
+    "run": 49092440361,
+    "commit": "8a49c6c91e4670b91e4be710ae614389db9ff7b5",
     "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
     "frames_requested": 60,
-    "status": "READY_TO_QUEUE_AFTER_OFFICE_R12_KEYS",
+    "status": "IN_PROGRESS_FOUR_NATIVE_CHUNKS",
     "visual_status": "G1_NOT_PASSED_DIAGNOSTIC_ONLY"
   },
   "parallel_office": {
-    "status": "R12_FIVE_ACTUAL_KEYS_RUNNING",
+    "status": "R12_FIVE_KEYS_ACTUAL_OCCLUSION_CLOSED_GRAPHICS_NOT_PASSED_R13_GROUPED_REPAIR",
     "source_sha256": "a422b299352eecb20477144cf6f95321d6069ee2c84046d6cbb8f46a49c93539",
     "scope": [
       309,
@@ -158,9 +158,9 @@
       340,
       350
     ],
-    "qa": "qa/office_r11_independent_visual_review.json",
-    "native_archive": "qa/office_r11_native_archive_verified.json",
-    "scene_gate": "NOT_PASSED_P0_OCCLUSION_AND_ENVIRONMENT_P1",
+    "qa": "data/office_r12_actual_visual_review.json",
+    "native_archive": "qa/office_r12_native_archive_verified.json",
+    "scene_gate": "NOT_PASSED_ACTOR_PROFILE_SILHOUETTE_FRACTURE_AND_ENVIRONMENT",
     "local_render": false,
     "run": 49090924134,
     "commit": "f0076e31fc02b75155e7f6ef4d21c2021e57a585",
@@ -168,7 +168,14 @@
     "pending_source_sha256": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
     "native_evidence": "data/office_actor_native_build_r12.json",
     "pending_run": 49092350137,
-    "pending_commit": "3e480f5d216616632b360b5272921ce40b4e13d8"
+    "pending_commit": "3e480f5d216616632b360b5272921ce40b4e13d8",
+    "actual_frames": [
+      309,
+      316,
+      330,
+      340,
+      350
+    ]
   },
   "root_bake_fix": {
     "status": "NATIVE_SAVE_REPLAY_PASS_AND_ACTUAL_GITHUB_ROOT_ORIENTATION_RESTORED",
@@ -176,5 +183,18 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-13T16:24:14.385264+07:00"
+  "updated_at": "2026-12-13T16:29:48.794398+07:00",
+  "legacy_archive_recovery": {
+    "status": "FIVE_LOCAL_ZIPS_VERIFIED_DRAFT_UPLOAD_PENDING_HTTP403_REPAIR",
+    "failed_run": 49092350137,
+    "failed_job": 151012221157,
+    "native_checkpoints_unaffected": true,
+    "pending_fix": "Use the authorized recovery workflow commit as draft tag anchor, retaining original V1 and per-artifact commits in verified manifests; add scoped HTTP path/message diagnosis.",
+    "official_permission_reference": "https://docs.github.com/en/rest/releases/releases#create-a-release",
+    "cause_status": "Old target commit permission is the leading inference; original generic log did not preserve failing endpoint. Retry is required.",
+    "remote_legacy_archive_verified": false,
+    "archive_payloads": 5,
+    "hashed_payload_members": 46,
+    "receipt_members": 5
+  }
 }

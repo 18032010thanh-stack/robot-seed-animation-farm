@@ -1,0 +1,110 @@
+{
+  "schema": "gravity-office-visual-review/2",
+  "round": "R12 actual GitHub",
+  "production_source_id": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
+  "status": "P0_ARCHITECTURAL_OCCLUSION_CLOSED_ON_FIVE_KEYS_GRAPHICS_FAIL",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "actual_frame_evidence": [
+    {
+      "frame": 309,
+      "actual": "OFFICE_R12_FRAME_000309.png",
+      "actual_sha256": "657aecbefa5aa5648fb362060b4c0697cd0365200f2cb949ed1c70ad37c91a9e",
+      "source_sha256": "0e58ca8b22c4f27a65d0628e3558a459e396f8f5a65563227db9af2fc60fe3ca"
+    },
+    {
+      "frame": 316,
+      "actual": "OFFICE_R12_FRAME_000316.png",
+      "actual_sha256": "16d6d9df7ab2e4b4db73ff1f610f2563473b0c1b668dd73827252ac3fa70a4c2",
+      "source_sha256": "4ba19ca94f1016a64a135b6524643dad4c2f412bed0aa22a0acb8bdd88607981"
+    },
+    {
+      "frame": 330,
+      "actual": "OFFICE_R12_FRAME_000330.png",
+      "actual_sha256": "d4019c7c5e5f1864053d29d1996547816bf872d23aae62e147f692148d9e562f",
+      "source_sha256": "a986f55f9d7c6671c9dfc9ec1acb0281e9f2a459a98c1a691e921226f4cd93b6"
+    },
+    {
+      "frame": 340,
+      "actual": "OFFICE_R12_FRAME_000340.png",
+      "actual_sha256": "a4241290456368cd4754c40c0b210d23bc4a8cc57741af0dbad200d7ebb7b5fe",
+      "source_sha256": "d23c7fb61a789f849aaaa31aa459db118647552e67f21e4c2bd8874bf6c29a27"
+    },
+    {
+      "frame": 350,
+      "actual": "OFFICE_R12_FRAME_000350.png",
+      "actual_sha256": "9470c34df80d08614abf99a1a7bcdbe3858409ab0371b4116c0b49d5b230c850",
+      "source_sha256": "d1962e64d37685f88d0f510e11c2ef673626ba3fa41cc250d129b9c9358cd1cb"
+    }
+  ],
+  "render_location": "GitHub Actions",
+  "local_render_invoked": false,
+  "reference_pixels_in_render": 0,
+  "gates": {
+    "P0_architecture_visibility_on_five_actual_keys": true,
+    "G1_graphic_match": false,
+    "G2_motion_match": false,
+    "complete_shot": false
+  },
+  "comparison_method": "Direct source / R11 / R12 at same zero-based frame, including enlarged actor crops; native all46 replay rays are supporting evidence only.",
+  "observed_progress": [
+    "F309 pair is now visible rather than completely hidden by architecture.",
+    "F316 main head and full body are clear of the incorrect foreground chair.",
+    "F330 hero and main full silhouettes are clear of the column and window header.",
+    "F350 both heads and halo are visible below/clear of the ceiling; full feet remain visible.",
+    "F340 near partition now slopes in the source direction, after joint camera/furniture calibration."
+  ],
+  "semantic_face_check": {
+    "F316": "Source shows rear round protagonist head; blank face is expected here. Do not add a front face.",
+    "F330": "Source shows left profile with an interior eye dot and brow. Native only shows a small mark at the silhouette edge; head yaw and line placement still need correction.",
+    "F350": "Source shows rear round protagonist head; blank face is expected here. Hero human facial design remains required."
+  },
+  "remaining_errors": [
+    {
+      "id": "OFFICE_R12_A01",
+      "priority": "P1",
+      "system": "A+B actor design and pose",
+      "finding": "Hero anatomy and costume silhouette remain too angular and mechanically uniform. Source curved shoulder/hip/calf, visible face/hair/ear contours, soles and collar have more characteristic shape. Native gold cape is too simple. Native boots fall much too low relative to source main feet, especially F350; main knee silhouette is too straight.",
+      "repair": "Measure source full-body landmarks at real keys and solve adult bone poses plus source-proportioned contour geometry, retaining main head scale/center and real grip."
+    },
+    {
+      "id": "OFFICE_R12_A02",
+      "priority": "P1",
+      "system": "A+D actor shading and line hierarchy",
+      "finding": "Native main spherical shadow is a diagonal hard half-disc; source rear head is broad warm pale with subtle lower-side tone. Hero/native body lacks source dark curved line hierarchy and drawing detail.",
+      "repair": "Use source-semantic local painted broad shadow regions and native surface contours, with portrait/anatomical curves; no reference texture."
+    },
+    {
+      "id": "OFFICE_R12_C01",
+      "priority": "P1",
+      "system": "C camera and furniture across phases",
+      "finding": "F340 calibration is materially closer, but F350 furniture/parallax remains substantially different. Source near chair and window-adjacent opaque room block are not correctly represented. Floor0 and floor40 desk/chair positions are still wrong relative to source.",
+      "repair": "Joint native camera/prop landmark fit across each phase, adding the missing source-visible opaque lower-floor wall volume. Do not compensate with camera-only local tweaks."
+    },
+    {
+      "id": "OFFICE_R12_D01",
+      "priority": "P1",
+      "system": "D event anchoring",
+      "finding": "Native crack network remains a centered radial burst. Source uses large asymmetric pane-bound angular fracture branches. Source wire shards are already in front of actors at event start F316/F350 but current first-frame native shards are absent. Native beam bands are too regular.",
+      "repair": "Author connected pane-space fracture graphs anchored to persistent glazing, native wire shard volumes with source onset/lifetime and source ceiling light geometry."
+    },
+    {
+      "id": "OFFICE_R12_D02",
+      "priority": "P1",
+      "system": "C+D environment drawing",
+      "finding": "Actual ceiling tile grid is effectively absent, unlike clear source grid. Native clouds have flat lower bases and regular oval spots. City, papers on partitions, sign/plant and warm/cool pigment hierarchy remain different.",
+      "repair": "Correct the common ceiling material chain and native source cloud paths; restore observed prop details and broaden selective art integration after geometry."
+    },
+    {
+      "id": "OFFICE_R12_B03",
+      "priority": "P1",
+      "system": "B temporal entry and transitions",
+      "finding": "No actual continuous sequence yet. F311 partial foot entry, source-hidden gaps, star313-315, two slab wipes, event shards and near-frame347 head entry are not verified in GitHub motion.",
+      "repair": "Preserve native all46 replay/ray checks. Render continuous46 only after known high-impact design/event/layout errors are corrected, to avoid consuming a sequence on already-known failures."
+    }
+  ],
+  "next_render_recommendation": "Do not expand current R12 to46. Apply one grouped A/B silhouette and C/D event/layout correction, repeat saved-scene visibility regression, then ask root to schedule the next risk keys or full46 diagnostic depending on the native proof.",
+  "approval_claims": {
+    "numeric_rays_are_visual_pass": false,
+    "render_success_is_completion": false
+  }
+}

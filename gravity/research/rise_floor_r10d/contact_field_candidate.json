@@ -1,0 +1,96 @@
+{
+  "schema": "gravity.rise-floor-pigment-candidate.v1",
+  "status": "NUMERIC_SHARED_FIELD_CANDIDATE_NOT_RENDERED_OR_APPROVED",
+  "canonical_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "native_run_id": 49091473083,
+  "native_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "sources": [
+    {
+      "frame": 8058,
+      "reference_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "native_sha256": "b2a29021353bede81bacc5e6e4c8c4b63ca36914b10627062a6dd296098b62af"
+    },
+    {
+      "frame": 8087,
+      "reference_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+      "native_sha256": "6217aa2a1fb2f68b7941e5ca9f013d3bf02fd2e23b4dcc4da0cc29ace5f9dfb5"
+    },
+    {
+      "frame": 8117,
+      "reference_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "native_sha256": "74dca0ef91cbd65c0f94a2a694ee1924bc2e13a57c5d8dfc2c51eefa1e7c7ea2"
+    }
+  ],
+  "parameter_order": [
+    "center_u",
+    "center_v",
+    "radius_u",
+    "radius_v",
+    "minimum_linear_multiplier"
+  ],
+  "old": [
+    449.0,
+    365.0,
+    85.0,
+    22.0,
+    0.25
+  ],
+  "candidate": [
+    437.2012604467661,
+    358.61229425573293,
+    92.83666511230078,
+    17.205873564769462,
+    0.27460430851698087
+  ],
+  "profile_knots": [
+    0.0,
+    0.4,
+    0.58,
+    0.73,
+    0.85,
+    1.0
+  ],
+  "profile_brightness": [
+    0.27460430851698087,
+    0.27460430851698087,
+    0.35197984894183626,
+    0.6131222978757231,
+    0.9322964021282516,
+    1.0
+  ],
+  "metrics": [
+    {
+      "frame": 8058,
+      "role": "FIT",
+      "sample_count": 142,
+      "actual_median_abs_rgb_error": 3.0,
+      "predicted_median_abs_rgb_error": 3.0,
+      "actual_mean_luma_delta": -5.517267605633802,
+      "predicted_mean_luma_delta": -0.7753722249988222
+    },
+    {
+      "frame": 8087,
+      "role": "FIT",
+      "sample_count": 142,
+      "actual_median_abs_rgb_error": 4.0,
+      "predicted_median_abs_rgb_error": 2.7913303531567415,
+      "actual_mean_luma_delta": -5.809987323943662,
+      "predicted_mean_luma_delta": -1.1251414935966295
+    },
+    {
+      "frame": 8117,
+      "role": "HOLDOUT",
+      "sample_count": 156,
+      "actual_median_abs_rgb_error": 6.0,
+      "predicted_median_abs_rgb_error": 3.983988306258592,
+      "actual_mean_luma_delta": -7.681006410256409,
+      "predicted_mean_luma_delta": -2.539168247026917
+    }
+  ],
+  "sample_count": 440,
+  "render_invoked": false,
+  "runtime_modified": false,
+  "source_pixels_are_shader_inputs": false,
+  "model_limit": "Predicts replacement of the existing shared scalar pigment factor from actual PNGs; antialias, alpha composition and geometry AO can depart from this approximation. Exact GitHub render is mandatory. Does not fix floor mark design, architecture or directional shadow.",
+  "native_uv_method": "Interpolate actual saved floor BasinFloorDesignUV and ChamberDesignDepth at ray hit, divide exactly as projective native shader."
+}

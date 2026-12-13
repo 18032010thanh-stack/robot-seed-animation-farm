@@ -28,6 +28,7 @@ STAGING_COMMIT = '5476a23a159a685a83b78c3fbafa16f09a6e36bb'
 STAGING_BRANCH = 'gravity-staging-r2-fa3e'
 TAG = 'gravity-v1-recovered-legacy-staging-5476a23a159a'
 MANIFEST_NAME = 'RECOVERED_V1_LEGACY_STAGING.json'
+RELEASE_NAME = 'Gravity V1 recovered legacy staging - NOT NATIVE / NOT FINAL'
 # Immutable recovery boundary: run, artifact, ZIP bytes, ZIP SHA256, commit.
 PINNED = (
     (48988850496, 16623300281, 24558938,
@@ -165,8 +166,18 @@ class GitHub:
         headers = dict(self.headers)
         if data is not None:
             headers['Content-Type'] = 'application/json'
-        with self.no_redirect.open(urllib.request.Request(self.prefix + path, data=data, headers=headers), timeout=60) as response:
-            return json.load(response)
+        try:
+            with self.no_redirect.open(urllib.request.Request(self.prefix + path, data=data, headers=headers), timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            # Report only the allowlisted API path and GitHub JSON message.
+            # Never log signed locations, authorization headers or token values.
+            try:
+                message = json.loads(error.read(4096)).get('message', 'no JSON message')
+            except (ValueError, UnicodeError):
+                message = 'non-JSON response omitted'
+            raise RuntimeError('GitHub API ' + ('POST ' if body is not None else 'GET ') +
+                               path + ' HTTP ' + str(error.code) + ': ' + str(message)[:240]) from None
 
     def download(self, entry, path):
         endpoint = self.prefix + '/actions/artifacts/' + str(entry['artifact_id']) + '/zip'
@@ -211,6 +222,7 @@ class GitHub:
         # Recheck the draft immediately before each possible mutation.
         current = self.api('/releases/' + str(release['id']))
         validate_draft(current)
+        require(current['target_commitish'] == release['target_commitish'], 'Recovery anchor changed')
         wanted = 'sha256:' + digest(path)
         if path.name in known:
             asset = known[path.name]
@@ -233,7 +245,9 @@ class GitHub:
 
 def validate_draft(release):
     require(release.get('draft') is True and release.get('tag_name') == TAG and
-            release.get('target_commitish') == V1_COMMIT, 'Refusing published or unrelated release')
+            release.get('name') == RELEASE_NAME and
+            re.fullmatch(r'[0-9a-f]{40}', release.get('target_commitish', '')),
+            'Refusing published or unrelated release')
 
 
 def main():
@@ -277,14 +291,20 @@ def main():
         # All five archives are verified before any release is created.
         release = github.find_release()
         if release is None:
-            release = github.api('/releases', {'tag_name': TAG, 'target_commitish': V1_COMMIT,
-                'name': 'Gravity V1 recovered legacy staging - NOT NATIVE / NOT FINAL',
+            # The tag identifies this preservation operation. Original source
+            # commits stay pinned per archive and in the manifest. Use this
+            # authorized workflow commit as the recovery anchor, as with native
+            # checkpoints; do not ask the workflow token to tag an older workflow
+            # revision it is not authorized to modify.
+            release = github.api('/releases', {'tag_name': TAG, 'target_commitish': commit,
+                'name': RELEASE_NAME,
                 'body': 'Five recovered historical V1 staging artifacts, bound to their original commits and member hashes.\n\n'
                         'The historical INK_STAGE renderer used Cairo/PIL; these archives preserve source controls and evidence, '
                         'not a native Blender quality PASS. No reference video, comparison media, source audio or account data '
                         'is included. This draft must remain separate from native render checkpoints.',
                 'draft': True, 'prerelease': True, 'make_latest': 'false'})
         validate_draft(release)
+        github.lineage(V1_COMMIT, release['target_commitish'])
         existing = github.api('/releases/' + str(release['id']) + '/assets?per_page=100')
         require(len(existing) < 100, 'Release asset paging required')
         allowed = {entry['asset_name'] for entry in entries} | {MANIFEST_NAME}
@@ -295,6 +315,7 @@ def main():
         manifest = {'schema': 'gravity.v1.legacy-preservation.v1',
                     'status': 'DRAFT_LEGACY_PRESERVATION_NOT_NATIVE_OR_FINAL_APPROVAL',
                     'repository': REPOSITORY, 'v1_baseline_commit': V1_COMMIT,
+                    'recovery_anchor_commit': release['target_commitish'],
                     'confirmed_staging_ancestor': STAGING_COMMIT, 'release_id': release['id'],
                     'tag': TAG, 'archives': verified, 'archive_assets': assets,
                     'reference_media_included': False, 'account_data_included': False,
@@ -307,6 +328,7 @@ def main():
                   'status': 'DRAFT_RECOVERED_V1_LEGACY_ARCHIVES_VERIFIED_NOT_NATIVE_PASS',
                   'release_id': release['id'], 'release_url': release['html_url'], 'tag': TAG,
                   'workflow_run_id': run, 'workflow_commit': commit, 'v1_baseline_commit': V1_COMMIT,
+                  'recovery_anchor_commit': release['target_commitish'],
                   'assets': assets, 'reference_media_included': False, 'native_visual_pass': False}
         (GRAVITY / 'recovered-v1-archive.json').write_bytes(json_bytes(result))
         print(json.dumps(result))
