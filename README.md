@@ -1,5 +1,7 @@
 # After Hours • Blender 4.3 / ink compositing
 
+[Watch the film](delivery/Per-Floor.mp4) · [Báo cáo](BAO-CAO.md) · [Kiểm định](validation/COMPARISON.md) · [Dựng phim](delivery/Edit.blend)
+
 The current production branch is isolated from other projects. All scene construction, Cycles output, frame animation, audio synthesis, compositing and encoding are run on GitHub-hosted Linux runners. Do not run rendering locally.
 
 - DESIGN.md records the timing study, stylistic measurements and test plan.
