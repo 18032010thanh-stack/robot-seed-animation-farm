@@ -12,9 +12,10 @@ from __future__ import annotations
 import json
 import math
 
-VERSION='gravity_cup_position_lighting_candidate_2'
-# One bounded fit establishes this candidate; shared rise materials are never
-# changed. Direction is expressed in the fixed hatch frame, never image axes.
+VERSION='gravity_cup_authored_npr_candidate_3'
+# R04's scalar field is retained as a starting point, not re-fitted. Actual
+# images require an explicit head shadow zone and independent rim gates.
+# All directions remain in the fixed hatch/world frame, never image axes.
 CONFIG={
     'ambient':.12,'window_power':1.059204679888528,'bowl_power':.732911274861629,
     'wrap':.7833081813564895,'exponent':1.4534841776894574,'range':.5,
@@ -26,7 +27,10 @@ CONFIG={
     'skin_cool_palette':['4f4f68','77748a','a1a0af','c7c2cc','e1dadc'],
     'skin_warm_palette':['4f4b60','756778','a18c92','c4afa5','e4ccae'],
     'rim_facing':[.14,.37],
-    'status':'SPARSE_FIELD_REVISION2_CANDIDATE_NOT_VISUALLY_APPROVED',
+    'head_shadow_early':'76718e','head_shadow_late':'51516a',
+    'head_shadow_threshold_early':-.25,'head_shadow_threshold_late':.04,
+    'head_shadow_transition':.025,'head_bowl_form_gain':1.6,
+    'status':'R05_AUTHORED_NPR_FROM_ACTUAL_IMAGES_NOT_NEW_POINT_FIT',
 }
 
 def _add(a,b):return tuple(x+y for x,y in zip(a,b))
@@ -69,12 +73,18 @@ def emitter_positions(stage,config=None):
     bowl_mix=_smooth(.05,c['transfer_end'],withdrawal)
     window_strength=c['window_power']*(1-c['window_early_drop']*early)*(1-transfer)
     bowl_strength=c['bowl_power']*(c['bowl_initial_gain']+(1-c['bowl_initial_gain'])*bowl_mix)
+    head_delta=_sub(bowl,stage['head_world_center'])
+    head_direction=_unit(head_delta)
+    band_direction=_unit(_add(_mul(key,1-transfer),_mul(head_direction,transfer)))
     return {'window':window,'bowl':bowl,'key_direction':key,
             'window_strength':window_strength,'bowl_strength':bowl_strength,
-            'withdrawal_distance':withdrawal,'transfer_weight':transfer}
+            'withdrawal_distance':withdrawal,'transfer_weight':transfer,
+            'head_bowl_direction':head_direction,'head_band_direction':band_direction,
+            'head_bowl_strength':bowl_strength*c['head_bowl_form_gain']/(1+(_length(head_delta)/c['range'])**2),
+            'head_band_threshold':c['head_shadow_threshold_early']*(1-transfer)+c['head_shadow_threshold_late']*transfer}
 
 def numeric_field(normal,position,emitters,config=None):
-    """Same bounded light field used by the parameter fitter; not a QA PASS."""
+    """Head form term only; explicit band/rim are separate, not a QA fit."""
     c=CONFIG if config is None else config;terms={}
     for name in ('window','bowl'):
         delta=_sub(emitters[name],position);distance=_length(delta)
@@ -82,6 +92,10 @@ def numeric_field(normal,position,emitters,config=None):
         facing=max(0.,min(1.,(_dot(normal,direction)+c['wrap'])/(1+c['wrap'])))
         attenuation=1. if name=='window' else 1./(1+(distance/c['range'])**2)
         terms[name]=emitters[name+'_strength']*facing**c['exponent']*attenuation
+        if name=='bowl':
+            broad=max(0.,min(1.,(_dot(normal,emitters['head_bowl_direction'])+c['wrap'])/(1+c['wrap'])))
+            broad=emitters['head_bowl_strength']*broad**c['exponent']
+            terms[name]=terms[name]*(1-emitters['transfer_weight'])+broad*emitters['transfer_weight']
     intensity=max(0.,min(1.,c['ambient']+sum(terms.values())))
     warm=terms['bowl']/max(1.e-8,sum(terms.values()))
     return intensity,warm,terms
@@ -89,7 +103,7 @@ def numeric_field(normal,position,emitters,config=None):
 def configure(scene,materials,config=None):
     """Clone only cup skin/clothing and attach an animatable world light field."""
     import bpy
-    from .materials import _node,_palette_ramp,linear_rgba
+    from .materials import _node,_palette_ramp,_smooth_gate,linear_rgba
     c=dict(CONFIG if config is None else config)
     lighting={'version':VERSION,'config':c,'coordinate_nodes':[],
               'value_nodes':[],'materials':[]}
@@ -112,6 +126,20 @@ def configure(scene,materials,config=None):
             return n
         key=node('ShaderNodeCombineXYZ','Cup broad upper key world direction')
         lighting['coordinate_nodes'].append(('key_direction',key))
+        head_bowl=node('ShaderNodeCombineXYZ','Cup broad head bowl direction')
+        band_dir=node('ShaderNodeCombineXYZ','Cup head shadow direction')
+        lighting['coordinate_nodes'].extend((('head_bowl_direction',head_bowl),('head_band_direction',band_dir)))
+        transfer=node('ShaderNodeValue','Cup authored light transfer')
+        band_threshold=node('ShaderNodeValue','Cup broad shadow threshold')
+        head_strength=node('ShaderNodeValue','Cup broad head bowl strength')
+        lighting['value_nodes'].extend((('transfer_weight',transfer),('head_band_threshold',band_threshold),('head_bowl_strength',head_strength)))
+        # This existing semantic property belongs only to the real head
+        # object. It is a per-object attribute, not a spatial/pixel mask and
+        # does not put the head's drawn cap on fingers or arms sharing skin.
+        marker=node('ShaderNodeAttribute','Existing head object marker')
+        marker.attribute_type='OBJECT';marker.attribute_name='gravity_head_radius'
+        is_head=math_node('Head object only','GREATER_THAN',marker.outputs['Fac'],.05)
+        head_transfer=math_node('Head broad field transfer','MULTIPLY',is_head.outputs[0],transfer.outputs[0])
         contributions={};directions={};rim_weights={}
         for name in ('window','bowl'):
             xyz=node('ShaderNodeCombineXYZ','Cup '+name+' world position')
@@ -142,21 +170,34 @@ def configure(scene,materials,config=None):
                 term=energy;rim_weight=strength.outputs[0]
             contributions[name]=term.outputs[0]
             rim_weights[name]=rim_weight
+        head_dot=node('ShaderNodeVectorMath','Head broad bowl cosine');head_dot.operation='DOT_PRODUCT'
+        links.new(normal.outputs['Vector'],head_dot.inputs[0]);links.new(head_bowl.outputs['Vector'],head_dot.inputs[1])
+        wrapped=math_node('Head broad bowl wrap','ADD',head_dot.outputs['Value'],c['wrap'])
+        wrapped=math_node('Head broad bowl hemisphere','DIVIDE',wrapped.outputs[0],1+c['wrap']);wrapped.use_clamp=True
+        broad=math_node('Head broad bowl response','POWER',wrapped.outputs[0],c['exponent'])
+        broad=math_node('Head broad bowl contribution','MULTIPLY',broad.outputs[0],head_strength.outputs[0])
+        delta=math_node('Head versus local bowl field','SUBTRACT',broad.outputs[0],contributions['bowl'])
+        delta=math_node('Head field assignment','MULTIPLY',delta.outputs[0],head_transfer.outputs[0])
+        contributions['bowl']=math_node('Assigned bowl contribution','ADD',contributions['bowl'],delta.outputs[0]).outputs[0]
         total=math_node('Cup total incident field','ADD',contributions['window'],contributions['bowl'])
         level=math_node('Cup ambient and form','ADD',total.outputs[0],c['ambient']);level.use_clamp=True
         links.new(level.outputs[0],nodes['Continuous palette'].inputs['Fac'])
         nodes['Toon shadow amount'].inputs[1].default_value=0.
-        # The physical point directions still control the warm edge. Their
-        # energy blend follows the same action transfer, so the late rim is
-        # underneath the head instead of remaining on the crown.
-        weighted=[]
-        for name in ('window','bowl'):
-            w=node('ShaderNodeVectorMath','Cup '+name+' weighted rim direction');w.operation='SCALE'
-            links.new(directions[name],w.inputs[0]);links.new(rim_weights[name],w.inputs['Scale']);weighted.append(w.outputs['Vector'])
-        vector=node('ShaderNodeVectorMath','Cup resultant light direction');vector.operation='ADD'
-        links.new(weighted[0],vector.inputs[0]);links.new(weighted[1],vector.inputs[1])
-        unit=node('ShaderNodeVectorMath','Cup unit resultant light');unit.operation='NORMALIZE';links.new(vector.outputs['Vector'],unit.inputs[0])
-        links.new(unit.outputs['Vector'],nodes['World rim direction'].inputs[1])
+        # A nearby hatch point below the crown gave zero visible rim at7969.
+        # Use the same broad upper key as the face, and combine separate rim
+        # gates instead of averaging directions that can cancel each other.
+        links.new(key.outputs['Vector'],nodes['World rim direction'].inputs[1])
+        local_or_head=node('ShaderNodeMixRGB','Bowl rim direction by object');local_or_head.blend_type='MIX'
+        links.new(is_head.outputs[0],local_or_head.inputs[0])
+        links.new(directions['bowl'],local_or_head.inputs[1]);links.new(head_bowl.outputs['Vector'],local_or_head.inputs[2])
+        bowl_rim=node('ShaderNodeVectorMath','Bowl rim cosine');bowl_rim.operation='DOT_PRODUCT'
+        links.new(normal.outputs['Vector'],bowl_rim.inputs[0]);links.new(local_or_head.outputs[0],bowl_rim.inputs[1])
+        bowl_gate=_smooth_gate(nodes,links,bowl_rim.outputs['Value'],.02,.26,'Cup bowl rim gate',(-800,-1800))
+        window_weight=math_node('Window rim action weight','SUBTRACT',1.,transfer.outputs[0])
+        window_gate=math_node('Window independent rim','MULTIPLY',nodes['Rim lit side smoothstep'].outputs[0] if 'Rim lit side smoothstep' in nodes else nodes['Rim lit side'].outputs[0],window_weight.outputs[0])
+        bowl_gate=math_node('Bowl independent rim','MULTIPLY',bowl_gate,transfer.outputs[0])
+        union=math_node('Independent rim union','MAXIMUM',window_gate.outputs[0],bowl_gate.outputs[0])
+        links.new(union.outputs[0],nodes['Key-side rim only'].inputs[1])
         if family=='skin':
             colors=[linear_rgba(x) for x in c['skin_cool_palette']]
             for element,color in zip(sorted(nodes['Continuous palette'].color_ramp.elements,key=lambda e:e.position),colors):element.color=color
@@ -167,7 +208,20 @@ def configure(scene,materials,config=None):
             warm=math_node('Cup bowl color fraction','DIVIDE',contributions['bowl'],denominator.outputs[0]);warm.use_clamp=True
             mix=node('ShaderNodeMixRGB','Cup cool and warm response');mix.blend_type='MIX'
             links.new(warm.outputs[0],mix.inputs[0]);links.new(nodes['Continuous palette'].outputs['Color'],mix.inputs[1]);links.new(warm_palette.outputs['Color'],mix.inputs[2])
-            links.new(mix.outputs['Color'],nodes['Bounded rim color'].inputs[1])
+            band_dot=node('ShaderNodeVectorMath','Head shadow-zone cosine');band_dot.operation='DOT_PRODUCT'
+            links.new(normal.outputs['Vector'],band_dot.inputs[0]);links.new(band_dir.outputs['Vector'],band_dot.inputs[1])
+            shifted=math_node('Head shadow-zone offset','SUBTRACT',band_dot.outputs['Value'],band_threshold.outputs[0])
+            gate=_smooth_gate(nodes,links,shifted.outputs[0],-c['head_shadow_transition'],c['head_shadow_transition'],
+                              'Cup explicit toon boundary',(-800,-2100))
+            mask=math_node('Broad shadow region','SUBTRACT',1.,gate)
+            mask=math_node('Shadow zone belongs to head','MULTIPLY',mask.outputs[0],is_head.outputs[0])
+            color=node('ShaderNodeMixRGB','Authored cool shadow colors');color.blend_type='MIX'
+            color.inputs[1].default_value=linear_rgba(c['head_shadow_early'])
+            color.inputs[2].default_value=linear_rgba(c['head_shadow_late'])
+            links.new(transfer.outputs[0],color.inputs[0])
+            band=node('ShaderNodeMixRGB','Continuous form plus explicit broad toon zone');band.blend_type='MIX'
+            links.new(mask.outputs[0],band.inputs[0]);links.new(mix.outputs['Color'],band.inputs[1]);links.new(color.outputs[0],band.inputs[2])
+            links.new(band.outputs[0],nodes['Bounded rim color'].inputs[1])
             low,high=c['rim_facing'];nodes['Rim facing falloff offset'].inputs[1].default_value=low
             nodes['Rim facing falloff range'].inputs[1].default_value=high-low
         mat['gravity_visual_status']='CANDIDATE_REQUIRES_GITHUB_SOURCE_COMPARISON'

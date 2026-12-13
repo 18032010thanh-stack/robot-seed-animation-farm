@@ -1,0 +1,261 @@
+{
+  "schema": "gravity-actor-actual-graphics-review/1",
+  "revision": "R04",
+  "status": "ACTUAL_GRAPHICS_FAIL_NO_CONTINUOUS_MOTION_CLAIM",
+  "frozen_source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "scope": "Four actual GitHub cup frames, exact source comparisons; actor anatomy and outline method. No source edits or local renders.",
+  "frames": [
+    {
+      "frame": 7954,
+      "commit": "a67af449d139628f23dd1364f27f2e6f7bd2c2d6",
+      "run_id": "49071672584",
+      "source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+      "png_sha256": "319821606f656d5ea3a1c160fbe2dff073a1a574ad3220453a2ff394f0f9a9e9",
+      "receipt_png_hash_matches": true,
+      "source_png_sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "render_seconds": 30.62052381500007,
+      "observed_improvement": "The lower shoulder staging reveals a longer neck than R03; hands remain below crop.",
+      "graphics": "FAIL",
+      "failures": [
+        "Neck is a straight tube with an abrupt collar-like base, not the continuous flared source neck/chest shape.",
+        "Shoulder/sleeve form remains angular and visibly segmented; geometric smoothness and garment silhouette differ from source."
+      ],
+      "visible_wrist_evidence": "outside crop; no wrist-quality claim"
+    },
+    {
+      "frame": 7969,
+      "commit": "a67af449d139628f23dd1364f27f2e6f7bd2c2d6",
+      "run_id": "49071672584",
+      "source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+      "png_sha256": "5e1a44bc54ed41dc043344e97e7f3fc1f3d376555cf8d0d3fb4f3a13b5d63010",
+      "receipt_png_hash_matches": true,
+      "source_png_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "render_seconds": 29.962940144000072,
+      "observed_improvement": "Both hand clusters now occupy the near bowl hemisphere, replacing the R03 opposing grip.",
+      "graphics": "FAIL",
+      "failures": [
+        "Strong horizontal black bands visually sever both wrists.",
+        "Palms look like glove lobes and finger roots form a flat shelf; these are anatomical-surface defects even after connectivity improved.",
+        "Fingers remain stiff/straight; source-shaped bend, nail visibility and hand/bowl overlap remain inaccurate.",
+        "Cylindrical neck and faceted forearms remain visible."
+      ],
+      "visible_wrist_evidence": "Four exact black pixels were traced in the saved actual blend; every ray finds intact skin behind an incorrectly visible inflated outline backface."
+    },
+    {
+      "frame": 7974,
+      "commit": "a67af449d139628f23dd1364f27f2e6f7bd2c2d6",
+      "run_id": "49071672584",
+      "source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+      "png_sha256": "0918ffbe8ec35ad1a5207795e41302d5ad0a33df7f242ac5aa0f10383a8a4f5b",
+      "receipt_png_hash_matches": true,
+      "source_png_sha256": "387422c1c1776a4fe14203d30d69fa85c28b719bc3c158160f76e7134cf81420",
+      "render_seconds": 20.745620914,
+      "observed_improvement": "The two-hand near-side grasp persists through the changed view.",
+      "graphics": "FAIL",
+      "failures": [
+        "Both wrist bands persist; this is a shared method defect, not one frame.",
+        "Source fingers curl/overlap more compactly; candidate retains near-parallel upright digits and large exposed palms.",
+        "Neck remains tubular; shoulder/cuff transitions do not match source."
+      ],
+      "visible_wrist_evidence": "visual comparison only; numerical probe remains scoped to7969"
+    },
+    {
+      "frame": 7994,
+      "commit": "a67af449d139628f23dd1364f27f2e6f7bd2c2d6",
+      "run_id": "49071672584",
+      "source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+      "png_sha256": "cc9707459220151e0be70fc219a7b149c66aad22dd2a2f976b953123a2653ef4",
+      "receipt_png_hash_matches": true,
+      "source_png_sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1",
+      "render_seconds": 20.368539701999993,
+      "observed_improvement": "Both hands remain in front of the bowl and the final calm face state is visible.",
+      "graphics": "FAIL",
+      "failures": [
+        "Black wrist separation, glove-like palm masses and a finger-root shelf remain in the frontal view.",
+        "Candidate elbows are broad horizontal bends; source forearms and wrist transitions form a different overlapping pose.",
+        "Neck tube, shoulder shape and shirt opening still differ strongly from source.",
+        "Bowl/finger occlusion and source-facing fingernail arrangement remain incomplete."
+      ],
+      "visible_wrist_evidence": "visual comparison only; numerical probe remains scoped to7969"
+    }
+  ],
+  "primary_cause": {
+    "finding": "Post-deformation normal inflation generates false interior ink at intact wrists.",
+    "evidence": "qa/volume_r04_wrist_outline_diagnosis.json",
+    "saved_actual_blend_sha256": "dc1e553158dba0be298e686776ac7bb651bc9ae2d6581ce72cf22834dae73204",
+    "pixel_cases": [
+      {
+        "pixel": [
+          1210,
+          880
+        ],
+        "first_visible": "GravityArmHand.R_outline",
+        "first_skin_without_shell": "GravityArmHand.R",
+        "outline_ahead_of_skin_units": 0.015533803030848503
+      },
+      {
+        "pixel": [
+          1180,
+          882
+        ],
+        "first_visible": "GravityArmHand.R_outline",
+        "first_skin_without_shell": "GravityArmHand.R",
+        "outline_ahead_of_skin_units": 0.016246328130364418
+      },
+      {
+        "pixel": [
+          1065,
+          838
+        ],
+        "first_visible": "GravityArmHand.L_outline",
+        "first_skin_without_shell": "GravityArmHand.L",
+        "outline_ahead_of_skin_units": 0.007651740510482341
+      },
+      {
+        "pixel": [
+          1100,
+          838
+        ],
+        "first_visible": "GravityArmHand.L_outline",
+        "first_skin_without_shell": "GravityArmHand.L",
+        "outline_ahead_of_skin_units": 0.002063715597614646
+      }
+    ],
+    "same_polygon_evidence": [
+      {
+        "side": "R",
+        "polygon": 4424,
+        "skin_normal_dot_view_ray": -0.9252535775303841,
+        "shell_normal_dot_view_ray": 0.9461633488535881,
+        "skin_shell_normal_dot": -0.997760534286499,
+        "skin_face_area": 1.7399239368387498e-05,
+        "shell_face_area": 1.831418921938166e-05,
+        "shell_to_skin_area_ratio": 1.052585623521941,
+        "actual_vertex_displacements": [
+          0.01649615286675606,
+          0.016433064196355835,
+          0.016688003653137277,
+          0.01669347748938689
+        ]
+      },
+      {
+        "side": "R",
+        "polygon": 6260,
+        "skin_normal_dot_view_ray": -0.9287725947797298,
+        "shell_normal_dot_view_ray": 0.8965899422764778,
+        "skin_shell_normal_dot": -0.995331883430481,
+        "skin_face_area": 9.969647180696484e-06,
+        "shell_face_area": 1.503271960245911e-05,
+        "shell_to_skin_area_ratio": 1.5078487061774757,
+        "actual_vertex_displacements": [
+          0.01668860810069545,
+          0.016688551586239782,
+          0.01649485022544115,
+          0.01645105096481418
+        ]
+      },
+      {
+        "side": "L",
+        "polygon": 14083,
+        "skin_normal_dot_view_ray": -0.9280457277782261,
+        "shell_normal_dot_view_ray": 0.7256295126862824,
+        "skin_shell_normal_dot": -0.8917145617306232,
+        "skin_face_area": 5.528739620785927e-06,
+        "shell_face_area": 0.00017425970872864127,
+        "shell_to_skin_area_ratio": 31.51888507707833,
+        "actual_vertex_displacements": [
+          0.015614087710048631,
+          0.01552533388701498,
+          0.014917907803135637,
+          0.01500710534370094
+        ]
+      },
+      {
+        "side": "L",
+        "polygon": 10202,
+        "skin_normal_dot_view_ray": -0.1783478083088994,
+        "shell_normal_dot_view_ray": 0.5837123375386,
+        "skin_shell_normal_dot": 0.6440652683377266,
+        "skin_face_area": 9.698471330921166e-06,
+        "shell_face_area": 1.4869447113596834e-06,
+        "shell_to_skin_area_ratio": 0.15331743123464517,
+        "actual_vertex_displacements": [
+          0.016661762959766804,
+          0.01668332284796665,
+          0.01640599371306268,
+          0.01633027370057861
+        ]
+      }
+    ],
+    "implementation_present": "Saved blend has Armature then Displace(.022), with GravityOutlineWeight correctly assigned on both arm/hand shells. Missing hook or separate digit objects is not the explanation.",
+    "interpretation": "In three sampled polygons the inflated copy reverses nearly opposite to the front-facing skin normal. One left face expands31.5x. Displacements around.015–.017 on fine curved/deformed cells produce new shell inversions and expose black backfaces before the skin.",
+    "what_is_not_proven": "Four intact sampled rays do not certify every part of the mesh or eliminate all deformation/collision defects."
+  },
+  "why_union_did_not_cure": [
+    "Union fixes geometric connectivity. It does not constrain an offset surface after rig deformation; the later Displace can invert or self-intersect independently.",
+    "A voxel union of the authored palm/finger profiles retains their glove-like lobes and ledges. Connectivity is not an anatomical shape or correct gesture.",
+    "The neck remains a separate short loft attached to a coarse torso. A long visible cylinder is not the source continuous neck/clavicle/chest form.",
+    "The earlier zero-area, component and expected-skin-normal checks did not test the final displaced outline surface. Actual saved-blend ray evidence exposes this missing gate."
+  ],
+  "r05_primary_change_proposal": {
+    "change": "Native visible object-contour strokes on the existing articulated skin, replacing only its inflated backface shells for a causal proof.",
+    "owner": "root outline integration; actor source stays frozen during the first comparison",
+    "implementation_budget_minutes": [
+      10,
+      15
+    ],
+    "implementation": [
+      "Create a collection linking GravityArmHand.L and GravityArmHand.R; disable the two corresponding inflated hulls only in the R05 candidate.",
+      "Enable native Freestyle. Select this collection inclusively and VISIBLE lines; use Contour selection first. Disable generic Silhouette, Crease, Border, Material Boundary, Edge Mark, Ridge/Valley and Suggestive Contour so internal normal folds are not automatically treated as intended ink.",
+      "Contour separates each object from occluded objects/background; External Contour alone would erase needed hand-over-hand separation. Keep explicit dorsal nail ribbons outside this line collection.",
+      "Use one provisional pixel line width for first causal key; after the mechanism is verified, derive scale from camera projection rather than per-frame contour edits. Keep a record of frame-time/memory cost.",
+      "Render only F7969 first on GitHub with the same skin/pose/stage and compare the four diagnosed band locations plus hand silhouette. Expand toF7994/rise8117 only after a useful result."
+    ],
+    "expected_result": "The four sampled flat wrist bands disappear without hiding skin or moving any joint. True object contours/occlusions remain. This expectation requires actual rendering.",
+    "limits": [
+      "Freestyle compilation/API availability was read from pinned Blender4.3.2; no rendered performance or quality claim follows.",
+      "Inspect view-map cost and occlusion by other outline/transparent objects.",
+      "Removing false ink will not fix the glove-like palm shelf, straight finger pose or neck tube."
+    ],
+    "next_surface_work_after_contour_proof": "Retain the useful connected rig and replace primitive junction profiles with an explicit anatomical cage: continuous wrist-to-dorsum flow, staggered knuckle/web roots, source-shaped finger/thenar poses and a flared continuous neck/clavicle region. Treat that as a separate source-reviewed shape change; do not re-remesh just to conceal the bands."
+  },
+  "official_references": [
+    {
+      "url": "https://docs.blender.org/manual/vi/4.3/render/freestyle/view_layer/line_set.html",
+      "supports": "Visible lines, object Contour versus External Contour, collection selection and edge-type filtering."
+    },
+    {
+      "url": "https://docs.blender.org/manual/vi/4.3/render/freestyle/view_layer/freestyle.html",
+      "supports": "One view map per layer, face-smoothness option and view-map cache scope."
+    }
+  ],
+  "pinned_runtime_api_read": {
+    "version": "4.3.2",
+    "freestyle_compiled": true,
+    "fields_present": [
+      "select_by_visibility",
+      "select_by_edge_types",
+      "select_by_collection",
+      "collection",
+      "collection_negation",
+      "select_silhouette",
+      "select_crease",
+      "select_contour",
+      "select_external_contour",
+      "visibility",
+      "RenderSettings.use_freestyle"
+    ]
+  },
+  "qa": {
+    "graphics": "FAIL",
+    "continuous_motion": "NOT_TESTED",
+    "full_film": "NOT_TESTED",
+    "audio": "NOT_TESTED"
+  },
+  "source_preservation": {
+    "character_sha256": "cf46d9a1b18eb0d47ea0246a9a2e62a2a5f79e5ef6ebdd51ba3bc27251344cad",
+    "hand_skin_sha256": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+    "production_sources_modified": false
+  }
+}

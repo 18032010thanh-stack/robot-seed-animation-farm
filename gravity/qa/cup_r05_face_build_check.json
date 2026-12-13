@@ -1,0 +1,124 @@
+{
+  "status": "PASS_STRUCTURAL_ONLY_GITHUB_VISUAL_AND_MOTION_REVIEW_PENDING",
+  "version": "gravity_v1_surface_face_5_cup_round_brows",
+  "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "input_blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r04_b001/outputs/volume-0899265de76aada8/cup_7969_7969_animated.blend",
+  "method": "Load actual R04 cup7969 blend; rebuild only facial objects in memory. No render or save.",
+  "actual_r04_graphics": "FAIL: far brow ink narrowed to hairline despite matching prior landmark boxes. Source7974 has a long thick rounded far brow.",
+  "evidence_images": [
+    "private_qa/R04_CUP_SOURCE_COMPARE.jpg",
+    "private_qa/reference_keys/SOURCE_F007974.png",
+    "private_qa/r04_keys/GRAVITY_VOLUME_R04_F007974.png"
+  ],
+  "rise_groups_compared": 8,
+  "rise_all_geometry_max_delta_m": 0.0,
+  "cup_brow_curve_count": 8,
+  "round_endpoint_count": 16,
+  "constant_topology_during_41_frames": true,
+  "constant_round_pen_during_41_frames": true,
+  "head_surface_centreline_radius_max_error_m": 2.6452893098216634e-08,
+  "reverse_bake_frames": 41,
+  "reverse_bake_point_max_error_m": 0.0,
+  "keys": {
+    "7954": {
+      "group": "cup_neutral",
+      "brows": [
+        {
+          "feature": "brow_near",
+          "centreline_scale": [
+            1.0,
+            1.2
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 33
+        },
+        {
+          "feature": "brow_far",
+          "centreline_scale": [
+            0.36,
+            0.6
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 33
+        }
+      ]
+    },
+    "7969": {
+      "group": "cup_worried",
+      "brows": [
+        {
+          "feature": "brow_near",
+          "centreline_scale": [
+            0.91,
+            0.93
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 39
+        },
+        {
+          "feature": "brow_far",
+          "centreline_scale": [
+            0.38,
+            0.46
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 39
+        }
+      ]
+    },
+    "7974": {
+      "group": "cup_worried",
+      "brows": [
+        {
+          "feature": "brow_near",
+          "centreline_scale": [
+            0.91,
+            0.93
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 39
+        },
+        {
+          "feature": "brow_far",
+          "centreline_scale": [
+            1.0,
+            1.0
+          ],
+          "stroke_radius_m": 0.01614159345626831,
+          "points": 39
+        }
+      ]
+    },
+    "7994": {
+      "group": "cup_closed",
+      "brows": [
+        {
+          "feature": "brow_near",
+          "centreline_scale": [
+            0.94,
+            1.27
+          ],
+          "stroke_radius_m": 0.015637168660759926,
+          "points": 36
+        },
+        {
+          "feature": "brow_far",
+          "centreline_scale": [
+            1.01,
+            1.28
+          ],
+          "stroke_radius_m": 0.015637168660759926,
+          "points": 36
+        }
+      ]
+    }
+  },
+  "face_source_sha256": "0ba6319cb203b8b2ece59497caf43f7bb78b1a5701911c75b36dbab683bc6570",
+  "limits": [
+    "No local render. Actual GitHub result pending.",
+    "Source rim brow bounds7954/7969 uncertain6-7px.",
+    "Length recovery yaw interval.52-.40 is bounded native art direction, not recovered original rig.",
+    "No camera, global facial anchors, eyes, mouth, rise states, actor, hands or prop modifications.",
+    "This structural pass does not establish graphics, interaction, continuous motion or whole-film approval."
+  ]
+}

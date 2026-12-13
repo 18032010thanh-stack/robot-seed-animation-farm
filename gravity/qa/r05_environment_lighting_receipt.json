@@ -1,0 +1,64 @@
+{
+  "status": "R05_STRUCTURAL_ONLY_ACTUAL_RENDER_REQUIRED",
+  "files": {
+    "environment.py": {
+      "sha256": "ca06e4d865d4ea66da164ae64435a92384e92d4c3536978762e7c9ba9a01935e",
+      "bytes": 32779
+    },
+    "cup_lighting.py": {
+      "sha256": "2e62a8f2a201e2db95a99259b7581ff23e921ca156691c7a44f10bbcd5d7f856",
+      "bytes": 17315
+    }
+  },
+  "actual_R04_basis": "private_qa/R04_CUP_SOURCE_COMPARE.jpg; frozenSID0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+  "root_causes": [
+    "return copied base pigment while separate source details remained on other walls",
+    "LINEAR smooth fields and disabled toon shoulder cannot express source broad hard band",
+    "nearby point rim direction below crown and averaged source directions suppress visible rim"
+  ],
+  "r04_rim_audit": "r04_cup_rim_gate_diagnosis.json",
+  "new_methods": [
+    "return-owned metricN/Z native V1 pigment, seams, peels and actual pier/lowband",
+    "existing gravity_head_radius object attribute gates a head-only broad toon zone",
+    "broad upper key shared by form and early rim; independent upper/bowl rim union",
+    "late head-bowl field uses whole-head direction; hands retain local point response"
+  ],
+  "no_new_numeric_fit": true,
+  "no_source_images_or_local_render": true,
+  "default_rise_path_unchanged": true,
+  "environment_check": "cup_architecture_r05_structural.json",
+  "lighting_check": "cup_lighting_node_check_r05.json",
+  "return_surface_stats": {
+    "objects": 1131,
+    "triangles": 13876,
+    "opacity_groups": 0,
+    "render_layers": 0,
+    "mapping": "fixed_metric_return_plane_N_Z",
+    "units_per_meter": 200.0,
+    "reference_images": 0,
+    "camera_fitted_illumination_reused": false,
+    "seam_z": [
+      1.9,
+      3.4
+    ],
+    "seam_n": [
+      0.75,
+      1.95,
+      3.5,
+      4.8
+    ],
+    "pier_n_interval": [
+      1.85,
+      2.05
+    ],
+    "source_anchor_status": "inferred_static_compromise; cross-frame_seam_residual_about_.2m",
+    "paint_pattern_source": "retained_room_native_w2_peels_scuffs_and_seam_loss_primitives",
+    "visual_status": "CANDIDATE_NOT_APPROVED"
+  },
+  "remaining": [
+    "return seam anchors remain static compromise with about.2m cross-frame residual",
+    "hatch wall still uses old wide-room paint and remains unmatched",
+    "shadow threshold/colors are explicit NPR choices, not recovered original lighting",
+    "no full-image/motion/source approval; actual R05 must be viewed"
+  ]
+}

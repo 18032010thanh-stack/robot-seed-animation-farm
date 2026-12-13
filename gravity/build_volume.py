@@ -85,6 +85,8 @@ def build_scene(shot,fx_scope):
         if obj.type=='MESH' and not obj.get('gravity_no_outline',False):
             default_thickness=.027 if obj==actor['head'] else .022
             add_outline(obj,obj.get('gravity_outline_thickness_hint',default_thickness))
+    from volumetric.contours import configure as configure_contours
+    actor['native_contours']=configure_contours(scene,actor)
     face=build_face(actor['head'],mats,radius=.57)
     if shot=='cup':
         from volumetric.cup_stage import cup_state
@@ -98,6 +100,9 @@ def build_scene(shot,fx_scope):
         hatch['stats']['wall_aperture_carved']=True
         bowl=build_bowl(mats)
         actor['bowl']=bowl
+        from volumetric.cup_fx import build_cup_fx,bake_cup_fx
+        actor['cup_fx']=build_cup_fx(scene,bowl)
+        bake_cup_fx(actor['cup_fx'],cup_state)
         room['stats']['cup_aperture']=aperture
         room['stats']['cup_hatch']=hatch.get('stats',{'status':'CANDIDATE_NOT_REVIEWED'})
         room['stats']['cup_bowl']={'nominal_dimensions':list(bowl['nominal_dimensions']),
@@ -105,6 +110,7 @@ def build_scene(shot,fx_scope):
         room['stats']['cup_lighting']={
             'version':cup_lighting['version'],'config':cup_lighting['config'],
             'status':'POSITION_AWARE_NPR_CANDIDATE_NOT_VISUALLY_APPROVED'}
+        room['stats']['cup_fx']=actor['cup_fx']['stats']
     lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
             _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
     scene['candidate_status']='NOT_VISUALLY_APPROVED'
@@ -129,10 +135,14 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
         from volumetric.cup_lighting import set_frame as set_cup_lighting
         actor['cup_lighting_emitters']=set_cup_lighting(
             actor['cup_lighting'],staging,frame,keyframe=keyframe)
+        from volumetric.cup_fx import set_frame as set_cup_fx
+        actor['cup_fx_state']=set_cup_fx(actor['cup_fx'],staging,frame,keyframe=False)
     set_pose(actor,frame,shot=shot)
     set_expression(face,frame,shot=shot)
     set_camera(camera,frame,shot=shot)
     bpy.context.view_layer.update()
+    from volumetric.contours import set_frame as set_native_contours
+    actor['native_contour_state']=set_native_contours(actor['native_contours'],frame,keyframe=keyframe)
     if keyframe:
         rig=actor['rig']
         for bone in rig.pose.bones:
@@ -207,8 +217,9 @@ def main():
                       'run_id':os.environ.get('GITHUB_RUN_ID'),'runtime':bpy.app.version_string,
                       'renderer':'CYCLES','device':'CPU','samples':scene.cycles.samples,
                       'build_seconds':build_seconds,'actor_animation_scope':list(scope),
-                      'fx_animation_scope':[args.start,args.end] if args.shot=='rise' else [],
-                      'full_scene_animation_complete':args.shot=='rise' and (args.start,args.end)==scope,
+                      'fx_animation_scope':[args.start,args.end] if args.shot=='rise' else list(scope),
+                      'full_scene_animation_complete':args.shot=='cup' or (args.start,args.end)==scope,
+                      'animation_completeness_scope':'implemented_candidate_components_only_not_source_content_approval',
                       'picture_fps':30,'size':[1920,1080]})
     if args.save_scene:
         bpy.ops.wm.save_as_mainfile(filepath=str(durable/(f'{args.shot}_{args.start}_{args.end}_animated.blend')),compress=True)
@@ -217,10 +228,12 @@ def main():
         receipt=dict(structure,frame=frame,source_seconds=frame/30)
         receipt['head_projected_pixel']=projected_pixel(scene,camera,actor['head'].matrix_world.translation)
         receipt['pose_goal_residuals']=dict(actor.get('pose_residuals',{}))
+        receipt['native_contour_state']=actor['native_contour_state']
         if args.shot=='cup':
             receipt['cup_stage']=actor['cup_staging']
             receipt['hand_bowl_contact_status']='NOT_VISUALLY_APPROVED'
             receipt['cup_lighting_emitters']=actor['cup_lighting_emitters']
+            receipt['cup_fx_state']=actor['cup_fx_state']
         if not args.build_only:
             scene.render.filepath=str(args.out.resolve()/f'frame_{frame:06d}.png')
             t=time.perf_counter();bpy.ops.render.render(write_still=True)

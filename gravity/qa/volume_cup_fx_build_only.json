@@ -1,0 +1,96 @@
+{
+  "status": "GEOMETRY_AND_BAKED_INPUT_CHECK_ONLY",
+  "visual_status": "UNRENDERED_NOT_APPROVED",
+  "version": "gravity_cup_native_fx_candidate_1",
+  "blender": "4.3.2",
+  "local_render_performed": false,
+  "module_sha256": "c9e183d6b5d77eceabfc267b0805f86627063cb10b3b33bbf4a1a548308c8fe5",
+  "stage_sha256": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+  "source_clip_sha256": "976dd6a376785ae160c78993d2dfb83c481f6290fea93ef3011877e66f2b6b00",
+  "default_objects": 5,
+  "curves": 5,
+  "haze_default_enabled": false,
+  "source_pixels_in_scene": 0,
+  "scope": {
+    "status": "UNRENDERED_CANDIDATE_NOT_APPROVED",
+    "source_scope": [
+      7954,
+      7994
+    ],
+    "baked_fx_scope": [
+      7954,
+      7994
+    ],
+    "stream_count": 4,
+    "native_curve_count": 5,
+    "optional_haze_enabled": false,
+    "reference_image_inputs": 0,
+    "attachment": "real_bowl_root_parent; steam rises in world_Z",
+    "animation_dependency": "bowl_parent_pose_must_be_baked_by_scene_driver",
+    "source_onset": "7954 absent;7958 emerging;between-key onset uncertain",
+    "limitations": [
+      "stream count/opacity/phase approximate; needs actual render and motion comparison",
+      "optional volume CPU cost not measured; disabled in initial candidate",
+      "no image texture, actor mask, compositor edit or smoke simulation"
+    ],
+    "baked_fx_frames": 41
+  },
+  "baked_material_error": 0.0,
+  "parent_anchor_error": 0.0,
+  "maximum_vertical_direction_error": 0.0,
+  "steam_radius_range": [
+    0.00011135999795734881,
+    0.0015999999595806003
+  ],
+  "scope_visibility_boundary_pass": true,
+  "onset7954_zero_pass": true,
+  "onset7958_emerging_pass": true,
+  "sampled_visibility": [
+    {
+      "frame": 7994,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.26942169666290283
+    },
+    {
+      "frame": 7954,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.0
+    },
+    {
+      "frame": 7962,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.2688720226287842
+    },
+    {
+      "frame": 7969,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.2555597424507141
+    },
+    {
+      "frame": 7974,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.25808534026145935
+    },
+    {
+      "frame": 7984,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.26463964581489563
+    },
+    {
+      "frame": 7958,
+      "visible_objects": 5,
+      "maximum_steam_opacity": 0.19899554550647736
+    }
+  ],
+  "optional_volume_topology": {
+    "nonmanifold_edges": 0,
+    "signed_volume": 4.050029863525636,
+    "emission_only_volume": true
+  },
+  "default_build_only_fixture": "/workspace/scratch/21938aeb3c20/private_qa/cup_fx_candidate/cup_fx_build_only.blend",
+  "limitations": [
+    "stream count/opacity/phase approximate; needs actual render and motion comparison",
+    "optional volume CPU cost not measured; disabled in initial candidate",
+    "no image texture, actor mask, compositor edit or smoke simulation"
+  ]
+}

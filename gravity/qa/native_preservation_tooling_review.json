@@ -1,0 +1,103 @@
+{
+  "schema": "gravity-native-preservation-readonly-review/1",
+  "status": "CLOSED_BOUNDED_STATIC_REVIEW_NO_CURRENT_SCOPE_BLOCKER",
+  "reviewed_files_sha256": {
+    "gravity/control/tools/archive_native_checkpoint.py": "dcb4880c39ed7a8d5bae399f42a8833773c567f627657bb5b35892fe3cbd5060",
+    "gravity/control/tools/assemble_motion_intervals.py": "00f2e60ff706d3fd2c6c96561029d4a58654dcc27207b3a53d3c22223133d606",
+    ".github/workflows/gravity-native.yml": "ad8c9408e188fdb1cc175828ae4054fa6aa9736d0378b02b7520da5abe1865f4"
+  },
+  "review_scope": "Read new archive and interval tools, full native workflow, renderctl freeze/cache/assemble, and build_volume image guard/receipt producer. No workflow dispatch, network writes, media encoding, local render or source modifications.",
+  "preserved_pullback": {
+    "path": "gravity/research/pullback_candidate",
+    "files": 6,
+    "source_frames_supported": [
+      6857,
+      6892
+    ],
+    "rig_pose_ready": false,
+    "initial_6807_calibration": "REJECTED_NOT_SUPPORTED",
+    "binary_media_copied": 0,
+    "source_v2_used": false,
+    "copy_sha256_matches": true
+  },
+  "findings": [
+    {
+      "id": "INTERVAL_LOCK_PORTABILITY",
+      "severity": "medium_preservation_metadata",
+      "state": "RESOLVED_BY_OWNER_VERIFIED_STATICALLY",
+      "file": "gravity/control/tools/assemble_motion_intervals.py",
+      "symbols": [
+        "main",
+        "renderctl.freeze",
+        "renderctl.validate_lock"
+      ],
+      "evidence": "Each subset is frozen under a random NamedTemporaryFile basename. That lock includes manifest=<temporary basename>; the preserved manifest is named interval-manifest.json and the temporary is deleted. validate_lock compares complete frozen dictionaries, including manifest and lock_id. Preserved dependencies are project-root relative, not interval-output-directory relative.",
+      "impact": "Encoding in the current job can succeed, but a consumer cannot directly replay/validate the saved lock against the delivered interval-manifest.json. These files are provenance metadata until a project-root replay context is supplied.",
+      "recommendation": "Keep an explicitly documented original-project-root replay path/name, or emit a stable replay manifest with its matching lock and source-root identity. Do not relabel a lock without recomputing its identity. This is not a blocker for the current in-job decode check.",
+      "resolution": "Stable render-interval-SHOT.json is created exclusively in source project root, frozen there, and preserved under the same basename beside its matching lock. REPLAY.txt instructs restoring exact source checkout and putting both back in gravity project root. An existing file is not overwritten; cleanup deletes only the file created by this invocation. Original evidence above describes the reviewed pre-fix version."
+    },
+    {
+      "id": "ARCHIVE_SCOPE_IS_CURRENT_NEW_ARTIFACTS",
+      "severity": "medium_conditional_coverage",
+      "state": "RESOLVED_BY_EXPLICIT_PARTIAL_SCOPE_AND_COVERAGE_METADATA",
+      "file": "gravity/control/tools/archive_native_checkpoint.py + .github/workflows/gravity-native.yml",
+      "evidence": "Archive selects gravity-frames-<current run>-bN-<current attempt> only and does not read render-project.json/render-lock.json expected frame set. Job requires needs.render.result==success; a fully reused request has skipped render. verify_archive returns sorted native receipt frames, which need not equal verified frame-receipt frames because surplus native receipts are not rejected.",
+      "impact": "For a request with reused frames the durable release is a current-run native-artifact subset, not necessarily a complete request checkpoint. If all frames are reused, the archive job does not run. No claim of full 101-frame/full-film preservation should follow solely from archive success.",
+      "recommendation": "Declare archived/expected/missing frame coverage and reuse provenance, or constrain this archive option to no-reuse requests with exact expected coverage. Keep explicit partial status if later renders fail or reuse is selected.",
+      "resolution": "NATIVE_CHECKPOINT now declares current_run_and_attempt_new_native_artifacts_only, compares verified archived shot/frame pairs with required project shot/frame pairs, records both counts and complete_requested_frame_coverage, and records declared reuse run IDs. Current-only/all-reuse skip behavior remains intentionally bounded; success no longer implies complete reused-request preservation. Original evidence above describes the pre-fix completeness ambiguity."
+    },
+    {
+      "id": "NATIVE_PROVENANCE_ATTESTATION_BOUNDARY",
+      "severity": "informational_claim_boundary",
+      "state": "OBSERVED",
+      "file": "gravity/control/tools/archive_native_checkpoint.py:verify_archive; gravity/build_volume.py:_structure",
+      "evidence": "Archiver verifies artifact SHA256, filename allowlist, PNG byte digest/size linked to native receipt, matching source/commit and external_reference_images==0. It does not inspect Blender binary contents or independently establish that a PNG is not a reference image. Current trusted producer rejects FILE/MOVIE/SEQUENCE image datablocks and begins from native geometry.",
+      "impact": "No reference-media publication path was found in these new tools under the reviewed trusted producer. The reference_media_included=False claim relies on producer attestation and source review, not an independent binary/media-content audit.",
+      "recommendation": "Keep that trust boundary explicit. Do not describe filename/digest checks alone as independent source-media detection. Draft release preservation does not establish visual approval."
+    },
+    {
+      "id": "ARCHIVE_BOUNDED_PAGE_CAP",
+      "severity": "low_future_scale_limit",
+      "state": "EXPLICIT_FAIL_CLOSED",
+      "file": "gravity/control/tools/archive_native_checkpoint.py:main",
+      "evidence": "Run artifact listing is limited to 100 and asserts total_count<=100. Release and asset lists also read one page. Current bounded render scope is small; full-film matrix can exceed this.",
+      "impact": "No silent large-run success is expected from the run-artifact list; it fails closed. Future full-film archival needs pagination and bounded disk/memory/upload handling.",
+      "recommendation": "Retain as a documented bounded-checkpoint tool until pagination/streaming are implemented. Do not extend its production-completeness claim to the whole film."
+    }
+  ],
+  "positive_checks": [
+    "Both tools parse as Python. No Python code was executed that writes network state.",
+    "All native workflow uses entries are pinned to 40-character hexadecimal commit IDs; no new unpinned Action was introduced.",
+    "Workflow DAG is acyclic: plan -> render/assemble -> archive. A job may depend on a later-declared job without a cycle.",
+    "Workflow shell defaults correctly point to gravity; archive tool imports standard library only. Interval tool uses renderctl/Pillow after the existing requirements installation and after ffmpeg/ffprobe verification.",
+    "Archive requires explicit request flag before access to token/API and requires GitHub Actions. It creates a draft prerelease and refuses to alter a published or differently targeted release.",
+    "Signed artifact storage download omits the GitHub Authorization header; output upload host is checked against uploads.github.com.",
+    "Archive filename allowlist excludes MP4, WAV, JPG, comparison boards and arbitrary paths; absolute/traversal paths and symlinks are rejected.",
+    "Interval tool validates complete original manifest, preserves shot IDs/ranges/dependency hashes, retains per-interval source frame ranges and refuses combined audio without explicit offsets.",
+    "Controller verifies cache receipt SHA256/size/PNG decode and output frame count/FPS/size/complete decode. These are technical checks; new interval and archive statuses retain NOT_REVIEWED/NOT_FINAL/final_approved_frames=0."
+  ],
+  "validation_limits": [
+    "Static review of the exact source hashes above, not a live GitHub release API test.",
+    "No claim that archive upload or interval encode has executed successfully in this review.",
+    "No graphics, motion, audio or full-film approval."
+  ],
+  "initial_reviewed_files_sha256": {
+    "gravity/control/tools/archive_native_checkpoint.py": "63277d4cf36b5679d3c5b085c4b16cb3a64aa44adcd943df1af91a0b794a468b",
+    "gravity/control/tools/assemble_motion_intervals.py": "3dc8c891984f3ddf35c1b4383a73b7417fc0400ba96be2754ea363f220db320a",
+    ".github/workflows/gravity-native.yml": "ad8c9408e188fdb1cc175828ae4054fa6aa9736d0378b02b7520da5abe1865f4"
+  },
+  "closure_review": {
+    "method": "Read the updated complete tools and workflow diff; AST parse both Python tools. No network writes, local rendering, encoding or production-tool edits.",
+    "closed_findings": [
+      "INTERVAL_LOCK_PORTABILITY",
+      "ARCHIVE_SCOPE_IS_CURRENT_NEW_ARTIFACTS"
+    ],
+    "retained_limits": [
+      "Archive content provenance still relies on the trusted native producer; no independent Blender binary media scan.",
+      "All-reuse requests skip archive; this is consistent with current-new-artifact scope.",
+      "Artifact paging remains bounded at100; larger/full-film archival is not implemented.",
+      "reused_source_run_ids records the request field, not actual frame-level reuse or an independent reconciliation of workflow_dispatch inputs. Coverage equality remains the authoritative completeness check.",
+      "Static closure does not claim successful live GitHub archive upload or encoded interval output."
+    ]
+  }
+}

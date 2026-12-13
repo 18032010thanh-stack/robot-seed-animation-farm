@@ -119,6 +119,30 @@ jobs:
           if-no-files-found: warn
           compression-level: 0
           retention-days: 90
+  archive:
+    needs: [plan,render,assemble]
+    if: always() && needs.render.result == 'success' && needs.assemble.result == 'success' && !cancelled()
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Preserve explicitly requested native checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python control/tools/archive_native_checkpoint.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/checkpoint-archive.json
+          if-no-files-found: ignore
+          retention-days: 90
   assemble:
     needs: [plan,render]
     if: always() && needs.plan.result == 'success' && !cancelled()
@@ -156,6 +180,8 @@ jobs:
           ffmpeg -version | head -1
       - name: Technical coverage, encode, mux and decode
         run: python control/renderctl.py assemble --cache prior --cache rendered --out delivery
+      - name: Export separate contiguous motion intervals
+        run: python control/tools/assemble_motion_intervals.py --cache prior --cache rendered --out delivery/intervals
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

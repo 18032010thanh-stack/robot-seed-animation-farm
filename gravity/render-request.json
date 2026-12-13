@@ -1,22 +1,24 @@
 {
-  "request": "G_VOLUME_R04_CONNECTED_SKIN_CUP_CORNER_SIX_RISK_KEYS",
+  "request": "G_VOLUME_R05_NATIVE_CONTOUR_SAME_FRAME_7969",
   "authorized": true,
-  "scope": "Six exact source keys: cup7954/7969/7974/7994 and rise8058/8117,1920x1080; not continuous motion",
-  "purpose": "Reconsider representation after R03 close-view failure: connected skin and garment, measured fixed hatch/camera, physical corner coverage, cup-scoped face and illumination controls",
+  "scope": "One source frame7969,1920x1080; native contour method and integrated cup shader/face/wall/steam candidate; no continuous motion claim",
+  "purpose": "Resolve exposed inflated-hull wrist bands from actual ray evidence, and test explicit cel field/surface-owned wall detail without another sparse-point fit",
   "visual_status": "NOT_REVIEWED_NOT_FINAL",
-  "spec": "docs/FOUNDATION_SPEC.md",
   "preserved_v1_head": "66919c6b417b478e23499519acc365c55aa505f3",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "structural_check": "PASS_INTEGRATED_BUILD_AND_POSE_ONLY; qa/volume_r04_integrated_build.json; graphics and motion untested",
+  "native_source_sha256": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2",
+  "spec": "docs/FOUNDATION_SPEC.md",
+  "predecessor_review": "qa/volume_r04_actual_review.json",
+  "structural_check": "PASS_INTEGRATED_BUILD_ONLY; qa/volume_r05_integrated_build.json",
   "known_open": [
-    "visible anatomy and deformation, including retained proxy fold flags",
-    "two-hand grip and nail-cluster source alignment",
-    "new wall layout/pattern likeness",
-    "lighting residual and missing steam/glow",
-    "continuous motion, audio and full-film implementation"
+    "Neck tube, palm shelf and garment anatomical silhouette remain genuine modelling failures",
+    "Native contour runtime and visibility need first actual frame",
+    "Return-wall panel layout and source surface likeness",
+    "Cel band/rim and cup brow thickness/occlusion",
+    "Native steam count/opacity/phase and missing broad haze",
+    "Continuous motion, third-angle body deformation, audio and full-film implementation"
   ],
   "reuse_run_ids": [],
-  "native_source_sha256": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
-  "predecessor_review": "qa/volume_r03_actual_review.json",
-  "implementation_review": "docs/VOLUME_R04_REPRESENTATION_REVIEW.md"
+  "archive_native_checkpoint": false,
+  "implementation_review": "docs/VOLUME_R05_CONTOUR_AND_SURFACE_METHOD.md"
 }

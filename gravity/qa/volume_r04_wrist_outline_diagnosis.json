@@ -1,0 +1,961 @@
+{
+  "status": "SAVED_ACTUAL_BLEND_RAY_DIAGNOSIS_NOT_A_RENDER",
+  "blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r04_b001/outputs/volume-0899265de76aada8/cup_7969_7969_animated.blend",
+  "blend_sha256": "dc1e553158dba0be298e686776ac7bb651bc9ae2d6581ce72cf22834dae73204",
+  "frame": 7969,
+  "method": "Read exact saved GitHub blend; evaluate meshes at7969; trace actual observed pixel-center rays. Skin is camera-opaque. Outline frontfaces are transparent and backfaces camera-opaque according to retained material contract. No geometry edits, render or save.",
+  "objects": [
+    {
+      "name": "GravityShirt",
+      "source": null,
+      "vertices": 3444,
+      "faces": 3448,
+      "closed_skin_euler": null,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": true
+        },
+        {
+          "name": "Soft garment subdivision",
+          "type": "SUBSURF",
+          "vertex_group": null,
+          "strength": null,
+          "preserve_volume": null
+        },
+        {
+          "name": "GarmentThickness",
+          "type": "SOLIDIFY",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": null
+        }
+      ]
+    },
+    {
+      "name": "GravityTorsoSkin",
+      "source": null,
+      "vertices": 96,
+      "faces": 82,
+      "closed_skin_euler": null,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": true
+        }
+      ]
+    },
+    {
+      "name": "GravityNeck",
+      "source": null,
+      "vertices": 72,
+      "faces": 56,
+      "closed_skin_euler": null,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": true
+        }
+      ]
+    },
+    {
+      "name": "GravityArmHand.L",
+      "source": null,
+      "vertices": 63938,
+      "faces": 63938,
+      "closed_skin_euler": 0,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": false
+        }
+      ]
+    },
+    {
+      "name": "GravityArmHand.R",
+      "source": null,
+      "vertices": 63824,
+      "faces": 63824,
+      "closed_skin_euler": 0,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": false
+        }
+      ]
+    },
+    {
+      "name": "GravityHeadVolume",
+      "source": null,
+      "vertices": 1986,
+      "faces": 2048,
+      "closed_skin_euler": null,
+      "modifiers": []
+    },
+    {
+      "name": "GravityArmHand.L_outline",
+      "source": "GravityArmHand.L",
+      "vertices": 63938,
+      "faces": 63938,
+      "closed_skin_euler": 0,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": false
+        },
+        {
+          "name": "Gravity outline normal inflation",
+          "type": "DISPLACE",
+          "vertex_group": "GravityOutlineWeight",
+          "strength": 0.02199999988079071,
+          "preserve_volume": null
+        }
+      ]
+    },
+    {
+      "name": "GravityArmHand.R_outline",
+      "source": "GravityArmHand.R",
+      "vertices": 63824,
+      "faces": 63824,
+      "closed_skin_euler": 0,
+      "modifiers": [
+        {
+          "name": "GravityArmature",
+          "type": "ARMATURE",
+          "vertex_group": "",
+          "strength": null,
+          "preserve_volume": false
+        },
+        {
+          "name": "Gravity outline normal inflation",
+          "type": "DISPLACE",
+          "vertex_group": "GravityOutlineWeight",
+          "strength": 0.02199999988079071,
+          "preserve_volume": null
+        }
+      ]
+    },
+    {
+      "name": "GravityHeadVolume_outline",
+      "source": "GravityHeadVolume",
+      "vertices": 1986,
+      "faces": 2048,
+      "closed_skin_euler": null,
+      "modifiers": [
+        {
+          "name": "Gravity outline normal inflation",
+          "type": "DISPLACE",
+          "vertex_group": "",
+          "strength": 0.027000000700354576,
+          "preserve_volume": null
+        }
+      ]
+    }
+  ],
+  "pixels": [
+    {
+      "pixel": [
+        1210,
+        880
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R_outline",
+        "distance": 1.7822344992309809,
+        "backfacing": true,
+        "normal_dot_ray": 0.945912592113018,
+        "polygon": 4424,
+        "outline": true,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7977683022618294,
+        "backfacing": false,
+        "normal_dot_ray": -0.964303869754076,
+        "polygon": 4427,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7808583248406649,
+          "backfacing": false,
+          "normal_dot_ray": -0.6665562149137259,
+          "polygon": 3639,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7815760765224695,
+          "backfacing": false,
+          "normal_dot_ray": -0.9416676759719849,
+          "polygon": 4376,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7822344992309809,
+          "backfacing": true,
+          "normal_dot_ray": 0.945912592113018,
+          "polygon": 4424,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.7977683022618294,
+          "backfacing": false,
+          "normal_dot_ray": -0.964303869754076,
+          "polygon": 4427,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.058329600840807,
+          "backfacing": true,
+          "normal_dot_ray": 0.35127755254507065,
+          "polygon": 35233,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.3918565809726715,
+          "backfacing": false,
+          "normal_dot_ray": -0.187966950237751,
+          "polygon": 57739,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.479435198009014,
+          "backfacing": true,
+          "normal_dot_ray": 0.19667116552591324,
+          "polygon": 56515,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.015533803030848503
+    },
+    {
+      "pixel": [
+        1180,
+        882
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R_outline",
+        "distance": 1.7903762012720108,
+        "backfacing": true,
+        "normal_dot_ray": 0.8964955285191536,
+        "polygon": 6260,
+        "outline": true,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.8066225294023752,
+        "backfacing": false,
+        "normal_dot_ray": -0.9159838166087866,
+        "polygon": 6271,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.788131382316351,
+          "backfacing": false,
+          "normal_dot_ray": -0.6711243186146021,
+          "polygon": 6259,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7891151160001755,
+          "backfacing": false,
+          "normal_dot_ray": -0.9222313449718058,
+          "polygon": 6263,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7903762012720108,
+          "backfacing": true,
+          "normal_dot_ray": 0.8964955285191536,
+          "polygon": 6260,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.8066225294023752,
+          "backfacing": false,
+          "normal_dot_ray": -0.9159838166087866,
+          "polygon": 6271,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.9792261738330126,
+          "backfacing": true,
+          "normal_dot_ray": 0.4252210380509496,
+          "polygon": 62530,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.4014689791947603,
+          "backfacing": false,
+          "normal_dot_ray": -0.314846308901906,
+          "polygon": 56198,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.5636343583464622,
+          "backfacing": true,
+          "normal_dot_ray": 0.2922954335808754,
+          "polygon": 55268,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.016246328130364418
+    },
+    {
+      "pixel": [
+        1065,
+        838
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.L_outline",
+        "distance": 1.8088877928094007,
+        "backfacing": true,
+        "normal_dot_ray": 0.7254902319982648,
+        "polygon": 14083,
+        "outline": true,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.L",
+        "distance": 1.816539533319883,
+        "backfacing": false,
+        "normal_dot_ray": -0.8486573561094701,
+        "polygon": 14080,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.7588827100698836,
+          "backfacing": false,
+          "normal_dot_ray": -0.6608598376624286,
+          "polygon": 14217,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.8006777745322324,
+          "backfacing": false,
+          "normal_dot_ray": -0.8605423062108457,
+          "polygon": 14058,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.8088877928094007,
+          "backfacing": true,
+          "normal_dot_ray": 0.7254902319982648,
+          "polygon": 14083,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L",
+          "distance": 1.816539533319883,
+          "backfacing": false,
+          "normal_dot_ray": -0.8486573561094701,
+          "polygon": 14080,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.9111540223821066,
+          "backfacing": true,
+          "normal_dot_ray": 0.990594273825991,
+          "polygon": 15915,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.007651740510482341
+    },
+    {
+      "pixel": [
+        1100,
+        838
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.L_outline",
+        "distance": 1.807212168816477,
+        "backfacing": true,
+        "normal_dot_ray": 0.5837732774671167,
+        "polygon": 10202,
+        "outline": true,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.L",
+        "distance": 1.8092758844140917,
+        "backfacing": false,
+        "normal_dot_ray": -0.9250458779279143,
+        "polygon": 10082,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.78772854921408,
+          "backfacing": false,
+          "normal_dot_ray": -0.5608537718653679,
+          "polygon": 10191,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.795466818381101,
+          "backfacing": false,
+          "normal_dot_ray": -0.9512206327635795,
+          "polygon": 10081,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.807212168816477,
+          "backfacing": true,
+          "normal_dot_ray": 0.5837732774671167,
+          "polygon": 10202,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L",
+          "distance": 1.8092758844140917,
+          "backfacing": false,
+          "normal_dot_ray": -0.9250458779279143,
+          "polygon": 10082,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.9052393520250916,
+          "backfacing": true,
+          "normal_dot_ray": 0.96874123159796,
+          "polygon": 12201,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.002063715597614646
+    },
+    {
+      "pixel": [
+        1210,
+        874
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7948606815189123,
+        "backfacing": false,
+        "normal_dot_ray": -0.8917428627610207,
+        "polygon": 4376,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7948606815189123,
+        "backfacing": false,
+        "normal_dot_ray": -0.8917428627610207,
+        "polygon": 4376,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7783998791128397,
+          "backfacing": false,
+          "normal_dot_ray": -0.9138636449351907,
+          "polygon": 4374,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.7948606815189123,
+          "backfacing": false,
+          "normal_dot_ray": -0.8917428627610207,
+          "polygon": 4376,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.048874082043767,
+          "backfacing": true,
+          "normal_dot_ray": 0.3760077431797981,
+          "polygon": 35245,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    },
+    {
+      "pixel": [
+        1210,
+        889
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7946132197976112,
+        "backfacing": false,
+        "normal_dot_ray": -0.6981829516589642,
+        "polygon": 4425,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7946132197976112,
+        "backfacing": false,
+        "normal_dot_ray": -0.6981829516589642,
+        "polygon": 4425,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7725759912282228,
+          "backfacing": false,
+          "normal_dot_ray": -0.8338361606001854,
+          "polygon": 3636,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.7946132197976112,
+          "backfacing": false,
+          "normal_dot_ray": -0.6981829516589642,
+          "polygon": 4425,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.072094986215234,
+          "backfacing": true,
+          "normal_dot_ray": 0.3084261566400528,
+          "polygon": 35333,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.3482403121888638,
+          "backfacing": false,
+          "normal_dot_ray": -0.32295942306518555,
+          "polygon": 57585,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 2.5282307006418705,
+          "backfacing": true,
+          "normal_dot_ray": 0.4195559211075306,
+          "polygon": 56729,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    },
+    {
+      "pixel": [
+        1065,
+        830
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.L",
+        "distance": 1.8099510609754361,
+        "backfacing": false,
+        "normal_dot_ray": -0.7875622930005193,
+        "polygon": 13948,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.L",
+        "distance": 1.8099510609754361,
+        "backfacing": false,
+        "normal_dot_ray": -0.7875622930005193,
+        "polygon": 13948,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.785473846248351,
+          "backfacing": false,
+          "normal_dot_ray": -0.3704086758662015,
+          "polygon": 14165,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.794750951929018,
+          "backfacing": false,
+          "normal_dot_ray": -0.8418936408124864,
+          "polygon": 13938,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L",
+          "distance": 1.8099510609754361,
+          "backfacing": false,
+          "normal_dot_ray": -0.7875622930005193,
+          "polygon": 13948,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.8259801790118217,
+          "backfacing": true,
+          "normal_dot_ray": 0.06309750396758318,
+          "polygon": 17752,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.909431608975865,
+          "backfacing": true,
+          "normal_dot_ray": 0.9790282807516633,
+          "polygon": 15828,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    },
+    {
+      "pixel": [
+        1065,
+        846
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.L",
+        "distance": 1.787727759918198,
+        "backfacing": false,
+        "normal_dot_ray": -0.46717358147725463,
+        "polygon": 14152,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.L",
+        "distance": 1.787727759918198,
+        "backfacing": false,
+        "normal_dot_ray": -0.46717358147725463,
+        "polygon": 14152,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.7498175370274112,
+          "backfacing": false,
+          "normal_dot_ray": -0.7880146186798811,
+          "polygon": 14210,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L",
+          "distance": 1.787727759918198,
+          "backfacing": false,
+          "normal_dot_ray": -0.46717358147725463,
+          "polygon": 14152,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.913106566760689,
+          "backfacing": false,
+          "normal_dot_ray": -0.782054167764727,
+          "polygon": 19405,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.9133833638043143,
+          "backfacing": true,
+          "normal_dot_ray": 0.8151238958816975,
+          "polygon": 19404,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.L_outline",
+          "distance": 1.9188825528835878,
+          "backfacing": true,
+          "normal_dot_ray": 0.5407304637483321,
+          "polygon": 19422,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    },
+    {
+      "pixel": [
+        1180,
+        768
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7911497242748737,
+        "backfacing": false,
+        "normal_dot_ray": -0.9909418243914843,
+        "polygon": 8061,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.7911497242748737,
+        "backfacing": false,
+        "normal_dot_ray": -0.9909418243914843,
+        "polygon": 8061,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7819349449127913,
+          "backfacing": false,
+          "normal_dot_ray": -0.9932960532605648,
+          "polygon": 8061,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.7911497242748737,
+          "backfacing": false,
+          "normal_dot_ray": -0.9909418243914843,
+          "polygon": 8061,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.8539383243769407,
+          "backfacing": true,
+          "normal_dot_ray": 0.7932324490393512,
+          "polygon": 7150,
+          "outline": true,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.889977527782321,
+          "backfacing": false,
+          "normal_dot_ray": -0.06844463385641575,
+          "polygon": 11326,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.8948155846446753,
+          "backfacing": true,
+          "normal_dot_ray": 0.26106108725070953,
+          "polygon": 11354,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    },
+    {
+      "pixel": [
+        1225,
+        772
+      ],
+      "first_visible_actor_surface": {
+        "object": "GravityArmHand.R",
+        "distance": 1.792568325996399,
+        "backfacing": false,
+        "normal_dot_ray": -0.9627015506848693,
+        "polygon": 4121,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_skin_without_outline": {
+        "object": "GravityArmHand.R",
+        "distance": 1.792568325996399,
+        "backfacing": false,
+        "normal_dot_ray": -0.9627015506848693,
+        "polygon": 4121,
+        "outline": false,
+        "camera_opaque": true
+      },
+      "first_events": [
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.7779184430837631,
+          "backfacing": false,
+          "normal_dot_ray": -0.6391563341021538,
+          "polygon": 4216,
+          "outline": true,
+          "camera_opaque": false
+        },
+        {
+          "object": "GravityArmHand.R",
+          "distance": 1.792568325996399,
+          "backfacing": false,
+          "normal_dot_ray": -0.9627015506848693,
+          "polygon": 4121,
+          "outline": false,
+          "camera_opaque": true
+        },
+        {
+          "object": "GravityArmHand.R_outline",
+          "distance": 1.857025034725666,
+          "backfacing": true,
+          "normal_dot_ray": 0.8904578126966953,
+          "polygon": 4969,
+          "outline": true,
+          "camera_opaque": true
+        }
+      ],
+      "ink_ahead_of_skin_model_units": 0.0
+    }
+  ],
+  "same_polygon_surface_vs_outline": [
+    {
+      "side": "R",
+      "polygon": 4424,
+      "skin_normal_dot_view_ray": -0.9252535775303841,
+      "shell_normal_dot_view_ray": 0.9461633488535881,
+      "skin_shell_normal_dot": -0.997760534286499,
+      "skin_face_area": 1.7399239368387498e-05,
+      "shell_face_area": 1.831418921938166e-05,
+      "shell_to_skin_area_ratio": 1.052585623521941,
+      "actual_vertex_displacements": [
+        0.01649615286675606,
+        0.016433064196355835,
+        0.016688003653137277,
+        0.01669347748938689
+      ]
+    },
+    {
+      "side": "R",
+      "polygon": 6260,
+      "skin_normal_dot_view_ray": -0.9287725947797298,
+      "shell_normal_dot_view_ray": 0.8965899422764778,
+      "skin_shell_normal_dot": -0.995331883430481,
+      "skin_face_area": 9.969647180696484e-06,
+      "shell_face_area": 1.503271960245911e-05,
+      "shell_to_skin_area_ratio": 1.5078487061774757,
+      "actual_vertex_displacements": [
+        0.01668860810069545,
+        0.016688551586239782,
+        0.01649485022544115,
+        0.01645105096481418
+      ]
+    },
+    {
+      "side": "L",
+      "polygon": 14083,
+      "skin_normal_dot_view_ray": -0.9280457277782261,
+      "shell_normal_dot_view_ray": 0.7256295126862824,
+      "skin_shell_normal_dot": -0.8917145617306232,
+      "skin_face_area": 5.528739620785927e-06,
+      "shell_face_area": 0.00017425970872864127,
+      "shell_to_skin_area_ratio": 31.51888507707833,
+      "actual_vertex_displacements": [
+        0.015614087710048631,
+        0.01552533388701498,
+        0.014917907803135637,
+        0.01500710534370094
+      ]
+    },
+    {
+      "side": "L",
+      "polygon": 10202,
+      "skin_normal_dot_view_ray": -0.1783478083088994,
+      "shell_normal_dot_view_ray": 0.5837123375386,
+      "skin_shell_normal_dot": 0.6440652683377266,
+      "skin_face_area": 9.698471330921166e-06,
+      "shell_face_area": 1.4869447113596834e-06,
+      "shell_to_skin_area_ratio": 0.15331743123464517,
+      "actual_vertex_displacements": [
+        0.016661762959766804,
+        0.01668332284796665,
+        0.01640599371306268,
+        0.01633027370057861
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "status": "STRUCTURAL_ONLY_NOT_RENDER_APPROVAL",
+  "elapsed_seconds": 28.34576416015625,
+  "architecture": {
+    "version": "gravity_cup_corner_surface_art_2",
+    "status": "CANDIDATE_NOT_APPROVED",
+    "kind": "fixed_hatch_wall_perpendicular_return_floor",
+    "frame_scope": [
+      7954,
+      7955,
+      7956,
+      7957,
+      7958,
+      7959,
+      7960,
+      7961,
+      7962,
+      7963,
+      7964,
+      7965,
+      7966,
+      7967,
+      7968,
+      7969,
+      7970,
+      7971,
+      7972,
+      7973,
+      7974,
+      7975,
+      7976,
+      7977,
+      7978,
+      7979,
+      7980,
+      7981,
+      7982,
+      7983,
+      7984,
+      7985,
+      7986,
+      7987,
+      7988,
+      7989,
+      7990,
+      7991,
+      7992,
+      7993,
+      7994
+    ],
+    "static_geometry": true,
+    "source_evidence": "cup7954/7994 left gray panel field and strongly receding hatch wall",
+    "plane_basis_source": "required_hatch_shared_contract_not_recovered_room_angle",
+    "return_plane_status": "inferred_perpendicular_return_not_camera_verified",
+    "return_local_x": -1.0499999793246388,
+    "slab_thickness": 0.2,
+    "inferred_properties": [
+      "return_position",
+      "hidden_thickness",
+      "coverage_extents"
+    ],
+    "bounds": {
+      "xmin": -1.0499999793246388,
+      "xmax": 4.093435376137495,
+      "nmax": 5.034686076641083,
+      "zmax": 4.712198066711426,
+      "sampled_rays": 1435,
+      "ray_surface_counts": {
+        "hatch_wall": 615,
+        "return_wall": 801,
+        "floor": 19
+      },
+      "maximum_sampled_ray_distance": 6.747507992523896,
+      "overscan_fraction": 0.04,
+      "surface_margin": 0.3
+    },
+    "wall_front_behind_paint": 0.045805529238432646,
+    "floor_front_behind_paint": 0.01072939963579178,
+    "structural_slabs": 3,
+    "return_surface": {
+      "objects": 1131,
+      "triangles": 13876,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "mapping": "fixed_metric_return_plane_N_Z",
+      "units_per_meter": 200.0,
+      "reference_images": 0,
+      "camera_fitted_illumination_reused": false,
+      "seam_z": [
+        1.9,
+        3.4
+      ],
+      "seam_n": [
+        0.75,
+        1.95,
+        3.5,
+        4.8
+      ],
+      "pier_n_interval": [
+        1.85,
+        2.05
+      ],
+      "source_anchor_status": "inferred_static_compromise; cross-frame_seam_residual_about_.2m",
+      "paint_pattern_source": "retained_room_native_w2_peels_scuffs_and_seam_loss_primitives",
+      "visual_status": "CANDIDATE_NOT_APPROVED"
+    },
+    "reference_image_inputs": 0,
+    "material_source": "copied_V1_native_base_procedural_materials_fixed_design_UV",
+    "hatch_aperture": "driver_must_call_carve_aperture_before_build_hatch",
+    "visible_panel_pier_layout": "static_source_anchored_candidate_not_source_matched",
+    "unobserved_rooms": "not_built"
+  },
+  "manifold_before_cut": [
+    {
+      "name": "GravityCupHatchWall",
+      "nonmanifold_edges_before_cut": 0,
+      "signed_volume_before_cut": 5.261069077389584
+    },
+    {
+      "name": "GravityCupReturnWall",
+      "nonmanifold_edges_before_cut": 0,
+      "signed_volume_before_cut": 5.199094940313022
+    },
+    {
+      "name": "GravityCupFloor",
+      "nonmanifold_edges_before_cut": 0,
+      "signed_volume_before_cut": 5.643193214753576
+    },
+    {
+      "name": "GravityCupReturnPier",
+      "nonmanifold_edges_before_cut": 0,
+      "signed_volume_before_cut": 0.021645267913114316
+    },
+    {
+      "name": "GravityCupReturnLowBand",
+      "nonmanifold_edges_before_cut": 0,
+      "signed_volume_before_cut": 0.04245921932168628
+    }
+  ],
+  "aperture_changed_objects_count": 110,
+  "hatch_wall_cut": true,
+  "coverage": [
+    {
+      "frame": 7954,
+      "rays": 77,
+      "misses": [],
+      "first_mesh_hits": {
+        "fill_00001.001": 41,
+        "fill_00923.001": 1,
+        "fill_01266": 33,
+        "GravityCupHatchClosedFrame_outline": 2
+      }
+    },
+    {
+      "frame": 7969,
+      "rays": 77,
+      "misses": [],
+      "first_mesh_hits": {
+        "fill_00001.001": 42,
+        "GravityCupReturnLowBand": 2,
+        "fill_01266": 29,
+        "GravityCupHatchClosedFrame_outline": 2,
+        "GravityCupHatchRecessedPane": 2
+      }
+    },
+    {
+      "frame": 7994,
+      "rays": 77,
+      "misses": [],
+      "first_mesh_hits": {
+        "fill_00001.001": 41,
+        "fill_01266": 32,
+        "fill_00906": 1,
+        "GravityCupHatchRecessedPane": 2,
+        "GravityCupHatchClosedFrame_outline": 1
+      }
+    }
+  ],
+  "aperture_checks": [
+    {
+      "frame": 7954,
+      "target": "top",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7954,
+      "target": "bottom",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7954,
+      "target": "left",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7954,
+      "target": "right",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7954,
+      "target": "pane",
+      "first_mesh_hit": "GravityCupHatchRecessedPane",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7994,
+      "target": "top",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7994,
+      "target": "bottom",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7994,
+      "target": "left",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7994,
+      "target": "right",
+      "first_mesh_hit": "GravityCupHatchClosedFrame_outline",
+      "hatch_visible": true
+    },
+    {
+      "frame": 7994,
+      "target": "pane",
+      "first_mesh_hit": "GravityCupHatchRecessedPane",
+      "hatch_visible": true
+    }
+  ],
+  "source_pixels_used": 0
+}

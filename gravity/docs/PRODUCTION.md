@@ -10,6 +10,8 @@ Six R03 GitHub keys failed source-likeness review. R04 changes connected arm/han
 
 ## Evidence and uncertainty
 
+R04 actual review is now complete: all six keys fail graphics (`qa/volume_r04_actual_review.json`). R05 changes the demonstrated contour, stroke, wall-detail and shading causes, with a single F7969 GitHub probe planned before expansion. See [R05 method review](VOLUME_R05_CONTOUR_AND_SURFACE_METHOD.md). Anatomical cage design remains unresolved; there is no final or full-film approval.
+
 The attachment is the only visual source of truth. `analysis/source.json` contains source fingerprint and tool metadata. Initial full-range analysis is sparse evidence, not an exhaustive shot list; transitions, hidden frames and motion must be inspected before implementing each scene. Original software/renderer cannot be inferred with certainty from pixels.
 
 Observation: detailed drawn figures with dark variable contour, flat or stepped shadow regions, colored rim highlights and viewpoint-specific facial/hand drawings. Circular-headed protagonist retains curl, brows, eye and mouth systems; body develops across ages and clothing states. Backgrounds show perspective grids, repeated windows/panels and moving camera parallax. These support a hybrid drawing-plus-3D reconstruction strategy, not a claim about the original pipeline.

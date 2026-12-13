@@ -18,7 +18,7 @@ from .camera import ray_plane, ray, basis
 # and its source projection, while making draw order strictly monotone.
 # 3e-6 corresponds to V1's .003 layer /1000 camera-depth ratio.
 PAINT_LAYER_FRACTION=.000003
-ARCHITECTURE_VERSION='gravity_cup_corner_coverage_1'
+ARCHITECTURE_VERSION='gravity_cup_corner_surface_art_2'
 
 
 def _projective_uv(tree, visited):
@@ -280,6 +280,83 @@ def _solid_slab(collection,name,origin,u,v,normal,umin,umax,vmin,vmax,front,thic
     return obj
 
 
+def _return_surface_art(scene,design_camera,contract,bounds,collection):
+    """Own the cup return's paint in metric plane coordinates, not view UVs.
+
+    R04 cloned only the old base gradient: its separate seams/peels stayed on
+    the other wall, correctly hidden by this opaque return. Reuse V1 native
+    pigment/scuff primitives on this actual surface instead. Layout anchors
+    are one static compromise of source7954/7994, not recovered room truth.
+    """
+    import native_canvas
+    from room_native import (_poly,_batch_lines,_material_wear,_painted_surface,
+                             _observed_wall_wear_w2,_seam_paint_loss)
+    units=200.;width=bounds['nmax']*units;height=bounds['zmax']*units
+    canvas=native_canvas.Canvas((0,0,width,height),1,name='CupReturnSurfacePaint',scene=scene)
+    base=canvas.grad((0,0,width,height),['292838','3d394f','302d43'])
+    canvas.box(0,0,width,height,base)
+    _material_wear(canvas,base,.13,.72)
+    _painted_surface(canvas,base,.20,(.035,.035))
+    # Source left field contains broad plates and one narrow vertical pier.
+    # The current camera/return calibration leaves .2m cross-frame seam
+    # residuals. These fixed values deliberately do not follow the camera.
+    seam_z=(1.90,3.40)
+    seam_n=(.75,1.95,3.50,4.80)
+    paths=[]
+    for z in seam_z:
+        y=(bounds['zmax']-z)*units
+        paths.append([(0.,y),(width,y)])
+    for n in seam_n:
+        if n<bounds['nmax']:paths.append([(n*units,0.),(n*units,height)])
+    _batch_lines(canvas,paths,'17182d',1.35)
+    _batch_lines(canvas,[[(x+.65,y+.65) for x,y in path] for path in paths],'a59baa24',.55)
+    _seam_paint_loss(canvas,paths,seed=486)
+    # The retained authored V1 peel/scuff vocabulary is remapped as surface
+    # pigment. Reuse does not imply these old8098 shape positions are exact
+    # sourcecup positions. Do not carry the old camera-fitted light field.
+    for row,(low,high) in enumerate(((1.90,3.40),(3.40,bounds['zmax']))):
+        canvas.c.save()
+        canvas.c.rectangle(0.,(bounds['zmax']-high)*units,width,(high-low)*units);canvas.c.clip()
+        canvas.c.translate(-35.*row,(bounds['zmax']-high)*units)
+        canvas.c.scale(width/960.,(high-low)*units/300.)
+        _observed_wall_wear_w2(canvas)
+        canvas.c.restore()
+    stats=canvas.finalize();objects=[]
+    center,right,normal,up=(contract[k] for k in ('center','right','normal','up'))
+    origin=Vector((center.x,center.y,0.))+right*contract['return_x']
+    for obj in list(canvas.collection.all_objects):
+        if obj.type!='MESH':continue
+        order=int(obj.get('canvas_order',0));offset=.0005+order*.000002
+        for vertex in obj.data.vertices:
+            n=vertex.co.x/units;z=bounds['zmax']+vertex.co.y/units
+            vertex.co=origin+normal*n+up*z+right*offset
+        # Canvas +Z becomes the opposite plane normal under this metric
+        # mapping. Reverse winding so its visible side faces the room.
+        obj.data.flip_normals();obj.data.update();obj.matrix_world=Matrix.Identity(4)
+        obj['source_role']='V1 native pigment vocabulary owned by cup return plane'
+        obj['gravity_surface_coordinates']='metric_return_N_Z_not_camera_projected'
+        obj['gravity_reference_images']=0
+        for attr in ('visible_diffuse','visible_glossy','visible_transmission','visible_shadow'):
+            if hasattr(obj,attr):setattr(obj,attr,False)
+        objects.append(obj)
+    pier_material=_architecture_material(canvas._material('363448'),'GRAVITY_CUP_ReturnPier')
+    plinth_material=_architecture_material(canvas._material('242437'),'GRAVITY_CUP_ReturnLowBand')
+    common=dict(collection=collection,design_camera=design_camera,origin=origin,
+                u=up,v=normal,normal=right)
+    pier=_solid_slab(**common,name='GravityCupReturnPier',umin=1.62,umax=bounds['zmax'],
+                    vmin=1.85,vmax=2.05,front=.030,thickness=.035,material=pier_material)
+    plinth=_solid_slab(**common,name='GravityCupReturnLowBand',umin=1.62,umax=1.90,
+                      vmin=-.02,vmax=bounds['nmax'],front=.022,thickness=.030,material=plinth_material)
+    objects.extend((pier,plinth))
+    stats.update({'mapping':'fixed_metric_return_plane_N_Z','units_per_meter':units,
+        'reference_images':0,'camera_fitted_illumination_reused':False,
+        'seam_z':list(seam_z),'seam_n':list(seam_n),'pier_n_interval':[1.85,2.05],
+        'source_anchor_status':'inferred_static_compromise; cross-frame_seam_residual_about_.2m',
+        'paint_pattern_source':'retained_room_native_w2_peels_scuffs_and_seam_loss_primitives',
+        'visual_status':'CANDIDATE_NOT_APPROVED'})
+    return objects,stats
+
+
 def _build_cup_architecture(scene,design_camera,architecture,base_materials,paint_anchor):
     contract=_cup_contract(architecture);bounds=_coverage_bounds(contract)
     center,right,normal,up=(contract[k] for k in ('center','right','normal','up'))
@@ -313,6 +390,8 @@ def _build_cup_architecture(scene,design_camera,architecture,base_materials,pain
         u=normal,v=right,normal=up,umin=-wall_offset-thickness,umax=bounds['nmax'],
         vmin=bounds['xmin']-thickness,vmax=bounds['xmax'],front=-floor_offset,
         thickness=thickness,material=floor_material)
+    surface_objects,surface_stats=_return_surface_art(
+        scene,design_camera,contract,bounds,collection)
     hatch_wall['gravity_geometry_role']='thick_hatch_wall_front_requires_explicit_aperture_cut'
     return_wall['gravity_plane_status']=contract['return_status']
     stats=dict(version=ARCHITECTURE_VERSION,status='CANDIDATE_NOT_APPROVED',
@@ -324,12 +403,12 @@ def _build_cup_architecture(scene,design_camera,architecture,base_materials,pain
         return_local_x=contract['return_x'],slab_thickness=thickness,
         inferred_properties=['return_position','hidden_thickness','coverage_extents'],
         bounds=bounds,wall_front_behind_paint=wall_offset,floor_front_behind_paint=floor_offset,
-        meshes=3,reference_image_inputs=0,
+        structural_slabs=3,return_surface=surface_stats,reference_image_inputs=0,
         material_source='copied_V1_native_base_procedural_materials_fixed_design_UV',
         hatch_aperture='driver_must_call_carve_aperture_before_build_hatch',
-        visible_panel_pier_layout='not_source_matched',
+        visible_panel_pier_layout='static_source_anchored_candidate_not_source_matched',
         unobserved_rooms='not_built')
-    return [hatch_wall,return_wall,floor],stats
+    return [hatch_wall,return_wall,floor]+surface_objects,stats
 
 
 def _clip(poly, signed_distance, keep_positive):

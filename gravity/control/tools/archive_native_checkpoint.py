@@ -1,0 +1,140 @@
+"""Preserve verified native PNG/Blender artifacts in a draft GitHub release.
+
+Only the explicit current request is archived. No reference media, comparisons,
+audio, arbitrary workspace files, or public release publication are accepted.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,request,fp,code,message,headers,new_url):
+        return None
+
+
+def verify_archive(path,artifact,source_id,commit):
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    assert artifact.get('digest')=='sha256:'+digest,'Artifact digest mismatch'
+    with zipfile.ZipFile(path) as archive:
+        names=set(archive.namelist()); native={}; frames=[]
+        for info in archive.infolist():
+            name=info.filename;parts=PurePosixPath(name).parts
+            assert not name.startswith('/') and '..' not in parts,'Unsafe archive path'
+            assert ((info.external_attr>>16)&0o170000)!=0o120000,'Symlink prohibited'
+            allowed=(re.fullmatch(r'render_frames/(?:[0-9a-f]{64}(?:\.png|\.frame\.json)|batch_receipt\.json)',name)
+                     or re.fullmatch(r'outputs/volume-[0-9a-f]{16}/(?:F\d{6}\.json|[A-Za-z0-9_-]+\.blend)',name))
+            assert allowed,'Unexpected non-native artifact member: '+name
+            if re.fullmatch(r'outputs/volume-[0-9a-f]{16}/F\d{6}\.json',name):
+                receipt=json.loads(archive.read(name))
+                assert receipt['source_sha256']==source_id and receipt['commit']==commit
+                assert receipt['external_reference_images']==0
+                native[receipt['frame']]=receipt
+            if name.endswith('.frame.json'):frames.append(json.loads(archive.read(name)))
+        assert frames and native,'No verified native frames'
+        pngs=set()
+        for frame in frames:
+            name='render_frames/'+frame['key']+'.png';pngs.add(name)
+            data=archive.read(name);actual=hashlib.sha256(data).hexdigest()
+            assert len(data)==frame['bytes'] and actual==frame['sha256']
+            assert native[frame['frame']]['png_sha256']==actual
+        assert pngs=={n for n in names if n.endswith('.png')},'Unreceipted image'
+        assert any(n.endswith('.blend') for n in names),'Editable scene absent'
+    return {'file':path.name,'sha256':digest,'bytes':path.stat().st_size,
+            'artifact_id':artifact['id'],'frames':sorted(native),
+            'shot_frames':sorted([[f['shot'],f['frame']] for f in frames]),
+            'source_sha256':source_id,'commit':commit,'visual_status':'NOT_FINAL'}
+
+
+def main():
+    request=json.loads(Path('render-request.json').read_text())
+    if request.get('archive_native_checkpoint') is not True:
+        print(json.dumps({'checkpoint_archive':'SKIPPED_NOT_REQUESTED'}));return
+    if os.environ.get('GITHUB_ACTIONS')!='true':
+        raise RuntimeError('Archive writes run only in the authorized GitHub workflow')
+    repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['GITHUB_RUN_ID']
+    attempt=os.environ['GITHUB_RUN_ATTEMPT'];commit=os.environ['GITHUB_SHA']
+    source_id=request['native_source_sha256']
+    assert re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo)
+    assert run.isdigit() and attempt.isdigit() and re.fullmatch(r'[0-9a-f]{64}',source_id)
+    token=os.environ['GH_TOKEN'];prefix='https://api.github.com/repos/'+repo
+    headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
+             'X-GitHub-Api-Version':'2022-11-28','User-Agent':'gravity-native-checkpoint'}
+    def api(path,data=None):
+        body=None if data is None else json.dumps(data).encode()
+        h=dict(headers)
+        if body is not None:h['Content-Type']='application/json'
+        with urllib.request.urlopen(urllib.request.Request(prefix+path,data=body,headers=h),timeout=60) as r:
+            return json.load(r)
+    metadata=api('/actions/runs/'+run+'/artifacts?per_page=100')
+    assert metadata['total_count']<=100,'Archive paging required'
+    artifacts=[x for x in metadata['artifacts'] if re.fullmatch('gravity-frames-'+run+r'-b\d+-'+attempt,x['name'])]
+    assert artifacts and all(not x['expired'] for x in artifacts),'Current native artifacts absent'
+    tag='gravity-v1-checkpoint-'+run+'-'+attempt
+    with tempfile.TemporaryDirectory(prefix='gravity-native-archive-') as temporary:
+        folder=Path(temporary);verified=[];files=[]
+        for artifact in artifacts:
+            endpoint=prefix+'/actions/artifacts/'+str(artifact['id'])+'/zip'
+            try:
+                urllib.request.build_opener(NoRedirect).open(urllib.request.Request(endpoint,headers=headers),timeout=60)
+                raise RuntimeError('Expected a temporary artifact download redirect')
+            except urllib.error.HTTPError as error:
+                if error.code!=302:raise
+                location=error.headers['Location']
+            assert urllib.parse.urlsplit(location).scheme=='https'
+            path=folder/(artifact['name']+'.zip')
+            # Download signed storage URL without forwarding the GitHub token.
+            with urllib.request.urlopen(location,timeout=60) as response,path.open('wb') as out:
+                while block:=response.read(1024*1024):out.write(block)
+            verified.append(verify_archive(path,artifact,source_id,commit));files.append(path)
+        project=json.loads(Path('render-project.json').read_text())
+        required={(s['id'],f) for s in project['shots'] for f in range(s['frames'][0],s['frames'][1]+1)}
+        archived={(shot,frame) for row in verified for shot,frame in row['shot_frames']}
+        manifest=folder/'NATIVE_CHECKPOINT.json'
+        manifest.write_text(json.dumps({'status':'DRAFT_RESEARCH_CHECKPOINT_NOT_FINAL',
+            'run_id':run,'commit':commit,'source_sha256':source_id,'archives':verified,
+            'archive_scope':'current_run_and_attempt_new_native_artifacts_only',
+            'requested_frame_receipts':len(required),'archived_frame_receipts':len(archived),
+            'complete_requested_frame_coverage':archived==required,
+            'reused_source_run_ids':request.get('reuse_run_ids',[]),
+            'reference_media_included':False,'final_approved_frames':0},indent=2)+'\n')
+        files.append(manifest)
+        existing=[x for x in api('/releases?per_page=100') if x['tag_name']==tag]
+        if existing:
+            release=existing[0]
+            assert release['draft'] and release['target_commitish']==commit,'Refusing to alter a different or published release'
+        else:
+            release=api('/releases',{'tag_name':tag,'target_commitish':commit,
+                'name':'Gravity V1 native checkpoint — NOT FINAL',
+                'body':'Verified native Blender scenes, PNGs and receipts from run '+run+'.\n\nThis is a preservation checkpoint, not a visual or motion PASS. No reference images, comparison boards or source audio are included. Source commit: '+commit+'.',
+                'draft':True,'prerelease':True,'make_latest':'false'})
+        upload=release['upload_url'].split('{',1)[0]
+        assert urllib.parse.urlsplit(upload).hostname=='uploads.github.com'
+        known={x['name']:x for x in api('/releases/'+str(release['id'])+'/assets?per_page=100')}
+        assets=[]
+        for path in files:
+            data=path.read_bytes();digest='sha256:'+hashlib.sha256(data).hexdigest()
+            if path.name in known:asset=known[path.name]
+            else:
+                h=dict(headers);h['Content-Type']='application/zip' if path.suffix=='.zip' else 'application/json'
+                url=upload+'?'+urllib.parse.urlencode({'name':path.name})
+                with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=h),timeout=60) as response:asset=json.load(response)
+            assert asset['size']==len(data) and asset.get('digest')==digest,'Release asset digest mismatch'
+            assets.append({'id':asset['id'],'name':asset['name'],'sha256':digest.split(':',1)[1]})
+        result={'status':'DRAFT_NATIVE_CHECKPOINT_VERIFIED','release_id':release['id'],
+                'url':release['html_url'],'tag':tag,'run_id':run,'commit':commit,'assets':assets}
+        Path('checkpoint-archive.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result))
+
+
+if __name__=='__main__':
+    try:main()
+    except urllib.error.HTTPError as error:
+        raise SystemExit('GitHub checkpoint HTTP failure '+str(error.code)) from None

@@ -1,0 +1,305 @@
+{
+  "schema": "gravity-r04-bounded-motion-review-plan/1",
+  "status": "PLAN_ONLY_AWAITING_ACTUAL_GITHUB_FRAMES_AND_CONTINUOUS_CLIPS",
+  "frozen_source_id": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+  "frozen_snapshot": "gravity_r04_snapshot/gravity",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "scope": {
+    "cup": {
+      "source_frames": [
+        7954,
+        7994
+      ],
+      "frame_count": 41,
+      "encoded_duration_seconds": 1.3666666666666667
+    },
+    "rise": {
+      "source_frames": [
+        8058,
+        8117
+      ],
+      "frame_count": 60,
+      "encoded_duration_seconds": 2.0
+    },
+    "image_size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frame_numbering": "zero-based global source IDs; local=global-start",
+    "not_covered": [
+      "full film",
+      "audio approval",
+      "chamber pullback third-view proof"
+    ]
+  },
+  "evidence_reused": [
+    "qa/volume_r04_actor_bounded_check.json",
+    "qa/volume_r04_actor_method.md",
+    "qa/volume_r03_actual_review.json",
+    "qa/cup_r04_stage_projection.json",
+    "qa/cup_r04_face_structural_check.json",
+    "qa/rise_motion_expectations.md",
+    "qa/rise_timing.md",
+    "qa/volume_r02b_pose_history.json"
+  ],
+  "artifact_admission": [
+    "All 41 cup/all 60 rise native frames, exact global IDs, no gaps/duplicates, same frozen R 04 SID in receipts; verify 1920 x 1080/30 fps and record PNG/MP 4 hashes plus commit/run IDs.",
+    "A sparse-key slideshow is not motion evidence. Compare exact source IDs without offsets, retiming or mirroring; begin with full frames before diagnostic crops.",
+    "Do not mixR 03/R 04 artifacts. Keep source comparisons labeled QA and confirm native scene receipts have zero reference image inputs."
+  ],
+  "review_passes": [
+    {
+      "pass": 1,
+      "name": "Exact-frame graphics",
+      "action": "Compare listed keys against exact source PNGs, full frame then hand/neck/elbow crops; judge visible likeness before proxy counts."
+    },
+    {
+      "pass": 2,
+      "name": "Continuous motion",
+      "action": "Watch both complete source/native clips synchronized at normal 30 fps; track identity, contact, cloth, parallax, shading and event order."
+    },
+    {
+      "pass": 3,
+      "name": "Adjacent frames and regression",
+      "action": "Advance through all 101 frames once, emphasizing listed transitions and playback failures. Slow playback is diagnostic only. Record first/last failing frames; compare cup/rise identity."
+    }
+  ],
+  "cup_discriminating_windows": [
+    {
+      "frames": [
+        7954,
+        7954
+      ],
+      "reason": "Starting profile, one near shoulder, long visible neck, hands below crop. Reject detached shoulder/collar caps and neck openings."
+    },
+    {
+      "frames": [
+        7958,
+        7964
+      ],
+      "keys": [
+        7959,
+        7964
+      ],
+      "reason": "Reach/initial grasp and maximum head scale. Track hand emergence and source occlusion; check web bridges, thumb, sleeve pops and premature bowl attachment."
+    },
+    {
+      "frames": [
+        7967,
+        7970
+      ],
+      "keys": [
+        7968,
+        7969
+      ],
+      "reason": "Turn and front grasp: both dorsal/nail clusters cover near bowl. F 7969 is the main elbow/axilla risk. Verify candidate worried-face boundary 7968 against source."
+    },
+    {
+      "frames": [
+        7971,
+        7975
+      ],
+      "keys": [
+        7974
+      ],
+      "reason": "Rapid framing change while turning: distinguish camera change from body/bowl snap; maintain contact and cloth continuity."
+    },
+    {
+      "frames": [
+        7983,
+        7989
+      ],
+      "keys": [
+        7984,
+        7988
+      ],
+      "reason": "Settling grip, warm contribution and smile. Verify candidate half-smile boundary 7988; watch outline width and wrist continuity."
+    },
+    {
+      "frames": [
+        7991,
+        7994
+      ],
+      "keys": [
+        7992,
+        7994
+      ],
+      "reason": "Calm frontal finish exposes palms, roots, nails, thumbs and neck/shoulders. Verify candidate closed-eye boundary 7992."
+    }
+  ],
+  "cup_motion_checks": [
+    "Track model L/R identity independently of changing near/far screen occlusion. Both backs/nails face camera across near bowl; reject palm-facing-camera, broken roots and protruding thumb hooks.",
+    "Judge source-visible contact and occlusion, not generic opposing grip or universal fingertip-contact scores. Inspect floating/penetrating parts, stretched webbing and hole flashes during pronation.",
+    "Keep shoulder/sleeve/arm and curved neck continuous through 7969/7994; no armor caps or axilla collapse.",
+    "Track fixed hatch/room features for parallax. Check warm bowl/room contribution, steam and facial timing without concealing anatomy. Head mesh-origin projection is not the sphere silhouette center."
+  ],
+  "rise_discriminating_windows": [
+    {
+      "frames": [
+        8058,
+        8060
+      ],
+      "keys": [
+        8058
+      ],
+      "reason": "Unobscured loaded pose before chalk: compare connected shirt/hand silhouette, broad hem and partial foot occlusion."
+    },
+    {
+      "frames": [
+        8067,
+        8072
+      ],
+      "keys": [
+        8068,
+        8069,
+        8070,
+        8072
+      ],
+      "reason": "Eyes lead mouth;8069 pant,8070 teeth/vein onset,8072 formed vein and disappearance of early cheeks/large sweat."
+    },
+    {
+      "frames": [
+        8073,
+        8075
+      ],
+      "keys": [
+        8074
+      ],
+      "reason": "Descending shoulders test neck/far-arm continuity and near elbow before chalk can hide defects."
+    },
+    {
+      "frames": [
+        8083,
+        8087
+      ],
+      "keys": [
+        8084,
+        8085,
+        8087
+      ],
+      "reason": "8084 mainly particles;8085 first recognizable bone pieces;8087 partial contours. Check underlying sleeve continuity."
+    },
+    {
+      "frames": [
+        8089,
+        8098
+      ],
+      "keys": [
+        8090,
+        8092,
+        8095,
+        8098
+      ],
+      "reason": "x begins 8090/completes 8092;5 draws 8093–8095;0/arrows complete 8097–8098. Reject full-label pops."
+    },
+    {
+      "frames": [
+        8099,
+        8103
+      ],
+      "keys": [
+        8100,
+        8103
+      ],
+      "reason": "Load impulses and downward pressure streaks: faint higher streaks near 8100 differ from foot arrival 8103."
+    },
+    {
+      "frames": [
+        8106,
+        8108
+      ],
+      "keys": [
+        8106,
+        8107,
+        8108
+      ],
+      "reason": "Near-hold 8106–8107 then small downward strain 8108. Curl/rim/face move together; avoid over-smoothed descent."
+    },
+    {
+      "frames": [
+        8112,
+        8117
+      ],
+      "keys": [
+        8112,
+        8115,
+        8116,
+        8117
+      ],
+      "reason": "Far-elbow compression; teeth through 8115; late pant 8116, residual sweat and persistent vein. Pressure streaks gone by 8115."
+    }
+  ],
+  "rise_motion_checks": [
+    "This interval descends into a crouch; it is not the later upward rise. Maintain near fist/knee loading and planted feet relative to floor plus room, allowing measured camera drift.",
+    "Inspect near web/wrist and far elbow throughout compression. No detached sleeve, pointed hem flap, sudden pelvis band or depth-order reversal.",
+    "Preserve particle-to-chalk order and completed overlay/body relationship, face event timing, pressure-streak descent and the 8108 strain beat.",
+    "Rim/outline stays on the same surface with no wrist thickness jumps. Effects must not conceal body defects."
+  ],
+  "retained_risks_to_resolve_visually": {
+    "topology": "Both closed arm/hand meshes retain Euler0 warning. Investigate visible bridging or holes during reach/turn; a watertight count is not anatomical approval.",
+    "cup_proxy_flags": {
+      "7954": {
+        "arm_hand_L": 262,
+        "arm_hand_R": 281,
+        "shirt": 0
+      },
+      "7969": {
+        "arm_hand_L": 466,
+        "arm_hand_R": 219,
+        "shirt": 6
+      },
+      "7994": {
+        "arm_hand_L": 85,
+        "arm_hand_R": 72,
+        "shirt": 4
+      }
+    },
+    "rise_proxy_flags": {
+      "8058": {
+        "arm_hand_L": 139,
+        "arm_hand_R": 507,
+        "shirt": 2
+      },
+      "8117": {
+        "arm_hand_L": 33,
+        "arm_hand_R": 537,
+        "shirt": 2
+      }
+    },
+    "proxy_interpretation": "Counts are expected-normal reversals in fine cells, not observed holes. Record actual location/visibility and severity. Do not grant image PASS or fail every tiny cell from the count alone.",
+    "grip": "Left outer digit may be 0.068 units from bowl and some digit surfaces penetrate profile 0.033; inspect source contact/occlusion and palm/thumb behavior.",
+    "nails": "F 7994 projected clusters remain about 15–35 px low and right cluster about 20 px right. Check actual visible nails; do not compensate face/head for hand residuals."
+  },
+  "decision_rules": [
+    "Missing/mixed/held frames invalidate the artifact; do not misclassify as actor-fit failure.",
+    "Visible holes, disconnected limbs, identity swaps, severe pinches, bowl teleports or wrong grasp are shared-system FAILs and block propagation.",
+    "Record exact onset mismatches where source timing is established; inferred boundaries stay unresolved until directly checked.",
+    "Group failures by topology/weights, grip, staging, camera, shader, expression or FX. After two non-improving actual-image corrections, revisit the method.",
+    "A clean two-clip review is bounded motion evidence only; full film, audio and third-view validation remain outstanding."
+  ],
+  "actual_review_output": {
+    "suggested_path": "qa/volume_r04_motion_actual_review.json",
+    "required_fields": [
+      "frozen_source_id",
+      "render_commit",
+      "run_ids",
+      "PNG_and_MP4_sha256",
+      "complete_frame_coverage",
+      "normal_speed_playback_observed",
+      "reviewed_frames",
+      "graphics_status",
+      "continuous_motion_status",
+      "defect_groups_with_first_last_frame",
+      "source_vs_render_evidence",
+      "retained_unresolved_risks",
+      "next_shared_cause_action"
+    ],
+    "initial_result": "NOT_TESTED"
+  },
+  "constraints": [
+    "No actor or other production source edits during this checklist task.",
+    "No new synthetic geometry tests or source refitting.",
+    "Await actual R04 GitHub outputs before the next implementation decision."
+  ]
+}

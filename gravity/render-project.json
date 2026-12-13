@@ -14,7 +14,7 @@
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-volumetric-R04-connected-skin-cup-corner-CyclesCPU16-Standard-1080p",
+  "quality_identity": "v1-volumetric-R05-native-contours-cel-field-steam-CyclesCPU16-Standard-1080p",
   "shared_dependencies": [
     "volumetric/*.py",
     "build_volume.py",
@@ -29,47 +29,13 @@
   ],
   "limits": {
     "runners": 4,
-    "batch_seconds": 300,
+    "batch_seconds": 360,
     "runner_setup_seconds": 60,
-    "chunk_timeout_seconds": 1200
+    "chunk_timeout_seconds": 1500
   },
   "shots": [
     {
-      "id": "G_CUP_VOLUME_R04_KEY_7954",
-      "frames": [
-        7954,
-        7954
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 50,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "cup",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_CUP_VOLUME_R04_KEY_7969",
+      "id": "G_CUP_VOLUME_R05_KEY_7969",
       "frames": [
         7969,
         7969
@@ -79,7 +45,7 @@
         "volumetric/character.py",
         "volumetric/face.py"
       ],
-      "seconds_per_frame": 50,
+      "seconds_per_frame": 180,
       "startup_seconds": 50,
       "command": [
         "blender",
@@ -93,142 +59,6 @@
         "--",
         "--shot",
         "cup",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_CUP_VOLUME_R04_KEY_7974",
-      "frames": [
-        7974,
-        7974
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 50,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "cup",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_CUP_VOLUME_R04_KEY_7994",
-      "frames": [
-        7994,
-        7994
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 50,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "cup",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_RISE_VOLUME_R04_KEY_8058",
-      "frames": [
-        8058,
-        8058
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 50,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_RISE_VOLUME_R04_KEY_8117",
-      "frames": [
-        8117,
-        8117
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 50,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
         "--start",
         "{start}",
         "--end",

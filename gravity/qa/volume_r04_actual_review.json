@@ -1,0 +1,201 @@
+{
+  "schema": "gravity-actual-review/1",
+  "revision": "R04",
+  "run_id": 49071672584,
+  "render_commit": "a67af449d139628f23dd1364f27f2e6f7bd2c2d6",
+  "source_sha256": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "scope": "Six exact source keys; all six directly compared to source. No contiguous new-foundation clip yet.",
+  "rows": [
+    {
+      "frame": 7954,
+      "sha256": "319821606f656d5ea3a1c160fbe2dff073a1a574ad3220453a2ff394f0f9a9e9",
+      "render_seconds": 30.62052381500007,
+      "shot": "cup",
+      "artifact_id": 16658501654,
+      "build_seconds": 18.747958376000042,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    },
+    {
+      "frame": 7969,
+      "sha256": "5e1a44bc54ed41dc043344e97e7f3fc1f3d376555cf8d0d3fb4f3a13b5d63010",
+      "render_seconds": 29.962940144000072,
+      "shot": "cup",
+      "artifact_id": 16658501654,
+      "build_seconds": 18.668313808999983,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    },
+    {
+      "frame": 7974,
+      "sha256": "0918ffbe8ec35ad1a5207795e41302d5ad0a33df7f242ac5aa0f10383a8a4f5b",
+      "render_seconds": 20.745620914,
+      "shot": "cup",
+      "artifact_id": 16657824593,
+      "build_seconds": 14.453427161000008,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    },
+    {
+      "frame": 7994,
+      "sha256": "cc9707459220151e0be70fc219a7b149c66aad22dd2a2f976b953123a2653ef4",
+      "render_seconds": 20.368539701999993,
+      "shot": "cup",
+      "artifact_id": 16657824593,
+      "build_seconds": 14.396182874999994,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    },
+    {
+      "frame": 8058,
+      "sha256": "3c374438fbb59d399d392c84872ae15ed57d1c211c6a1fa7d7a4610323f477ab",
+      "render_seconds": 48.74240020100001,
+      "shot": "rise",
+      "artifact_id": 16658318358,
+      "build_seconds": 24.152500441,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    },
+    {
+      "frame": 8117,
+      "sha256": "4f9bc1b80eb53bda48f6e78612d3f60a9765b6dea5a9c3b0fb446e7d50d7dca4",
+      "render_seconds": 47.16057265800001,
+      "shot": "rise",
+      "artifact_id": 16658318358,
+      "build_seconds": 24.564910287000004,
+      "external_reference_images": 0,
+      "graphics": "FAIL",
+      "motion": "NOT_TESTED"
+    }
+  ],
+  "actual_improvements": [
+    "Two hand backs now occupy the near bowl hemisphere rather than the incorrect opposing grip.",
+    "Hatch perspective responds to a camera calibrated against a fixed rectangular plane.",
+    "Camera rays no longer expose an unbounded black room void.",
+    "Late head illumination changes toward a bowl-driven lower region.",
+    "Rise retained floor/rings/cracks and exact source-head target registration."
+  ],
+  "blocking_findings": {
+    "actor": [
+      "Horizontal black wrist bands persist despite a connected skin mesh. Four actual-pixel ray probes find intact front-facing skin behind an exposed inflated outline shell; connectivity alone cannot cure this.",
+      "Palm/finger junctions remain shelf-like, palms glove-like, forearms faceted, neck cylindrical.",
+      "Rise torso/shoulder/garment pose still deviates; candidate lacks source anatomical flow."
+    ],
+    "environment": [
+      "Opaque return wall has only a base pigment field; it hides prior wall detail without owning equivalent panels/wear.",
+      "Wall layout and surface pattern remain unlike the source."
+    ],
+    "shader": [
+      "Smooth palette field and disabled toon-shadow branch cannot reproduce the source broad sharp cel band.",
+      "Early warm rim is mostly absent; late bowl response is too localized."
+    ],
+    "face": [
+      "Far eyebrow is a thin hairline: scaling a filled glyph shrank its stroke thickness as well as length.",
+      "Source-like centroids do not certify ink weight or silhouette."
+    ],
+    "effects": [
+      "Steam and local glow absent in this frozen R04 render; separate native FX candidate awaits integration."
+    ]
+  },
+  "decisions": [
+    "Do not expand to full-film rendering on this failed foundation.",
+    "Replace the faulty contour/surface assumption from actual ray evidence rather than another blind remesh.",
+    "Give the new physical wall its own native surface detail.",
+    "Restore an explicit cel band and coherent rim instead of another sparse-color fit.",
+    "Separate brow path length from stroke radius.",
+    "Integrate thin native bowl-anchored steam/rim, with broad haze disabled initially."
+  ],
+  "qa": {
+    "G1_graphics": "FAIL",
+    "G2_continuous_motion": "NOT_TESTED",
+    "G3_full_film": "NOT_TESTED",
+    "audio_perception": "NOT_TESTED",
+    "final_approved_frames": 0,
+    "required_source_frames": 34015
+  },
+  "runtime": [
+    {
+      "lock_id": "c2393989b6bc4c03e528d6adb928bdd8af2f5ac48841e38c2bb5f4c846eb9b61",
+      "batch": "b001",
+      "seconds": 118.7537,
+      "chunks": [
+        {
+          "shot": "G_CUP_VOLUME_R04_KEY_7954",
+          "start": 7954,
+          "end": 7954,
+          "returncode": 0,
+          "wall_seconds": 59.7318
+        },
+        {
+          "shot": "G_CUP_VOLUME_R04_KEY_7969",
+          "start": 7969,
+          "end": 7969,
+          "returncode": 0,
+          "wall_seconds": 59.0204
+        }
+      ],
+      "failures": [],
+      "visual_status": "NOT_REVIEWED",
+      "run_id": "49071672584",
+      "run_attempt": "1"
+    },
+    {
+      "lock_id": "c2393989b6bc4c03e528d6adb928bdd8af2f5ac48841e38c2bb5f4c846eb9b61",
+      "batch": "b002",
+      "seconds": 87.3633,
+      "chunks": [
+        {
+          "shot": "G_CUP_VOLUME_R04_KEY_7974",
+          "start": 7974,
+          "end": 7974,
+          "returncode": 0,
+          "wall_seconds": 43.7112
+        },
+        {
+          "shot": "G_CUP_VOLUME_R04_KEY_7994",
+          "start": 7994,
+          "end": 7994,
+          "returncode": 0,
+          "wall_seconds": 43.6514
+        }
+      ],
+      "failures": [],
+      "visual_status": "NOT_REVIEWED",
+      "run_id": "49071672584",
+      "run_attempt": "1"
+    },
+    {
+      "lock_id": "c2393989b6bc4c03e528d6adb928bdd8af2f5ac48841e38c2bb5f4c846eb9b61",
+      "batch": "b003",
+      "seconds": 171.5725,
+      "chunks": [
+        {
+          "shot": "G_RISE_VOLUME_R04_KEY_8058",
+          "start": 8058,
+          "end": 8058,
+          "returncode": 0,
+          "wall_seconds": 86.0926
+        },
+        {
+          "shot": "G_RISE_VOLUME_R04_KEY_8117",
+          "start": 8117,
+          "end": 8117,
+          "returncode": 0,
+          "wall_seconds": 85.4785
+        }
+      ],
+      "failures": [],
+      "visual_status": "NOT_REVIEWED",
+      "run_id": "49071672584",
+      "run_attempt": "1"
+    }
+  ],
+  "references_as_render_input": false,
+  "AI_images": false
+}

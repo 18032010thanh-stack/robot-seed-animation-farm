@@ -27,6 +27,7 @@ import json
 import math
 
 import bpy
+import bmesh
 from mathutils import Matrix, Quaternion
 
 try:
@@ -37,7 +38,7 @@ except ImportError:  # Entry points add gravity/ directly to sys.path.
     import head_native as legacy
 
 
-FACE_VERSION = "gravity_v1_surface_face_4_cup_pose"
+FACE_VERSION = "gravity_v1_surface_face_5_cup_round_brows"
 DESIGN_RADIUS = 56.5
 FACE_CENTRE_X = 22.0
 INK = legacy.INK
@@ -202,16 +203,21 @@ def _draw_heavy_eyes(pad, blink=0.0):
             pad.el(x + 1.3, -3.2, 1.0, .46, "b1abbc", None)
 
 
-def _draw_brows(pad, mood):
+def _brow_paths(mood):
     if mood == "calm":
-        pad.line([-29, -22, (-24, -24.3, -17, -25.3, -11, -24.8)], INK, 3.1)
-        pad.line([11, -24.8, (17, -25.3, 24, -24.3, 29, -22)], INK, 3.1)
+        return (([-29, -22, (-24, -24.3, -17, -25.3, -11, -24.8)], 3.1),
+                ([11, -24.8, (17, -25.3, 24, -24.3, 29, -22)], 3.1))
     elif mood == "worried":
-        pad.line([-29, -19, (-24, -21.6, -16, -25.0, -10, -27)], INK, 3.2)
-        pad.line([10, -27, (16, -25.0, 24, -21.6, 29, -19)], INK, 3.2)
+        return (([-29, -19, (-24, -21.6, -16, -25.0, -10, -27)], 3.2),
+                ([10, -27, (16, -25.0, 24, -21.6, 29, -19)], 3.2))
     else:
-        pad.line([-28, -22, (-11, -24)], INK, 3.2)
-        pad.line([11, -24, (28, -22)], INK, 3.2)
+        return (([-28, -22, (-11, -24)], 3.2),
+                ([11, -24, (28, -22)], 3.2))
+
+
+def _draw_brows(pad, mood):
+    for path, pen in _brow_paths(mood):
+        pad.line(path, INK, pen)
 
 
 def _draw_simple_face(pad, kind):
@@ -280,7 +286,8 @@ def _camera_only_material(material):
     material["gravity_face_camera_only"] = True
 
 
-def _surface_point(x_design, y_design, feature, radius, group_name=None):
+def _surface_point(x_design, y_design, feature, radius, group_name=None,
+                   arc_scale_override=None):
     """Exponential-map an authored contour around one fixed spherical anchor.
 
     Arc length, unlike orthographic X/Y projection, has a bounded derivative
@@ -296,7 +303,8 @@ def _surface_point(x_design, y_design, feature, radius, group_name=None):
     tangent_z = (-sl * sp, cl * sp, cp)
     u = (x_design - origin_x) * scale_x / DESIGN_RADIUS
     v = -(y_design - origin_y) * scale_y / DESIGN_RADIUS
-    cup_scale = CUP_ARC_SCALES.get(group_name, {}).get(feature, (1.0, 1.0))
+    cup_scale = (arc_scale_override if arc_scale_override is not None else
+                 CUP_ARC_SCALES.get(group_name, {}).get(feature, (1.0, 1.0)))
     u *= cup_scale[0]
     v *= cup_scale[1]
     angle = math.hypot(u, v)
@@ -375,19 +383,143 @@ def _project_object(obj, head, radius, group_name):
     return obj
 
 
-def _build_group(head, radius, name, draw):
+def _round_brow_cap(curve_object, point, stroke_radius, ink, endpoint):
+    """A real round endpoint inheriting the brow's head-local rotation."""
+    mesh = bpy.data.meshes.new(curve_object.name + "_cap_mesh_" + str(endpoint))
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=stroke_radius)
+    bm.to_mesh(mesh)
+    bm.free()
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    mesh.materials.append(ink)
+    cap = bpy.data.objects.new(curve_object.name + "_cap_" + str(endpoint), mesh)
+    curve_object.users_collection[0].objects.link(cap)
+    cap.parent = curve_object
+    cap.matrix_parent_inverse = Matrix.Identity(4)
+    cap.location = point
+    cap["gravity_face_state_group"] = curve_object["gravity_face_state_group"]
+    cap["gravity_face_feature"] = curve_object["gravity_face_feature"]
+    cap["gravity_face_version"] = FACE_VERSION
+    cap["gravity_face_role"] = "round_brow_endpoint"
+    cap["gravity_brow_endpoint"] = endpoint
+    return cap
+
+
+def _build_round_cup_brows(head, radius, name, collection, ink):
+    """Separate authored centreline shape from real 3D pen radius.
+
+    R04 F7954/7969/7974 actual GitHub images show hairline far brows even
+    where bbox projection passed. Scaling a complete flat glyph shrank its
+    ink as well as its extent. The source F7974 instead has a thick rounded
+    stroke. Reuse the authored centreline, round pen and the unchanged R04
+    angular controls; the head itself performs occlusion. This candidate does
+    not establish the original renderer or its exact pen construction.
+    """
+    mood = ("calm" if name in ("cup_closed", "cup_half_smile") else
+            "worried" if name == "cup_worried" else "neutral")
+    objects = []
+    for feature, (path, pen) in zip(("brow_near", "brow_far"), _brow_paths(mood)):
+        points, _ = legacy._flatten(path, tolerance=.05)
+        # Subdivide straight segments too: a long chord would enter the head.
+        samples = [points[0]]
+        for a, b in zip(points, points[1:]):
+            steps = max(1, int(math.ceil(math.dist(a, b) / .7)))
+            samples.extend(tuple(a[k] + (b[k] - a[k]) * i / steps for k in (0, 1))
+                           for i in range(1, steps + 1))
+        curve = bpy.data.curves.new("GravityFace_" + name + "_" + feature, "CURVE")
+        curve.dimensions = "3D"
+        curve.resolution_u = 1
+        curve.bevel_depth = radius * (pen * .5) / DESIGN_RADIUS
+        curve.bevel_resolution = 3
+        curve.use_fill_caps = True
+        spline = curve.splines.new("POLY")
+        spline.points.add(len(samples) - 1)
+        offset = radius * .0045
+        for control, (x, y) in zip(spline.points, samples):
+            control.co = (*_surface_point(x, y, feature, radius + offset, name), 1.)
+        curve.materials.append(ink)
+        obj = bpy.data.objects.new(curve.name, curve)
+        collection.objects.link(obj)
+        obj.parent = head
+        obj.matrix_parent_inverse = Matrix.Identity(4)
+        obj["gravity_face_version"] = FACE_VERSION
+        obj["gravity_face_state_group"] = name
+        obj["gravity_face_feature"] = feature
+        obj["gravity_face_role"] = "round_surface_brow"
+        obj["gravity_face_surface_offset"] = offset
+        obj["gravity_face_projection"] = "head_surface_centreline_independent_round_pen"
+        obj["gravity_face_design_anchor"] = SURFACE_ANCHORS[feature][0]
+        obj["gravity_face_anchor_radians"] = SURFACE_ANCHORS[feature][1]
+        obj["gravity_brow_design_points"] = json.dumps(samples, separators=(",", ":"))
+        obj["gravity_brow_head_radius"] = radius
+        obj["gravity_brow_stroke_radius"] = curve.bevel_depth
+        obj["gravity_brow_original_pen_design_units"] = pen
+        obj["gravity_brow_control_provenance"] = "R04 actual F7954/7969/7974; source F7974 rounded broad far brow; angular anchors unchanged"
+        obj["gravity_brow_control_uncertainty"] = "Source rim bounds F7954/7969 uncertain 6-7px; length recovery yaw .52-.40 is bounded candidate, not unique recovery"
+        objects.append(obj)
+        for endpoint, control in ((0, spline.points[0]), (1, spline.points[-1])):
+            objects.append(_round_brow_cap(obj, control.co[:3], curve.bevel_depth, ink, endpoint))
+    for obj in objects:
+        for property_name in ("visible_shadow", "visible_diffuse", "visible_glossy",
+                              "visible_transmission", "visible_volume_scatter"):
+            if hasattr(obj, property_name):
+                setattr(obj, property_name, False)
+    return objects
+
+
+def _set_round_brow_shape(obj, head_view_yaw, frame, keyframe):
+    """Deform a fixed centreline topology, without scaling its round pen.
+
+    The R04 worried glyph retained a shortened far brow until F7987. Source
+    F7974 already reveals a broad rounded brow. Restore the authored extent
+    continuously with head turn; no screen positions or camera fit enter the
+    surface map. The .52--.40 angular interval is provisional art direction.
+    """
+    name, feature = obj["gravity_face_state_group"], obj["gravity_face_feature"]
+    scale = CUP_ARC_SCALES[name][feature]
+    if name == "cup_worried" and feature == "brow_far":
+        t = max(0., min(1., (.52 - head_view_yaw) / .12))
+        t = t * t * (3. - 2. * t)
+        scale = tuple(value + (1. - value) * t for value in scale)
+    radius = obj["gravity_brow_head_radius"] + obj["gravity_face_surface_offset"]
+    points = json.loads(obj["gravity_brow_design_points"])
+    spline = obj.data.splines[0]
+    for control, (x, y) in zip(spline.points, points):
+        control.co = (*_surface_point(x, y, feature, radius, name, scale), 1.)
+        if keyframe:
+            control.keyframe_insert(data_path="co", frame=frame)
+    for cap in obj.children:
+        endpoint = int(cap["gravity_brow_endpoint"])
+        cap.location = spline.points[0 if endpoint == 0 else -1].co[:3]
+        if keyframe:
+            cap.keyframe_insert(data_path="location", frame=frame)
+    obj["gravity_brow_active_centreline_scale"] = scale
+
+
+def _build_group(head, radius, name, draw, ink=None):
     pad = _FeatureCanvas(name="GravityFace_" + name, depth=0, layer_step=.001,
                          tolerance=.10)
     draw(pad)
     pad.finalize()
-    objects = tuple(pad.collection.all_objects)
-    for obj in objects:
+    objects = []
+    for obj in tuple(pad.collection.all_objects):
         if obj.type != "MESH":
             raise TypeError("Facial expression must use authored native mesh paths")
+        if name.startswith("cup_") and obj.get("gravity_face_feature", "").startswith("brow_"):
+            mesh = obj.data
+            bpy.data.objects.remove(obj, do_unlink=True)
+            if mesh.users == 0:
+                bpy.data.meshes.remove(mesh)
+            continue
         _project_object(obj, head, radius, name)
+        objects.append(obj)
+    if name.startswith("cup_"):
+        objects.extend(_build_round_cup_brows(head, radius, name, pad.collection, ink))
+    for obj in objects:
         obj.hide_render = True
         obj.hide_viewport = True
-    return objects
+    return tuple(objects)
 
 
 def _build_curl(head, radius, ink):
@@ -437,6 +569,9 @@ def build_face(head, materials, radius=.57):
         raise TypeError("build_face expects the real head mesh object")
     if "ink" not in materials:
         raise KeyError("Shared face materials require 'ink'")
+    cup_ink = materials["ink"].copy()
+    cup_ink.name = "GravityCupBrowCameraInk"
+    _camera_only_material(cup_ink)
     groups, signature_to_group = {}, {}
     for frame, name in ((8058, "rise_pant"), (8068, "rise_eye_lead"),
                         (8070, "rise_grit_early"), (8072, "rise_grit"),
@@ -449,7 +584,7 @@ def build_face(head, materials, radius=.57):
     for name in ("neutral", "cup_neutral", "cup_worried", "cup_half_smile", "cup_closed",
                  "lying", "surprised"):
         groups[name] = _build_group(head, radius, name,
-                                   lambda pad, name=name: _draw_simple_face(pad, name))
+                                   lambda pad, name=name: _draw_simple_face(pad, name), cup_ink)
     curl = _build_curl(head, radius, materials["ink"])
     face = {
         "head": head, "radius": radius, "groups": groups,
@@ -462,16 +597,18 @@ def build_face(head, materials, radius=.57):
         "expression_groups": len(groups),
         "surface_objects": sum(len(objects) for objects in groups.values()),
         "surface_vertices": sum(len(obj.data.vertices) for objects in groups.values()
-                                for obj in objects),
+                                for obj in objects if obj.type == "MESH"),
         "surface_triangles": sum(len(obj.data.polygons) for objects in groups.values()
-                                 for obj in objects),
+                                 for obj in objects if obj.type == "MESH"),
+        "cup_brow_curves": sum(obj.type == "CURVE" for objects in groups.values() for obj in objects),
         "semantic_anchors": len(SURFACE_ANCHORS),
         "head_meshes_created_by_face_module": 0,
         "always_visible_curves": 1,
         "per_frame_geometry_rebuilds": 0,
         "projection": "fixed_semantic_surface_arc_charts_plus_cup_head_local_pose_controls",
         "cup_pose_controls": "continuous_camera_relative_head_yaw; immutable_surface_glyphs",
-        "validation": "R04_CUP_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
+        "cup_brow_pen": "constant_world_radius; centreline_length_independent; real_head_occlusion",
+        "validation": "R05_CUP_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
     }
     head["gravity_face_version"] = FACE_VERSION
     head["gravity_face_local_front"] = "-Y"
@@ -573,8 +710,12 @@ def set_expression(face, frame, shot="rise"):
         obj.hide_viewport = hidden
         obj.rotation_mode = 'QUATERNION'
         feature = obj.get('gravity_face_feature')
+        is_brow_cap = obj.get("gravity_face_role") == "round_brow_endpoint"
         obj.rotation_quaternion = (_cup_pose_rotation(feature, head_view_yaw)
-                                   if is_cup else Quaternion((1., 0., 0., 0.)))
+                                   if is_cup and not is_brow_cap else Quaternion((1., 0., 0., 0.)))
+        if is_cup and obj.get("gravity_face_role") == "round_surface_brow":
+            _set_round_brow_shape(obj, head_view_yaw, frame,
+                                 bool(face.get("keyframe_expressions")))
         if not hidden:
             visible_groups.add(name)
             visible_objects.append(obj)
