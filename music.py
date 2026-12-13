@@ -14,6 +14,7 @@ def noise(t,a,b):return sosfilt(butter(2,[a,b],btype='bandpass',fs=sr,output='so
 def env(t,d=3,a=.004):return np.minimum(1,t/a)*np.exp(-t*d)*np.clip((t[-1]-t)/.022,0,1)
 def snd(track,f,x,vol=1,p=0,delay=0):
     k=int(f*2000)
+    if k>=n:return
     y=x[:,None]*np.array([sqrt(1-p),sqrt(1+p)])*vol
     if k<0:y=y[-k:];k=0
     k2=min(n,k+len(y));track[k:k2]+=y[:k2-k]
