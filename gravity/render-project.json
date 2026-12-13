@@ -9,46 +9,109 @@
   ],
   "runtime": {
     "kind": "blender",
-    "identity": "Blender4.3.2 official Linux x64; R10E common garment section and opaque floor pigment/native seam canary",
+    "identity": "Blender4.3.2 official Linux x64; frozen CUP7975 full-scene diagnostic",
     "version": "4.3.2",
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-approved-specV2-R10E-common-section-floor-CyclesCPU16-1080p",
+  "quality_identity": "v1-frozen-CUP7975-rigid-palm-production-room-CyclesCPU16-1080p-NOT-FINAL",
   "shared_dependencies": [
-    "volumetric/*.py",
     "build_volume.py",
-    "native_canvas.py",
-    "room_native.py",
-    "head_native.py",
     "character_native.py",
-    "legacy_contours/*.py",
-    "render_config.json",
     "contact_native.py",
-    "rise_fx.py",
+    "head_native.py",
+    "legacy_contours/room.py",
+    "legacy_contours/tools2.py",
+    "legacy_contours/weight.py",
+    "native_canvas.py",
     "prepare_garment.py",
-    "rise_head_track.py"
+    "render_config.json",
+    "research/cup_7975_canary_r10e/entry.py",
+    "research/cup_7975_canary_r10e/load_snapshot.py",
+    "research/cup_7975_canary_r10e/snapshot/buffers.py",
+    "research/cup_7975_canary_r10e/snapshot/cage.py",
+    "research/cup_7975_canary_r10e/snapshot/check_native.py",
+    "research/cup_7975_canary_r10e/snapshot/context.py",
+    "research/cup_7975_canary_r10e/snapshot/kinematics.py",
+    "research/cup_7975_canary_r10e/snapshot/native.py",
+    "research/cup_7975_canary_r10e/snapshot/native_receipt.json",
+    "research/cup_7975_canary_r10e/snapshot/parameters_receipt.json",
+    "research/cup_7975_canary_r10e/snapshot/saved_pad_contact.json",
+    "research/cup_7975_canary_r10e/snapshot/source_observations.json",
+    "research/cup_7975_canary_r10e/snapshot/surfaces.py",
+    "research/cup_bowl_r10/candidate.py",
+    "research/cup_bowl_r10/check_candidate.py",
+    "research/cup_construction_r10d/audit_link_lengths.py",
+    "research/cup_construction_r10d/check_native.py",
+    "research/cup_construction_r10d/check_neutral_rebuild.py",
+    "research/cup_construction_r10d/check_stages.py",
+    "research/cup_construction_r10d/diagnose_controls.py",
+    "research/cup_construction_r10d/family.py",
+    "research/cup_construction_r10d/profile.py",
+    "research/cup_construction_r10d/sweep.py",
+    "research/cup_contact_reassessment_r10d/inspect_construction_stages.py",
+    "research/cup_contact_reassessment_r10d/inspect_native.py",
+    "research/cup_grasp_r10c/check_contact_classification.py",
+    "research/cup_grasp_r10c/check_fx_parent.py",
+    "research/cup_grasp_r10c/check_native.py",
+    "research/cup_grasp_r10c/check_projection.py",
+    "research/cup_grasp_r10c/check_saved_expression.py",
+    "research/cup_grasp_r10c/cup_fx_candidate.py",
+    "research/cup_grasp_r10c/depth_model.py",
+    "research/cup_grasp_r10c/grasp_family.py",
+    "research/cup_grasp_r10c/native_proof.py",
+    "research/cup_grasp_r10c/profile_cage.py",
+    "research/cup_grasp_r10c/underface.py",
+    "rise_fx.py",
+    "rise_head_track.py",
+    "room_native.py",
+    "volumetric/__init__.py",
+    "volumetric/camera.py",
+    "volumetric/character.py",
+    "volumetric/contours.py",
+    "volumetric/cup_fx.py",
+    "volumetric/cup_lighting.py",
+    "volumetric/cup_stage.py",
+    "volumetric/environment.py",
+    "volumetric/face.py",
+    "volumetric/fx.py",
+    "volumetric/garment_bake.py",
+    "volumetric/garment_cache.py",
+    "volumetric/garment_cage.py",
+    "volumetric/garment_kinematic.py",
+    "volumetric/hand_cage.py",
+    "volumetric/hand_skin.py",
+    "volumetric/hatch.py",
+    "volumetric/illustration.py",
+    "volumetric/materials.py",
+    "volumetric/neckline_anchor.py",
+    "volumetric/neutral_pose.py",
+    "volumetric/pants_cage.py",
+    "volumetric/props.py",
+    "volumetric/rise_head_style.py",
+    "volumetric/torso_neck.py",
+    "research/cup_7975_canary_r10e/source_closure.json"
   ],
   "limits": {
-    "runners": 4,
+    "runners": 1,
     "batch_seconds": 500,
     "runner_setup_seconds": 60,
-    "chunk_timeout_seconds": 900
+    "chunk_timeout_seconds": 1200
   },
   "shots": [
     {
-      "id": "G_RISE_R10E_F008058",
+      "id": "G_CUP_RIGID7975_DIAGNOSTIC",
       "frames": [
-        8058,
-        8058
+        7975,
+        7975
       ],
       "range_mode": "whole",
       "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
+        "research/cup_7975_canary_r10e/entry.py",
+        "research/cup_7975_canary_r10e/source_closure.json"
       ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
+      "seconds_per_frame": 180,
+      "startup_seconds": 180,
       "command": [
         "blender",
         "-b",
@@ -57,307 +120,15 @@
         "--python-exit-code",
         "1",
         "--python",
-        "build_volume.py",
+        "research/cup_7975_canary_r10e/entry.py",
         "--",
-        "--shot",
-        "rise",
         "--start",
         "{start}",
         "--end",
         "{end}",
         "--out",
         "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008066",
-      "frames": [
-        8066,
-        8066
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008070",
-      "frames": [
-        8070,
-        8070
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008087",
-      "frames": [
-        8087,
-        8087
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008098",
-      "frames": [
-        8098,
-        8098
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008099",
-      "frames": [
-        8099,
-        8099
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008107",
-      "frames": [
-        8107,
-        8107
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008108",
-      "frames": [
-        8108,
-        8108
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
-      ]
-    },
-    {
-      "id": "G_RISE_R10E_F008117",
-      "frames": [
-        8117,
-        8117
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "build_volume.py",
-        "volumetric/illustration.py"
-      ],
-      "seconds_per_frame": 95,
-      "startup_seconds": 100,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "rise",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--art-profile",
-        "hybrid_rise"
+        "--save-scene"
       ]
     }
   ]
