@@ -166,13 +166,13 @@ def button(f):
     t=f-348
     z=key(t,(0,0),(6,.644),(10,.923),(12,1),(15,1),(22,.4),(25,.15))
     im=plate('panel').copy()
-    x,y=253,656
+    x,y=252,683
     if t>=12:
         begin();el(x,y,71,71,'ffac3c66')
         light=finish().filter(ImageFilter.GaussianBlur(24));im.paste(light,(0,0),light)
     begin()
     a=-.315
-    u=x+64*(1-z)+33;v=y+270*(1-z)+100
+    u=x+64*(1-z)+48;v=y+270*(1-z)+100
     arm((538,1100),(427,949),(u,v),1,False,None,0)
     hand(u,v,a,'point',1,False,1.42)
     return comp(im)
