@@ -1,20 +1,19 @@
 {
-  "request": "G_VOLUME_R06_CONNECTED_SURFACES_NATIVE_FOREGROUND_FOUR_KEY_GATE",
+  "request": "G_VOLUME_R07_CONNECTED_PANTS_AND_BOUNDED_CLOTH_RISK_GATE",
   "authorized": true,
-  "scope": "Four exact source risk keys7954,7969,8058,8117 at1920x1080; not contiguous motion or final film",
-  "native_source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+  "scope": "Four exact source keys7990/8058/8064/8117 at1920x1080. No final-film or continuous-motion approval.",
+  "native_source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "purpose": "Compare connected hand/neck surfaces, rest neckline attachment, native foreground steam and temporal cel shadow with exact source and prior actual renders. R05 continuous motion remains a separate valid frozen run.",
+  "purpose": "Render root-cause Solidify policy fix at exact temporal spike frames and evaluate continuous pants cage with unchanged feet, rig, authored poses, camera and floor. Preserve authored floor corner colors lost during native3D room transfer; geometry and UV/depth remain identical.",
   "visual_status": "UNRENDERED_CANDIDATE_NOT_FINAL",
-  "review_contract": "qa/volume_r06_graphics_review_contract.json",
-  "predecessor_actual_review": "qa/volume_r05_probe_actual_review.json",
+  "review_contract": "docs/VOLUME_R07_CLOTH_GATE.md",
+  "predecessor_actual_review": "qa/volume_r06_actual_review.json",
   "reuse_run_ids": [],
   "archive_native_checkpoint": true,
   "known_open": [
-    "Source hand articulation and bowl/head clearance are unapproved",
-    "Neckline rest anchoring materially changes projection and needs this actual gate",
-    "Leg/pelvis tube seams and source foot orientation remain unresolved",
-    "Room pigment, detailed garments and late lighting differ",
-    "These four keys do not validate complete motion or34015frame production"
+    "Source hand/bowl staging remains unapproved; private coupled solve is separate work.",
+    "Pants topology does not establish shirt coverage or contact.",
+    "Foot articulation/contact, shading, expression and room fidelity remain open; black floor-band cause repaired but awaiting actual confirmation.",
+    "Four stills cannot approve adjacent-frame continuity or wholefilm."
   ]
 }

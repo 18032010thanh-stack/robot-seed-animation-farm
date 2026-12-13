@@ -1,0 +1,35 @@
+{
+  "status": "CAUSAL_DATA_LOSS_IDENTIFIED_ACTUAL_RENDER_REPAIR_PENDING",
+  "frames": [
+    8058,
+    8117
+  ],
+  "actual_native_source_id": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+  "artifact": 16660205999,
+  "root_cause": {
+    "object": "basin_rear_connected_01267",
+    "material": "BasinOpaqueRear",
+    "missing_attribute": "BasinPigment",
+    "source_type": "FLOAT_COLOR",
+    "source_domain": "CORNER",
+    "producer": "room_native._basin_rim",
+    "loss_location": "volumetric.environment.build_chamber replaces the native mesh with positions/UV/depth-only surface3d mesh",
+    "shader_path": "Color Attribute(BasinPigment) -> MixRGB MULTIPLY(noise range.92..1.06) -> Emission -> opaque Mix Shader factor1",
+    "evidence": "All6 rays through observed black rear/left/right bank hit this opaque object before floor; its actual mesh has no color attributes. Raised front bank retains BasinPigment and appears grey."
+  },
+  "distinguished_components": {
+    "rear_bank": "Black pixels come from this floor-projected native opaque bank, with z about-0.0000466. No actor outline or floor-outline modifier owns those rays.",
+    "front_bank": "Separate retained native pigment at z about.064886; color attribute exists and sample RGB is close to source. This6.5cm staging is still inferred and not approved physical relief.",
+    "floor": "Ordinary-floor probe has nearly matching actual/source RGB; opaque floor plus native pigment and contactAO remain separate.",
+    "foot": "Bright near-ankle glint ray hits actual GravityFoot.L after transparent frontface of its outline, before front bank. Its size/occlusion mismatch is a real foot/contact issue, not the black bank cause.",
+    "crack": "Front crack rays hit retained stroke_00007/00008 on raised contact layer, separate from missing rear-bank pigment."
+  },
+  "motion_scope": "Complete R05M F8058\u20138117 lower-body dense review found the same persistent black bar/lateral bank shapes across all60frames and no lower-body chunk-boundary pop. This is consistent with a static missing asset attribute, not a pose-dependent floor mask; R06 endpoint saved scenes independently confirm ownership.",
+  "repair": "Preserve native POINT/CORNER color data through existing clip interpolation and mesh reconstruction. No hand-painted palette changes, no camera/foot/pants adjustment, no layer/depth geometry change.",
+  "contact_design_next": "First verify restoration by actual GitHub render. If relief/contact remains wrong, use one connected shallow world-space bank/height-field joining floor, preserve authored pigment on it, and validate same actor at multiple angles. Current front horizontal sheet and rear floor-plane artwork cannot by themselves prove shared physical relief. Do not replace valuable authored pigment because the transfer omitted it.",
+  "limits": [
+    "The private patch has not produced a rendered image.",
+    "Color-attribute restoration does not approve foot glint, sole/bank contact, source shadow or room fidelity.",
+    "The optional later bank geometry proposal is not implemented or uniquely recovered from current source view."
+  ]
+}

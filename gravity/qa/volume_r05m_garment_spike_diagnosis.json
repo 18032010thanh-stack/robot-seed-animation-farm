@@ -1,0 +1,2785 @@
+{
+  "status": "DIAGNOSED_R07_NEEDS_ACTUAL",
+  "root_cause": "GravityShirt GarmentThickness uses Solidify EXTRUDE thickness0.008 offset0 use_even_offset=True with clamp0. The even-offset compensation produces extreme vertex displacement on folded/nonplanar garment sleeve/shoulder faces. Native arm Freestyle does not generate these spikes. Shirt backface-outline inks and expands the already distorted base geometry.",
+  "causal_evidence": [
+    {
+      "frame": 7990,
+      "shot": "cup",
+      "original_max_solidify_displacement_m": 0.6442807809071522,
+      "same_pose_even_offset_off_max_m": 0.004000115403189604,
+      "original_vertices_over20mm": 20,
+      "counterfactual_vertices_over20mm": 0
+    },
+    {
+      "frame": 8064,
+      "shot": "rise",
+      "original_max_solidify_displacement_m": 1.0431605459160054,
+      "same_pose_even_offset_off_max_m": 0.004000054745446357,
+      "original_vertices_over20mm": 8,
+      "counterfactual_vertices_over20mm": 0
+    }
+  ],
+  "ownership_evidence": "Cup7990 observed blackpixel745,660 firsthits GravityShirt_outline backface materialGRAVITY_VOL_outline_backfaces; base garment is11.49mm behind and itself has spiked geometry. Pixel755,700 directlyhitsbase GravityShirt materialGRAVITY_VOL_shirt_cup_position. Rise8064 vertex1241 moves~167px outofshoulder and vertex2963 mirrors it across sheet. Both original and outline share these same distorted faces. A ray missing the thin line at800,422 is not evidence of Freestyle; projected geometry locatesline nearer800,411.",
+  "weight_qualification": "Cup culprit pre-Solidify1186/1669 have normalized upper_arm.L/clavicle.L/chest blends. Rise culprit1241 is100% upper_arm.L; spike cannot be assigned to missing/unnormalized weights. Face normal folding and Solidify compensation are the measured immediate cause. Existing garment silhouette/cloth anatomy defects remain distinct.",
+  "grouped_remedy_proposal": {
+    "implementation": "Use bounded normal thickness for articulated garment: disable use_even_offset on GravityShirt thickness modifier, retaining8mm thickness, offset0, rig, subdivision, source pose and topology. Ensure outline clone inherits corrected modifier before normal inflation. Do not add frame-specific masks, normals or pushouts.",
+    "scope": "Shared garment modifier policy, applies cup/rise and arbitrary future pose; main source is NOT modified by this review.",
+    "limitations": "This removes unbounded compensation mathematically at the measured frames; it does not prove source garment shape, acceptable tiny folds, all-frame line quality, or solve hand-web nicks. Exact native GitHub images and a bounded full101frame maximum-offset/temporal check remain required after integration.",
+    "required_actual_frames": [
+      7990,
+      8064
+    ],
+    "adjacent_risk_frames": [
+      7989,
+      7991,
+      8061,
+      8062,
+      8063,
+      8065
+    ]
+  },
+  "source_changes": false,
+  "local_renders": 0,
+  "blend_saves": 0,
+  "raw_rays": {
+    "status": "ACTUAL_SAVED_BLEND_GEOMETRY_RAYS_NO_RENDER",
+    "method": "Read immutable GitHub-produced baked blends; evaluate observed frames and exact1920x1080pixel-center camera rays against all render-enabled Gravity actor surfaces. Outline frontfaces treated transparent and backfaces opaque according to native material; base actor treated camera-opaque. Native Freestyle strokes cannot be hit by geometry rays. No source mutation, local render, or blend save.",
+    "cases": [
+      {
+        "shot": "cup",
+        "frame": 7990,
+        "blend": "private_qa/volume_r05m_b008/outputs/volume-e679e999e91b171e/cup_7988_7994_animated.blend",
+        "blend_sha256": "0203014c0436b0f6b19bd3cb2c67755a9df2eda13fc47ce13722786e19a334da",
+        "ray_rows": [
+          {
+            "pixel": [
+              745,
+              660
+            ],
+            "visible_actor": {
+              "object": "GravityShirt_outline",
+              "depth": 2.8588826656341553,
+              "backfacing": true,
+              "normal_dot_ray": 0.4353640116751194,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_outline_backfaces",
+              "outline": true,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 2.8703761249780655,
+              "backfacing": true,
+              "normal_dot_ray": 0.4631219021975994,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.852903425693512,
+                "backfacing": false,
+                "normal_dot_ray": -0.49887195974588394,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.8588826656341553,
+                "backfacing": true,
+                "normal_dot_ray": 0.4353640116751194,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 2.8703761249780655,
+                "backfacing": true,
+                "normal_dot_ray": 0.4631219021975994,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnLowBand",
+                "depth": 4.933409690856934,
+                "backfacing": false,
+                "normal_dot_ray": -0.9517116099596024,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_ReturnLowBand",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnWall",
+                "depth": 4.956525444984436,
+                "backfacing": false,
+                "normal_dot_ray": -0.9517116025090218,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_CoverageWallNativePigment",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              755,
+              700
+            ],
+            "visible_actor": {
+              "object": "GravityShirt",
+              "depth": 2.926138997077942,
+              "backfacing": true,
+              "normal_dot_ray": 0.4423907473683357,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 2.926138997077942,
+              "backfacing": true,
+              "normal_dot_ray": 0.4423907473683357,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.914228707551956,
+                "backfacing": false,
+                "normal_dot_ray": -0.48430684953927994,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 2.926138997077942,
+                "backfacing": true,
+                "normal_dot_ray": 0.4423907473683357,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.9279627054929733,
+                "backfacing": true,
+                "normal_dot_ray": 0.4149988032877445,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.03720386326313,
+                "backfacing": false,
+                "normal_dot_ray": -0.32579294592142105,
+                "polygon": 1361,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0684359818696976,
+                "backfacing": true,
+                "normal_dot_ray": 0.7138406941667199,
+                "polygon": 1362,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnWall",
+                "depth": 4.992149233818054,
+                "backfacing": false,
+                "normal_dot_ray": -0.9449202157557011,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_CoverageWallNativePigment",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              760,
+              650
+            ],
+            "visible_actor": {
+              "object": "GravityShirt_outline",
+              "depth": 2.7691387683153152,
+              "backfacing": true,
+              "normal_dot_ray": 0.4446185939013958,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_outline_backfaces",
+              "outline": true,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 2.79044933617115,
+              "backfacing": true,
+              "normal_dot_ray": 0.47195742651820183,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.7660920172929764,
+                "backfacing": false,
+                "normal_dot_ray": -0.5090442225337029,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.7691387683153152,
+                "backfacing": true,
+                "normal_dot_ray": 0.4446185939013958,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 2.79044933617115,
+                "backfacing": true,
+                "normal_dot_ray": 0.47195742651820183,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnLowBand",
+                "depth": 4.9165841937065125,
+                "backfacing": false,
+                "normal_dot_ray": -0.9549687206745148,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_ReturnLowBand",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnWall",
+                "depth": 4.939622074365616,
+                "backfacing": false,
+                "normal_dot_ray": -0.9549687132239342,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_CoverageWallNativePigment",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              730,
+              690
+            ],
+            "visible_actor": {
+              "object": "GravityShirt",
+              "depth": 2.982926160097122,
+              "backfacing": true,
+              "normal_dot_ray": 0.2532196342945099,
+              "polygon": 3055,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 2.982926160097122,
+              "backfacing": true,
+              "normal_dot_ray": 0.2532196342945099,
+              "polygon": 3055,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt",
+                "depth": 2.982926160097122,
+                "backfacing": true,
+                "normal_dot_ray": 0.2532196342945099,
+                "polygon": 3055,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0008929520845413,
+                "backfacing": false,
+                "normal_dot_ray": -0.4795427545905113,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.003717854619026,
+                "backfacing": true,
+                "normal_dot_ray": 0.44500114023685455,
+                "polygon": 3055,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0085162222385406,
+                "backfacing": false,
+                "normal_dot_ray": -0.8552496284246445,
+                "polygon": 1360,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0242573022842407,
+                "backfacing": true,
+                "normal_dot_ray": 0.7265915740281343,
+                "polygon": 1362,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnLowBand",
+                "depth": 4.971256524324417,
+                "backfacing": false,
+                "normal_dot_ray": -0.944466158747673,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_ReturnLowBand",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnWall",
+                "depth": 4.994550496339798,
+                "backfacing": false,
+                "normal_dot_ray": -0.9444661512970924,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_CoverageWallNativePigment",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              770,
+              670
+            ],
+            "visible_actor": {
+              "object": "GravityShirt_outline",
+              "depth": 2.780239477753639,
+              "backfacing": true,
+              "normal_dot_ray": 0.4356502331793308,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_outline_backfaces",
+              "outline": true,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 2.7975082099437714,
+              "backfacing": true,
+              "normal_dot_ray": 0.4626639895141125,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.7740328311920166,
+                "backfacing": false,
+                "normal_dot_ray": -0.503673642873764,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 2.780239477753639,
+                "backfacing": true,
+                "normal_dot_ray": 0.4356502331793308,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 2.7975082099437714,
+                "backfacing": true,
+                "normal_dot_ray": 0.4626639895141125,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnLowBand",
+                "depth": 4.931124627590179,
+                "backfacing": false,
+                "normal_dot_ray": -0.9521526917815208,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_ReturnLowBand",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityCupReturnWall",
+                "depth": 4.954229921102524,
+                "backfacing": false,
+                "normal_dot_ray": -0.9521526843309402,
+                "polygon": 0,
+                "material": "GRAVITY_CUP_CoverageWallNativePigment",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              745,
+              720
+            ],
+            "visible_actor": {
+              "object": "GravityShirt",
+              "depth": 3.01899054646492,
+              "backfacing": true,
+              "normal_dot_ray": 0.4288298189640045,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 3.01899054646492,
+              "backfacing": true,
+              "normal_dot_ray": 0.4288298189640045,
+              "polygon": 3052,
+              "material": "GRAVITY_VOL_shirt_cup_position",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0161007940769196,
+                "backfacing": false,
+                "normal_dot_ray": -0.4713345021009445,
+                "polygon": 3053,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 3.01899054646492,
+                "backfacing": true,
+                "normal_dot_ray": 0.4288298189640045,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_shirt_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.02055424451828,
+                "backfacing": false,
+                "normal_dot_ray": -0.8505460172891617,
+                "polygon": 1360,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.0357168167829514,
+                "backfacing": true,
+                "normal_dot_ray": 0.40119513496756554,
+                "polygon": 3052,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.05961537361145,
+                "backfacing": true,
+                "normal_dot_ray": 0.18230682611465454,
+                "polygon": 1363,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityArmHand.L",
+                "depth": 3.089123874902725,
+                "backfacing": false,
+                "normal_dot_ray": -0.5610277391970158,
+                "polygon": 55463,
+                "material": "GRAVITY_VOL_skin_cup_position",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.1684731394052505,
+                "backfacing": false,
+                "normal_dot_ray": -0.12362702190876007,
+                "polygon": 1413,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 3.236815318465233,
+                "backfacing": true,
+                "normal_dot_ray": 0.10598227381706238,
+                "polygon": 1370,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              }
+            ]
+          }
+        ],
+        "hit_objects": {
+          "GravityShirt": {
+            "source": null,
+            "vertices": 3444,
+            "faces": 3448,
+            "materials": [
+              "GRAVITY_VOL_shirt_cup_position"
+            ],
+            "modifiers": [
+              {
+                "name": "GravityArmature",
+                "type": "ARMATURE",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Soft garment subdivision",
+                "type": "SUBSURF",
+                "strength": null,
+                "group": null
+              },
+              {
+                "name": "GarmentThickness",
+                "type": "SOLIDIFY",
+                "strength": null,
+                "group": ""
+              }
+            ]
+          },
+          "GravityShirt_outline": {
+            "source": "GravityShirt",
+            "vertices": 3444,
+            "faces": 3448,
+            "materials": [
+              "GRAVITY_VOL_outline_backfaces"
+            ],
+            "modifiers": [
+              {
+                "name": "GravityArmature",
+                "type": "ARMATURE",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Soft garment subdivision",
+                "type": "SUBSURF",
+                "strength": null,
+                "group": null
+              },
+              {
+                "name": "GarmentThickness",
+                "type": "SOLIDIFY",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Gravity outline normal inflation",
+                "type": "DISPLACE",
+                "strength": 0.017999999225139618,
+                "group": ""
+              }
+            ]
+          }
+        },
+        "hit_faces": [
+          {
+            "object": "GravityShirt",
+            "polygon": 3052,
+            "vertex_indices": [
+              2109,
+              2929,
+              3391,
+              2908
+            ],
+            "world_vertices": [
+              [
+                -0.8607845306396484,
+                0.45855897665023804,
+                2.03963041305542
+              ],
+              [
+                -0.8121761083602905,
+                0.4312346875667572,
+                1.9856784343719482
+              ],
+              [
+                -0.5413215756416321,
+                0.5290799736976624,
+                2.377110004425049
+              ],
+              [
+                -0.38891488313674927,
+                0.6848003268241882,
+                2.3974673748016357
+              ]
+            ],
+            "projected_vertices": [
+              [
+                746.7440414428711,
+                739.7066938877106,
+                3.1864402294158936
+              ],
+              [
+                729.3118858337402,
+                769.6480321884155,
+                3.152514696121216
+              ],
+              [
+                734.4684219360352,
+                629.5670056343079,
+                2.802783489227295
+              ],
+              [
+                793.7689018249512,
+                642.486766576767,
+                2.6319241523742676
+              ]
+            ]
+          },
+          {
+            "object": "GravityShirt",
+            "polygon": 3055,
+            "vertex_indices": [
+              2929,
+              2121,
+              2932,
+              3391
+            ],
+            "world_vertices": [
+              [
+                -0.8121761083602905,
+                0.4312346875667572,
+                1.9856784343719482
+              ],
+              [
+                -0.7457593083381653,
+                0.41561204195022583,
+                1.937197208404541
+              ],
+              [
+                -0.7327056527137756,
+                0.41487917304039,
+                1.95468270778656
+              ],
+              [
+                -0.5413215756416321,
+                0.5290799736976624,
+                2.377110004425049
+              ]
+            ],
+            "projected_vertices": [
+              [
+                729.3118858337402,
+                769.6480321884155,
+                3.152514696121216
+              ],
+              [
+                714.2874526977539,
+                801.1190342903137,
+                3.0988082885742188
+              ],
+              [
+                711.9915962219238,
+                795.6310415267944,
+                3.082859992980957
+              ],
+              [
+                734.4684219360352,
+                629.5670056343079,
+                2.802783489227295
+              ]
+            ]
+          },
+          {
+            "object": "GravityShirt_outline",
+            "polygon": 3052,
+            "vertex_indices": [
+              2109,
+              2929,
+              3391,
+              2908
+            ],
+            "world_vertices": [
+              [
+                -0.8701865673065186,
+                0.4734683930873871,
+                2.043278455734253
+              ],
+              [
+                -0.8209025859832764,
+                0.4462028741836548,
+                1.990557074546814
+              ],
+              [
+                -0.5383637547492981,
+                0.5150720477104187,
+                2.3880200386047363
+              ],
+              [
+                -0.37498340010643005,
+                0.6750868558883667,
+                2.403430700302124
+              ]
+            ],
+            "projected_vertices": [
+              [
+                754.3409156799316,
+                737.0894801616669,
+                3.1931474208831787
+              ],
+              [
+                736.9565391540527,
+                766.5147721767426,
+                3.158323287963867
+              ],
+              [
+                726.9532012939453,
+                624.2758655548096,
+                2.7994937896728516
+              ],
+              [
+                786.7370796203613,
+                641.09006524086,
+                2.618366241455078
+              ]
+            ],
+            "source_vertex_offsets": [
+              0.01799992225320789,
+              0.017999976469350136,
+              0.017999987433825037,
+              0.01799997171975986
+            ],
+            "source_projected_vertices": [
+              [
+                746.7440414428711,
+                739.7066938877106,
+                3.1864402294158936
+              ],
+              [
+                729.3118858337402,
+                769.6480321884155,
+                3.152514696121216
+              ],
+              [
+                734.4684219360352,
+                629.5670056343079,
+                2.802783489227295
+              ],
+              [
+                793.7689018249512,
+                642.486766576767,
+                2.6319241523742676
+              ]
+            ]
+          }
+        ],
+        "adjacent_tracked": [
+          {
+            "frame": 7989,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  2109,
+                  2121,
+                  2908,
+                  2929,
+                  2932,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    748.5052299499512,
+                    742.0072567462921
+                  ],
+                  [
+                    715.9761428833008,
+                    803.1303369998932
+                  ],
+                  [
+                    757.0691871643066,
+                    720.305825471878
+                  ],
+                  [
+                    731.0696983337402,
+                    771.7925870418549
+                  ],
+                  [
+                    713.5205268859863,
+                    790.9820222854614
+                  ],
+                  [
+                    729.4759941101074,
+                    740.6820738315582
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.913538932800293,
+                    0.468080073595047,
+                    2.0433125495910645
+                  ],
+                  [
+                    -0.7997648119926453,
+                    0.4240070581436157,
+                    1.9403996467590332
+                  ],
+                  [
+                    -0.7551168203353882,
+                    0.5313292741775513,
+                    2.1464028358459473
+                  ],
+                  [
+                    -0.8655574917793274,
+                    0.440321147441864,
+                    1.9892432689666748
+                  ],
+                  [
+                    -0.7799214124679565,
+                    0.4252774119377136,
+                    1.9755125045776367
+                  ],
+                  [
+                    -0.783208966255188,
+                    0.4623609483242035,
+                    2.089205503463745
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  2109,
+                  2908,
+                  2929,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    753.7255096435547,
+                    735.7907867431641
+                  ],
+                  [
+                    765.6065940856934,
+                    721.0549664497375
+                  ],
+                  [
+                    735.7043266296387,
+                    764.8987197875977
+                  ],
+                  [
+                    721.684398651123,
+                    741.2014353275299
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.9231580495834351,
+                    0.4777199625968933,
+                    2.0550830364227295
+                  ],
+                  [
+                    -0.76051926612854,
+                    0.5482989549636841,
+                    2.1437864303588867
+                  ],
+                  [
+                    -0.8744196891784668,
+                    0.44867220520973206,
+                    2.0024993419647217
+                  ],
+                  [
+                    -0.7717991471290588,
+                    0.4485829174518585,
+                    2.091200828552246
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 7990,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  2109,
+                  2121,
+                  2908,
+                  2929,
+                  2932,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    746.7440414428711,
+                    739.7066938877106
+                  ],
+                  [
+                    714.2874526977539,
+                    801.1190342903137
+                  ],
+                  [
+                    793.7689018249512,
+                    642.486766576767
+                  ],
+                  [
+                    729.3118858337402,
+                    769.6480321884155
+                  ],
+                  [
+                    711.9915962219238,
+                    795.6310415267944
+                  ],
+                  [
+                    734.4684219360352,
+                    629.5670056343079
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.8607845306396484,
+                    0.45855897665023804,
+                    2.03963041305542
+                  ],
+                  [
+                    -0.7457593083381653,
+                    0.41561204195022583,
+                    1.937197208404541
+                  ],
+                  [
+                    -0.38891488313674927,
+                    0.6848003268241882,
+                    2.3974673748016357
+                  ],
+                  [
+                    -0.8121761083602905,
+                    0.4312346875667572,
+                    1.9856784343719482
+                  ],
+                  [
+                    -0.7327056527137756,
+                    0.41487917304039,
+                    1.95468270778656
+                  ],
+                  [
+                    -0.5413215756416321,
+                    0.5290799736976624,
+                    2.377110004425049
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  2109,
+                  2908,
+                  2929,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    754.3409156799316,
+                    737.0894801616669
+                  ],
+                  [
+                    786.7370796203613,
+                    641.09006524086
+                  ],
+                  [
+                    736.9565391540527,
+                    766.5147721767426
+                  ],
+                  [
+                    726.9532012939453,
+                    624.2758655548096
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.8701865673065186,
+                    0.4734683930873871,
+                    2.043278455734253
+                  ],
+                  [
+                    -0.37498340010643005,
+                    0.6750868558883667,
+                    2.403430700302124
+                  ],
+                  [
+                    -0.8209025859832764,
+                    0.4462028741836548,
+                    1.990557074546814
+                  ],
+                  [
+                    -0.5383637547492981,
+                    0.5150720477104187,
+                    2.3880200386047363
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 7991,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  2109,
+                  2121,
+                  2908,
+                  2929,
+                  2932,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    744.9139022827148,
+                    737.6013743877411
+                  ],
+                  [
+                    712.5390815734863,
+                    799.3190038204193
+                  ],
+                  [
+                    747.7033424377441,
+                    728.0277228355408
+                  ],
+                  [
+                    727.4881553649902,
+                    767.7071535587311
+                  ],
+                  [
+                    710.2306938171387,
+                    795.050493478775
+                  ],
+                  [
+                    727.8521347045898,
+                    701.709201335907
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.8087601661682129,
+                    0.4493870437145233,
+                    2.036203145980835
+                  ],
+                  [
+                    -0.6924902200698853,
+                    0.4076039791107178,
+                    1.9342557191848755
+                  ],
+                  [
+                    -0.7141532301902771,
+                    0.483325719833374,
+                    2.092182159423828
+                  ],
+                  [
+                    -0.7595250606536865,
+                    0.4225143790245056,
+                    1.982370138168335
+                  ],
+                  [
+                    -0.6809513568878174,
+                    0.40638649463653564,
+                    1.9484479427337646
+                  ],
+                  [
+                    -0.6206255555152893,
+                    0.4690686762332916,
+                    2.180290460586548
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  2109,
+                  2908,
+                  2929,
+                  3391
+                ],
+                "screen_vertices": [
+                  [
+                    750.3177452087402,
+                    732.1552884578705
+                  ],
+                  [
+                    756.1212158203125,
+                    728.5066258907318
+                  ],
+                  [
+                    732.4215316772461,
+                    761.3366389274597
+                  ],
+                  [
+                    719.3105506896973,
+                    703.727617263794
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.8217003345489502,
+                    0.45835304260253906,
+                    2.0449304580688477
+                  ],
+                  [
+                    -0.7172620296478271,
+                    0.5010109543800354,
+                    2.090930223464966
+                  ],
+                  [
+                    -0.7714911699295044,
+                    0.43049296736717224,
+                    1.9931939840316772
+                  ],
+                  [
+                    -0.616352379322052,
+                    0.45200368762016296,
+                    2.1764791011810303
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "candidate_actor_objects": 72
+      },
+      {
+        "shot": "rise",
+        "frame": 8064,
+        "blend": "private_qa/volume_r05m_b001/outputs/volume-e679e999e91b171e/rise_8058_8068_animated.blend",
+        "blend_sha256": "135a5f7e169ce439c01094497ed2705fe3614803833e06bfca1aa3df212d91d8",
+        "ray_rows": [
+          {
+            "pixel": [
+              800,
+              422
+            ],
+            "visible_actor": null,
+            "without_outline": null,
+            "events": []
+          },
+          {
+            "pixel": [
+              920,
+              519
+            ],
+            "visible_actor": {
+              "object": "GravityShirt",
+              "depth": 10.089558584149927,
+              "backfacing": false,
+              "normal_dot_ray": -0.14040291029959917,
+              "polygon": 3118,
+              "material": "GRAVITY_VOL_shirt",
+              "outline": false,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 10.089558584149927,
+              "backfacing": false,
+              "normal_dot_ray": -0.14040291029959917,
+              "polygon": 3118,
+              "material": "GRAVITY_VOL_shirt",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt",
+                "depth": 10.089558584149927,
+                "backfacing": false,
+                "normal_dot_ray": -0.14040291029959917,
+                "polygon": 3118,
+                "material": "GRAVITY_VOL_shirt",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.093383772764355,
+                "backfacing": true,
+                "normal_dot_ray": 0.3441770263016224,
+                "polygon": 3422,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.114544311072677,
+                "backfacing": true,
+                "normal_dot_ray": 0.934664755128324,
+                "polygon": 3423,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.12825380731374,
+                "backfacing": true,
+                "normal_dot_ray": 0.9128557136282325,
+                "polygon": 3119,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.144520296249539,
+                "backfacing": true,
+                "normal_dot_ray": 0.9128557136282325,
+                "polygon": 3119,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.17645601183176,
+                "backfacing": false,
+                "normal_dot_ray": -0.9885781237971969,
+                "polygon": 408,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.220962718129158,
+                "backfacing": true,
+                "normal_dot_ray": 0.9885720619931817,
+                "polygon": 2040,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityTorsoSkin",
+                "depth": 10.245470080990344,
+                "backfacing": false,
+                "normal_dot_ray": -0.8801617957651615,
+                "polygon": 54,
+                "material": "GRAVITY_VOL_skin",
+                "outline": false,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              820,
+              435
+            ],
+            "visible_actor": null,
+            "without_outline": null,
+            "events": []
+          },
+          {
+            "pixel": [
+              860,
+              464
+            ],
+            "visible_actor": {
+              "object": "GravityShirt",
+              "depth": 10.276781130582094,
+              "backfacing": true,
+              "normal_dot_ray": 0.6945088393986225,
+              "polygon": 3422,
+              "material": "GRAVITY_VOL_shirt",
+              "outline": false,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 10.276781130582094,
+              "backfacing": true,
+              "normal_dot_ray": 0.6945088393986225,
+              "polygon": 3422,
+              "material": "GRAVITY_VOL_shirt",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.265561616048217,
+                "backfacing": false,
+                "normal_dot_ray": -0.8855987312272191,
+                "polygon": 1486,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 10.276781130582094,
+                "backfacing": true,
+                "normal_dot_ray": 0.6945088393986225,
+                "polygon": 3422,
+                "material": "GRAVITY_VOL_shirt",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.280181985348463,
+                "backfacing": true,
+                "normal_dot_ray": 0.9196562394499779,
+                "polygon": 3423,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              }
+            ]
+          },
+          {
+            "pixel": [
+              780,
+              406
+            ],
+            "visible_actor": null,
+            "without_outline": null,
+            "events": []
+          },
+          {
+            "pixel": [
+              940,
+              538
+            ],
+            "visible_actor": {
+              "object": "GravityShirt_outline",
+              "depth": 10.041632006119471,
+              "backfacing": true,
+              "normal_dot_ray": 0.3460245900787413,
+              "polygon": 3422,
+              "material": "GRAVITY_VOL_outline_backfaces",
+              "outline": true,
+              "opaque": true
+            },
+            "without_outline": {
+              "object": "GravityShirt",
+              "depth": 10.173206656239927,
+              "backfacing": false,
+              "normal_dot_ray": -0.9892854265635833,
+              "polygon": 427,
+              "material": "GRAVITY_VOL_shirt",
+              "outline": false,
+              "opaque": true
+            },
+            "events": [
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.041632006119471,
+                "backfacing": true,
+                "normal_dot_ray": 0.3460245900787413,
+                "polygon": 3422,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.078331570781302,
+                "backfacing": true,
+                "normal_dot_ray": 0.9180240579880774,
+                "polygon": 3119,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.155027776549105,
+                "backfacing": false,
+                "normal_dot_ray": -0.9892863188288175,
+                "polygon": 427,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt",
+                "depth": 10.173206656239927,
+                "backfacing": false,
+                "normal_dot_ray": -0.9892854265635833,
+                "polygon": 427,
+                "material": "GRAVITY_VOL_shirt",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityTorsoSkin",
+                "depth": 10.198839715798385,
+                "backfacing": false,
+                "normal_dot_ray": -0.9608091507107019,
+                "polygon": 37,
+                "material": "GRAVITY_VOL_skin",
+                "outline": false,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.199467352766078,
+                "backfacing": true,
+                "normal_dot_ray": 0.9892847333248938,
+                "polygon": 2059,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.456766586517915,
+                "backfacing": false,
+                "normal_dot_ray": -0.975513304816559,
+                "polygon": 2623,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": false
+              },
+              {
+                "object": "GravityShirt_outline",
+                "depth": 10.501815082039684,
+                "backfacing": true,
+                "normal_dot_ray": 0.9799032383598387,
+                "polygon": 990,
+                "material": "GRAVITY_VOL_outline_backfaces",
+                "outline": true,
+                "opaque": true
+              }
+            ]
+          }
+        ],
+        "hit_objects": {
+          "GravityShirt": {
+            "source": null,
+            "vertices": 3444,
+            "faces": 3448,
+            "materials": [
+              "GRAVITY_VOL_shirt"
+            ],
+            "modifiers": [
+              {
+                "name": "GravityArmature",
+                "type": "ARMATURE",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Soft garment subdivision",
+                "type": "SUBSURF",
+                "strength": null,
+                "group": null
+              },
+              {
+                "name": "GarmentThickness",
+                "type": "SOLIDIFY",
+                "strength": null,
+                "group": ""
+              }
+            ]
+          },
+          "GravityShirt_outline": {
+            "source": "GravityShirt",
+            "vertices": 3444,
+            "faces": 3448,
+            "materials": [
+              "GRAVITY_VOL_outline_backfaces"
+            ],
+            "modifiers": [
+              {
+                "name": "GravityArmature",
+                "type": "ARMATURE",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Soft garment subdivision",
+                "type": "SUBSURF",
+                "strength": null,
+                "group": null
+              },
+              {
+                "name": "GarmentThickness",
+                "type": "SOLIDIFY",
+                "strength": null,
+                "group": ""
+              },
+              {
+                "name": "Gravity outline normal inflation",
+                "type": "DISPLACE",
+                "strength": 0.017999999225139618,
+                "group": ""
+              }
+            ]
+          }
+        },
+        "hit_faces": [
+          {
+            "object": "GravityShirt",
+            "polygon": 3118,
+            "vertex_indices": [
+              3407,
+              2963,
+              2126,
+              2940
+            ],
+            "world_vertices": [
+              [
+                -0.2661278545856476,
+                0.008581111207604408,
+                0.9300718307495117
+              ],
+              [
+                0.47251197695732117,
+                -0.46970096230506897,
+                0.3738386034965515
+              ],
+              [
+                -0.2745460569858551,
+                -0.023698613047599792,
+                0.951589047908783
+              ],
+              [
+                -0.2692739963531494,
+                -0.006313764490187168,
+                0.9367421269416809
+              ]
+            ],
+            "projected_vertices": [
+              [
+                907.5409126281738,
+                509.0990209579468,
+                10.146109580993652
+              ],
+              [
+                1056.6882705688477,
+                637.4839532375336,
+                9.773930549621582
+              ],
+              [
+                905.691089630127,
+                505.9512448310852,
+                10.110528945922852
+              ],
+              [
+                906.8377304077148,
+                508.2839298248291,
+                10.130269050598145
+              ]
+            ]
+          },
+          {
+            "object": "GravityShirt",
+            "polygon": 3422,
+            "vertex_indices": [
+              1241,
+              404,
+              2126,
+              2963
+            ],
+            "world_vertices": [
+              [
+                -1.002912998199463,
+                0.46787771582603455,
+                1.5126111507415771
+              ],
+              [
+                -0.24850985407829285,
+                0.011808439157903194,
+                0.9535494446754456
+              ],
+              [
+                -0.2745460569858551,
+                -0.023698613047599792,
+                0.951589047908783
+              ],
+              [
+                0.47251197695732117,
+                -0.46970096230506897,
+                0.3738386034965515
+              ]
+            ],
+            "projected_vertices": [
+              [
+                768.8769149780273,
+                385.1845049858093,
+                10.494942665100098
+              ],
+              [
+                911.0090446472168,
+                504.42869424819946,
+                10.145126342773438
+              ],
+              [
+                905.691089630127,
+                505.9512448310852,
+                10.110528945922852
+              ],
+              [
+                1056.6882705688477,
+                637.4839532375336,
+                9.773930549621582
+              ]
+            ]
+          },
+          {
+            "object": "GravityShirt_outline",
+            "polygon": 3422,
+            "vertex_indices": [
+              1241,
+              404,
+              2126,
+              2963
+            ],
+            "world_vertices": [
+              [
+                -0.9918662309646606,
+                0.4673044979572296,
+                1.526811122894287
+              ],
+              [
+                -0.24359223246574402,
+                0.015998151153326035,
+                0.9703501462936401
+              ],
+              [
+                -0.28757068514823914,
+                -0.014495683833956718,
+                0.9432424902915955
+              ],
+              [
+                0.47232964634895325,
+                -0.4563669264316559,
+                0.36174851655960083
+              ]
+            ],
+            "projected_vertices": [
+              [
+                770.9265518188477,
+                382.4959659576416,
+                10.491863250732422
+              ],
+              [
+                911.9839096069336,
+                501.026451587677,
+                10.146273612976074
+              ],
+              [
+                903.1738471984863,
+                507.28222131729126,
+                10.121064186096191
+              ],
+              [
+                1056.500129699707,
+                639.2719781398773,
+                9.789196014404297
+              ]
+            ],
+            "source_vertex_offsets": [
+              0.017999968185988088,
+              0.01800000764482117,
+              0.0179999965793036,
+              0.017999998819191173
+            ],
+            "source_projected_vertices": [
+              [
+                768.8769149780273,
+                385.1845049858093,
+                10.494942665100098
+              ],
+              [
+                911.0090446472168,
+                504.42869424819946,
+                10.145126342773438
+              ],
+              [
+                905.691089630127,
+                505.9512448310852,
+                10.110528945922852
+              ],
+              [
+                1056.6882705688477,
+                637.4839532375336,
+                9.773930549621582
+              ]
+            ]
+          }
+        ],
+        "adjacent_tracked": [
+          {
+            "frame": 8063,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2940,
+                  2963,
+                  3407
+                ],
+                "screen_vertices": [
+                  [
+                    911.7400360107422,
+                    502.56277799606323
+                  ],
+                  [
+                    894.3997764587402,
+                    495.04040479660034
+                  ],
+                  [
+                    903.5475540161133,
+                    504.86063718795776
+                  ],
+                  [
+                    906.2215805053711,
+                    506.7921495437622
+                  ],
+                  [
+                    919.6254730224609,
+                    515.7213950157166
+                  ],
+                  [
+                    906.9021034240723,
+                    507.55767345428467
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.24499766528606415,
+                    0.02134120836853981,
+                    0.9607110023498535
+                  ],
+                  [
+                    -0.3333359658718109,
+                    0.03739764168858528,
+                    0.9968112111091614
+                  ],
+                  [
+                    -0.28514882922172546,
+                    -0.031025812029838562,
+                    0.9575177431106567
+                  ],
+                  [
+                    -0.2723935544490814,
+                    -0.005177913699299097,
+                    0.94334477186203
+                  ],
+                  [
+                    -0.20401957631111145,
+                    -0.03671533241868019,
+                    0.9028398394584656
+                  ],
+                  [
+                    -0.2693682909011841,
+                    0.009799748659133911,
+                    0.9369261264801025
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2963
+                ],
+                "screen_vertices": [
+                  [
+                    913.7639808654785,
+                    499.6743607521057
+                  ],
+                  [
+                    897.0746040344238,
+                    492.8558421134949
+                  ],
+                  [
+                    902.8377342224121,
+                    507.33880519866943
+                  ],
+                  [
+                    920.8931350708008,
+                    517.9066014289856
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.23467956483364105,
+                    0.022099290043115616,
+                    0.9754406213760376
+                  ],
+                  [
+                    -0.31962451338768005,
+                    0.035598985850811005,
+                    1.008333444595337
+                  ],
+                  [
+                    -0.2890913486480713,
+                    -0.020921742543578148,
+                    0.9431523680686951
+                  ],
+                  [
+                    -0.19786639511585236,
+                    -0.025950774550437927,
+                    0.8897913694381714
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 8064,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2940,
+                  2963,
+                  3407
+                ],
+                "screen_vertices": [
+                  [
+                    911.0090446472168,
+                    504.42869424819946
+                  ],
+                  [
+                    768.8769149780273,
+                    385.1845049858093
+                  ],
+                  [
+                    905.691089630127,
+                    505.9512448310852
+                  ],
+                  [
+                    906.8377304077148,
+                    508.2839298248291
+                  ],
+                  [
+                    1056.6882705688477,
+                    637.4839532375336
+                  ],
+                  [
+                    907.5409126281738,
+                    509.0990209579468
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.24850985407829285,
+                    0.011808439157903194,
+                    0.9535494446754456
+                  ],
+                  [
+                    -1.002912998199463,
+                    0.46787771582603455,
+                    1.5126111507415771
+                  ],
+                  [
+                    -0.2745460569858551,
+                    -0.023698613047599792,
+                    0.951589047908783
+                  ],
+                  [
+                    -0.2692739963531494,
+                    -0.006313764490187168,
+                    0.9367421269416809
+                  ],
+                  [
+                    0.47251197695732117,
+                    -0.46970096230506897,
+                    0.3738386034965515
+                  ],
+                  [
+                    -0.2661278545856476,
+                    0.008581111207604408,
+                    0.9300718307495117
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2963
+                ],
+                "screen_vertices": [
+                  [
+                    911.9839096069336,
+                    501.026451587677
+                  ],
+                  [
+                    770.9265518188477,
+                    382.4959659576416
+                  ],
+                  [
+                    903.1738471984863,
+                    507.28222131729126
+                  ],
+                  [
+                    1056.500129699707,
+                    639.2719781398773
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.24359223246574402,
+                    0.015998151153326035,
+                    0.9703501462936401
+                  ],
+                  [
+                    -0.9918662309646606,
+                    0.4673044979572296,
+                    1.526811122894287
+                  ],
+                  [
+                    -0.28757068514823914,
+                    -0.014495683833956718,
+                    0.9432424902915955
+                  ],
+                  [
+                    0.47232964634895325,
+                    -0.4563669264316559,
+                    0.36174851655960083
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 8065,
+            "objects": [
+              {
+                "object": "GravityShirt",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2940,
+                  2963,
+                  3407
+                ],
+                "screen_vertices": [
+                  [
+                    911.0425186157227,
+                    506.20519638061523
+                  ],
+                  [
+                    898.4773063659668,
+                    499.1849970817566
+                  ],
+                  [
+                    907.1345901489258,
+                    507.3479461669922
+                  ],
+                  [
+                    907.4894714355469,
+                    509.88520860671997
+                  ],
+                  [
+                    918.3485412597656,
+                    517.7647233009338
+                  ],
+                  [
+                    908.2156562805176,
+                    510.75154066085815
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.24824732542037964,
+                    0.006639658473432064,
+                    0.946199357509613
+                  ],
+                  [
+                    -0.3126094937324524,
+                    0.03375348076224327,
+                    0.97786945104599
+                  ],
+                  [
+                    -0.26735907793045044,
+                    -0.020661771297454834,
+                    0.9448545575141907
+                  ],
+                  [
+                    -0.2659767270088196,
+                    -0.00744163803756237,
+                    0.9296358823776245
+                  ],
+                  [
+                    -0.21047645807266235,
+                    -0.038024965673685074,
+                    0.8943814635276794
+                  ],
+                  [
+                    -0.2627080976963043,
+                    0.007382216397672892,
+                    0.9227020144462585
+                  ]
+                ]
+              },
+              {
+                "object": "GravityShirt_outline",
+                "vertex_indices": [
+                  404,
+                  1241,
+                  2126,
+                  2963
+                ],
+                "screen_vertices": [
+                  [
+                    912.4647903442383,
+                    502.98821926116943
+                  ],
+                  [
+                    900.8429718017578,
+                    496.82694911956787
+                  ],
+                  [
+                    904.2340278625488,
+                    509.40369844436646
+                  ],
+                  [
+                    919.5179557800293,
+                    520.0553727149963
+                  ]
+                ],
+                "world_vertices": [
+                  [
+                    -0.24109122157096863,
+                    0.011840294115245342,
+                    0.9618755578994751
+                  ],
+                  [
+                    -0.3004158139228821,
+                    0.03008355386555195,
+                    0.990591287612915
+                  ],
+                  [
+                    -0.2819957733154297,
+                    -0.02365659736096859,
+                    0.9348146915435791
+                  ],
+                  [
+                    -0.20482341945171356,
+                    -0.02760206162929535,
+                    0.8808386921882629
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "candidate_actor_objects": 65
+      }
+    ]
+  },
+  "modifier_stage_counterfactual": {
+    "status": "READ_ONLY_IN_MEMORY_COUNTERFACTUAL_NO_RENDER_OR_SAVE",
+    "method": "Open actual saved blend; evaluate original shirt at exact observed frame; disable Solidify in memory to isolate post-subdivision source; restore then evaluate same Solidify with even-offset off. Restore property, do not save blend or source. Vertex offsets use retained Solidify duplicated vertex indexing, checked expected2xcount.",
+    "cases": [
+      {
+        "shot": "cup",
+        "frame": 7990,
+        "settings": {
+          "solidify_mode": "EXTRUDE",
+          "thickness": 0.00800000037997961,
+          "offset": 0.0,
+          "use_even_offset": true,
+          "thickness_clamp": 0.0,
+          "use_thickness_angle_clamp": false,
+          "use_quality_normals": false,
+          "use_rim": true
+        },
+        "pre_solidify_vertices": 1722,
+        "full_vertices": 3444,
+        "even_offset_displacement_from_subdivision": {
+          "max": 0.6442807809071522,
+          "over20mm": 20,
+          "top10": [
+            [
+              1186,
+              0.6442807809071522
+            ],
+            [
+              2908,
+              0.6442807809071522
+            ],
+            [
+              1669,
+              0.49403522426569796
+            ],
+            [
+              3391,
+              0.4940352091846261
+            ],
+            [
+              1654,
+              0.1543969609891547
+            ],
+            [
+              3376,
+              0.1543969609891547
+            ],
+            [
+              1682,
+              0.07945265769029858
+            ],
+            [
+              3404,
+              0.07945265769029858
+            ],
+            [
+              1671,
+              0.03982025903866144
+            ],
+            [
+              3393,
+              0.039820256115141374
+            ]
+          ]
+        },
+        "without_even_offset_displacement": {
+          "max": 0.004000115403189604,
+          "over20mm": 0,
+          "top10": [
+            [
+              1678,
+              0.004000115403189604
+            ],
+            [
+              3400,
+              0.004000115403189604
+            ],
+            [
+              1644,
+              0.004000111089429149
+            ],
+            [
+              3366,
+              0.004000111089429149
+            ],
+            [
+              371,
+              0.004000107313885761
+            ],
+            [
+              2093,
+              0.004000107313885761
+            ],
+            [
+              168,
+              0.004000104343895703
+            ],
+            [
+              1890,
+              0.004000104343895703
+            ],
+            [
+              1276,
+              0.0040000985069351324
+            ],
+            [
+              2998,
+              0.0040000985069351324
+            ]
+          ]
+        },
+        "tracked": [
+          {
+            "full_vertex": 2109,
+            "subdiv_vertex": 387,
+            "full": [
+              -0.4313804507255554,
+              0.17522189021110535,
+              2.03963041305542
+            ],
+            "plain": [
+              -0.4347703456878662,
+              0.17662817239761353,
+              2.0414011478424072
+            ],
+            "offset_length": 0.004074864352021203,
+            "no_even_offset": [
+              -0.4314426779747009,
+              0.17524771392345428,
+              2.039663076400757
+            ]
+          },
+          {
+            "full_vertex": 2929,
+            "subdiv_vertex": 1207,
+            "full": [
+              -0.46495985984802246,
+              0.13070431351661682,
+              1.9856784343719482
+            ],
+            "plain": [
+              -0.46873974800109863,
+              0.1317043900489807,
+              1.9868783950805664
+            ],
+            "offset_length": 0.0040899404503898,
+            "no_even_offset": [
+              -0.46504297852516174,
+              0.13072632253170013,
+              1.985704779624939
+            ]
+          },
+          {
+            "full_vertex": 3391,
+            "subdiv_vertex": 1669,
+            "full": [
+              -0.40421581268310547,
+              -0.15080244839191437,
+              2.377110004425049
+            ],
+            "plain": [
+              -0.47325775027275085,
+              0.1255391389131546,
+              1.9734525680541992
+            ],
+            "offset_length": 0.4940352091846261,
+            "no_even_offset": [
+              -0.47269874811172485,
+              0.12330171465873718,
+              1.9767208099365234
+            ]
+          },
+          {
+            "full_vertex": 2908,
+            "subdiv_vertex": 1186,
+            "full": [
+              -0.27027612924575806,
+              -0.32266515493392944,
+              2.3974673748016357
+            ],
+            "plain": [
+              -0.444990336894989,
+              0.1712866872549057,
+              2.022521734237671
+            ],
+            "offset_length": 0.6442807809071522,
+            "no_even_offset": [
+              -0.44390562176704407,
+              0.16821999847888947,
+              2.0248496532440186
+            ]
+          }
+        ],
+        "full_max_polygon_area": 0.0902874544262886,
+        "no_even_max_polygon_area": 0.004847019445151091
+      },
+      {
+        "shot": "rise",
+        "frame": 8064,
+        "settings": {
+          "solidify_mode": "EXTRUDE",
+          "thickness": 0.00800000037997961,
+          "offset": 0.0,
+          "use_even_offset": true,
+          "thickness_clamp": 0.0,
+          "use_thickness_angle_clamp": false,
+          "use_quality_normals": false,
+          "use_rim": true
+        },
+        "pre_solidify_vertices": 1722,
+        "full_vertices": 3444,
+        "even_offset_displacement_from_subdivision": {
+          "max": 1.0431605459160054,
+          "over20mm": 8,
+          "top10": [
+            [
+              1241,
+              1.0431605459160054
+            ],
+            [
+              2963,
+              1.0431605173467475
+            ],
+            [
+              1654,
+              0.07296939434251008
+            ],
+            [
+              3376,
+              0.07296939434251008
+            ],
+            [
+              2102,
+              0.038349793080719716
+            ],
+            [
+              380,
+              0.03834979156291069
+            ],
+            [
+              404,
+              0.022036775080712938
+            ],
+            [
+              2126,
+              0.022036775080712938
+            ],
+            [
+              1101,
+              0.016320888731856994
+            ],
+            [
+              2823,
+              0.016320888731856994
+            ]
+          ]
+        },
+        "without_even_offset_displacement": {
+          "max": 0.004000054745446357,
+          "over20mm": 0,
+          "top10": [
+            [
+              1205,
+              0.004000054745446357
+            ],
+            [
+              2927,
+              0.004000054745446357
+            ],
+            [
+              1691,
+              0.004000052088052012
+            ],
+            [
+              1145,
+              0.004000051288701763
+            ],
+            [
+              2867,
+              0.004000051288701763
+            ],
+            [
+              372,
+              0.004000047991824384
+            ],
+            [
+              2094,
+              0.004000047991824384
+            ],
+            [
+              170,
+              0.004000046819442765
+            ],
+            [
+              1892,
+              0.004000046819442765
+            ],
+            [
+              370,
+              0.0040000457725145695
+            ]
+          ]
+        },
+        "tracked": [
+          {
+            "full_vertex": 1241,
+            "subdiv_vertex": 1241,
+            "full": [
+              -1.002912998199463,
+              0.46787771582603455,
+              1.5126111507415771
+            ],
+            "plain": [
+              -0.26520052552223206,
+              -0.00091163459001109,
+              0.9432248473167419
+            ],
+            "offset_length": 1.0431605459160054,
+            "no_even_offset": [
+              -0.26802927255630493,
+              0.0008859385852701962,
+              0.9454081654548645
+            ]
+          },
+          {
+            "full_vertex": 404,
+            "subdiv_vertex": 404,
+            "full": [
+              -0.24850985407829285,
+              0.011808439157903194,
+              0.9535494446754456
+            ],
+            "plain": [
+              -0.261527955532074,
+              -0.005945087410509586,
+              0.9525692462921143
+            ],
+            "offset_length": 0.022036775080712938,
+            "no_even_offset": [
+              -0.2591649889945984,
+              -0.002722560428082943,
+              0.9527471661567688
+            ]
+          },
+          {
+            "full_vertex": 2126,
+            "subdiv_vertex": 404,
+            "full": [
+              -0.2745460569858551,
+              -0.023698613047599792,
+              0.951589047908783
+            ],
+            "plain": [
+              -0.261527955532074,
+              -0.005945087410509586,
+              0.9525692462921143
+            ],
+            "offset_length": 0.022036775080712938,
+            "no_even_offset": [
+              -0.26389092206954956,
+              -0.00916761439293623,
+              0.9523913264274597
+            ]
+          },
+          {
+            "full_vertex": 2963,
+            "subdiv_vertex": 1241,
+            "full": [
+              0.47251197695732117,
+              -0.46970096230506897,
+              0.3738386034965515
+            ],
+            "plain": [
+              -0.26520052552223206,
+              -0.00091163459001109,
+              0.9432248473167419
+            ],
+            "offset_length": 1.0431605173467475,
+            "no_even_offset": [
+              -0.2623717784881592,
+              -0.002709207823500037,
+              0.9410415291786194
+            ]
+          }
+        ],
+        "full_max_polygon_area": 0.027431495487689972,
+        "no_even_max_polygon_area": 0.004537095315754414
+      }
+    ]
+  },
+  "weights_and_normals": {
+    "status": "ACTUAL_SAVED_BLEND_PRE_SOLIDIFY_DATA_NO_RENDER_SAVE",
+    "cases": [
+      {
+        "shot": "cup",
+        "frame": 7990,
+        "object": "GravityShirt",
+        "vertices": [
+          {
+            "pre_solidify_vertex": 1186,
+            "position": [
+              -0.444990336894989,
+              0.1712866872549057,
+              2.022521734237671
+            ],
+            "vertex_normal": [
+              -0.2711770832538605,
+              0.7666716575622559,
+              -0.5819599628448486
+            ],
+            "weights": {
+              "upper_arm.L": 0.4253999888896942,
+              "clavicle.L": 0.538687527179718,
+              "chest": 0.03591249883174896
+            },
+            "adjacent_faces": [
+              {
+                "index": 1374,
+                "vertices": [
+                  1657,
+                  1185,
+                  388,
+                  1186
+                ],
+                "normal": [
+                  0.7952382564544678,
+                  0.07499382644891739,
+                  -0.6016411185264587
+                ],
+                "area": 0.00047263209125958383,
+                "vertex_normal_dot_face_normal": 0.19197629333691069
+              },
+              {
+                "index": 1375,
+                "vertices": [
+                  1183,
+                  1657,
+                  1186,
+                  387
+                ],
+                "normal": [
+                  -0.7791498303413391,
+                  0.49757158756256104,
+                  0.3812452554702759
+                ],
+                "area": 0.00024199912149924785,
+                "vertex_normal_dot_face_normal": 0.3708921374939198
+              },
+              {
+                "index": 1420,
+                "vertices": [
+                  387,
+                  1186,
+                  1669,
+                  1207
+                ],
+                "normal": [
+                  -0.910964846611023,
+                  0.2537250220775604,
+                  0.32521793246269226
+                ],
+                "area": 0.00047672842629253864,
+                "vertex_normal_dot_face_normal": 0.25229275739953394
+              },
+              {
+                "index": 1421,
+                "vertices": [
+                  1186,
+                  388,
+                  1209,
+                  1669
+                ],
+                "normal": [
+                  0.8872459530830383,
+                  -0.038701388984918594,
+                  -0.45967039465904236
+                ],
+                "area": 0.00026155420346185565,
+                "vertex_normal_dot_face_normal": -0.00276226193222584
+              }
+            ],
+            "minimum_adjacent_normal_dot": -0.967562454752624,
+            "maximum_normal_pair_angle_degrees": 165.3666884475878
+          },
+          {
+            "pre_solidify_vertex": 1669,
+            "position": [
+              -0.47325775027275085,
+              0.1255391389131546,
+              1.9734525680541992
+            ],
+            "vertex_normal": [
+              -0.13975107669830322,
+              0.559356153011322,
+              -0.8170620799064636
+            ],
+            "weights": {
+              "upper_arm.L": 0.6262999773025513,
+              "clavicle.L": 0.3503437638282776,
+              "chest": 0.023356251418590546
+            },
+            "adjacent_faces": [
+              {
+                "index": 1420,
+                "vertices": [
+                  387,
+                  1186,
+                  1669,
+                  1207
+                ],
+                "normal": [
+                  -0.910964846611023,
+                  0.2537250220775604,
+                  0.32521793246269226
+                ],
+                "area": 0.00047672842629253864,
+                "vertex_normal_dot_face_normal": 0.003507730099364892
+              },
+              {
+                "index": 1421,
+                "vertices": [
+                  1186,
+                  388,
+                  1209,
+                  1669
+                ],
+                "normal": [
+                  0.8872459530830383,
+                  -0.038701388984918594,
+                  -0.45967039465904236
+                ],
+                "area": 0.00026155420346185565,
+                "vertex_normal_dot_face_normal": 0.2299378114331765
+              },
+              {
+                "index": 1422,
+                "vertices": [
+                  1669,
+                  1209,
+                  400,
+                  1210
+                ],
+                "normal": [
+                  0.92514568567276,
+                  -0.010134539566934109,
+                  -0.37947702407836914
+                ],
+                "area": 0.00012246302503626794,
+                "vertex_normal_dot_face_normal": 0.17509736382992797
+              },
+              {
+                "index": 1423,
+                "vertices": [
+                  1207,
+                  1669,
+                  1210,
+                  399
+                ],
+                "normal": [
+                  -0.9485841393470764,
+                  0.31563279032707214,
+                  0.023750361055135727
+                ],
+                "area": 0.0004495296161621809,
+                "vertex_normal_dot_face_normal": 0.28971127877202885
+              }
+            ],
+            "minimum_adjacent_normal_dot": -0.9687593476846814,
+            "maximum_normal_pair_angle_degrees": 165.64064786322993
+          }
+        ]
+      },
+      {
+        "shot": "rise",
+        "frame": 8064,
+        "object": "GravityShirt",
+        "vertices": [
+          {
+            "pre_solidify_vertex": 1241,
+            "position": [
+              -0.26520052552223206,
+              -0.00091163459001109,
+              0.9432248473167419
+            ],
+            "vertex_normal": [
+              -0.7071897983551025,
+              0.44939327239990234,
+              0.5458279848098755
+            ],
+            "weights": {
+              "upper_arm.L": 1.0
+            },
+            "adjacent_faces": [
+              {
+                "index": 1486,
+                "vertices": [
+                  1685,
+                  1218,
+                  404,
+                  1241
+                ],
+                "normal": [
+                  -0.5464209914207458,
+                  0.5605432391166687,
+                  0.6222663521766663
+                ],
+                "area": 4.708150663645938e-05,
+                "vertex_normal_dot_face_normal": 0.9779781003116952
+              },
+              {
+                "index": 1487,
+                "vertices": [
+                  1239,
+                  1685,
+                  1241,
+                  415
+                ],
+                "normal": [
+                  -0.6931339502334595,
+                  -0.5815761089324951,
+                  -0.42583394050598145
+                ],
+                "area": 0.00031967301038093865,
+                "vertex_normal_dot_face_normal": -0.0036112138541284367
+              }
+            ],
+            "minimum_adjacent_normal_dot": -0.21223774552345276,
+            "maximum_normal_pair_angle_degrees": 102.25352216926004
+          }
+        ]
+      }
+    ]
+  },
+  "next_render_gate": "Root authorized bounded garment thickness policy forR07;7990/8064 exact GitHub images will be inR07 gate, not an R06 supplemental rerender. No such images exist at timeofthisreceipt."
+}

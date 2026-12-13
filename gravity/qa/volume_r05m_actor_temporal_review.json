@@ -1,0 +1,237 @@
+{
+  "status": "ACTUAL_R05M_ACTOR_TEMPORAL_AND_SOURCE_MATCH_FAIL",
+  "scope": "41cup and60rise native GitHub frames; no whole-film approval. Read-only review; no source changes or local render.",
+  "provenance": {
+    "commit": "823c9654f05c6c109463eca443c65287a1ccd1b8",
+    "run": 49073866398,
+    "source_id": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2"
+  },
+  "clips": {
+    "cup": {
+      "source_frames_inclusive": [
+        7954,
+        7994
+      ],
+      "actual": "private_qa/r05m_motion/G_CUP_VOLUME_R05_MOTION/proof.mp4",
+      "delivery": {
+        "file": "proof.mp4",
+        "sha256": "fb20753b6583fbc15b53703b1dc1f9c858a12ca9de52480afa7a644d5393c216",
+        "frames": 41,
+        "fps": "30",
+        "size": [
+          1920,
+          1080
+        ],
+        "audio": false,
+        "decode": "PASS",
+        "visual_status": "NOT_REVIEWED",
+        "audio_status": "NO_AUDIO",
+        "lock_id": "45ad8a19bda1da496587a0624699a2fdea35ea4d90750272e9a6e7c6a1d8774d"
+      },
+      "sha_verified": true,
+      "reference": "private_qa/gravity_cup_reference.mp4",
+      "reference_sha256": "976dd6a376785ae160c78993d2dfb83c481f6290fea93ef3011877e66f2b6b00",
+      "source_window_seconds": [
+        0,
+        1.3666666666666667
+      ],
+      "alignment_note": "Cup reference is exactly41frames."
+    },
+    "rise": {
+      "source_frames_inclusive": [
+        8058,
+        8117
+      ],
+      "actual": "private_qa/r05m_motion/G_RISE_VOLUME_R05_MOTION/proof.mp4",
+      "delivery": {
+        "file": "proof.mp4",
+        "sha256": "eaebc37f23762ab6af144221e9763c3403bfdf781dcf727aaf08e1c5dea96854",
+        "frames": 60,
+        "fps": "30",
+        "size": [
+          1920,
+          1080
+        ],
+        "audio": false,
+        "decode": "PASS",
+        "visual_status": "NOT_REVIEWED",
+        "audio_status": "NO_AUDIO",
+        "lock_id": "df755e9f9a66afc69a92d522b3b3586f38ae57d5c8e0ced9d343476a122e823f"
+      },
+      "sha_verified": true,
+      "reference": "private_qa/gravity_rise_reference.mp4",
+      "reference_sha256": "92f1a178535f6ae45ca3d3f319db4671077b7204db1e1ffdf457d4e77c64859a",
+      "source_window_seconds": [
+        0,
+        2.0
+      ],
+      "alignment_note": "Rise reference lasts6.933333s; only its first2.0s correspond to current60frames. No claim on later frames."
+    }
+  },
+  "method": {
+    "video_tool": "Native video_view, reused metadata/source_refs. Cup overview8fps across0\u20131.366667s; rise6fps across0\u20132s. Dense30fps checks cup7986\u20137994, rise8060\u20138065 and8109\u20138117; previously all11 frames8080\u20138090 inspected atnative resolution. Exact actualPNG8064/7990 opened at1920x1080.",
+    "qualification": "Full interval coverage by ordered samples plus dense risk windows, not an exhaustive independent visual certification of every pixel of all101frames. Delivery hashes/decode PASS are not animation/source likeness PASS.",
+    "pixel_geometry_prior_receipt": "private_qa/r05m_actor_8080_8090_review.json"
+  },
+  "findings": [
+    {
+      "id": "T01",
+      "severity": "BLOCKER",
+      "shot": "rise",
+      "affected_frames": [
+        8061,
+        8062,
+        8063,
+        8064
+      ],
+      "clear_adjacent_frames": [
+        8060,
+        8065
+      ],
+      "observed": "Transient black line/spikes leave the left-screen shoulder. At8064 a long diagonal line extends from below the window through the shoulder and chest. Absent in source.",
+      "evidence": "ExactPNG8064 plus dense actual8060\u20138065; independent root/style review confirms.",
+      "cause": "CONFIRMED GravityShirt Solidify.use_even_offset unbounded thickness compensation; inflated garment outline inks existing base spike. See paired actual-blend ray and modifier-stage receipt.",
+      "next_gate": [
+        8061,
+        8062,
+        8063,
+        8064,
+        8065
+      ],
+      "diagnosis": "gravity/qa/volume_r05m_garment_spike_diagnosis.json"
+    },
+    {
+      "id": "T02",
+      "severity": "BLOCKER",
+      "shot": "cup",
+      "affected_frames": [
+        7990
+      ],
+      "clear_adjacent_frames": [
+        7989,
+        7991
+      ],
+      "observed": "Large filled black triangular spike appears above left-screen shoulder for one frame. It is absent in source and adjacent actual frames.",
+      "cause": "CONFIRMED GravityShirt Solidify.use_even_offset unbounded thickness compensation; inflated garment outline inks existing base spike. See paired actual-blend ray and modifier-stage receipt.",
+      "next_gate": [
+        7989,
+        7990,
+        7991
+      ],
+      "diagnosis": "gravity/qa/volume_r05m_garment_spike_diagnosis.json"
+    },
+    {
+      "id": "G01",
+      "severity": "MAJOR",
+      "shot": "cup",
+      "affected_range_inclusive": [
+        7969,
+        7994
+      ],
+      "earlier_sample_frame": 7962,
+      "observed": "Both visible finger clusters remain relatively straight, separated and comb-like; palm bases have shelves and forearms are faceted. Bowl opening remains broad and exposed. Source fingers form compact curved overlapping clusters across near bowl surface and occlude much more of bowl. Early lift sampled around7962 also places actual hands mostly behind the head where source has a cluster across the right cheek/bowl.",
+      "qualification": "Global-frame7962 corresponds to overview sample0.25s rounded to nearest source frame; exact early-occlusion transition boundary not certified.",
+      "implication": "R06 cage may remove shelves but does not establish source grasp or cup/head/hand occlusion. Need coupled prop/wrist/finger solve and visual contact identities, not only nearest vertex distances."
+    },
+    {
+      "id": "G02",
+      "severity": "MAJOR",
+      "shot": "cup",
+      "affected_range_inclusive": [
+        7992,
+        7994
+      ],
+      "observed": "Source left-screen fingers briefly curl/relax over the rim around7992\u20137993 and return beside the other cluster by7994. Actual retains both upright clusters and does not reproduce this small articulation.",
+      "implication": "Need time-varying MCP/PIP/DIP articulation linked to source gesture, with retained continuous topology."
+    },
+    {
+      "id": "E01",
+      "severity": "MODERATE",
+      "shot": "cup",
+      "affected_range_inclusive": [
+        7988,
+        7992
+      ],
+      "observed": "Actual half-smile/half-lid starts at7988 while source mouth remains flat at7988 and starts smiling7989. Source eyes are curved closed at7991; actual retains one half-lid state through7991 and closes7992.",
+      "source_transition_frames": {
+        "first_visible_small_smile": 7989,
+        "first_curved_closed_eyes": 7991
+      },
+      "actual_transition_frames": {
+        "half_smile": 7988,
+        "closed": 7992
+      },
+      "implication": "Static state thresholds introduce one-frame early smile and one-frame late closure, plus missing intermediate blink progression. Preserve geometry/camera while correcting expression track only after source boundary check."
+    },
+    {
+      "id": "E02",
+      "severity": "MAJOR",
+      "shot": "rise",
+      "proven_affected_range_inclusive": [
+        8080,
+        8090
+      ],
+      "observed": "Far angry brow and eye are too compressed and steep. At8087 source far-brow component width29px vs projected actualmesh width16.44px. Head rotation is constant across11frames.",
+      "cause_qualification": "This proves no yaw jitter in that interval, not correctness of the static head yaw. Counterfactual yaw changes move near features by11\u201322px without fully fixing far brow, so global yaw is not an isolated remedy.",
+      "receipt": "private_qa/r05m_actor_8080_8090_review.json"
+    },
+    {
+      "id": "E03",
+      "severity": "QUALIFIED_OBSERVATION",
+      "shot": "rise",
+      "affected_range_inclusive": [
+        8112,
+        8117
+      ],
+      "observed": "Both source and actual lower eyelids late and switch to open pant mouth at8116; this is a real source transition, not an invented tired state. Source shows finer intermediate lid progression than the held actual half-lid.",
+      "qualification": "No major timing error claimed for the pant switch. Corrects preliminary suspicion from sparse overview."
+    },
+    {
+      "id": "G03",
+      "severity": "MAJOR",
+      "shot": "rise",
+      "affected_range_inclusive": [
+        8058,
+        8117
+      ],
+      "observed": "Actual arm/hand surfaces retain glove-like fist contour, faceted forearms and heavy wrist folding. Source has compact, rounded fists/forearms and a more diagonal, compressed body action. Candidate preserves a coherent rig pose sequence but does not match silhouette/interaction.",
+      "qualification": "Lower-body/floor detailed QA owned by style_evidence; no duplicate pose-fitting recommendation here."
+    },
+    {
+      "id": "N01",
+      "severity": "MAJOR",
+      "shot": "cup",
+      "affected_range_inclusive": [
+        7954,
+        7994
+      ],
+      "observed": "Neck remains a distinct cylindrical tube and shoulder garment reads as rigid slabs. R06 shared torso-neck and neckline cage is pending actual visual evidence.",
+      "implication": "Do not infer neck or cloth clearance/source likeness from manifold topology or signed nearest-distance tests."
+    }
+  ],
+  "retained_successes": [
+    "101frames decode/hashverified at1080p30 with exact contiguous intervals.",
+    "No hand identity swap was seen in sampled full intervals or dense reviewed windows; not an all-frame occlusion PASS.",
+    "Expected broad face order is preserved: cup neutral/worried/smile/closed; rise pant/grit/late pant.",
+    "R05 removed former wrist black bands in static7969, but new temporal shoulder spikes invalidate a blanket contour stability PASS."
+  ],
+  "decision": {
+    "graphics": "FAIL",
+    "motion_source_match": "FAIL",
+    "temporal_contour_stability": "FAIL",
+    "decode_coverage": "PASS_FOR_THESE_TWO_CLIPS_ONLY",
+    "audio": "NOT_PRESENT",
+    "r06_four_static_keys_cannot_resolve": [
+      "cup7990transient",
+      "rise8061\u20138064transient",
+      "cup7992\u20137994fingerarticulation",
+      "fullcontinuous101frametemporalbehavior"
+    ]
+  },
+  "prioritized_next_steps": [
+    "Apply shared bounded garment thickness policy after authorized integration; exact7990/8064 GitHub tests required. Causal rays prove shirt Solidify even-offset, not arm Freestyle.",
+    "Root will include exact7990/8064 inR07GitHub gate after sharedSolidify policy fix; knownfailure R06supplemental rerender was not performed.",
+    "Use coupled bowl/wrist/finger and head/hand occlusion constraints; R06 topology alone cannot validate interaction.",
+    "Keep expression timing and far-face chart deformation as separate bounded edits, without compensating through global yaw."
+  ]
+}

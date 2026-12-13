@@ -1,0 +1,62 @@
+{
+  "status": "BOUNDED_ATTRIBUTE_PRESERVATION_PASS_NOT_RENDERED",
+  "source_hashes": {
+    "baseline_environment_sha256": "ca06e4d865d4ea66da164ae64435a92384e92d4c3536978762e7c9ba9a01935e",
+    "candidate_environment_sha256": "577b8a0ef61a3c06e2e97d3fddfe8d0155472805cacde10c75abb59d1d481d97",
+    "changes": "Preserve native mesh color attributes through existing clip interpolation and mesh reconstruction. No geometry, UV, material palette, layer spacing, camera, actor or contact height change."
+  },
+  "actual_blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r06_b001/outputs/volume-ffd5074c7a3f2b8b/rise_8058_8058_animated.blend",
+  "actual_blend_sha256": "894e6923a79ff7cc16b245a37e731b63b8cb4c65eb785e777e6c1c817c2b8479",
+  "bank": {
+    "object": "basin_rear_connected_01267",
+    "material": "BasinOpaqueRear",
+    "attribute": "BasinPigment",
+    "type": "FLOAT_COLOR",
+    "domain": "CORNER",
+    "corners": 136236,
+    "linear_rgb_min": [
+      0.17957499623298645,
+      0.16012239456176758,
+      0.20091255009174347
+    ],
+    "linear_rgb_max": [
+      0.4063326120376587,
+      0.35872673988342285,
+      0.42002761363983154
+    ]
+  },
+  "missing_required_vertex_color_attributes": [],
+  "exact_geometry_comparisons": [
+    {
+      "object": "basin_rear_connected_01267",
+      "candidate_geometry_uv_depth_sha256": "e47a5c6f20171697dc42905eb2a46c6d6196f98b7ceedb2f202b6829e8ab5311",
+      "saved_actual_geometry_uv_depth_sha256": "e47a5c6f20171697dc42905eb2a46c6d6196f98b7ceedb2f202b6829e8ab5311",
+      "exact_match": true
+    },
+    {
+      "object": "fill_01266",
+      "candidate_geometry_uv_depth_sha256": "44546637dca3672c21807f4525123fb5d66c335a02cc6ccec6e2a43ff1399b40",
+      "saved_actual_geometry_uv_depth_sha256": "44546637dca3672c21807f4525123fb5d66c335a02cc6ccec6e2a43ff1399b40",
+      "exact_match": true
+    },
+    {
+      "object": "fill_01265",
+      "candidate_geometry_uv_depth_sha256": "18029184a25c1b111ace730e84f04fe2d9ae4901ee6f5eca02386cfc05dd9995",
+      "saved_actual_geometry_uv_depth_sha256": "18029184a25c1b111ace730e84f04fe2d9ae4901ee6f5eca02386cfc05dd9995",
+      "exact_match": true
+    }
+  ],
+  "native_pigment_comparisons": [
+    {
+      "mesh": "basin_rear_connected_01267",
+      "maximum_corner_color_error": 0.0
+    }
+  ],
+  "scope": "One full native chamber build, missing material color-attribute checks, exact native bank pigment equality and exact geometry/UV/depth comparison against three saved actual R06 meshes. No actor or camera fitting, no source pixels, no rendering.",
+  "limits": [
+    "Observed black pixels require actual GitHub canary confirmation after repair.",
+    "Front lip remains at inferred6.5cm and rear bank at floor plane; this patch deliberately does not redesign contact geometry.",
+    "Foot glint width, contact depth, directional shadow and floor texture fidelity remain separate."
+  ],
+  "seconds": 19.506148847000077
+}

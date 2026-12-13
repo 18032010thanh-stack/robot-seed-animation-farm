@@ -1,0 +1,269 @@
+{
+  "status": "BUILD_ONLY_PASS_NOT_VISUAL_OR_SOURCE_APPROVAL",
+  "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+  "runtime": "4.3.2",
+  "bone_count": 58,
+  "actor_mesh_count": 29,
+  "actor_structure": {
+    "version": "gravity_v1_volume_actor_candidate_4",
+    "bone_count": 58,
+    "mesh_objects": 29,
+    "vertices": 6376,
+    "faces": 6054,
+    "armature_deformed_meshes": 28,
+    "head_bone_parented": true,
+    "reference_image_inputs": 0,
+    "fixed_topology": true,
+    "thumb_bones_per_hand": 3,
+    "finger_bones_per_hand": 12,
+    "bilateral_limb_lengths": {
+      "upper_arm": 0.62,
+      "forearm": 0.49,
+      "thigh": 0.84,
+      "shin": 0.72
+    },
+    "garment_topology": "one_connected_curved_neck_shoulders_sleeves_open_hem",
+    "hand_skin_topology": "R06_explicit_shared_vertex_palm_finger_ports_thumb_web",
+    "surface_revision": {
+      "version": "R07_CONNECTED_PANTS_AND_BOUNDED_CLOTH_THICKNESS",
+      "code_sha256": {
+        "character.py": "76ea847a82b4e2049504bcec7fce3259483bf7ae0f977cc07110ef6e9ff7cb94",
+        "hand_cage.py": "7e1f4d04eaf4151785342354f37325c223f87fba3f581bf8e8ee4b4aa424a61a",
+        "torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f",
+        "neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "pants_cage.py": "8f61532ddca2043cf7257531195cb93fc7f8051223ee3fea16059351ebe115ef"
+      },
+      "hand_subdivision_after_armature": 1,
+      "pants": {
+        "version": "gravity_connected_pants_r07_constant_thickness_1",
+        "vertex_count": 526,
+        "quad_count": 498,
+        "intended_boundary_loops": {
+          "waist": 26,
+          "cuff_l": 16,
+          "cuff_r": 16
+        },
+        "removed_source_objects": [
+          "GravityPelvisTrousers",
+          "GravityTrouserLeg.L",
+          "GravityTrouserLeg.R",
+          "GravityTrouserCuff.L",
+          "GravityTrouserCuff.R"
+        ],
+        "shirt_modified": false
+      },
+      "cloth_thickness_policy": "CONSTANT_NORMAL_OFFSET_EVEN_COMPENSATION_DISABLED",
+      "torso_neck": {
+        "version": "gravity_private_r06_continuous_torso_neck_1",
+        "vertices": 194,
+        "quads": 192,
+        "rings": 12,
+        "neck_chest_shared_vertex_surface": true,
+        "internal_junction_caps": 0,
+        "per_frame_rebuilds": 0
+      },
+      "neckline_anchor": {
+        "version": "gravity_private_r06_rest_neckline_anchor_1",
+        "boundary_unique_vertices": 28,
+        "transition_vertices": 68,
+        "rest_max_displacement_m": 0.08595012450485903,
+        "front_back_U_lateral_up_profile_max_change_m": 1.1074007488787174e-08,
+        "binder_centres_and_weights_shared_with_cloth": true,
+        "per_frame_pushout": false
+      },
+      "contact_status": "UNAPPROVED_RETAINED_ARTICULATION_HAS_MEASURED_GAPS",
+      "visual_status": "ACTUAL_GITHUB_SOURCE_COMPARISON_REQUIRED"
+    },
+    "hand_build_metrics": {
+      "GravityArmHand.L": {
+        "vertices": 947,
+        "seconds": 0.012756264000927331,
+        "voxel_size": 0.0,
+        "transfer_max_distance": 0.0
+      },
+      "GravityArmHand.R": {
+        "vertices": 947,
+        "seconds": 0.011576533001061762,
+        "voxel_size": 0.0,
+        "transfer_max_distance": 0.0
+      }
+    },
+    "garment_controls": "gravity_aligned_hem_to_shoulder_sections_plus_posture_sag_bone",
+    "status": "STRUCTURE_CANDIDATE_REQUIRES_GITHUB_BUILD_AND_VISUAL_QA"
+  },
+  "rows": [
+    {
+      "shot": "cup",
+      "frame": 7954,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.0040001095165085425,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 3.7361158433668606e-07
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.008000055753100598,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.524678843154106e-06
+        }
+      ]
+    },
+    {
+      "shot": "cup",
+      "frame": 7990,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.004000115403189604,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 2.34456251746451e-06
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.008000055753100598,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.524678843154106e-06
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8058,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.00400005299797885,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 1.6200831396417925e-06
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.00800004233813599,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.362433628557483e-06
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8064,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.004000054745446357,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 1.688246697995055e-06
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.00800004233813599,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.362433628557483e-06
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8099,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.004000029816317979,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 1.926486675074557e-06
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.00800004233813599,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.362433628557483e-06
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8117,
+      "objects": [
+        {
+          "name": "GravityShirt",
+          "before_vertices": 1722,
+          "after_vertices": 3444,
+          "maximum_displacement_m": 0.004000035500613455,
+          "policy_bound_m": 0.004000000189989805,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": 0.0,
+          "minimum_area_m2": 1.953500714080292e-06
+        },
+        {
+          "name": "GravityConnectedPants",
+          "before_vertices": 2049,
+          "after_vertices": 4098,
+          "maximum_displacement_m": 0.00800004233813599,
+          "policy_bound_m": 0.00800000037997961,
+          "even_offset": false,
+          "thickness_m": 0.00800000037997961,
+          "offset": -1.0,
+          "minimum_area_m2": 4.362433628557483e-06
+        }
+      ]
+    }
+  ],
+  "method": "One actor; six source-time poses, including actual R05 spike keys. Compare evaluated coordinates immediately before and after SOLIDIFY. Both shell copies must stay within their constant-normal thickness bound; finite geometry and nonzero faces required. No local image rendering.",
+  "limits": [
+    "No claim of shirt-pants collision freedom, source silhouette fidelity, complete temporal quality or final approval.",
+    "Earlier private pants build used even_offset=True; this receipt is for the integrated False policy and its recorded source hash."
+  ]
+}

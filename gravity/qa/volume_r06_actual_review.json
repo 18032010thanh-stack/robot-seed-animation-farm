@@ -1,0 +1,82 @@
+{
+  "status": "ACTUAL_R06_FOUR_KEYS_GRAPHICS_FAIL",
+  "run": 49074607755,
+  "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
+  "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+  "frames": [
+    7954,
+    7969,
+    8058,
+    8117
+  ],
+  "technical": "GitHub plan/render/assemble/archive succeeded; exact native PNG hashes and size validated. Four sparse keys are not motion.",
+  "actual_download_receipts": [
+    {
+      "artifact": 16660205999,
+      "artifact_sha256": "2c15ca4fbbbc91513755bb19bd643ce2428bc7ca4aaf6a3c25e1decd36c6c2f6",
+      "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+      "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
+      "frames": [
+        {
+          "frame": 8117,
+          "path": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F008117.png",
+          "sha256": "b200b73f4f396ca7ad90955e1d2562981b9dbb0d668417d17a59063eb68740c4",
+          "render_seconds": 49.75318444199999
+        },
+        {
+          "frame": 8058,
+          "path": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F008058.png",
+          "sha256": "4b9f13de88abc71dffd405a654948a24a5fe42fbdf47208958f4d92d43b77511",
+          "render_seconds": 48.95879862199999
+        }
+      ]
+    },
+    {
+      "artifact": 16658954109,
+      "artifact_sha256": "abb20262192cd82e7e02eba1164769533a241848b6a992e0e06450f657db40ba",
+      "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+      "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
+      "frames": [
+        {
+          "frame": 7954,
+          "path": "/workspace/scratch/21938aeb3c20/private_qa/r06_keys/GRAVITY_VOLUME_R06_F007954.png",
+          "sha256": "fe6e7615280fae450a7544a38015f90f6eb0aaac127708f1d236777479ed5ada",
+          "render_seconds": 23.355857226000012
+        },
+        {
+          "frame": 7969,
+          "path": "/workspace/scratch/21938aeb3c20/private_qa/r06_keys/GRAVITY_VOLUME_R06_F007969.png",
+          "sha256": "2c900a3c26b8e05e87e1c0ba54f8ef25d3339ab0190388398362d9a364687fef",
+          "render_seconds": 23.557519875000025
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "scope": "cup7969",
+      "retained": "Shared palm/arm and neck/torso surfaces render with the current real armature. Native steam is now in front of the head.",
+      "fail": "Finger clusters remain long, straight, spread and staggered. Bowl too exposed and offset; forearm directions and visibility disagree with source. Steam is thin and too high; source shows a warm broad soft column over mouth, hands and bowl. Shirt sleeve/shoulder silhouette and neck/head junction remain visible deviations."
+    },
+    {
+      "scope": "cup7954",
+      "fail": "No grasp shown at this instant; this key cannot prove contact. Source versus actual garment openings, shoulder outline, neck profile and pigment still differ. No visible foreground steam in either reference or actual, so no alpha PASS can be inferred."
+    },
+    {
+      "scope": "rise8058/8117",
+      "retained": "The four-key build preserved candidate camera, authored poses, broad face action and native room.",
+      "fail": "Separate pelvis/leg-root shapes still create tube-like thighs and conceal the shirt hem. A black horizontal floor band remains. Actor volume, source cloth coverage, fist shape, expression details, floor contact and room pigment differ."
+    }
+  ],
+  "decision": {
+    "graphics": "FAIL",
+    "motion": "NOT_ESTABLISHED_BY_FOUR_KEYS",
+    "audio": "NOT_PRESENT",
+    "final_approved_frames": 0
+  },
+  "related": [
+    "volume_r06_cup_foreground_fx_review.json",
+    "volume_r05m_garment_spike_diagnosis.json"
+  ],
+  "next": "R07 replaces five disconnected pants pieces with one connected cage and disables unbounded Solidify even-offset. Exact former spike keys7990/8064 plus clear lower-body8058/8117 will be rendered. The unmodified R06 supplementary request was not run because causal geometry tests already isolated the defective policy."
+}

@@ -529,7 +529,7 @@ def _loft(name,centers,radii,ring_weights,material,rig,collection,
     obj=_mesh(name,vertices,faces,weights,material,rig,collection,kind)
     if not caps:
         solid=obj.modifiers.new('GarmentThickness','SOLIDIFY');solid.thickness=.012
-        solid.offset=0.;solid.use_even_offset=True
+        solid.offset=0.;solid.use_even_offset=False
     return obj
 
 
@@ -715,7 +715,10 @@ def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection,markers):
     smooth=garment.modifiers.new('Soft garment subdivision','SUBSURF')
     smooth.subdivision_type='CATMULL_CLARK';smooth.levels=1;smooth.render_levels=1
     thick=garment.modifiers.new('GarmentThickness','SOLIDIFY')
-    thick.thickness=.008;thick.offset=0.;thick.use_even_offset=True
+    # Folded sleeve normals can make even-offset angle compensation
+    # unbounded. The actual R05 F7990/F8064 meshes displaced up to 1.043m
+    # for an 8mm shell. Constant-normal thickness keeps each side at 4mm.
+    thick.thickness=.008;thick.offset=0.;thick.use_even_offset=False
     trims=[]
     # One continuous neckline binder, with the same skinned points and
     # ownership as the garment boundary. Subdivision rounds the cloth edge;
@@ -913,11 +916,10 @@ def build_actor(materials: dict) -> dict:
     keep(torso_neck,False)
     neckline_binder=next(o for o in trims if o.name=='GravityNeckBinding')
     neckline_receipt=bind_neckline_to_cage(shirt,neckline_binder,torso_neck,rig)
-    keep(_loft('GravityPelvisTrousers',
-               [pelvis+Vector((0,0,-.10)),pelvis,pelvis+Vector((0,0,.09))],
-               [(.24,.15),(.27,.175),(.24,.15)],
-               [{'pelvis':1.}]*3,materials['pants'],rig,collection,
-               sides=20,kind='trouser_pelvis_volume'),False)
+    from .pants_cage import build_pants
+    pants,pants_receipt=build_pants(materials['pants'],rig,collection,
+                                  rest_targets,markers,shirt)
+    keep(pants)
     for side in ('l','r'):
         suffix='L' if side=='l' else 'R'
         shoulder,elbow,wrist=(markers[k+'_'+side] for k in ('shoulder','elbow','wrist'))
@@ -927,19 +929,6 @@ def build_actor(materials: dict) -> dict:
                    materials['skin'],rig,collection,sides=20)
         # R06 private: explicit hand ports consume this unchanged-bone arm cage.
         hip,knee,ankle=(markers[k+'_'+side] for k in ('hip','knee','ankle'))
-        # Loose trouser cuffs cover the ankle; the old +.075 cuff exposed
-        # a complete splayed foot where the source shows a narrow glint.
-        cuff=ankle+Vector((0,0,-.065 if side=='l' else -.025))
-        keep(_chain_loft('GravityTrouserLeg.'+suffix,[hip,knee,cuff],
-                        ['thigh.'+suffix,'shin.'+suffix],
-                        [(.155,.155),(.145,.150),(.125,.130)],
-                        materials['pants'],rig,collection,sides=20,caps=False,
-                        kind='continuous_trouser_knee_volume'))
-        direction=(ankle-knee).normalized()
-        keep(_loft('GravityTrouserCuff.'+suffix,[cuff-direction*.035,cuff],
-                   [(.129,.134),(.129,.134)],[{'shin.'+suffix:1.}]*2,
-                   materials['pants'],rig,collection,sides=20,caps=False,
-                   kind='trouser_cuff_annulus'),False)
         for obj in _foot(side,markers,materials['skin'],rig,collection):keep(obj)
         basis,finger_specs=hands[side]
         from .hand_cage import build_connected_hand, fit_rest_nails
@@ -971,10 +960,11 @@ def build_actor(materials: dict) -> dict:
     from pathlib import Path
     source_dir=Path(__file__).resolve().parent
     surface_code_sha256={name:hashlib.sha256((source_dir/name).read_bytes()).hexdigest()
-                        for name in ('character.py','hand_cage.py','torso_neck.py','neckline_anchor.py')}
+                        for name in ('character.py','hand_cage.py','torso_neck.py','neckline_anchor.py','pants_cage.py')}
     actor['surface_receipts']={'torso_neck':torso_neck_receipt,'neckline_anchor':neckline_receipt,
+                               'pants':pants_receipt,
                                'code_sha256':surface_code_sha256,
-                               'status':'R06_SURFACE_CANDIDATE_NO_VISUAL_OR_CONTACT_APPROVAL'}
+                               'status':'R07_SURFACE_CANDIDATE_NO_VISUAL_OR_CONTACT_APPROVAL'}
     actor['structure_metrics']={
         'version':VERSION,'bone_count':len(bones),'mesh_objects':len(objects),
         'vertices':sum(len(obj.data.vertices) for obj in objects),
@@ -988,9 +978,13 @@ def build_actor(materials: dict) -> dict:
         'garment_topology':'one_connected_curved_neck_shoulders_sleeves_open_hem',
         'hand_skin_topology':'R06_explicit_shared_vertex_palm_finger_ports_thumb_web',
         'surface_revision':{
-            'version':'R06_SHARED_HAND_PORTS_AND_CONTINUOUS_TORSO_NECK',
+            'version':'R07_CONNECTED_PANTS_AND_BOUNDED_CLOTH_THICKNESS',
             'code_sha256':surface_code_sha256,
             'hand_subdivision_after_armature':1,
+            'pants':{key:pants_receipt[key] for key in
+                     ('version','vertex_count','quad_count','intended_boundary_loops',
+                      'removed_source_objects','shirt_modified')},
+            'cloth_thickness_policy':'CONSTANT_NORMAL_OFFSET_EVEN_COMPENSATION_DISABLED',
             'torso_neck':{key:torso_neck_receipt[key] for key in
                           ('version','vertices','quads','rings','neck_chest_shared_vertex_surface',
                            'internal_junction_caps','per_frame_rebuilds')},

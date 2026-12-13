@@ -1,0 +1,39 @@
+--- a/gravity/volumetric/environment.py
++++ b/gravity/volumetric/environment.py
+@@ -481,6 +481,10 @@
+             obj.hide_render=True
+             continue
+         uv_names=[u.name for u in mesh.uv_layers]
++        # Vertex/corner pigment is authored V1 asset data, just like UVs.
++        # Carry it through clipping; rebuilding only positions/UVs made the
++        # opaque rear-bank material read a missing BasinPigment attribute.
++        color_specs=[(a.name,a.data_type,a.domain) for a in mesh.color_attributes]
+         vertices=[];faces=[];loop_uv=[];design_depths=[]
+         for polygon in mesh.polygons:
+             poly=[]
+@@ -489,6 +493,9 @@
+                 values=[float(v.x),float(-v.y)]
+                 for name in uv_names:
+                     values.extend(mesh.uv_layers[name].data[loop_id].uv)
++                for name,kind,domain in color_specs:
++                    index=loop_id if domain=='CORNER' else loop.vertex_index
++                    values.extend(mesh.color_attributes[name].data[index].color)
+                 poly.append(tuple(values))
+             for side,part in _pieces(poly):
+                 point,normal=planes[side]
+@@ -525,6 +532,15 @@
+                 values=loop_uv[loop.vertex_index]
+                 depth=design_depths[loop.vertex_index]
+                 layer.data[loop.index].uv=(values[u*2]*depth,values[u*2+1]*depth)
++        for c,(name,kind,domain) in enumerate(color_specs):
++            attribute=transferred_mesh.color_attributes.new(name=name,type=kind,domain=domain)
++            offset=len(uv_names)*2+c*4
++            if domain=='CORNER':
++                for loop in transferred_mesh.loops:
++                    attribute.data[loop.index].color=loop_uv[loop.vertex_index][offset:offset+4]
++            else:
++                for vertex in transferred_mesh.vertices:
++                    attribute.data[vertex.index].color=loop_uv[vertex.index][offset:offset+4]
+         obj.data=transferred_mesh
+         obj.matrix_world=Matrix.Identity(4)
+         obj['source_role']='V1 authored surface pigment projected onto candidate 3D room planes'

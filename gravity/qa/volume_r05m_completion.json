@@ -1,0 +1,60 @@
+{
+  "status": "ACTUAL_101_FRAME_DIAGNOSTIC_COMPLETE_GRAPHICS_FAIL",
+  "run": 49073866398,
+  "commit": "823c9654f05c6c109463eca443c65287a1ccd1b8",
+  "source_sha256": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2",
+  "source_intervals": [
+    [
+      7954,
+      7994
+    ],
+    [
+      8058,
+      8117
+    ]
+  ],
+  "unique_native_frames": 101,
+  "jobs": "All8render jobs, assembly and native archive succeeded",
+  "delivery_artifact": 16659268131,
+  "clips": [
+    {
+      "shot": "cup",
+      "delivered_filename": "GRAVITY_V1_R05_CUP_MOTION_DIAGNOSTIC_SILENT.mp4",
+      "delivered_sha256": "fb20753b6583fbc15b53703b1dc1f9c858a12ca9de52480afa7a644d5393c216",
+      "github_encoded_sha256": "3727e59f7daa44fa976cf8c5ef88d142287ec202096bbfce9cfaf4d20f243601",
+      "frames": 41,
+      "fps": 30,
+      "size": [
+        1920,
+        1080
+      ],
+      "audio": false,
+      "delivered_encoding": "Local ffmpeg assembly of exact verified GitHub-native PNGs; no local Blender image render.",
+      "identity_qualification": "Local and GitHub encodes are not byte-identical. They use the same verified PNG cache and interval assembly logic; distinct MP4 hashes are retained."
+    },
+    {
+      "shot": "rise",
+      "delivered_filename": "GRAVITY_V1_R05_RISE_MOTION_DIAGNOSTIC_SILENT.mp4",
+      "delivered_sha256": "eaebc37f23762ab6af144221e9763c3403bfdf781dcf727aaf08e1c5dea96854",
+      "github_encoded_sha256": "d9998c8833d3ca199ae19d523eacbe9f6ee4f9e76ff4e44b225e61b3942c5802",
+      "frames": 60,
+      "fps": 30,
+      "size": [
+        1920,
+        1080
+      ],
+      "audio": false,
+      "delivered_encoding": "Local ffmpeg assembly of exact verified GitHub-native PNGs; no local Blender image render.",
+      "identity_qualification": "Local and GitHub encodes are not byte-identical. They use the same verified PNG cache and interval assembly logic; distinct MP4 hashes are retained."
+    }
+  ],
+  "archive_receipt": "volume_r05m_native_archive.json",
+  "archive_live_api_verified": true,
+  "qa": [
+    "volume_r05m_actor_temporal_review.json",
+    "volume_r05m_lower_body_full_review.json",
+    "volume_r05m_garment_spike_diagnosis.json"
+  ],
+  "full_film_qa_passes": 0,
+  "final_approved_frames": 0
+}

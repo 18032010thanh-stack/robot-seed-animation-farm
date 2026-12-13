@@ -1,0 +1,106 @@
+{
+  "status": "R06_TWO_ACTUAL_CUP_KEYS_VISUAL_FX_SOURCE_MATCH_FAIL",
+  "scope": "Direct full-resolution visible comparison of actual GitHub PNG7954/7969 against exact reference; no local render or source edits. Static images only, no R06motion approval.",
+  "frames": [
+    {
+      "frame": 7954,
+      "actual": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F007954.png",
+      "actual_sha256": "fe6e7615280fae450a7544a38015f90f6eb0aaac127708f1d236777479ed5ada",
+      "reference": "private_qa/reference_keys/SOURCE_F007954.png",
+      "reference_sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "actual_render_receipt": "private_qa/volume_r06_b002/outputs/volume-ffd5074c7a3f2b8b/F007954.json",
+      "sha_matches_native_receipt": true,
+      "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
+      "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+      "fx_state": {
+        "frame": 7954,
+        "onset": 0.0,
+        "steam_opacities": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rim_opacity": 0.0,
+        "haze_enabled": false,
+        "status": "NATIVE_FX_CANDIDATE_NOT_RENDER_APPROVAL"
+      }
+    },
+    {
+      "frame": 7969,
+      "actual": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F007969.png",
+      "actual_sha256": "2c900a3c26b8e05e87e1c0ba54f8ef25d3339ab0190388398362d9a364687fef",
+      "reference": "private_qa/reference_keys/SOURCE_F007969.png",
+      "reference_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "actual_render_receipt": "private_qa/volume_r06_b002/outputs/volume-ffd5074c7a3f2b8b/F007969.json",
+      "sha_matches_native_receipt": true,
+      "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
+      "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+      "fx_state": {
+        "frame": 7969,
+        "onset": 1.0,
+        "steam_opacities": [
+          0.012011942453682423,
+          0.06957239657640457,
+          0.24035809934139252,
+          0.2555597424507141
+        ],
+        "rim_opacity": 0.7799999713897705,
+        "haze_enabled": false,
+        "status": "NATIVE_FX_CANDIDATE_NOT_RENDER_APPROVAL"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "frame": 7954,
+      "component": "steam_visibility",
+      "observation": "Neither source nor candidate shows a clear foreground steam streak in the visible bowl/head area. Actual receipt opacity0 agrees with visible onset state. This key cannot test foreground alpha composition.",
+      "status": "ONSET_ABSENCE_CONSISTENT_ONLY"
+    },
+    {
+      "frame": 7969,
+      "component": "steam_foreground",
+      "observation": "Candidate bright thin streaks are visible across the far-eye/head region, demonstrating foreground visibility. They do not vanish behind the opaque head as earlier world-space steam did.",
+      "status": "VISIBLE_PARTIAL_SUCCESS"
+    },
+    {
+      "frame": 7969,
+      "component": "steam_shape_location",
+      "observation": "Candidate has several hair-thin pale vertical threads roughlyx1158\u20131208,y330\u2013540. Source has wider/softer warm vertical ribbons nearer the mouth, extending down into the finger/bowl area. Candidate streaks end visibly above mouth/bowl and do not recreate that continuous overlap.",
+      "coordinate_qualification": "Approximate visual pixel regions, not calibrated extracted mask measurements.",
+      "status": "SOURCE_MATCH_FAIL"
+    },
+    {
+      "frame": 7969,
+      "component": "rim_haze",
+      "observation": "Source has a broader warm glow around hand silhouettes and bowl, with warm transparent veil through the mouth/hand region. Candidate hand surfaces have lit edge highlights but little equivalent broad haze. Source mouth under steam is visibly softened/browned; candidate mouth remains strong black.",
+      "status": "SOURCE_MATCH_FAIL"
+    },
+    {
+      "frames": [
+        7954,
+        7969
+      ],
+      "component": "alpha_premultiplication",
+      "observation": "No obvious black rectangle or dark compositing fringe is visible around steam in these flattened PNGs. This does not prove correct premultiplication numerically, because uncompositedRGBA/alpha-edge layers were not reviewed.",
+      "status": "NO_OBVIOUS_DARK_FRINGE_PREMULTIPLICATION_NOT_CERTIFIED"
+    },
+    {
+      "frame": 7969,
+      "component": "coupled_staging",
+      "observation": "Bowl and finger clusters remain displaced/angled relative to source: candidate fingers form steep staggered heights and expose the bowl front/opening; source fingers form compact overlapping clusters across front of bowl. Steam mismatch is therefore partly coupled to bowl/hand/head staging, not a reason to independently move steam to arbitrary source pixels.",
+      "status": "INTERACTION_FAIL"
+    },
+    {
+      "frames": [
+        7954,
+        7969
+      ],
+      "component": "surface_residuals",
+      "observation": "R06 arm/hand skin is smoother and former palm-base shelves are reduced, but small black nicks remain in finger-web area; shirt/shoulder tears visible7954. Their cause is not assigned from image alone. Neck now joins torso more continuously but head-neck seam and source-shape differences remain.",
+      "status": "SURFACE_IMPROVEMENT_NOT_SOURCE_APPROVAL"
+    }
+  ],
+  "next_step": "Keep foreground compositing approach provisionally; couple bowl/head/hand solve before refining steam width, falloff and glow. Verify premultiplied alpha at pass level if required. Diagnose tiny hand-web nicks separately from confirmed Solidify garment spikes; do not call either resolved by static topology metrics."
+}
