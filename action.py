@@ -51,7 +51,9 @@ def walkaway(f):
     if f<90:
         s=.67 if f<17 else .503
         x=89 if f<17 else 413
-        actor(x+sin(u*.124)*7,523+sin(u*.21)*6,s,f,'back','back',lean=.042*sin(u*.19),tilt=.071*sin(u*.182))
+        feet=523+sin(u*.21)*4+s*845
+        shadow(x+sin(u*.124)*7,feet,s)
+        actor(x+sin(u*.124)*7,feet-s*845,s,f,'back','back',lean=.042*sin(u*.19),tilt=.071*sin(u*.182))
     else:
         actor(91-.6*u,660+u*2,.448,f,'back','back',lean=.06,tilt=-.08+.12*ease(u/10))
         for x,y in [(144,377),(398,409),(305,289)]:
@@ -79,9 +81,23 @@ def tool(f):
     t=f-205;z=1+.05*sin(.17*t)
     bg=pan(plate('work0',12),1.81,.5,-15)
     begin()
-    # steel drive and articulated gloved grip
+    # The wrench is bolted to a vertical steel lift post.
+    p('M84 -30 L416 -30 404 984 87 984Z','424650',8)
+    p('M109 -30 L133 -30 130 987 112 987Z','717580')
+    p('M363 -30 L394 -30 386 987 363 987Z','222432')
+    for i in range(11):
+        y1=i*103+39
+        for x1 in (154,338):el(x1,y1,9,9,'191a20',2,'5a5e69')
+    p('M141 406 L349 406 349 716 141 716Z','777982',6)
+    for j in (0,1):
+        for x1 in (165,326):el(x1,439+249*j,9,9,'393a40',2)
+    for j in range(5):
+        push(161+j*37,325,-.44)
+        p('M-17 -28 L5 -28 5 25 -17 25Z','efb332')
+        pop()
+    # steel drive and articulated grip
     push(245,568,0,z)
-    el(-18,24,183,94,'07081475')
+    el(-9,12,94,92,'07081465')
     el(0,0,89,89,'454451',7)
     el(0,0,77,77,'a3a2a5',5)
     for j in range(8):
@@ -113,22 +129,22 @@ def work(f):
     bg=pan(plate('work'+str(k)),1.022+.016*sin(t*.19),0,3)
     begin()
     if f<166:
-        x=83+10*t;scale=.366-.0082*t;y=838-t*14.6
+        x=79+10*t;scale=.344-.0064*t;y=906-t*9.25
         shadow(x,y,scale)
-        actor(x,y-scale*(810+35*abs(sin(t*.76))),scale,t,'run','back',phase=t*.72,lean=.1)
+        actor(x,y-scale*810,scale,t,'run','back',phase=t*.72,lean=.1)
     elif f<205:
         j=(f-166)/(15 if k==2 else 24);right=1 if k==2 else -1
         x=(244+355*j) if k==2 else 534-j*610
-        s=.256+.041*j;feet=616+53*j
+        s=.287+.034*j;feet=(759+49*j) if k==2 else (781-21*j)
         shadow(x,feet,s)
-        y=feet-s*(816+29*abs(sin(t*.82)))
-        actor(x,y,s,f,'run','effort',turn=right*.68,tilt=-right*.16,phase=t*.83,lean=right*.07)
+        y=feet-s*(806+18*abs(sin(t*.82)))
+        actor(x,y,s,f,'run','effort',turn=right*.68,tilt=-right*.16,phase=t*.83,lean=right*.034,arms=[((-141,256),(-126,269),None,0),((141,256),(126,269),None,0)])
         push(x,y,0,s)
         p('M-140 100 L123 100 134 303 -136 315Z','b58351',7)
         p('M-25 101 L18 101 23 304 -21 307Z','d4a66f')
         p('M-102 243 L-86 219 -70 243 -82 243 -82 279 -90 279 -90 243Z','5d3b2a')
         for i in (-1,1):
-            arm((110*i,147),(159*i,277),(117*i,279),i,False,'grip',-i*.78)
+            arm((98*i,151),(141*i,256),(118*i,276),i,False,'grip',-i*.78)
         pop()
     else:
         s=.211;x=417+ease(t/19)*34;feet=587+t*1.03
@@ -143,7 +159,7 @@ def work(f):
 def debate(f):
     t=f-261
     begin()
-    actor(413+3*sin(t*.141),476+.9*sin(t*.08),.623,f,'lean','smug',turn=-.78,tilt=-.11+.04*sin(t*.21),blink=blink(t,16,48),lean=.033)
+    actor(413+3*sin(t*.141),476+.9*sin(t*.08),.644,f,'lean','smug',turn=-.78,tilt=-.11+.04*sin(t*.21),blink=blink(t,16,48),lean=.033)
     z=key(t,(0,.05),(9,.49),(20,.68),(27,1),(43,.88),(54,.58))
     e=key(t,(0,0),(7,1),(23,.79),(31,1),(48,.66),(54,.43))
     x=125+9*z;y=465+5*sin(t*.31)
@@ -152,7 +168,10 @@ def debate(f):
     push(x,y,0,.671)
     arm((-96,155),(-147,299),(-109+148*e,399-128*e),-1,True,'palm',.11+e*.922)
     pop()
-    return comp(pan(plate('shutter',2),1.019+.039*ease(t/54),4,0))
+    bg=pan(plate('shutter',2),1.019+.039*ease(t/54),4,0).copy()
+    fg=finish();shade=fg.getchannel('A').point(lambda a:int(a*.24)).filter(ImageFilter.GaussianBlur(15))
+    bg.paste(Image.new('RGB',fg.size,(24,20,25)),(27,11),shade)
+    bg.paste(fg,(0,0),fg);return bg
 def reply(f):
     t=f-317
     begin()
@@ -209,7 +228,7 @@ def keythrow(f):
     t=f-554;q=t/26
     im=pan(plate('floor3',23),1.225,round(83-168*q),17)
     begin()
-    x=441-341*q;y=668-238*4*q*(1-q)-20*q
+    x=441-328*q;y=664-229*4*q*(1-q)-9*q
     size=168+267*sin(pi*q)
     depart=ease(t/8);arrive=ease((t-18)/8)
     if t<10:
@@ -227,7 +246,7 @@ def gift(f):
     if f<554:
         t=f-525
         a=key(t,(0,-.6),(5,.27),(14,.06),(26,.255))
-        actor(245,447+7*sin(t*.35),1.065,f,'shrug','gasp' if t<6 else 'wow',jaw(f),turn=.71-.39*ease(t/11),tilt=-.068+.153*ease(t/18),look=.89,blink=blink(t,8),brow=5+6*sin(.133*t),g=True,gesture=a)
+        actor(264,447+7*sin(t*.35),1.014,f,'shrug','gasp' if t<6 else 'wow',jaw(f),turn=.71-.39*ease(t/11),tilt=-.068+.153*ease(t/18),look=.89,blink=blink(t,8),brow=5+6*sin(.133*t),g=True,gesture=a)
         return comp(pan(plate('floor3',17),1.28,22,0))
     t=f-581
     if f<623:
@@ -235,7 +254,7 @@ def gift(f):
         x=136+sin(t*.133)*4
         y=477+4*sin(t*.33)
         z=key(t,(0,1),(7,.63),(18,.62),(24,1),(41,1))
-        actor(411,480+4*sin(t*.279),.683,f,'offer' if t<15 else 'idle','smug' if t<6 or t>34 else 'smile',jaw(f),turn=-.786,tilt=-.06+.057*sin(t*.21),look=-.81,gesture=.18-.68*a,brow=3*sin(.351*t))
+        actor(411,480+4*sin(t*.279),.683,f,'idle','smug' if t<6 or t>34 else 'smile',jaw(f),turn=-.786,tilt=-.06+.057*sin(t*.21),look=-.81,gesture=.18-.68*a,brow=3*sin(.351*t))
         b=(126+39*z,159+61*z)
         actor(x,y,.701,f,'idle','wow' if t<26 else 'gasp',.66*ease((t-24)/7),turn=.66-.42*z,tilt=.14-.15*z,look=.67,g=True,blink=blink(t,18),arms=[((-132,294),(-140,398),'hang',.11),((136,277),b,'grip',.25)])
         im=comp(pan(plate('floor3',4),1.029+.028*a,0,0))
@@ -258,7 +277,7 @@ def draw(f):
     elif f<525:im=basement(f)
     elif 554<=f<581:im=keythrow(f)
     else:im=gift(f)
-    im=sweep_cut(im,f)
+    if f not in (316,317,525,553,554,580,581):im=sweep_cut(im,f)
     if f in [90,121,149,581,623]:im=frame_wash(im,.26)
     if f>643:im=frame_wash(im,.105*(f-643))
     return titlecard(im,title,sub(f))

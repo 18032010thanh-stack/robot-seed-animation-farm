@@ -7,6 +7,9 @@ import bpy
 os.makedirs('master',exist_ok=True)
 subprocess.run([ff.get_ffmpeg_exe(),'-v','error','-y','-i','export/picture.mp4','-i','export/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-metadata','title=Per Floor | Guy’s Dream Garage','master/Per-Floor.mp4'],check=True)
 shutil.copy('export/mix.wav','master/')
+os.makedirs('audio',exist_ok=True)
+for x in Path('export').iterdir():
+    if x.suffix in ('.wav','.json'):shutil.copy(x,'audio/')
 conform('master','Edit.blend',0,648,[('movie','Picture',1,0,'Per-Floor.mp4'),('sound','Master • 48 kHz',2,0,'mix.wav')],markers)
 sc=bpy.context.scene
 for name,f in markers[1:]:
@@ -22,6 +25,3 @@ bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('master/Edit.blend'),compress=True,relative_remap=False)
 for strip in sc.sequence_editor.sequences_all:
     print(strip.name,strip.channel,strip.frame_final_start,strip.frame_final_end)
-os.makedirs('audio',exist_ok=True)
-for x in Path('export').iterdir():
-    if x.suffix in ('.wav','.json'):shutil.copy(x,'audio/')

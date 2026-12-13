@@ -24,11 +24,12 @@ def conform(path,filename,start,stop,media,markers):
         else:
             elem=seq.sequences.new_movie(name,loc,channel,t-start+1)
             elem.filepath='//'+src
-    for screen in bpy.data.screens:
-        for area in screen.areas:
+    if bpy.context.screen:
+        for area in bpy.context.screen.areas:
             if area.type=='VIEW_3D':
                 area.type='SEQUENCE_EDITOR'
-                area.spaces.active.view_type='SEQUENCER_PREVIEW'
+                if hasattr(area.spaces.active,'view_type'):
+                    area.spaces.active.view_type='SEQUENCER_PREVIEW'
     for n in ['ink.py','edit.py','action.py','music.py']:
         if os.path.isfile(n):
             t=bpy.data.texts.load(os.path.abspath(n));t.filepath=''

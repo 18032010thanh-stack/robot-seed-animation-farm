@@ -164,7 +164,9 @@ def arm(a,e,b,side,g,kind,rot,front=False):
         if g:
             taper(a,e,40+d,24+d,c)
             taper(e,b,24+d*.69,16+d*.68,K if outer else skin,False)
-            taper(a,(mix(a[0],e[0],.68),mix(a[1],e[1],.68)),41+d,38+d,c,False)
+            mid=(mix(a[0],e[0],.58),mix(a[1],e[1],.58))
+            if not outer:taper(a,mid,40,34,K,False)
+            taper(a,mid,39+d,31+d,c,False)
         else:
             taper(a,e,36+d,33+d,c)
             taper(e,b,33+d,29+d,c,False)
@@ -192,7 +194,10 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
     hip=434
     if pose=='run':
         hip=414
-        legs=[((i*45+95*sin(phase)*i,589+54*cos(phase)*i),(i*48+i*152*sin(phase-.66),747-121*max(0,cos(phase)*i))) for i in (-1,1)]
+        # Contact foot stays on the ground, heel of passing leg lifts.
+        legs=[((i*48+i*92*sin(phase),584+26*i*cos(phase)),(i*56+i*138*sin(phase-.44),764+18*abs(sin(phase))-104*max(0,i*cos(phase-.44)))) for i in (-1,1)]
+        if back:
+            legs=[((i*57,598+20*i*sin(phase)),(i*61,768-105*max(0,i*sin(phase)))) for i in (-1,1)]
     if not legs:legs=[((-64,620),(-86,804)),((66,623),(81,804))]
     if pose=='lean':legs=[((-90,611),(-147,761)),((55,613),(44,805))]
     for i,(e,b) in enumerate(legs):leg(((i*2-1)*43,hip-9),e,b,i*2-1,back)
@@ -211,8 +216,8 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         if pose=='lean':arms=[((-123,292),(-98,382),'grip',pi*.77),((132,287),(114,441),'hang',.1)]
         if pose=='back':arms=[((-112,284),(-112,408),'hang',0),((120,284),(115,411),'hang',0)]
         if pose=='cross':arms=[((-151,257),(-65,228),None,0),((146,266),(61,229),None,0)]
-        if pose=='head':arms=[((-179,172),(-101,16),'spread',.6),((187,172),(97,14),'spread',-.6)]
-        if pose=='run':arms=[((-125-90*sin(phase),273),(-138-170*sin(phase),256),'grip',-1),((128+90*sin(phase),273),(138+170*sin(phase),267),'grip',1)]
+        if pose=='head':arms=[((-172,170),(-109,12),'spread',.49),((177,170),(107,11),'spread',-.49)]
+        if pose=='run':arms=[((-136-15*sin(phase),252),(-127-24*sin(phase),287-73*sin(phase)),'grip',pi),((141+12*sin(phase),251),(139+24*sin(phase),287+73*sin(phase)),'grip',pi)]
     for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r)
     p('M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z',G if g else R)
     p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
@@ -220,7 +225,9 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
     if not back:
         p('M-40 62 L-39 114 1 164 42 109 38 57Z',BR if g else SK,5)
         p('M-32 113 L30 112 0 174Z',K)
-    if g:
+    if g and back:
+        p('M-54 80 L-57 108 Q-5 94 56 108 L49 79Z',GL,4)
+    elif g:
         p('M-46 76 L-62 99 -39 160 -26 133 2 163 -36 105Z',G,4)
         p('M41 80 L57 100 58 147 36 134 8 163 39 107Z',G,4)
     elif back:
