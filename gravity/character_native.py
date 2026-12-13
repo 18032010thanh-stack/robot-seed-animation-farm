@@ -1,10 +1,11 @@
-"""Isolated R10D V1 garment-contour candidate, evaluated as native meshes.
+"""Isolated R10E V1 hem/shoulder-section candidate, native geometry only.
 
 The first shot is source frames 8058–8117. Coordinates are observed in the
 960-wide reference view. Closed silhouettes are authored per visible limb;
 there is no generic tube around a sharply bent skeleton and no image input.
-The production R10C module is unchanged. This candidate gives neighboring
-garment surfaces one shared cuff junction and one posed hem/force guide.
+The exact integrated R10D runtime remains unchanged. A shared lower-neck
+section owns the front hem join and the existing two surface glints. The
+return uses that hem and the retained upper-trouser support, not a free spur.
 """
 from math import sin, cos, pi, hypot
 from tools2 import tx, ease, at
@@ -286,30 +287,206 @@ def _split_cubic(start,curve,t):
     return point,(*ab,*abc,*point),(*bcd,*cd,*c)
 
 
-def _shared_garment_guides(sleeve,front):
-    """One posed guide for the visible return and cuff-to-knee force marks.
+def _reverse_cubic(start,curve):
+    return [*curve[-2:],(*curve[2:4],*curve[:2],*start)]
 
-    The shared anchors come from the actual posed sleeve and shirt. These
-    few dimensionless proportions describe the source-visible fold design;
-    they introduce no frame-specific keys, camera shift or new rig pose.
-    The underside return was visible at8058 and remains under the later FX.
+
+def _cubic_point(start,curve,t):
+    a=(1-t);weights=(a*a*a,3*a*a*t,3*a*t*t,t*t*t)
+    points=(start,curve[:2],curve[2:4],curve[4:6])
+    return tuple(sum(w*p[i] for w,p in zip(weights,points)) for i in range(2))
+
+
+def _visible_hem_join(neck_start,neck_curves,hem_curve):
+    """Trim the hidden crossing against the actual monotone neck boundary.
+
+    The authored hem continues under the neck. Different posed curvature
+    can place a small part inside that surface. Both visible owners stop
+    at their last common intersection; retaining the old detour creates a
+    loop. A common geometric intersection replaces any frame-specific fix.
     """
+    start=tuple(neck_curves[-1][-2:])
+    nx=[neck_start[0],*[q[i] for q in neck_curves for i in (0,2,4)]]
+    hx=[start[0],hem_curve[0],hem_curve[2],hem_curve[4]]
+    if not all(a<=b for a,b in zip(nx,nx[1:])) or not all(a>=b for a,b in zip(hx,hx[1:])):
+        raise ValueError('Shared neck/hem section lost monotone x ordering')
+    def neck_at_x(x):
+        beginning=neck_start;index=0
+        for index,q in enumerate(neck_curves):
+            if x<=q[4]+1.e-9:break
+            beginning=q[-2:]
+        lo,hi=0.,1.
+        for _ in range(38):
+            u=(lo+hi)*.5
+            if _cubic_point(beginning,q,u)[0]<x:lo=u
+            else:hi=u
+        u=(lo+hi)*.5
+        return u,_cubic_point(beginning,q,u),index,beginning
+    lo,hi=0.,1.
+    for _ in range(38):
+        t=(lo+hi)*.5
+        if _cubic_point(start,hem_curve,t)[0]>neck_start[0]:lo=t
+        else:hi=t
+    limit=(lo+hi)*.5
+    def separation(t):
+        point=_cubic_point(start,hem_curve,t)
+        return point[1]-neck_at_x(point[0])[1][1]
+    previous=1.e-7;value=separation(previous);roots=[]
+    for i in range(1,65):
+        t=limit*i/64;current=separation(t)
+        if value*current<0:
+            a,b=previous,t;sign=value
+            for _ in range(38):
+                mid=(a+b)*.5;v=separation(mid)
+                if sign*v<=0:b=mid
+                else:a=mid;sign=v
+            roots.append((a+b)*.5)
+        previous=t;value=current
+    if not roots:
+        if value < -1.e-5:raise ValueError('Authored hem never exits the neck surface')
+        return start,neck_curves,hem_curve,{'hem_t':0.,'neck_t':1.,'neck_segment':len(neck_curves)-1,'intersection_error':0.}
+    t=max(roots);point,_,tail=_split_cubic(start,hem_curve,t)
+    u,on_neck,index,beginning=neck_at_x(point[0]);_,part,_=_split_cubic(beginning,neck_curves[index],u)
+    error=hypot(point[0]-on_neck[0],point[1]-on_neck[1])
+    if error>1.e-6:raise ValueError('Neck/hem intersection did not converge')
+    prefix=[*neck_curves[:index],(*part[:4],*point)]
+    return point,prefix,tail,{'hem_t':t,'neck_t':u,'neck_segment':index,'intersection_error':error}
+
+
+def _shared_shoulder_section(neck,neck_ink,overlap):
+    """Use actual surface boundaries for both glints and the front-hem join.
+
+    The source has two visible returns, so neither highlight is deleted by
+    counting arcs. One follows the neck's existing inward edge; the second
+    follows the lower dark shoulder overlap. Their later sleeve occlusion
+    remains genuine painter/depth ownership. No new pose or time controls.
+    """
+    hem_anchor,hem_neck_curve,_=_split_cubic(neck_ink[-2][-2:],neck_ink[-1],.72)
+    # Neck right-side boundary, traversed inward from the head into sleeve.
+    # Partial upper segment avoids drawing an unnecessary hidden tail.
+    _,upper,_=_split_cubic(neck[7][-2:],neck[8],.85)
+    neck_rim=_reverse_cubic(neck[7][-2:],upper)
+    reverse_turn=_reverse_cubic(neck[6][-2:],neck[7])
+    neck_rim.append(reverse_turn[2])
+    # The small lower glint belongs to the existing dark shoulder return.
+    lower_start,_,lower_tail=_split_cubic(overlap[2][-2:],overlap[3],.25)
+    _,lower_end,_=_split_cubic(overlap[3][-2:],overlap[4],.35)
+    lower_rim=[*lower_start,lower_tail,lower_end]
+    return {'hem_anchor':hem_anchor,'hem_neck_start':tuple(neck_ink[-3][-2:]),
+            'hem_neck_curves':[neck_ink[-2],hem_neck_curve],'neck_glint':neck_rim,
+            'shoulder_glint':lower_rim,'neck_surface':neck,
+            'shoulder_surface':overlap,
+            'neck_owner':'existing_neck_front_boundary',
+            'shoulder_owner':'existing_dark_far_shoulder_overlap',
+            'hem_owner':'lower_neck_contour_at_shared_section',
+            'glint_count_preserved':2}
+
+
+def _visible_return_region(hem_start,hem_curve,lower_curve):
+    """Keep only the return before its fixed tip passes under the front."""
+    turn=tuple(hem_curve[-2:])
+    forward_hem=_reverse_cubic(hem_start,hem_curve)[2]
+    def at_x(curve,x):
+        lo,hi=0.,1.
+        for _ in range(38):
+            t=(lo+hi)*.5
+            if _cubic_point(turn,curve,t)[0]<x:lo=t
+            else:hi=t
+        t=(lo+hi)*.5
+        return t,_cubic_point(turn,curve,t)
+    limit=at_x(lower_curve,min(hem_start[0],lower_curve[4]))[0]
+    def separation(t):
+        point=_cubic_point(turn,lower_curve,t)
+        return point[1]-at_x(forward_hem,point[0])[1][1]
+    previous=1.e-7;value=separation(previous);root=None
+    for i in range(1,65):
+        t=limit*i/64;current=separation(t)
+        if value>0 and current<0:
+            a,b=previous,t
+            for _ in range(38):
+                mid=(a+b)*.5
+                if separation(mid)>0:a=mid
+                else:b=mid
+            root=(a+b)*.5;break
+        previous=t;value=current
+    if root is None:
+        return tuple(hem_start),hem_curve,lower_curve,{'return_t':1.,'trimmed_by_front':False,'intersection_error':0.}
+    point,lower_prefix,_=_split_cubic(turn,lower_curve,root)
+    u,on_hem=at_x(forward_hem,point[0]);_,hem_prefix,_=_split_cubic(turn,forward_hem,u)
+    error=hypot(point[0]-on_hem[0],point[1]-on_hem[1])
+    if error>1.e-6:raise ValueError('Return/hem intersection did not converge')
+    hem_back=_reverse_cubic(turn,hem_prefix)[2]
+    return point,hem_back,lower_prefix,{'return_t':root,'trimmed_by_front':True,'intersection_error':error}
+
+
+def _shared_garment_guides(sleeve,front,section,upper_trouser):
+    """One posed front curve, its finite return and cuff-to-knee marks.
+
+    R10D's front joined below the far sleeve and covered the fold area.
+    The hem now joins the real lower-neck section. Two common curvature
+    depths were constrained by clean8058/8070 edges;8066 is check-only.
+    The return's tip uses the unchanged upper-trouser entry, allowing the
+    moving front to occlude it naturally during compression. No frame keys.
+    """
+    front=list(front)
+    upper=tuple(section['hem_anchor']);design_upper=upper;turn=tuple(front[5][-2:])
+    span=tuple(a-b for a,b in zip(upper,turn));length=hypot(*span)
+    if length<20:raise ValueError('Collapsed shared neck-to-hem section')
+    tangent=tuple(q/length for q in span);normal=(-tangent[1],tangent[0])
+    # Fixed source-supported shape proportions, never fitted per frame.
+    c1=tuple(upper[i]+(turn[i]-upper[i])/3-normal[i]*(-.4) for i in range(2))
+    c2=tuple(upper[i]+2*(turn[i]-upper[i])/3-normal[i]*16.5 for i in range(2))
+    # Replace the obsolete far-sleeve detour with the same lower-neck
+    # boundary. Merely pulling its old endpoint back makes a crossing loop.
+    neck_start=section['hem_neck_start']
+    upper,neck_curves,hem_curve,intersection=_visible_hem_join(
+        neck_start,section['hem_neck_curves'],(*c1,*c2,*turn))
+    section['visible_hem_join']=upper
+    section['hem_intersection']=intersection
+    # The hidden fill cap overlaps inside the opaque neck by less than one
+    # design pixel. This prevents near-tangent tessellation slivers while
+    # the visible hem endpoint and the owning neck ink remain exact.
+    inset=.75
+    cap_start=(neck_start[0],neck_start[1]-inset)
+    delta=tuple(cap_start[i]-front[2][-2:][i] for i in range(2))
+    front[2]=(*front[2][:2],*tuple(front[2][i+2]+delta[i]*.65 for i in range(2)),*cap_start)
+    if len(neck_curves)==2:front[3],front[4]=neck_curves
+    elif len(neck_curves)==1:_,front[3],front[4]=_split_cubic(neck_start,neck_curves[0],.5)
+    else:raise ValueError('Unexpected visible lower-neck section topology')
+    front[3]=tuple(v-inset if i%2 else v for i,v in enumerate(front[3]))
+    front[4]=(*tuple(v-inset if i%2 else v for i,v in enumerate(front[4][:4])),*upper)
+    front[5]=hem_curve
     shoulder=tuple(sleeve[3][-2:]);armpit=tuple(sleeve[4][-2:])
-    upper=tuple(front[4][-2:]);turn=tuple(front[5][-2:])
-    low=tuple(front[6][-2:]);span=tuple(a-b for a,b in zip(upper,turn))
+    low=tuple(front[6][-2:]);span=tuple(a-b for a,b in zip(design_upper,turn))
     length=hypot(*span)
     if length<20:raise ValueError('Collapsed posed garment guide')
     tangent=tuple(q/length for q in span);normal=(-tangent[1],tangent[0])
     def offset(point,along=0.,across=0.):
         return tuple(point[i]+tangent[i]*along+normal[i]*across for i in range(2))
     attach,_,hem_tail=_split_cubic(upper,front[5],.72)
-    tip=offset(turn,.48*length,3.8)
+    leg_entry=tuple(upper_trouser[:2])
+    # This compact lip remains on the retained upper-trouser support; when
+    # the body compresses, the front itself hides the formerly free tip.
+    tip=(leg_entry[0]+10.5,leg_entry[1]-2.)
     c1=offset(_mix_point(turn,tip,.32),0.,.55)
     c2=offset(_mix_point(turn,tip,.78),0.,.30)
-    return_edge=[*turn,(*c1,*c2,*tip)]
+    return_start,return_top,return_lower,return_intersection=_visible_return_region(
+        upper,front[5],(*c1,*c2,*tip))
+    return_edge=[*turn,return_lower]
     # The hidden upper boundary is exactly the existing hem, not a second
     # fitted line. Only the open underside return owns a visible stroke.
-    return_fill=[*attach,hem_tail,return_edge[2],attach,'Z']
+    # Its full upper boundary is the actual hem. The R10D .72-only closure
+    # becomes exposed after raising the front and would leave a false seam.
+    # A small hidden overlap under the front protects the near-tangent
+    # shared edge from independent flattening. Its visible outline is
+    # still owned by the unmodified exact front hem, never by this cap.
+    return_cap=tuple(v-.75 if i in (1,3) else v for i,v in enumerate(return_top))
+    return_fill=[*return_start,return_cap,return_lower,return_start,'Z']
+    # A finite dark lip sits inside the grey return plane. Its endpoints
+    # taper into the owning surfaces; it is not an extended offset stroke.
+    return_band=[*turn,return_lower,
+        (*tuple(return_lower[i+2]-normal[i]*2.6 for i in range(2)),
+         *tuple(return_lower[i]-normal[i]*2.6 for i in range(2)),*turn),'Z']
     crease_start=_mix_point(armpit,low,.20)
     crease_end=_mix_point(armpit,turn,.55)
     crease=[*crease_start,(crease_start[0]-.8,
@@ -323,11 +500,17 @@ def _shared_garment_guides(sleeve,front):
         start=offset(middle,-half,.4);end=offset(middle,half,-.4)
         a=offset(middle,-half*.35,-.2);b=offset(middle,half*.35,-.45)
         marks.append({'path':[*start,(*a,*b,*end)],'width':width})
-    return {'shoulder':shoulder,'armpit':armpit,'hem_upper':upper,
+    visible_front=[*upper,*front[5:-1]]
+    return {'front_surface':front,'front_visible_ink':visible_front,
+            'shoulder':shoulder,'armpit':armpit,'hem_upper':upper,
             'hem_turn':turn,'hem_low':low,'hem_attach':attach,
             'hem_tail':hem_tail,'hem_return_fill':return_fill,
-            'hem_return_edge':return_edge,'force_crease':crease,
+            'hem_return_edge':return_edge,'hem_return_band':return_band,'force_crease':crease,
             'tension_marks':marks,'length':length,
+            'retained_upper_trouser_entry':leg_entry,'return_tip':tip,
+            'design_hem_upper':design_upper,'hem_intersection':intersection,
+            'return_intersection':return_intersection,'visible_return_endpoint':return_lower[-2:],
+            'hidden_front_cap_inset_design_px':inset,
             'boundary_owners':{'upper_shoulder':'neck_bridge',
                                'cuff':'near_sleeve',
                                'hanging_U':'open_U_contour',
@@ -539,9 +722,10 @@ def draw_character(p,frame,controls):
     # Source-visible far trouser cuff: its outer edge turns downward earlier
     # and its lower opening is left of the old long, pointed wedge. Keep the
     # upper knee anchor and planted foot; only the observed cloth changes.
-    path([488,305,(504,296,522,289,539,291),(541,292,541,294,538,298),
+    far_trouser_outline=[488,305,(504,296,522,289,539,291),(541,292,541,294,538,298),
           (528,314,515,333,506,344),(503,347,500,348,498,345),
-          (491,339,485,334,481,330),(485,322,491,313,488,305),'Z'],
+          (491,339,485,334,481,330),(485,322,491,313,488,305),'Z']
+    path(far_trouser_outline,
          p.grad((503,305,511,345),['434252','3b3b49','292a39']),INK,2.5)
     # A low-contrast lit plane replaces the old hard diagonal slab and the
     # long interior cuff stroke that is not evident in the source frames.
@@ -642,6 +826,37 @@ def draw_character(p,frame,controls):
     # bag-like seam. Keep both trouser contours/contact positions above intact.
     warp_group='left'
     near_sleeve_current=posed(near_sleeve_outline,near_sleeve_early)
+    # Geometry shared by the later neck, shoulder and front draw calls.
+    bridge=_connected_neck_bridge(near_sleeve_current[3][-2:],(hx,hy,r))
+    warp_group='junction'
+    neck_front=posed([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287),
+          (540,282,544,277,547,273),(543,277,538,278,535,276),
+          (536,270,539,265,542,259),(523,257,500,251,488,251),
+          (484,254,480,258,478,261),'Z'],
+         [475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267),
+          (531,263,534,255,535,250),(532,253,524,253,521,251),
+          (518,249,521,239,524,234),(511,235,491,227,484,224),
+          (481,228,478,231,475,233),'Z'])
+    # Replace the upper closing edge of the existing fill, rather than put
+    # an unrelated patch across the opening. Its reverse cubic is exactly
+    # the visible bridge contour, and the sleeve covers the shared start.
+    c1x,c1y,c2x,c2y,ex,ey=bridge[2]
+    neck_front[-3]=(*neck_front[-3][:4],ex,ey)
+    neck_front[-2]=(c2x,c2y,c1x,c1y,*bridge[:2])
+    neck_ink=posed([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287)],
+         early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
+          (490,277,498,281,506,277),(514,275,522,272,526,267)])
+    warp_group='right'
+    far_overlap=posed([543,270,(543,274,540,277,540,280),(540,284,542,287,546,288),
+          (548,289,546,284,546,281),(545,277,547,274,548,272),
+          (547,271,545,270,543,270),'Z'],
+         [535,254,(533,257,533,260,531,263),(529,266,530,268,536,269),
+          (541,270,541,267,539,264),(537,261,536,257,535,254),
+          (535,254,535,254,535,254),'Z'])
+    shoulder_section=_shared_shoulder_section(neck_front,neck_ink,far_overlap)
     warp_group='torso'
     front_outline=[477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
           (542,296,536,301,527,305),(505,313,482,321,462,329),
@@ -675,13 +890,19 @@ def draw_character(p,frame,controls):
         for i in range(0,len(edge),2):edge_world.extend(_world(frame,edge[i],edge[i+1]))
         edge_world[-2:]=front_current[:2]
         front_current=front_current[:8]+[tuple(edge_world[i:i+6]) for i in (0,6,12)]+['Z']
-    garment_guide=_shared_garment_guides(near_sleeve_current,front_current)
+    garment_guide=_shared_garment_guides(near_sleeve_current,front_current,
+                                         shoulder_section,far_trouser_outline)
+    front_current=garment_guide['front_surface']
     # Source-visible underside return: the main front owns the common hem
     # and covers its upper edge. The return owns only its lower open stroke.
     p.path(garment_guide['hem_return_fill'],'303247',None)
+    near_clip(garment_guide['hem_return_fill'])
+    p.path(garment_guide['hem_return_band'],'111223',None)
+    p.c.restore()
     p.path(garment_guide['hem_return_edge'],None,INK,2.0)
     p.path(front_current,
-         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5)
+         grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),None)
+    p.path(garment_guide['front_visible_ink'],None,INK,2.5)
     path([425,286,(418,294,418,310,425,321),(432,327,440,330,449,329),
           (434,326,429,317,429,306),(424,298,422,291,425,286)],'292d43',None,warp=True,
          early=[430,268,(421,275,416,289,418,301),(421,311,435,316,446,319),
@@ -718,24 +939,7 @@ def draw_character(p,frame,controls):
     # uncertain; the source outline, contact and occlusion are the evidence.
     # R06's small isolated neck oval ended too high. The source front reaches
     # y278 at 8058 and about y306 at 8098, then joins a shaded shoulder fold.
-    bridge=_connected_neck_bridge(near_sleeve_current[3][-2:],(hx,hy,r))
     warp_group='junction'
-    neck_front=posed([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
-          (491,305,497,309,505,306),(519,304,532,296,538,287),
-          (540,282,544,277,547,273),(543,277,538,278,535,276),
-          (536,270,539,265,542,259),(523,257,500,251,488,251),
-          (484,254,480,258,478,261),'Z'],
-         [475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
-          (490,277,498,281,506,277),(514,275,522,272,526,267),
-          (531,263,534,255,535,250),(532,253,524,253,521,251),
-          (518,249,521,239,524,234),(511,235,491,227,484,224),
-          (481,228,478,231,475,233),'Z'])
-    # Replace the upper closing edge of the existing fill, rather than put
-    # an unrelated patch across the opening. Its reverse cubic is exactly
-    # the visible bridge contour, and the sleeve covers the shared start.
-    c1x,c1y,c2x,c2y,ex,ey=bridge[2]
-    neck_front[-3]=(*neck_front[-3][:4],ex,ey)
-    neck_front[-2]=(c2x,c2y,c1x,c1y,*bridge[:2])
     p.path(neck_front,grad((492,270,527,302),['44475e','55596f','777384'],
            early=(489,242,519,274)),None)
     p.path(bridge,None,INK,2.4)
@@ -744,10 +948,6 @@ def draw_character(p,frame,controls):
     p.path(bridge_rim,None,'e7cdab',1.9)
     # The neck and hanging cloth inherit one actual cuff junction. Their
     # hidden closure/caps are not separate black loops behind the sleeve.
-    neck_ink=posed([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
-          (491,305,497,309,505,306),(519,304,532,296,538,287)],
-         early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
-          (490,277,498,281,506,277),(514,275,522,272,526,267)])
     warp_group='left'
     hanging_U=posed([471,264,(478,268,480,271,478,277),(476,286,473,291,466,292),
           (459,293,453,287,454,282),(459,279,462,272,464,266),
@@ -790,9 +990,11 @@ def draw_character(p,frame,controls):
         line(right_branch,'2e324ac9',1.5,True,early=right_early)
     # The warm rim turns from below the head into the shoulder. Its source
     # path is an inward turn, not a straight segment closing a neck capsule.
-    line([542,268,(540,272,540,275,544,275),(545,275,546,274,547,273)],
-         'e5c895',2.1,True,
-         early=[523,236,(520,241,518,247,520,250),(523,252,530,253,534,252)])
+    # The highlight follows the existing inward neck boundary. Clipping
+    # assigns its visible half to that surface instead of a floating arc.
+    near_clip(neck_front)
+    p.path(shoulder_section['neck_glint'],None,'e5c895',4.2)
+    p.c.restore()
 
     # Loose U-shaped cloth below the loaded sleeve, observed in both exact
     # source poses. Draw before the arm/cuff so its upper part is occluded.
@@ -806,18 +1008,14 @@ def draw_character(p,frame,controls):
     # The shared source surface and compact dark overlap repair that junction.
     # Preserve that observed dark overlap, without asserting a hidden joint.
     warp_group='right'
-    path([543,270,(543,274,540,277,540,280),(540,284,542,287,546,288),
-          (548,289,546,284,546,281),(545,277,547,274,548,272),
-          (547,271,545,270,543,270),'Z'],'111020',None,warp=True,
-         early=[535,254,(533,257,533,260,531,263),(529,266,530,268,536,269),
-          (541,270,541,267,539,264),(537,261,536,257,535,254),
-          (535,254,535,254,535,254),'Z'])
+    p.path(far_overlap,'111020',None)
     path([541,277,(542,277,543,278,544,278),(542,278,542,280,542,281),
           (541,280,540,279,541,277),'Z'],'48465a',None,warp=True,
          early=[533,260,(534,260,535,261,536,263),(534,264,532,264,531,263),
           (531,262,532,261,533,260),'Z'])
-    line([541,269,(543,269,546,269,548,269)],'d8bd94',2.0,True,
-         early=[529,265,(528,269,533,270,538,269)])
+    near_clip(far_overlap)
+    p.path(shoulder_section['shoulder_glint'],None,'d8bd94',4.0)
+    p.c.restore()
 
     # The far sleeve has a rounded lit upper plane and a bent lower fold.
     # Retain its shared shoulder start and the established overlap surfaces;

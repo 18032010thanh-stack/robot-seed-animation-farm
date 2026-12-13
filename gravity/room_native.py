@@ -559,13 +559,65 @@ def _observed_wall_wear_w2(p):
         _draw_observed_scuff_w4(p,pigment,opacity,width,pts,index)
 
 
-def _seam_paint_loss(p, paths, seed=486):
-    """Broken strips of paint on the observed seams, not repeated triangles.
+def _seam_cluster_envelope_r10e(value, intervals):
+    """Coarse authored occupancy zones, not pixel masks or per-frame fitting."""
+    result=0.
+    for lo,hi in intervals:
+        if lo<=value<=hi:
+            t=min(1.,4.*(value-lo)/(hi-lo),4.*(hi-value)/(hi-lo))
+            result=max(result,t*t*(3.-2.*t))
+    return result
 
-    Local RNG is isolated from the room's props. Unequal upper/lower chains
-    define simple ragged silhouettes along a seam; no image mask is used.
+
+def _seam_wear_strength_r10e(a,b,x,y):
+    """One surface-space hierarchy for the overly even pale seam chains.
+
+    Three actual R10M keys support different upper-left and right-wall wear
+    classes. Lower-left blue seam and left vertical chains are deliberately
+    retained. The coarse occupancy intervals are authored interpretations
+    of visible groups, not exact reconstructed source flake positions.
+    Values are fixed on the same wall; there is no frame or camera input.
+    """
+    key=tuple(round(v,3) for v in (*a,*b))
+    if key==(226.,-24.87,509.,76.):
+        if x<305.:return 1.
+        intervals=((314.,345.),(357.,398.),(416.,449.),(467.,506.))
+        value=x;peak=.82;quiet=.10
+    elif key==(544.,75.,867.,-28.31):
+        intervals=((548.,579.),(602.,627.),(646.,676.),(690.,718.),
+                   (751.,778.),(804.,832.),(846.,867.))
+        value=x;peak=.64;quiet=.12
+    elif key==(544.,189.,867.,142.29):
+        intervals=((549.,578.),(612.,640.),(652.,672.),(682.,707.),
+                   (748.,773.),(801.,827.),(840.,867.))
+        value=x;peak=.60;quiet=.09
+    elif key==(598.,-10.,598.,290.):
+        intervals=((6.,32.),(73.,96.),(115.,134.),(164.,190.),(240.,265.))
+        value=y;peak=.60;quiet=.12
+    elif key==(720.,-10.,720.,294.):
+        intervals=((3.,37.),(77.,110.),(137.,166.),(217.,245.),(270.,294.))
+        value=y;peak=.64;quiet=.12
+    elif key==(867.,-10.,867.,297.):
+        intervals=((0.,29.),(57.,91.),(129.,163.),(215.,243.),(266.,297.))
+        value=y;peak=.64;quiet=.16
+    else:
+        # Other wall seams, the vault, source scuffs and separate cup return
+        # paths retain W5. No broad wall/base-pigment correction is implied.
+        return 1.
+    return peak*(quiet+(1.-quiet)*_seam_cluster_envelope_r10e(value,intervals))
+
+
+def _seam_paint_loss(p, paths, seed=486):
+    """Retained W4 chip contours with R10E surface-space wear hierarchy.
+
+    The original random sequence and candidate positions are consumed in
+    full before visible-occupancy modulation. All531 contours and their draw
+    order stay exact, preserving downstream paint depths. Fixed coarse envelopes
+    provide quiet gaps and clustered bodies; class-specific pale response
+    avoids changing the already reasonable lower-left/left-vertical wear.
     """
     r=random.Random(seed);groups=[[],[],[]]
+    palette=('b9adb985','aea3b477','9b92ab69')
     for a,b in paths:
         dx=b[0]-a[0];dy=b[1]-a[1];length=(dx*dx+dy*dy)**.5
         tangent=(dx/length,dy/length);normal=(-tangent[1],tangent[0])
@@ -574,22 +626,32 @@ def _seam_paint_loss(p, paths, seed=486):
         while at<length-3:
             at+=r.uniform(3.0,7.5)
             if r.random()<.18:continue
-            # Source pale losses are detached/wider beside horizontal
-            # joints; small V beads on the black centreline were incorrect.
             half=r.uniform(1.10,3.50) if horizontal else r.uniform(.85,3.15)
             side=r.choice([-1,1])
             reach=r.uniform(1.30,3.40) if horizontal else r.uniform(1.10,3.10)
             offset=r.uniform(1.20,2.20) if horizontal else r.uniform(.25,1.10)
-            # Both chains progress monotonically, avoiding self-crossing.
             local=_seam_profile_w4(half,reach,at,seed)
             x=a[0]+tangent[0]*at;y=a[1]+tangent[1]*at
             pts=[(x+tangent[0]*u+normal[0]*((v+offset)*side),
                   y+tangent[1]*u+normal[1]*((v+offset)*side)) for u,v in local]
-            groups[r.randrange(3)].append(pts)
-    for shapes,color in zip(groups,['b9adb985','aea3b477','9b92ab69']):
-        for shape in shapes:_poly(p,shape,color)
-        _material_wear(p,color,.25,.54,.34)
-        _broken_paint_opacity_r(p,color,gain=2.20)
+            group=r.randrange(3)
+            strength=_seam_wear_strength_r10e(a,b,x,y)
+            # Sixteenth-step material sharing bounds the node/object cost.
+            # Retained W5 regions take their exact original material.
+            level=1. if strength==1. else max(1.,min(16.,round(strength*16)))/16.
+            color=palette[group]
+            if level!=1.:
+                color=color[:6]+format(round(int(color[6:8],16)*level),'02x')
+            groups[group].append((pts,color))
+    for shapes in groups:
+        colors=[]
+        for shape,color in shapes:
+            _poly(p,shape,color)
+            if color not in colors:colors.append(color)
+        for color in colors:
+            _material_wear(p,color,.25,.54,.34)
+            _broken_paint_opacity_r(p,color,gain=2.20)
+
 
 
 def _vault_cool_field_q(p, fill):
@@ -904,6 +966,152 @@ def draw_room_sun_annotation(p):
         p.line(q,(.48,.38,.22,.025*strength),1.80)
         p.line(q,(.48,.38,.22,.090*strength),1.15)
         p.line(q,(.392,.314,.176,.500*strength),.58)
+
+
+"""Deterministic pigment composition on the retained native floor strokes.
+
+This is an isolated renderer experiment. Authoring curves, geometry, UVs,
+camera, illumination and contact field remain fixed. Layer alpha is composed
+in the floor's RGB shader rather than sampled through many transparent
+surfaces. No images, raster masks or additional geometry are used.
+"""
+import math
+import bpy
+
+_floor_mark_version='V1_floor_mark_pigment_isolated_r10e_1'
+
+_floor_mark_diagonal=[626.,337.,(614.,357.,604.,372.,596.,389.),(583.,413.,562.,446.,550.,466.),(545.,477.)]
+_floor_mark_front_arc=[210.,383.,(248.,411.,425.,448.,609.,456.),(765.,467.,889.,472.,1070.,466.)]
+_floor_mark_long_diagonal=[-120.,443.,(148.,419.,376.,381.,574.,344.)]
+_floor_mark_underlay_divisions=[
+    [-250.,348.,(311.,324.),(744.,334.),(1240.,351.)],
+    [-250.,380.,(300.,338.),(711.,348.),(1240.,363.)],
+    [-250.,454.,(233.,390.),(576.,344.),(812.,322.)],
+    [299.,323.,(87.,353.),(-180.,396.)],
+    [761.,322.,(893.,349.),(1093.,394.)],
+]
+
+def _floor_mark_point(a,b,c,d,t):
+    q=1-t
+    return tuple(q*q*q*a[i]+3*q*q*t*b[i]+3*q*t*t*c[i]+t*t*t*d[i] for i in range(2))
+
+def _floor_mark_polyline(path,tolerance=.06):
+    points=[tuple(path[:2])]
+    def flatten(a,b,c,d):
+        chord=math.dist(a,d)
+        cross=lambda p:abs((d[0]-a[0])*(p[1]-a[1])-(d[1]-a[1])*(p[0]-a[0]))/max(chord,1e-9)
+        if max(cross(b),cross(c))<=tolerance:
+            points.append(d);return
+        ab=tuple((a[i]+b[i])*.5 for i in range(2));bc=tuple((b[i]+c[i])*.5 for i in range(2));cd=tuple((c[i]+d[i])*.5 for i in range(2))
+        abc=tuple((ab[i]+bc[i])*.5 for i in range(2));bcd=tuple((bc[i]+cd[i])*.5 for i in range(2));m=tuple((abc[i]+bcd[i])*.5 for i in range(2))
+        flatten(a,ab,abc,m);flatten(m,bcd,cd,d)
+    for seg in path[2:]:
+        if len(seg)==2: points.append(tuple(seg))
+        else:flatten(points[-1],tuple(seg[:2]),tuple(seg[2:4]),tuple(seg[4:6]))
+    return points
+
+def _floor_mark_linear(c):return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+
+def _floor_mark_make_group():
+    name='GravityFloorMarkPigmentR10E'
+    if name in bpy.data.node_groups:return bpy.data.node_groups[name]
+    group=bpy.data.node_groups.new(name,'ShaderNodeTree')
+    group.interface.new_socket(name='Ground',in_out='INPUT',socket_type='NodeSocketColor')
+    group.interface.new_socket(name='Color',in_out='OUTPUT',socket_type='NodeSocketColor')
+    n,l=group.nodes,group.links
+    inp=n.new('NodeGroupInput');out=n.new('NodeGroupOutput')
+    uv=n.new('ShaderNodeUVMap');uv.uv_map='CanvasUV'
+    sep=n.new('ShaderNodeSeparateXYZ');l.new(uv.outputs['UV'],sep.inputs[0]);x,y=sep.outputs['X'],sep.outputs['Y']
+    def mathnode(op,*args):
+        node=n.new('ShaderNodeMath');node.operation=op
+        for i,v in enumerate(args):
+            if isinstance(v,(float,int)):node.inputs[i].default_value=v
+            else:l.new(v,node.inputs[i])
+        return node.outputs[0]
+    def line_distance(path):
+        pts=_floor_mark_polyline(path);minimum=None
+        for a,b in zip(pts,pts[1:]):
+            dx,dy=b[0]-a[0],b[1]-a[1];den=dx*dx+dy*dy
+            xx=mathnode('SUBTRACT',x,a[0]);yy=mathnode('SUBTRACT',y,a[1])
+            t=mathnode('DIVIDE',mathnode('ADD',mathnode('MULTIPLY',xx,dx),mathnode('MULTIPLY',yy,dy)),den)
+            t=mathnode('MINIMUM',mathnode('MAXIMUM',t,0.),1.)
+            rx=mathnode('SUBTRACT',xx,mathnode('MULTIPLY',t,dx));ry=mathnode('SUBTRACT',yy,mathnode('MULTIPLY',t,dy))
+            d2=mathnode('ADD',mathnode('MULTIPLY',rx,rx),mathnode('MULTIPLY',ry,ry))
+            minimum=d2 if minimum is None else mathnode('MINIMUM',minimum,d2)
+        return mathnode('SQRT',minimum)
+    def ellipse_distance(cx,cy,a,b,angle):
+        dx=mathnode('SUBTRACT',x,cx);dy=mathnode('SUBTRACT',y,cy);c,s=math.cos(angle),math.sin(angle)
+        xx=mathnode('ADD',mathnode('MULTIPLY',dx,c),mathnode('MULTIPLY',dy,s))
+        yy=mathnode('ADD',mathnode('MULTIPLY',dx,-s),mathnode('MULTIPLY',dy,c))
+        xx=mathnode('ABSOLUTE',xx);yy=mathnode('ABSOLUTE',yy)
+        theta=mathnode('ARCTAN2',mathnode('MULTIPLY',yy,a),mathnode('MULTIPLY',xx,b))
+        # Solve the nearest ellipse point within the narrow existing ribbon.
+        # The previous first-order implicit distance lost ~0.4 design pixels
+        # near the high-curvature tips. No per-frame correction is involved.
+        for _ in range(4):
+            sn=mathnode('SINE',theta);cs=mathnode('COSINE',theta)
+            first=mathnode('ADD',mathnode('MULTIPLY',mathnode('MULTIPLY',sn,cs),b*b-a*a),
+                mathnode('SUBTRACT',mathnode('MULTIPLY',mathnode('MULTIPLY',xx,sn),a),mathnode('MULTIPLY',mathnode('MULTIPLY',yy,cs),b)))
+            second=mathnode('ADD',mathnode('MULTIPLY',mathnode('SUBTRACT',mathnode('MULTIPLY',cs,cs),mathnode('MULTIPLY',sn,sn)),b*b-a*a),
+                mathnode('ADD',mathnode('MULTIPLY',mathnode('MULTIPLY',xx,cs),a),mathnode('MULTIPLY',mathnode('MULTIPLY',yy,sn),b)))
+            theta=mathnode('MINIMUM',mathnode('MAXIMUM',mathnode('SUBTRACT',theta,mathnode('DIVIDE',first,mathnode('MAXIMUM',second,1e-7))),0.),math.pi*.5)
+        rx=mathnode('SUBTRACT',xx,mathnode('MULTIPLY',mathnode('COSINE',theta),a))
+        ry=mathnode('SUBTRACT',yy,mathnode('MULTIPLY',mathnode('SINE',theta),b))
+        return mathnode('SQRT',mathnode('ADD',mathnode('MULTIPLY',rx,rx),mathnode('MULTIPLY',ry,ry)))
+    def ramp(socket,stops):
+        node=n.new('ShaderNodeValToRGB');node.color_ramp.interpolation='LINEAR'
+        for i,(pos,value) in enumerate(stops):
+            e=node.color_ramp.elements[i] if i<2 else node.color_ramp.elements.new(pos)
+            e.position=pos;e.color=(value,value,value,1.)
+        l.new(socket,node.inputs[0]);return node.outputs['Color']
+    def pigment(color,distance,width,alpha,under):
+        # A quarter-design-pixel shoulder only regularizes the field boundary;
+        # retained stroke mesh silhouettes provide actual camera antialiasing.
+        profile=mathnode('MINIMUM',mathnode('MAXIMUM',mathnode('DIVIDE',mathnode('SUBTRACT',width*.5+.12,distance),.24),0.),1.)
+        fac=mathnode('MULTIPLY',profile,alpha)
+        node=n.new('ShaderNodeMixRGB');node.blend_type='MIX';l.new(fac,node.inputs[0]);l.new(under,node.inputs[1]);node.inputs[2].default_value=tuple(_floor_mark_linear(int(color[i:i+2],16)/255.) for i in (0,2,4))+(1.,)
+        return node.outputs[0]
+    diagonal=line_distance(_floor_mark_diagonal);front=line_distance(_floor_mark_front_arc);long=line_distance(_floor_mark_long_diagonal)
+    color=inp.outputs['Ground']
+    # Retain the faint divisions underneath these opaque strips at crossings.
+    # Their original geometry remains visible outside the primary marks.
+    for path in _floor_mark_underlay_divisions:
+        color=pigment('a6b1cb',line_distance(path),.7,7/255.,color)
+    t=mathnode('DIVIDE',mathnode('SUBTRACT',y,337.),143.)
+    # Preserve the exact existing width/opacity family and paint order.
+    for width,byte in [(8.,2),(6.,3),(4.4,4),(2.9,5),(1.5,5)]:
+        a=ramp(t,[(0.,0.),(.24,byte/255.),(.68,byte/255.),(.86,3/255.),(1.,0.)])
+        color=pigment('aebdda',diagonal,width,a,color)
+        color=pigment('bbc7dd',front,width,byte/255.,color)
+    for width,byte in [(5.5,2),(3.5,4),(1.7,5)]:color=pigment('a3b2ce',long,width,byte/255.,color)
+    outer=ellipse_distance(638.,363.,286.,37.,.05)
+    for width,byte in [(6.,2),(4.2,3),(2.5,4),(1.1,4)]:color=pigment('b5c1dc',outer,width,byte/255.,color)
+    inner=ellipse_distance(642.,354.,107.,17.,.045)
+    for width,byte in [(3.7,2),(2.1,3),(.8,4)]:color=pigment('b7b0c5',inner,width,byte/255.,color)
+    l.new(color,out.inputs['Color'])
+    group['gravity_version']=_floor_mark_version;group['reference_images']=0
+    group['polyline_segment_counts']=[len(_floor_mark_polyline(p))-1 for p in (_floor_mark_diagonal,_floor_mark_front_arc,_floor_mark_long_diagonal)]
+    return group
+
+def _floor_mark_apply(p, floor_fill, first_order, last_order):
+    base=p._material(floor_fill)
+    material=base.copy();material.name='GravityFloorMarksOpaquePigmentR10E'
+    nodes,links=material.node_tree.nodes,material.node_tree.links
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    before=emission.inputs['Color'].links[0].from_socket
+    links.remove(emission.inputs['Color'].links[0])
+    pigment=nodes.new('ShaderNodeGroup');pigment.node_tree=_floor_mark_make_group()
+    links.new(before,pigment.inputs['Ground']);links.new(pigment.outputs['Color'],emission.inputs['Color'])
+    output=next(n for n in nodes if n.bl_idname=='ShaderNodeOutputMaterial')
+    for link in list(output.inputs['Surface'].links):links.remove(link)
+    links.new(emission.outputs[0],output.inputs['Surface'])
+    material['gravity_floor_mark_pigment']=_floor_mark_version
+    changed=[]
+    for obj in p.collection.all_objects:
+        if obj.type=='MESH' and first_order<int(obj.get('canvas_order',0))<=last_order:
+            obj.data.materials.clear();obj.data.materials.append(material)
+            obj['gravity_floor_mark_pigment']=_floor_mark_version;changed.append(obj.name)
+    return {'version':_floor_mark_version,'objects':changed,'group_nodes':len(pigment.node_tree.nodes),'reference_images':0,'local_renders':0}
 
 
 def draw_room(p):
@@ -1279,6 +1487,7 @@ def draw_room(p):
     # Source floor marks have broad, soft shoulders. The former narrow lines
     # looked like a perspective wire grid, and one continued to the image
     # bottom after the source mark had already faded around y480.
+    floor_marks_first=p._draw_count if hasattr(p,'_draw_count') else 0
     diagonal=[626,337,(614,357,604,372,596,389),
               (583,413,562,446,550,466),(545,477)]
     front_arc=[210,383,(248,411,425,448,609,456),
@@ -1295,6 +1504,9 @@ def draw_room(p):
         p.el(638,363,286,37,None,'b5c1dc'+alpha,width,ang=.05)
     for width,alpha in [(3.7,'02'),(2.1,'03'),(.8,'04')]:
         p.el(642,354,107,17,None,'b7b0c5'+alpha,width,ang=.045)
+
+    if hasattr(p,'_materials'):
+        _floor_mark_apply(p,floor_fill,floor_marks_first,p._draw_count)
 
     # The feet sit in a real irregular, shallow depression. A filled basin and
     # chipped lip reproduce occlusion without concentric wire contours.

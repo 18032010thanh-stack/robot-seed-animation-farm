@@ -1,8 +1,9 @@
-"""V1 R11 + R10D authored art on a skinned, nonplanar 3D support surface.
+"""V1 R11 + R10E authored art on a skinned, nonplanar 3D support surface.
 
 This candidate is confined to the authored RISE shot. It does not replace
 the volumetric runtime. It imports the retained V1 Canvas and R11 drawing
-with the recorded R10C neck/head-boundary and R10D garment corrections. One
+with the recorded R10C neck/head-boundary, R10D garment ownership and R10E
+shared hem/shoulder-section corrections. One
 shared R10D head-phase control drives the early art and native rig while
 retaining the previous torso warp. This candidate
 preserves those authored colours/UVs/contours and binds native triangles to
@@ -33,7 +34,7 @@ from character_native import draw_character, wide_layout
 from volumetric.camera import BASE_LENS, BASE_POSITION, BASE_TARGET, basis, ray_plane
 from volumetric.character import _rise_targets, _skeleton, _hand_bones
 
-VERSION = 'gravity_v1_r11_r10d_art_head_on_skinned_depth_support_candidate_1'
+VERSION = 'gravity_v1_r11_r10e_garment_r10d_head_on_skinned_depth_support_candidate_1'
 GRID = 16.
 LAYER_SEPARATION = .000012
 BOUNDS = (352., 72., 640., 368.)
@@ -343,7 +344,7 @@ def _lift_object(obj, actor, camera, cells, frame, definitions):
     obj['gravity_raster_inputs'] = 0
     obj['gravity_reference_pixels'] = 0
     obj['gravity_source_art_module'] = 'gravity/character_native.py'
-    obj['gravity_source_art_lineage'] = 'V1 R11 + R10C + R10D garment and shared early head control'
+    obj['gravity_source_art_lineage'] = 'V1 R11 + R10C + R10D shared head control + R10E common garment section'
     obj['gravity_native_uv_layers_preserved'] = uv_names
     for name in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'):
         if hasattr(obj, name):
@@ -398,13 +399,13 @@ def build_frame(scene, actor, frame, design_camera=None):
                'maximum_absolute_bind_coordinate_m': max(row['maximum_absolute_bind_coordinate_m'] for row in details),
                'semantic_art_domains': {name: sum(row['anatomical_domain'] == name for row in details) for name in DOMAINS},
                'source_art_modified': True,
-               'source_art_lineage': 'V1 R11 + R10C + R10D garment and shared early head control',
-               'source_art_correction_receipt': 'qa/r10d_integrated_native.json',
-               'isolated_art_candidate': 'research/rise_art_r10d/candidate_receipt.json',
+               'source_art_lineage': 'V1 R11 + R10C + R10D shared head control + R10E common garment section',
+               'source_art_correction_receipt': 'qa/r10e_integrated_native.json',
+               'isolated_art_candidate': 'research/rise_art_r10e/candidate_receipt.json',
                'isolated_head_candidate': 'research/rise_head_motion_r10d/candidate_receipt.json',
                'reference_pixels': 0, 'raster_inputs': 0,
                'status': 'NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL',
-               'limits': ['V1 R11 + R10D authored art is confined to this shot and its modest camera motion.',
+               'limits': ['V1 R11 + R10E authored art is confined to this shot and its modest camera motion.',
                           'Support depth is inferred; a large novel camera rotation needs a new drawing/view.',
                           'Rig-edit response, actual room occlusion and source-frame clips require verification.']}
     return {'objects': objects, 'collection': canvas.collection, 'receipt': receipt,
