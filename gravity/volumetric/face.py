@@ -12,6 +12,13 @@ contours acquire different projection distortion. Each semantic feature now
 has one fixed head-local longitude/latitude and an arc-length tangent chart.
 The same anchors survive expression changes, camera changes and head turns.
 Only authored contours change with expression; there is no view-facing patch.
+R08 tests one fixed inverse projection metric for the eye, brow and mouth
+charts in the rise family. V1 glyphs already contain the authored source-view
+foreshortening; this calibration avoids applying that compression twice.
+Matrices are baked into head-local geometry at build, never recomputed from
+the current camera. Cup controls and expression chronology are unchanged.
+Actual source likeness and other views remain unapproved.
+
 Feature states remain deliberately graphic. Do not add a nose, ears or
 realistic eyeballs to this character.
 
@@ -38,7 +45,7 @@ except ImportError:  # Entry points add gravity/ directly to sys.path.
     import head_native as legacy
 
 
-FACE_VERSION = "gravity_v1_surface_face_5_cup_round_brows"
+FACE_VERSION = "gravity_v1_r08_metric_calibrated_rise_charts"
 DESIGN_RADIUS = 56.5
 FACE_CENTRE_X = 22.0
 INK = legacy.INK
@@ -62,6 +69,10 @@ SURFACE_ANCHORS = {
     "sweat_residual": ((-44.4, -26.9), (-1.355, .490), (1.20, 1.0)),
     "vein": ((-26.9, -33.6), (-.931715, .670447), (1.05, 1.0)),
 }
+
+# One fixed reference-view tangent metric; stored in head-local authored
+# geometry. No per-frame camera-facing projection or contour regeneration.
+RISE_CHART_CORRECTIONS = {'eye_near': [[0.9529125094413757, 0.00821476336568594], [0.0, 0.9474360346794128]], 'eye_far': [[1.3470993041992188, -0.0314880795776844], [0.12693631649017334, 0.9603863954544067]], 'brow_near': [[0.9930955767631531, -0.03093755804002285], [0.0, 1.0271269083023071]], 'brow_far': [[1.4121686220169067, -0.39899367094039917], [0.13449223339557648, 1.0086917877197266]], 'mouth': [[1.0577937364578247, 0.13552983105182648], [0.05950090289115906, 1.037960171699524]]}
 
 # Cup has a drawn, view-dependent expression layout. Preserve the shared
 # head and rise anchors; cup-only glyphs are shaped once in the same surface
@@ -301,8 +312,12 @@ def _surface_point(x_design, y_design, feature, radius, group_name=None,
     normal = (sl * cp, -cl * cp, sp)
     tangent_x = (cl, sl, 0.0)
     tangent_z = (-sl * sp, cl * sp, cp)
-    u = (x_design - origin_x) * scale_x / DESIGN_RADIUS
-    v = -(y_design - origin_y) * scale_y / DESIGN_RADIUS
+    dx, dy = x_design - origin_x, y_design - origin_y
+    if group_name and group_name.startswith("rise_") and feature in RISE_CHART_CORRECTIONS:
+        chart = RISE_CHART_CORRECTIONS[feature]
+        dx, dy = chart[0][0]*dx + chart[0][1]*dy, chart[1][0]*dx + chart[1][1]*dy
+    u = dx * scale_x / DESIGN_RADIUS
+    v = -dy * scale_y / DESIGN_RADIUS
     cup_scale = (arc_scale_override if arc_scale_override is not None else
                  CUP_ARC_SCALES.get(group_name, {}).get(feature, (1.0, 1.0)))
     u *= cup_scale[0]
@@ -373,6 +388,9 @@ def _project_object(obj, head, radius, group_name):
     obj["gravity_face_design_anchor"] = SURFACE_ANCHORS[feature][0]
     obj["gravity_face_anchor_radians"] = SURFACE_ANCHORS[feature][1]
     obj["gravity_face_arc_scale"] = SURFACE_ANCHORS[feature][2]
+    obj["gravity_face_fixed_metric"] = [value for row in
+        (RISE_CHART_CORRECTIONS.get(feature, ((1.,0.),(0.,1.)))
+         if group_name.startswith("rise_") else ((1.,0.),(0.,1.))) for value in row]
     obj['gravity_face_cup_glyph_scale'] = CUP_ARC_SCALES.get(group_name, {}).get(feature, (1., 1.))
     obj["gravity_face_role"] = "surface_mark"
     obj["gravity_face_edge_fit_vertices"] = 0
@@ -602,19 +620,21 @@ def build_face(head, materials, radius=.57):
                                  for obj in objects if obj.type == "MESH"),
         "cup_brow_curves": sum(obj.type == "CURVE" for objects in groups.values() for obj in objects),
         "semantic_anchors": len(SURFACE_ANCHORS),
+        "rise_fixed_metric_calibration_frame": 8087,
+        "rise_fixed_metric_is_live_camera_dependent": False,
         "head_meshes_created_by_face_module": 0,
         "always_visible_curves": 1,
         "per_frame_geometry_rebuilds": 0,
         "projection": "fixed_semantic_surface_arc_charts_plus_cup_head_local_pose_controls",
         "cup_pose_controls": "continuous_camera_relative_head_yaw; immutable_surface_glyphs",
         "cup_brow_pen": "constant_world_radius; centreline_length_independent; real_head_occlusion",
-        "validation": "R05_CUP_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
+        "validation": "R08_RISE_METRIC_CHARTS_REQUIRE_GITHUB_KEYS_AND_MOTION",
     }
     head["gravity_face_version"] = FACE_VERSION
     head["gravity_face_local_front"] = "-Y"
     head["gravity_face_reuses_v1"] = "head_native authored feature paths and 8058-8117 timing"
     head["gravity_face_structure"] = json.dumps(face["stats"], sort_keys=True)
-    head["gravity_face_anchor_calibration"] = "rise_R02_preserved; cup_R04_pose_space_corrective_source7954_7969_7994; multiview_QA_pending"
+    head["gravity_face_anchor_calibration"] = "rise_R08_fixed_metric_at8087; cup_R04_controls_preserved; multiview_QA_pending"
     set_expression(face, 8058)
     face["keyframe_expressions"] = True
     return face

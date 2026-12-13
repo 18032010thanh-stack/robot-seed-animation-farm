@@ -19,39 +19,35 @@
   "full_video_rendered": false,
   "full_video_qa_passes_completed": 0,
   "latest_completed_actual": {
-    "revision": "VOLUME_R06_FOUR_KEY_GATE",
-    "run": 49074607755,
-    "commit": "3cb81775b1f949fffda1f785333ddb038d2770d9",
-    "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
-    "frames": [
-      7954,
-      7969,
-      8058,
-      8117
-    ],
-    "technical_render": "SUCCESS",
-    "visual_status": "FAIL",
-    "qa": "qa/volume_r06_actual_review.json",
-    "native_archive": "qa/volume_r06_native_archive.json",
-    "archive_live_api_verified": true
-  },
-  "current_implementation": {
-    "revision": "VOLUME_R07_CANDIDATE",
-    "status": "BUILD_ONLY_PASS_PREPARED_FOR_GITHUB_FOUR_KEY_GATE",
+    "revision": "VOLUME_R07_FOUR_KEY_GATE",
+    "run": 49076349723,
+    "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
     "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
-    "changes": [
-      "One waist-seat-crotch-two-leg cage replaces five disconnected trouser pieces.",
-      "Shared cloth Solidify policy disables unbounded even-offset angle compensation.",
-      "Preserve native per-corner floor pigment through3D surface transfer; no floor geometry change."
-    ],
-    "planned_risk_frames": [
+    "frames": [
       7990,
       8058,
       8064,
       8117
     ],
-    "integrated_build_receipt": "qa/volume_r07_integrated_cloth_build.json",
-    "floor_build_receipt": "qa/volume_r07_floor_attribute_build.json"
+    "technical_render": "SUCCESS",
+    "visual_status": "ROOT_CAUSE_GAINS_SCENE_GRAPHICS_FAIL",
+    "qa": "qa/volume_r07_actual_review.json",
+    "native_archive": "qa/volume_r07_native_archive.json",
+    "archive_live_api_verified": true
+  },
+  "current_implementation": {
+    "revision": "VOLUME_R08_FACE_CANDIDATE",
+    "status": "FACE_BUILD_CALIBRATION_COMPLETE_PREPARED_FOR_GITHUB_THREE_KEY_GATE",
+    "source_sha256": "25eb0c7f5e3bea66218e12c6195a019cf41e291ef5e61931ae51dd4b0c4fa6ff",
+    "changes": [
+      "Fixed rise-family head-local chart metric; scene geometry/pose/camera unchanged."
+    ],
+    "planned_risk_frames": [
+      8058,
+      8087,
+      8117
+    ],
+    "build_receipt": "qa/volume_r08_face_chart_build.json"
   },
   "verified_milestones": {
     "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
@@ -60,7 +56,8 @@
     "actual_r04": "Six GitHub keys at7954/7969/7974/7994/8058/8117 reviewed; graphics FAIL. See qa/volume_r04_actual_review.json.",
     "actual_r05": "False wrist outline bands removed by native visible contour rendering; brow stroke and return-wall native paint improved. Palms, neck, garments, source lighting and cup overlap remain unapproved.",
     "preservation": "R05motion8nativeZIPs+manifest and R06two nativeZIPs+manifest verified in separate draft GitHub checkpoint releases. Original V1 source retained. No reference pixels/audio uploaded as public render assets.",
-    "audio": "Original source audio and exact source-offset PCM slices preserved privately; no subjective listening PASS in this takeover."
+    "audio": "Original source audio and exact source-offset PCM slices preserved privately; no subjective listening PASS in this takeover.",
+    "actual_r07": "Large shirt spikes gone at exact7990/8064; rear-bank black band corrected; trouser root rims removed. These root-cause gains do not establish scene/film likeness."
   },
   "production_manifest": "production_manifest.json",
   "production_state": {
@@ -72,7 +69,7 @@
     "new_volumetric_diagnostics_are_not_final_routes": true
   },
   "next": [
-    "Render R07 exact temporal-risk and lower-body keys; review against source and prior actuals.",
+    "RenderR08three expressions and compare native actual results; do not accept geometrybbox as source approval.",
     "Finish bounded coupled cup/hand solver feasibility without independent wrist-depth patching.",
     "Resolve shirt coverage, ground contact, actor silhouette, facial deformation, lighting and environment deviations by shared cause.",
     "Validate complete scene closure8118–8265 and actual source multiview shots.",
@@ -93,7 +90,8 @@
     "technical_research": "docs/TECHNICAL_METHOD_RESEARCH.md",
     "legacy_checkpoint": "qa/checkpoint_before_volume_r06.json",
     "r06_method": "docs/VOLUME_R06_METHOD_AND_GATE.md",
-    "r07_method": "docs/VOLUME_R07_CLOTH_GATE.md"
+    "r07_method": "docs/VOLUME_R07_CLOTH_GATE.md",
+    "r08_method": "docs/VOLUME_R08_FACE_CHART_GATE.md"
   },
   "history": "All earlier code and QA remain in Git history and referenced records. V2 source and methods are excluded.",
   "completed_motion_diagnostic": {
@@ -115,5 +113,10 @@
     "completion": "qa/volume_r05m_completion.json",
     "native_archive": "qa/volume_r05m_native_archive.json",
     "archive_live_api_verified": true
-  }
+  },
+  "parallel_private_work": [
+    "New garment pattern, pinned uppercloth and lowerpanel contact/bake.",
+    "Bowl-local whole-surface grasp asset after both global coupled trials failed.",
+    "Actual source8266–8315 downward camera/body-extension route."
+  ]
 }

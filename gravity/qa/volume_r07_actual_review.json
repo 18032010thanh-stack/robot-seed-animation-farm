@@ -1,0 +1,117 @@
+{
+  "status": "ACTUAL_R07_ROOT_CAUSE_GAINS_SCENE_GRAPHICS_FAIL",
+  "run": 49076349723,
+  "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
+  "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+  "frames": [
+    7990,
+    8058,
+    8064,
+    8117
+  ],
+  "technical": "All4native frames have verified hashes/size/provenance; workflow delivery and draft native archive succeeded. Root viewed all4full-resolution PNGs.",
+  "receipts": [
+    {
+      "artifact": 16660566837,
+      "artifact_sha256": "61348a4ae0b66ce637ae3ff821a81212bcb9e2251cd8cb12b6d38919a7c50ca5",
+      "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+      "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
+      "frames": [
+        {
+          "frame": 8058,
+          "path": "private_qa/r07_keys/GRAVITY_VOLUME_R07_F008058.png",
+          "sha256": "2a3a7ebe0b1743c2a3320fa2033e738a5db98ed4d61709344385e93bce919824",
+          "render_seconds": 48.38591452700001
+        }
+      ]
+    },
+    {
+      "artifact": 16659728775,
+      "artifact_sha256": "f148fe046e8715fe8b78a206e6873c19d2f4fc0e4e357c61c4ec7b19b2333a17",
+      "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+      "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
+      "frames": [
+        {
+          "frame": 8064,
+          "path": "private_qa/r07_keys/GRAVITY_VOLUME_R07_F008064.png",
+          "sha256": "0842354eb42ebc8ea6efac85485524f3d21bd3185f50b4556576875d6de87fdb",
+          "render_seconds": 48.49653230999999
+        }
+      ]
+    },
+    {
+      "artifact": 16659419867,
+      "artifact_sha256": "157360b5ca778307aca8417b28bf71e5050060b5226a932773f436a5300ef3db",
+      "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+      "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
+      "frames": [
+        {
+          "frame": 8117,
+          "path": "private_qa/r07_keys/GRAVITY_VOLUME_R07_F008117.png",
+          "sha256": "c5800006587cf6d20ab6399936406ecbde8c4835325d07cfb9bc2d960f3a983e",
+          "render_seconds": 49.21622900299997
+        }
+      ]
+    },
+    {
+      "artifact": 16660267690,
+      "artifact_sha256": "da75a37c4bde11156e33bea96a2081233e99672be34eec887ebd9f269e9bf4b9",
+      "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+      "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
+      "frames": [
+        {
+          "frame": 7990,
+          "path": "private_qa/r07_keys/GRAVITY_VOLUME_R07_F007990.png",
+          "sha256": "b8b30a212b718e7258c65db474e0d6c06e384604e0cd2e7cc901787128079d82",
+          "render_seconds": 30.307748024999995
+        }
+      ]
+    }
+  ],
+  "actual_findings": [
+    {
+      "keys": [
+        7990,
+        8064
+      ],
+      "result": "The large transient triangle/line present in the R05 same-frame shirt is absent after bounded thickness policy.",
+      "limit": "Does not certify all adjacent frames; small sleeve/armhole nicks remain."
+    },
+    {
+      "keys": [
+        8058,
+        8064,
+        8117
+      ],
+      "result": "Opaque black rear-floor bank recovered native pigment without changing its geometry or foot position.",
+      "limit": "Foot exposure, basin shape, floor highlight/shadow, pigment/source fidelity remain open."
+    },
+    {
+      "keys": [
+        8058,
+        8064,
+        8117
+      ],
+      "result": "Shared trousers eliminate old proximal tube rims and reduce thigh bulk.",
+      "limit": "Shirt lower panel still lies behind thighs; waist/crotch silhouette differs and lower-panel/skin visibility at8117 needs garment correction. No final clothing approval."
+    },
+    {
+      "keys": [
+        7990
+      ],
+      "result": "Shared palm topology and native steam remain implemented.",
+      "limit": "Straight staggered fingers, bowl exposure, neck/shoulder proportions, elbow composition and source lighting remain major deviations."
+    }
+  ],
+  "decision": {
+    "shared_Solidify_root_fix": "RETAIN_ACTUAL_KEY_IMPROVEMENT",
+    "native_color_transfer_fix": "RETAIN_ACTUAL_KEY_IMPROVEMENT",
+    "connected_pants": "RETAIN_CANDIDATE_FOR_SHARED_GARMENT_WORK_NOT_APPROVED",
+    "scene_graphics": "FAIL",
+    "continuous_motion": "NOT_RENDERED_FOR_THIS_REVISION",
+    "full_film_qa_passes": 0,
+    "final_approved_frames": 0
+  },
+  "archive_receipt": "volume_r07_native_archive.json",
+  "archive_live_API_verified": true
+}

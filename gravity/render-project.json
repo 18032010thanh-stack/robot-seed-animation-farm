@@ -14,7 +14,7 @@
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-volumetric-R07-shared-pants-bounded-cloth-native-pigment-CyclesCPU16-Standard-1080p",
+  "quality_identity": "v1-volumetric-R08-fixed-metric-rise-face-CyclesCPU16-Standard-1080p",
   "shared_dependencies": [
     "volumetric/*.py",
     "build_volume.py",
@@ -28,48 +28,14 @@
     "rise_fx.py"
   ],
   "limits": {
-    "runners": 4,
+    "runners": 3,
     "batch_seconds": 220,
     "runner_setup_seconds": 60,
     "chunk_timeout_seconds": 900
   },
   "shots": [
     {
-      "id": "G_CUP_VOLUME_R07_F007990",
-      "frames": [
-        7990,
-        7990
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "volumetric/character.py",
-        "volumetric/face.py"
-      ],
-      "seconds_per_frame": 45,
-      "startup_seconds": 50,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_volume.py",
-        "--",
-        "--shot",
-        "cup",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene"
-      ]
-    },
-    {
-      "id": "G_RISE_VOLUME_R07_F008058",
+      "id": "G_RISE_VOLUME_R08_F008058",
       "frames": [
         8058,
         8058
@@ -103,10 +69,10 @@
       ]
     },
     {
-      "id": "G_RISE_VOLUME_R07_F008064",
+      "id": "G_RISE_VOLUME_R08_F008087",
       "frames": [
-        8064,
-        8064
+        8087,
+        8087
       ],
       "range_mode": "whole",
       "dependencies": [
@@ -137,7 +103,7 @@
       ]
     },
     {
-      "id": "G_RISE_VOLUME_R07_F008117",
+      "id": "G_RISE_VOLUME_R08_F008117",
       "frames": [
         8117,
         8117

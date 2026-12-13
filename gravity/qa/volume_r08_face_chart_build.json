@@ -1,0 +1,317 @@
+{
+  "status": "PRIVATE_METRIC_CHART_HYPOTHESIS_NO_RENDER_OR_SOURCE_PASS",
+  "basis_blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r05m_b003/outputs/volume-e679e999e91b171e/rise_8080_8090_animated.blend",
+  "basis_blend_sha256": "f2cac7a112dc51b21a31b00cb7d2937cd216704dc25bbdfb60cee378a917fb1b",
+  "basis_face_sha256": "0ba6319cb203b8b2ece59497caf43f7bb78b1a5701911c75b36dbab683bc6570",
+  "candidate_sha256": "8d3bd9de7adcd9eda1c96ca5f578d59677eed4e3dcee3dc3ffed5b3b09d3dbb3",
+  "calibration_frame": 8087,
+  "head_bbox_size_px": [
+    227.37060546875,
+    227.42645263671875
+  ],
+  "design_pixel_scale": 2.012376363298534,
+  "method": "Existing V1 glyphs already encode source-view foreshortening. Test one fixed local inverse projection Jacobian per semantic chart, keeping anchor positions and head/camera unchanged. The matrix is baked once into curved3D feature geometry, not evaluated from each live camera. Compare against native baseline feature bounds; this cannot establish source-fidelity or other-view success.",
+  "calibration": [
+    {
+      "feature": "eye_near",
+      "existing_jacobian": [
+        [
+          2.11181640625,
+          -0.018310546875
+        ],
+        [
+          0.0,
+          2.1240234375
+        ]
+      ],
+      "shape_correction": [
+        [
+          0.9529125094413757,
+          0.00821476336568594
+        ],
+        [
+          0.0,
+          0.9474360346794128
+        ]
+      ],
+      "determinant": 4.4855475425720215
+    },
+    {
+      "feature": "eye_far",
+      "existing_jacobian": [
+        [
+          1.4892578125,
+          0.048828125
+        ],
+        [
+          -0.19683837890625,
+          2.08892822265625
+        ]
+      ],
+      "shape_correction": [
+        [
+          1.3470993041992188,
+          -0.0314880795776844
+        ],
+        [
+          0.12693631649017334,
+          0.9603863954544067
+        ]
+      ],
+      "determinant": 3.1205639839172363
+    },
+    {
+      "feature": "brow_near",
+      "existing_jacobian": [
+        [
+          2.0263671875,
+          0.06103515625
+        ],
+        [
+          0.0,
+          1.959228515625
+        ]
+      ],
+      "shape_correction": [
+        [
+          0.9930955767631531,
+          -0.03093755804002285
+        ],
+        [
+          0.0,
+          1.0271269083023071
+        ]
+      ],
+      "determinant": 3.970116376876831
+    },
+    {
+      "feature": "brow_far",
+      "existing_jacobian": [
+        [
+          1.373291015625,
+          0.543212890625
+        ],
+        [
+          -0.18310546875,
+          1.922607421875
+        ]
+      ],
+      "shape_correction": [
+        [
+          1.4121686220169067,
+          -0.39899367094039917
+        ],
+        [
+          0.13449223339557648,
+          1.0086917877197266
+        ]
+      ],
+      "determinant": 2.73976469039917
+    },
+    {
+      "feature": "mouth",
+      "existing_jacobian": [
+        [
+          1.91650390625,
+          -0.250244140625
+        ],
+        [
+          -0.10986328125,
+          1.953125
+        ]
+      ],
+      "shape_correction": [
+        [
+          1.0577937364578247,
+          0.13552983105182648
+        ],
+        [
+          0.05950090289115906,
+          1.037960171699524
+        ]
+      ],
+      "determinant": 3.715679168701172
+    }
+  ],
+  "baseline": {
+    "eye_near": {
+      "bbox": [
+        1070.7451171875,
+        403.50140380859375,
+        1108.715576171875,
+        437.5686340332031
+      ],
+      "width": 37.970458984375,
+      "height": 34.067230224609375,
+      "center": [
+        1089.7303466796875,
+        420.53501892089844
+      ]
+    },
+    "eye_far": {
+      "bbox": [
+        1141.191162109375,
+        401.5499267578125,
+        1162.1746826171875,
+        437.3439025878906
+      ],
+      "width": 20.9835205078125,
+      "height": 35.793975830078125,
+      "center": [
+        1151.6829223632812,
+        419.44691467285156
+      ]
+    },
+    "brow_near": {
+      "bbox": [
+        1070.7432861328125,
+        382.1256408691406,
+        1112.41357421875,
+        412.977294921875
+      ],
+      "width": 41.6702880859375,
+      "height": 30.851654052734375,
+      "center": [
+        1091.5784301757812,
+        397.5514678955078
+      ]
+    },
+    "brow_far": {
+      "bbox": [
+        1147.4384765625,
+        378.997802734375,
+        1163.879150390625,
+        412.1622619628906
+      ],
+      "width": 16.440673828125,
+      "height": 33.164459228515625,
+      "center": [
+        1155.6588134765625,
+        395.5800323486328
+      ]
+    },
+    "mouth": {
+      "bbox": [
+        1097.1326904296875,
+        453.9700927734375,
+        1142.6072998046875,
+        475.0111999511719
+      ],
+      "width": 45.474609375,
+      "height": 21.041107177734375,
+      "center": [
+        1119.8699951171875,
+        464.4906463623047
+      ]
+    }
+  },
+  "candidate": {
+    "eye_near": {
+      "bbox": [
+        1071.4906005859375,
+        404.783447265625,
+        1107.7755126953125,
+        437.078369140625
+      ],
+      "width": 36.284912109375,
+      "height": 32.294921875,
+      "center": [
+        1089.633056640625,
+        420.930908203125
+      ],
+      "center_shift_from_baseline_px": [
+        -0.0972900390625,
+        0.3958892822265625
+      ]
+    },
+    "eye_far": {
+      "bbox": [
+        1136.054443359375,
+        403.44525146484375,
+        1165.6036376953125,
+        437.01629638671875
+      ],
+      "width": 29.5491943359375,
+      "height": 33.571044921875,
+      "center": [
+        1150.8290405273438,
+        420.23077392578125
+      ],
+      "center_shift_from_baseline_px": [
+        -0.8538818359375,
+        0.7838592529296875
+      ]
+    },
+    "brow_near": {
+      "bbox": [
+        1071.022705078125,
+        381.8917541503906,
+        1111.70751953125,
+        413.5653991699219
+      ],
+      "width": 40.684814453125,
+      "height": 31.67364501953125,
+      "center": [
+        1091.3651123046875,
+        397.72857666015625
+      ],
+      "center_shift_from_baseline_px": [
+        -0.21331787109375,
+        0.1771087646484375
+      ]
+    },
+    "brow_far": {
+      "bbox": [
+        1135.19189453125,
+        379.9774475097656,
+        1168.9771728515625,
+        412.5538635253906
+      ],
+      "width": 33.7852783203125,
+      "height": 32.576416015625,
+      "center": [
+        1152.0845336914062,
+        396.2656555175781
+      ],
+      "center_shift_from_baseline_px": [
+        -3.57427978515625,
+        0.6856231689453125
+      ]
+    },
+    "mouth": {
+      "bbox": [
+        1096.0513916015625,
+        454.3883361816406,
+        1143.29931640625,
+        474.85540771484375
+      ],
+      "width": 47.2479248046875,
+      "height": 20.467071533203125,
+      "center": [
+        1119.6753540039062,
+        464.6218719482422
+      ],
+      "center_shift_from_baseline_px": [
+        -0.19464111328125,
+        0.1312255859375
+      ]
+    }
+  },
+  "known_reference_far_brow_width_px": 29,
+  "source_width_qualification": "Approximate source connected ink-component width from prior independent dense8080-8090 review; not an identical geometry-boundary measurement.",
+  "expression_timing_change": "Source-observed first cup smile7989 and closed eyes7991; intermediate blink progression still unimplemented.",
+  "local_render": false,
+  "main_source_changed": false,
+  "integration": {
+    "source_candidate_sha256": "8d3bd9de7adcd9eda1c96ca5f578d59677eed4e3dcee3dc3ffed5b3b09d3dbb3",
+    "integrated_face_sha256": "a603f35649050024cbf39e5febfbad0e956d0ecfee36a89841b7cc597579b33b",
+    "differences": [
+      "Version/provenance text updated.",
+      "Private timing-threshold edits excluded from integration; cup chronology staysR07.",
+      "Fixed chart coefficients/calibration frame emitted as inspectable object/face metadata."
+    ],
+    "geometry_chart_coefficients_unchanged": true,
+    "status": "R08_UNRENDERED_GITHUB_CANDIDATE",
+    "native_source_sha256": "25eb0c7f5e3bea66218e12c6195a019cf41e291ef5e61931ae51dd4b0c4fa6ff"
+  }
+}

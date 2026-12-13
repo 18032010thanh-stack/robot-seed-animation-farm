@@ -1,0 +1,6045 @@
+{
+  "schema": "gravity-private-cup-coupled-solver/1",
+  "hypothesis": "H1_GLOBAL_SCALE",
+  "status": "NOT_APPROVED_NATIVE_VALIDATION_PENDING",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "hypothesis_definition": "Same constraints and actual anatomy; one constant global bowl scale in[.70,1.10]. No per-frame scale.",
+  "budget": {
+    "max_unique_model_evaluations": 900,
+    "max_seconds": 150.0,
+    "phase_I_max_nfev": 8,
+    "phase_II_max_iterations": 12
+  },
+  "actual_model_evaluations": 900,
+  "elapsed_seconds": 61.30110283900103,
+  "phases": [
+    {
+      "phase": "I_explicit_feasibility_slacks",
+      "success": false,
+      "status": 0,
+      "message": "The maximum number of function evaluations is exceeded.",
+      "nfev": 8
+    },
+    {
+      "phase": "II_shared_nonlinear_constraints",
+      "status": "BUDGET_REACHED"
+    }
+  ],
+  "selected_by": "Minimum sum of squared hard-constraint violation, then source/motion objective; this does not confer feasibility.",
+  "best_evaluation": 453,
+  "initialization_parameters": [
+    0.18598927751509553,
+    -0.031047694362672962,
+    0.009896869932132901,
+    -0.07298070373375642,
+    0.014048067694928612,
+    -0.005412118299044977,
+    0.7214039635493503,
+    -0.06982075672450816,
+    0.11000193186293661,
+    0.42385311816726845,
+    0.00686102920857512,
+    0.08596923277948765,
+    0.3052488171900096,
+    0.031607683956552224,
+    0.13402921784097455,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -2.1307963267948966,
+    0.055,
+    -1.0107963267948965,
+    0.055,
+    0.0,
+    -0.35,
+    0.0,
+    -0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.86
+  ],
+  "parameters": [
+    -0.11872213834085904,
+    0.03752751481099874,
+    -0.08288598455335146,
+    0.16323014533161295,
+    0.014109783668985278,
+    -0.3607399723045186,
+    0.5591915339399687,
+    -0.06949246471169591,
+    -0.09430391648748356,
+    0.33186660509527033,
+    -0.04845276379677631,
+    -0.056552901305414016,
+    -0.08064656171058117,
+    -0.035784564830430805,
+    -0.3324748735551695,
+    0.011263437280696724,
+    0.14966976860022493,
+    -0.1772596434456958,
+    -0.1855862351614251,
+    0.10785301719528657,
+    -0.35545307336555837,
+    -0.05030584435590729,
+    0.07602992470246764,
+    0.03977805683178762,
+    -2.2945844435542186,
+    0.0796403896093352,
+    -0.8285661142107413,
+    0.06540204730233899,
+    0.10058836519847002,
+    -0.29338930369812116,
+    -0.21460467105989378,
+    -0.396916486824377,
+    0.21885755071491722,
+    0.27904600440422844,
+    0.2849516588877683,
+    0.6956743958371951,
+    0.27995970956861355,
+    0.29428884777652675,
+    0.2831984317599874,
+    0.4859838172540156,
+    0.24999999999999276,
+    0.2500000000000019,
+    -2.5556315667015617e-15,
+    -7.099510098473741e-15,
+    -0.5475729813948641,
+    8.445952375275901e-15,
+    -0.0015982160259286975,
+    0.19155074463772243,
+    0.852410531326955
+  ],
+  "parameter_bounds": [
+    [
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.85,
+      -0.8,
+      -0.85,
+      -0.85,
+      -0.8,
+      -0.85,
+      -0.85,
+      -0.8,
+      -3.061592653589793,
+      -0.012,
+      -1.5207963267948965,
+      -0.012,
+      -0.7,
+      -1.0,
+      -0.7,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -2.6,
+      -2.6,
+      -2.6,
+      -2.6,
+      -2.6,
+      -2.6,
+      0.7
+    ],
+    [
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.85,
+      0.8,
+      0.85,
+      0.85,
+      0.8,
+      0.85,
+      0.85,
+      0.8,
+      -1.6207963267948966,
+      0.11,
+      -0.08,
+      0.11,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      1.15,
+      0.9,
+      0.9,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      2.6,
+      1.1
+    ]
+  ],
+  "global_bowl_scale": 0.852410531326955,
+  "physical_bowl_dimensions_m": [
+    0.35801242315732107,
+    0.35801242315732107,
+    0.23015084345827785
+  ],
+  "train_bowl_hand_keys": [
+    7954,
+    7964,
+    7969,
+    7974,
+    7994
+  ],
+  "held_out_bowl_hand_keys": [
+    7959,
+    7984
+  ],
+  "held_out_scope_caveat": "Existing fixed camera/head calibration used head observations at held-out keys. Only bowl/hand targets were excluded from the solve objective; no claim of independent camera recovery.",
+  "hard_proxy_constraints_pass": false,
+  "hard_proxy_failure_groups": {
+    "l_late_crop_x_upper": {
+      "minimum_normalized_slack": -0.7835322327962353,
+      "failed_constraints": 1
+    },
+    "l_late_elbow_crop": {
+      "minimum_normalized_slack": -0.07586822799660999,
+      "failed_constraints": 1
+    },
+    "l_late_forearm_direction": {
+      "minimum_normalized_slack": -1.6948960063477958,
+      "failed_constraints": 1
+    },
+    "l_pad_contact": {
+      "minimum_normalized_slack": -0.07388769430774263,
+      "failed_constraints": 21
+    },
+    "r_arm_reach_upper": {
+      "minimum_normalized_slack": -2.0105340133448113,
+      "failed_constraints": 4
+    },
+    "r_late_crop_x_lower": {
+      "minimum_normalized_slack": -0.043450759730103525,
+      "failed_constraints": 1
+    },
+    "r_late_elbow_crop": {
+      "minimum_normalized_slack": -0.03314140113557187,
+      "failed_constraints": 1
+    },
+    "r_late_forearm_direction": {
+      "minimum_normalized_slack": -6.513530990471157,
+      "failed_constraints": 1
+    },
+    "r_pad_contact": {
+      "minimum_normalized_slack": -0.2659416858734614,
+      "failed_constraints": 15
+    },
+    "r_pad_nonpenetration": {
+      "minimum_normalized_slack": -1.30222581800766,
+      "failed_constraints": 16
+    },
+    "source7954_head_over_left_bowl_inside": {
+      "minimum_normalized_slack": -0.9605883527401327,
+      "failed_constraints": 1
+    },
+    "source7964_visible_right_edge_upper": {
+      "minimum_normalized_slack": -1.2799558573214855,
+      "failed_constraints": 1
+    },
+    "source7969_visible_right_edge_upper": {
+      "minimum_normalized_slack": -1.3738294806569609,
+      "failed_constraints": 1
+    },
+    "source7974_visible_right_edge_lower": {
+      "minimum_normalized_slack": -0.4831305934774137,
+      "failed_constraints": 1
+    },
+    "source7994_minimum_visible_bowl_width": {
+      "minimum_normalized_slack": -0.18117064438127387,
+      "failed_constraints": 1
+    },
+    "source7994_visible_right_edge_lower": {
+      "minimum_normalized_slack": -6.252565204552714e-05,
+      "failed_constraints": 1
+    }
+  },
+  "source_motion_objective": 8.213149092724787,
+  "temporal": {
+    "bowl_curve": "one natural cubic world-space spline; rotation three shared knots",
+    "maximum_bowl_step_m": 0.15496925606631415,
+    "maximum_bowl_second_difference_m": 0.06347381220187234,
+    "bone_lengths_constant_by_construction": true,
+    "IK_clamps_remain_failures": true
+  },
+  "limitation": "Contact proxies use stable R06 base skin patches; actual SUBSURF surface, solid intersections and camera visibility still require validation. Finger-cluster proxy centroid is not a semantic landmark proof.",
+  "source_time_lighting": "source_time_lighting.json: retained independently of new bowl geometry",
+  "local_render": false,
+  "main_source_edited": false,
+  "history": [
+    {
+      "model_evaluations": 100,
+      "seconds": 6.858896554000239,
+      "best_constraint_square_sum": 4087.4254659104113,
+      "best_source_motion_objective": 4.911800061568375
+    },
+    {
+      "model_evaluations": 200,
+      "seconds": 13.394948177001424,
+      "best_constraint_square_sum": 1073.6229244145022,
+      "best_source_motion_objective": 4.9981153889049885
+    },
+    {
+      "model_evaluations": 300,
+      "seconds": 19.97868751000169,
+      "best_constraint_square_sum": 232.7352569748842,
+      "best_source_motion_objective": 5.970405927673286
+    },
+    {
+      "model_evaluations": 400,
+      "seconds": 26.757118686000467,
+      "best_constraint_square_sum": 137.06055899324707,
+      "best_source_motion_objective": 7.171717704930771
+    },
+    {
+      "model_evaluations": 500,
+      "seconds": 33.43158540400145,
+      "best_constraint_square_sum": 67.79943967860376,
+      "best_source_motion_objective": 8.213149092724787
+    },
+    {
+      "model_evaluations": 600,
+      "seconds": 40.224132791001466,
+      "best_constraint_square_sum": 67.79943967860376,
+      "best_source_motion_objective": 8.213149092724787
+    },
+    {
+      "model_evaluations": 700,
+      "seconds": 47.048847383000975,
+      "best_constraint_square_sum": 67.79943967860376,
+      "best_source_motion_objective": 8.213149092724787
+    },
+    {
+      "model_evaluations": 800,
+      "seconds": 53.53588114000013,
+      "best_constraint_square_sum": 67.79943967860376,
+      "best_source_motion_objective": 8.213149092724787
+    },
+    {
+      "model_evaluations": 900,
+      "seconds": 60.84672205900097,
+      "best_constraint_square_sum": 67.79943967860376,
+      "best_source_motion_objective": 8.213149092724787
+    }
+  ],
+  "frames": [
+    {
+      "frame": 7954,
+      "is_fit_key": true,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.8839702093034449,
+        1.7802829977767816,
+        2.581710208950322
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.7308481119869272,
+          -0.6747821303061314,
+          -0.10261634287316408
+        ],
+        [
+          0.6660531267325944,
+          -0.7379329492553647,
+          0.10875750444458357
+        ],
+        [
+          -0.14911160107408838,
+          0.011137280763198825,
+          0.9887576504899082
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1198.383603132614,
+        530.496781390358,
+        1410.7591947122642,
+        673.3863770473663
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.04984299978279927,
+      "grasp_weight": 0.0,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.25342342257499695,
+            0.8802269697189331,
+            1.1999998092651367
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.25342342257499695,
+            0.8802269697189331,
+            1.1999998092651367
+          ],
+          "elbow_world": [
+            -0.3947073382284556,
+            0.4743643451517541,
+            1.435402411538493
+          ],
+          "shoulder_world": [
+            -0.29728519916534424,
+            0.7542263865470886,
+            1.9799996614456177
+          ],
+          "shoulder_wrist_target_distance_m": 0.791327853551787,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 102.38035573704009,
+          "distal_pad_analytic_wall_gap_m": [
+            1.4204684444449542,
+            1.4348594264854082,
+            1.4748693669661148,
+            1.5260442804226086
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.8829633238113951,
+          "finger_cluster_projection_proxy_px": [
+            752.9722169830077,
+            1486.2639706005548
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              509.962967464189,
+              1352.5120137326849
+            ],
+            [
+              746.4241386553012,
+              1575.9495009084205
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 221.56682254962658
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.9135403633117676,
+            1.2957323789596558,
+            1.200000524520874
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.9135403633117676,
+            1.2957323789596558,
+            1.200000524520874
+          ],
+          "elbow_world": [
+            -1.218388029970472,
+            0.9928238491149456,
+            1.4354029940917346
+          ],
+          "shoulder_world": [
+            -1.0081806182861328,
+            1.201694130897522,
+            1.9800001382827759
+          ],
+          "shoulder_wrist_target_distance_m": 0.7913275980457931,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 79.47470124661213,
+          "distal_pad_analytic_wall_gap_m": [
+            1.0812158699954901,
+            1.0718939844051942,
+            1.0994911491673682,
+            1.1481389841232736
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.933031251146042,
+          "finger_cluster_projection_proxy_px": [
+            1107.1646492097152,
+            1257.258387255837
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              891.6716439785438,
+              1127.9088328268754
+            ],
+            [
+              1032.6119657826923,
+              1323.6364488344225
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 857.1732606966434
+        }
+      }
+    },
+    {
+      "frame": 7955,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.8785097930401633,
+        1.7923827819836566,
+        2.5302627614657416
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.7156954563332959,
+          -0.6897990204722101,
+          -0.10934955482056079
+        ],
+        [
+          0.6829657411534478,
+          -0.7239817792909392,
+          0.09699577137920756
+        ],
+        [
+          -0.1460746733509855,
+          -0.005262566893181868,
+          0.9892595691703455
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1208.3444434790263,
+        560.5294993124078,
+        1422.3989492274109,
+        702.939717756597
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.05810243681739269,
+      "grasp_weight": 0.12383999999999999,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.33285190519363733,
+            1.0548904133861983,
+            1.3788591065121671
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.33285190519363733,
+            1.0548904133861983,
+            1.3788591065121671
+          ],
+          "elbow_world": [
+            -0.2642350543758508,
+            0.5698774338863289,
+            1.3912743189754675
+          ],
+          "shoulder_world": [
+            -0.29107633233070374,
+            0.7671451568603516,
+            1.9784412384033203
+          ],
+          "shoulder_wrist_target_distance_m": 0.6663642127427701,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 87.48347245989905,
+          "distal_pad_analytic_wall_gap_m": [
+            1.1306810505700582,
+            1.1445229169984747,
+            1.184059996880706,
+            1.2321214928123694
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.6779610807734248,
+          "finger_cluster_projection_proxy_px": [
+            883.5807734025848,
+            1336.3750642930167
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              540.172169272175,
+              1443.9163483574887
+            ],
+            [
+              872.4047076400095,
+              1433.3557945816501
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 11988.894910022675
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.8568222625368591,
+            1.3693732679353972,
+            1.3815403451040569
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.8568222625368591,
+            1.3693732679353972,
+            1.3815403451040569
+          ],
+          "elbow_world": [
+            -1.1917550200677212,
+            1.0144417306337892,
+            1.425627211192383
+          ],
+          "shoulder_world": [
+            -0.9993166327476501,
+            1.218804121017456,
+            1.9784413576126099
+          ],
+          "shoulder_wrist_target_distance_m": 0.6318754088260614,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 56.7968015739898,
+          "distal_pad_analytic_wall_gap_m": [
+            0.8368066043720951,
+            0.8305633601879217,
+            0.8613893342572391,
+            0.9120624413076452
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.764176238673591,
+          "finger_cluster_projection_proxy_px": [
+            1149.5999543034823,
+            1180.5816884143287
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              902.0290225108698,
+              1141.530592428858
+            ],
+            [
+              1074.52303581123,
+              1251.8544900174902
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 805.8244914818998
+        }
+      }
+    },
+    {
+      "frame": 7956,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.8707012058432094,
+        1.803197237801891,
+        2.4802058517150236
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.7004893204686048,
+          -0.7040692569161148,
+          -0.11662415433786558
+        ],
+        [
+          0.6991803520209622,
+          -0.709803218733739,
+          0.08559337604667437
+        ],
+        [
+          -0.14304386480124093,
+          -0.02158407146054719,
+          0.9894809652549715
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1218.2893518313754,
+        590.3679357041949,
+        1434.3163098709067,
+        732.7192170612013
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.06602828988373499,
+      "grasp_weight": 0.25152,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.5031014039701895,
+            1.3799545705987855,
+            1.8090527938993497
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5031014039701895,
+            1.3799545705987855,
+            1.8090527938993497
+          ],
+          "elbow_world": [
+            -0.3966423387459336,
+            1.074119018306948,
+            1.4413150036385114
+          ],
+          "shoulder_world": [
+            -0.28743988275527954,
+            0.7815253734588623,
+            1.9769116640090942
+          ],
+          "shoulder_wrist_target_distance_m": 0.6578784051758974,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 47.3828915740026,
+          "distal_pad_analytic_wall_gap_m": [
+            0.5524598622215381,
+            0.5688694034524457,
+            0.6084122744760215,
+            0.6471662352234466
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.26541996218776664,
+          "finger_cluster_projection_proxy_px": [
+            1107.8889198539575,
+            1004.1191450119393
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              891.8100119819395,
+              1374.4332794381066
+            ],
+            [
+              1089.740127915986,
+              1112.9237061977014
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1114.6592653071775
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.780826285454636,
+            1.5262458209063925,
+            1.8015229897147003
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.780826285454636,
+            1.5262458209063925,
+            1.8015229897147003
+          ],
+          "elbow_world": [
+            -0.9169863958415717,
+            1.338274340444885,
+            1.3699825549087292
+          ],
+          "shoulder_world": [
+            -0.9931617975234985,
+            1.2371093034744263,
+            1.9769116640090942
+          ],
+          "shoulder_wrist_target_distance_m": 0.3993087558130635,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 15.5096083475019,
+          "distal_pad_analytic_wall_gap_m": [
+            0.34999563543094286,
+            0.34926361974520376,
+            0.38799344791105184,
+            0.4454895513116057
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.44110948729477684,
+          "finger_cluster_projection_proxy_px": [
+            1243.5819884469306,
+            967.9983677323872
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1060.3190254098513,
+              1245.2707582510272
+            ],
+            [
+              1167.395207954256,
+              1050.5389333396422
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1151.1956034308923
+        }
+      }
+    },
+    {
+      "frame": 7957,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.858196276778911,
+        1.8114410368428429,
+        2.4329300174320316
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.6849532025884535,
+          -0.7179035098273864,
+          -0.12431275413786226
+        ],
+        [
+          0.7150046361684083,
+          -0.6951193862650602,
+          0.07468205337407585
+        ],
+        [
+          -0.1400267135995954,
+          -0.03773048390897992,
+          0.989428587651727
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1227.668865100668,
+        619.4503973778756,
+        1446.0941751616401,
+        762.3154270891418
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.07412328300426207,
+      "grasp_weight": 0.3772799999999999,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6365863988098436,
+            1.6162254985658042,
+            2.149377579553595
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6365863988098436,
+            1.6162254985658042,
+            2.149377579553595
+          ],
+          "elbow_world": [
+            -0.5185423140803106,
+            1.3302367566303832,
+            1.7694091156693381
+          ],
+          "shoulder_world": [
+            -0.2855556607246399,
+            0.7938969135284424,
+            1.9754595756530762
+          ],
+          "shoulder_wrist_target_distance_m": 0.9108755968467557,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 46.640108369348646,
+          "distal_pad_analytic_wall_gap_m": [
+            0.17385164946165016,
+            0.18427296757136075,
+            0.22119461284697597,
+            0.2520136007190341
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.06272700022944555,
+          "finger_cluster_projection_proxy_px": [
+            1255.8415509475733,
+            767.051581754226
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1061.9911210038306,
+              1137.9442620491623
+            ],
+            [
+              1235.0538179867717,
+              882.8103645652294
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1101.2959345304057
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.7697558211283808,
+            1.6854649245285682,
+            2.1264973649291363
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.7697558211283808,
+            1.6854649245285682,
+            2.1264973649291363
+          ],
+          "elbow_world": [
+            -0.7516504679428839,
+            1.7163900142773574,
+            1.637809494187435
+          ],
+          "shoulder_world": [
+            -0.9886395335197449,
+            1.2535418272018433,
+            1.9754598140716553
+          ],
+          "shoulder_wrist_target_distance_m": 0.5072277430539097,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 44.85663154890546,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.06008956547524041,
+            0.0022867605052281498,
+            0.08645801744063336,
+            0.14432203331888063
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.253978723582162,
+          "finger_cluster_projection_proxy_px": [
+            1339.4210535320103,
+            782.7966841938337
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1282.9024824668115,
+              1156.584549715135
+            ],
+            [
+              1264.9235404027377,
+              875.1062141056454
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1278.010776754007
+        }
+      }
+    },
+    {
+      "frame": 7958,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.8386468349135957,
+        1.8158288507178715,
+        2.389825796350628
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.668783097392529,
+          -0.7315911417738812,
+          -0.13230105789465185
+        ],
+        [
+          0.730720012489005,
+          -0.6796328987608505,
+          0.06440020395924165
+        ],
+        [
+          -0.13703077023108176,
+          -0.053605262800516335,
+          0.9891152833770006
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1235.9378569848648,
+        647.2736311564884,
+        1457.329366108357,
+        791.3842492591932
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.08249702553969662,
+      "grasp_weight": 0.4953600000000001,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6914024997421597,
+            1.7179066525339657,
+            2.229367955014892
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6914024997421597,
+            1.7179066525339657,
+            2.229367955014892
+          ],
+          "elbow_world": [
+            -0.5380492003820355,
+            1.364749375376504,
+            1.9262793488844534
+          ],
+          "shoulder_world": [
+            -0.2846076190471649,
+            0.8009434938430786,
+            1.9741363525390625
+          ],
+          "shoulder_wrist_target_distance_m": 1.0351070863724214,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 58.06424318734247,
+          "distal_pad_analytic_wall_gap_m": [
+            0.046202931388145435,
+            0.0479769063896113,
+            0.058797256299044004,
+            0.07135738188625754
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.08603193666968845,
+          "finger_cluster_projection_proxy_px": [
+            1318.3362887810486,
+            712.4954277984627
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1087.6825154093483,
+              1041.2833392289658
+            ],
+            [
+              1297.6978598312758,
+              830.4285458347404
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1049.119992282386
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.8050192265806599,
+            1.7942923193736262,
+            2.203306033127502
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.8050192265806599,
+            1.7942923193736262,
+            2.203306033127502
+          ],
+          "elbow_world": [
+            -0.8012989750973412,
+            1.796928636587584,
+            1.7133272483210085
+          ],
+          "shoulder_world": [
+            -0.984666645526886,
+            1.2651816606521606,
+            1.974136471748352
+          ],
+          "shoulder_wrist_target_distance_m": 0.603945338726458,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 40.392595015166954,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.06398893314997323,
+            -0.0366865271556866,
+            0.0032845765006100647,
+            0.032836537152643924
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.27478110400519784,
+          "finger_cluster_projection_proxy_px": [
+            1400.7134653498654,
+            733.9714522398125
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1330.1288206644567,
+              1107.4766707628428
+            ],
+            [
+              1330.3400858834416,
+              829.9813552007436
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1330.1497394495323
+        }
+      }
+    },
+    {
+      "frame": 7959,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": true,
+      "bowl_position_world": [
+        -0.8097047093135915,
+        1.815075351038336,
+        2.352283726204676
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.6516485987287332,
+          -0.7453977919605479,
+          -0.1404857128508745
+        ],
+        [
+          0.7465795710030665,
+          -0.6630276155590692,
+          0.05489376255033351
+        ],
+        [
+          -0.1340635966090566,
+          -0.06911231978739323,
+          0.9885597803460595
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1242.535502923322,
+        673.3748191090883,
+        1467.619343693716,
+        819.5486803882256
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.09110515933455998,
+      "grasp_weight": 0.6,
+      "active_grasp": false,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.689789032057725,
+            1.747810415443422,
+            2.1859266701622877
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.689789032057725,
+            1.747810415443422,
+            2.1859266701622877
+          ],
+          "elbow_world": [
+            -0.5299384561042727,
+            1.3663682386504201,
+            1.9231536518922117
+          ],
+          "shoulder_world": [
+            -0.2838062345981598,
+            0.7995038032531738,
+            1.972989797592163
+          ],
+          "shoulder_wrist_target_distance_m": 1.0533041223961794,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 63.119498090380645,
+          "distal_pad_analytic_wall_gap_m": [
+            0.01237457868458297,
+            0.011210075330948144,
+            0.014009451479423202,
+            0.01944499833279878
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.13582407893722548,
+          "finger_cluster_projection_proxy_px": [
+            1341.9606528134348,
+            740.6998067841257
+          ],
+          "observed_cluster_target_px": [
+            1197,
+            521
+          ],
+          "cluster_proxy_error_px": 263.21397372685084,
+          "elbow_wrist_projected_px": [
+            [
+              1093.206090427849,
+              1050.587045423812
+            ],
+            [
+              1321.9290819043122,
+              860.0862195075999
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1057.8917083170545
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.8246229405269518,
+            1.8503164744244933,
+            2.1585554512060905
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.8246229405269518,
+            1.8503164744244933,
+            2.1585554512060905
+          ],
+          "elbow_world": [
+            -0.8369318354620752,
+            1.7921271888530497,
+            1.6721785416491493
+          ],
+          "shoulder_world": [
+            -0.9801767468452454,
+            1.269256830215454,
+            1.9729899168014526
+          ],
+          "shoulder_wrist_target_distance_m": 0.6294933393986971,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 32.465532557538545,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.018588873172311393,
+            -0.017522869883898784,
+            -0.002063032932618558,
+            0.008068580386952268
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.34175776478247155,
+          "finger_cluster_projection_proxy_px": [
+            1433.2356559133723,
+            758.9075456520113
+          ],
+          "observed_cluster_target_px": [
+            1221,
+            604
+          ],
+          "cluster_proxy_error_px": 262.7552498826795,
+          "elbow_wrist_projected_px": [
+            [
+              1328.8295387596759,
+              1126.5800074118795
+            ],
+            [
+              1366.312507849463,
+              856.0031140055801
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1335.2822589311645
+        }
+      }
+    },
+    {
+      "frame": 7960,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.7690217290452259,
+        1.8078952094155947,
+        2.321694344728038
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.633283375673125,
+          -0.7594851251739586,
+          -0.14877671435929787
+        ],
+        [
+          0.7627295483996669,
+          -0.6450581928368724,
+          0.0462986376912806
+        ],
+        [
+          -0.13113276514316224,
+          -0.08415623858945234,
+          0.9877863764055381
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1246.8493199609654,
+        697.3089054775417,
+        1476.5416933389756,
+        846.6236131334156
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.09582686709502297,
+      "grasp_weight": 0.70304,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6570043372261799,
+            1.748322670284614,
+            2.1407149212299847
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6570043372261799,
+            1.748322670284614,
+            2.1407149212299847
+          ],
+          "elbow_world": [
+            -0.5079575680121801,
+            1.361276018429827,
+            1.8797935731672633
+          ],
+          "shoulder_world": [
+            -0.27854329347610474,
+            0.7926884889602661,
+            1.9718658924102783
+          ],
+          "shoulder_wrist_target_distance_m": 1.041623465886407,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 62.90752950942477,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0014806255733935125,
+            -2.7755575615628914e-17,
+            0.0022256401750442023,
+            0.004512664328810256
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.16360583586973954,
+          "finger_cluster_projection_proxy_px": [
+            1351.9907833939333,
+            774.7955686596621
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1094.812886130871,
+              1089.549632561693
+            ],
+            [
+              1332.2602959392543,
+              896.6544118286915
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1106.5681567268928
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.8014737509303808,
+            1.8658153717064392,
+            2.115924939544339
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.8014737509303808,
+            1.8658153717064392,
+            2.115924939544339
+          ],
+          "elbow_world": [
+            -0.82496724095762,
+            1.7696575196050468,
+            1.6360273219157588
+          ],
+          "shoulder_world": [
+            -0.9703244566917419,
+            1.2691740989685059,
+            1.9718660116195679
+          ],
+          "shoulder_wrist_target_distance_m": 0.6365880488080852,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 27.28688181012117,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00042238184898032993,
+            1.1102230246251565e-16,
+            -0.00030900856511156816,
+            0.006668105544189701
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3764515036440508,
+          "finger_cluster_projection_proxy_px": [
+            1450.2125670158237,
+            788.6455942774919
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1322.7420364655134,
+              1154.9743452927828
+            ],
+            [
+              1384.5794610488383,
+              887.4998593363734
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1340.0753548422133
+        }
+      }
+    },
+    {
+      "frame": 7961,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.7142497231748269,
+        1.793003097461007,
+        2.2994481896545773
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.6135589595648648,
+          -0.773865276271616,
+          -0.1570921300343721
+        ],
+        [
+          0.7791651962856413,
+          -0.6256214507070128,
+          0.038722052017048515
+        ],
+        [
+          -0.1282458577687357,
+          -0.09864245838536416,
+          0.9868245362620718
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1248.1634008698384,
+        718.3784637410231,
+        1483.6228916933974,
+        872.3073388830154
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.09046212340359705,
+      "grasp_weight": 0.80992,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.602098331612038,
+            1.7295373617141132,
+            2.1195402347540093
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.602098331612038,
+            1.7295373617141132,
+            2.1195402347540093
+          ],
+          "elbow_world": [
+            -0.4749798389445718,
+            1.3535550697061205,
+            1.8321759973855296
+          ],
+          "shoulder_world": [
+            -0.2693271338939667,
+            0.7853026390075684,
+            1.9707261323928833
+          ],
+          "shoulder_wrist_target_distance_m": 1.012156864649434,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 58.860621012482945,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0015329995570689536,
+            -1.1102230246251565e-16,
+            0.00225867940561586,
+            0.004824234882373851
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.16094385747409123,
+          "finger_cluster_projection_proxy_px": [
+            1353.2067221249445,
+            798.2667638329838
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1094.9298216562322,
+              1135.9421854965578
+            ],
+            [
+              1333.553317346841,
+              923.9462575397154
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1157.898577652709
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.7453584895890923,
+            1.854441853071061,
+            2.0942560912088384
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.7453584895890923,
+            1.854441853071061,
+            2.0942560912088384
+          ],
+          "elbow_world": [
+            -0.7795005889322473,
+            1.7478613722525653,
+            1.6172079613928416
+          ],
+          "shoulder_world": [
+            -0.9554617404937744,
+            1.2698838710784912,
+            1.9707262516021729
+          ],
+          "shoulder_wrist_target_distance_m": 0.6333332705812871,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 24.96879399194112,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00040463079049718464,
+            -2.7755575615628914e-17,
+            -0.00023303471897734296,
+            0.006425508091277565
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.37661949581299536,
+          "finger_cluster_projection_proxy_px": [
+            1457.9863406912998,
+            811.6909137686259
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1320.6718718226612,
+              1183.6183487294352
+            ],
+            [
+              1392.07382517149,
+              913.4288781941061
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1348.0547024244718
+        }
+      }
+    },
+    {
+      "frame": 7962,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.643040520768722,
+        1.7691136867859318,
+        2.286935798718156
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.592326698141959,
+          -0.7885502028678171,
+          -0.16534104216851067
+        ],
+        [
+          0.7958776903203109,
+          -0.6045968979439733,
+          0.032269072607253924
+        ],
+        [
+          -0.1254104649487116,
+          -0.11247741352666951,
+          0.9857083984260754
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1245.596423882796,
+        736.1389108541455,
+        1488.301769690018,
+        896.4152397155578
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.07378330432139812,
+      "grasp_weight": 0.90528,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.5310653449380466,
+            1.7015941247552202,
+            2.108049888531299
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5310653449380466,
+            1.7015941247552202,
+            2.108049888531299
+          ],
+          "elbow_world": [
+            -0.43373450401852176,
+            1.3441675171871572,
+            1.7873117903759907
+          ],
+          "shoulder_world": [
+            -0.2624880373477936,
+            0.7769063115119934,
+            1.969765543937683
+          ],
+          "shoulder_wrist_target_distance_m": 0.9727815181594766,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 53.39963947359226,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0016893469565751884,
+            -2.7755575615628914e-17,
+            0.0022897941516512588,
+            0.005109810932624331
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.14856128132597335,
+          "finger_cluster_projection_proxy_px": [
+            1350.4153809556228,
+            819.3261845081688
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1093.9716978165125,
+              1185.2225782067858
+            ],
+            [
+              1330.7862158815456,
+              950.0432349141568
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1199.9258764392284
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6725506885822408,
+            1.8339590725588955,
+            2.0823262194865957
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6725506885822408,
+            1.8339590725588955,
+            2.0823262194865957
+          ],
+          "elbow_world": [
+            -0.7209485300977577,
+            1.7231908883350038,
+            1.60747039052334
+          ],
+          "shoulder_world": [
+            -0.9417384266853333,
+            1.2710915803909302,
+            1.9697659015655518
+          ],
+          "shoulder_wrist_target_distance_m": 0.6339965908859447,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 23.015386855870354,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003879911619957821,
+            8.326672684688674e-17,
+            -0.0001625007747702023,
+            0.006192957012294331
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.36666000651427855,
+          "finger_cluster_projection_proxy_px": [
+            1463.2688589673207,
+            832.6708630204284
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1318.1020404448707,
+              1212.1881413895126
+            ],
+            [
+              1396.7035721067803,
+              938.1816780934332
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1356.021548823509
+        }
+      }
+    },
+    {
+      "frame": 7963,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.5530459508932392,
+        1.734941649001728,
+        2.285547709652638
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.5694310226931767,
+          -0.8035376590498683,
+          -0.17342301140062252
+        ],
+        [
+          0.8128401854902068,
+          -0.5818588759159241,
+          0.02703851641831664
+        ],
+        [
+          -0.1226341846584763,
+          -0.12556862269896393,
+          0.9844761946063684
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1235.0255961325886,
+        750.2956366652973,
+        1489.8072136584376,
+        918.7834703841293
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.04867470815536601,
+      "grasp_weight": 0.97376,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.44159319349215875,
+            1.6632123490592454,
+            2.10762579177923
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.44159319349215875,
+            1.6632123490592454,
+            2.10762579177923
+          ],
+          "elbow_world": [
+            -0.3835845176329724,
+            1.3342273683384862,
+            1.7491514189361697
+          ],
+          "shoulder_world": [
+            -0.2635915279388428,
+            0.7671265602111816,
+            1.9691476821899414
+          ],
+          "shoulder_wrist_target_distance_m": 0.924029502099708,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 46.459781473245386,
+          "distal_pad_analytic_wall_gap_m": [
+            0.001835787185543919,
+            -2.7755575615628914e-17,
+            0.002318886454451885,
+            0.005369568722934981
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.13030531058276862,
+          "finger_cluster_projection_proxy_px": [
+            1342.3273097684837,
+            837.5271011499458
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1092.5641468401238,
+              1235.5510055146196
+            ],
+            [
+              1322.6712864484311,
+              974.8936601333855
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1229.8838793410982
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.5806893330433575,
+            1.803056770662457,
+            2.0815190207877152
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5806893330433575,
+            1.803056770662457,
+            2.0815190207877152
+          ],
+          "elbow_world": [
+            -0.6507301199638468,
+            1.6905478262808022,
+            1.6097817786690922
+          ],
+          "shoulder_world": [
+            -0.9345192313194275,
+            1.2725528478622437,
+            1.969147801399231
+          ],
+          "shoulder_wrist_target_distance_m": 0.6475008107850705,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 20.767462478827294,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00037255840603098167,
+            2.7755575615628914e-17,
+            -9.769138853382708e-05,
+            0.005972752675018789
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.34955075600215135,
+          "finger_cluster_projection_proxy_px": [
+            1465.2905790228065,
+            851.2205069792208
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1311.4237893254312,
+              1238.6328865315495
+            ],
+            [
+              1397.6077186768696,
+              961.6976947368416
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1360.7913160635446
+        }
+      }
+    },
+    {
+      "frame": 7964,
+      "is_fit_key": true,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.4419178426147059,
+        1.6892016557197542,
+        2.296674460191886
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.5447099282516968,
+          -0.8188089516820446,
+          -0.18122636317429758
+        ],
+        [
+          0.8300055296531903,
+          -0.5572757366184246,
+          0.0231208590134351
+        ],
+        [
+          -0.11992462136341397,
+          -0.13782472209927846,
+          0.9831695841354626
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1216.363162074322,
+        760.0368299543815,
+        1487.0392054317867,
+        939.1762720496992
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.025972287465408805,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.3313708036145523,
+            1.6131156607667096,
+            2.1196497810644153
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.3313708036145523,
+            1.6131156607667096,
+            2.1196497810644153
+          ],
+          "elbow_world": [
+            -0.3210424576626709,
+            1.3236814507411798,
+            1.7244015510408062
+          ],
+          "shoulder_world": [
+            -0.2777869403362274,
+            0.7556189298629761,
+            1.9690113067626953
+          ],
+          "shoulder_wrist_target_distance_m": 0.872275084967105,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 38.359356244122836,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0019718048800106136,
+            0.0,
+            0.002345867067972879,
+            0.005603875930539737
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.11709793927472534,
+          "finger_cluster_projection_proxy_px": [
+            1327.0754989756877,
+            852.2671933428667
+          ],
+          "observed_cluster_target_px": [
+            1247,
+            519
+          ],
+          "cluster_proxy_error_px": 342.7522541061357,
+          "elbow_wrist_projected_px": [
+            [
+              1090.6168483620904,
+              1284.10815639489
+            ],
+            [
+              1307.356215014922,
+              998.483117597824
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1245.499181969882
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.4674147916387511,
+            1.7604225466171093,
+            2.093217779500212
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.4674147916387511,
+            1.7604225466171093,
+            2.093217779500212
+          ],
+          "elbow_world": [
+            -0.5748645996078313,
+            1.6438700056173798,
+            1.62956915828592
+          ],
+          "shoulder_world": [
+            -0.93873131275177,
+            1.274032473564148,
+            1.969011664390564
+          ],
+          "shoulder_wrist_target_distance_m": 0.6885794981475813,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 17.26400949997429,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00035842600763638655,
+            5.551115123125783e-17,
+            -3.8871121755379434e-05,
+            0.0057672289588596715
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3337223601549636,
+          "finger_cluster_projection_proxy_px": [
+            1462.9598205184104,
+            866.8606414047011
+          ],
+          "observed_cluster_target_px": [
+            1278,
+            645
+          ],
+          "cluster_proxy_error_px": 288.8464633861872,
+          "elbow_wrist_projected_px": [
+            [
+              1295.2319028140207,
+              1257.2046929711732
+            ],
+            [
+              1393.573499186125,
+              983.9453726359212
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1359.0049970676173
+        }
+      }
+    },
+    {
+      "frame": 7965,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.3107142625482445,
+        1.6315689566778326,
+        2.320462884302101
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.5149709878058915,
+          -0.8362135345084426,
+          -0.18855186666570606
+        ],
+        [
+          0.849145501009694,
+          -0.5277305939237893,
+          0.021268247502798057
+        ],
+        [
+          -0.11728938499804731,
+          -0.14915543886074786,
+          0.9818329059595821
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1187.4771052354429,
+        764.499641831603,
+        1478.1298295917416,
+        957.376807835199
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.01855287174673259,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.20178223397938788,
+            1.5506041648404907,
+            2.1442599580215718
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.20178223397938788,
+            1.5506041648404907,
+            2.1442599580215718
+          ],
+          "elbow_world": [
+            -0.2404185769832844,
+            1.3036790296092573,
+            1.7227920344611634
+          ],
+          "shoulder_world": [
+            -0.30389493703842163,
+            0.7386696338653564,
+            1.9700472354888916
+          ],
+          "shoulder_wrist_target_distance_m": 0.83666884692098,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 30.750250403075263,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002096926941601379,
+            2.7755575615628914e-17,
+            0.0023706536582193127,
+            0.005813252824152487
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.128105398176789,
+          "finger_cluster_projection_proxy_px": [
+            1301.5784190299053,
+            862.8554598852934
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1081.230210107308,
+              1326.475637579513
+            ],
+            [
+              1281.9528531698961,
+              1020.6971489976081
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1243.0245915725845
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.33351111376154097,
+            1.7057839935890236,
+            2.117561742666681
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.33351111376154097,
+            1.7057839935890236,
+            2.117561742666681
+          ],
+          "elbow_world": [
+            -0.5025013543148971,
+            1.5835173869279702,
+            1.67417345291005
+          ],
+          "shoulder_world": [
+            -0.9510401487350464,
+            1.2742093801498413,
+            1.9700475931167603
+          ],
+          "shoulder_wrist_target_distance_m": 0.7676973233755116,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 12.943803166437661,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00034568638422424747,
+            -1.3877787807814457e-16,
+            1.3708308940874048e-05,
+            0.005578741283339211
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.32883707982201027,
+          "finger_cluster_projection_proxy_px": [
+            1454.5770189713344,
+            879.22457419027
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1267.3831666746098,
+              1258.5393646376433
+            ],
+            [
+              1382.9895751284919,
+              1004.9804153460677
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1348.7855181635373
+        }
+      }
+    },
+    {
+      "frame": 7966,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.1741182275041547,
+        1.5655611141196377,
+        2.3520850008788448
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.47805661260100146,
+          -0.8563592568726592,
+          -0.19521961560499715
+        ],
+        [
+          0.8708027932949917,
+          -0.49113914826218247,
+          0.02201890628387005
+        ],
+        [
+          -0.11473608995471266,
+          -0.15947150282356026,
+          0.9805123504826949
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1147.0635064721923,
+        763.5480708521716,
+        1459.9902071530882,
+        973.1778577460282
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.02596523382260818,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.06777927226084354,
+            1.4790193220573873,
+            2.176619621853669
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.06777927226084357,
+            1.4790193220573873,
+            2.176619621853669
+          ],
+          "elbow_world": [
+            -0.15096864605718605,
+            1.261728961665552,
+            1.7453836918012686
+          ],
+          "shoulder_world": [
+            -0.33623412251472473,
+            0.71543949842453,
+            1.9726380109786987
+          ],
+          "shoulder_wrist_target_distance_m": 0.8347039303005389,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 25.741685988505495,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002210712495900352,
+            -5.551115123125783e-17,
+            0.0023931688622997604,
+            0.005998330309762129
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.17151301850313727,
+          "finger_cluster_projection_proxy_px": [
+            1262.9412975406844,
+            869.1592784584977
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1052.4997352829846,
+              1356.8591570021426
+            ],
+            [
+              1243.9388784561793,
+              1040.8547735859734
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1220.2242434786237
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.19346718651437922,
+            1.6426343083813244,
+            2.149715093558441
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.19346718651437922,
+            1.6426343083813244,
+            2.149715093558441
+          ],
+          "elbow_world": [
+            -0.4426250338284794,
+            1.5203984605508447,
+            1.7458849750346155
+          ],
+          "shoulder_world": [
+            -0.9641421437263489,
+            1.273410677909851,
+            1.9726380109786987
+          ],
+          "shoulder_wrist_target_distance_m": 0.8727097296049582,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 13.222377406615832,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003344318193504725,
+            8.326672684688674e-17,
+            5.980022297147336e-05,
+            0.005409653821864979
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.34039767621972417,
+          "finger_cluster_projection_proxy_px": [
+            1437.462297708777,
+            888.4107166909142
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1233.4661760605616,
+              1235.5732583151407
+            ],
+            [
+              1363.8811202947259,
+              1024.5053450008509
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1329.5920034727317
+        }
+      }
+    },
+    {
+      "frame": 7967,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.05021899184153071,
+        1.4956562684153059,
+        2.3854691250500157
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.43547535117793756,
+          -0.8774562596958732,
+          -0.2010764303367756
+        ],
+        [
+          0.8931719526630081,
+          -0.44901676233151033,
+          0.025056139396904653
+        ],
+        [
+          -0.11227235408862284,
+          -0.16868449681537478,
+          0.9792550531100377
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1095.472892941863,
+        757.6133954743427,
+        1437.307834658492,
+        985.4058712619777
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.06445124992606,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.0526256743832032,
+            1.4031577305406122,
+            2.21064842619772
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.0526256743832032,
+            1.4031577305406122,
+            2.21064842619772
+          ],
+          "elbow_world": [
+            -0.07503671952920854,
+            1.1982982680484915,
+            1.7842273739406918
+          ],
+          "shoulder_world": [
+            -0.37328070402145386,
+            0.6898773908615112,
+            1.9764739274978638
+          ],
+          "shoulder_wrist_target_distance_m": 0.8631354366377467,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 23.86885557507807,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0023127418745259865,
+            -5.551115123125783e-17,
+            0.002413338195783349,
+            0.006159804586192086
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.23552335104322308,
+          "finger_cluster_projection_proxy_px": [
+            1209.6486442049836,
+            870.924007378835
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1001.4426313819555,
+              1367.8714542104158
+            ],
+            [
+              1192.1537340529426,
+              1057.0997097831837
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1178.1005272313769
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.06551025037154623,
+            1.5753154269006342,
+            2.183598153900953
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.06551025037154623,
+            1.5753154269006342,
+            2.183598153900953
+          ],
+          "elbow_world": [
+            -0.4013498264419885,
+            1.4625865218246665,
+            1.8450660681170508
+          ],
+          "shoulder_world": [
+            -0.9771096706390381,
+            1.2738207578659058,
+            1.9764741659164429
+          ],
+          "shoulder_wrist_target_distance_m": 0.9822488915173155,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 21.458717195155394,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00032475544812468615,
+            -2.498001805406602e-16,
+            9.915456726572458e-05,
+            0.005262325802759621
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.36758667458078476,
+          "finger_cluster_projection_proxy_px": [
+            1408.3748851876367,
+            894.0885531402048
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1198.847187281963,
+              1183.7310825891363
+            ],
+            [
+              1334.0727642424997,
+              1041.086337407448
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1297.1830599002676
+        }
+      }
+    },
+    {
+      "frame": 7968,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        0.04289419008053322,
+        1.4263325599349752,
+        2.414543571943514
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.388940422448316,
+          -0.897952412182371,
+          -0.205929146168256
+        ],
+        [
+          0.9146835864974124,
+          -0.4030585888658523,
+          0.029961817930468898
+        ],
+        [
+          -0.10990579774496065,
+          -0.17670664785833418,
+          0.9781081107038804
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        1035.9994997380822,
+        748.6183172091443,
+        1402.6108805709732,
+        991.8939902990162
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.11214828665621768,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.1414700938743128,
+            1.327811949703783,
+            2.24026612983822
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.14147009387431275,
+            1.327811949703783,
+            2.24026612983822
+          ],
+          "elbow_world": [
+            -0.02946323762233114,
+            1.1276352454799774,
+            1.8269731547351418
+          ],
+          "shoulder_world": [
+            -0.413455992937088,
+            0.6659563183784485,
+            1.9812525510787964
+          ],
+          "shoulder_wrist_target_distance_m": 0.9017116349047712,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 24.3880525040182,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002402604642750855,
+            -2.7755575615628914e-17,
+            0.0024310877946999987,
+            0.006298388100653585
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.29633074878726806,
+          "finger_cluster_projection_proxy_px": [
+            1143.1338402875535,
+            867.8334694221909
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              939.9111510733834,
+              1357.7629942439107
+            ],
+            [
+              1128.31297283568,
+              1066.1763312728522
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1119.3811364303515
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            0.03209598407685184,
+            1.5081911844103297,
+            2.2131311843952064
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.03209598407685177,
+            1.5081911844103297,
+            2.2131311843952064
+          ],
+          "elbow_world": [
+            -0.38423826537218425,
+            1.4136188114042203,
+            1.9726694223628594
+          ],
+          "shoulder_world": [
+            -0.9890968799591064,
+            1.2777056694030762,
+            1.9812527894973755
+          ],
+          "shoulder_wrist_target_distance_m": 1.0722527818600036,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 34.32112139788064,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003167523032145958,
+            5.551115123125783e-17,
+            0.00013150886049420607,
+            0.005139096765045342
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.40262206332725414,
+          "finger_cluster_projection_proxy_px": [
+            1364.8494120903506,
+            895.5421943439816
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1166.6843635334806,
+              1099.7830972586903
+            ],
+            [
+              1292.4697199337697,
+              1051.9776604623676
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1218.7375212106708
+        }
+      }
+    },
+    {
+      "frame": 7969,
+      "is_fit_key": true,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        0.08713206390294292,
+        1.3620681290487824,
+        2.4332366566872397
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.3403822031492469,
+          -0.9166302219947381,
+          -0.20959244238555466
+        ],
+        [
+          0.9341053023221129,
+          -0.3551547924988083,
+          0.03622647566135259
+        ],
+        [
+          -0.1076440428123127,
+          -0.1834505641610448,
+          0.9771175213637382
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        976.467033155332,
+        738.2076096170769,
+        1354.7289306518253,
+        990.2903014620017
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.14060206347314697,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.18084904706270455,
+            1.2577534173293472,
+            2.259392644888205
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.18084904706270455,
+            1.2577534173293472,
+            2.259392644888205
+          ],
+          "elbow_world": [
+            -0.0179845469284199,
+            1.067008965492641,
+            1.8541991651848821
+          ],
+          "shoulder_world": [
+            -0.4550664722919464,
+            0.6477088332176208,
+            1.9866634607315063
+          ],
+          "shoulder_wrist_target_distance_m": 0.9224555004177292,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 24.975193058023397,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002479886678255966,
+            -2.7755575615628914e-17,
+            0.0024463419768790684,
+            0.006414756485003725
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3298513936124413,
+          "finger_cluster_projection_proxy_px": [
+            1070.60509759778,
+            860.1688151003582
+          ],
+          "observed_cluster_target_px": [
+            1089,
+            729
+          ],
+          "cluster_proxy_error_px": 132.45237064401357,
+          "elbow_wrist_projected_px": [
+            [
+              886.540750042948,
+              1340.207720201986
+            ],
+            [
+              1059.5163718964104,
+              1064.2082958777735
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1049.6193228451077
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            0.08105633637981874,
+            1.445659633425004,
+            2.232234487297924
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.07217678276054729,
+            1.4443599333092385,
+            2.2302162045420113
+          ],
+          "elbow_world": [
+            -0.4003282757244075,
+            1.375195596678851,
+            2.120419737182593
+          ],
+          "shoulder_world": [
+            -0.9993462562561035,
+            1.2875211238861084,
+            1.986663818359375
+          ],
+          "shoulder_wrist_target_distance_m": 1.119188323659844,
+          "IK_clamp_m": 0.009198323659844077,
+          "wrist_angle_deg": 49.87841223519946,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.005577189609879019,
+            -0.004881801294801674,
+            -0.005448504449079461,
+            -0.0036642663590186753
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.41587816122079724,
+          "finger_cluster_projection_proxy_px": [
+            1304.7059249875367,
+            891.4652683156178
+          ],
+          "observed_cluster_target_px": [
+            1184,
+            730
+          ],
+          "cluster_proxy_error_px": 201.59601483990522,
+          "elbow_wrist_projected_px": [
+            [
+              1139.0058328771233,
+              989.2203022408611
+            ],
+            [
+              1238.6280971825774,
+              1051.9719941516207
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1283.124322249352
+        }
+      }
+    },
+    {
+      "frame": 7970,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        0.07026454916739013,
+        1.3063896169689835,
+        2.4370522980058
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.28113468726299246,
+          -0.9360842048583432,
+          -0.2114465630656192
+        ],
+        [
+          0.9538524923570817,
+          -0.2967842153824366,
+          0.0456568978798935
+        ],
+        [
+          -0.10549270326294138,
+          -0.18885309347361748,
+          0.9763225894363615
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        928.3452534069294,
+        729.8830760525912,
+        1299.445621989324,
+        979.6623311577637
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.15810597484144917,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.15752880507318257,
+            1.1957677899441364,
+            2.263525773401645
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.15752880507318257,
+            1.1957677899441364,
+            2.263525773401645
+          ],
+          "elbow_world": [
+            -0.05893272503054878,
+            1.0134068632536777,
+            1.8635396506401816
+          ],
+          "shoulder_world": [
+            -0.5274826288223267,
+            0.6298466920852661,
+            1.9967409372329712
+          ],
+          "shoulder_wrist_target_distance_m": 0.9277292182414634,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 25.84559873492868,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0025443728982101343,
+            5.551115123125783e-17,
+            0.0024590633263260053,
+            0.006509807255457412
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.346468709884432,
+          "finger_cluster_projection_proxy_px": [
+            1003.5797837196726,
+            849.1396143663651
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              845.300797282092,
+              1308.2213651633747
+            ],
+            [
+              997.0087286233529,
+              1049.1543285827722
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 978.9457088609604
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            0.06987371032957018,
+            1.3912236407801366,
+            2.2364052605212263
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.05037720061850881,
+            1.3896490670919344,
+            2.2321601848511667
+          ],
+          "elbow_world": [
+            -0.4264214393275975,
+            1.3511455122326832,
+            2.1259503302766314
+          ],
+          "shoulder_world": [
+            -1.0308400392532349,
+            1.3023279905319214,
+            1.9967411756515503
+          ],
+          "shoulder_wrist_target_distance_m": 1.1300053401334482,
+          "IK_clamp_m": 0.02001534013344819,
+          "wrist_angle_deg": 50.48103266663096,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.004515444711455957,
+            -0.010674199211368224,
+            -0.011931123812751021,
+            -0.014022258180076602
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.42258652114144546,
+          "finger_cluster_projection_proxy_px": [
+            1239.4630847567382,
+            883.1536721681193
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1120.868718788014,
+              977.6284018381907
+            ],
+            [
+              1183.7916685049513,
+              1040.7384916700823
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1222.9367548300563
+        }
+      }
+    },
+    {
+      "frame": 7971,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        0.0034982610187099666,
+        1.2590176682763097,
+        2.42779682901064
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.2080935472158641,
+          -0.9550951674949684,
+          -0.21092723066232397
+        ],
+        [
+          0.9726229004704215,
+          -0.2248655899517073,
+          0.058652876623190034
+        ],
+        [
+          -0.10344935518225072,
+          -0.19294736972404913,
+          0.9757405102940779
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        896.7169239463615,
+        724.6772066937726,
+        1245.1867912300418,
+        963.6382949858792
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.18664596619401663,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.08224678548585353,
+            1.1416030769909244,
+            2.2544743131348888
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.08224678548585351,
+            1.1416030769909244,
+            2.2544743131348888
+          ],
+          "elbow_world": [
+            -0.15775860947673898,
+            0.9588561825443216,
+            1.8683383487920526
+          ],
+          "shoulder_world": [
+            -0.6476348638534546,
+            0.6077050566673279,
+            2.0136454105377197
+          ],
+          "shoulder_wrist_target_distance_m": 0.9358273764289443,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 28.649674606264675,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002596669080256686,
+            -8.326672684688674e-17,
+            0.0024693752800838686,
+            0.0065854856485612345
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.36937779071686583,
+          "finger_cluster_projection_proxy_px": [
+            950.5731286029338,
+            836.9853257206278
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              814.0380397028086,
+              1252.399120759813
+            ],
+            [
+              948.5212558864569,
+              1025.6235711686634
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 916.2747590881759
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            0.009967696178953905,
+            1.34441428779548,
+            2.2274480761100732
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.007962742722967153,
+            1.3439717422076694,
+            2.2239865397491574
+          ],
+          "elbow_world": [
+            -0.48848961494685905,
+            1.332123925061211,
+            2.128836372646901
+          ],
+          "shoulder_world": [
+            -1.0975091457366943,
+            1.3170803785324097,
+            2.013645648956299
+          ],
+          "shoulder_wrist_target_distance_m": 1.128256874932258,
+          "IK_clamp_m": 0.01826687493225787,
+          "wrist_angle_deg": 51.4420149857925,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00544851398948995,
+            -0.01014795105409344,
+            -0.011386470435445717,
+            -0.01273805349261281
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4533834263304489,
+          "finger_cluster_projection_proxy_px": [
+            1180.5853809430978,
+            873.6600018434699
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1105.7664663080277,
+              958.0562611099749
+            ],
+            [
+              1136.8806988842048,
+              1024.2632213541015
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1163.0744266651027
+        }
+      }
+    },
+    {
+      "frame": 7972,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.09610101149747646,
+        1.2187214283936105,
+        2.4088521864099106
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.13249387777255472,
+          -0.9690475282032746,
+          -0.20830809018354313
+        ],
+        [
+          0.985972201595864,
+          -0.15037686726717944,
+          0.07242662128743843
+        ],
+        [
+          -0.1015095563629172,
+          -0.1957899023801608,
+          0.97537793910513
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        879.18430642724,
+        722.1436534455772,
+        1197.1627743998095,
+        946.3011918103493
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.22066315952587057,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.02666047871109447,
+            1.0952304622833238,
+            2.2356249955561145
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.02666047871109445,
+            1.0952304622833238,
+            2.2356249955561145
+          ],
+          "elbow_world": [
+            -0.2902554710711868,
+            0.9087544008567856,
+            1.8670542987861067
+          ],
+          "shoulder_world": [
+            -0.7924736142158508,
+            0.5856893658638,
+            2.0338053703308105
+          ],
+          "shoulder_wrist_target_distance_m": 0.9417181364814627,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 32.2148803283434,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002637524248600559,
+            8.326672684688674e-17,
+            0.0024774284291274873,
+            0.006643713672430829
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.39465128894363266,
+          "finger_cluster_projection_proxy_px": [
+            914.0083777378167,
+            825.8180291136348
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              795.1482525911634,
+              1192.1383745862709
+            ],
+            [
+              915.605355620896,
+              1000.0290638935185
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 865.4616782779008
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.08265838164011532,
+            1.3039074203098389,
+            2.208744896133862
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.08779033377985956,
+            1.304024336611883,
+            2.2079295441783073
+          ],
+          "elbow_world": [
+            -0.5712253253534457,
+            1.3150600398948564,
+            2.1287536502755757
+          ],
+          "shoulder_world": [
+            -1.183753490447998,
+            1.3289926052093506,
+            2.0338056087493896
+          ],
+          "shoulder_wrist_target_distance_m": 1.1151876341731344,
+          "IK_clamp_m": 0.005197634173134347,
+          "wrist_angle_deg": 52.76937881851337,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0035621400693926497,
+            -0.0030491521021846213,
+            -0.0033668320940325736,
+            -0.00023895067520979252
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4980712044083876,
+          "finger_cluster_projection_proxy_px": [
+            1130.6189090985345,
+            865.1411500180932
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1092.6858244827827,
+              935.6660930268872
+            ],
+            [
+              1098.188748324685,
+              1007.0115467691392
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1103.818397845434
+        }
+      }
+    },
+    {
+      "frame": 7973,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.2114674793355481,
+        1.1842700427437365,
+        2.3836003069117657
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.06633658690595363,
+          -0.9766171279181889,
+          -0.20449558111239668
+        ],
+        [
+          0.9928069180836129,
+          -0.08507565943790633,
+          0.08424105635925719
+        ],
+        [
+          -0.09966885492964705,
+          -0.19743636348969085,
+          0.9752358697920107
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        866.5634042407842,
+        721.545212096592,
+        1157.7704705371116,
+        930.3361976031927
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.24543634341189935,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.15055725970209086,
+            1.0562170828453408,
+            2.2103647638727257
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.15055725970209088,
+            1.0562170828453408,
+            2.2103647638727257
+          ],
+          "elbow_world": [
+            -0.42542838203875427,
+            0.8677998070680554,
+            1.8511367077662335
+          ],
+          "shoulder_world": [
+            -0.9292566180229187,
+            0.5675457715988159,
+            2.0521457195281982
+          ],
+          "shoulder_wrist_target_distance_m": 0.9328481157605254,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 34.54799204404278,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026676176521630013,
+            -5.551115123125783e-17,
+            0.002483358721065282,
+            0.0066860936467665055
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4092259222880896,
+          "finger_cluster_projection_proxy_px": [
+            891.306094105659,
+            816.8040272154897
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              786.6520543244869,
+              1147.2451057249677
+            ],
+            [
+              895.4035985943615,
+              976.7740257555445
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 829.5508797058533
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.19201233939438117,
+            1.26869766456053,
+            2.1836782930123637
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.19201233939438112,
+            1.26869766456053,
+            2.1836782930123637
+          ],
+          "elbow_world": [
+            -0.6486356997421978,
+            1.2994657083942662,
+            2.0086113507779344
+          ],
+          "shoulder_world": [
+            -1.265958547592163,
+            1.3371119499206543,
+            2.0521459579467773
+          ],
+          "shoulder_wrist_target_distance_m": 1.0841317852141112,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 41.51397348682349,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003033358933956787,
+            5.551115123125783e-17,
+            0.00018534391611879641,
+            0.00492968963084725
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.524253823286354,
+          "finger_cluster_projection_proxy_px": [
+            1090.429135805681,
+            856.9570517225536
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1081.7519604065037,
+              989.3332706800379
+            ],
+            [
+              1067.3137872594566,
+              988.8892454134589
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 4029.921884797557
+        }
+      }
+    },
+    {
+      "frame": 7974,
+      "is_fit_key": true,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.32553535344988394,
+        1.1544326567495367,
+        2.3554231272243573
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.021765522359195377,
+          -0.979359915007425,
+          -0.2009487967445448
+        ],
+        [
+          0.9949559734871785,
+          -0.04090560566709005,
+          0.0915933526364747
+        ],
+        [
+          -0.09792279029221156,
+          -0.1979416285212829,
+          0.9753103295052965
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        856.8422822506384,
+        722.3773073455365,
+        1127.3036493174066,
+        917.0997722266684
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.2337701698007285,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.27063192741505515,
+            1.0237345025877964,
+            2.1820807383513112
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.27063192741505515,
+            1.0237345025877964,
+            2.1820807383513112
+          ],
+          "elbow_world": [
+            -0.5240787610384401,
+            0.8404594104940397,
+            1.8048872294672038
+          ],
+          "shoulder_world": [
+            -1.0118825435638428,
+            0.556754469871521,
+            2.0617120265960693
+          ],
+          "shoulder_wrist_target_distance_m": 0.8843141148179573,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 32.89592088091771,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026875665250118974,
+            -8.326672684688674e-17,
+            0.0024872891841713207,
+            0.006713945748440198
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3868976580066448,
+          "finger_cluster_projection_proxy_px": [
+            878.1380411270088,
+            810.4964717479882
+          ],
+          "observed_cluster_target_px": [
+            951,
+            761
+          ],
+          "cluster_proxy_error_px": 88.08385644548521,
+          "elbow_wrist_projected_px": [
+            [
+              784.9010686939569,
+              1136.6557243716386
+            ],
+            [
+              883.6225871998282,
+              958.2287837150768
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 816.248011714092
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.3020435129047987,
+            1.238045704541153,
+            2.1556313785111896
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.3020435129047987,
+            1.238045704541153,
+            2.1556313785111896
+          ],
+          "elbow_world": [
+            -0.7139892220153056,
+            1.2852324046649186,
+            1.8945295821235135
+          ],
+          "shoulder_world": [
+            -1.3082479238510132,
+            1.3427363634109497,
+            2.0617117881774902
+          ],
+          "shoulder_wrist_target_distance_m": 1.0159863877585469,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 31.385133076499,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00030560940536497605,
+            1.3877787807814457e-16,
+            0.00017625713615199157,
+            0.004965426149475621
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5051483710489181,
+          "finger_cluster_projection_proxy_px": [
+            1061.2307030804122,
+            849.7228420139766
+          ],
+          "observed_cluster_target_px": [
+            1062,
+            781
+          ],
+          "cluster_proxy_error_px": 68.72714770910015,
+          "elbow_wrist_projected_px": [
+            [
+              1073.0137004053206,
+              1035.8408049007398
+            ],
+            [
+              1044.342540275636,
+              972.3424070576996
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1092.9527129929845
+        }
+      }
+    },
+    {
+      "frame": 7975,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.424236179492211,
+        1.1281553653877316,
+        2.3271351226334884
+      ],
+      "bowl_rotation_world": [
+        [
+          0.006116925938272103,
+          -0.9802440614417871,
+          -0.19769715027075088
+        ],
+        [
+          0.9953367612695225,
+          -0.013064060255270508,
+          0.09557228675272052
+        ],
+        [
+          -0.0962668940111982,
+          -0.19735984986252098,
+          0.9755930374801165
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        850.9344480734482,
+        723.9549017402278,
+        1104.3586154439397,
+        907.3847045384314
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.2016137069391991,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.3732855032233842,
+            0.9960775680577008,
+            2.153592723280913
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.37328550322338416,
+            0.9960775680577008,
+            2.153592723280913
+          ],
+          "elbow_world": [
+            -0.5861926240678589,
+            0.8215620445493989,
+            1.7482349924451244
+          ],
+          "shoulder_world": [
+            -1.046884298324585,
+            0.5521306395530701,
+            2.063781976699829
+          ],
+          "shoulder_wrist_target_distance_m": 0.8117205074974618,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 29.745285626252308,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026979335144363126,
+            1.1102230246251565e-16,
+            0.0024893315347644662,
+            0.006736034865412716
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3438092909831636,
+          "finger_cluster_projection_proxy_px": [
+            869.9477120994619,
+            806.6972332280393
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              785.3314912186223,
+              1142.325298447734
+            ],
+            [
+              876.227082124738,
+              944.6994349132663
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 813.997247458664
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.39823026977323234,
+            1.211051674868978,
+            2.127420276091728
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.3982302697732323,
+            1.211051674868978,
+            2.127420276091728
+          ],
+          "elbow_world": [
+            -0.7580234949413532,
+            1.272669420871609,
+            1.8005378989272858
+          ],
+          "shoulder_world": [
+            -1.3142242431640625,
+            1.3484530448913574,
+            2.063782215118408
+          ],
+          "shoulder_wrist_target_distance_m": 0.9284254943595592,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 24.072638206551456,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003093701572653429,
+            -2.7755575615628914e-17,
+            0.0001611937798840224,
+            0.005024314719652784
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4602032173036331,
+          "finger_cluster_projection_proxy_px": [
+            1040.2656163590748,
+            844.6585435313021
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1066.417862931145,
+              1070.920129667329
+            ],
+            [
+              1027.2783138179436,
+              959.5819853181431
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1069.6097791688767
+        }
+      }
+    },
+    {
+      "frame": 7976,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.5054908419036491,
+        1.1050920618505253,
+        2.2992809227355644
+      ],
+      "bowl_rotation_world": [
+        [
+          0.030040346915023025,
+          -0.9805934999870534,
+          -0.1937368455931036
+        ],
+        [
+          0.9950528198792944,
+          0.010975304251383492,
+          0.09873919357000173
+        ],
+        [
+          -0.09469669058361953,
+          -0.19574455415088965,
+          0.9760720292646337
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        847.209098171006,
+        725.3639662976107,
+        1086.9445263910438,
+        900.5643838482786
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.1836943487940086,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.45805352560601387,
+            0.9720809133937501,
+            2.125450793865217
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.45805352560601387,
+            0.9720809133937502,
+            2.125450793865217
+          ],
+          "elbow_world": [
+            -0.6400299696755424,
+            0.8020245442968801,
+            1.7034728262728334
+          ],
+          "shoulder_world": [
+            -1.0761901140213013,
+            0.5498213171958923,
+            2.06480073928833
+          ],
+          "shoulder_wrist_target_distance_m": 0.7510488916435785,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 28.38962815592077,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026992337696651603,
+            -1.1102230246251565e-16,
+            0.0024895876809882256,
+            0.0067388769430774265
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3156748940303422,
+          "finger_cluster_projection_proxy_px": [
+            864.4891731932621,
+            804.6292043712697
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              785.1865772128679,
+              1141.0658656308685
+            ],
+            [
+              871.4549789152874,
+              934.832324967148
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 810.7306987441939
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.47741325974351634,
+            1.1871589020607098,
+            2.0995916748233103
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.47741325974351634,
+            1.1871589020607098,
+            2.0995916748233103
+          ],
+          "elbow_world": [
+            -0.7981084206850744,
+            1.262410679254422,
+            1.7368358564304747
+          ],
+          "shoulder_world": [
+            -1.3160812854766846,
+            1.3548381328582764,
+            2.0648012161254883
+          ],
+          "shoulder_wrist_target_distance_m": 0.8559735730993326,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 20.970444749179247,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00031455508884406513,
+            5.551115123125783e-17,
+            0.00014036028250732913,
+            0.005105045385542989
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4276051565904806,
+          "finger_cluster_projection_proxy_px": [
+            1024.5589950416982,
+            841.6428889063434
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1061.9280679447652,
+              1086.395431543067
+            ],
+            [
+              1014.4584100611096,
+              950.2266099451795
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1059.6985638350488
+        }
+      }
+    },
+    {
+      "frame": 7977,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.5702175598226658,
+        1.0850735888839904,
+        2.2718376957046407
+      ],
+      "bowl_rotation_world": [
+        [
+          0.04979934697449885,
+          -0.9806793921155714,
+          -0.1891770464954636
+        ],
+        [
+          0.9944004978103957,
+          0.031007871043904588,
+          0.10102555066794637
+        ],
+        [
+          -0.09320769815498443,
+          -0.19314875566039225,
+          0.9767322474411764
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        845.151475177265,
+        727.1390899800881,
+        1075.5918622965874,
+        896.0135960858504
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.17663406768257128,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.525801971083666,
+            0.951539812432178,
+            2.0976376540901933
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.525801971083666,
+            0.9515398124321779,
+            2.0976376540901933
+          ],
+          "elbow_world": [
+            -0.6850955303282741,
+            0.7817659011355553,
+            1.6664736701742928
+          ],
+          "shoulder_world": [
+            -1.0993939638137817,
+            0.5492385029792786,
+            2.0648300647735596
+          ],
+          "shoulder_wrist_target_distance_m": 0.7013775414342774,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 28.24015638503943,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026919416904502835,
+            8.326672684688674e-17,
+            0.0024881511330760997,
+            0.006722930428400525
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.2996864812451193,
+          "finger_cluster_projection_proxy_px": [
+            861.1294700897326,
+            803.957674217497
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              784.4177978975541,
+              1136.1833928895446
+            ],
+            [
+              868.7070539922058,
+              927.8183814579451
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 807.1454927201939
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.5405241155317981,
+            1.1662438416325236,
+            2.07212515585781
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5405241155317981,
+            1.1662438416325236,
+            2.07212515585781
+          ],
+          "elbow_world": [
+            -0.8325118981518945,
+            1.2548135130319833,
+            1.6887212590221221
+          ],
+          "shoulder_world": [
+            -1.3137341737747192,
+            1.3614318370819092,
+            2.0648298263549805
+          ],
+          "shoulder_wrist_target_distance_m": 0.7974994480049034,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 20.221777893819006,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00032110413570246576,
+            8.326672684688674e-17,
+            0.0001139377874356251,
+            0.00520625977634695
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4053974984701151,
+          "finger_cluster_projection_proxy_px": [
+            1012.9302846144204,
+            840.2586165876628
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1059.5483217637652,
+              1092.4850143172716
+            ],
+            [
+              1004.94571572774,
+              943.5328706141858
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1054.9715879137375
+        }
+      }
+    },
+    {
+      "frame": 7978,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6193345523877293,
+        1.0679307892342014,
+        2.2447826097147723
+      ],
+      "bowl_rotation_world": [
+        [
+          0.06519981676396452,
+          -0.9807389064426651,
+          -0.18412001869321748
+        ],
+        [
+          0.9936410735665855,
+          0.04683510246189437,
+          0.10239086921609344
+        ],
+        [
+          -0.09179542916392268,
+          -0.18962507895062078,
+          0.9775560999848459
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        844.3926877730936,
+        729.3024627544846,
+        1068.1263808679912,
+        893.3351368524004
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.17737697608698666,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.5774046880485038,
+            0.9342516864327484,
+            2.0701360738468324
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5774046880485038,
+            0.9342516864327484,
+            2.0701360738468324
+          ],
+          "elbow_world": [
+            -0.7211916255610386,
+            0.7607210778843482,
+            1.635035574539387
+          ],
+          "shoulder_world": [
+            -1.1160670518875122,
+            0.5497528314590454,
+            2.063947916030884
+          ],
+          "shoulder_wrist_target_distance_m": 0.6618419788664603,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 28.9144225817845,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026764973387204405,
+            2.7755575615628914e-17,
+            0.0024851083279157637,
+            0.006698515146632444
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.2931239287638403,
+          "finger_cluster_projection_proxy_px": [
+            859.4203374127696,
+            804.495297156242
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              782.9912092500136,
+              1129.375887532596
+            ],
+            [
+              867.5536684102453,
+              923.1391718907763
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 803.2366173480889
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.5884898083600996,
+            1.1481772587534118,
+            2.045000599723941
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5884898083600996,
+            1.1481772587534118,
+            2.045000599723941
+          ],
+          "elbow_world": [
+            -0.8604246752814839,
+            1.2501146288883653,
+            1.6503359310209795
+          ],
+          "shoulder_world": [
+            -1.3070642948150635,
+            1.3677504062652588,
+            2.063947916030884
+          ],
+          "shoulder_wrist_target_distance_m": 0.7516120412071041,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 20.768678036624,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003289595958853031,
+            -1.3877787807814457e-16,
+            8.208752764851668e-05,
+            0.005326559154996302
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.39065356240745774,
+          "finger_cluster_projection_proxy_px": [
+            1004.5530352219588,
+            840.2544464654376
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1059.2194770456902,
+              1093.3735599606953
+            ],
+            [
+              998.0704440509693,
+              939.0157522172618
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1053.921525025973
+        }
+      }
+    },
+    {
+      "frame": 7979,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6537600387373073,
+        1.0534945056472318,
+        2.218092832940016
+      ],
+      "bowl_rotation_world": [
+        [
+          0.07605403740036404,
+          -0.9809674454890327,
+          -0.1786579253372935
+        ],
+        [
+          0.9929922485335502,
+          0.05826012745258327,
+          0.10282097014467895
+        ],
+        [
+          -0.09045539092496496,
+          -0.1852258849079433,
+          0.9785239873465961
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        844.6580476907516,
+        731.9065397934105,
+        1062.8486716713364,
+        892.279103281724
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.18341770572942284,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6137431621288411,
+            0.9200177796775398,
+            2.0429288664043908
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6137431621288411,
+            0.9200177796775398,
+            2.0429288664043908
+          ],
+          "elbow_world": [
+            -0.7482018524748116,
+            0.7389350997910643,
+            1.6079232070899643
+          ],
+          "shoulder_world": [
+            -1.125762939453125,
+            0.5507044792175293,
+            2.0622544288635254
+          ],
+          "shoulder_wrist_target_distance_m": 0.6316090908404005,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 30.167772013614396,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0026533125189271145,
+            0.0,
+            0.0024805398740591345,
+            0.006666002376290836
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.2935671622540994,
+          "finger_cluster_projection_proxy_px": [
+            859.0323231164837,
+            806.1501670096237
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              780.9177449577176,
+              1121.5922640613771
+            ],
+            [
+              867.6747136853792,
+              920.4638164352734
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 798.8586120755982
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6222335420189943,
+            1.1328233661891172,
+            2.018198135531786
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6222335420189943,
+            1.1328233661891172,
+            2.018198135531786
+          ],
+          "elbow_world": [
+            -0.8812362778155054,
+            1.248345137882199,
+            1.618607966590139
+          ],
+          "shoulder_world": [
+            -1.2959246635437012,
+            1.373288869857788,
+            2.0622549057006836
+          ],
+          "shoulder_wrist_target_distance_m": 0.7166759272317997,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 21.975750842775906,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003380655425943846,
+            -8.326672684688674e-17,
+            4.495587917721644e-05,
+            0.005464512077668349
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.382787437510269,
+          "finger_cluster_projection_proxy_px": [
+            998.828246505875,
+            841.4860687592289
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1060.7859569559964,
+              1091.3149880347778
+            ],
+            [
+              993.33558131316,
+              936.3584755214358
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1055.8607028898
+        }
+      }
+    },
+    {
+      "frame": 7980,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6744122380098676,
+        1.0415955808691553,
+        2.191745533554426
+      ],
+      "bowl_rotation_world": [
+        [
+          0.08217611925709228,
+          -0.9815105065249713,
+          -0.1728705035711369
+        ],
+        [
+          0.9926194953595171,
+          0.0650838175539522,
+          0.10232611653347118
+        ],
+        [
+          -0.08918308615461681,
+          -0.18000339517269714,
+          0.9796147992299015
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        845.7366134002286,
+        735.0255830956819,
+        1059.3640440763506,
+        892.694035044329
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.1928705340739627,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6357062387704475,
+            0.9086446909921441,
+            2.0159988673617666
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6357062387704475,
+            0.9086446909921442,
+            2.0159988673617666
+          ],
+          "elbow_world": [
+            -0.765967062388721,
+            0.7165775957473082,
+            1.584440819407033
+          ],
+          "shoulder_world": [
+            -1.128028392791748,
+            0.5514115691184998,
+            2.059868812561035
+          ],
+          "shoulder_wrist_target_distance_m": 0.6098534076280545,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 31.852584076006654,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002622776533957205,
+            -1.942890293094024e-16,
+            0.0024745217221009697,
+            0.006622786192877317
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.2990173193346721,
+          "finger_cluster_projection_proxy_px": [
+            859.7159368461646,
+            808.8949559747894
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              778.2429618148486,
+              1113.415663251348
+            ],
+            [
+              868.8238052248038,
+              919.5871981336065
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 793.8589290494418
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6426755789307479,
+            1.1200391017866829,
+            1.9916980932224004
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6426755789307479,
+            1.1200391017866829,
+            1.9916980932224004
+          ],
+          "elbow_world": [
+            -0.8944573000333098,
+            1.249265722491755,
+            1.5916900365288145
+          ],
+          "shoulder_world": [
+            -1.280150055885315,
+            1.3775222301483154,
+            2.059868812561035
+          ],
+          "shoulder_wrist_target_distance_m": 0.6908824191818306,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 23.51647856392286,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00034836727801840217,
+            -1.6653345369377348e-16,
+            2.679111295783576e-06,
+            0.005618661752854803
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.38075725453839926,
+          "finger_cluster_projection_proxy_px": [
+            995.308373049771,
+            843.8804240345137
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1063.9755639263547,
+              1087.6925108090063
+            ],
+            [
+              990.3593230182621,
+              935.3574626685981
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1060.2581414696265
+        }
+      }
+    },
+    {
+      "frame": 7981,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6822093693438779,
+        1.032064857646046,
+        2.1657178797320586
+      ],
+      "bowl_rotation_world": [
+        [
+          0.0833781435317268,
+          -0.9824550635294853,
+          -0.1668236593726375
+        ],
+        [
+          0.9926271496083043,
+          0.06710166843183095,
+          0.10093912994551577
+        ],
+        [
+          -0.08797401344542524,
+          -0.17400981075485267,
+          0.9808063818712461
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        847.4626477239333,
+        738.7504097318655,
+        1057.3545355024996,
+        894.5230281185651
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.2044200695908973,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6441898634138916,
+            0.899945745251965,
+            1.989328914826735
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6441898634138916,
+            0.899945745251965,
+            1.989328914826735
+          ],
+          "elbow_world": [
+            -0.7742155005847612,
+            0.6939037096862396,
+            1.5641936266439713
+          ],
+          "shoulder_world": [
+            -1.1224157810211182,
+            0.5511853098869324,
+            2.056928873062134
+          ],
+          "shoulder_wrist_target_distance_m": 0.5957378818748298,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 33.883181204976,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0025852616238916937,
+            -8.326672684688674e-17,
+            0.0024671262645093728,
+            0.006569086578459921
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3079239873815015,
+          "finger_cluster_projection_proxy_px": [
+            861.2778871827674,
+            812.7477179379982
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              775.0152941959776,
+              1105.2627453792636
+            ],
+            [
+              870.8061022048536,
+              920.3912868295092
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 788.1051394938168
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6507339530371112,
+            1.1096735340323216,
+            1.9654809586271444
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6507339530371112,
+            1.1096735340323216,
+            1.9654809586271444
+          ],
+          "elbow_world": [
+            -0.899793090389413,
+            1.252382313421956,
+            1.5683616435763048
+          ],
+          "shoulder_world": [
+            -1.2595680952072144,
+            1.3799127340316772,
+            2.056928873062134
+          ],
+          "shoulder_wrist_target_distance_m": 0.6723622230188175,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 25.235849894497225,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003598108239718789,
+            0.0,
+            -4.4612146780087514e-05,
+            0.005787533167250752
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3833020065551992,
+          "finger_cluster_projection_proxy_px": [
+            993.6497566767147,
+            847.412962913528
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1068.4196980833142,
+              1083.4083379197295
+            ],
+            [
+              988.8385934712783,
+              935.8872747815811
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1066.5810501589215
+        }
+      }
+    },
+    {
+      "frame": 7982,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6780696518778064,
+        1.0247331787239775,
+        2.139987039646969
+      ],
+      "bowl_rotation_world": [
+        [
+          0.07946741944240968,
+          -0.9838203723823908,
+          -0.16056900115694156
+        ],
+        [
+          0.9930491327097655,
+          0.06410185394681983,
+          0.09871358743842402
+        ],
+        [
+          -0.08682366769232301,
+          -0.16729742139660836,
+          0.9820759764511597
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        849.7041313296655,
+        743.1850495592812,
+        1056.5546799363763,
+        897.7641316493447
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.21722805270874956,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6400968989770189,
+            0.8937421921909467,
+            1.9629018306246344
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6400968989770189,
+            0.8937421921909467,
+            1.9629018306246344
+          ],
+          "elbow_world": [
+            -0.7725497169858649,
+            0.6711841427006736,
+            1.5469400948740961
+          ],
+          "shoulder_world": [
+            -1.108497977256775,
+            0.5493438243865967,
+            2.0535895824432373
+          ],
+          "shoulder_wrist_target_distance_m": 0.5884165822016328,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 36.20909953978013,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002541128094630196,
+            0.0,
+            0.002458423368403795,
+            0.006505069878471714
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.319159463829467,
+          "finger_cluster_projection_proxy_px": [
+            863.5661736970111,
+            817.7594216973932
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              771.2481300630385,
+              1097.4882178585403
+            ],
+            [
+              873.4641532204307,
+              922.8199648824693
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 781.4822513252176
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.647325027505468,
+            1.1015673838044546,
+            1.939527331157497
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.647325027505468,
+            1.1015673838044546,
+            1.939527331157497
+          ],
+          "elbow_world": [
+            -0.8972217088858857,
+            1.2570252807534714,
+            1.5477563637399983
+          ],
+          "shoulder_world": [
+            -1.2340171337127686,
+            1.3799128532409668,
+            2.0535898208618164
+          ],
+          "shoulder_wrist_target_distance_m": 0.6593133393154872,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 27.052969829696167,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003723424455921165,
+            -2.498001805406602e-16,
+            -9.678870669149742e-05,
+            0.005969640026643103
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3894323434816441,
+          "finger_cluster_projection_proxy_px": [
+            993.581706197826,
+            852.0924115693656
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1073.6985972332327,
+              1079.0573748546763
+            ],
+            [
+              988.5250996803729,
+              937.8773749316033
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1074.2672803367334
+        }
+      }
+    },
+    {
+      "frame": 7983,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6629113047501207,
+        1.0194313868490237,
+        2.114530181473213
+      ],
+      "bowl_rotation_world": [
+        [
+          0.07024531806910879,
+          -0.9855481337879108,
+          -0.15414431963759162
+        ],
+        [
+          0.9938392144071654,
+          0.05586487657751911,
+          0.0957221576831966
+        ],
+        [
+          -0.08572754047514683,
+          -0.1599187029466686,
+          0.9834006290683046
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        852.355670420816,
+        748.4445825450291,
+        1056.734619075895,
+        902.3715617532748
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.23082948567864214,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.6243370781102372,
+            0.889864220532844,
+            1.9367004023935426
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6243370781102372,
+            0.889864220532844,
+            1.9367004023935426
+          ],
+          "elbow_world": [
+            -0.7604891046182346,
+            0.6486396290897677,
+            1.5325057436449556
+          ],
+          "shoulder_world": [
+            -1.0858863592147827,
+            0.545229434967041,
+            2.0500218868255615
+          ],
+          "shoulder_wrist_target_distance_m": 0.58706271653375,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 38.79822411528189,
+          "distal_pad_analytic_wall_gap_m": [
+            0.00249072914262799,
+            0.0,
+            0.002448481344358183,
+            0.006430869868973982
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.33196425626977444,
+          "finger_cluster_projection_proxy_px": [
+            866.4606122720604,
+            824.0054779331412
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              766.8934018237496,
+              1090.430025308458
+            ],
+            [
+              876.6686688156568,
+              926.8620119555912
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 773.8932961765549
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6333638590933058,
+            1.0955526523888888,
+            1.9138178840030233
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6333638590933058,
+            1.0955526523888888,
+            1.9138178840030233
+          ],
+          "elbow_world": [
+            -0.8870251533878744,
+            1.262451055827059,
+            1.5292390615145846
+          ],
+          "shoulder_world": [
+            -1.2033631801605225,
+            1.3769739866256714,
+            2.0500218868255615
+          ],
+          "shoulder_wrist_target_distance_m": 0.6501143928306624,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 28.914760757334033,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0003859082047529827,
+            1.3877787807814457e-16,
+            -0.00015371887637771753,
+            0.0061634915434441995
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3984197761773851,
+          "finger_cluster_projection_proxy_px": [
+            994.8856635792314,
+            857.94998398738
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1079.3892392028226,
+              1075.0140583415946
+            ],
+            [
+              989.2091097954936,
+              941.2961301701437
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1082.7517865449852
+        }
+      }
+    },
+    {
+      "frame": 7984,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": true,
+      "bowl_position_world": [
+        -0.6376525470992888,
+        1.0159903247672581,
+        2.089324473384846
+      ],
+      "bowl_rotation_world": [
+        [
+          0.05550819754693731,
+          -0.9874920031085713,
+          -0.1475750107630409
+        ],
+        [
+          0.9948607680739777,
+          0.04216530061646298,
+          0.09205508987111194
+        ],
+        [
+          -0.08468112040086251,
+          -0.15192640067001112,
+          0.9847575725157486
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        855.3342821661722,
+        754.3525357372288,
+        1057.687918665501,
+        908.3653720878805
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.24504021530301978,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.5978271439678114,
+            0.8881517733738795,
+            1.910707366478512
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5978271439678114,
+            0.8881517733738795,
+            1.910707366478512
+          ],
+          "elbow_world": [
+            -0.7375445317561691,
+            0.6264134762511093,
+            1.52074311764425
+          ],
+          "shoulder_world": [
+            -1.0542492866516113,
+            0.5382270216941833,
+            2.046405792236328
+          ],
+          "shoulder_wrist_target_distance_m": 0.5909167174173681,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 41.62788699670185,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0024344153808021074,
+            -2.7755575615628914e-17,
+            0.0024373678539818533,
+            0.006346607353240302
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.34588592297944976,
+          "finger_cluster_projection_proxy_px": [
+            869.8668328611217,
+            831.5796599620016
+          ],
+          "observed_cluster_target_px": [
+            929,
+            825
+          ],
+          "cluster_proxy_error_px": 59.49809560893598,
+          "elbow_wrist_projected_px": [
+            [
+              761.8385501900685,
+              1084.4200898185914
+            ],
+            [
+              880.3124336081164,
+              932.5391427610627
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 765.2864165354551
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.6097643355025348,
+            1.0914523501790403,
+            1.8883333267702338
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.6097643355025348,
+            1.0914523501790403,
+            1.8883333267702338
+          ],
+          "elbow_world": [
+            -0.8697694702842634,
+            1.2679143708621756,
+            1.512356618524151
+          ],
+          "shoulder_world": [
+            -1.1675218343734741,
+            1.3705545663833618,
+            2.046405792236328
+          ],
+          "shoulder_wrist_target_distance_m": 0.6434115160419956,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 30.78015746824763,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00040045354025100566,
+            -8.326672684688674e-17,
+            -0.00021526476000427452,
+            0.006367599088600712
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4097793417114659,
+          "finger_cluster_projection_proxy_px": [
+            997.3806354738006,
+            865.0312513073891
+          ],
+          "observed_cluster_target_px": [
+            1038,
+            828
+          ],
+          "cluster_proxy_error_px": 54.96586529750327,
+          "elbow_wrist_projected_px": [
+            [
+              1085.093083918558,
+              1071.481479904371
+            ],
+            [
+              990.7081434739227,
+              946.1393676791204
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1091.5076878982443
+        }
+      }
+    },
+    {
+      "frame": 7985,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.6032115980637782,
+        1.0142408352247547,
+        2.0643470835559232
+      ],
+      "bowl_rotation_world": [
+        [
+          0.03695507420150186,
+          -0.9893611618639725,
+          -0.14070825805876497
+        ],
+        [
+          0.9958072092176634,
+          0.024667854986623064,
+          0.0880880184842838
+        ],
+        [
+          -0.08367989340869215,
+          -0.14337359703072752,
+          0.98612457991553
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        858.5542352861834,
+        760.2430861929621,
+        1059.300651566136,
+        915.8077786692791
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.25976585204354097,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.561731810431826,
+            0.888375605003419,
+            1.8849053915904466
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5617318104318259,
+            0.888375605003419,
+            1.8849053915904466
+          ],
+          "elbow_world": [
+            -0.7046359756643837,
+            0.6051026974122125,
+            1.5114956175030378
+          ],
+          "shoulder_world": [
+            -1.0151511430740356,
+            0.5293408036231995,
+            2.0427587032318115
+          ],
+          "shoulder_wrist_target_distance_m": 0.5995104234389811,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 44.63909132063881,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002372539069118801,
+            0.0,
+            0.002425150758741168,
+            0.006252408338852988
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.36087062138049586,
+          "finger_cluster_projection_proxy_px": [
+            873.6456950234333,
+            840.5342873238662
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              756.3355970891984,
+              1079.461471474461
+            ],
+            [
+              884.2835464526668,
+              939.8404727723216
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 755.8420923788972
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.5772960089426684,
+            1.0890309124845172,
+            1.863054370546142
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5772960089426684,
+            1.0890309124845172,
+            1.863054370546142
+          ],
+          "elbow_world": [
+            -0.8459646335639439,
+            1.2733917825391232,
+            1.4970922963679276
+          ],
+          "shoulder_world": [
+            -1.1267030239105225,
+            1.3619009256362915,
+            2.0427589416503906
+          ],
+          "shoulder_wrist_target_distance_m": 0.639218151376429,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 32.650640323956985,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0004159228721522523,
+            0.0,
+            -0.0002812787946163964,
+            0.006580482714315994
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4232868604569995,
+          "finger_cluster_projection_proxy_px": [
+            1000.7754803641036,
+            873.4228432639331
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1090.7804275615163,
+              1068.4898113234665
+            ],
+            [
+              992.8262996161628,
+              952.4538564277541
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1100.4969890816903
+        }
+      }
+    },
+    {
+      "frame": 7986,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.5605066767820572,
+        1.0140137609675874,
+        2.0395751801605004
+      ],
+      "bowl_rotation_world": [
+        [
+          0.016616201567876562,
+          -0.9909242811025535,
+          -0.1333902956246937
+        ],
+        [
+          0.996434349133106,
+          0.005374213922524027,
+          0.08420039009647341
+        ],
+        [
+          -0.08271934304102667,
+          -0.13431376305540113,
+          0.9874802901024194
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        861.9241079233004,
+        767.1346554069087,
+        1061.4909760407231,
+        924.8632758176944
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.2750384715372972,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.5172462371112363,
+            0.890286621966621,
+            1.8592770632434081
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5172462371112363,
+            0.890286621966621,
+            1.8592770632434081
+          ],
+          "elbow_world": [
+            -0.6636333408222587,
+            0.5855024048417641,
+            1.5046259715227053
+          ],
+          "shoulder_world": [
+            -0.9710798859596252,
+            0.5200790762901306,
+            2.0390381813049316
+          ],
+          "shoulder_wrist_target_distance_m": 0.6126439971709365,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 47.750939353152795,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0023054580515921297,
+            -8.326672684688674e-17,
+            0.002411898912171334,
+            0.006148420845820374
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.3771668866145921,
+          "finger_cluster_projection_proxy_px": [
+            877.6509164034674,
+            850.9147265522657
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              750.83648871219,
+              1075.3306830515749
+            ],
+            [
+              888.4721151831079,
+              948.7589087742368
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 745.7590188966875
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.5367080866071102,
+            1.0880538923003191,
+            1.8379616954157352
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.5367080866071102,
+            1.0880538923003191,
+            1.8379616954157352
+          ],
+          "elbow_world": [
+            -0.8161605893082216,
+            1.2790766467352968,
+            1.483678466879357
+          ],
+          "shoulder_world": [
+            -1.0817673206329346,
+            1.3527542352676392,
+            2.0390384197235107
+          ],
+          "shoulder_wrist_target_distance_m": 0.6384259465452359,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 34.54950056331291,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00043225922808765027,
+            2.7755575615628914e-17,
+            -0.00035160051807811565,
+            0.0068006775450557555
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4389640090182364,
+          "finger_cluster_projection_proxy_px": [
+            1004.7836863096829,
+            883.227440246922
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1096.528100686274,
+              1065.9599710505058
+            ],
+            [
+              995.385297083158,
+              960.3066510933716
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1109.9687373950578
+        }
+      }
+    },
+    {
+      "frame": 7987,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.5104560023925935,
+        1.0151399447418297,
+        2.014985931372634
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.0052134633714874135,
+          -0.9920617990874551,
+          -0.12564317168487935
+        ],
+        [
+          0.9966355431362487,
+          -0.01543207309738956,
+          0.08049500156799402
+        ],
+        [
+          -0.0817949506827206,
+          -0.1248007929112581,
+          0.9888045045060893
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        865.3701626667026,
+        775.1313538680249,
+        1064.123593372248,
+        935.4816357359264
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.2910775144789399,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.46533687318582123,
+            0.893701245101612,
+            1.8338048690260091
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.46533687318582123,
+            0.893701245101612,
+            1.8338048690260091
+          ],
+          "elbow_world": [
+            -0.6156611734886432,
+            0.5679718787405467,
+            1.5000340125563558
+          ],
+          "shoulder_world": [
+            -0.9231703281402588,
+            0.5106166005134583,
+            2.0353362560272217
+          ],
+          "shoulder_wrist_target_distance_m": 0.6300636613401709,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 50.915555897462696,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0022335393993961894,
+            5.551115123125783e-17,
+            0.002397682897256642,
+            0.00603483039360897
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.39501642496837386,
+          "finger_cluster_projection_proxy_px": [
+            881.7978153777551,
+            862.8166801771899
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              745.4975501929027,
+              1071.979625042717
+            ],
+            [
+              892.7916540567073,
+              959.3468073617589
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 735.0090090526911
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.4888831479429978,
+            1.0883407804001723,
+            1.8130359205010942
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.4888831479429978,
+            1.0883407804001723,
+            1.8130359205010942
+          ],
+          "elbow_world": [
+            -0.7811206793672936,
+            1.284563497080499,
+            1.472163700034794
+          ],
+          "shoulder_world": [
+            -1.0336772203445435,
+            1.3433160781860352,
+            2.0353362560272217
+          ],
+          "shoulder_wrist_target_distance_m": 0.6412725029033124,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 36.476898898320485,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0004494038896818431,
+            2.7755575615628914e-17,
+            -0.0004260535651365027,
+            0.007026740027393702
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.45689951598947987,
+          "finger_cluster_projection_proxy_px": [
+            1009.2634339711035,
+            894.5240272129618
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1102.1224167231721,
+              1063.8330469063887
+            ],
+            [
+              998.2543263732301,
+              969.7456126627874
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1119.9699705236383
+        }
+      }
+    },
+    {
+      "frame": 7988,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.45397779403385463,
+        1.0174502292935554,
+        1.9905565053663785
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.028234383642364125,
+          -0.9926717781583755,
+          -0.11749706561538045
+        ],
+        [
+          0.9963220635415787,
+          -0.03746002554416198,
+          0.0770655058147368
+        ],
+        [
+          -0.08090219577110562,
+          -0.11488902181723,
+          0.9900784551667073
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        868.8207527424079,
+        784.3346842692669,
+        1067.0756746742998,
+        947.7254582045148
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.30813369912466626,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.40696781890306855,
+            0.898433691648202,
+            1.808471184796783
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.40696781890306855,
+            0.898433691648202,
+            1.808471184796783
+          ],
+          "elbow_world": [
+            -0.5619913534563558,
+            0.5528230845183943,
+            1.4976319788172743
+          ],
+          "shoulder_world": [
+            -0.8725763559341431,
+            0.501116931438446,
+            2.0317325592041016
+          ],
+          "shoulder_wrist_target_distance_m": 0.651534771905567,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 54.090745986968834,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0021571627576418007,
+            5.551115123125783e-17,
+            0.0023825757103165257,
+            0.005911874209803436
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.414680033781754,
+          "finger_cluster_projection_proxy_px": [
+            886.0048447281132,
+            876.3352191414981
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              740.4827518870484,
+              1069.3199635990609
+            ],
+            [
+              897.1593712641662,
+              971.660493418026
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 723.3486020189217
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.43470417777151793,
+            1.0897137103782144,
+            1.7882575766206266
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.43470417777151793,
+            1.0897137103782144,
+            1.7882575766206266
+          ],
+          "elbow_world": [
+            -0.7415243818611206,
+            1.2894639942366026,
+            1.4625872118944083
+          ],
+          "shoulder_world": [
+            -0.9834129214286804,
+            1.3337724208831787,
+            2.0317327976226807
+          ],
+          "shoulder_wrist_target_distance_m": 0.6480170698223672,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 38.435939239497635,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00046729605777456884,
+            -2.220446049250313e-16,
+            -0.0005044428908267395,
+            0.007257254023857351
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.47719177906473764,
+          "finger_cluster_projection_proxy_px": [
+            1014.0842997769358,
+            907.3923941878154
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1107.3608383344556,
+              1062.0740876998407
+            ],
+            [
+              1001.3136132542897,
+              980.8235691766156
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1130.7575291004218
+        }
+      }
+    },
+    {
+      "frame": 7989,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.39199027084430904,
+        1.0207754573688388,
+        1.9662640703157896
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.0521432381946396,
+          -0.9926743066352901,
+          -0.10898992456517703
+        ],
+        [
+          0.9954271607795446,
+          -0.060411990337189705,
+          0.07399431738906566
+        ],
+        [
+          -0.08003655597882486,
+          -0.10463322784682311,
+          0.9912850434347343
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        872.2051186829096,
+        794.8414330815423,
+        1071.9539260692054,
+        961.6718086311378
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.3264869019759631,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.3431003044633048,
+            0.9042957821143143,
+            1.783258261919344
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.3431003044633048,
+            0.9042957821143143,
+            1.783258261919344
+          ],
+          "elbow_world": [
+            -0.5039854101536508,
+            0.5403173322468905,
+            1.4973637520050864
+          ],
+          "shoulder_world": [
+            -0.8204519748687744,
+            0.4917258322238922,
+            2.028294801712036
+          ],
+          "shoulder_wrist_target_distance_m": 0.6768467231397763,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 57.242681343631006,
+          "distal_pad_analytic_wall_gap_m": [
+            0.002076723391151114,
+            -5.551115123125783e-17,
+            0.0023666533921838373,
+            0.005779854195027911
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4364288494209997,
+          "finger_cluster_projection_proxy_px": [
+            890.1921679120472,
+            891.561536107361
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              735.961083600293,
+              1067.2221013874425
+            ],
+            [
+              901.494963747103,
+              985.7559873470682
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 709.9972192086406
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.37505490057203517,
+            1.0919978780070927,
+            1.7636070816893619
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.37505490057203517,
+            1.0919978780070927,
+            1.7636070816893619
+          ],
+          "elbow_world": [
+            -0.6979603785782623,
+            1.2934411210089773,
+            1.4549767654168777
+          ],
+          "shoulder_world": [
+            -0.9319562911987305,
+            1.3242923021316528,
+            2.0282952785491943
+          ],
+          "shoulder_wrist_target_distance_m": 0.6589079601266156,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 40.433946675352935,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.00048587253561641064,
+            -8.326672684688674e-17,
+            -0.0005865522229690223,
+            0.007490836731566142
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4999450550811525,
+          "finger_cluster_projection_proxy_px": [
+            1019.1244379854045,
+            921.9099340267915
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1112.0653876335546,
+              1060.674178266965
+            ],
+            [
+              1004.4523441486837,
+              993.5943360610438
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1143.0688966780997
+        }
+      }
+    },
+    {
+      "frame": 7990,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.32541165196242405,
+        1.0249464717137529,
+        1.9420857943949235
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.07663415760873918,
+          -0.9920150480278355,
+          -0.10016661307007553
+        ],
+        [
+          0.9939092485120651,
+          -0.0839849768726273,
+          0.0713507489931698
+        ],
+        [
+          -0.07919350737138107,
+          -0.0940886185786334,
+          0.9924090488524293
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        875.4524716139756,
+        806.741352824409,
+        1077.024636803671,
+        977.5685819904925
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.346428833329558,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.2746922376642839,
+            0.9110969131117812,
+            1.7581482156703507
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.2746922376642839,
+            0.9110969131117812,
+            1.7581482156703507
+          ],
+          "elbow_world": [
+            -0.4430382628404405,
+            0.5306820419490967,
+            1.4992193806487044
+          ],
+          "shoulder_world": [
+            -0.7679398655891418,
+            0.48257166147232056,
+            2.0250751972198486
+          ],
+          "shoulder_wrist_target_distance_m": 0.7058166385296455,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 60.34717373628195,
+          "distal_pad_analytic_wall_gap_m": [
+            0.001992634922339559,
+            2.7755575615628914e-17,
+            0.002349995606832994,
+            0.0056391486677168645
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.46052191084671656,
+          "finger_cluster_projection_proxy_px": [
+            894.2806029464554,
+            908.5796077062164
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              732.1113095731339,
+              1065.5172690738596
+            ],
+            [
+              905.7197883388222,
+              1001.6849755559142
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 692.7217663515172
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.31082015437810556,
+            1.0950218172099448,
+            1.739064718995248
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.3108201543781055,
+            1.0950218172099448,
+            1.739064718995248
+          ],
+          "elbow_world": [
+            -0.6509381584749319,
+            1.2962408744632563,
+            1.449356876009802
+          ],
+          "shoulder_world": [
+            -0.8802759051322937,
+            1.3150261640548706,
+            2.0250749588012695
+          ],
+          "shoulder_wrist_target_distance_m": 0.6741540046395753,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 42.483682358992766,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0005050674298216484,
+            8.326672684688674e-17,
+            -0.0006721417481695968,
+            0.00772614440249994
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5252518813466426,
+          "finger_cluster_projection_proxy_px": [
+            1024.268492020719,
+            938.1484929487915
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1116.0955820708975,
+              1059.6446205767024
+            ],
+            [
+              1007.567175249169,
+              1008.1089955912959
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1158.961791604358
+        }
+      }
+    },
+    {
+      "frame": 7991,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.255160156526668,
+        1.029794115074372,
+        1.9179988457778347
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.10140029685371488,
+          -0.9906678770723701,
+          -0.09107764344174578
+        ],
+        [
+          0.9917541803084209,
+          -0.10787245844073733,
+          0.06918943958960393
+        ],
+        [
+          -0.07836852454110994,
+          -0.08331080390246319,
+          0.9934373076920228
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        878.4913107296262,
+        820.1145923017295,
+        1082.1714439975106,
+        995.3877635786287
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.3682658228324249,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.2026978342600657,
+            0.9186441794770505,
+            1.733123014961763
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.2026978342600657,
+            0.9186441794770503,
+            1.733123014961763
+          ],
+          "elbow_world": [
+            -0.3805345457286386,
+            0.5241394423784557,
+            1.5032532334314102
+          ],
+          "shoulder_world": [
+            -0.7161635160446167,
+            0.4737643599510193,
+            2.022113084793091
+          ],
+          "shoulder_wrist_target_distance_m": 0.738295551018089,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 63.39093466065775,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0019053317521904867,
+            5.551115123125783e-17,
+            0.0023326861668798438,
+            0.005490222898447444
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.4872072446234589,
+          "finger_cluster_projection_proxy_px": [
+            898.1908606414656,
+            927.462669289383
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              729.1317442300517,
+              1063.9965028436638
+            ],
+            [
+              909.7563339361615,
+              1019.490866460364
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 664.1821031816477
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.24288628583296012,
+            1.0986175340036497,
+            1.7146106184920056
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.24288628583296012,
+            1.0986175340036497,
+            1.7146106184920056
+          ],
+          "elbow_world": [
+            -0.6009222784902377,
+            1.2977122037798663,
+            1.4457769516483288
+          ],
+          "shoulder_world": [
+            -0.8293220400810242,
+            1.306107759475708,
+            2.0221128463745117
+          ],
+          "shoulder_wrist_target_distance_m": 0.6939140492018058,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 44.60498355684315,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0005248118694955173,
+            5.551115123125783e-17,
+            -0.0007609460385600009,
+            0.007961877838163017
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.553201390170544,
+          "finger_cluster_projection_proxy_px": [
+            1029.4060510171478,
+            956.1711686953618
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1119.356999520087,
+              1058.9971642389419
+            ],
+            [
+              1010.5611779437579,
+              1024.4122799458974
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1185.4269262746652
+        }
+      }
+    },
+    {
+      "frame": 7992,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.18215400367550783,
+        1.0351492301967697,
+        1.8939803926385794
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.1261356190003406,
+          -0.9886365529697653,
+          -0.08177757486903918
+        ],
+        [
+          0.9889765946925776,
+          -0.13176650036945606,
+          0.0675491267942025
+        ],
+        [
+          -0.07755708071913243,
+          -0.07235575659508045,
+          0.9943588606322565
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        881.2489438026939,
+        835.0288436356241,
+        1087.285396781765,
+        1015.0615903836361
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.39230762332499103,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.12806734445443924,
+            0.9267426249271481,
+            1.7081644735189365
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.12806734445443924,
+            0.9267426249271482,
+            1.7081644735189365
+          ],
+          "elbow_world": [
+            -0.31781973537796987,
+            0.520949506268897,
+            1.509604721835938
+          ],
+          "shoulder_world": [
+            -0.6662222146987915,
+            0.4653981328010559,
+            2.019437789916992
+          ],
+          "shoulder_wrist_target_distance_m": 0.7741708353356136,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 66.37272478177934,
+          "distal_pad_analytic_wall_gap_m": [
+            0.00181527115338595,
+            -1.1102230246251565e-16,
+            0.002314813504576574,
+            0.005333638427188064
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5167110931685707,
+          "finger_cluster_projection_proxy_px": [
+            901.8430290284263,
+            948.2694314090078
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              727.2572573153435,
+              1062.4067959167323
+            ],
+            [
+              913.5279415371159,
+              1039.2048223971428
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 586.0150410238421
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.17214154524455477,
+            1.1026205034182341,
+            1.6902247412467046
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.17214154524455472,
+            1.1026205034182341,
+            1.6902247412467046
+          ],
+          "elbow_world": [
+            -0.5483668819017051,
+            1.2978009340974044,
+            1.444340427926177
+          ],
+          "shoulder_world": [
+            -0.7800202369689941,
+            1.297654151916504,
+            2.019437551498413
+          ],
+          "shoulder_wrist_target_distance_m": 0.7182866435713462,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 46.82524426736966,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0005450337446558373,
+            -5.551115123125783e-17,
+            -0.0008526722294121825,
+            0.008196787626688073
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5838744818397436,
+          "finger_cluster_projection_proxy_px": [
+            1034.4305190064094,
+            976.0289807260058
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1121.798561455065,
+              1058.7229613876084
+            ],
+            [
+              1013.343113679714,
+              1042.538947642832
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1264.384374000187
+        }
+      }
+    },
+    {
+      "frame": 7993,
+      "is_fit_key": false,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.10731141254741217,
+        1.04084265982702,
+        1.870007603151213
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.15053674808146872,
+          -0.9859553967335938,
+          -0.07232318527939813
+        ],
+        [
+          0.9856203181285955,
+          -0.15536005392358526,
+          0.0664518031128344
+        ],
+        [
+          -0.07675464786671005,
+          -0.06127976253839763,
+          0.9951650690885884
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        883.6511941375312,
+        851.5361882815482,
+        1092.261678342185,
+        1036.6132219317142
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.4188578929557498,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            -0.051746887030716615,
+            0.9351955974429572,
+            1.6832542426482735
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.051746887030716615,
+            0.9351955974429572,
+            1.6832542426482735
+          ],
+          "elbow_world": [
+            -0.256182890256203,
+            0.5214685638937756,
+            1.5185245783622583
+          ],
+          "shoulder_world": [
+            -0.6191890239715576,
+            0.4575497806072235,
+            2.0170633792877197
+          ],
+          "shoulder_wrist_target_distance_m": 0.8133662427348678,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 69.30492809187331,
+          "distal_pad_analytic_wall_gap_m": [
+            0.0017229350230053841,
+            5.551115123125783e-17,
+            0.0022964710860557125,
+            0.005170061138478205
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5492310594259592,
+          "finger_cluster_projection_proxy_px": [
+            905.1562723275825,
+            971.0399898685137
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              726.784751176942,
+              1060.44395649459
+            ],
+            [
+              916.9587327379257,
+              1060.8416954863303
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 10077.265177377878
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.09947645928664682,
+            1.1068695383094906,
+            1.6658868671703182
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.09947645928664683,
+            1.1068695383094906,
+            1.6658868671703182
+          ],
+          "elbow_world": [
+            -0.4937455009138235,
+            1.2965187189639265,
+            1.4452398388842145
+          ],
+          "shoulder_world": [
+            -0.733269989490509,
+            1.2897670269012451,
+            2.017063617706299
+          ],
+          "shoulder_wrist_target_distance_m": 0.7473090661690485,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 49.17956107995475,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0005656574658080837,
+            -2.498001805406602e-16,
+            -0.000946998460684384,
+            0.00842967908465081
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.6167609557206913,
+          "finger_cluster_projection_proxy_px": [
+            1039.2382978765463,
+            997.7573606634323
+          ],
+          "observed_cluster_target_px": null,
+          "cluster_proxy_error_px": null,
+          "elbow_wrist_projected_px": [
+            [
+              1123.3989332068068,
+              1058.7684417150879
+            ],
+            [
+              1015.8269581732735,
+              1062.510078456498
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 512.9920937425164
+        }
+      }
+    },
+    {
+      "frame": 7994,
+      "is_fit_key": true,
+      "is_held_out_bowl_hand_key": false,
+      "bowl_position_world": [
+        -0.031550602280848716,
+        1.0467052467111966,
+        1.846057645489791
+      ],
+      "bowl_rotation_world": [
+        [
+          -0.17430474156897868,
+          -0.9826889599114923,
+          -0.0627715312433995
+        ],
+        [
+          0.9817578302645754,
+          -0.1783492427228868,
+          0.06590227867354809
+        ],
+        [
+          -0.07595669674732262,
+          -0.050139362662905286,
+          0.9958496997694948
+        ]
+      ],
+      "global_bowl_scale": 0.852410531326955,
+      "bowl_bbox_px": [
+        885.6222874258887,
+        869.6696411705633,
+        1096.9988745382632,
+        1060.0464038209338
+      ],
+      "bowl_head_exact_triangle_sphere_gap_m": 0.44821316919879395,
+      "grasp_weight": 1.0,
+      "active_grasp": true,
+      "hands": {
+        "l": {
+          "wrist_contact_target_world": [
+            0.025321600376652986,
+            0.9438051836790798,
+            1.658373805713298
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            0.025321600376652986,
+            0.94380518367908,
+            1.658373805713298
+          ],
+          "elbow_world": [
+            -0.1968648064305889,
+            0.5262340488757663,
+            1.5304380874436934
+          ],
+          "shoulder_world": [
+            -0.5761163830757141,
+            0.45028436183929443,
+            2.0149996280670166
+          ],
+          "shoulder_wrist_target_distance_m": 0.8558460297846413,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 72.21811425588844,
+          "distal_pad_analytic_wall_gap_m": [
+            0.001628831280945514,
+            -1.1102230246251565e-16,
+            0.002277757765681898,
+            0.0050002680498517915
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.5849414144136514,
+          "finger_cluster_projection_proxy_px": [
+            908.0487235559403,
+            995.7914044145664
+          ],
+          "observed_cluster_target_px": [
+            916,
+            855
+          ],
+          "cluster_proxy_error_px": 141.01575214888527,
+          "elbow_wrist_projected_px": [
+            [
+              728.1150398076398,
+              1057.7239531601017
+            ],
+            [
+              919.9737153655924,
+              1084.3958284320593
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 888.3532232796235
+        },
+        "r": {
+          "wrist_contact_target_world": [
+            -0.02578415926535678,
+            1.111206542852243,
+            1.6415765861429632
+          ],
+          "wrist_actual_fixed_length_IK_world": [
+            -0.02578415926535682,
+            1.111206542852243,
+            1.6415765861429632
+          ],
+          "elbow_world": [
+            -0.4375678340479414,
+            1.293892145428366,
+            1.4488068380133634
+          ],
+          "shoulder_world": [
+            -0.6899499893188477,
+            1.2825355529785156,
+            2.0149996280670166
+          ],
+          "shoulder_wrist_target_distance_m": 0.7809703245074708,
+          "IK_clamp_m": 0.0,
+          "wrist_angle_deg": 51.71205914522645,
+          "distal_pad_analytic_wall_gap_m": [
+            -0.0005866037472769259,
+            1.6653345369377348e-16,
+            -0.0010435725983527488,
+            0.008659416858734614
+          ],
+          "minimum_sampled_hand_head_gap_m": 0.6522007462398959,
+          "finger_cluster_projection_proxy_px": [
+            1043.7282072688336,
+            1021.3724330478858
+          ],
+          "observed_cluster_target_px": [
+            1032,
+            843
+          ],
+          "cluster_proxy_error_px": 178.75758925752837,
+          "elbow_wrist_projected_px": [
+            [
+              1124.144015000259,
+              1059.0057579659328
+            ],
+            [
+              1017.931612478844,
+              1084.3292425599548
+            ]
+          ],
+          "forearm_bottom_crop_intersection_x": 1036.0894316242907
+        }
+      }
+    }
+  ]
+}

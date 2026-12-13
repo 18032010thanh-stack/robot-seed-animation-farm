@@ -1,0 +1,202 @@
+{
+  "status": "DIAGNOSED_GARMENT_METHOD_PROPOSED_R07_PANTS_ACTUAL_PENDING",
+  "main_source_edits": false,
+  "local_renders": 0,
+  "private_prototype_implemented": false,
+  "bounded_build_geometry_checks": 1,
+  "scope": "Compare actual R06 cup F7954/F7969 and rise F8058/F8117 with exact source, including source F8064. One saved-blend geometry/ray check was performed. No body, camera, pose or main source changed. A new simulation prototype was deferred until actual R07 pants establishes the collider surface.",
+  "images": [
+    {
+      "frame": 7954,
+      "source": "private_qa/reference_keys/SOURCE_F007954.png",
+      "source_sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "actual_R06": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F007954.png",
+      "actual_R06_sha256": "fe6e7615280fae450a7544a38015f90f6eb0aaac127708f1d236777479ed5ada",
+      "note": null
+    },
+    {
+      "frame": 7969,
+      "source": "private_qa/reference_keys/SOURCE_F007969.png",
+      "source_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "actual_R06": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F007969.png",
+      "actual_R06_sha256": "2c900a3c26b8e05e87e1c0ba54f8ef25d3339ab0190388398362d9a364687fef",
+      "note": null
+    },
+    {
+      "frame": 8058,
+      "source": "private_qa/reference_keys/SOURCE_F008058.png",
+      "source_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "actual_R06": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F008058.png",
+      "actual_R06_sha256": "4b9f13de88abc71dffd405a654948a24a5fe42fbdf47208958f4d92d43b77511",
+      "note": null
+    },
+    {
+      "frame": 8064,
+      "source": "private_qa/r05m_lower_full/stroke_evidence/SOURCE_F008064.png",
+      "source_sha256": "8336a211d3fae3e51b7859b32ba101f5c070caa455cd95a4c7124f46840d0d50",
+      "actual_R06": null,
+      "actual_R06_sha256": null,
+      "note": "NoactualR06image8064exists. Geometry-onlyevaluation doesnotmeanitwasrendered."
+    },
+    {
+      "frame": 8117,
+      "source": "private_qa/reference_keys/SOURCE_F008117.png",
+      "source_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "actual_R06": "private_qa/r06_keys/GRAVITY_VOLUME_R06_F008117.png",
+      "actual_R06_sha256": "b200b73f4f396ca7ad90955e1d2562981b9dbb0d668417d17a59063eb68740c4",
+      "note": null
+    }
+  ],
+  "observed_source": [
+    "Rise F8058/F8064 shows a continuous loose dark front panel across the abdomen and upper thighs, with a rounded lower hem. F8117 retains this panel under compression and the chalk overlay.",
+    "Cup F7954 shows a broad curved neckline and short sleeve cuff coherent with the shoulder. F7969 retains the upper bodice/neck relationship despite hand occlusion. The hidden back pattern and physical cloth properties cannot be recovered from these five keys."
+  ],
+  "root_causes": [
+    {
+      "id": "G1",
+      "classification": "OCCLUSION_AND_DRAPE_MAIN_NOT_SIMPLE_SHORTNESS",
+      "evidence": "The R06 front hem center projects to (909.16,642.70) at F8058 and (915.34,675.96) at F8117. Its height already reaches approximately the source lower panel. At five selected source-panel pixels in F8058, shirt geometry exists behind the trousers by 65.96\u2013529.26 mm.",
+      "implication": "Increasing hem length or moving knees/camera only to expose the shirt would miss the immediate cause. The cloth panel must lie outside the relevant thigh/waist surface while retaining its material length."
+    },
+    {
+      "id": "G2",
+      "classification": "INCORRECT_SEMANTIC_SKIN_AND_HEM_CONTROL",
+      "evidence": "The rest garment has 452 vertices and 408 faces. Strap-to-hem arc length is 1.01804 m; center scoop-to-hem length is 0.53858 m. The first four front rows have exactly zero spine.lower/upper influence. Center row3 uses garment.hem 0.15922/chest 0.84078. After the neckline anchor, the U boundary is entirely spine.lower 0.42093/spine.upper 0.57907, with the ownership transition compressed into three nearby strips.",
+      "implementation_cause": "_tank_garment derives cw from rest world-Z and blends hem/chest. The cloth does not preserve the curved spine arc or a loose material panel. garment.hem moves down Z according to compression and does not account for cloth length or thigh contact.",
+      "implication": "The surface can collapse into or behind the legs while joint-target and fixed-topology checks pass."
+    },
+    {
+      "id": "G3",
+      "classification": "NECKLINE_PATTERN_AND_BINDING_METHOD",
+      "evidence": "The U center uses top=0.52 along the pelvis-to-chest section. It is not an aperture defined in a sternum/clavicle frame. The R06 anchor retains the old lateral/up U profile, changing depth and weights only on 28 boundary vertices and two neighboring strips. Its 85.95 mm maximum rest displacement was already recorded.",
+      "visible_consequence": "The rise U center lies left of the source opening. The native cup U center falls below the image at approximately (809.1,1162.2) in F7954 and (840.3,1198.2) in F7969. Camera/body yaw also affects projection, so head silhouette agreement alone cannot establish neckline accuracy.",
+      "qualification": "No new body-yaw or pose correction is inferred from these garment measurements. Cup staging remains a separate coupled solve."
+    },
+    {
+      "id": "G4",
+      "classification": "ARMHOLE_TO_SLEEVE_PORT_PARAMETERIZATION",
+      "evidence": "The actual R06 left 12-point armhole, projected around the upper-arm axis at rest, has 11 negative angle steps and one positive reversal. Two steps are about -142 degrees; the smallest absolute step is 0.08023 degrees. All 12 right-side steps have consistent signs.",
+      "implementation_cause": "The current loft maps an irregular panel boundary to a cuff using independent atan2 angles. Parameter coverage can cluster or reverse. The neckline anchor can then move nearby boundary points without rebuilding a coherent sleeve port.",
+      "qualification": "Angle order establishes a parameterization risk, not a complete intersection proof. More subdivision cannot establish correct garment construction."
+    },
+    {
+      "id": "G5",
+      "classification": "BOUNDED_THICKNESS_POLICY_ALREADY_HANDLED_BY_ROOT",
+      "evidence": "A separate actual R05 ray/modifier receipt identifies unbounded Solidify even-offset spikes. Root has selected constant-normal thickness for R07.",
+      "implication": "Retain that correction. It does not solve garment pattern, neckline ownership or cloth contact."
+    }
+  ],
+  "reused_pants_evidence": {
+    "receipt": "private_qa/r07_pants_candidate/pants_build_only.json",
+    "sha256": "3cd51852c377e8b6054de14a391d873ba1718b47214290ac27f36eb009bac050",
+    "frames": [
+      {
+        "frame": 8058,
+        "shot": "rise",
+        "front_facing_otherwise_visible_hem_face_probes": 185,
+        "baseline_occluded": 162,
+        "candidate_occluded": 106,
+        "newly_occluded": 0,
+        "restored": 56
+      },
+      {
+        "frame": 8064,
+        "shot": "rise",
+        "front_facing_otherwise_visible_hem_face_probes": 186,
+        "baseline_occluded": 163,
+        "candidate_occluded": 106,
+        "newly_occluded": 0,
+        "restored": 57
+      },
+      {
+        "frame": 8099,
+        "shot": "rise",
+        "front_facing_otherwise_visible_hem_face_probes": 173,
+        "baseline_occluded": 48,
+        "candidate_occluded": 27,
+        "newly_occluded": 0,
+        "restored": 21
+      },
+      {
+        "frame": 8117,
+        "shot": "rise",
+        "front_facing_otherwise_visible_hem_face_probes": 151,
+        "baseline_occluded": 55,
+        "candidate_occluded": 35,
+        "newly_occluded": 0,
+        "restored": 20
+      },
+      {
+        "frame": 7994,
+        "shot": "cup",
+        "front_facing_otherwise_visible_hem_face_probes": 120,
+        "baseline_occluded": 41,
+        "candidate_occluded": 0,
+        "newly_occluded": 0,
+        "restored": 41
+      }
+    ],
+    "qualification": "At unchanged poses, the connected pants cage reduces lower-shirt occlusion. There are still 106 occluded probes at both F8058 and F8064. This is geometric evidence, not actual R07 visual approval."
+  },
+  "one_coherent_proposal": {
+    "name": "One sewn garment cage with anatomical attachments and native pinned cloth contact",
+    "asset": "Rebuild only the garment as one fixed quad front/back/short-sleeve cage around a neutral anatomical body, then map it to the retained 58-bone bind. Keep the current approximately 1.02 m strap-to-hem length as the initial proportion seed. Infer fullness and circumference jointly from wide and close keys; do not lengthen the hidden hem or fit independent frame contours.",
+    "neckline": "Define one curved aperture in chest/clavicle coordinates and material-pattern coordinates. Design shoulder width and neck opening with the shared torso-neck cage from the start. Attach the collar and shoulder seams to the appropriate chest/clavicle region with smooth arc-length weights. Do not transfer arbitrary lower-spine ownership from the old nearest U curve.",
+    "sleeve": "Use cyclic armhole ports with monotonic arc-length correspondence, distributed cuff loops, an axillary gusset, shoulder cap and a continuous weight transition into the upper arm. Avoid independent capped cylinders and reordering a folded old boundary by atan2. Check port area and orientation before applying thickness.",
+    "deformation": "Retain the existing rig animation. Anatomical weights follow chest, spine.upper, spine.lower and pelvis. The existing garment.hem may initialize a soft follow goal, but must not fully pin a flat hem. Pin collar/shoulder seams strongly and taper attachment into the loose lower panel and sleeve underside. Preserve material length through folds and contact instead of linear collapse.",
+    "native_stack": [
+      "ARMATURE",
+      "CLOTH_PINNED_TO_ANATOMICAL_SEAMS",
+      "SUBSURF_LEVEL1",
+      "SOLIDIFY_CONSTANT_NORMAL_8MM",
+      "CONTOUR_VERIFIED_SEPARATELY"
+    ],
+    "contact": "Use the R07 continuous pants, shared torso-neck and arm skin as deforming native collision meshes. Exclude ink hulls and duplicate body layers. Collider collision modifiers follow deformation. Use bounded object/self collision in relevant garment regions, clearance tied to edge spacing, finite impulse clamping and damping. Increasing collision margins until the garment floats is not an acceptable repair.",
+    "cache": "Start from a non-interpenetrating neutral or pre-draped shape; pre-roll into the shot start, then bake the full shot once. Store the cache with the scene and source identity. Parallel GitHub frame jobs consume the same bake. Do not evaluate an arbitrary distant frame on unbaked cloth. Picture-frame indices and actor bones remain unchanged.",
+    "rest_shape_choice": "Prefer a constant material rest shape for drape. Use Dynamic Mesh only when source evidence requires authored cloth squash/stretch: Blender documents that it recomputes the rest shape every frame, so enabling it blindly would preserve the current collapse problem.",
+    "trim_attachment": "Neck/cuff ink must derive from the final cloth boundary or follow its surface deformation. The old independently skinned _loft binder would otherwise drift away from simulated cloth. Boundary topology and semantic IDs remain fixed.",
+    "scope_limits": "This is one garment method, not a complete wardrobe simulator. Stiffness, damping, fullness and hidden pattern are authored candidates. No new garment geometry or cloth simulation prototype was implemented in this bounded review.",
+    "outline_cache": "Derive ink from the single final cached cloth surface. Copying an object with a live Cloth modifier can create a second independent simulation/cache; do not duplicate the simulation for the outline shell. Use a shared post-deformation surface or native contours."
+  },
+  "implementation_order": [
+    "Review actual R07 pants F8058/F8117 and constant-thickness F8064/F7990 before freezing collider geometry.",
+    "Build one garment pattern with shared neck/armhole attachments while preserving all 58 bones, source poses and cameras.",
+    "Check boundary loops, monotonic ports, weights, rest clearance and material length once; do not tune individual frame contours.",
+    "Bake one actual 60-frame rise cloth sequence with pre-roll on GitHub. Review F8058/F8064/F8117, then cup F7954/F7969 using the same garment asset.",
+    "Review continuous silhouette, contact and trim coherence. If two iterations do not produce material progress, revisit pattern/contact representation."
+  ],
+  "acceptance": [
+    "Restore the source visible front panel, lap coverage and hem silhouette without leg penetration. Appropriate occlusion is expected; zero hits at every sampled pixel is not the goal.",
+    "Maintain a coherent neckline and short sleeves across cup three-quarter views and rise crouch with the same cage.",
+    "No extreme Solidify offsets, frame-specific corrections, spikes, tears or trim drift.",
+    "Preserve the actor bones, head targets and cameras for causal comparison.",
+    "Cached cloth produces the same deformation during scrubbing and parallel rendering.",
+    "Require actual GitHub graphics and continuous-motion comparison; topology and bake success alone do not establish fidelity."
+  ],
+  "primary_references": [
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/physics/cloth/examples.html",
+      "supports": "Cloth after Armature; vertex-group pinning; character colliders; transition from bind pose to shot start over several frames."
+    },
+    {
+      "url": "https://docs.blender.org/manual/uk/4.3/physics/cloth/settings/shape.html",
+      "supports": "Pin weights control attachment strength. Dynamic Mesh recalculates the rest shape; a Rest Shape Key is a separate, mutually exclusive option."
+    },
+    {
+      "url": "https://docs.blender.org/manual/vi/4.3/physics/cloth/settings/collisions.html",
+      "supports": "Object and self collision setup, finite impulse clamping, cache baking, and the risk of floating/rounded cloth from excessive collision distance."
+    },
+    {
+      "url": "https://docs.blender.org/manual/id/4.3/physics/collision.html",
+      "supports": "Collision modifiers follow deformation so the cloth sees the evaluated collider surface."
+    }
+  ],
+  "raw_geometry_receipt": "gravity/qa/garment_r06_geometry_diagnosis.json",
+  "remaining_uncertainties": [
+    "Actual R07 pants was not reviewed in this task. Better contact cannot be assumed from the new topology.",
+    "The hidden source back pattern is not visible; the 3D garment is a reconstruction inference.",
+    "Cup body orientation and proportions belong to a separate coupled solve. No pose fitting was performed here.",
+    "No runtime, cache or visual proof exists yet for the proposed native cloth method."
+  ],
+  "latest_root_update": "Root reported actual R07 cup F7990 removes the large shirt spike; residual sleeve/palm nicks remain. This reviewer has not used that report as an R07 pants or garment-shape PASS. Rise R07 keys remain pending."
+}

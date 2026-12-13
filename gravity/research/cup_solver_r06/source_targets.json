@@ -1,0 +1,801 @@
+{
+  "status": "MANUAL_SOURCE_TARGETS_NOT_RENDER_APPROVAL",
+  "source": {
+    "title": "What If You Grew Up in 100x Gravity",
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "source_frame_basis": "zero-based global frame; t=frame/30",
+    "source_dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "clip": "private_qa/gravity_cup_reference.mp4",
+    "clip_first_global_frame": 7954,
+    "clip_frames": 41,
+    "clip_source_ref": "sediment://file_0000000028a88211b41fe37d7f6c1747"
+  },
+  "measurement": {
+    "coordinate_convention": "origin top left; x right; y down; pixels at source 1920x1080",
+    "method": "Visual annotations from existing original PNGs F7954/7969/7974/7994 and Video Tool exact local timestamps for F7959/7964/7984, viewed at 1920x1080. No source image is used as rendered output.",
+    "exact": "Source frame identity, dimensions and timestamps only. No annotation point is asserted exact.",
+    "bbox_convention": "[xmin,ymin,xmax,ymax]; head centre/radius derived from visually annotated silhouette box, not solved 3D camera geometry.",
+    "cup_ambiguity": "Full bowl centre/top/bottom inferred behind head/hands. Use visible contour and grip contact first; do not overfit occluded full box.",
+    "hand_center_definition": "Visible hand centre is centre of visible finger/grip cluster. Palm centre is separately estimated; far palm is unobservable at 7959/7964 and set null.",
+    "head_radius_note": "Sphere radius is a fitting hypothesis. Drawn outline has small non-circular variation and thick ink."
+  },
+  "frames": [
+    {
+      "frame": 7954,
+      "clip_time_s": 0.0,
+      "head": {
+        "bbox_outer_ink_px": [
+          504,
+          93,
+          1247,
+          826
+        ],
+        "center_bbox_px": [
+          875.5,
+          459.5
+        ],
+        "radii_xy_px": [
+          371.5,
+          366.5
+        ],
+        "radius_mean_px": 369.0,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          1208,
+          479,
+          1412,
+          650
+        ],
+        "estimated_full_bbox_px": [
+          1160,
+          479,
+          1412,
+          650
+        ],
+        "estimated_center_px": [
+          1286.0,
+          564.5
+        ],
+        "estimated_top_mid_px": [
+          1286.0,
+          479
+        ],
+        "estimated_bottom_mid_px": [
+          1286.0,
+          650
+        ],
+        "center_uncertainty_px": 40,
+        "bottom_uncertainty_px": 15,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": null,
+        "screen_far_visible_finger_cluster_center_px": null,
+        "near_palm_center_estimate_px": null,
+        "far_palm_center_estimate_px": null,
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            1039,
+            448
+          ],
+          [
+            1196,
+            448
+          ]
+        ],
+        "mouth_center_px": [
+          1107,
+          576
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Three-quarter right. Cup already at illuminated wall aperture; no hands visible. Neutral heavy eyes. Left cup portion occluded by head."
+    },
+    {
+      "frame": 7959,
+      "clip_time_s": 0.166666667,
+      "head": {
+        "bbox_outer_ink_px": [
+          529,
+          80,
+          1315,
+          855
+        ],
+        "center_bbox_px": [
+          922.0,
+          467.5
+        ],
+        "radii_xy_px": [
+          393.0,
+          387.5
+        ],
+        "radius_mean_px": 390.25,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          1284,
+          477,
+          1445,
+          670
+        ],
+        "estimated_full_bbox_px": [
+          1185,
+          477,
+          1445,
+          670
+        ],
+        "estimated_center_px": [
+          1315.0,
+          573.5
+        ],
+        "estimated_top_mid_px": [
+          1315.0,
+          477
+        ],
+        "estimated_bottom_mid_px": [
+          1315.0,
+          670
+        ],
+        "center_uncertainty_px": 40,
+        "bottom_uncertainty_px": 15,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1221,
+          604
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          1197,
+          521
+        ],
+        "near_palm_center_estimate_px": [
+          1230,
+          730
+        ],
+        "far_palm_center_estimate_px": null,
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            1097,
+            454
+          ],
+          [
+            1260,
+            454
+          ]
+        ],
+        "mouth_center_px": [
+          1165,
+          593
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Hands reach and wrap cup. Near fingers vertical; far fingers curl over upper lip. Cup has moved little relative to aperture. Head grows."
+    },
+    {
+      "frame": 7964,
+      "clip_time_s": 0.333333333,
+      "head": {
+        "bbox_outer_ink_px": [
+          500,
+          62,
+          1337,
+          884
+        ],
+        "center_bbox_px": [
+          918.5,
+          473.0
+        ],
+        "radii_xy_px": [
+          418.5,
+          411.0
+        ],
+        "radius_mean_px": 414.75,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          1318,
+          487,
+          1446,
+          676
+        ],
+        "estimated_full_bbox_px": [
+          1190,
+          487,
+          1446,
+          680
+        ],
+        "estimated_center_px": [
+          1318.0,
+          583.5
+        ],
+        "estimated_top_mid_px": [
+          1318.0,
+          487
+        ],
+        "estimated_bottom_mid_px": [
+          1318.0,
+          680
+        ],
+        "center_uncertainty_px": 40,
+        "bottom_uncertainty_px": 15,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1278,
+          645
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          1247,
+          519
+        ],
+        "near_palm_center_estimate_px": [
+          1280,
+          713
+        ],
+        "far_palm_center_estimate_px": null,
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            1113,
+            460
+          ],
+          [
+            1279,
+            453
+          ]
+        ],
+        "mouth_center_px": [
+          1179,
+          603
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Cup grasp sustained near wall. Near four-finger cluster in front of cup; far finger tips above it. Head at largest sampled size."
+    },
+    {
+      "frame": 7969,
+      "clip_time_s": 0.5,
+      "head": {
+        "bbox_outer_ink_px": [
+          489,
+          49,
+          1296,
+          850
+        ],
+        "center_bbox_px": [
+          892.5,
+          449.5
+        ],
+        "radii_xy_px": [
+          403.5,
+          400.5
+        ],
+        "radius_mean_px": 402.0,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          1242,
+          589,
+          1312,
+          765
+        ],
+        "estimated_full_bbox_px": [
+          1040,
+          590,
+          1314,
+          783
+        ],
+        "estimated_center_px": [
+          1177.0,
+          686.5
+        ],
+        "estimated_top_mid_px": [
+          1177.0,
+          590
+        ],
+        "estimated_bottom_mid_px": [
+          1177.0,
+          783
+        ],
+        "center_uncertainty_px": 40,
+        "bottom_uncertainty_px": 35,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1184,
+          730
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          1089,
+          729
+        ],
+        "near_palm_center_estimate_px": [
+          1198,
+          846
+        ],
+        "far_palm_center_estimate_px": [
+          1094,
+          825
+        ],
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            1024,
+            435
+          ],
+          [
+            1222,
+            435
+          ]
+        ],
+        "mouth_center_px": [
+          1110,
+          578
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Head turns toward camera; inner eyebrows raise. Cup is being removed/lowered. Hands separate visibly into two grip clusters. Cup mostly hidden."
+    },
+    {
+      "frame": 7974,
+      "clip_time_s": 0.666666667,
+      "head": {
+        "bbox_outer_ink_px": [
+          574,
+          33,
+          1234,
+          691
+        ],
+        "center_bbox_px": [
+          904.0,
+          362.0
+        ],
+        "radii_xy_px": [
+          330.0,
+          329.0
+        ],
+        "radius_mean_px": 329.5,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          1103,
+          650,
+          1154,
+          785
+        ],
+        "estimated_full_bbox_px": [
+          892,
+          650,
+          1154,
+          813
+        ],
+        "estimated_center_px": [
+          1023.0,
+          731.5
+        ],
+        "estimated_top_mid_px": [
+          1023.0,
+          650
+        ],
+        "estimated_bottom_mid_px": [
+          1023.0,
+          813
+        ],
+        "center_uncertainty_px": 40,
+        "bottom_uncertainty_px": 35,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1062,
+          781
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          951,
+          761
+        ],
+        "near_palm_center_estimate_px": [
+          1061,
+          840
+        ],
+        "far_palm_center_estimate_px": [
+          955,
+          804
+        ],
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            935,
+            351
+          ],
+          [
+            1130,
+            351
+          ]
+        ],
+        "mouth_center_px": [
+          1023,
+          467
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Head smaller and higher; both hands under chin. Shoulders turn frontal. Warm rim strongest lower/right head; source facial centre still right of silhouette centre."
+    },
+    {
+      "frame": 7984,
+      "clip_time_s": 1.0,
+      "head": {
+        "bbox_outer_ink_px": [
+          643,
+          43,
+          1251,
+          640
+        ],
+        "center_bbox_px": [
+          947.0,
+          341.5
+        ],
+        "radii_xy_px": [
+          304.0,
+          298.5
+        ],
+        "radius_mean_px": 301.25,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          898,
+          721,
+          1110,
+          827
+        ],
+        "estimated_full_bbox_px": [
+          896,
+          721,
+          1111,
+          878
+        ],
+        "estimated_center_px": [
+          1003.5,
+          799.5
+        ],
+        "estimated_top_mid_px": [
+          1003.5,
+          721
+        ],
+        "estimated_bottom_mid_px": [
+          1003.5,
+          878
+        ],
+        "center_uncertainty_px": 25,
+        "bottom_uncertainty_px": 35,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1038,
+          828
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          929,
+          825
+        ],
+        "near_palm_center_estimate_px": [
+          1037,
+          877
+        ],
+        "far_palm_center_estimate_px": [
+          928,
+          877
+        ],
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            963,
+            338
+          ],
+          [
+            1143,
+            337
+          ]
+        ],
+        "mouth_center_px": [
+          1044,
+          436
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Cup at chest; hands wrapped around front sides. Head near frontal but face displaced right. Heavy eyes and straight mouth."
+    },
+    {
+      "frame": 7994,
+      "clip_time_s": 1.333333333,
+      "head": {
+        "bbox_outer_ink_px": [
+          620,
+          15,
+          1250,
+          641
+        ],
+        "center_bbox_px": [
+          935.0,
+          328.0
+        ],
+        "radii_xy_px": [
+          315.0,
+          313.0
+        ],
+        "radius_mean_px": 314.0,
+        "uncertainty_px": 8,
+        "exclude": "curl and neck; partly occluded right edge visually completed where necessary"
+      },
+      "cup": {
+        "visible_bbox_px": [
+          888,
+          738,
+          1115,
+          854
+        ],
+        "estimated_full_bbox_px": [
+          888,
+          738,
+          1115,
+          897
+        ],
+        "estimated_center_px": [
+          1001.5,
+          817.5
+        ],
+        "estimated_top_mid_px": [
+          1001.5,
+          738
+        ],
+        "estimated_bottom_mid_px": [
+          1001.5,
+          897
+        ],
+        "center_uncertainty_px": 25,
+        "bottom_uncertainty_px": 35,
+        "visible_geometry": "gold/brown polygonal flared lip, rounded lower bowl; no visible handle"
+      },
+      "hands": {
+        "screen_near_visible_finger_cluster_center_px": [
+          1032,
+          843
+        ],
+        "screen_far_visible_finger_cluster_center_px": [
+          916,
+          855
+        ],
+        "near_palm_center_estimate_px": [
+          1030,
+          904
+        ],
+        "far_palm_center_estimate_px": [
+          918,
+          911
+        ],
+        "visible_cluster_uncertainty_px": 15,
+        "palm_uncertainty_px": 30,
+        "anatomical_left_right": "not inferred from these occluded views",
+        "invisible_or_unrecoverable": "null means absent or no defensible centre"
+      },
+      "face": {
+        "eye_centers_px": [
+          [
+            938,
+            313
+          ],
+          [
+            1129,
+            313
+          ]
+        ],
+        "mouth_center_px": [
+          1030,
+          430
+        ],
+        "uncertainty_px": 10,
+        "note": "Closed-eye centres are arc midpoints at F7994; other centres are visible dark pupil masses."
+      },
+      "pose_note": "Closed eyes, relaxed brows, smile. Cup held at chest. Head grows slightly relative to F7984. Facial centre remains right-biased."
+    }
+  ],
+  "background_landmarks": {
+    "measurement_uncertainty_px": 10,
+    "points": [
+      {
+        "frame": 7954,
+        "aperture_outer_top_right_px": [
+          1315,
+          131
+        ],
+        "left_wall_horizontal_seam_y_px": 318,
+        "left_wall_stanchion_x_px": 460
+      },
+      {
+        "frame": 7964,
+        "aperture_outer_top_right_px": [
+          1387,
+          99
+        ],
+        "left_wall_horizontal_seam_y_px": 305,
+        "left_wall_stanchion_x_px": 425
+      },
+      {
+        "frame": 7969,
+        "aperture_outer_top_right_px": [
+          1393,
+          89
+        ],
+        "left_wall_horizontal_seam_y_px": 279,
+        "left_wall_stanchion_x_px": 450
+      },
+      {
+        "frame": 7974,
+        "aperture_outer_top_right_px": [
+          1401,
+          95
+        ],
+        "left_wall_horizontal_seam_y_px": 153,
+        "left_wall_stanchion_x_px": 607
+      },
+      {
+        "frame": 7984,
+        "aperture_outer_top_right_px": [
+          1398,
+          94
+        ],
+        "left_wall_horizontal_seam_y_px": 123,
+        "left_wall_stanchion_x_px": 667
+      },
+      {
+        "frame": 7994,
+        "aperture_outer_top_right_px": [
+          1422,
+          78
+        ],
+        "left_wall_horizontal_seam_y_px": 100,
+        "left_wall_stanchion_x_px": 650
+      }
+    ],
+    "context": "Close view at right wall: warm rectangular recess/aperture with thick grey border and circular rivets; receding blue steel wall plates, vertical rib, rust/paint flakes. Foreground right rib is larger than farther left-wall structure; floor grows visible late. The aperture is not a featureless luminous rectangle pasted behind the actor."
+  },
+  "motion_inferences": [
+    {
+      "claim": "Head rotation changes facial foreshortening and occlusion independently of silhouette size.",
+      "confidence": "high",
+      "evidence": "Far eye compressed at 7954-7964, less compressed at 7974-7994; both hand/face occlusions change."
+    },
+    {
+      "claim": "Shot is not a static camera plus yaw-only sphere.",
+      "confidence": "high",
+      "evidence": "Head radius about369->415->330->301->314px; head centre shifts up by about132px. Wall seam/stanchion/aperture move differently."
+    },
+    {
+      "claim": "Changing camera/view plus actor relative depth is plausible; a unique camera trajectory cannot be recovered from these seven samples alone.",
+      "confidence": "medium",
+      "evidence": "Different apparent shifts of near aperture and farther left wall suggest perspective/parallax. Head shrinks strongly between7969 and7974 while aperture scale changes less. Do not equate all change to camera zoom."
+    },
+    {
+      "claim": "Cup likely begins at wall dispenser/aperture then is grasped and lowered.",
+      "confidence": "medium",
+      "evidence": "7954 bowl exists beside mouth with no visible hands;7959-7964 fingers wrap it at same wall location;7969 onward bowl moves down/left with hands. No contact with mouth proven."
+    },
+    {
+      "claim": "End face is not proven yaw=0.",
+      "confidence": "high for image offset; medium for inferred yaw",
+      "evidence": "F7994 mean eye x1033.5 vs head centre935 (~0.31 radius right); F7954 mean eye1117.5 vs875.5 (~0.66 radius). Frontal semantic geometry may require residual yaw ~18-25deg or consistent authored facial offset; fit eyes/mouth together before choosing."
+    }
+  ],
+  "api_review": {
+    "read_only_files": [
+      "gravity/volumetric/character.py",
+      "gravity/volumetric/camera.py",
+      "gravity/volumetric/face.py",
+      "gravity/build_volume.py"
+    ],
+    "reviewed_candidate": "cup head=(0,0,2.84), radius=.57; camera=(.24,-5,3.3) target=(.20,0,2.70) lens58 sensor36; cup=(.04,-.52,lift); lift2.13->2.44->2.11; headyaw .64->0",
+    "analytic_projection_only_not_blender_runtime": {
+      "head_center_px": [
+        836.79,
+        454.24
+      ],
+      "head_radius_paraxial_px": 351.17,
+      "cup_center_start_px": [
+        849.35,
+        963.15
+      ],
+      "cup_center_peak_px": [
+        848.45,
+        757.42
+      ],
+      "cup_center_end_px": [
+        849.4,
+        976.31
+      ]
+    },
+    "root_causes": [
+      "Cup centre path is too low/left initially; z2.13 starts below head bottom2.27. Source bowl is already beside lower face at wall. Initial prop and hand timing must be separated.",
+      "Cup x/y fixed in world and source head/camera positions static cannot reproduce bowl travel from source right edge to chest. Fit world/hand attachment and view together; avoid adjusting each finger to compensate for wrong prop centre.",
+      "Static head centre and static cup camera make silhouette centre/radius constant. Pure head yaw cannot yield source radius curve or background shifts.",
+      "Face local centring plus headyaw to0 makes final face too centred. Solve stable semantic surface placement and residual head/camera orientation from both eyes, mouth and head outline.",
+      "Source fingers curl around the bowl; close grip uses fingers visible at different depths. Constant handcurl .54 and symmetric wrist offsets need source-pose QA, not assumed contact.",
+      "No cup mesh is built in reviewed build_volume.py. Valid rig wrist targets do not establish prop contact or source content completion."
+    ],
+    "coupling_pass_at_code_review": [
+      "Facial objects are parented to the same radius.57 local-origin head, so bone head orientation carries the marks.",
+      "Visibility of every facial group explicitly keyed through set_expression with constant interpolation; no per-frame geometry regeneration.",
+      "Driver evaluates scene frame -> pose -> expression -> camera -> depsgraph, then records transforms."
+    ],
+    "coupling_unverified_until_GitHub_render": [
+      "Actual head world matrix after bone parenting matches intended target.",
+      "No projected-face facets sink into head; no two expression groups overlap or cast shadows.",
+      "Hand mesh surface contacts bowl through the whole motion; arm IK residual is not a contact metric."
+    ]
+  },
+  "next_fit_order": [
+    "Match head silhouette size/centre and background perspective across keys together.",
+    "Match face semantic eye/mouth points via one stable surface facial rig and head orientation.",
+    "Place initial bowl at wall aperture; animate hand reach/grasp; then attach bowl to grip trajectory.",
+    "Fit finger wrapping with contact/depth constraints; review neighbouring source frames for boundaries.",
+    "Compare same-frame GitHub-rendered keys and motion clip; these targets alone do not pass QA."
+  ]
+}

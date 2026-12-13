@@ -1,0 +1,1649 @@
+{
+  "schema": "gravity-cup-two-trial-diagnosis/1",
+  "status": "BOTH_TRIALS_FAIL_NO_PROMOTION",
+  "trials_executed": 2,
+  "third_trial_executed": false,
+  "main_source_edited": false,
+  "local_render": false,
+  "metric_domain": {
+    "all_frames": [
+      7954,
+      7994
+    ],
+    "all_frame_count": 41,
+    "active_grasp_frames": [
+      7960,
+      7994
+    ],
+    "active_grasp_count": 35,
+    "predicate": "grasp_weight > 0.7"
+  },
+  "native_validation_seconds": 19.99300482400031,
+  "blender_triangle_ray_semantics_check": {
+    "version": "4.3.2",
+    "ray_away_from_triangle_returns": null,
+    "ray_toward_triangle_returns_hit": true,
+    "purpose": "Confirm proper-crossing tests do not count negative ray parameters."
+  },
+  "source_observation_roles": {
+    "f7954": "No hand landmark or hard wrist constraint. Preserve observed partial head-over-bowl occlusion.",
+    "f7959": "Held-out finger/bowl projection targets. Visible far fingertips curl over the lip; far palm remains unobserved.",
+    "f7984": "Held-out finger/bowl projection targets. Forearms meet the bottom crop; left diagonal and right more vertical. Exact elbow-joint centres are not observed.",
+    "f7994": "Fit key with approximate forearm direction/crop constraints. No exact source elbow joint was invented.",
+    "held_out_limit": "Camera/head/body/contact-onset priors predate this test and used source chronology. Only bowl/hand projection targets at7959/7984 were excluded from its objective."
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "H0_FIXED_SIZE",
+      "status": "FAIL_DIAGNOSTIC_ONLY",
+      "global_scale": 1.0,
+      "actual_evaluations": 900,
+      "actual_optimization_seconds": 62.51683147299991,
+      "raw_budget": {
+        "max_unique_model_evaluations": 900,
+        "max_seconds": 150.0,
+        "phase_I_max_nfev": 8,
+        "phase_II_max_iterations": 12
+      },
+      "optimizer_phases": [
+        {
+          "phase": "I_explicit_feasibility_slacks",
+          "success": false,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded.",
+          "nfev": 8
+        },
+        {
+          "phase": "II_shared_nonlinear_constraints",
+          "status": "BUDGET_REACHED"
+        }
+      ],
+      "selected_evaluation": 447,
+      "native_geometry_identity": {
+        "l": {
+          "base_vertices": 947,
+          "rest_vertex_max_error_m": 0.0,
+          "native_modifiers": [
+            "ARMATURE",
+            "SUBSURF"
+          ]
+        },
+        "r": {
+          "base_vertices": 947,
+          "rest_vertex_max_error_m": 0.0,
+          "native_modifiers": [
+            "ARMATURE",
+            "SUBSURF"
+          ]
+        }
+      },
+      "native_rest_error": 1.4901161193847656e-07,
+      "native_input": {
+        "path": "/workspace/scratch/21938aeb3c20/private_qa/volume_r06_b002/outputs/volume-ffd5074c7a3f2b8b/cup_7969_7969_animated.blend",
+        "sha256": "9a19a9dd55e9a28f03f69c61137ded615dd9799aade78cd3d2452bffcd0003ec"
+      },
+      "actual_failure_frame_counts": {
+        "bowl_GravityCupHatchClosedFrame_intersection": 12,
+        "bowl_GravityCupHatchRecessedPane_intersection": 9,
+        "l_visible_source_finger_cluster": 5,
+        "r_visible_source_finger_cluster": 6,
+        "l_actual_pad_contact": 35,
+        "l_hand_bowl_intersection": 35,
+        "r_actual_pad_contact": 35,
+        "r_hand_bowl_intersection": 35,
+        "hand_hand_intersection": 35,
+        "l_unreachable_contact_wrist": 1,
+        "bowl_head_clearance": 2,
+        "bowl_GravityShirt_intersection": 1,
+        "l_source_elbow_crop": 1,
+        "r_source_elbow_crop": 1
+      },
+      "minimum_all_frame_bowl_head_gap_m": -0.0070790719985961426,
+      "maximum_active_pad_gap_m": 0.008518218994140625,
+      "minimum_active_hand_vertex_signed_bowl_gap_m": -0.017708921805024147,
+      "initial_occlusion_correction": "Whole actual head mesh hides bowl vertices at7954. Analytic single-flank witness failure does not establish missing overall source occlusion.",
+      "temporal": {
+        "status": "FAIL_ROLL_CONTINUITY",
+        "orthogonality_max_error": 1.501635450207317e-06,
+        "maximum_bone_rotation_step_degrees": 179.32819378167127,
+        "maximum_rotation_to_frame": 7956,
+        "maximum_rotation_bone": "forearm_twist_mid.L",
+        "maximum_rotation_step_ending_in_active_grasp_degrees": 177.66288658907652,
+        "steps_over_45_degrees_diagnostic_threshold": [
+          {
+            "from_frame": 7954,
+            "to_frame": 7955,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 46.97576714093739
+          },
+          {
+            "from_frame": 7954,
+            "to_frame": 7955,
+            "bone": "forearm_twist_end.L",
+            "degrees": 75.13489291052868
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "upper_arm.L",
+            "degrees": 53.09734906008556
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm.L",
+            "degrees": 60.31228306815824
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 179.32819378167127
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_end.L",
+            "degrees": 61.0262672826949
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "upper_arm.R",
+            "degrees": 46.95354169136402
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm.R",
+            "degrees": 75.74000278090469
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 69.43202666471866
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_end.R",
+            "degrees": 74.04846974198202
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "upper_arm.L",
+            "degrees": 60.84625291001253
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm.L",
+            "degrees": 48.84668758212772
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "upper_arm.R",
+            "degrees": 54.93699635745818
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm.R",
+            "degrees": 132.0858968255906
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 118.8763709494915
+          },
+          {
+            "from_frame": 7957,
+            "to_frame": 7958,
+            "bone": "upper_arm.L",
+            "degrees": 46.94180113854431
+          },
+          {
+            "from_frame": 7964,
+            "to_frame": 7965,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 177.66288658907652
+          },
+          {
+            "from_frame": 7970,
+            "to_frame": 7971,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 173.01431711655604
+          }
+        ],
+        "hand_translation_max_step_m": {
+          "L": 0.5584489525400488,
+          "R": 0.4603860893558677
+        },
+        "bowl": {
+          "bowl_curve": "one natural cubic world-space spline; rotation three shared knots",
+          "maximum_bowl_step_m": 0.13181230785138487,
+          "maximum_bowl_second_difference_m": 0.04764523592893766,
+          "bone_lengths_constant_by_construction": true,
+          "IK_clamps_remain_failures": true
+        },
+        "interpretation": "Smooth bowl spline is insufficient. The prototype reconstructs forearm roll frames independently and does not enforce transported-frame continuity. Observed~180degree twist steps invalidate motion; source camera/head impossibility does not follow."
+      },
+      "source_key_comparisons": [
+        {
+          "frame": 7954,
+          "held_out": false,
+          "bowl_head_gap_m": 0.006858222484588672,
+          "actual_bowl_vertices_hidden_by_head": 48,
+          "hands": {
+            "l": {
+              "source_cluster": null,
+              "fit_proxy_cluster_px": [
+                800.9396440714526,
+                1487.3390699024808
+              ],
+              "fit_proxy_error_px": null,
+              "actual_visible_bbox_center_px": null,
+              "actual_visible_center_error_px": null,
+              "actual_pad_gaps_m": [
+                1.2842611074447632,
+                1.2881450653076172,
+                1.322403073310852,
+                1.371959924697876
+              ],
+              "actual_hand_min_signed_bowl_distance_m": 1.2765955924987793,
+              "native_elbow_wrist_px": [
+                [
+                  509.9627746067176,
+                  1352.5122103156036
+                ],
+                [
+                  746.4241872726495,
+                  1575.9497671556128
+                ]
+              ],
+              "crop_x": 221.56621705715582
+            },
+            "r": {
+              "source_cluster": null,
+              "fit_proxy_cluster_px": [
+                1101.1853944193513,
+                1247.9731469111905
+              ],
+              "fit_proxy_error_px": null,
+              "actual_visible_bbox_center_px": null,
+              "actual_visible_center_error_px": null,
+              "actual_pad_gaps_m": [
+                0.9388329982757568,
+                0.9209349155426025,
+                0.9416507482528687,
+                0.9865636825561523
+              ],
+              "actual_hand_min_signed_bowl_distance_m": 0.9092563986778259,
+              "native_elbow_wrist_px": [
+                [
+                  891.6716302291006,
+                  1127.9089291016512
+                ],
+                [
+                  1032.611964806689,
+                  1323.6365823115557
+                ]
+              ],
+              "crop_x": 857.1731810518692
+            }
+          }
+        },
+        {
+          "frame": 7959,
+          "held_out": true,
+          "bowl_head_gap_m": 0.08587413311004644,
+          "actual_bowl_vertices_hidden_by_head": 66,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1197,
+                521
+              ],
+              "fit_proxy_cluster_px": [
+                1325.1194156235179,
+                682.6274770409539
+              ],
+              "fit_proxy_error_px": 206.24748724368928,
+              "actual_visible_bbox_center_px": [
+                1323.2024286688563,
+                695.6455362551549
+              ],
+              "actual_visible_center_error_px": 215.47184580767944,
+              "actual_pad_gaps_m": [
+                0.011155948042869568,
+                0.01965605840086937,
+                0.022594286128878593,
+                0.020789120346307755
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.015667935833334923,
+              "native_elbow_wrist_px": [
+                [
+                  1063.9731099106975,
+                  953.7584706895914
+                ],
+                [
+                  1275.535361765248,
+                  792.0755501532682
+                ]
+              ],
+              "crop_x": 898.7859514286602
+            },
+            "r": {
+              "source_cluster": [
+                1221,
+                604
+              ],
+              "fit_proxy_cluster_px": [
+                1402.375814107384,
+                664.0918891864776
+              ],
+              "fit_proxy_error_px": 191.07124610761355,
+              "actual_visible_bbox_center_px": [
+                1399.547746807376,
+                675.3370249679942
+              ],
+              "actual_visible_center_error_px": 192.27134217369743,
+              "actual_pad_gaps_m": [
+                -0.0052457647398114204,
+                -0.006067715119570494,
+                0.009460932575166225,
+                0.016283927485346794
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.016275504603981972,
+              "native_elbow_wrist_px": [
+                [
+                  1352.5596487351013,
+                  1026.171259054316
+                ],
+                [
+                  1346.8688363379317,
+                  764.7107034298587
+                ]
+              ],
+              "crop_x": 1353.7312566878425
+            }
+          }
+        },
+        {
+          "frame": 7964,
+          "held_out": false,
+          "bowl_head_gap_m": 0.02114527702331548,
+          "actual_bowl_vertices_hidden_by_head": 40,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1247,
+                519
+              ],
+              "fit_proxy_cluster_px": [
+                1357.2882511537362,
+                747.197857638255
+              ],
+              "fit_proxy_error_px": 253.4516927803775,
+              "actual_visible_bbox_center_px": [
+                1355.8587939443055,
+                762.2188122473578
+              ],
+              "actual_visible_center_error_px": 266.468811777334,
+              "actual_pad_gaps_m": [
+                0.001591824577189982,
+                0.0022019916214048862,
+                0.004622180480509996,
+                0.003882775781676173
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.016998184844851494,
+              "native_elbow_wrist_px": [
+                [
+                  1088.59390665073,
+                  1116.8833302218345
+                ],
+                [
+                  1304.6370900975267,
+                  873.1283550401428
+                ]
+              ],
+              "crop_x": 1121.2840787028288
+            },
+            "r": {
+              "source_cluster": [
+                1278,
+                645
+              ],
+              "fit_proxy_cluster_px": [
+                1452.7492515624772,
+                719.8071945994664
+              ],
+              "fit_proxy_error_px": 190.08791988311188,
+              "actual_visible_bbox_center_px": [
+                1450.3828985898604,
+                731.9374108237494
+              ],
+              "actual_visible_center_error_px": 193.0646967391487,
+              "actual_pad_gaps_m": [
+                0.0020248987711966038,
+                0.0020276375580579042,
+                0.002159898169338703,
+                0.008008375763893127
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.017025206238031387,
+              "native_elbow_wrist_px": [
+                [
+                  1386.2170013313535,
+                  1125.461820446767
+                ],
+                [
+                  1396.5410870291305,
+                  834.2074564973561
+                ]
+              ],
+              "crop_x": 1387.8284852724178
+            }
+          }
+        },
+        {
+          "frame": 7969,
+          "held_out": false,
+          "bowl_head_gap_m": 0.037078850269317676,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1089,
+                729
+              ],
+              "fit_proxy_cluster_px": [
+                1255.306924798823,
+                892.8334288930164
+              ],
+              "fit_proxy_error_px": 233.4510348207616,
+              "actual_visible_bbox_center_px": [
+                1254.1899371860939,
+                914.2224372631531
+              ],
+              "actual_visible_center_error_px": 248.18353412998275,
+              "actual_pad_gaps_m": [
+                0.001537454896606505,
+                0.0022021436598151922,
+                0.004614145029336214,
+                0.0038348804228007793
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.016999047249555588,
+              "native_elbow_wrist_px": [
+                [
+                  981.4432961321045,
+                  1332.366949514928
+                ],
+                [
+                  1189.630761597704,
+                  1057.0994856608704
+                ]
+              ],
+              "crop_x": 1172.3108794315729
+            },
+            "r": {
+              "source_cluster": [
+                1184,
+                730
+              ],
+              "fit_proxy_cluster_px": [
+                1413.7563080513291,
+                856.2687710299588
+              ],
+              "fit_proxy_error_px": 262.16743433690124,
+              "actual_visible_bbox_center_px": [
+                1407.1327642073027,
+                874.3028025359251
+              ],
+              "actual_visible_center_error_px": 265.72829973962865,
+              "actual_pad_gaps_m": [
+                0.002220945432782173,
+                0.0020339118782430887,
+                0.0018151919357478619,
+                0.0071948254480957985
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.017681309953331947,
+              "native_elbow_wrist_px": [
+                [
+                  1235.0140437191994,
+                  1226.7265739074853
+                ],
+                [
+                  1346.783713301893,
+                  1002.1931279705935
+                ]
+              ],
+              "crop_x": 1308.0525196407316
+            }
+          }
+        },
+        {
+          "frame": 7974,
+          "held_out": false,
+          "bowl_head_gap_m": 0.15722798585891729,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                951,
+                761
+              ],
+              "fit_proxy_cluster_px": [
+                885.2061208355495,
+                820.5449451043605
+              ],
+              "fit_proxy_error_px": 88.73801340455857,
+              "actual_visible_bbox_center_px": [
+                884.3510073490934,
+                840.2691810435288
+              ],
+              "actual_visible_center_error_px": 103.56491338620597,
+              "actual_pad_gaps_m": [
+                0.0019974778406322002,
+                0.0022022135090082884,
+                0.004679890349507332,
+                0.004220271483063698
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.01695411279797554,
+              "native_elbow_wrist_px": [
+                [
+                  773.6034257721802,
+                  1157.3390697365096
+                ],
+                [
+                  842.942758480326,
+                  957.9845109222936
+                ]
+              ],
+              "crop_x": 800.5034350807003
+            },
+            "r": {
+              "source_cluster": [
+                1062,
+                781
+              ],
+              "fit_proxy_cluster_px": [
+                1059.042867604974,
+                808.4323898700586
+              ],
+              "fit_proxy_error_px": 27.591314683874835,
+              "actual_visible_bbox_center_px": [
+                1056.6313875176584,
+                822.687885129172
+              ],
+              "actual_visible_center_error_px": 42.0321515810051,
+              "actual_pad_gaps_m": [
+                0.0023502842523157597,
+                0.0020384974777698517,
+                0.0016412611585110426,
+                0.006551947444677353
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.015967583283782005,
+              "native_elbow_wrist_px": [
+                [
+                  1058.2325315223047,
+                  1054.9804076024884
+                ],
+                [
+                  1020.5798646811668,
+                  934.518882219716
+                ]
+              ],
+              "crop_x": 1066.0529071488888
+            }
+          }
+        },
+        {
+          "frame": 7984,
+          "held_out": true,
+          "bowl_head_gap_m": 0.07933067560195928,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                929,
+                825
+              ],
+              "fit_proxy_cluster_px": [
+                751.1524619463205,
+                750.7226301036542
+              ],
+              "fit_proxy_error_px": 192.73524449480837,
+              "actual_visible_bbox_center_px": [
+                750.7153747371858,
+                766.6946093903297
+              ],
+              "actual_visible_center_error_px": 187.57645422399986,
+              "actual_pad_gaps_m": [
+                0.00392678938806057,
+                0.0022003960330039263,
+                0.0048775156028568745,
+                0.005158331245183945
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.017236875370144844,
+              "native_elbow_wrist_px": [
+                [
+                  716.9287529351352,
+                  1058.966172708761
+                ],
+                [
+                  730.0738044299866,
+                  854.1331273116862
+                ]
+              ],
+              "crop_x": 715.5789182815462
+            },
+            "r": {
+              "source_cluster": [
+                1038,
+                828
+              ],
+              "fit_proxy_cluster_px": [
+                888.5114759218116,
+                757.8895510637665
+              ],
+              "fit_proxy_error_px": 165.11297308544636,
+              "actual_visible_bbox_center_px": [
+                888.0908010801109,
+                768.0293644103423
+              ],
+              "actual_visible_center_error_px": 161.4597319885996,
+              "actual_pad_gaps_m": [
+                0.002470592502504587,
+                0.002043606946244836,
+                0.00152410170994699,
+                0.00586976483464241
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.015056414529681206,
+              "native_elbow_wrist_px": [
+                [
+                  987.2847117056632,
+                  992.7125460152117
+                ],
+                [
+                  865.5403961632842,
+                  845.9269335204499
+                ]
+              ],
+              "crop_x": 1059.681121409606
+            }
+          }
+        },
+        {
+          "frame": 7994,
+          "held_out": false,
+          "bowl_head_gap_m": 0.14014517545700078,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                916,
+                855
+              ],
+              "fit_proxy_cluster_px": [
+                910.6717206487683,
+                845.8243065305988
+              ],
+              "fit_proxy_error_px": 10.610556606002012,
+              "actual_visible_bbox_center_px": [
+                910.9803586794512,
+                860.3000147377757
+              ],
+              "actual_visible_center_error_px": 7.299791449596335,
+              "actual_pad_gaps_m": [
+                0.005976222921162844,
+                0.0021974362898617983,
+                0.004841863643378019,
+                0.005218029022216797
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.016276009380817413,
+              "native_elbow_wrist_px": [
+                [
+                  780.7861921169871,
+                  1044.4744276982474
+                ],
+                [
+                  888.5939124413936,
+                  936.0261938430926
+                ]
+              ],
+              "crop_x": 745.4704398274002
+            },
+            "r": {
+              "source_cluster": [
+                1032,
+                843
+              ],
+              "fit_proxy_cluster_px": [
+                1045.7904533643577,
+                862.7279563314542
+              ],
+              "fit_proxy_error_px": 24.0700823640113,
+              "actual_visible_bbox_center_px": [
+                1044.4212243967397,
+                870.857038750041
+              ],
+              "actual_visible_center_error_px": 30.500842995488682,
+              "actual_pad_gaps_m": [
+                0.002505416516214609,
+                0.00204422022216022,
+                0.0014837485505267978,
+                0.005653549451380968
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.016181353479623795,
+              "native_elbow_wrist_px": [
+                [
+                  1080.1833089301929,
+                  1051.65193702227
+                ],
+                [
+                  1003.4184679749683,
+                  919.8343961619629
+                ]
+              ],
+              "crop_x": 1096.6919961024128
+            }
+          }
+        }
+      ],
+      "held_out_forearm_checks": [
+        {
+          "frame": 7959,
+          "model_side": "r",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            -0.190333375366024,
+            -0.9817195150458079
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            -0.02176031826915841,
+            -0.9997632162411382
+          ],
+          "direction_error_degrees": 9.725367425496744,
+          "direction_within_bound": true,
+          "approximate_source_crop_x": 1300.0,
+          "crop_x_uncertainty_px": 100.0,
+          "candidate_crop_x": 1353.7312566878425,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007959.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        },
+        {
+          "frame": 7984,
+          "model_side": "l",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            0.828964441268611,
+            -0.5593013097715931
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            0.06404272684074654,
+            -0.9979471574882116
+          ],
+          "direction_error_degrees": 52.32061667516726,
+          "direction_within_bound": false,
+          "approximate_source_crop_x": 710.0,
+          "crop_x_uncertainty_px": 100.0,
+          "candidate_crop_x": 715.5789182815462,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007984.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        },
+        {
+          "frame": 7984,
+          "model_side": "r",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            -0.47885213068057325,
+            -0.8778955729143844
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            -0.6383969564761143,
+            -0.7697072988883724
+          ],
+          "direction_error_degrees": 11.061928512434907,
+          "direction_within_bound": true,
+          "approximate_source_crop_x": 1130.0,
+          "crop_x_uncertainty_px": 90.0,
+          "candidate_crop_x": 1059.681121409606,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007984.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        }
+      ]
+    },
+    {
+      "hypothesis": "H1_GLOBAL_SCALE",
+      "status": "FAIL_DIAGNOSTIC_ONLY",
+      "global_scale": 0.852410531326955,
+      "actual_evaluations": 900,
+      "actual_optimization_seconds": 61.30110283900103,
+      "raw_budget": {
+        "max_unique_model_evaluations": 900,
+        "max_seconds": 150.0,
+        "phase_I_max_nfev": 8,
+        "phase_II_max_iterations": 12
+      },
+      "optimizer_phases": [
+        {
+          "phase": "I_explicit_feasibility_slacks",
+          "success": false,
+          "status": 0,
+          "message": "The maximum number of function evaluations is exceeded.",
+          "nfev": 8
+        },
+        {
+          "phase": "II_shared_nonlinear_constraints",
+          "status": "BUDGET_REACHED"
+        }
+      ],
+      "selected_evaluation": 453,
+      "native_geometry_identity": {
+        "l": {
+          "base_vertices": 947,
+          "rest_vertex_max_error_m": 0.0,
+          "native_modifiers": [
+            "ARMATURE",
+            "SUBSURF"
+          ]
+        },
+        "r": {
+          "base_vertices": 947,
+          "rest_vertex_max_error_m": 0.0,
+          "native_modifiers": [
+            "ARMATURE",
+            "SUBSURF"
+          ]
+        }
+      },
+      "native_rest_error": 1.4901161193847656e-07,
+      "native_input": {
+        "path": "/workspace/scratch/21938aeb3c20/private_qa/volume_r06_b002/outputs/volume-ffd5074c7a3f2b8b/cup_7969_7969_animated.blend",
+        "sha256": "9a19a9dd55e9a28f03f69c61137ded615dd9799aade78cd3d2452bffcd0003ec"
+      },
+      "actual_failure_frame_counts": {
+        "bowl_GravityCupHatchClosedFrame_intersection": 9,
+        "bowl_GravityCupHatchRecessedPane_intersection": 5,
+        "l_visible_source_finger_cluster": 6,
+        "r_visible_source_finger_cluster": 6,
+        "l_actual_pad_contact": 35,
+        "l_hand_bowl_intersection": 35,
+        "r_actual_pad_contact": 35,
+        "r_hand_bowl_intersection": 35,
+        "hand_hand_intersection": 34,
+        "r_unreachable_contact_wrist": 4,
+        "bowl_GravityShirt_intersection": 1,
+        "l_source_elbow_crop": 1,
+        "r_source_elbow_crop": 1
+      },
+      "minimum_all_frame_bowl_head_gap_m": 0.01855229616165166,
+      "maximum_active_pad_gap_m": 0.009663812816143036,
+      "minimum_active_hand_vertex_signed_bowl_gap_m": -0.01385482307523489,
+      "initial_occlusion_correction": "Whole actual head mesh hides bowl vertices at7954. Analytic single-flank witness failure does not establish missing overall source occlusion.",
+      "temporal": {
+        "status": "FAIL_ROLL_CONTINUITY",
+        "orthogonality_max_error": 1.501635450207317e-06,
+        "maximum_bone_rotation_step_degrees": 176.47403046060444,
+        "maximum_rotation_to_frame": 7955,
+        "maximum_rotation_bone": "forearm_twist_end.L",
+        "maximum_rotation_step_ending_in_active_grasp_degrees": 172.84305974221715,
+        "steps_over_45_degrees_diagnostic_threshold": [
+          {
+            "from_frame": 7954,
+            "to_frame": 7955,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 101.5004457314499
+          },
+          {
+            "from_frame": 7954,
+            "to_frame": 7955,
+            "bone": "forearm_twist_end.L",
+            "degrees": 176.47403046060444
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "upper_arm.L",
+            "degrees": 54.534959427327
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm.L",
+            "degrees": 58.951857050956235
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 57.67963783273686
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_end.L",
+            "degrees": 56.50090110139909
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "upper_arm.R",
+            "degrees": 46.67364904542448
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm.R",
+            "degrees": 73.75936153706567
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 67.26311314819785
+          },
+          {
+            "from_frame": 7955,
+            "to_frame": 7956,
+            "bone": "forearm_twist_end.R",
+            "degrees": 70.7211763285234
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "upper_arm.L",
+            "degrees": 57.72134502216869
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm.L",
+            "degrees": 46.790998641985915
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "upper_arm.R",
+            "degrees": 51.61448434447034
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm.R",
+            "degrees": 128.34118137580643
+          },
+          {
+            "from_frame": 7956,
+            "to_frame": 7957,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 117.87744693103227
+          },
+          {
+            "from_frame": 7959,
+            "to_frame": 7960,
+            "bone": "forearm_twist_mid.R",
+            "degrees": 172.79262991760763
+          },
+          {
+            "from_frame": 7971,
+            "to_frame": 7972,
+            "bone": "forearm_twist_mid.L",
+            "degrees": 172.84305974221715
+          }
+        ],
+        "hand_translation_max_step_m": {
+          "L": 0.5654362977434132,
+          "R": 0.45471948295896614
+        },
+        "bowl": {
+          "bowl_curve": "one natural cubic world-space spline; rotation three shared knots",
+          "maximum_bowl_step_m": 0.15496925606631415,
+          "maximum_bowl_second_difference_m": 0.06347381220187234,
+          "bone_lengths_constant_by_construction": true,
+          "IK_clamps_remain_failures": true
+        },
+        "interpretation": "Smooth bowl spline is insufficient. The prototype reconstructs forearm roll frames independently and does not enforce transported-frame continuity. Observed~180degree twist steps invalidate motion; source camera/head impossibility does not follow."
+      },
+      "source_key_comparisons": [
+        {
+          "frame": 7954,
+          "held_out": false,
+          "bowl_head_gap_m": 0.0498431253433228,
+          "actual_bowl_vertices_hidden_by_head": 21,
+          "hands": {
+            "l": {
+              "source_cluster": null,
+              "fit_proxy_cluster_px": [
+                752.9722169830077,
+                1486.2639706005548
+              ],
+              "fit_proxy_error_px": null,
+              "actual_visible_bbox_center_px": null,
+              "actual_visible_center_error_px": null,
+              "actual_pad_gaps_m": [
+                1.4203068017959595,
+                1.4342114925384521,
+                1.4737581014633179,
+                1.524497389793396
+              ],
+              "actual_hand_min_signed_bowl_distance_m": 1.4138349294662476,
+              "native_elbow_wrist_px": [
+                [
+                  509.9627746067176,
+                  1352.5122103156036
+                ],
+                [
+                  746.4241872726495,
+                  1575.9497671556128
+                ]
+              ],
+              "crop_x": 221.56621705715582
+            },
+            "r": {
+              "source_cluster": null,
+              "fit_proxy_cluster_px": [
+                1107.1646492097152,
+                1257.258387255837
+              ],
+              "fit_proxy_error_px": null,
+              "actual_visible_bbox_center_px": null,
+              "actual_visible_center_error_px": null,
+              "actual_pad_gaps_m": [
+                1.0825729370117188,
+                1.073305606842041,
+                1.1008450984954834,
+                1.1492544412612915
+              ],
+              "actual_hand_min_signed_bowl_distance_m": 1.0623764991760254,
+              "native_elbow_wrist_px": [
+                [
+                  891.6716302291006,
+                  1127.9089291016512
+                ],
+                [
+                  1032.611964806689,
+                  1323.6365823115557
+                ]
+              ],
+              "crop_x": 857.1731810518692
+            }
+          }
+        },
+        {
+          "frame": 7959,
+          "held_out": true,
+          "bowl_head_gap_m": 0.09110485792160039,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1197,
+                521
+              ],
+              "fit_proxy_cluster_px": [
+                1341.9606528134348,
+                740.6998067841257
+              ],
+              "fit_proxy_error_px": 263.21397372685084,
+              "actual_visible_bbox_center_px": [
+                1344.8403791627973,
+                751.5469962939967
+              ],
+              "actual_visible_center_error_px": 273.8771535035075,
+              "actual_pad_gaps_m": [
+                0.013773336075246334,
+                0.013235109858214855,
+                0.015171358361840248,
+                0.020194036886096
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.01235334575176239,
+              "native_elbow_wrist_px": [
+                [
+                  1093.2062843697115,
+                  1050.5871923458587
+                ],
+                [
+                  1321.9290461783794,
+                  860.086354834774
+                ]
+              ],
+              "crop_x": 1057.8921162689498
+            },
+            "r": {
+              "source_cluster": [
+                1221,
+                604
+              ],
+              "fit_proxy_cluster_px": [
+                1433.2356559133723,
+                758.9075456520113
+              ],
+              "fit_proxy_error_px": 262.7552498826795,
+              "actual_visible_bbox_center_px": [
+                1436.84134660921,
+                772.3501760492509
+              ],
+              "actual_visible_center_error_px": 273.73211116325183,
+              "actual_pad_gaps_m": [
+                -0.0029385339003056288,
+                -0.0038493715692311525,
+                -0.0005220892489887774,
+                0.00907832570374012
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.013690676540136337,
+              "native_elbow_wrist_px": [
+                [
+                  1328.8296650465375,
+                  1126.580011085879
+                ],
+                [
+                  1366.3125322899589,
+                  856.0029394349574
+                ]
+              ],
+              "crop_x": 1335.2823639432925
+            }
+          }
+        },
+        {
+          "frame": 7964,
+          "held_out": false,
+          "bowl_head_gap_m": 0.025972180366516162,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1247,
+                519
+              ],
+              "fit_proxy_cluster_px": [
+                1327.0754989756877,
+                852.2671933428667
+              ],
+              "fit_proxy_error_px": 342.7522541061357,
+              "actual_visible_bbox_center_px": [
+                1332.3558745619957,
+                867.710667990944
+              ],
+              "actual_visible_center_error_px": 359.0052301749008,
+              "actual_pad_gaps_m": [
+                0.003761621192097664,
+                0.0022219454403966665,
+                0.004415526986122131,
+                0.006387663073837757
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.013109732419252396,
+              "native_elbow_wrist_px": [
+                [
+                  1090.616947979308,
+                  1284.108217901639
+                ],
+                [
+                  1307.3561817673335,
+                  998.4827847921831
+                ]
+              ],
+              "crop_x": 1245.499019495985
+            },
+            "r": {
+              "source_cluster": [
+                1278,
+                645
+              ],
+              "fit_proxy_cluster_px": [
+                1462.9598205184104,
+                866.8606414047011
+              ],
+              "fit_proxy_error_px": 288.8464633861872,
+              "actual_visible_bbox_center_px": [
+                1461.140324184902,
+                883.4041343669086
+              ],
+              "actual_visible_center_error_px": 300.62752639401805,
+              "actual_pad_gaps_m": [
+                0.0018525031628087163,
+                0.002194147789850831,
+                0.002284456742927432,
+                0.007052843924611807
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.006033627316355705,
+              "native_elbow_wrist_px": [
+                [
+                  1295.2316557113115,
+                  1257.2047438337217
+                ],
+                [
+                  1393.5730948451176,
+                  983.9453016321072
+                ]
+              ],
+              "crop_x": 1359.004637861689
+            }
+          }
+        },
+        {
+          "frame": 7969,
+          "held_out": false,
+          "bowl_head_gap_m": 0.14060222387313848,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                1089,
+                729
+              ],
+              "fit_proxy_cluster_px": [
+                1070.60509759778,
+                860.1688151003582
+              ],
+              "fit_proxy_error_px": 132.45237064401357,
+              "actual_visible_bbox_center_px": [
+                1077.7032088854437,
+                886.0566998878035
+              ],
+              "actual_visible_center_error_px": 157.4624541569624,
+              "actual_pad_gaps_m": [
+                0.004012270364910364,
+                0.0022226187866181135,
+                0.004510416649281979,
+                0.007150788325816393
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.013641240075230598,
+              "native_elbow_wrist_px": [
+                [
+                  886.5407617795663,
+                  1340.2078928854426
+                ],
+                [
+                  1059.51644741874,
+                  1064.2084119558094
+                ]
+              ],
+              "crop_x": 1049.6194694966268
+            },
+            "r": {
+              "source_cluster": [
+                1184,
+                730
+              ],
+              "fit_proxy_cluster_px": [
+                1304.7059249875367,
+                891.4652683156178
+              ],
+              "fit_proxy_error_px": 201.59601483990522,
+              "actual_visible_bbox_center_px": [
+                1299.2899824859096,
+                914.5959190215405
+              ],
+              "actual_visible_center_error_px": 217.6406060022083,
+              "actual_pad_gaps_m": [
+                -0.0029016046319156885,
+                -0.0026041273958981037,
+                -0.001977561041712761,
+                -0.0016357030253857374
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.010101782158017159,
+              "native_elbow_wrist_px": [
+                [
+                  1139.0055841083752,
+                  989.2204418868942
+                ],
+                [
+                  1238.62748934013,
+                  1051.9724064490445
+                ]
+              ],
+              "crop_x": 1283.1227061526977
+            }
+          }
+        },
+        {
+          "frame": 7974,
+          "held_out": false,
+          "bowl_head_gap_m": 0.2337704229354859,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                951,
+                761
+              ],
+              "fit_proxy_cluster_px": [
+                878.1380411270088,
+                810.4964717479882
+              ],
+              "fit_proxy_error_px": 88.08385644548521,
+              "actual_visible_bbox_center_px": [
+                880.0166805697642,
+                830.0814466996613
+              ],
+              "actual_visible_center_error_px": 99.04987589822133,
+              "actual_pad_gaps_m": [
+                0.004119545686990023,
+                0.002223170595243573,
+                0.004549133125692606,
+                0.007581798359751701
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.01381834875792265,
+              "native_elbow_wrist_px": [
+                [
+                  784.9009885295397,
+                  1136.6558614963878
+                ],
+                [
+                  883.6225297881675,
+                  958.2290129390074
+                ]
+              ],
+              "crop_x": 816.2480308243547
+            },
+            "r": {
+              "source_cluster": [
+                1062,
+                781
+              ],
+              "fit_proxy_cluster_px": [
+                1061.2307030804122,
+                849.7228420139766
+              ],
+              "fit_proxy_error_px": 68.72714770910015,
+              "actual_visible_bbox_center_px": [
+                1056.7890899253757,
+                865.1638266596576
+              ],
+              "actual_visible_center_error_px": 84.32498622474074,
+              "actual_pad_gaps_m": [
+                0.0019026752561330795,
+                0.0021956837736070156,
+                0.002535785548388958,
+                0.006300756242126226
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.005916597321629524,
+              "native_elbow_wrist_px": [
+                [
+                  1073.0136396757196,
+                  1035.8409511215673
+                ],
+                [
+                  1044.3422648088908,
+                  972.3427723554644
+                ]
+              ],
+              "crop_x": 1092.9528043692435
+            }
+          }
+        },
+        {
+          "frame": 7984,
+          "held_out": true,
+          "bowl_head_gap_m": 0.24504005193710332,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                929,
+                825
+              ],
+              "fit_proxy_cluster_px": [
+                869.8668328611217,
+                831.5796599620016
+              ],
+              "fit_proxy_error_px": 59.49809560893598,
+              "actual_visible_bbox_center_px": [
+                871.0616165008507,
+                846.4216973185714
+              ],
+              "actual_visible_center_error_px": 61.7717200545928,
+              "actual_pad_gaps_m": [
+                0.003989793825894594,
+                0.0022232301998883486,
+                0.004502580966800451,
+                0.007086911238729954
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.013597486540675163,
+              "native_elbow_wrist_px": [
+                [
+                  761.8383692092445,
+                  1084.4204865862216
+                ],
+                [
+                  880.3123098442477,
+                  932.5395817245519
+                ]
+              ],
+              "crop_x": 765.2865476742783
+            },
+            "r": {
+              "source_cluster": [
+                1038,
+                828
+              ],
+              "fit_proxy_cluster_px": [
+                997.3806354738006,
+                865.0312513073891
+              ],
+              "fit_proxy_error_px": 54.96586529750327,
+              "actual_visible_bbox_center_px": [
+                994.8207479626874,
+                875.6840429121207
+              ],
+              "actual_visible_center_error_px": 64.32896513194298,
+              "actual_pad_gaps_m": [
+                0.001813677023164928,
+                0.0021948334760963917,
+                0.0020905158016830683,
+                0.007608973886817694
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.006126148160547018,
+              "native_elbow_wrist_px": [
+                [
+                  1085.0931570378025,
+                  1071.4818910652211
+                ],
+                [
+                  990.7081428933776,
+                  946.1399383235603
+                ]
+              ],
+              "crop_x": 1091.5074645757577
+            }
+          }
+        },
+        {
+          "frame": 7994,
+          "held_out": false,
+          "bowl_head_gap_m": 0.44821315288543706,
+          "actual_bowl_vertices_hidden_by_head": 0,
+          "hands": {
+            "l": {
+              "source_cluster": [
+                916,
+                855
+              ],
+              "fit_proxy_cluster_px": [
+                908.0487235559403,
+                995.7914044145664
+              ],
+              "fit_proxy_error_px": 141.01575214888527,
+              "actual_visible_bbox_center_px": [
+                911.3402950666526,
+                1009.3003570058471
+              ],
+              "actual_visible_center_error_px": 154.37070001200917,
+              "actual_pad_gaps_m": [
+                0.003606287529692054,
+                0.00222215848043561,
+                0.004351960029453039,
+                0.005818687845021486
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.01295599713921547,
+              "native_elbow_wrist_px": [
+                [
+                  728.1149670851956,
+                  1057.7241403623937
+                ],
+                [
+                  919.9736434866395,
+                  1084.3960160323631
+                ]
+              ],
+              "crop_x": 888.3518022691378
+            },
+            "r": {
+              "source_cluster": [
+                1032,
+                843
+              ],
+              "fit_proxy_cluster_px": [
+                1043.7282072688336,
+                1021.3724330478858
+              ],
+              "fit_proxy_error_px": 178.75758925752837,
+              "actual_visible_bbox_center_px": [
+                1042.1226498363626,
+                1024.6640468001156
+              ],
+              "actual_visible_center_error_px": 181.9458544169231,
+              "actual_pad_gaps_m": [
+                0.0016389593947678804,
+                0.002193220891058445,
+                0.0012578458990901709,
+                0.009663812816143036
+              ],
+              "actual_hand_min_signed_bowl_distance_m": -0.006535319611430168,
+              "native_elbow_wrist_px": [
+                [
+                  1124.1439562625555,
+                  1059.0057595795993
+                ],
+                [
+                  1017.9315385447903,
+                  1084.3292118549175
+                ]
+              ],
+              "crop_x": 1036.089254677806
+            }
+          }
+        }
+      ],
+      "held_out_forearm_checks": [
+        {
+          "frame": 7959,
+          "model_side": "r",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            -0.190333375366024,
+            -0.9817195150458079
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            0.13721896969577874,
+            -0.9905407383624506
+          ],
+          "direction_error_degrees": 18.859192035144122,
+          "direction_within_bound": true,
+          "approximate_source_crop_x": 1300.0,
+          "crop_x_uncertainty_px": 100.0,
+          "candidate_crop_x": 1335.2823639432925,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007959.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        },
+        {
+          "frame": 7984,
+          "model_side": "l",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            0.828964441268611,
+            -0.5593013097715931
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            0.6150538594324154,
+            -0.7884850981453554
+          ],
+          "direction_error_degrees": 18.03667366479668,
+          "direction_within_bound": true,
+          "approximate_source_crop_x": 710.0,
+          "crop_x_uncertainty_px": 100.0,
+          "candidate_crop_x": 765.2865476742783,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007984.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        },
+        {
+          "frame": 7984,
+          "model_side": "r",
+          "observed_feature": "visible forearm axis and bottom-crop entry, not an observed joint centre",
+          "approximate_source_axis_xy": [
+            -0.47885213068057325,
+            -0.8778955729143844
+          ],
+          "direction_uncertainty_degrees": 25.0,
+          "projected_axis_xy": [
+            -0.6015429501666407,
+            -0.7988404591060813
+          ],
+          "direction_error_degrees": 8.370023754212971,
+          "direction_within_bound": true,
+          "approximate_source_crop_x": 1130.0,
+          "crop_x_uncertainty_px": 90.0,
+          "candidate_crop_x": 1091.5074645757577,
+          "crop_within_bound": true,
+          "evidence": "SOURCE_HELDOUT_F007984.png",
+          "annotation_status": "broad manual visual estimate, excluded from optimization"
+        }
+      ]
+    }
+  ],
+  "failure_taxonomy": {
+    "implementation_and_surrogate": [
+      "Distal three-vertex centroid/radial wall proxies can be close while complete fingers/palms penetrate the shell. Actual subdivision adds about2mm shift at the primary pad; other gaps reach8.5\u20139.7mm.",
+      "The optimizer did not constrain full arm-hand mutual intersections or actual hatch shell intersections; native post-validation found them. Their presence is a missing hard-condition model, not evidence that no physical grasp exists.",
+      "Native arm-plus-hand mesh mutual-crossing counts include forearms; their anatomical location was not classified, so do not call every pair a finger-finger collision.",
+      "Projected all-finger centroid is not the same feature as an occlusion-dependent observed nail/finger cluster. However, at7969 H1 already has proxy errors132/202px versus actual visible-centre errors157/218px: most of the mismatch is wrong whole-hand placement, not merely the proxy/visibility definition.",
+      "Observed finger projection terms were soft during feasibility reduction. Their large residuals remain explicit failures; none was converted into a source PASS.",
+      "The independent per-frame pole/roll construction introduces near180degree twist steps. A continuous transported frame and joint-angle continuity constraints are needed."
+    ],
+    "contact_mode_and_source_semantics": [
+      "Both trials assume four distal pads against the outer wall with one fixed contact identity per hand and constant held flexion synergies. The source early far fingertips visibly curl over the lip while the far palm is hidden. This over-lip-to-front-hold phase was not represented.",
+      "One scalar flexion per digit with fixed joint ratios is a restricted subset of the real MCP/PIP/DIP articulation. It may close a distal gap while placing an intermediate phalanx through the bowl.",
+      "The initial bowl is wall-presented without visible hands, and source contact support is uncertain. The inferred fixed hatch pane/back depth is not observed physical truth."
+    ],
+    "global_scene_assumptions": [
+      "H0 retains two bowl-head violations and large source bowl-edge residuals, but its bounded optimizer exhausted the budget; this is not a global infeasibility certificate.",
+      "H1 demonstrates that constant scale .85241 with the current sphere/camera can clear the head at all41 tested integer frames while retaining initial partial head/bowl occlusion. It still fails source pose, contacts, reach and hatch clearances.",
+      "Neither trial isolates the camera or sphere hypothesis because intrinsic grasp/contact-mode and temporal-frame failures already invalidate the candidates. Do not conclude head/camera or limb lengths are impossible.",
+      "Hatch frame/pane collisions are real against current meshes, but pane depth and delivery mechanics remain inferred. They must be included in the next shared scene-level clearance model, with their uncertainty preserved."
+    ]
+  },
+  "next_method_proposal_only": {
+    "name": "Bowl-local articulated grasp asset with evaluated-surface gate, then shared scene trajectory",
+    "asset_gate": [
+      "Use the exact frozen R06 skin/cage/subdivision, one bowl profile and one chosen size in bowl-local coordinates. Pose true finger joints and thumb opposition; derive wrist transforms from stable semantic surface contacts.",
+      "Represent two source-supported grasp phases: early far fingertips over lip plus near wrapping fingers; later two front-facing grips. Missing palms remain unconstrained image features.",
+      "Check the complete evaluated hand skins against the thick outer/inner bowl shell and each other. Use stable surface patches, signed distances, exact triangle crossings and contact normal agreement. Do not accept a centroid-only surrogate as the asset gate.",
+      "Export a small family of collision-checked grasp poses, their allowed joint/patch-sliding ranges and wrist transforms relative to the same bowl. Validate interpolated transitions, not only endpoint static poses.",
+      "Retain actual hand anatomy first; any global proportion change must be explicit, source-supported and reused throughout the character. No per-frame finger scaling or contour edits."
+    ],
+    "scene_gate": [
+      "The shared bowl pose transforms both validated hand poses. World wrists follow this hierarchy; shoulder-arm IK and pole controls are solved jointly with source forearm directions/crop visibility.",
+      "Use a continuous quaternion/parallel-transport frame along the arm rather than independently rebuilding roll from a nearly parallel reference vector each frame.",
+      "Constrain full head/neck/body/hatch clearance, source observed visible contours and proper occlusion together. Track the actual visible nail/finger surface feature identity; omit unobservable wrist/palm targets.",
+      "Keep source-time lighting field, colours, broad band and rim controls separate from changed bowl withdrawal; the existing source_time_lighting.json provides this boundary.",
+      "Only after a physically valid grasp family exists should a conditional camera/head/gauge relaxation be tested. Compare named residual groups and retain the fixed hatch/source head evidence; never call a bounded failure a global impossibility proof."
+    ],
+    "execution_status": "PROPOSAL_ONLY_AFTER_TWO_TRIALS_NO_THIRD_SOLVE"
+  }
+}
