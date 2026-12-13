@@ -1,0 +1,28 @@
+{
+  "version": "gravity_v1_bowl_r10_isolated_1",
+  "decision": "REJECT_CONSTANT_TILT_AND_WIDENED_FOOT_AS_SOURCE_MATCH",
+  "safe_probe": "SHADING_ONLY_NONPLANAR_BANDS_7_13",
+  "runtime_changed": false,
+  "rendered_locally": false,
+  "github_visual_pass": false,
+  "camera_changed": false,
+  "bowl_centre_changed": false,
+  "rigid_contact_transform_implemented": true,
+  "native_coupled_frames": 41,
+  "source_frame_keys": [
+    7954,
+    7969,
+    7994
+  ],
+  "candidate_module_sha256": "3186a8e4f903c7c69f6fb2686e5acf713ffaa0fbeaf34d40a150d7f94bdca8d2",
+  "native_receipt_sha256": "14f2226880097de524706107d822af5b01428b2b1b4e0729acff0e1cd0d8b8b1",
+  "limitations": [
+    "F7954 tilt worsens visible upper contour by 30px and foot ellipse stays 28px low",
+    "F7969 tilt increases both visible finger cluster errors to 67-74px",
+    "Source fingers/palm proportions differ even when cluster centres agree",
+    "Actual skin retains 10.8-14.9mm penetration already present in baseline",
+    "Saved native proof has actor/prop only, no full-scene or final-video claim"
+  ],
+  "next_system_level_fix": "Bowl-local illustrated grasp family with actual surface and source-occlusion gates; preserve early over-rim versus late front-hold phases",
+  "checker_module_sha256": "e9ee20e394fcbdf1d0cbe3b622b589f41be97df88e0a6dc1351cbadd71c6a635"
+}
