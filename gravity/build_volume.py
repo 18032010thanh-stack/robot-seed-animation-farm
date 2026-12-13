@@ -21,7 +21,8 @@ import native_canvas
 sys.modules['ink']=native_canvas
 from volumetric.materials import make_materials, add_outline
 from volumetric.camera import make_camera, set_camera, projected_pixel
-from volumetric.environment import build_chamber
+from volumetric.environment import build_chamber,build_contact
+from volumetric.fx import bake_rise_fx
 from volumetric.character import build_actor, set_pose
 from volumetric.face import build_face, set_expression
 
@@ -29,7 +30,7 @@ from volumetric.face import build_face, set_expression
 def source_id():
     paths=sorted((ROOT/'volumetric').glob('*.py'))
     paths+=[ROOT/n for n in ('build_volume.py','native_canvas.py','room_native.py',
-                             'head_native.py','character_native.py','render_config.json')]
+                             'head_native.py','character_native.py','contact_native.py','rise_fx.py','render_config.json')]
     paths+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()
     for path in sorted(set(paths)):
@@ -44,7 +45,7 @@ def _light(scene,name,position,power,size,color):
     return obj
 
 
-def build_scene(shot):
+def build_scene(shot,fx_scope):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     cfg=json.loads((ROOT/'render_config.json').read_text())
@@ -62,11 +63,16 @@ def build_scene(shot):
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.12
     camera=make_camera(scene)
     room=build_chamber(scene,camera)
+    if shot=='rise':
+        contact=build_contact(scene,camera)
+        fx=bake_rise_fx(scene,camera,*fx_scope)
+        room['stats']['contact_bank']=contact['stats'];room['stats']['chalk_fx']=fx['stats']
     mats=make_materials()
     actor=build_actor(mats)
     for obj in actor.get('outline_objects',actor.get('objects',[])):
         if obj.type=='MESH' and not obj.get('gravity_no_outline',False):
-            add_outline(obj,.015 if obj!=actor['head'] else .018)
+            default_thickness=.027 if obj==actor['head'] else .022
+            add_outline(obj,obj.get('gravity_outline_thickness_hint',default_thickness))
     face=build_face(actor['head'],mats,radius=.57)
     lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
             _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
@@ -74,7 +80,7 @@ def build_scene(shot):
     scene['source_reference_sha256']='b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b'
     scene['pipeline']='native_volume_rig_plus_authored_surface_graphics'
     scene['reference_pixels']=0
-    scene['cast_shadow_status']='dedicated_dynamic_shadow_pass_pending'
+    scene['cast_shadow_status']='geometry_driven_floor_contact_AO; directional_cast_shadow_pending'
     return scene,camera,room,actor,face
 
 
@@ -120,8 +126,8 @@ def _structure(scene,camera,actor,room):
             'native_room':room['stats'],'external_reference_images':0,
             'visual_status':'NOT_REVIEWED','motion_status':'NOT_REVIEWED',
             'limitations':['candidate geometry and depth need source comparison',
-                           'dynamic cast shadow pass not yet implemented',
-                           'wide chalk FX not yet migrated to volume anchors',
+                           'floor contact AO implemented; directional cast shadow pass still pending',
+                           'retained chalk/particle FX and raised earth bank require visual review',
                            'new room camera calibration is inferred, not original']}
 
 
@@ -139,7 +145,7 @@ def main():
         raise RuntimeError('User requires all Blender rendering on GitHub Actions')
     args.out.mkdir(parents=True,exist_ok=True)
     sid=source_id();durable=ROOT/'outputs'/('volume-'+sid[:16]);durable.mkdir(parents=True,exist_ok=True)
-    started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot)
+    started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot,(args.start,args.end))
     build_seconds=time.perf_counter()-started
     # Store the complete declared candidate shot as editable animation even
     # when this request only renders selected risk frames.
@@ -154,10 +160,12 @@ def main():
     structure.update({'source_sha256':sid,'commit':os.environ.get('GITHUB_SHA','local-build-only'),
                       'run_id':os.environ.get('GITHUB_RUN_ID'),'runtime':bpy.app.version_string,
                       'renderer':'CYCLES','device':'CPU','samples':scene.cycles.samples,
-                      'build_seconds':build_seconds,'animation_scope':list(scope),
+                      'build_seconds':build_seconds,'actor_animation_scope':list(scope),
+                      'fx_animation_scope':[args.start,args.end] if args.shot=='rise' else [],
+                      'full_scene_animation_complete':args.shot=='rise' and (args.start,args.end)==scope,
                       'picture_fps':30,'size':[1920,1080]})
     if args.save_scene:
-        bpy.ops.wm.save_as_mainfile(filepath=str(durable/(args.shot+'_animated.blend')),compress=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(durable/(f'{args.shot}_{args.start}_{args.end}_animated.blend')),compress=True)
     for frame in range(args.start,args.end+1):
         _frame_state(scene,camera,actor,face,frame,args.shot)
         receipt=dict(structure,frame=frame,source_seconds=frame/30)

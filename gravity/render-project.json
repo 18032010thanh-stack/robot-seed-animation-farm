@@ -14,7 +14,7 @@
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-volumetric-candidate-cyclesCPU16-Standard-1080p-no-image-input",
+  "quality_identity": "v1-volumetric-R02-cyclesCPU16-Standard-1080p-no-image-input",
   "shared_dependencies": [
     "volumetric/*.py",
     "build_volume.py",
@@ -23,17 +23,19 @@
     "head_native.py",
     "character_native.py",
     "legacy_contours/*.py",
-    "render_config.json"
+    "render_config.json",
+    "contact_native.py",
+    "rise_fx.py"
   ],
   "limits": {
-    "runners": 1,
-    "batch_seconds": 900,
+    "runners": 4,
+    "batch_seconds": 300,
     "runner_setup_seconds": 90,
     "chunk_timeout_seconds": 1200
   },
   "shots": [
     {
-      "id": "G_RISE_VOLUME_R01_CANARY",
+      "id": "G_RISE_VOLUME_R02_KEY_8058",
       "frames": [
         8058,
         8058
@@ -43,8 +45,314 @@
         "volumetric/character.py",
         "volumetric/face.py"
       ],
-      "seconds_per_frame": 180,
-      "startup_seconds": 60,
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8066",
+      "frames": [
+        8066,
+        8066
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8074",
+      "frames": [
+        8074,
+        8074
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8083",
+      "frames": [
+        8083,
+        8083
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8087",
+      "frames": [
+        8087,
+        8087
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8093",
+      "frames": [
+        8093,
+        8093
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8098",
+      "frames": [
+        8098,
+        8098
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8103",
+      "frames": [
+        8103,
+        8103
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8110",
+      "frames": [
+        8110,
+        8110
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R02_KEY_8117",
+      "frames": [
+        8117,
+        8117
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 42,
+      "startup_seconds": 25,
       "command": [
         "blender",
         "-b",

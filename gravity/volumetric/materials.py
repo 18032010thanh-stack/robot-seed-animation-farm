@@ -25,17 +25,28 @@ from collections.abc import Sequence
 import bpy
 
 
-MATERIAL_VERSION = "gravity_volumetric_npr_1"
+MATERIAL_VERSION = "gravity_volumetric_npr_2"
 INK_SRGB = "090817"
 
-# Reused authored V1 chamber-family colors. The cup/metal palettes are proof
-# candidates; their appearance still requires same-frame source comparison.
+# R02: same-frame F8058 inspection found a warm upper/right rim and a broad
+# cool form gradient, not the five concentric hard bands of the first proof.
+# Values are candidate material parameters, not recovered source shaders.
+# The gold cup is kept from the source-specific cup correction.
 PALETTES = {
-    "skin": ("41455e", "575d73", "8c8796", "b8adb4", "d0c3bf"),
-    "shirt": ("292d43", "42465e", "646173", "777584", "86818c"),
-    "pants": ("151321", "292a38", "3b3b49", "4a4857", "656379"),
+    "skin": ("3b3d56", "55566d", "817d8e", "b5a9ae", "c8bbba"),
+    "shirt": ("292d43", "363b51", "474a5e", "5b5d70", "737281"),
+    "pants": ("252637", "2e3144", "3b3e50", "4b4c5d", "626171"),
     "cup": ("5e402b", "927044", "b58a4f", "d0a76b", "edd095"),
     "metal": ("242b42", "4c5772", "727e95", "a8aab2", "d2cfbb"),
+}
+
+CHAMBER_KEY_WORLD = (.42, -.40, .82)
+RIM_PALETTES = {
+    "skin": ("f1dcb5", .98),
+    "shirt": ("dac7a8", .78),
+    "pants": ("e4cea8", .86),
+    "cup": ("ffe3a7", .88),
+    "metal": ("ebd6b3", .72),
 }
 
 
@@ -114,10 +125,11 @@ def _palette_ramp(nodes, colors, name, location, interpolation):
     node = _node(nodes, "ShaderNodeValToRGB", name, location)
     ramp = node.color_ramp
     ramp.interpolation = interpolation
-    # A broad dark/mid region preserves the chamber family's muted appearance.
-    # These positions are editable proof parameters, not source measurements.
+    # Only continuous interpolation is used in R02. These broad intervals
+    # avoid highlighting every normal band on the head and joint volumes.
+    # Positions are editable proof parameters, not source measurements.
     if len(colors) == 5:
-        positions = (0.0, 0.42, 0.72, 0.90, 1.0)
+        positions = (0.0, 0.26, 0.54, 0.84, 1.0)
     else:
         positions = tuple(i / (len(colors) - 1) for i in range(len(colors)))
     while len(ramp.elements) > 2:
@@ -132,6 +144,41 @@ def _palette_ramp(nodes, colors, name, location, interpolation):
     return node
 
 
+def _smooth_gate(nodes, links, input_socket, low, high, name, location):
+    """Cubic smoothstep; node-only and supported by the pinned Cycles build.
+
+    Unlike a CONSTANT ramp, it has no intensity jump as animated normals
+    cross a threshold. The output is clamped before the polynomial.
+    """
+    x, y = location
+    offset = _node(nodes, "ShaderNodeMath", name + " offset", (x, y))
+    offset.operation = "SUBTRACT"
+    offset.inputs[1].default_value = low
+    links.new(input_socket, offset.inputs[0])
+    scale = _node(nodes, "ShaderNodeMath", name + " range", (x + 160, y))
+    scale.operation = "DIVIDE"
+    scale.inputs[1].default_value = high - low
+    scale.use_clamp = True
+    links.new(offset.outputs[0], scale.inputs[0])
+    squared = _node(nodes, "ShaderNodeMath", name + " squared", (x + 320, y + 60))
+    squared.operation = "MULTIPLY"
+    links.new(scale.outputs[0], squared.inputs[0])
+    links.new(scale.outputs[0], squared.inputs[1])
+    twice = _node(nodes, "ShaderNodeMath", name + " twice", (x + 320, y - 100))
+    twice.operation = "MULTIPLY"
+    twice.inputs[1].default_value = 2.0
+    links.new(scale.outputs[0], twice.inputs[0])
+    shoulder = _node(nodes, "ShaderNodeMath", name + " shoulder", (x + 480, y - 100))
+    shoulder.operation = "SUBTRACT"
+    shoulder.inputs[0].default_value = 3.0
+    links.new(twice.outputs[0], shoulder.inputs[1])
+    result = _node(nodes, "ShaderNodeMath", name, (x + 640, y))
+    result.operation = "MULTIPLY"
+    links.new(squared.outputs[0], result.inputs[0])
+    links.new(shoulder.outputs[0], result.inputs[1])
+    return result.outputs[0]
+
+
 def make_toon(name, palette, light_direction=(-.45, -.65, .65),
               rim_color=None, rim_strength=0.0):
     """Build a Cycles-compatible normal/palette material.
@@ -139,8 +186,11 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     ``palette`` is a dark-to-light sequence of at least two sRGB colors.
     ``light_direction`` points from the surface towards a directional key in
     world space. It is independent of the camera. ``rim_strength`` is [0, 1].
-    Camera color mixes a smooth palette with a smaller hard-band component;
-    the named ``Toon band amount`` node controls the latter (default 0.28).
+    Camera color follows a continuous cool palette with one soft shadow
+    shoulder. There is no multi-step CONSTANT ramp. Optional warm rim is a
+    narrow grazing-angle mask gated by a world-space upper/back key; it does
+    not light the lower/unlit silhouette. It is an authored NPR approximation,
+    not a claim of physically recovered source lighting.
     Roughness belongs to the non-camera diffuse surface, not the drawn color.
     """
     colors = tuple(linear_rgba(color) for color in palette)
@@ -153,10 +203,18 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     if not math.isfinite(rim_strength) or not 0.0 <= rim_strength <= 1.0:
         raise ValueError("Rim strength must be in [0, 1]")
     rim_linear = linear_rgba(rim_color) if rim_color is not None else None
+    # A key behind the actor separates the edge without putting a bright
+    # front-facing specular patch on the forehead. Keep it in world space so
+    # the rim changes coherently when actor/camera turn.
+    rim_direction = _unit_vector((direction[0], abs(direction[1]) * .65,
+                                  max(direction[2], .1)))
     signature = {
         "kind": "normal_palette", "palette_linear": colors,
         "key_world": direction, "rim_linear": rim_linear,
-        "rim_strength": rim_strength, "band_amount": 0.28,
+        "rim_strength": rim_strength, "rim_key_world": rim_direction,
+        "shadow_shoulder_strength": .10,
+        "rim_facing_interval": (.06, .34),
+        "rim_direction_interval": (.02, .26),
     }
     material, created = _material(name, signature)
     if not created:
@@ -164,6 +222,9 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     material.diffuse_color = colors[len(colors) // 2]
     material["gravity_shading_limit"] = "form_shading_only_no_cast_or_self_shadow"
     material["gravity_key_world"] = direction
+    material["gravity_rim_key_world"] = rim_direction
+    material["gravity_style_revision"] = "R02_continuous_form_directional_warm_rim"
+    material["gravity_visual_status"] = "CANDIDATE_REQUIRES_GITHUB_COMPARISON"
     nodes, links = material.node_tree.nodes, material.node_tree.links
 
     geometry = _node(nodes, "ShaderNodeNewGeometry", "World surface geometry", (-960, 200))
@@ -179,44 +240,55 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     positive.inputs["Max"].default_value = 1.0
     links.new(light.outputs["Value"], positive.inputs["Value"])
     smooth = _palette_ramp(nodes, colors, "Continuous palette", (-120, 400), "LINEAR")
-    bands = _palette_ramp(nodes, colors, "Hard toon palette", (-120, 60), "CONSTANT")
     links.new(positive.outputs["Result"], smooth.inputs["Fac"])
-    links.new(positive.outputs["Result"], bands.inputs["Fac"])
-    amount = _node(nodes, "ShaderNodeValue", "Toon band amount", (100, -220))
-    amount.outputs[0].default_value = 0.28
-    mix = _node(nodes, "ShaderNodeMixRGB", "Gradient and toon zones", (210, 270))
+    # One broad painted shadow shoulder, rather than five complete rings.
+    shadow_gate = _smooth_gate(nodes, links, positive.outputs["Result"],
+                               .04, .28, "Soft shadow shoulder", (-950, -140))
+    inverse = _node(nodes, "ShaderNodeMath", "Shadow region", (-110, -140))
+    inverse.operation = "SUBTRACT"
+    inverse.inputs[0].default_value = 1.0
+    links.new(shadow_gate, inverse.inputs[1])
+    amount = _node(nodes, "ShaderNodeMath", "Toon shadow amount", (80, -140))
+    amount.operation = "MULTIPLY"
+    amount.inputs[1].default_value = .10
+    links.new(inverse.outputs[0], amount.inputs[0])
+    mix = _node(nodes, "ShaderNodeMixRGB", "Continuous form and single shadow zone", (300, 270))
     mix.blend_type = "MIX"
     links.new(amount.outputs[0], mix.inputs[0])
     links.new(smooth.outputs["Color"], mix.inputs[1])
-    links.new(bands.outputs["Color"], mix.inputs[2])
+    mix.inputs[2].default_value = colors[0]
     color_socket = mix.outputs["Color"]
 
     if rim_linear is not None and rim_strength > 0.0:
-        facing = _node(nodes, "ShaderNodeVectorMath", "Surface view angle", (-720, -350))
+        facing = _node(nodes, "ShaderNodeVectorMath", "Surface view angle", (-950, -500))
         facing.operation = "DOT_PRODUCT"
         links.new(normal.outputs["Vector"], facing.inputs[0])
         links.new(geometry.outputs["Incoming"], facing.inputs[1])
-        absolute = _node(nodes, "ShaderNodeMath", "Absolute facing", (-520, -350))
+        absolute = _node(nodes, "ShaderNodeMath", "Absolute facing", (-760, -500))
         absolute.operation = "ABSOLUTE"
         links.new(facing.outputs["Value"], absolute.inputs[0])
-        edge = _node(nodes, "ShaderNodeMath", "Grazing edge", (-320, -350))
+        facing_gate = _smooth_gate(nodes, links, absolute.outputs[0], .06, .34,
+                                  "Rim facing falloff", (-950, -730))
+        edge = _node(nodes, "ShaderNodeMath", "Grazing edge", (-110, -650))
         edge.operation = "SUBTRACT"
         edge.inputs[0].default_value = 1.0
         edge.use_clamp = True
-        links.new(absolute.outputs[0], edge.inputs[1])
-        narrow = _node(nodes, "ShaderNodeMath", "Rim width", (-120, -350))
-        narrow.operation = "POWER"
-        narrow.inputs[1].default_value = 4.0
-        links.new(edge.outputs[0], narrow.inputs[0])
-        lit = _node(nodes, "ShaderNodeMath", "Key-side rim only", (80, -350))
+        links.new(facing_gate, edge.inputs[1])
+        rim_key = _node(nodes, "ShaderNodeVectorMath", "World rim direction", (-950, -1100))
+        rim_key.operation = "DOT_PRODUCT"
+        rim_key.inputs[1].default_value = rim_direction
+        links.new(normal.outputs["Vector"], rim_key.inputs[0])
+        direction_gate = _smooth_gate(nodes, links, rim_key.outputs["Value"], .02, .26,
+                                     "Rim lit side", (-740, -1100))
+        lit = _node(nodes, "ShaderNodeMath", "Key-side rim only", (120, -650))
         lit.operation = "MULTIPLY"
-        links.new(narrow.outputs[0], lit.inputs[0])
-        links.new(positive.outputs["Result"], lit.inputs[1])
-        strength = _node(nodes, "ShaderNodeMath", "Rim strength", (280, -350))
+        links.new(edge.outputs[0], lit.inputs[0])
+        links.new(direction_gate, lit.inputs[1])
+        strength = _node(nodes, "ShaderNodeMath", "Rim strength", (320, -650))
         strength.operation = "MULTIPLY"
         strength.inputs[1].default_value = rim_strength
         links.new(lit.outputs[0], strength.inputs[0])
-        rim_mix = _node(nodes, "ShaderNodeMixRGB", "Bounded rim color", (490, 270))
+        rim_mix = _node(nodes, "ShaderNodeMixRGB", "Bounded rim color", (540, 270))
         rim_mix.blend_type = "MIX"
         rim_mix.inputs[2].default_value = rim_linear
         links.new(strength.outputs[0], rim_mix.inputs[0])
@@ -278,7 +350,10 @@ def _make_ink(name="GRAVITY_VOL_ink", backfaces_only=False):
 def make_materials():
     """Return the six shared proof materials without changing scene settings."""
     materials = {
-        key: make_toon("GRAVITY_VOL_" + key, palette)
+        key: make_toon("GRAVITY_VOL_" + key, palette,
+                       light_direction=CHAMBER_KEY_WORLD,
+                       rim_color=RIM_PALETTES[key][0],
+                       rim_strength=RIM_PALETTES[key][1])
         for key, palette in PALETTES.items()
     }
     materials["ink"] = _make_ink()

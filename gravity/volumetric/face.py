@@ -2,12 +2,16 @@
 
 The head is supplied by ``character.py`` and has its sphere centre at local
 origin. Its local front is -Y, right is +X, and crown is +Z. Authored V1
-facial paths are tessellated once, projected onto the real head surface and
+facial paths are tessellated once, attached to semantic surface anchors and
 parented to that head. No source image, raster mask, screen-facing billboard,
 or per-frame geometry rebuild is used.
 
-The old V1 face was drawn looking towards screen-right. Its eye/mouth design
-is recentered here; actual head rotation now produces the viewing direction.
+R02 replaces the R01 orthographic XY-to-sphere mapping. That mapping enlarged
+temple marks close to the silhouette and made the authored eye, brow and mouth
+contours acquire different projection distortion. Each semantic feature now
+has one fixed head-local longitude/latitude and an arc-length tangent chart.
+The same anchors survive expression changes, camera changes and head turns.
+Only authored contours change with expression; there is no view-facing patch.
 Feature states remain deliberately graphic. Do not add a nose, ears or
 realistic eyeballs to this character.
 
@@ -33,10 +37,72 @@ except ImportError:  # Entry points add gravity/ directly to sys.path.
     import head_native as legacy
 
 
-FACE_VERSION = "gravity_v1_surface_face_1"
+FACE_VERSION = "gravity_v1_surface_face_2"
 DESIGN_RADIUS = 56.5
 FACE_CENTRE_X = 22.0
 INK = legacy.INK
+
+# One semantic facial rig, in head-local angular coordinates. These anchors
+# were calibrated once against the recovered source F8058 and the actual R01
+# GitHub render, with the existing head yaw .29/pitch .035 held fixed. They are
+# modelling parameters, not per-frame screen coordinates. R02 still requires
+# the cup angle change and the late-rise keys to pass visual/motion review.
+# Value: (authored design origin, longitude/latitude radians, arc scale XY).
+SURFACE_ANCHORS = {
+    "eye_near": ((-15.5, 0.0), (-.220348, .107591), (1.0, 1.0)),
+    "eye_far": ((18.0, 0.0), (.401054, .076434), (1.0, 1.0)),
+    "brow_near": ((-16.55, -20.1), (-.225457, .425825), (.96, .96)),
+    "brow_far": ((17.4, -20.1), (.472566, .403522), (1.0, .96)),
+    "mouth": ((.8, 18.35), (.069538, -.220310), (1.0, 1.0)),
+    "cheek_near": ((-29.5, 13.0), (-.441468, -.117458), (1.0, 1.0)),
+    "cheek_far": ((24.0, 12.1), (.607603, -.146690), (1.0, 1.0)),
+    "sweat_large": ((-42.1, -27.0), (-1.316126, .495353), (1.25, .95)),
+    "sweat_small": ((-54.0, -8.9), (-1.596526, .143554), (1.35, .70)),
+    "sweat_residual": ((-44.4, -26.9), (-1.355, .490), (1.20, 1.0)),
+    "vein": ((-26.9, -33.6), (-.931715, .670447), (1.05, 1.0)),
+}
+
+
+class _FeatureCanvas(Canvas):
+    """Tag emitted native contours by anatomical feature before projection.
+
+    The legacy helpers may emit a pupil, its lid and its highlight separately.
+    They receive the same semantic anchor, so changing contour topology cannot
+    accidentally recenter or rescale one part of an expression.
+    """
+
+    _semantic_family = None
+
+    def _emit(self, *args, **kwargs):
+        obj = super()._emit(*args, **kwargs)
+        if obj is None:
+            return None
+        xs = [float(v.co.x) for v in obj.data.vertices]
+        ys = [float(-v.co.y) for v in obj.data.vertices]
+        cx, cy = (min(xs) + max(xs)) * .5, (min(ys) + max(ys)) * .5
+        family = self._semantic_family
+        if family == "eyes_brows":
+            kind = "brow" if cy < -11.0 else "eye"
+            feature = kind + ("_near" if cx < 0 else "_far")
+        elif family == "cheeks":
+            feature = "cheek_near" if cx < 0 else "cheek_far"
+        elif family == "sweat":
+            feature = "sweat_small" if cx < -50.0 else "sweat_large"
+        else:
+            feature = family
+        if feature not in SURFACE_ANCHORS:
+            raise ValueError("Facial contour emitted without semantic anchor: " + str(feature))
+        obj["gravity_face_feature"] = feature
+        return obj
+
+
+def _draw_feature(pad, family, draw, *args, **kwargs):
+    previous = pad._semantic_family
+    pad._semantic_family = family
+    try:
+        return draw(pad, *args, **kwargs)
+    finally:
+        pad._semantic_family = previous
 
 
 def _state_signature(state):
@@ -47,31 +113,33 @@ def _draw_rise_state(pad, state):
     """Reuse V1 authored features, without the old flat head or background."""
     with legacy._tx(pad, -FACE_CENTRE_X, 0):
         if state["cheeks"]:
-            legacy._pant_cheeks(pad, state["cheeks"])
+            _draw_feature(pad, "cheeks", legacy._pant_cheeks, state["cheeks"])
         if state["eyes"] == "early":
-            legacy._pant_eyes(pad, False)
+            _draw_feature(pad, "eyes_brows", legacy._pant_eyes, False)
         elif state["eyes"] == "weary":
-            legacy._pant_eyes(pad, True)
+            _draw_feature(pad, "eyes_brows", legacy._pant_eyes, True)
         elif state["eyes"] == "relax":
-            legacy._relaxing_eyes(pad, state["eye_relax"], state["brow_relax"])
+            _draw_feature(pad, "eyes_brows", legacy._relaxing_eyes,
+                          state["eye_relax"], state["brow_relax"])
         else:
-            legacy._grit_eyes(pad, draw_brows=state["brows"] == "grit")
+            _draw_feature(pad, "eyes_brows", legacy._grit_eyes,
+                          draw_brows=state["brows"] == "grit")
             if state["brows"] == "early":
-                legacy._pant_brows(pad, False)
+                _draw_feature(pad, "eyes_brows", legacy._pant_brows, False)
         if state["mouth"] == "pant":
-            legacy._pant_mouth(pad, state["weary"])
+            _draw_feature(pad, "mouth", legacy._pant_mouth, state["weary"])
         else:
-            legacy._grit_mouth(pad)
-    # Forehead/temple accents were already head-relative in V1. Applying the
-    # feature recentering to them would incorrectly move sweat off the skull.
+            _draw_feature(pad, "mouth", legacy._grit_mouth)
+    # Forehead/temple contours have their own semantic origin and arc chart.
     if state["vein"] != "none":
-        legacy._anger_mark(pad, small=state["vein"] == "small")
+        _draw_feature(pad, "vein", legacy._anger_mark, small=state["vein"] == "small")
     if state["sweat"] == "pair":
-        legacy._sweat_marks(pad, True)
+        _draw_feature(pad, "sweat", legacy._sweat_marks, True)
     elif state["sweat"] == "reduced":
-        legacy._sweat_marks(pad, True, large_scale=.55, small_drop=False)
+        _draw_feature(pad, "sweat", legacy._sweat_marks, True,
+                      large_scale=.55, small_drop=False)
     elif state["sweat"] == "tiny":
-        legacy._sweat_marks(pad, False)
+        _draw_feature(pad, "sweat_residual", legacy._sweat_marks, False)
 
 
 def _draw_heavy_eyes(pad, blink=0.0):
@@ -110,6 +178,7 @@ def _draw_brows(pad, mood):
 
 
 def _draw_simple_face(pad, kind):
+    pad._semantic_family = "eyes_brows"
     if kind == "surprised":
         _draw_brows(pad, "worried")
         for x in (-18, 18):
@@ -124,19 +193,21 @@ def _draw_simple_face(pad, kind):
     else:
         _draw_heavy_eyes(pad)
         _draw_brows(pad, "worried" if kind in ("cup_worried", "lying") else "neutral")
+    pad._semantic_family = "mouth"
     if kind in ("cup_closed", "cup_half_smile"):
         pad.line([-6.0, 16.8, (-2.2, 19.3, 2.7, 19.4, 6.1, 16.8)], INK, 2.9)
     elif kind == "lying":
         pad.line([-5.5, 19.6, (-4.5, 14.0, 2.8, 13.5, 6.3, 17.8)], INK, 2.7)
     else:
         pad.line([-5.0, 17.0, (5.0, 17.0)], INK, 2.8)
+    pad._semantic_family = None
 
 
 def _midpoint(a, b):
     return tuple((x + y) * .5 for x, y in zip(a, b))
 
 
-def _refined_triangles(triangle, max_edge=2.8, depth=0):
+def _refined_triangles(triangle, max_edge=3.4, depth=0):
     """Refine design-space triangles before sphere projection; preserve UVs.
 
     Without this step large cheek/pupil triangles are chords inside the head
@@ -172,15 +243,37 @@ def _camera_only_material(material):
     material["gravity_face_camera_only"] = True
 
 
+def _surface_point(x_design, y_design, feature, radius):
+    """Exponential-map an authored contour around one fixed spherical anchor.
+
+    Arc length, unlike orthographic X/Y projection, has a bounded derivative
+    at the head silhouette. A temple drop keeps its authored size in model
+    space, and can naturally foreshorten or disappear behind the real head.
+    No camera or source-frame argument is accepted here.
+    """
+    (origin_x, origin_y), (longitude, latitude), (scale_x, scale_y) = SURFACE_ANCHORS[feature]
+    sl, cl = math.sin(longitude), math.cos(longitude)
+    sp, cp = math.sin(latitude), math.cos(latitude)
+    normal = (sl * cp, -cl * cp, sp)
+    tangent_x = (cl, sl, 0.0)
+    tangent_z = (-sl * sp, cl * sp, cp)
+    u = (x_design - origin_x) * scale_x / DESIGN_RADIUS
+    v = -(y_design - origin_y) * scale_y / DESIGN_RADIUS
+    angle = math.hypot(u, v)
+    cosine = math.cos(angle)
+    sinc = math.sin(angle) / angle if angle > 1.e-10 else 1.0
+    return tuple(radius * (cosine * n + sinc * (u * tx + v * tz))
+                 for n, tx, tz in zip(normal, tangent_x, tangent_z))
+
+
 def _project_object(obj, head, radius, group_name):
     old = obj.data
     source_uv = old.uv_layers.get("CanvasUV")
-    scale = radius / DESIGN_RADIUS
+    feature = obj["gravity_face_feature"]
     # Give separate stroke/fill layers a small true radial offset. It avoids
     # coplanar z fighting while preserving occlusion by the actual head.
     offset = radius * (.0045 + float(obj.get("canvas_order", 0)) * .00012)
-    vertices, faces, uvs = [], [], []
-    edge_points = 0
+    vertices, faces, uvs, vertex_ids = [], [], [], {}
     for polygon in old.polygons:
         if len(polygon.loop_indices) != 3:
             raise ValueError("V1 facial emitter must output triangles")
@@ -190,23 +283,20 @@ def _project_object(obj, head, radius, group_name):
             uv = source_uv.data[loop_index].uv if source_uv else (vertex.x, -vertex.y)
             triangle.append((float(vertex.x), float(-vertex.y), float(uv[0]), float(uv[1])))
         for refined in _refined_triangles(tuple(triangle)):
-            base = len(vertices)
+            face = []
             for x_design, y_design, u, v in refined:
-                x, z = x_design * scale, -y_design * scale
-                radial = math.hypot(x, z)
-                # Only tiny silhouette sweat tips can exceed the legacy head
-                # radius. Keep them on the real hemisphere, record the fitting
-                # correction, and leave its visual acceptance to rendered QA.
-                if radial > radius * .997:
-                    correction = radius * .997 / radial
-                    x *= correction
-                    z *= correction
-                    edge_points += 1
-                y = -math.sqrt(max(0.0, radius * radius - x * x - z * z))
-                outward = (radius + offset) / radius
-                vertices.append((x * outward, y * outward, z * outward))
-                uvs.append((u, v))
-            faces.append((base, base + 1, base + 2))
+                # Preserve UV seams, but share identical contour/refinement
+                # vertices. R01 stored three copies for every triangle.
+                key = tuple(round(value, 8) for value in (x_design, y_design, u, v))
+                index = vertex_ids.get(key)
+                if index is None:
+                    index = len(vertices)
+                    vertex_ids[key] = index
+                    vertices.append(_surface_point(x_design, y_design, feature, radius + offset))
+                    uvs.append((u, v))
+                face.append(index)
+            if len(set(face)) == 3:
+                faces.append(tuple(face))
     mesh = bpy.data.meshes.new(obj.name + "_head_surface")
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
@@ -229,10 +319,14 @@ def _project_object(obj, head, radius, group_name):
     obj.name = "GravityFace_" + group_name + "_" + str(obj.get("canvas_order", 0))
     obj["gravity_face_version"] = FACE_VERSION
     obj["gravity_face_state_group"] = group_name
-    obj["gravity_face_projection"] = "head_local_sphere_front_minus_Y"
+    obj["gravity_face_projection"] = "head_local_semantic_anchor_arc_length_exponential_map"
     obj["gravity_face_source_module"] = "gravity/head_native.py"
     obj["gravity_face_surface_offset"] = offset
-    obj["gravity_face_edge_fit_vertices"] = edge_points
+    obj["gravity_face_design_anchor"] = SURFACE_ANCHORS[feature][0]
+    obj["gravity_face_anchor_radians"] = SURFACE_ANCHORS[feature][1]
+    obj["gravity_face_arc_scale"] = SURFACE_ANCHORS[feature][2]
+    obj["gravity_face_role"] = "surface_mark"
+    obj["gravity_face_edge_fit_vertices"] = 0
     for property_name in ("visible_shadow", "visible_diffuse", "visible_glossy",
                           "visible_transmission", "visible_volume_scatter"):
         if hasattr(obj, property_name):
@@ -241,8 +335,8 @@ def _project_object(obj, head, radius, group_name):
 
 
 def _build_group(head, radius, name, draw):
-    pad = Canvas(name="GravityFace_" + name, depth=0, layer_step=.001,
-                 tolerance=.10)
+    pad = _FeatureCanvas(name="GravityFace_" + name, depth=0, layer_step=.001,
+                         tolerance=.10)
     draw(pad)
     pad.finalize()
     objects = tuple(pad.collection.all_objects)
@@ -282,6 +376,7 @@ def _build_curl(head, radius, ink):
     obj["gravity_face_version"] = FACE_VERSION
     obj["gravity_face_source_module"] = "gravity/head_native.py:draw_head curl"
     obj["gravity_face_attachment"] = "head_local_crown"
+    obj["gravity_face_role"] = "crown_curl"
     return obj
 
 
@@ -322,9 +417,25 @@ def build_face(head, materials, radius=.57):
         "objects": tuple(obj for group in groups.values() for obj in group) + (curl,),
         "version": FACE_VERSION,
     }
+    face["stats"] = {
+        "expression_groups": len(groups),
+        "surface_objects": sum(len(objects) for objects in groups.values()),
+        "surface_vertices": sum(len(obj.data.vertices) for objects in groups.values()
+                                for obj in objects),
+        "surface_triangles": sum(len(obj.data.polygons) for objects in groups.values()
+                                 for obj in objects),
+        "semantic_anchors": len(SURFACE_ANCHORS),
+        "head_meshes_created_by_face_module": 0,
+        "always_visible_curves": 1,
+        "per_frame_geometry_rebuilds": 0,
+        "projection": "fixed_semantic_surface_arc_charts",
+        "validation": "R02_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
+    }
     head["gravity_face_version"] = FACE_VERSION
     head["gravity_face_local_front"] = "-Y"
     head["gravity_face_reuses_v1"] = "head_native authored feature paths and 8058-8117 timing"
+    head["gravity_face_structure"] = json.dumps(face["stats"], sort_keys=True)
+    head["gravity_face_anchor_calibration"] = "fixed_R02_semantic_rig; source8058_and_actual_R01; multiview_QA_pending"
     set_expression(face, 8058)
     face["keyframe_expressions"] = True
     return face
@@ -379,19 +490,32 @@ def set_expression(face, frame, shot="rise"):
         raise ValueError("Facial timing requires a global integer source frame")
     frame = int(frame)
     group_name, timing_status = _select_group(face, frame, shot)
-    for name, objects in face["groups"].items():
+    # Include any later child/shell copy carrying an expression-group tag.
+    # In the present driver actor outline shells are built BEFORE build_face,
+    # so face groups contain native fill/stroke meshes and no outline clones.
+    owned = {obj.name: obj for objects in face["groups"].values() for obj in objects}
+    for obj in face["head"].children_recursive:
+        if obj.get("gravity_face_state_group") is not None:
+            owned[obj.name] = obj
+    visible_groups, visible_objects = set(), []
+    for obj in owned.values():
+        name = obj.get("gravity_face_state_group")
         hidden = name != group_name
-        for obj in objects:
-            obj.hide_render = hidden
-            obj.hide_viewport = hidden
-            if face.get("keyframe_expressions"):
-                obj.keyframe_insert(data_path="hide_render", frame=frame)
-                obj.keyframe_insert(data_path="hide_viewport", frame=frame)
-                action = obj.animation_data.action if obj.animation_data else None
-                if action is not None and hasattr(action, "fcurves"):
-                    for fcurve in action.fcurves:
-                        for key in fcurve.keyframe_points:
-                            key.interpolation = "CONSTANT"
+        obj.hide_render = hidden
+        obj.hide_viewport = hidden
+        if not hidden:
+            visible_groups.add(name)
+            visible_objects.append(obj)
+        if face.get("keyframe_expressions"):
+            obj.keyframe_insert(data_path="hide_render", frame=frame)
+            obj.keyframe_insert(data_path="hide_viewport", frame=frame)
+            action = obj.animation_data.action if obj.animation_data else None
+            if action is not None and hasattr(action, "fcurves"):
+                for fcurve in action.fcurves:
+                    for key in fcurve.keyframe_points:
+                        key.interpolation = "CONSTANT"
+    if visible_groups != {group_name} or not visible_objects:
+        raise RuntimeError("Exactly one complete facial expression group must be visible")
     for obj in face["always"]:
         obj.hide_render = False
         obj.hide_viewport = False
@@ -400,5 +524,11 @@ def set_expression(face, frame, shot="rise"):
     face["head"]["gravity_face_active_state"] = group_name
     face["head"]["gravity_face_source_frame"] = frame
     face["head"]["gravity_face_timing_status"] = timing_status
+    face["head"]["gravity_face_visible_group_count"] = len(visible_groups)
+    face["head"]["gravity_face_active_surface_objects"] = len(visible_objects)
+    face["head"]["gravity_face_inactive_surface_objects"] = len(owned) - len(visible_objects)
     return {"group": group_name, "timing_status": timing_status,
-            "source_frame": frame, "shot": shot}
+            "source_frame": frame, "shot": shot,
+            "visible_group_count": len(visible_groups),
+            "active_surface_objects": len(visible_objects),
+            "surface_rig_version": FACE_VERSION}

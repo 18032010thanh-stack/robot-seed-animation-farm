@@ -18,9 +18,11 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 
-VERSION = "gravity_v1_volume_actor_candidate_1"
+VERSION = "gravity_v1_volume_actor_candidate_2"
 HEAD_RADIUS = .57
 _EPS = 1.e-8
+_ARM_UPPER, _ARM_FORE = .62, .49
+_LEG_THIGH, _LEG_SHIN = .84, .72
 _LOAD = (
     (8098,0,0,0,0,0),(8099,5.25,4.5,-1.5,4.5,5),
     (8100,5.5,5,-1,5,4.5),(8101,4.25,3.5,-1,3,2.5),
@@ -89,33 +91,106 @@ def _solve_two(start, end, length_a, length_b, pole):
     return start+direction*along+bend*height, solved_end, abs(distance-usable)
 
 
+def _fitting_ray(x, y):
+    """The calibrated *rest* camera ray, used only to fit 3D joint targets.
+
+    R01 treated image Y as world Z.  At this camera's downward angle that
+    moved forward knees down in the image and shortened the visible shins.
+    Joint fitting now respects perspective; no mesh vertex comes from a
+    source contour, and all posed surfaces retain their volume/topology.
+    """
+    origin=Vector((0.,-10.,2.6))
+    forward=Vector((0.,10.,-1.8)).normalized()
+    right=Vector((1.,0.,0.));up=right.cross(forward)
+    return origin,(forward+right*((x-480.)/1000.)+up*((270.-y)/1000.)).normalized()
+
+
+def _fit_depth(x, y, depth):
+    origin,ray=_fitting_ray(x,y)
+    return origin+ray*((depth-origin.y)/ray.y)
+
+
+def _joint_on_ray(x, y, parent, length, preferred_depth):
+    """Fit a joint on a ray and a fixed-length bone sphere.
+
+    The two possible depths are resolved by an authored anatomical depth
+    prior, never by changing the bone length.  A miss returns the closest
+    legal direction and its distance from the requested ray as a residual.
+    """
+    origin,ray=_fitting_ray(x,y);delta=origin-parent
+    b=ray.dot(delta);c=delta.length_squared-length*length
+    discriminant=b*b-c
+    if discriminant>=0:
+        root=math.sqrt(discriminant)
+        choices=[origin+ray*t for t in (-b-root,-b+root) if t>0]
+        if choices:return min(choices,key=lambda q:abs(q.y-preferred_depth)),0.
+    on_ray=origin+ray*max(0.,-b)
+    direction=on_ray-parent
+    residual=max(0.,direction.length-length)
+    if direction.length<_EPS:direction=Vector((0.,0.,1.))
+    return parent+direction.normalized()*length,residual
+
+
+def _source_point(frame, x, y):
+    """Remove only V1's measured camera drift from a joint observation."""
+    cx,cy,width=_at(frame,((8058,480,273,960),(8074,480,272,960),
+                          (8087,480,271.5,960),(8098,480,270,960),
+                          (8117,476.5,265,941)))
+    return cx+(x-480.)*width/960.,cy+(y-270.)*width/960.
+
+
+def _rise_legs():
+    """One planted 3D stance, not sixty independently fitted legs."""
+    joints={};errors={}
+    for side,ankle_x,knee_x,knee_y,hip_x in (
+            ('l',411.,400.,286.,445.),('r',495.,529.,292.,465.)):
+        ankle=_fit_depth(ankle_x,342.,-.30)
+        knee,error=_joint_on_ray(knee_x,knee_y+3.,ankle,_LEG_SHIN,-.65)
+        hip,hip_error=_joint_on_ray(hip_x,311.,knee,_LEG_THIGH,.08)
+        joints.update({f'hip_{side}':hip,f'knee_{side}':knee,f'ankle_{side}':ankle})
+        errors.update({f'knee_fit_{side}':error,f'hip_fit_{side}':hip_error})
+    return joints,errors
+
+
 def _rise_targets(frame):
     head_xy = _at(frame,((8058,526.5,181.5),(8074,534.75,198),
                         (8087,537.5,211.25),(8098,539.5,217.5),
                         (8117,543.5,221.75)))
     load = (0.,)*5 if frame < 8098 else _at(frame,_LOAD)
-    near = _at(frame,((8058,459,228),(8074,459,238.5),
-                     (8087,461,250),(8098,463,255.5),(8117,465,260.5)))
-    far = _at(frame,((8058,531,245),(8074,533,255),
-                    (8087,535,267),(8098,538,273),(8117,541,279)))
+    # The old near/far controls were outer clothing silhouettes, not joint
+    # centers.  R02 places shoulder joints inside the observed sleeve ends.
+    near = _at(frame,((8058,459,243),(8074,459,253.5),
+                     (8087,461,265),(8098,463,270.5),(8117,465,275.5)))
+    far = _at(frame,((8058,542,254),(8074,544,264),
+                    (8087,546,276),(8098,548,282),(8117,551,288)))
     fist = _at(frame,((8058,396.25,278.75),(8074,396,273.25),
                      (8087,396.75,272.25),(8098,398,271),(8117,397,276.5)))
     # Pose targets use unscaled source design units. The driver separately
     # applies the source camera move; no screen transform is applied to mesh.
     head = Vector(((head_xy[0]-480)/100.,0.,(350-head_xy[1]-load[0])/100.))
-    shoulder_l = Vector(((near[0]-480)/100.,.25,(350-near[1]-load[1])/100.))
-    shoulder_r = Vector(((far[0]-480)/100.,.10,(350-far[1]-load[3])/100.))
-    wrist_l = Vector(((fist[0]-480)/100.,-.77,(350-fist[1]-load[2])/100.+.055))
-    # The far grip is partly hidden. It is a candidate knee-local anchor,
-    # not a falsely claimed measured anatomical point.
-    wrist_r = Vector((.60,-.34,.71-load[3]/400.))
-    return dict(head=head,pelvis=Vector((-.31,.14,.46)),
-                chest=(shoulder_l+shoulder_r)*.5,
-                shoulder_l=shoulder_l,shoulder_r=shoulder_r,
-                wrist_l=wrist_l,wrist_r=wrist_r,
-                ankle_l=Vector((-.71,-.10,.13)),
-                ankle_r=Vector((.02,.18,.13)),
-                head_yaw=.29,head_pitch=.035,hand_curl=.86,
+    elbow_l=_at(frame,((8058,410,255),(8074,418,264),(8087,426,275),
+                       (8098,429,280),(8117,432,285)))
+    elbow_r=_at(frame,((8058,584,278),(8074,582,289),(8087,581,297),
+                       (8098,580,302),(8117,582,307)))
+    joints,errors=_rise_legs()
+    for side,shoulder_xy,elbow_xy,wrist_xy,shoulder_y,elbow_y,wrist_y,load_y in (
+            ('l',near,elbow_l,(fist[0]+8.,fist[1]-1.),.20,-.10,-.42,load[1]),
+            ('r',far,elbow_r,(far[0],far[1]+15.),.32,.12,.62,load[3])):
+        sx,sy=_source_point(frame,shoulder_xy[0],shoulder_xy[1]+load_y)
+        ex,ey=_source_point(frame,elbow_xy[0],elbow_xy[1]+load_y)
+        wx,wy=_source_point(frame,wrist_xy[0],wrist_xy[1]+(load[2] if side=='l' else load_y))
+        shoulder=_fit_depth(sx,sy,shoulder_y)
+        elbow,error=_joint_on_ray(ex,ey,shoulder,_ARM_UPPER,elbow_y)
+        wrist,wrist_error=_joint_on_ray(wx,wy,elbow,_ARM_FORE,wrist_y)
+        joints.update({f'shoulder_{side}':shoulder,f'elbow_{side}':elbow,
+                       f'wrist_{side}':wrist})
+        errors.update({f'elbow_fit_{side}':error,f'wrist_fit_{side}':wrist_error})
+    pelvis=(joints['hip_l']+joints['hip_r'])*.5
+    chest=(joints['shoulder_l']+joints['shoulder_r'])*.5
+    return dict(head=head,pelvis=pelvis,chest=chest,
+                **{k:v for k,v in joints.items() if not k.startswith(('hip_','knee_','elbow_'))},
+                fitted_joints=joints,fitting_residuals=errors,
+                head_yaw=.29,head_pitch=.035,hand_curl=.95,
                 cup_center=None,transform=None)
 
 
@@ -163,7 +238,7 @@ def _targets(frame, shot):
 def _skeleton(targets):
     """Return ordered bone head/tail/parent and projected fitting landmarks."""
     p = targets
-    bones=OrderedDict();markers={};residuals={}
+    bones=OrderedDict();markers={};residuals=dict(p.get('fitting_residuals',{}))
     def bone(name,a,b,parent=None):
         a,b=_v(a),_v(b)
         if (b-a).length < 1.e-5:
@@ -172,8 +247,8 @@ def _skeleton(targets):
     root=Vector((p['pelvis'].x,p['pelvis'].y,0.))
     bone('root',root,root+Vector((0,0,.20)))
     bone('pelvis',p['pelvis'],p['pelvis']+Vector((0,0,.18)),'root')
-    midpoint, chest, error=_solve_two(p['pelvis'],p['chest'],.48,.47,
-                                     p['pelvis']+Vector((0,.7,.4)))
+    midpoint, chest, error=_solve_two(p['pelvis'],p['chest'],.45,.47,
+                                     p['pelvis']+Vector((-.12,.6,.3)))
     residuals['spine_goal']=error
     bone('spine.lower',p['pelvis'],midpoint,'pelvis')
     bone('spine.upper',midpoint,chest,'spine.lower')
@@ -188,31 +263,35 @@ def _skeleton(targets):
         pole=(Vector((-.80,-.45,1.23)) if side=='l' else Vector((1.25,.15,.61)))
         if p['head'].z>2.:
             pole=Vector((-.70 if side=='l' else .70,.05,1.82))
-        elbow,solved_wrist,error=_solve_two(shoulder,wrist,.78,.62,pole)
+        if 'fitted_joints' in p:
+            elbow=p['fitted_joints']['elbow_'+side];solved_wrist=wrist;error=0.
+        else:
+            elbow,solved_wrist,error=_solve_two(shoulder,wrist,_ARM_UPPER,_ARM_FORE,pole)
         residuals['arm_'+side]=error
         bone('clavicle.'+suffix,chest,shoulder,'chest')
         bone('upper_arm.'+suffix,shoulder,elbow,'clavicle.'+suffix)
         bone('forearm.'+suffix,elbow,solved_wrist,'upper_arm.'+suffix)
         markers.update({f'shoulder_{side}':shoulder,f'elbow_{side}':elbow,
                         f'wrist_{side}':solved_wrist})
-        # Equal .90/.80 bone lengths; depth supplies foreshortening. These
-        # rest depths are inferred, not copied from source pixels.
-        if p['head'].z<2.:
-            hip=p['pelvis']+Vector((-.08 if side=='l' else .08,
-                                   -.085 if side=='l' else .079,0))
-            pole=Vector((-.81,-.724,.62)) if side=='l' else Vector((.51,-.284,.56))
+        # Rise holds one planted stance. Its knees were fit jointly with
+        # perspective and fixed bilateral lengths, rather than guessing Y
+        # while treating the image vertical as world Z.
+        if 'fitted_joints' in p:
+            hip=p['fitted_joints']['hip_'+side]
+            knee=p['fitted_joints']['knee_'+side]
+            solved_ankle=p['fitted_joints']['ankle_'+side];error=0.
         else:
             hip=p['pelvis']+Vector((-.12 if side=='l' else .12,0,0))
             pole=hip+Vector((-.10 if side=='l' else .10,-1.,-.30))
-        ankle=p['ankle_'+side]
-        knee,solved_ankle,error=_solve_two(hip,ankle,.90,.80,pole)
+            knee,solved_ankle,error=_solve_two(hip,p['ankle_'+side],_LEG_THIGH,_LEG_SHIN,pole)
         residuals['leg_'+side]=error
         bone('thigh.'+suffix,hip,knee,'pelvis')
         bone('shin.'+suffix,knee,solved_ankle,'thigh.'+suffix)
-        toe_dir=Vector((.88,-.48,0.)) if p['head'].z<2. else Vector((.05,-.99,0.))
+        toe_dir=(Vector((.88 if side=='l' else -.88,-.48,0.))
+                 if p['head'].z<2. else Vector((.05,-.99,0.)))
         toe_dir.normalize()
-        ball=solved_ankle+toe_dir*.17+Vector((0,0,-.075))
-        toe=ball+toe_dir*.15+Vector((0,0,-.008))
+        ball=solved_ankle+toe_dir*.12+Vector((0,0,-.075))
+        toe=ball+toe_dir*.105+Vector((0,0,-.008))
         bone('foot.'+suffix,solved_ankle,ball,'shin.'+suffix)
         bone('toes.'+suffix,ball,toe,'foot.'+suffix)
         markers.update({f'hip_{side}':hip,f'knee_{side}':knee,
@@ -225,10 +304,12 @@ def _skeleton(targets):
 
 def _hand_bones(bones,markers,side,curl,shot):
     suffix='L' if side=='l' else 'R';wrist=markers['wrist_'+side]
-    direction=Vector((-.03,.12,-1.)) if side=='l' else Vector((-.15,.32,-1.))
+    direction=(Vector((-.72,-.06,.68)) if side=='l'
+               else Vector((-.80,.10,.25)))
     if shot=='cup':
         direction=Vector((.48 if side=='l' else -.48,-.05,.88))
-    basis=_frame_basis(direction,(1,0,0));palm_length=.145
+    basis=_frame_basis(direction,(.68,0,.72) if shot!='cup' else (1,0,0))
+    palm_length=.130
     def world(local):return wrist+basis@Vector(local)
     def add(name,a,b,parent):bones[name]=(world(a),world(b),parent)
     add('hand.'+suffix,(0,0,0),(0,palm_length,0),'forearm.'+suffix)
@@ -239,7 +320,10 @@ def _hand_bones(bones,markers,side,curl,shot):
     for index,(x,lengths) in enumerate(zip((-.069,-.024,.025,.069),finger_lengths)):
         start=Vector((x,palm_length-.010+(.005 if index in (1,2) else 0),0))
         local_points=[start.copy()]
-        angles=(.45*curl,1.25*curl,2.12*curl)
+        # The loaded fist presents its knuckles to the camera and returns
+        # the fingertips toward the palm. R01 curled them behind the hand.
+        angles=((1.18*curl,2.12*curl,2.90*curl) if shot!='cup'
+                else (.45*curl,1.25*curl,2.12*curl))
         for length,angle in zip(lengths,angles):
             start=start+Vector((0.,math.cos(angle),math.sin(angle)))*length
             local_points.append(start.copy())
@@ -282,6 +366,10 @@ def _mesh(name,vertices,faces,weights,material,rig,collection,kind):
     obj['gravity_actor_version']=VERSION;obj['gravity_geometry_role']=kind
     obj['gravity_visual_status']='CANDIDATE_NOT_REVIEWED'
     obj['gravity_reference_image_inputs']=0
+    if kind=='articulated_finger_volume':obj['gravity_outline_thickness_hint']=.006
+    elif kind=='palm_thenar_volume':obj['gravity_outline_thickness_hint']=.012
+    elif kind=='bare_toe_volume':obj['gravity_outline_thickness_hint']=.005
+    elif kind=='bare_foot_heel_instep_ball':obj['gravity_outline_thickness_hint']=.010
     return obj
 
 
@@ -338,6 +426,96 @@ def _chain_loft(name,points,bone_names,radius_keys,material,rig,collection,
     return _loft(name,centers,radii,weights,material,rig,collection,sides,caps,kind)
 
 
+def _torso_weights(t):
+    """Smooth deformation ownership along the actual trunk, not screen Y."""
+    controls=((0.,'pelvis'),(.30,'spine.lower'),(.68,'spine.upper'),(1.,'chest'))
+    for (a,na),(b,nb) in zip(controls,controls[1:]):
+        if t<=b:
+            blend=max(0.,min(1.,(t-a)/(b-a)))
+            return {na:1.-blend,nb:blend}
+    return {'chest':1.}
+
+
+def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection):
+    """A solid-thickness garment with a U neck, armholes and two straps.
+
+    The front/back panels share a lower side seam, separate at each
+    armhole, then connect over the shoulder straps.  This is a real open
+    garment surface viewed in 3D; R01's capped circular shirt had none of
+    these openings and produced a rounded tube regardless of the pose.
+    """
+    axis=(chest-pelvis).normalized()
+    basis=_frame_basis(axis,shoulder_axis);right=basis.col[0];front=basis.col[2]
+    start=pelvis-axis*.17;length=(chest-pelvis).length+.35
+    us=(-1.,-.85,-.68,-.52,-.30,0.,.30,.52,.68,.85,1.)
+    rows=(0.,.15,.30,.45,.60,.80,1.)
+    vertices=[];weights=[];faces=[];indices={};positions={};row_t={}
+    def cross_width(t):
+        return .335+.055*math.sin(math.pi*min(1.,t))+.015*t
+    for panel,sign in (('front',1.),('back',-1.)):
+        grid=[];coords=[];ts=[]
+        for ri,row in enumerate(rows):
+            ids=[];points=[];heights=[]
+            for ci,u in enumerate(us):
+                if panel=='front':
+                    top=.56+.44*min(1.,(abs(u)/.68)**1.7)
+                else:top=.90+.10*abs(u)
+                t=row if row<=.45 else .45+(row-.45)/.55*(top-.45)
+                width=cross_width(t)
+                side_open=max(0.,(t-.45)/.55)*.095*abs(u)**6
+                depth=(.165*math.sqrt(max(0.,1.-u*u))+side_open)*sign
+                center=start+axis*(length*t)+Vector((0.,.065*math.sin(math.pi*t),0.))
+                point=center+right*(width*u)+front*depth
+                if panel=='back' and abs(u)==1. and row<=.45:
+                    # Weld the actual side seam. Duplicate coincident
+                    # rows would create zero-area side quads and bad ink.
+                    ids.append(indices['front'][ri][ci])
+                else:
+                    ids.append(len(vertices));vertices.append(tuple(point))
+                    weights.append(_torso_weights(t))
+                points.append(point);heights.append(t)
+            grid.append(ids);coords.append(points);ts.append(heights)
+        for r in range(len(rows)-1):
+            for c in range(len(us)-1):
+                q=(grid[r][c],grid[r][c+1],grid[r+1][c+1],grid[r+1][c])
+                faces.append(q if panel=='front' else tuple(reversed(q)))
+        indices[panel]=grid;positions[panel]=coords;row_t[panel]=ts
+    # The lower front/back panel indices share welded side seams. Their
+    # separate upper boundary curves form the two true armhole openings.
+    # Curved shoulder bridges leave the central neck opening intact.
+    bridge={}
+    for c,u in enumerate(us):
+        if abs(u)<.68:continue
+        center=(positions['front'][-1][c]+positions['back'][-1][c])*.5+axis*.025
+        bridge[c]=len(vertices);vertices.append(tuple(center));weights.append({'chest':1.})
+    for c in (0,1,8,9):
+        faces.append((indices['front'][-1][c],indices['front'][-1][c+1],
+                      bridge[c+1],bridge[c]))
+        faces.append((bridge[c],bridge[c+1],indices['back'][-1][c+1],
+                      indices['back'][-1][c]))
+    garment=_mesh('GravityShirt',vertices,faces,weights,materials['shirt'],rig,
+                  collection,'open_u_neck_armholes_shoulder_straps')
+    thick=garment.modifiers.new('GarmentThickness','SOLIDIFY')
+    thick.thickness=.012;thick.offset=0.;thick.use_even_offset=True
+    trims=[]
+    for panel in ('front','back'):
+        pts=positions[panel][-1][2:9]
+        ws=[_torso_weights(t) for t in row_t[panel][-1][2:9]]
+        trims.append(_loft('GravityNeckBinding.'+panel,pts,[.011]*len(pts),ws,
+                           materials['ink'],rig,collection,sides=8,
+                           kind='garment_neck_edge_binding'))
+    for side,c in (('L',0),('R',len(us)-1)):
+        pts=[positions['front'][r][c] for r in range(3,len(rows))]
+        pts.append(_v(vertices[bridge[c]]))
+        pts.extend(positions['back'][r][c] for r in reversed(range(3,len(rows))))
+        ts=[row_t['front'][r][c] for r in range(3,len(rows))]+[1.]
+        ts.extend(row_t['back'][r][c] for r in reversed(range(3,len(rows))))
+        trims.append(_loft('GravityArmholeBinding.'+side,pts,[.009]*len(pts),
+                          [_torso_weights(t) for t in ts],materials['ink'],rig,
+                          collection,sides=8,kind='garment_armhole_edge_binding'))
+    return garment,trims,basis,start,length
+
+
 def _sphere_head(material,rig,collection,center):
     segments=64;rings=32;vertices=[(0.,0.,HEAD_RADIUS)];faces=[]
     for row in range(1,rings):
@@ -385,18 +563,18 @@ def _foot(side,markers,material,rig,collection):
              ankle-direction*.030+Vector((0,0,-.025)),
              ankle+direction*.060+Vector((0,0,-.040)),
              ball, toe-direction*.035]
-    radii=[(.075,.065),(.10,.115),(.115,.090),(.135,.055),(.115,.035)]
+    radii=[(.060,.050),(.078,.090),(.087,.070),(.102,.043),(.085,.030)]
     obj=_loft('GravityFoot.'+suffix,centers,radii,
               [{'foot.'+suffix:1.},{'foot.'+suffix:1.},{'foot.'+suffix:1.},
                {'foot.'+suffix:.65,'toes.'+suffix:.35},{'toes.'+suffix:1.}],
               material,rig,collection,sides=18,preferred=side_vector,
               kind='bare_foot_heel_instep_ball')
     result=[obj]
-    for i,offset in enumerate((-.093,-.047,0.,.045,.083)):
+    for i,offset in enumerate((-.071,-.035,0.,.034,.064)):
         base=toe-direction*.045+side_vector*offset
-        length=(.080,.064,.057,.048,.039)[i]
+        length=(.064,.052,.046,.039,.032)[i]
         end=base+direction*length
-        radius=(.030,.026,.024,.022,.019)[i]
+        radius=(.024,.021,.019,.017,.015)[i]
         centers=[base-direction*.012,base+direction*length*.35,end-direction*.005,end]
         result.append(_loft(f'GravityToe{i+1}.{suffix}',centers,
                             [(radius,radius*.80),(radius,radius*.82),
@@ -441,64 +619,68 @@ def build_actor(materials: dict) -> dict:
         objects.append(obj)
         if outer:outline.append(obj)
         return obj
-    pelvis=rest_targets['pelvis'];chest=markers['chest'];spine_mid=bones['spine.lower'][1]
-    torso_centers=[pelvis+Vector((0,0,-.11)),pelvis,spine_mid,
-                   chest-Vector((0,0,.10)),chest+Vector((0,0,.12))]
-    torso_weights=[{'pelvis':1.},{'pelvis':.7,'spine.lower':.3},
-                   {'spine.lower':.5,'spine.upper':.5},
-                   {'spine.upper':.4,'chest':.6},{'chest':1.}]
+    pelvis=rest_targets['pelvis'];chest=markers['chest']
+    shoulder_axis=markers['shoulder_r']-markers['shoulder_l']
+    shirt,trims,torso_basis,torso_start,torso_length=_tank_garment(
+        pelvis,chest,shoulder_axis,materials,rig,collection)
+    keep(shirt)
+    for obj in trims:keep(obj,False)
+    torso_axis=(chest-pelvis).normalized()
+    torso_ts=(0.,.20,.42,.66,.84,1.)
+    torso_centers=[torso_start+torso_axis*(torso_length*t)
+                   +Vector((0.,.065*math.sin(math.pi*t),0.)) for t in torso_ts]
     keep(_loft('GravityTorsoSkin',torso_centers,
-               [(.29,.18),(.31,.20),(.29,.18),(.34,.21),(.16,.13)],
-               torso_weights,materials['skin'],rig,collection),False)
-    shirt=keep(_loft('GravityShirt',torso_centers,
-                     [(.35,.225),(.38,.245),(.34,.235),(.40,.24),(.18,.15)],
-                     torso_weights,materials['shirt'],rig,collection,
-                     sides=24,caps=False,kind='continuous_shirt_body'))
+               [(.28,.12),(.31,.14),(.33,.145),(.35,.145),(.33,.13),(.27,.115)],
+               [_torso_weights(t) for t in torso_ts],materials['skin'],rig,
+               collection,preferred=shoulder_axis),False)
     keep(_loft('GravityPelvisTrousers',
-               [pelvis+Vector((0,0,-.14)),pelvis,pelvis+Vector((0,0,.12))],
-               [(.31,.22),(.35,.245),(.30,.21)],
+               [pelvis+Vector((0,0,-.10)),pelvis,pelvis+Vector((0,0,.09))],
+               [(.24,.15),(.27,.175),(.24,.15)],
                [{'pelvis':1.}]*3,materials['pants'],rig,collection,
-               sides=20,kind='trouser_pelvis_volume'))
+               sides=20,kind='trouser_pelvis_volume'),False)
     neck_start=markers['neck'];neck_end=rest_targets['head']+Vector((-.04,.02,-.43))
     keep(_loft('GravityNeck',[neck_start,neck_start.lerp(neck_end,.5),neck_end],
-               [(.13,.13),(.12,.12),(.14,.14)],
-               [{'neck':1.}]*3,materials['skin'],rig,collection,sides=18),False)
+               [(.16,.12),(.14,.11),(.13,.11)],
+               [{'neck':1.},{'neck':.6,'head':.4},{'head':1.}],
+               materials['skin'],rig,collection,sides=18),False)
     for side in ('l','r'):
         suffix='L' if side=='l' else 'R'
         shoulder,elbow,wrist=(markers[k+'_'+side] for k in ('shoulder','elbow','wrist'))
         arm=keep(_chain_loft('GravityArm.'+suffix,[shoulder,elbow,wrist],
                    ['upper_arm.'+suffix,'forearm.'+suffix],
-                   [(.125,.14),(.105,.11),(.075,.085)],
+                   [(.112,.115),(.092,.096),(.064,.070)],
                    materials['skin'],rig,collection,sides=18))
-        sleeve_end=shoulder.lerp(elbow,.40)
+        sleeve_end=shoulder.lerp(elbow,.26)
         keep(_loft('GravitySleeve.'+suffix,
-                   [shoulder-(elbow-shoulder).normalized()*.045,
-                    shoulder.lerp(elbow,.12),shoulder.lerp(elbow,.30),sleeve_end],
-                   [(.19,.195),(.20,.20),(.185,.19),(.175,.18)],
+                   [shoulder-(elbow-shoulder).normalized()*.018,
+                    shoulder.lerp(elbow,.08),shoulder.lerp(elbow,.20),sleeve_end],
+                   [(.138,.132),(.145,.138),(.137,.132),(.126,.125)],
                    [{'upper_arm.'+suffix:1.}]*4,materials['shirt'],rig,collection,
                    sides=20,caps=False,kind='open_cuff_sleeve_volume'))
         keep(_loft('GravitySleeveCuff.'+suffix,
-                   [shoulder.lerp(elbow,.37),shoulder.lerp(elbow,.40)],
-                   [(.179,.184),(.179,.184)],
+                   [shoulder.lerp(elbow,.23),shoulder.lerp(elbow,.26)],
+                   [(.130,.129),(.130,.129)],
                    [{'upper_arm.'+suffix:1.}]*2,materials['shirt'],rig,collection,
                    sides=20,caps=False,kind='cuff_annulus'),False)
         hip,knee,ankle=(markers[k+'_'+side] for k in ('hip','knee','ankle'))
-        cuff=ankle+Vector((0,0,.075))
+        # Loose trouser cuffs cover the ankle; the old +.075 cuff exposed
+        # a complete splayed foot where the source shows a narrow glint.
+        cuff=ankle+Vector((0,0,-.065 if side=='l' else -.025))
         keep(_chain_loft('GravityTrouserLeg.'+suffix,[hip,knee,cuff],
                         ['thigh.'+suffix,'shin.'+suffix],
-                        [(.205,.21),(.18,.185),(.135,.145)],
+                        [(.155,.155),(.145,.150),(.125,.130)],
                         materials['pants'],rig,collection,sides=20,caps=False,
                         kind='continuous_trouser_knee_volume'))
         direction=(ankle-knee).normalized()
         keep(_loft('GravityTrouserCuff.'+suffix,[cuff-direction*.035,cuff],
-                   [(.141,.15),(.141,.15)],[{'shin.'+suffix:1.}]*2,
+                   [(.129,.134),(.129,.134)],[{'shin.'+suffix:1.}]*2,
                    materials['pants'],rig,collection,sides=20,caps=False,
                    kind='trouser_cuff_annulus'),False)
         for obj in _foot(side,markers,materials['skin'],rig,collection):keep(obj)
         basis,finger_specs=hands[side]
-        palm_centers=[wrist+basis@Vector((0,y,0)) for y in (-.025,.015,.075,.13,.155)]
+        palm_centers=[wrist+basis@Vector((0,y,0)) for y in (-.018,.015,.065,.105,.132)]
         keep(_loft('GravityPalm.'+suffix,palm_centers,
-                   [(.068,.047),(.082,.055),(.095,.058),(.092,.052),(.078,.043)],
+                   [(.060,.043),(.075,.050),(.090,.055),(.088,.050),(.075,.042)],
                    [{'hand.'+suffix:1.}]*5,materials['skin'],rig,collection,
                    sides=16,preferred=basis.col[0],kind='palm_thenar_volume'))
         for finger_index,(names,points,radius) in enumerate(finger_specs,1):
@@ -515,6 +697,7 @@ def build_actor(materials: dict) -> dict:
                               for obj in objects},
                limitations=[
                    'Depth and body proportions are inferred fitting candidates.',
+                   'Joint observations fit perspective rays; depth is not recovered ground truth.',
                    'Cup and reclining blocking require same-frame source fitting.',
                    'No garment wrinkle corrective shape keys have passed visual QA.',
                    'Finger joint anatomy, thumb opposition and knee contact are unapproved.',
@@ -527,6 +710,9 @@ def build_actor(materials: dict) -> dict:
         'head_bone_parented':head.parent_type=='BONE',
         'reference_image_inputs':0,'fixed_topology':True,
         'thumb_bones_per_hand':3,'finger_bones_per_hand':12,
+        'bilateral_limb_lengths':{'upper_arm':_ARM_UPPER,'forearm':_ARM_FORE,
+                                  'thigh':_LEG_THIGH,'shin':_LEG_SHIN},
+        'garment_topology':'U_neck_two_armholes_two_straps_open_hem',
         'status':'STRUCTURE_CANDIDATE_REQUIRES_GITHUB_BUILD_AND_VISUAL_QA'}
     set_pose(actor,8058,'rise')
     return actor
