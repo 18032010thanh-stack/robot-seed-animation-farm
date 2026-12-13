@@ -1,0 +1,72 @@
+{
+  "status": "R08C_READY_FOR_INTEGRATED_GITHUB_RESEARCH_GATE_NOT_VISUAL_OR_CONTACT_PASS",
+  "main_source_modified_by_agent": false,
+  "renders_local": 0,
+  "local_native_bakes": {
+    "rise": 1,
+    "cup": 1
+  },
+  "copy_files": [
+    {
+      "source": "prepare_garment.py",
+      "destination": "gravity/prepare_garment.py",
+      "sha256": "24cfc7e4fb725e1578040c8f2a03f0f59bb6bf17a80bad3e4705ad343d425fdd",
+      "bytes": 9356
+    },
+    {
+      "source": "garment_cache.py",
+      "destination": "gravity/volumetric/garment_cache.py",
+      "sha256": "51db227d6397da3aa7b784c3ad66485f8ae32a0037b7c48e9ca33004de7dae41",
+      "bytes": 9077
+    },
+    {
+      "source": "garment_cage.py",
+      "destination": "gravity/volumetric/garment_cage.py",
+      "sha256": "c63e7884ed363b831279e3564147e3939295e75c7ba3b2ca310a079357683aee",
+      "bytes": 14113
+    },
+    {
+      "source": "garment_bake.py",
+      "destination": "gravity/volumetric/garment_bake.py",
+      "sha256": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+      "bytes": 7848
+    },
+    {
+      "source": "neutral_pose.py",
+      "destination": "gravity/volumetric/neutral_pose.py",
+      "sha256": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+      "bytes": 2976
+    }
+  ],
+  "qa": [
+    {
+      "file": "combined_structural.json",
+      "sha256": "b861da25aff1aeae6c075abf6796b8a388b487d0b2213579d8d39e0ff0a4f4a1"
+    },
+    {
+      "file": "adapter_attachment_check.json",
+      "sha256": "c57ca69aff6bef67a074f02b7d78ed6852b808a31f98561c1844a739d1b3b171"
+    },
+    {
+      "file": "experiment_authorization.json",
+      "sha256": "21ca87f913f8faf07746f77884f892279ab8763652bbca7593e243cee0a842e5"
+    }
+  ],
+  "production_artifact_contract": {
+    "root": "provided by --cache-root; never hardcoded",
+    "manifest": "manifest.json",
+    "binaries": [
+      "rise/rise_native_prebake.blend",
+      "rise/rise_cached_absolute.blend",
+      "cup/cup_native_prebake.blend",
+      "cup/cup_cached_absolute.blend"
+    ],
+    "no_binaries_in_git": true,
+    "source_id_commit_blender_verified": true,
+    "cache_generator_cli": "blender -b --python gravity/prepare_garment.py -- --cache-root CACHE_ROOT --source-sha256 SID --commit COMMIT",
+    "adapter_api": "attach_cached_garment(actor,shot,cache_root,expected_source_sha256=source_id(),expected_commit=GITHUB_SHA)",
+    "sequence": "build_actor -> attach_cached_garment -> outlines -> contours -> face -> unchanged full-frame actor/camera keying",
+    "prepare_garment_in_source_hash_closure_required": true
+  },
+  "test_limit": "Portable prepare CLI was compiled, not rebaked locally. Its core bake functions completed both shots once; adapter was exercised separately against preserved native caches. GitHub prepare runs once for both shots under the integrated source identity. Local attachment artifact declares LOCAL_R08C_ATTACHMENT_CHECK_ONLY and must not be used as GitHub provenance."
+}

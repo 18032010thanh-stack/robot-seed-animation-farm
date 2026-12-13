@@ -37,6 +37,8 @@ jobs:
       runtime_kind: ${{ steps.plan.outputs.runtime_kind }}
       runtime_sha: ${{ steps.plan.outputs.runtime_sha }}
       native_room_cache: ${{ steps.plan.outputs.native_room_cache }}
+      garment_cache: ${{ steps.plan.outputs.garment_cache }}
+      native_source_sha256: ${{ steps.plan.outputs.native_source_sha256 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -55,9 +57,12 @@ jobs:
           python - <<'PY'
           import json, os
           manifest = json.load(open("render-project.json"))
+          request = json.load(open("render-request.json"))
           uses_cache = any("--native-room-cache" in shot["command"] for shot in manifest["shots"])
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("native_room_cache=" + str(uses_cache).lower() + "\n")
+              output.write("garment_cache=" + str(request.get("prepare_garment_cache") is True).lower() + "\n")
+              output.write("native_source_sha256=" + request["native_source_sha256"] + "\n")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -67,9 +72,37 @@ jobs:
             gravity/render-plan.json
           if-no-files-found: error
           retention-days: 90
-  render:
+  prepare_garment:
     needs: plan
-    if: needs.plan.outputs.count != '0'
+    if: needs.plan.outputs.count != '0' && needs.plan.outputs.garment_cache == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
+          key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}
+      - name: Install verified Blender for full-shot garment bake
+        timeout-minutes: 20
+        run: bash control/runtime/setup_blender.sh
+      - name: Bake both complete garment shots once
+        env:
+          GRAVITY_CACHE_SOURCE_SHA: ${{ needs.plan.outputs.native_source_sha256 }}
+        run: blender -b -t 3 --python-exit-code 1 --python "$GITHUB_WORKSPACE/gravity/prepare_garment.py" -- --cache-root "$GITHUB_WORKSPACE/gravity/garment-cache" --source-sha256 "$GRAVITY_CACHE_SOURCE_SHA" --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gravity-garment-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/garment-cache
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+  render:
+    needs: [plan,prepare_garment]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' && (needs.prepare_garment.result == 'success' || needs.prepare_garment.result == 'skipped') && !cancelled()
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     strategy:
@@ -94,6 +127,12 @@ jobs:
         if: needs.plan.outputs.runtime_kind == 'blender'
         timeout-minutes: 20
         run: bash control/runtime/setup_blender.sh
+      - name: Reuse the single verified full-shot garment bake
+        if: needs.plan.outputs.garment_cache == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gravity-garment-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/runtime_garment_cache
       - name: Reuse verified native room renders
         if: needs.plan.outputs.native_room_cache == 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -108,6 +147,7 @@ jobs:
       - name: Render exact missing ranges; preserve valid partial outputs
         env:
           BATCH_ID: ${{ matrix.id }}
+          GRAVITY_GARMENT_CACHE: ${{ needs.plan.outputs.garment_cache == 'true' && 'runtime_garment_cache' || '' }}
         run: python control/renderctl.py run --batch "$BATCH_ID" --out render_frames
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

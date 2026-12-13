@@ -1,0 +1,119 @@
+{
+  "status": "LOCAL_FACE_ATTACHMENT_GAIN_FULL_GRAPHICS_FAIL",
+  "run_id": 49077122034,
+  "commit": "64cce3766db59ed449be9423c85b5b9b1305386f",
+  "source_sha256": "25eb0c7f5e3bea66218e12c6195a019cf41e291ef5e61931ae51dd4b0c4fa6ff",
+  "reviewed_native_1920x1080_frames": [
+    {
+      "frame": 8058,
+      "sha256": "86c6ae73db138ac0c5e05bc606ab03387cdbddc14d96534e409a2c1a681669c7"
+    },
+    {
+      "frame": 8087,
+      "sha256": "b74778dbae8799234318d34b78764be284d899cfb7ef87cca2bcb9a175583b45"
+    },
+    {
+      "frame": 8117,
+      "sha256": "3e2b1a47c2f856a4231f9855ef491de2f320c4aa003a06107084ec987dbfbc78"
+    }
+  ],
+  "source_media_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "change": "Fixed head-local metric compensation for the pre-authored foreshortened facial glyphs. Only rise charts; no per-frame camera projection, live billboard, head pose or cup expression timing changes.",
+  "observations": [
+    {
+      "frame": 8087,
+      "finding": "Far angry brow is oblique rather than nearly vertical. Far eye is no longer doubly narrowed. Existing near eye/brow and mouth remain legible. Source-like expression improved, while head shading and facial feature vertical alignment still differ."
+    },
+    {
+      "frame": 8058,
+      "finding": "Fatigued eye/brow/open-mouth group remains coherent. Far eye/brow less compressed; brow/feature heights are still a few pixels lower than source, cheeks and skin shading differ."
+    },
+    {
+      "frame": 8117,
+      "finding": "Late tired expression remains coherent and far brow is no longer compressed. Source features are slightly higher; mouth/lip layout and head shading still differ. No claim that this single still validates expression timing."
+    }
+  ],
+  "narrow_pixel_diagnostic": {
+    "frame": 8087,
+    "roi": [
+      1120,
+      374,
+      1173,
+      409
+    ],
+    "threshold": "max RGB <65",
+    "method": "connected component of dark pixels; pose-specific image diagnostic, not full face metric",
+    "rows": {
+      "source": [
+        {
+          "pixels": 241,
+          "bbox": [
+            1138,
+            377,
+            1166,
+            408
+          ],
+          "principal_angle_image_degrees": -48.60797594470819
+        },
+        {
+          "pixels": 57,
+          "bbox": [
+            1151,
+            402,
+            1166,
+            408
+          ],
+          "principal_angle_image_degrees": -15.80907120459787
+        }
+      ],
+      "r05": [
+        {
+          "pixels": 185,
+          "bbox": [
+            1148,
+            380,
+            1162,
+            408
+          ],
+          "principal_angle_image_degrees": -73.63195057120123
+        }
+      ],
+      "r08": [
+        {
+          "pixels": 228,
+          "bbox": [
+            1136,
+            381,
+            1167,
+            408
+          ],
+          "principal_angle_image_degrees": -43.11355454315415
+        },
+        {
+          "pixels": 34,
+          "bbox": [
+            1153,
+            404,
+            1164,
+            408
+          ],
+          "principal_angle_image_degrees": -14.342548248848118
+        }
+      ]
+    }
+  },
+  "diagnostic_limits": "The manually fixed ROI can clip the dark component and threshold separates antialiasing differently; PCA is supporting evidence of orientation change only, not anatomical/fidelity measurement or final-pass score.",
+  "decision": "Retain fixed chart method as a local improvement; no further per-frame face patch from this gate. Verify adjacent frames in the next integrated motion gate.",
+  "remaining_severe_failures": [
+    "Shirt pattern and thigh contact are wrong; lower panel hidden behind trousers.",
+    "Arms/hand poses and contacts do not match source.",
+    "Pants/feet silhouette, body lean and neck/shoulder anatomy remain off.",
+    "Skin/form shadow, outline/material character and environment pigmentation do not yet reproduce source."
+  ],
+  "G1_full_scene": "FAIL",
+  "G2_continuous_r08_motion": "NOT_RENDERED",
+  "G3_full_video": "NOT_PRODUCED",
+  "final_approved_frames": 0,
+  "reference_pixels_used_as_render_input": false,
+  "local_blender_render": false
+}

@@ -20,6 +20,35 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def verify_garment_cache_archive(path,artifact,source_id,commit):
+    """Accept only the declared full-shot native cloth cache, without pixels."""
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    assert artifact.get('digest')=='sha256:'+digest,'Garment artifact digest mismatch'
+    expected={'manifest.json'}|{shot+'/'+shot+'_'+kind+'.blend'
+        for shot in ('rise','cup') for kind in ('native_prebake','cached_absolute')}
+    with zipfile.ZipFile(path) as archive:
+        names=set(archive.namelist())
+        assert names==expected and len(archive.infolist())==len(expected),'Unexpected garment cache members'
+        for info in archive.infolist():
+            assert ((info.external_attr>>16)&0o170000)!=0o120000,'Garment cache symlink prohibited'
+        manifest=json.loads(archive.read('manifest.json'))
+        assert manifest['source_sha256']==source_id and manifest['commit']==commit,'Garment cache source mismatch'
+        assert manifest['blender_version']=='4.3.2' and manifest['external_reference_images']==0
+        assert set(manifest['shots'])=={'rise','cup'}
+        files=manifest['files'];assert {f['path'] for f in files}==expected-{'manifest.json'} and len(files)==4
+        for item in files:
+            data=archive.read(item['path'])
+            assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+        for shot,scope in [('rise',[8058,8117]),('cup',[7954,7994])]:
+            row=manifest['shots'][shot];assert row['range']==scope
+            assert row['path']==shot+'/'+shot+'_cached_absolute.blend'
+            assert row['sha256']==next(f['sha256'] for f in files if f['path']==row['path'])
+    return {'file':path.name,'sha256':digest,'bytes':path.stat().st_size,
+        'artifact_id':artifact['id'],'kind':'FULL_SHOT_EMBEDDED_GARMENT_CACHE',
+        'frames':[],'shot_frames':[],'source_sha256':source_id,'commit':commit,
+        'cache_picture_ranges':{'rise':[8058,8117],'cup':[7954,7994]},'visual_status':'NOT_FINAL'}
+
+
 def verify_archive(path,artifact,source_id,commit):
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     assert artifact.get('digest')=='sha256:'+digest,'Artifact digest mismatch'
@@ -77,6 +106,11 @@ def main():
     assert metadata['total_count']<=100,'Archive paging required'
     artifacts=[x for x in metadata['artifacts'] if re.fullmatch('gravity-frames-'+run+r'-b\d+-'+attempt,x['name'])]
     assert artifacts and all(not x['expired'] for x in artifacts),'Current native artifacts absent'
+    cache_name='gravity-garment-cache-'+run+'-'+attempt
+    if request.get('prepare_garment_cache') is True:
+        caches=[x for x in metadata['artifacts'] if x['name']==cache_name]
+        assert len(caches)==1 and not caches[0]['expired'],'Required full-shot garment cache absent'
+        artifacts+=caches
     tag='gravity-v1-checkpoint-'+run+'-'+attempt
     with tempfile.TemporaryDirectory(prefix='gravity-native-archive-') as temporary:
         folder=Path(temporary);verified=[];files=[]
@@ -93,7 +127,8 @@ def main():
             # Download signed storage URL without forwarding the GitHub token.
             with urllib.request.urlopen(location,timeout=60) as response,path.open('wb') as out:
                 while block:=response.read(1024*1024):out.write(block)
-            verified.append(verify_archive(path,artifact,source_id,commit));files.append(path)
+            verifier=verify_garment_cache_archive if artifact['name']==cache_name else verify_archive
+            verified.append(verifier(path,artifact,source_id,commit));files.append(path)
         project=json.loads(Path('render-project.json').read_text())
         required={(s['id'],f) for s in project['shots'] for f in range(s['frames'][0],s['frames'][1]+1)}
         archived={(shot,frame) for row in verified for shot,frame in row['shot_frames']}

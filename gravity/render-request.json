@@ -1,19 +1,21 @@
 {
-  "request": "G_VOLUME_R08_FIXED_METRIC_FACE_THREE_STATE_GATE",
+  "request": "G_VOLUME_R09_COMPLETE_GARMENT_CACHE_AND_HEAD_PIGMENT_GATE",
   "authorized": true,
-  "scope": "Three exact source keys8058/8087/8117 at1920x1080. Static graphic expression check, not fullmotion or finalfilm.",
-  "native_source_sha256": "25eb0c7f5e3bea66218e12c6195a019cf41e291ef5e61931ae51dd4b0c4fa6ff",
+  "scope": "Seven exact source keys7954/7969/7994/8058/8064/8087/8117 at1920x1080. Sparse graphic gate, not continuous motion or finalfilm.",
+  "native_source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "purpose": "Test fixed head-local chart metric to avoid double foreshortening of retainedV1 expression glyphs. PreserveR07rig/pose/head/camera/garment/floor/cup/lighting.",
+  "purpose": "Test neutral anatomical sewn garment with one native pre-roll/full-shot bake, reused by allframejobs; independently test world-normal two-zone rise-head pigment. Retain58bones, authoredposes, camera, R08face, R07pants/floor and allcupstaging.",
   "visual_status": "UNRENDERED_CANDIDATE_NOT_FINAL",
-  "review_contract": "docs/VOLUME_R08_FACE_CHART_GATE.md",
-  "predecessor_actual_review": "qa/volume_r07_actual_review.json",
+  "review_contract": "docs/VOLUME_R09_GARMENT_HEAD_GATE.md",
+  "predecessor_actual_review": "qa/volume_r08_actual_review.json",
   "reuse_run_ids": [],
+  "prepare_garment_cache": true,
   "archive_native_checkpoint": true,
   "known_open": [
-    "Source cloth coverage, grip, limbshape and room shading remain open.",
-    "Candidate native far-brow bbox33.79px versus prior source ink-component~29px is not a visualPASS; visible occlusion and stroke must be reviewed.",
-    "Private cup expression threshold edits were excluded; chronology remainsunchanged.",
-    "Alternateview behavior and fullcontinuous motion remain required."
+    "Sourcegrasp/limbshape and environmentfidelity remain open.",
+    "Reviewed trueintersection initialization max39.15mm uses a documented45mm researchguard; old35mm rejection preserved. No source quality pass implied.",
+    "Nearestnormal clothprobes and exactcacheplayback are structural checks, not proof of full collision-free source-matching cloth.",
+    "Headshadefit reachesbounds and needs actualnativecomparison. Sharedbodyskin/cuplighting unchanged.",
+    "Fullcontinuous motion, alternateview and completefilm remain required."
   ]
 }

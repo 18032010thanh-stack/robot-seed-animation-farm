@@ -14,7 +14,7 @@
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-volumetric-R08-fixed-metric-rise-face-CyclesCPU16-Standard-1080p",
+  "quality_identity": "v1-volumetric-R09-cached-full-shot-cloth-two-zone-head-CyclesCPU16-Standard-1080p",
   "shared_dependencies": [
     "volumetric/*.py",
     "build_volume.py",
@@ -25,17 +25,18 @@
     "legacy_contours/*.py",
     "render_config.json",
     "contact_native.py",
-    "rise_fx.py"
+    "rise_fx.py",
+    "prepare_garment.py"
   ],
   "limits": {
-    "runners": 3,
-    "batch_seconds": 220,
+    "runners": 4,
+    "batch_seconds": 150,
     "runner_setup_seconds": 60,
     "chunk_timeout_seconds": 900
   },
   "shots": [
     {
-      "id": "G_RISE_VOLUME_R08_F008058",
+      "id": "G_RISE_VOLUME_R09_F008058",
       "frames": [
         8058,
         8058
@@ -43,10 +44,12 @@
       "range_mode": "whole",
       "dependencies": [
         "volumetric/character.py",
-        "volumetric/face.py"
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
       ],
       "seconds_per_frame": 55,
-      "startup_seconds": 50,
+      "startup_seconds": 65,
       "command": [
         "blender",
         "-b",
@@ -69,7 +72,43 @@
       ]
     },
     {
-      "id": "G_RISE_VOLUME_R08_F008087",
+      "id": "G_RISE_VOLUME_R09_F008064",
+      "frames": [
+        8064,
+        8064
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
+      ],
+      "seconds_per_frame": 55,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R09_F008087",
       "frames": [
         8087,
         8087
@@ -77,10 +116,12 @@
       "range_mode": "whole",
       "dependencies": [
         "volumetric/character.py",
-        "volumetric/face.py"
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
       ],
       "seconds_per_frame": 55,
-      "startup_seconds": 50,
+      "startup_seconds": 65,
       "command": [
         "blender",
         "-b",
@@ -103,7 +144,7 @@
       ]
     },
     {
-      "id": "G_RISE_VOLUME_R08_F008117",
+      "id": "G_RISE_VOLUME_R09_F008117",
       "frames": [
         8117,
         8117
@@ -111,10 +152,12 @@
       "range_mode": "whole",
       "dependencies": [
         "volumetric/character.py",
-        "volumetric/face.py"
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
       ],
       "seconds_per_frame": 55,
-      "startup_seconds": 50,
+      "startup_seconds": 65,
       "command": [
         "blender",
         "-b",
@@ -127,6 +170,114 @@
         "--",
         "--shot",
         "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_VOLUME_R09_F007954",
+      "frames": [
+        7954,
+        7954
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
+      ],
+      "seconds_per_frame": 55,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_VOLUME_R09_F007969",
+      "frames": [
+        7969,
+        7969
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
+      ],
+      "seconds_per_frame": 55,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_VOLUME_R09_F007994",
+      "frames": [
+        7994,
+        7994
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_cache.py",
+        "prepare_garment.py"
+      ],
+      "seconds_per_frame": 55,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
         "--start",
         "{start}",
         "--end",

@@ -29,7 +29,7 @@ from volumetric.face import build_face, set_expression
 
 def source_id():
     paths=sorted((ROOT/'volumetric').glob('*.py'))
-    paths+=[ROOT/n for n in ('build_volume.py','native_canvas.py','room_native.py',
+    paths+=[ROOT/n for n in ('build_volume.py','prepare_garment.py','native_canvas.py','room_native.py',
                              'head_native.py','character_native.py','contact_native.py','rise_fx.py','render_config.json')]
     paths+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()
@@ -81,6 +81,18 @@ def build_scene(shot,fx_scope):
         cup_lighting=configure(scene,mats)
     actor=build_actor(mats)
     if cup_lighting is not None:actor['cup_lighting']=cup_lighting
+    # One source-bound full-shot cache is prepared before any frame job.
+    # Never fall back to chunk-local cloth simulation or an old live garment.
+    cache_root=os.environ.get('GRAVITY_GARMENT_CACHE')
+    if not cache_root:
+        raise RuntimeError('A verified full-shot garment cache is required for this revision')
+    from volumetric.garment_cache import attach_cached_garment
+    room['stats']['garment_cache']=attach_cached_garment(
+        actor,shot,cache_root,expected_source_sha256=source_id(),
+        expected_commit=os.environ.get('GITHUB_SHA','local-build-only'))
+    if shot=='rise':
+        from volumetric.rise_head_style import install as install_rise_head_style
+        room['stats']['rise_head_style']=install_rise_head_style(actor['head'])
     for obj in actor.get('outline_objects',actor.get('objects',[])):
         if obj.type=='MESH' and not obj.get('gravity_no_outline',False):
             default_thickness=.027 if obj==actor['head'] else .022

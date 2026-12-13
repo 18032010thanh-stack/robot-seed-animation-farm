@@ -1,0 +1,59 @@
+{
+  "status": "READ_ONLY_PREFLIGHT_NO_BLOCKING_INTEGRATION_ERROR_FOUND",
+  "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+  "request_source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+  "source_identity_matches_request": true,
+  "main_edits_by_auditor": false,
+  "new_bakes": 0,
+  "new_renders": 0,
+  "checked_files": {
+    "gravity/build_volume.py": "e3f88e3f9c378f85bee5e70692ec1ef6cc747a10e62b1a646e2f9453b81f6efb",
+    "gravity/prepare_garment.py": "b2d4ffffdce790f11d76f258fe126955906ec5e5116927402875bf80b76abb5e",
+    "gravity/volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+    "gravity/volumetric/garment_cage.py": "0995a95b3e6f434b3a5e61e874dedada320df71713984d7d95e9d6c0d2e642c2",
+    "gravity/volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+    "gravity/volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+    "gravity/volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+    "gravity/volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+    ".github/workflows/gravity-native.yml": "415943eaada8e40e6cfdf29ab8cb34c4e06bd371c33e0c4ab125c61a13dc55c7",
+    "gravity/control/tools/archive_native_checkpoint.py": "811cade45cc1f44e64cd1706956e2720146b4c7a9e3871f960bf1a1f877c9e02"
+  },
+  "findings": [
+    {
+      "area": "source closure",
+      "result": "PASS_READ_ONLY",
+      "evidence": "build_volume.source_id includes prepare_garment.py, all volumetric modules, and native dependencies. render-project shared_dependencies also includes prepare_garment.py. Calculated SID matches request."
+    },
+    {
+      "area": "workflow locations",
+      "result": "PASS_READ_ONLY",
+      "evidence": "defaults.run working-directory=gravity; prepare writes garment-cache and upload reads gravity/garment-cache. Download writes gravity/runtime_garment_cache; renderctl launches Blender with cwd=manifest.parent=gravity, matching the supplied relative environment path."
+    },
+    {
+      "area": "workflow ordering",
+      "result": "PASS_READ_ONLY",
+      "evidence": "one prepare job depends on plan, builds both full shots and uploads a uniquely run/attempt-named artifact; every render matrix job depends on prepare success and downloads that exact name. No chunk physics fallback."
+    },
+    {
+      "area": "prepare runtime",
+      "result": "PASS_READ_ONLY",
+      "evidence": "setup_blender reads checked-in render-project.json, not render-lock.json, so prepare does not require the plan artifact. Relative neutral_pose import resolves within volumetric. prepare imports source_id without invoking build_scene."
+    },
+    {
+      "area": "native attachment",
+      "result": "PASS_READ_ONLY_WITH_PRIOR_EXECUTION_EVIDENCE",
+      "evidence": "Adapter precedes outlines/contours/face, keeps absolute-key animations, removes live Cloth/Armature, resets current-rig parenting and local transforms, replaces active materials. Prior private attachment test on four endpoints verified zero key error, one linked rig, and correct new outline behavior; current changes add image guards only."
+    },
+    {
+      "area": "outline/cache independence",
+      "result": "PASS_READ_ONLY",
+      "evidence": "add_outline copies post-cache mesh and its absolute key action, then adds normal displacement; there is no duplicated live cloth. Cached garment is independent of driver fx_scope."
+    },
+    {
+      "area": "artifact preservation",
+      "result": "PASS_READ_ONLY",
+      "evidence": "Dedicated archive verifier admits exactly manifest+four expected blends, checks digest/bytes/SID/commit/version/image count and full shot ranges, and adds no image frame claims for the cache artifact."
+    }
+  ],
+  "runtime_gate": "Root is executing the integrated preparation/build-only check. This audit does not replace that check or native GitHub image comparison. No visual or positive-contact PASS is inferred."
+}

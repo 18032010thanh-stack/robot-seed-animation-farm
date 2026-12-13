@@ -1,0 +1,1932 @@
+{
+  "schema": "gravity_r08c_preserved_native_cache_1",
+  "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+  "commit": "local-build-only",
+  "blender_version": "4.3.2",
+  "external_reference_images": 0,
+  "status": "REVIEWED_LOCAL_CLEARANCE_EXCEPTION_NOT_VISUAL_PASS",
+  "contact_status": "UNAPPROVED_NEAREST_NORMAL_PROBES_ARE_NOT_POSITIVE_CONTACT_PASS",
+  "geometry_pose_dependencies": {
+    "character.py": "76ea847a82b4e2049504bcec7fce3259483bf7ae0f977cc07110ef6e9ff7cb94",
+    "hand_cage.py": "7e1f4d04eaf4151785342354f37325c223f87fba3f581bf8e8ee4b4aa424a61a",
+    "torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f",
+    "neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+    "pants_cage.py": "8f61532ddca2043cf7257531195cb93fc7f8051223ee3fea16059351ebe115ef",
+    "cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46"
+  },
+  "research_exception": {
+    "old_guard_m": 0.035,
+    "reviewed_guard_m": 0.045,
+    "cumulative_guard_m": 0.045,
+    "clearance_m": 0.012,
+    "true_inside_qualification_required": true,
+    "original_35mm_failure_preserved": true,
+    "source_visual_pass": false
+  },
+  "shots": {
+    "rise": {
+      "range": [
+        8058,
+        8117
+      ],
+      "frames": 60,
+      "path": "rise/rise_cached_absolute.blend",
+      "sha256": "f0fb16df5aee50302f14a9f82ede14b4ae851fcce9f7c4aa5ab18743d3f52dd5",
+      "garment_objects": [
+        "GravityShirt",
+        "GravityNeckBinding",
+        "GravityCuffBinding.L",
+        "GravityCuffBinding.R"
+      ],
+      "base_vertices": 410,
+      "base_faces": 372,
+      "shape_key_count": 61,
+      "native_bake_count": 1,
+      "native_cloth_modifiers_after_embedding": 0,
+      "armature_modifiers_after_embedding": 0,
+      "reviewed_clearance": {
+        "status": "REVIEWED_LOCAL_CLEARANCE_EXCEPTION_NOT_VISUAL_PASS",
+        "max_allowed_local_shift_m": 0.045,
+        "original_research_guard_m": 0.035,
+        "cumulative_limit_m": 0.045,
+        "review_reason": "Root explicitly reviewed true torso-inside27.15/24.37mm plus unchanged12mm clearance.45mm is a bounded research exception; the original35mm failure is preserved and this is not a source-quality pass.",
+        "max_applied_shift_m": 0.039144823937165986,
+        "moved_vertices": 23,
+        "applied_events": [
+          {
+            "vertex": 50,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.008611215278506279,
+            "signed_gap_m": -0.00860616797581315,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.35500001907348633,
+              -0.01555557455867529,
+              1.4555530548095703
+            ],
+            "proposed_local_shift_m": 0.02061121527850628,
+            "applied_shift_m": 0.020608284043805904
+          },
+          {
+            "vertex": 66,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007599152624607086,
+            "signed_gap_m": -0.007594026013975963,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.31937503814697266,
+              -0.12085558474063873,
+              1.583329677581787
+            ],
+            "proposed_local_shift_m": 0.019599152624607086,
+            "applied_shift_m": 0.019596012366650758
+          },
+          {
+            "vertex": 67,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.021322207525372505,
+            "signed_gap_m": -0.02131675531200017,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.36500003933906555,
+              -0.023333365097641945,
+              1.583329677581787
+            ],
+            "proposed_local_shift_m": 0.0333222075253725,
+            "applied_shift_m": 0.033320245794439686
+          },
+          {
+            "vertex": 81,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.006801924668252468,
+            "signed_gap_m": -0.006796535181933905,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.2343750298023224,
+              -0.18635603785514832,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.01880192466825247,
+            "applied_shift_m": 0.01879848851727224
+          },
+          {
+            "vertex": 82,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.020500946789979935,
+            "signed_gap_m": -0.020485685323365033,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.28125,
+              -0.15915149450302124,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.03250094678997993,
+            "applied_shift_m": 0.03249530984741178
+          },
+          {
+            "vertex": 83,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.02715078927576542,
+            "signed_gap_m": -0.02713134663645178,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.3281250298023224,
+              -0.12343791127204895,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.039150789275765416,
+            "applied_shift_m": 0.039144823937165986
+          },
+          {
+            "vertex": 98,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0094377426430583,
+            "signed_gap_m": -0.009430944486894077,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.2406250238418579,
+              -0.1837838590145111,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.0214377426430583,
+            "applied_shift_m": 0.02143394071451864
+          },
+          {
+            "vertex": 99,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.01882171258330345,
+            "signed_gap_m": -0.018806528973073,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.288750022649765,
+              -0.15796351432800293,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.030821712583303452,
+            "applied_shift_m": 0.030815797186290086
+          },
+          {
+            "vertex": 100,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.02436615712940693,
+            "signed_gap_m": -0.024341860465938225,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.3368750214576721,
+              -0.12504585087299347,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.036366157129406926,
+            "applied_shift_m": 0.03635814424706054
+          },
+          {
+            "vertex": 114,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007914647459983826,
+            "signed_gap_m": -0.007908376676937223,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1975000500679016,
+              -0.19811083376407623,
+              1.8802597522735596
+            ],
+            "proposed_local_shift_m": 0.019914647459983826,
+            "applied_shift_m": 0.019910872627691166
+          },
+          {
+            "vertex": 115,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.003316765883937478,
+            "signed_gap_m": -0.0033151545067084953,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.24687503278255463,
+              -0.17867830395698547,
+              1.9666595458984375
+            ],
+            "proposed_local_shift_m": 0.015316765883937478,
+            "applied_shift_m": 0.015315486476228353
+          },
+          {
+            "vertex": 116,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.009145681746304035,
+            "signed_gap_m": -0.009140052658040076,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.29625004529953003,
+              -0.15495669841766357,
+              1.9666595458984375
+            ],
+            "proposed_local_shift_m": 0.021145681746304035,
+            "applied_shift_m": 0.02114246373849049
+          },
+          {
+            "vertex": 129,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0020515588112175465,
+            "signed_gap_m": -0.0020510849170705114,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10125009715557098,
+              -0.21260231733322144,
+              1.8592363595962524
+            ],
+            "proposed_local_shift_m": 0.014051558811217547,
+            "applied_shift_m": 0.014051147864216391
+          },
+          {
+            "vertex": 130,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.004102654755115509,
+            "signed_gap_m": -0.004101429170987103,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1518750786781311,
+              -0.2028302252292633,
+              1.9152363538742065
+            ],
+            "proposed_local_shift_m": 0.01610265475511551,
+            "applied_shift_m": 0.01610173449131106
+          },
+          {
+            "vertex": 143,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0018849174957722425,
+            "signed_gap_m": -0.001884769326352398,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              -0.051874883472919464,
+              -0.20415212213993073,
+              1.9150129556655884
+            ],
+            "proposed_local_shift_m": 0.013884917495772243,
+            "applied_shift_m": 0.013884796217195908
+          },
+          {
+            "vertex": 144,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.005564962979406118,
+            "signed_gap_m": -0.005563944472214644,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              1.195014505128711e-07,
+              -0.20585963129997253,
+              1.9022128582000732
+            ],
+            "proposed_local_shift_m": 0.01756496297940612,
+            "applied_shift_m": 0.017564268510710905
+          },
+          {
+            "vertex": 145,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.008251448161900043,
+            "signed_gap_m": -0.008250023277469154,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.05187511444091797,
+              -0.20415212213993073,
+              1.9150129556655884
+            ],
+            "proposed_local_shift_m": 0.020251448161900044,
+            "applied_shift_m": 0.02025060480236475
+          },
+          {
+            "vertex": 146,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.009125406853854656,
+            "signed_gap_m": -0.009123299641032645,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10375010967254639,
+              -0.19896990060806274,
+              1.9534128904342651
+            ],
+            "proposed_local_shift_m": 0.021125406853854656,
+            "applied_shift_m": 0.021124203531692923
+          },
+          {
+            "vertex": 147,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.004198530223220587,
+            "signed_gap_m": -0.004196910173050128,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1556250900030136,
+              -0.19020022451877594,
+              2.0174129009246826
+            ],
+            "proposed_local_shift_m": 0.016198530223220587,
+            "applied_shift_m": 0.0161973338216315
+          },
+          {
+            "vertex": 160,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007935300469398499,
+            "signed_gap_m": -0.007934676206787117,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              -0.05312487110495567,
+              -0.18851010501384735,
+              2.004389524459839
+            ],
+            "proposed_local_shift_m": 0.0199353004693985,
+            "applied_shift_m": 0.019934917483434584
+          },
+          {
+            "vertex": 161,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.013946980237960815,
+            "signed_gap_m": -0.013945499376859516,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              1.3544371313400916e-07,
+              -0.19000005722045898,
+              1.9899895191192627
+            ],
+            "proposed_local_shift_m": 0.025946980237960816,
+            "applied_shift_m": 0.025946296428841355
+          },
+          {
+            "vertex": 162,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.01635209284722805,
+            "signed_gap_m": -0.01634981706047256,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.053125131875276566,
+              -0.18851010501384735,
+              2.004389524459839
+            ],
+            "proposed_local_shift_m": 0.02835209284722805,
+            "applied_shift_m": 0.028351156102309042
+          },
+          {
+            "vertex": 163,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.011576959863305092,
+            "signed_gap_m": -0.011574918398764567,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10625012218952179,
+              -0.18398386240005493,
+              2.0475895404815674
+            ],
+            "proposed_local_shift_m": 0.023576959863305092,
+            "applied_shift_m": 0.023575910929977385
+          }
+        ],
+        "rejected_deep_intersections": [],
+        "frontmost_ray_projection": false,
+        "material_envelope_expansion": false,
+        "neutral_inverse_reprojection_max_m": 2.7161428531346e-07,
+        "minimum_inverse_skin_determinant": 0.7449660897254944
+      },
+      "bake": {
+        "version": "gravity_private_r08c_reviewed_embedded_cloth_1",
+        "shot": "rise",
+        "picture_range": [
+          8058,
+          8117
+        ],
+        "preroll_range": [
+          8022,
+          8057
+        ],
+        "native_cache_baked_once": true,
+        "native_cloth_removed": true,
+        "garment_armature_removed_after_embedding": true,
+        "shape_key_count": 61,
+        "embedded_frames": 60,
+        "constant_topology": true,
+        "pin_group": "GravityGarmentPins",
+        "collision_surfaces": [
+          "GravityTorsoNeck",
+          "GravityConnectedPants",
+          "GravityArmHand.L",
+          "GravityArmHand.R"
+        ],
+        "cache_mode": "ABSOLUTE_SHAPE_KEYS_LINEAR_EVAL_TIME",
+        "frame_stats": [
+          {
+            "frame": 8058,
+            "min_z": 0.20840807259082794,
+            "max_z": 1.1392563581466675,
+            "max_abs_coord": 1.1392563581466675
+          },
+          {
+            "frame": 8059,
+            "min_z": 0.18347573280334473,
+            "max_z": 1.1371148824691772,
+            "max_abs_coord": 1.1371148824691772
+          },
+          {
+            "frame": 8060,
+            "min_z": 0.21266502141952515,
+            "max_z": 1.1305193901062012,
+            "max_abs_coord": 1.1305193901062012
+          },
+          {
+            "frame": 8061,
+            "min_z": 0.20805837213993073,
+            "max_z": 1.1322872638702393,
+            "max_abs_coord": 1.1322872638702393
+          },
+          {
+            "frame": 8062,
+            "min_z": 0.20816852152347565,
+            "max_z": 1.124036192893982,
+            "max_abs_coord": 1.124036192893982
+          },
+          {
+            "frame": 8063,
+            "min_z": 0.23043611645698547,
+            "max_z": 1.1152185201644897,
+            "max_abs_coord": 1.1152185201644897
+          },
+          {
+            "frame": 8064,
+            "min_z": 0.2261442095041275,
+            "max_z": 1.1110832691192627,
+            "max_abs_coord": 1.1110832691192627
+          },
+          {
+            "frame": 8065,
+            "min_z": 0.23592887818813324,
+            "max_z": 1.1020320653915405,
+            "max_abs_coord": 1.1020320653915405
+          },
+          {
+            "frame": 8066,
+            "min_z": 0.21354222297668457,
+            "max_z": 1.095123291015625,
+            "max_abs_coord": 1.095123291015625
+          },
+          {
+            "frame": 8067,
+            "min_z": 0.18370172381401062,
+            "max_z": 1.0893372297286987,
+            "max_abs_coord": 1.0893372297286987
+          },
+          {
+            "frame": 8068,
+            "min_z": 0.15787816047668457,
+            "max_z": 1.079513430595398,
+            "max_abs_coord": 1.079513430595398
+          },
+          {
+            "frame": 8069,
+            "min_z": 0.1733449101448059,
+            "max_z": 1.0729169845581055,
+            "max_abs_coord": 1.0729169845581055
+          },
+          {
+            "frame": 8070,
+            "min_z": 0.1869073212146759,
+            "max_z": 1.063234806060791,
+            "max_abs_coord": 1.063234806060791
+          },
+          {
+            "frame": 8071,
+            "min_z": 0.21000297367572784,
+            "max_z": 1.0556341409683228,
+            "max_abs_coord": 1.0556341409683228
+          },
+          {
+            "frame": 8072,
+            "min_z": 0.21075071394443512,
+            "max_z": 1.0496656894683838,
+            "max_abs_coord": 1.0496656894683838
+          },
+          {
+            "frame": 8073,
+            "min_z": 0.22705933451652527,
+            "max_z": 1.0484663248062134,
+            "max_abs_coord": 1.0484663248062134
+          },
+          {
+            "frame": 8074,
+            "min_z": 0.24522939324378967,
+            "max_z": 1.0457735061645508,
+            "max_abs_coord": 1.0457735061645508
+          },
+          {
+            "frame": 8075,
+            "min_z": 0.22869214415550232,
+            "max_z": 1.0467337369918823,
+            "max_abs_coord": 1.0467337369918823
+          },
+          {
+            "frame": 8076,
+            "min_z": 0.22876200079917908,
+            "max_z": 1.0423907041549683,
+            "max_abs_coord": 1.0423907041549683
+          },
+          {
+            "frame": 8077,
+            "min_z": 0.23319163918495178,
+            "max_z": 1.0498281717300415,
+            "max_abs_coord": 1.0498281717300415
+          },
+          {
+            "frame": 8078,
+            "min_z": 0.2338855266571045,
+            "max_z": 1.027468204498291,
+            "max_abs_coord": 1.027468204498291
+          },
+          {
+            "frame": 8079,
+            "min_z": 0.2476324439048767,
+            "max_z": 1.0133492946624756,
+            "max_abs_coord": 1.0133492946624756
+          },
+          {
+            "frame": 8080,
+            "min_z": 0.22622498869895935,
+            "max_z": 1.0052525997161865,
+            "max_abs_coord": 1.0052525997161865
+          },
+          {
+            "frame": 8081,
+            "min_z": 0.22818203270435333,
+            "max_z": 0.9896721839904785,
+            "max_abs_coord": 0.9896721839904785
+          },
+          {
+            "frame": 8082,
+            "min_z": 0.2338831126689911,
+            "max_z": 0.9813168048858643,
+            "max_abs_coord": 0.9813168048858643
+          },
+          {
+            "frame": 8083,
+            "min_z": 0.24547424912452698,
+            "max_z": 0.9679713845252991,
+            "max_abs_coord": 0.9679713845252991
+          },
+          {
+            "frame": 8084,
+            "min_z": 0.186183899641037,
+            "max_z": 0.9562544226646423,
+            "max_abs_coord": 0.9562544226646423
+          },
+          {
+            "frame": 8085,
+            "min_z": 0.2195553332567215,
+            "max_z": 0.9484893679618835,
+            "max_abs_coord": 0.9484893679618835
+          },
+          {
+            "frame": 8086,
+            "min_z": 0.21918371319770813,
+            "max_z": 0.9464665651321411,
+            "max_abs_coord": 0.9464665651321411
+          },
+          {
+            "frame": 8087,
+            "min_z": 0.20950095355510712,
+            "max_z": 0.940482497215271,
+            "max_abs_coord": 0.940482497215271
+          },
+          {
+            "frame": 8088,
+            "min_z": 0.2248498648405075,
+            "max_z": 0.9346122741699219,
+            "max_abs_coord": 0.9346122741699219
+          },
+          {
+            "frame": 8089,
+            "min_z": 0.22475047409534454,
+            "max_z": 0.938149094581604,
+            "max_abs_coord": 0.938149094581604
+          },
+          {
+            "frame": 8090,
+            "min_z": 0.22899405658245087,
+            "max_z": 0.9349183440208435,
+            "max_abs_coord": 0.9349183440208435
+          },
+          {
+            "frame": 8091,
+            "min_z": 0.22249054908752441,
+            "max_z": 0.9340179562568665,
+            "max_abs_coord": 0.9340179562568665
+          },
+          {
+            "frame": 8092,
+            "min_z": 0.24038030207157135,
+            "max_z": 0.9327510595321655,
+            "max_abs_coord": 0.9327510595321655
+          },
+          {
+            "frame": 8093,
+            "min_z": 0.2544681429862976,
+            "max_z": 0.9187806248664856,
+            "max_abs_coord": 0.9187806248664856
+          },
+          {
+            "frame": 8094,
+            "min_z": 0.2606428265571594,
+            "max_z": 0.9085214734077454,
+            "max_abs_coord": 0.9085214734077454
+          },
+          {
+            "frame": 8095,
+            "min_z": 0.265934556722641,
+            "max_z": 0.8965707421302795,
+            "max_abs_coord": 0.8965707421302795
+          },
+          {
+            "frame": 8096,
+            "min_z": 0.2609174847602844,
+            "max_z": 0.9159225225448608,
+            "max_abs_coord": 0.9159225225448608
+          },
+          {
+            "frame": 8097,
+            "min_z": 0.25307536125183105,
+            "max_z": 0.9251924157142639,
+            "max_abs_coord": 0.9251924157142639
+          },
+          {
+            "frame": 8098,
+            "min_z": 0.2491367757320404,
+            "max_z": 0.9295126795768738,
+            "max_abs_coord": 0.9295126795768738
+          },
+          {
+            "frame": 8099,
+            "min_z": 0.22143760323524475,
+            "max_z": 0.878254771232605,
+            "max_abs_coord": 0.8935839533805847
+          },
+          {
+            "frame": 8100,
+            "min_z": 0.21311190724372864,
+            "max_z": 0.8631681203842163,
+            "max_abs_coord": 0.8993853330612183
+          },
+          {
+            "frame": 8101,
+            "min_z": 0.23156888782978058,
+            "max_z": 0.8844120502471924,
+            "max_abs_coord": 0.9016125202178955
+          },
+          {
+            "frame": 8102,
+            "min_z": 0.24582917988300323,
+            "max_z": 0.8874534964561462,
+            "max_abs_coord": 0.90071040391922
+          },
+          {
+            "frame": 8103,
+            "min_z": 0.23943762481212616,
+            "max_z": 0.864067018032074,
+            "max_abs_coord": 0.8995544910430908
+          },
+          {
+            "frame": 8104,
+            "min_z": 0.2355392575263977,
+            "max_z": 0.8609345555305481,
+            "max_abs_coord": 0.8992956876754761
+          },
+          {
+            "frame": 8105,
+            "min_z": 0.24721801280975342,
+            "max_z": 0.860393226146698,
+            "max_abs_coord": 0.8986666202545166
+          },
+          {
+            "frame": 8106,
+            "min_z": 0.2646642327308655,
+            "max_z": 0.8837195634841919,
+            "max_abs_coord": 0.893623948097229
+          },
+          {
+            "frame": 8107,
+            "min_z": 0.27518200874328613,
+            "max_z": 0.895257294178009,
+            "max_abs_coord": 0.895257294178009
+          },
+          {
+            "frame": 8108,
+            "min_z": 0.2733224928379059,
+            "max_z": 0.8661050200462341,
+            "max_abs_coord": 0.8902485966682434
+          },
+          {
+            "frame": 8109,
+            "min_z": 0.2790127694606781,
+            "max_z": 0.873238742351532,
+            "max_abs_coord": 0.8849367499351501
+          },
+          {
+            "frame": 8110,
+            "min_z": 0.2787001132965088,
+            "max_z": 0.8830722570419312,
+            "max_abs_coord": 0.8844132423400879
+          },
+          {
+            "frame": 8111,
+            "min_z": 0.27963122725486755,
+            "max_z": 0.8903257846832275,
+            "max_abs_coord": 0.8903257846832275
+          },
+          {
+            "frame": 8112,
+            "min_z": 0.2808879315853119,
+            "max_z": 0.8938726186752319,
+            "max_abs_coord": 0.8938726186752319
+          },
+          {
+            "frame": 8113,
+            "min_z": 0.28010237216949463,
+            "max_z": 0.8963704109191895,
+            "max_abs_coord": 0.8963704109191895
+          },
+          {
+            "frame": 8114,
+            "min_z": 0.2721656560897827,
+            "max_z": 0.908758819103241,
+            "max_abs_coord": 0.908758819103241
+          },
+          {
+            "frame": 8115,
+            "min_z": 0.27285394072532654,
+            "max_z": 0.9052695035934448,
+            "max_abs_coord": 0.9052695035934448
+          },
+          {
+            "frame": 8116,
+            "min_z": 0.27436137199401855,
+            "max_z": 0.9041600823402405,
+            "max_abs_coord": 0.9041600823402405
+          },
+          {
+            "frame": 8117,
+            "min_z": 0.2789117991924286,
+            "max_z": 0.900285005569458,
+            "max_abs_coord": 0.900285005569458
+          }
+        ],
+        "seconds": 26.212939848001042,
+        "status": "BAKE_STRUCTURAL_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "A completed native cache does not prove collision-free or source-matching drape.",
+          "Pre-roll and cloth parameters are inferred authored candidates."
+        ]
+      },
+      "qa": {
+        "risk_poses": [
+          {
+            "frame": 8058,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          },
+          {
+            "frame": 8064,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          },
+          {
+            "frame": 8117,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          }
+        ],
+        "reverse_replay": [
+          {
+            "frame": 8117,
+            "max_local_cache_error_m": 0.0
+          },
+          {
+            "frame": 8064,
+            "max_local_cache_error_m": 0.0
+          },
+          {
+            "frame": 8058,
+            "max_local_cache_error_m": 0.0
+          }
+        ],
+        "retained_bone_count": 58,
+        "rest_unchanged": true,
+        "other_actor_geometry_unchanged": true,
+        "positive_contact_pass": false
+      }
+    },
+    "cup": {
+      "range": [
+        7954,
+        7994
+      ],
+      "frames": 41,
+      "path": "cup/cup_cached_absolute.blend",
+      "sha256": "1c60abe36892822180f6c5e1dcb5b921f90df47560cd1dd78e05fe2484bcf030",
+      "garment_objects": [
+        "GravityShirt",
+        "GravityNeckBinding",
+        "GravityCuffBinding.L",
+        "GravityCuffBinding.R"
+      ],
+      "base_vertices": 410,
+      "base_faces": 372,
+      "shape_key_count": 42,
+      "native_bake_count": 1,
+      "native_cloth_modifiers_after_embedding": 0,
+      "armature_modifiers_after_embedding": 0,
+      "reviewed_clearance": {
+        "status": "REVIEWED_LOCAL_CLEARANCE_EXCEPTION_NOT_VISUAL_PASS",
+        "max_allowed_local_shift_m": 0.045,
+        "original_research_guard_m": 0.035,
+        "cumulative_limit_m": 0.045,
+        "review_reason": "Root explicitly reviewed true torso-inside27.15/24.37mm plus unchanged12mm clearance.45mm is a bounded research exception; the original35mm failure is preserved and this is not a source-quality pass.",
+        "max_applied_shift_m": 0.039144823937165986,
+        "moved_vertices": 23,
+        "applied_events": [
+          {
+            "vertex": 50,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.008611215278506279,
+            "signed_gap_m": -0.00860616797581315,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.35500001907348633,
+              -0.01555557455867529,
+              1.4555530548095703
+            ],
+            "proposed_local_shift_m": 0.02061121527850628,
+            "applied_shift_m": 0.020608284043805904
+          },
+          {
+            "vertex": 66,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007599152624607086,
+            "signed_gap_m": -0.007594026013975963,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.31937503814697266,
+              -0.12085558474063873,
+              1.583329677581787
+            ],
+            "proposed_local_shift_m": 0.019599152624607086,
+            "applied_shift_m": 0.019596012366650758
+          },
+          {
+            "vertex": 67,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.021322207525372505,
+            "signed_gap_m": -0.02131675531200017,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.36500003933906555,
+              -0.023333365097641945,
+              1.583329677581787
+            ],
+            "proposed_local_shift_m": 0.0333222075253725,
+            "applied_shift_m": 0.033320245794439686
+          },
+          {
+            "vertex": 81,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.006801924668252468,
+            "signed_gap_m": -0.006796535181933905,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.2343750298023224,
+              -0.18635603785514832,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.01880192466825247,
+            "applied_shift_m": 0.01879848851727224
+          },
+          {
+            "vertex": 82,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.020500946789979935,
+            "signed_gap_m": -0.020485685323365033,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.28125,
+              -0.15915149450302124,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.03250094678997993,
+            "applied_shift_m": 0.03249530984741178
+          },
+          {
+            "vertex": 83,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.02715078927576542,
+            "signed_gap_m": -0.02713134663645178,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.3281250298023224,
+              -0.12343791127204895,
+              1.711106300354004
+            ],
+            "proposed_local_shift_m": 0.039150789275765416,
+            "applied_shift_m": 0.039144823937165986
+          },
+          {
+            "vertex": 98,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0094377426430583,
+            "signed_gap_m": -0.009430944486894077,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.2406250238418579,
+              -0.1837838590145111,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.0214377426430583,
+            "applied_shift_m": 0.02143394071451864
+          },
+          {
+            "vertex": 99,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.01882171258330345,
+            "signed_gap_m": -0.018806528973073,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.288750022649765,
+              -0.15796351432800293,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.030821712583303452,
+            "applied_shift_m": 0.030815797186290086
+          },
+          {
+            "vertex": 100,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.02436615712940693,
+            "signed_gap_m": -0.024341860465938225,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.3368750214576721,
+              -0.12504585087299347,
+              1.8388829231262207
+            ],
+            "proposed_local_shift_m": 0.036366157129406926,
+            "applied_shift_m": 0.03635814424706054
+          },
+          {
+            "vertex": 114,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007914647459983826,
+            "signed_gap_m": -0.007908376676937223,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1975000500679016,
+              -0.19811083376407623,
+              1.8802597522735596
+            ],
+            "proposed_local_shift_m": 0.019914647459983826,
+            "applied_shift_m": 0.019910872627691166
+          },
+          {
+            "vertex": 115,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.003316765883937478,
+            "signed_gap_m": -0.0033151545067084953,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.24687503278255463,
+              -0.17867830395698547,
+              1.9666595458984375
+            ],
+            "proposed_local_shift_m": 0.015316765883937478,
+            "applied_shift_m": 0.015315486476228353
+          },
+          {
+            "vertex": 116,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.009145681746304035,
+            "signed_gap_m": -0.009140052658040076,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.29625004529953003,
+              -0.15495669841766357,
+              1.9666595458984375
+            ],
+            "proposed_local_shift_m": 0.021145681746304035,
+            "applied_shift_m": 0.02114246373849049
+          },
+          {
+            "vertex": 129,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0020515588112175465,
+            "signed_gap_m": -0.0020510849170705114,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10125009715557098,
+              -0.21260231733322144,
+              1.8592363595962524
+            ],
+            "proposed_local_shift_m": 0.014051558811217547,
+            "applied_shift_m": 0.014051147864216391
+          },
+          {
+            "vertex": 130,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.004102654755115509,
+            "signed_gap_m": -0.004101429170987103,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1518750786781311,
+              -0.2028302252292633,
+              1.9152363538742065
+            ],
+            "proposed_local_shift_m": 0.01610265475511551,
+            "applied_shift_m": 0.01610173449131106
+          },
+          {
+            "vertex": 143,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.0018849174957722425,
+            "signed_gap_m": -0.001884769326352398,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              -0.051874883472919464,
+              -0.20415212213993073,
+              1.9150129556655884
+            ],
+            "proposed_local_shift_m": 0.013884917495772243,
+            "applied_shift_m": 0.013884796217195908
+          },
+          {
+            "vertex": 144,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.005564962979406118,
+            "signed_gap_m": -0.005563944472214644,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              1.195014505128711e-07,
+              -0.20585963129997253,
+              1.9022128582000732
+            ],
+            "proposed_local_shift_m": 0.01756496297940612,
+            "applied_shift_m": 0.017564268510710905
+          },
+          {
+            "vertex": 145,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.008251448161900043,
+            "signed_gap_m": -0.008250023277469154,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.05187511444091797,
+              -0.20415212213993073,
+              1.9150129556655884
+            ],
+            "proposed_local_shift_m": 0.020251448161900044,
+            "applied_shift_m": 0.02025060480236475
+          },
+          {
+            "vertex": 146,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.009125406853854656,
+            "signed_gap_m": -0.009123299641032645,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10375010967254639,
+              -0.19896990060806274,
+              1.9534128904342651
+            ],
+            "proposed_local_shift_m": 0.021125406853854656,
+            "applied_shift_m": 0.021124203531692923
+          },
+          {
+            "vertex": 147,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.004198530223220587,
+            "signed_gap_m": -0.004196910173050128,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.1556250900030136,
+              -0.19020022451877594,
+              2.0174129009246826
+            ],
+            "proposed_local_shift_m": 0.016198530223220587,
+            "applied_shift_m": 0.0161973338216315
+          },
+          {
+            "vertex": 160,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.007935300469398499,
+            "signed_gap_m": -0.007934676206787117,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              -0.05312487110495567,
+              -0.18851010501384735,
+              2.004389524459839
+            ],
+            "proposed_local_shift_m": 0.0199353004693985,
+            "applied_shift_m": 0.019934917483434584
+          },
+          {
+            "vertex": 161,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.013946980237960815,
+            "signed_gap_m": -0.013945499376859516,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              1.3544371313400916e-07,
+              -0.19000005722045898,
+              1.9899895191192627
+            ],
+            "proposed_local_shift_m": 0.025946980237960816,
+            "applied_shift_m": 0.025946296428841355
+          },
+          {
+            "vertex": 162,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.01635209284722805,
+            "signed_gap_m": -0.01634981706047256,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.053125131875276566,
+              -0.18851010501384735,
+              2.004389524459839
+            ],
+            "proposed_local_shift_m": 0.02835209284722805,
+            "applied_shift_m": 0.028351156102309042
+          },
+          {
+            "vertex": 163,
+            "region": 0,
+            "collider": "GravityTorsoNeck",
+            "nearest_m": 0.011576959863305092,
+            "signed_gap_m": -0.011574918398764567,
+            "inside_votes": 3,
+            "temporary_caps": 0,
+            "original": [
+              0.10625012218952179,
+              -0.18398386240005493,
+              2.0475895404815674
+            ],
+            "proposed_local_shift_m": 0.023576959863305092,
+            "applied_shift_m": 0.023575910929977385
+          }
+        ],
+        "rejected_deep_intersections": [],
+        "frontmost_ray_projection": false,
+        "material_envelope_expansion": false,
+        "neutral_inverse_reprojection_max_m": 2.7161428531346e-07,
+        "minimum_inverse_skin_determinant": 0.7449660897254944
+      },
+      "bake": {
+        "version": "gravity_private_r08c_reviewed_embedded_cloth_1",
+        "shot": "cup",
+        "picture_range": [
+          7954,
+          7994
+        ],
+        "preroll_range": [
+          7918,
+          7953
+        ],
+        "native_cache_baked_once": true,
+        "native_cloth_removed": true,
+        "garment_armature_removed_after_embedding": true,
+        "shape_key_count": 42,
+        "embedded_frames": 41,
+        "constant_topology": true,
+        "pin_group": "GravityGarmentPins",
+        "collision_surfaces": [
+          "GravityTorsoNeck",
+          "GravityConnectedPants",
+          "GravityArmHand.L",
+          "GravityArmHand.R"
+        ],
+        "cache_mode": "ABSOLUTE_SHAPE_KEYS_LINEAR_EVAL_TIME",
+        "frame_stats": [
+          {
+            "frame": 7954,
+            "min_z": 1.156362771987915,
+            "max_z": 2.0385069847106934,
+            "max_abs_coord": 2.0385069847106934
+          },
+          {
+            "frame": 7955,
+            "min_z": 1.1598701477050781,
+            "max_z": 2.0369484424591064,
+            "max_abs_coord": 2.0369484424591064
+          },
+          {
+            "frame": 7956,
+            "min_z": 1.1669803857803345,
+            "max_z": 2.035418748855591,
+            "max_abs_coord": 2.035418748855591
+          },
+          {
+            "frame": 7957,
+            "min_z": 1.1712074279785156,
+            "max_z": 2.0634448528289795,
+            "max_abs_coord": 2.0634448528289795
+          },
+          {
+            "frame": 7958,
+            "min_z": 1.1777950525283813,
+            "max_z": 2.1715993881225586,
+            "max_abs_coord": 2.1715993881225586
+          },
+          {
+            "frame": 7959,
+            "min_z": 1.1736868619918823,
+            "max_z": 2.1908650398254395,
+            "max_abs_coord": 2.1908650398254395
+          },
+          {
+            "frame": 7960,
+            "min_z": 1.178808569908142,
+            "max_z": 2.1912529468536377,
+            "max_abs_coord": 2.1912529468536377
+          },
+          {
+            "frame": 7961,
+            "min_z": 1.184673547744751,
+            "max_z": 2.187682867050171,
+            "max_abs_coord": 2.187682867050171
+          },
+          {
+            "frame": 7962,
+            "min_z": 1.1889848709106445,
+            "max_z": 2.186187267303467,
+            "max_abs_coord": 2.186187267303467
+          },
+          {
+            "frame": 7963,
+            "min_z": 1.1893401145935059,
+            "max_z": 2.1812546253204346,
+            "max_abs_coord": 2.1812546253204346
+          },
+          {
+            "frame": 7964,
+            "min_z": 1.1910748481750488,
+            "max_z": 2.1816043853759766,
+            "max_abs_coord": 2.1816043853759766
+          },
+          {
+            "frame": 7965,
+            "min_z": 1.1864556074142456,
+            "max_z": 2.180675745010376,
+            "max_abs_coord": 2.180675745010376
+          },
+          {
+            "frame": 7966,
+            "min_z": 1.187231183052063,
+            "max_z": 2.172060012817383,
+            "max_abs_coord": 2.172060012817383
+          },
+          {
+            "frame": 7967,
+            "min_z": 1.17814302444458,
+            "max_z": 2.170271873474121,
+            "max_abs_coord": 2.170271873474121
+          },
+          {
+            "frame": 7968,
+            "min_z": 1.1990842819213867,
+            "max_z": 2.169602870941162,
+            "max_abs_coord": 2.169602870941162
+          },
+          {
+            "frame": 7969,
+            "min_z": 1.1896229982376099,
+            "max_z": 2.1696717739105225,
+            "max_abs_coord": 2.1696717739105225
+          },
+          {
+            "frame": 7970,
+            "min_z": 1.1841275691986084,
+            "max_z": 2.175055503845215,
+            "max_abs_coord": 2.175055503845215
+          },
+          {
+            "frame": 7971,
+            "min_z": 1.1907706260681152,
+            "max_z": 2.1872880458831787,
+            "max_abs_coord": 2.1872880458831787
+          },
+          {
+            "frame": 7972,
+            "min_z": 1.1984988451004028,
+            "max_z": 2.199754238128662,
+            "max_abs_coord": 2.199754238128662
+          },
+          {
+            "frame": 7973,
+            "min_z": 1.204308271408081,
+            "max_z": 2.203934669494629,
+            "max_abs_coord": 2.203934669494629
+          },
+          {
+            "frame": 7974,
+            "min_z": 1.2113860845565796,
+            "max_z": 2.2033534049987793,
+            "max_abs_coord": 2.2033534049987793
+          },
+          {
+            "frame": 7975,
+            "min_z": 1.224359154701233,
+            "max_z": 2.2063519954681396,
+            "max_abs_coord": 2.2063519954681396
+          },
+          {
+            "frame": 7976,
+            "min_z": 1.2264972925186157,
+            "max_z": 2.2065606117248535,
+            "max_abs_coord": 2.2065606117248535
+          },
+          {
+            "frame": 7977,
+            "min_z": 1.2110482454299927,
+            "max_z": 2.205918550491333,
+            "max_abs_coord": 2.205918550491333
+          },
+          {
+            "frame": 7978,
+            "min_z": 1.2094815969467163,
+            "max_z": 2.201568603515625,
+            "max_abs_coord": 2.201568603515625
+          },
+          {
+            "frame": 7979,
+            "min_z": 1.2226139307022095,
+            "max_z": 2.196789503097534,
+            "max_abs_coord": 2.196789503097534
+          },
+          {
+            "frame": 7980,
+            "min_z": 1.219611406326294,
+            "max_z": 2.1849710941314697,
+            "max_abs_coord": 2.1849710941314697
+          },
+          {
+            "frame": 7981,
+            "min_z": 1.2134112119674683,
+            "max_z": 2.18318247795105,
+            "max_abs_coord": 2.18318247795105
+          },
+          {
+            "frame": 7982,
+            "min_z": 1.2035045623779297,
+            "max_z": 2.174231767654419,
+            "max_abs_coord": 2.174231767654419
+          },
+          {
+            "frame": 7983,
+            "min_z": 1.209851622581482,
+            "max_z": 2.162587881088257,
+            "max_abs_coord": 2.162587881088257
+          },
+          {
+            "frame": 7984,
+            "min_z": 1.2073395252227783,
+            "max_z": 2.1653809547424316,
+            "max_abs_coord": 2.1653809547424316
+          },
+          {
+            "frame": 7985,
+            "min_z": 1.2049750089645386,
+            "max_z": 2.1599788665771484,
+            "max_abs_coord": 2.1599788665771484
+          },
+          {
+            "frame": 7986,
+            "min_z": 1.2098222970962524,
+            "max_z": 2.157961130142212,
+            "max_abs_coord": 2.157961130142212
+          },
+          {
+            "frame": 7987,
+            "min_z": 1.215158462524414,
+            "max_z": 2.1522271633148193,
+            "max_abs_coord": 2.1522271633148193
+          },
+          {
+            "frame": 7988,
+            "min_z": 1.2107727527618408,
+            "max_z": 2.1518476009368896,
+            "max_abs_coord": 2.1518476009368896
+          },
+          {
+            "frame": 7989,
+            "min_z": 1.2093031406402588,
+            "max_z": 2.152383804321289,
+            "max_abs_coord": 2.152383804321289
+          },
+          {
+            "frame": 7990,
+            "min_z": 1.2139627933502197,
+            "max_z": 2.150966167449951,
+            "max_abs_coord": 2.150966167449951
+          },
+          {
+            "frame": 7991,
+            "min_z": 1.2137627601623535,
+            "max_z": 2.1518337726593018,
+            "max_abs_coord": 2.1518337726593018
+          },
+          {
+            "frame": 7992,
+            "min_z": 1.2129141092300415,
+            "max_z": 2.1522624492645264,
+            "max_abs_coord": 2.1522624492645264
+          },
+          {
+            "frame": 7993,
+            "min_z": 1.2002038955688477,
+            "max_z": 2.1544182300567627,
+            "max_abs_coord": 2.1544182300567627
+          },
+          {
+            "frame": 7994,
+            "min_z": 1.2016329765319824,
+            "max_z": 2.1519572734832764,
+            "max_abs_coord": 2.1519572734832764
+          }
+        ],
+        "seconds": 15.676919460000136,
+        "status": "BAKE_STRUCTURAL_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "A completed native cache does not prove collision-free or source-matching drape.",
+          "Pre-roll and cloth parameters are inferred authored candidates."
+        ]
+      },
+      "qa": {
+        "risk_poses": [
+          {
+            "frame": 7954,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          },
+          {
+            "frame": 7969,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          },
+          {
+            "frame": 7994,
+            "evaluated_vertices": 3132,
+            "all_finite": true,
+            "zero_area_faces": 0,
+            "nearest_normal_probe_count": 98,
+            "negative_gap_flags": 0,
+            "positive_contact_pass": false,
+            "qualification": "Bounded signs do not establish collision-free or source-matching drape."
+          }
+        ],
+        "reverse_replay": [
+          {
+            "frame": 7994,
+            "max_local_cache_error_m": 0.0
+          },
+          {
+            "frame": 7969,
+            "max_local_cache_error_m": 0.0
+          },
+          {
+            "frame": 7954,
+            "max_local_cache_error_m": 0.0
+          }
+        ],
+        "retained_bone_count": 58,
+        "rest_unchanged": true,
+        "other_actor_geometry_unchanged": true,
+        "positive_contact_pass": false
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "cup/cup_cached_absolute.blend",
+      "sha256": "1c60abe36892822180f6c5e1dcb5b921f90df47560cd1dd78e05fe2484bcf030",
+      "bytes": 1003569
+    },
+    {
+      "path": "cup/cup_native_prebake.blend",
+      "sha256": "df56c93caa268bf59deded227507d19ad07aaab47431fa4e62f8b1321156819f",
+      "bytes": 674013
+    },
+    {
+      "path": "rise/rise_cached_absolute.blend",
+      "sha256": "f0fb16df5aee50302f14a9f82ede14b4ae851fcce9f7c4aa5ab18743d3f52dd5",
+      "bytes": 1209405
+    },
+    {
+      "path": "rise/rise_native_prebake.blend",
+      "sha256": "6b7d9f0d7204710ee63608fcb3e893c07b01f2c036365a1580baf4b1ce64ebc7",
+      "bytes": 692545
+    }
+  ],
+  "rig_rest_sha256": "874956c82f1cce50428f3f039210ed9a1fc58a52ce36374e5d98e81e927cf35a",
+  "actor_build_targets": {
+    "root": [
+      -0.25436702370643616,
+      -0.08295536041259766,
+      0.0
+    ],
+    "pelvis": [
+      -0.25436705350875854,
+      -0.08295536041259766,
+      0.3920381963253021
+    ],
+    "garment.hem": [
+      -0.25436708331108093,
+      -0.08295536041259766,
+      0.2920382022857666
+    ],
+    "spine.lower": [
+      -0.25436708331108093,
+      -0.08295536041259766,
+      0.3920381963253021
+    ],
+    "spine.upper": [
+      -0.16557635366916656,
+      0.25661370158195496,
+      0.6736568212509155
+    ],
+    "chest": [
+      0.21594935655593872,
+      0.26000016927719116,
+      0.9481138586997986
+    ],
+    "neck": [
+      0.2759493589401245,
+      0.2600001096725464,
+      1.028113842010498
+    ],
+    "head": [
+      0.46531179547309875,
+      -1.1920927533992653e-07,
+      1.6693230867385864
+    ],
+    "clavicle.L": [
+      0.2159493863582611,
+      0.26000016927719116,
+      0.9481138586997986
+    ],
+    "upper_arm.L": [
+      -0.21670615673065186,
+      0.19999974966049194,
+      1.0156441926956177
+    ],
+    "forearm.L": [
+      -0.6963628530502319,
+      -0.18815617263317108,
+      0.9551627039909363
+    ],
+    "forearm_twist_mid.L": [
+      -0.6963627934455872,
+      -0.18815623223781586,
+      0.955162763595581
+    ],
+    "forearm_twist_end.L": [
+      -0.6963626742362976,
+      -0.18815629184246063,
+      0.955162763595581
+    ],
+    "hand.L": [
+      -0.7205104231834412,
+      -0.6568691730499268,
+      0.8143419027328491
+    ],
+    "finger1.1.L": [
+      -0.8368273973464966,
+      -0.662614107131958,
+      0.8292878270149231
+    ],
+    "finger1.2.L": [
+      -0.8603359460830688,
+      -0.7414394617080688,
+      0.8514903783798218
+    ],
+    "finger1.3.L": [
+      -0.8401231169700623,
+      -0.7918853163719177,
+      0.8324005603790283
+    ],
+    "finger2.1.L": [
+      -0.8095576167106628,
+      -0.6629164814949036,
+      0.865430474281311
+    ],
+    "finger2.2.L": [
+      -0.8360460996627808,
+      -0.7517337203025818,
+      0.8904472589492798
+    ],
+    "finger2.3.L": [
+      -0.8133068084716797,
+      -0.808485209941864,
+      0.8689712285995483
+    ],
+    "finger3.1.L": [
+      -0.7759132385253906,
+      -0.6629164814949036,
+      0.9010540246963501
+    ],
+    "finger3.2.L": [
+      -0.8004149794578552,
+      -0.7450723648071289,
+      0.924194872379303
+    ],
+    "finger3.3.L": [
+      -0.7789390087127686,
+      -0.7986711859703064,
+      0.9039118885993958
+    ],
+    "finger4.1.L": [
+      -0.7420732378959656,
+      -0.6626140475273132,
+      0.9296156167984009
+    ],
+    "finger4.2.L": [
+      -0.7619395852088928,
+      -0.7292271852493286,
+      0.948378324508667
+    ],
+    "finger4.3.L": [
+      -0.7442535758018494,
+      -0.7733672857284546,
+      0.931674599647522
+    ],
+    "thumb.1.L": [
+      -0.7959128022193909,
+      -0.6470682621002197,
+      0.7878954410552979
+    ],
+    "thumb.2.L": [
+      -0.860731303691864,
+      -0.6756795048713684,
+      0.7703181505203247
+    ],
+    "thumb.3.L": [
+      -0.8798904418945312,
+      -0.7194966077804565,
+      0.7974838614463806
+    ],
+    "clavicle.R": [
+      0.2159493863582611,
+      0.26000019907951355,
+      0.9481138586997986
+    ],
+    "upper_arm.R": [
+      0.6486049294471741,
+      0.32000061869621277,
+      0.8805831074714661
+    ],
+    "forearm.R": [
+      1.045609712600708,
+      -0.1246698722243309,
+      0.7100696563720703
+    ],
+    "forearm_twist_mid.R": [
+      1.045609712600708,
+      -0.12466984987258911,
+      0.7100696563720703
+    ],
+    "forearm_twist_end.R": [
+      1.0456098318099976,
+      -0.1246698647737503,
+      0.7100696563720703
+    ],
+    "hand.R": [
+      0.6393908262252808,
+      0.1459895670413971,
+      0.7527646422386169
+    ],
+    "finger1.1.R": [
+      0.5283569693565369,
+      0.15329033136367798,
+      0.7152926921844482
+    ],
+    "finger1.2.R": [
+      0.48590803146362305,
+      0.08162053674459457,
+      0.7331967949867249
+    ],
+    "finger1.3.R": [
+      0.5043401122093201,
+      0.027111971750855446,
+      0.7305829524993896
+    ],
+    "finger2.1.R": [
+      0.5373117923736572,
+      0.15646128356456757,
+      0.7595617175102234
+    ],
+    "finger2.2.R": [
+      0.48948195576667786,
+      0.07570657134056091,
+      0.7797355651855469
+    ],
+    "finger2.3.R": [
+      0.5102180242538452,
+      0.01438439916819334,
+      0.7767947912216187
+    ],
+    "finger3.1.R": [
+      0.552222728729248,
+      0.15926915407180786,
+      0.806153416633606
+    ],
+    "finger3.2.R": [
+      0.5079801082611084,
+      0.08457095175981522,
+      0.8248140811920166
+    ],
+    "finger3.3.R": [
+      0.5275641083717346,
+      0.02665564976632595,
+      0.8220368027687073
+    ],
+    "finger4.1.R": [
+      0.5703508257865906,
+      0.16119810938835144,
+      0.8465101718902588
+    ],
+    "finger4.2.R": [
+      0.5344784259796143,
+      0.10063207894563675,
+      0.861640453338623
+    ],
+    "finger4.3.R": [
+      0.5506064295768738,
+      0.052937109023332596,
+      0.8593533039093018
+    ],
+    "thumb.1.R": [
+      0.628025233745575,
+      0.16621869802474976,
+      0.8298529982566833
+    ],
+    "thumb.2.R": [
+      0.6081250309944153,
+      0.14764240384101868,
+      0.8975870013237
+    ],
+    "thumb.3.R": [
+      0.5687878727912903,
+      0.11002801358699799,
+      0.9055076241493225
+    ],
+    "thigh.L": [
+      -0.35733938217163086,
+      -0.025945693254470825,
+      0.3793451488018036
+    ],
+    "shin.L": [
+      -0.7610008120536804,
+      -0.669967770576477,
+      0.7369515895843506
+    ],
+    "foot.L": [
+      -0.6889855265617371,
+      -0.29999932646751404,
+      0.1235041692852974
+    ],
+    "toes.L": [
+      -0.583638072013855,
+      -0.35746145248413086,
+      0.04850411415100098
+    ],
+    "thigh.R": [
+      -0.15139475464820862,
+      -0.13996504247188568,
+      0.40473124384880066
+    ],
+    "shin.R": [
+      0.4681149423122406,
+      -0.640042245388031,
+      0.6725350618362427
+    ],
+    "foot.R": [
+      0.1497793197631836,
+      -0.30000001192092896,
+      0.12350445240736008
+    ],
+    "toes.R": [
+      0.04443187266588211,
+      -0.3574622869491577,
+      0.048504430800676346
+    ]
+  },
+  "prepare_seconds": 42.756033370000296
+}

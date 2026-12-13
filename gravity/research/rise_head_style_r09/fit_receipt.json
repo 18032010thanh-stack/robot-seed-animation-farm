@@ -1,0 +1,114 @@
+{
+  "status": "PRIVATE_NUMERIC_TWO_ZONE_HYPOTHESIS_NOT_RENDERED",
+  "parameters": [
+    0.628414052375116,
+    0.8328349663675227,
+    -0.39999999999999997,
+    0.17999999999999997,
+    1.0380531800846255,
+    0.05623978169834979,
+    0.06139454536433488,
+    0.11411172225307381,
+    0.131075799931928,
+    0.1276848699573769,
+    0.17789797846439365,
+    0.8499999999999999,
+    0.7714708547246015,
+    0.7565252489878902
+  ],
+  "world_key": [
+    0.544253518464766,
+    0.39550276328726613,
+    0.7398416532413267
+  ],
+  "threshold": -0.39999999999999997,
+  "transition_width": 0.17999999999999997,
+  "lit_power": 1.0380531800846255,
+  "colors_linear": [
+    [
+      0.05623978169834979,
+      0.06139454536433488,
+      0.11411172225307381
+    ],
+    [
+      0.131075799931928,
+      0.1276848699573769,
+      0.17789797846439365
+    ],
+    [
+      0.8499999999999999,
+      0.7714708547246015,
+      0.7565252489878902
+    ]
+  ],
+  "colors_srgb": [
+    [
+      0.2630074569776066,
+      0.27484244254816836,
+      0.3720447639922522
+    ],
+    [
+      0.39743220190697864,
+      0.39251805243157634,
+      0.4588350379149914
+    ],
+    [
+      0.9309245449811874,
+      0.8918959545766719,
+      0.8842089467657509
+    ]
+  ],
+  "results": [
+    {
+      "frame": 8058,
+      "samples": 1672,
+      "role": "train",
+      "baseline": {
+        "display_rgb_mae": 10.964912280701755,
+        "display_rgb_p90": 24.0
+      },
+      "candidate_numeric": {
+        "display_rgb_mae": 6.156317768619363,
+        "display_rgb_p90": 14.871414818024318
+      }
+    },
+    {
+      "frame": 8087,
+      "samples": 1632,
+      "role": "train",
+      "baseline": {
+        "display_rgb_mae": 12.109477124183007,
+        "display_rgb_p90": 25.00000000000001
+      },
+      "candidate_numeric": {
+        "display_rgb_mae": 6.316272321520371,
+        "display_rgb_p90": 15.084822849782915
+      }
+    },
+    {
+      "frame": 8117,
+      "samples": 1678,
+      "role": "held_out",
+      "baseline": {
+        "display_rgb_mae": 11.938220103297576,
+        "display_rgb_p90": 24.999999999999996
+      },
+      "candidate_numeric": {
+        "display_rgb_mae": 6.116900185154933,
+        "display_rgb_p90": 15.084822849782915
+      }
+    }
+  ],
+  "elapsed_seconds": 0.9004246280001098,
+  "function_evaluations": 27,
+  "converged": true,
+  "limitations": [
+    "Only a deliberately sampled head-interior form field. No face/outline/rim/full-frame score.",
+    "Geometry uses analytic sphere normals from actual native camera/head, not evaluated smooth-triangle normals.",
+    "Target color sample exclusions are private measurement masks. Shader receives no images or pixel coordinates.",
+    "Three states share a nearly fixed head angle; later true camera views require separate verification."
+  ],
+  "local_render": false,
+  "production_source_changed": false,
+  "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b"
+}

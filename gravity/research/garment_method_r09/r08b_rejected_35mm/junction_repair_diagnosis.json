@@ -1,0 +1,122 @@
+{
+  "status": "NEUTRAL_INVERSE_BIND_VALID_PATTERN_CLEARANCE_REJECTED_NO_BAKE",
+  "main_source_edits": false,
+  "local_renders": 0,
+  "bakes_started": 0,
+  "retained_bones": 58,
+  "canonical_inverse_reprojection_m": 4.901553453027763e-07,
+  "threshold_m": 0.035,
+  "clearance_m": 0.012,
+  "before": {
+    "rejected": [
+      {
+        "vertex": 68,
+        "region": 0,
+        "collider": "GravityTorsoNeck",
+        "nearest_m": 0.030012881383299828,
+        "signed_gap_m": -0.03001249022781849,
+        "inside_votes": 3,
+        "temporary_caps": 0,
+        "original": [
+          -0.31227970123291016,
+          -5.2119123239435794e-08,
+          2.212008476257324
+        ],
+        "proposed_local_shift_m": 0.042012881383299824
+      },
+      {
+        "vertex": 83,
+        "region": 0,
+        "collider": "GravityTorsoNeck",
+        "nearest_m": 0.046972040086984634,
+        "signed_gap_m": -0.04692684853216633,
+        "inside_votes": 3,
+        "temporary_caps": 0,
+        "original": [
+          0.30617302656173706,
+          -0.11254904419183731,
+          1.8864221572875977
+        ],
+        "proposed_local_shift_m": 0.05897204008698463
+      }
+    ],
+    "receipt_sha256": "5629289c882eb668488e41ed3d2cfbb19a4db50aef8d81ce9f08a802d466a6f4"
+  },
+  "shared_junction_repair": {
+    "seam_station_fraction_of_upper_arm": 0.18,
+    "cuff_station_m": 0.16,
+    "hem_changed": false,
+    "wall_neighbor_35_percent_lift_removed": true,
+    "per_frame_edits": false,
+    "threshold_changed": false
+  },
+  "after": {
+    "rejected": [
+      {
+        "vertex": 83,
+        "region": 0,
+        "collider": "GravityTorsoNeck",
+        "nearest_m": 0.02715078927576542,
+        "signed_gap_m": -0.02713134663645178,
+        "inside_votes": 3,
+        "temporary_caps": 0,
+        "original": [
+          0.3281250298023224,
+          -0.12343791127204895,
+          1.711106300354004
+        ],
+        "proposed_local_shift_m": 0.039150789275765416
+      },
+      {
+        "vertex": 100,
+        "region": 0,
+        "collider": "GravityTorsoNeck",
+        "nearest_m": 0.02436615712940693,
+        "signed_gap_m": -0.024341860465938225,
+        "inside_votes": 3,
+        "temporary_caps": 0,
+        "original": [
+          0.3368750214576721,
+          -0.12504585087299347,
+          1.8388829231262207
+        ],
+        "proposed_local_shift_m": 0.036366157129406926
+      }
+    ],
+    "maximum_applied_local_correction_m": 0.033320245794439686,
+    "moved_vertices": 21,
+    "receipt_sha256": "fe03eb583e2bf09daf64863c7b2319f554943eabf501841e7d0797c9868da487"
+  },
+  "finding": "The shared deltoid seam correction removes the previously rejected left inner-armhole point. Remaining failures are two adjacent right-front neutral wall vertices, below the armhole, with 27.15/24.37mm true inside distances. Including unchanged12mm clearance exceeds35mm. The prior primitive wall-strip lift was one cause, but the canonical panel ellipse still does not fully clear the retained posed torso. No bake or rendering is allowed by this gate.",
+  "next_method_question": "A shared anatomical rest cross-section should be derived from the retained neutral mannequin instead of expanding every point to a frontmost ray envelope. Exact surface center and width/depth evidence are still needed; do not present asymmetric cross-section mismatch as a recovered source fact.",
+  "files": [
+    {
+      "file": "garment_cage.py",
+      "sha256": "09f2c2683220e9546efb7ae35d0dd676606cf45e0999b395b02a2cd4e387da93"
+    },
+    {
+      "file": "neutral_pose.py",
+      "sha256": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa"
+    },
+    {
+      "file": "garment_bake.py",
+      "sha256": "fa0d3bbfeb8057cffc9102b6b35bd5434471bde53182c91997ee87338e0d6f9f"
+    },
+    {
+      "file": "check_rest.py",
+      "sha256": "0c832bab60ee4dd852d4555102e4bae7bd0b9d6ed5fdb66deea3f10afb34350b"
+    },
+    {
+      "file": "check_candidate.py",
+      "sha256": "c426e5bd048e3395009a57cb51bc86c1ebf7381057c328a0c2c4a4b088125aa4"
+    },
+    {
+      "file": "neutral_rest_gate.json",
+      "sha256": "fe03eb583e2bf09daf64863c7b2319f554943eabf501841e7d0797c9868da487"
+    },
+    {
+      "file": "neutral_rest_gate.blend",
+      "sha256": "04c346ed7e91a60dffb079a1a968fbb4f16927d7881e39d8f79a07d637917e67"
+    }
+  ]
+}
