@@ -1,0 +1,406 @@
+{
+  "schema": "gravity.qa.r10m-early-head-motion-diagnostic.v1",
+  "status": "BOUNDED_P1_HEAD_TO_TORSO_TIMING_FINDING_NO_RUNTIME_CHANGE",
+  "run": 49092440361,
+  "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "method": "After30FPS video inspection, compare exact original/native PNGs at identical zero-based frame numbers. Fit the high-contrast inner head-outline edge, excluding curl attachment. Compare displacements from8058, so static source/native outline bias is removed. Independently track window, sleeve rim and a chest-line patch within each sequence using normalized correlation; no source/native image registration or temporal shift.",
+  "frames": [
+    8058,
+    8064,
+    8066
+  ],
+  "baseline_fits": {
+    "source": {
+      "center_fullres_pixels": [
+        1053.353043002922,
+        362.28820178885616
+      ],
+      "inner_edge_radius_pixels": 107.92791989294295,
+      "retained_angular_samples": 642,
+      "median_radial_fit_residual_pixels": 0.15380223760671896
+    },
+    "native": {
+      "center_fullres_pixels": [
+        1052.2297865049068,
+        362.6480169210327
+      ],
+      "inner_edge_radius_pixels": 106.95737453348384,
+      "retained_angular_samples": 621,
+      "median_radial_fit_residual_pixels": 0.3155151610491913
+    }
+  },
+  "measurements": [
+    {
+      "frame": 8064,
+      "fits": {
+        "source": {
+          "center_fullres_pixels": [
+            1061.3253245060548,
+            375.8008143198098
+          ],
+          "inner_edge_radius_pixels": 107.96583554242116,
+          "retained_angular_samples": 642,
+          "median_radial_fit_residual_pixels": 0.17291237557584793
+        },
+        "native": {
+          "center_fullres_pixels": [
+            1057.454608635427,
+            373.0295686325019
+          ],
+          "inner_edge_radius_pixels": 106.88048896993428,
+          "retained_angular_samples": 614,
+          "median_radial_fit_residual_pixels": 0.31273911596768755
+        }
+      },
+      "relative_to_frame": 8058,
+      "deltas": {
+        "source": [
+          7.972281503132763,
+          13.512612530953618
+        ],
+        "native": [
+          5.224822130520124,
+          10.381551711469172
+        ]
+      },
+      "native_minus_source_displacement_fullres_pixels": [
+        -2.7474593726126386,
+        -3.1310608194844463
+      ],
+      "native_minus_source_displacement_design_pixels": [
+        -1.3737296863063193,
+        -1.5655304097422231
+      ],
+      "independent_within_sequence_patch_tracking": {
+        "source": {
+          "window_corner": {
+            "shift_fullres_pixels": [
+              0,
+              0
+            ],
+            "normalized_correlation": 0.9999208008776987,
+            "source_template_bbox_fullres": [
+              690,
+              210,
+              760,
+              275
+            ]
+          },
+          "near_sleeve_rim": {
+            "shift_fullres_pixels": [
+              1,
+              7
+            ],
+            "normalized_correlation": 0.9824135814969502,
+            "source_template_bbox_fullres": [
+              886,
+              451,
+              936,
+              472
+            ]
+          },
+          "chest_internal_line": {
+            "shift_fullres_pixels": [
+              0,
+              7
+            ],
+            "normalized_correlation": 0.9478208057709263,
+            "source_template_bbox_fullres": [
+              977,
+              509,
+              1017,
+              542
+            ]
+          }
+        },
+        "native": {
+          "window_corner": {
+            "shift_fullres_pixels": [
+              0,
+              1
+            ],
+            "normalized_correlation": 0.9844522751075492,
+            "source_template_bbox_fullres": [
+              690,
+              210,
+              760,
+              275
+            ]
+          },
+          "near_sleeve_rim": {
+            "shift_fullres_pixels": [
+              0,
+              7
+            ],
+            "normalized_correlation": 0.9673539275518519,
+            "source_template_bbox_fullres": [
+              886,
+              451,
+              936,
+              472
+            ]
+          },
+          "chest_internal_line": {
+            "shift_fullres_pixels": [
+              1,
+              8
+            ],
+            "normalized_correlation": 0.9863378585121159,
+            "source_template_bbox_fullres": [
+              977,
+              509,
+              1017,
+              542
+            ]
+          }
+        }
+      }
+    },
+    {
+      "frame": 8066,
+      "fits": {
+        "source": {
+          "center_fullres_pixels": [
+            1065.9935766169783,
+            387.30460939599607
+          ],
+          "inner_edge_radius_pixels": 107.97477017517963,
+          "retained_angular_samples": 642,
+          "median_radial_fit_residual_pixels": 0.17077600238096835
+        },
+        "native": {
+          "center_fullres_pixels": [
+            1060.5068564520068,
+            379.08266371763534
+          ],
+          "inner_edge_radius_pixels": 106.84074568854452,
+          "retained_angular_samples": 609,
+          "median_radial_fit_residual_pixels": 0.31529871158247147
+        }
+      },
+      "relative_to_frame": 8058,
+      "deltas": {
+        "source": [
+          12.640533614056267,
+          25.01640760713991
+        ],
+        "native": [
+          8.277069947100017,
+          16.434646796602635
+        ]
+      },
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.36346366695625,
+        -8.581760810537276
+      ],
+      "native_minus_source_displacement_design_pixels": [
+        -2.181731833478125,
+        -4.290880405268638
+      ],
+      "independent_within_sequence_patch_tracking": {
+        "source": {
+          "window_corner": {
+            "shift_fullres_pixels": [
+              0,
+              0
+            ],
+            "normalized_correlation": 0.999683059468716,
+            "source_template_bbox_fullres": [
+              690,
+              210,
+              760,
+              275
+            ]
+          },
+          "near_sleeve_rim": {
+            "shift_fullres_pixels": [
+              1,
+              13
+            ],
+            "normalized_correlation": 0.9707076982067075,
+            "source_template_bbox_fullres": [
+              886,
+              451,
+              936,
+              472
+            ]
+          },
+          "chest_internal_line": {
+            "shift_fullres_pixels": [
+              0,
+              14
+            ],
+            "normalized_correlation": 0.8821486425716784,
+            "source_template_bbox_fullres": [
+              977,
+              509,
+              1017,
+              542
+            ]
+          }
+        },
+        "native": {
+          "window_corner": {
+            "shift_fullres_pixels": [
+              0,
+              1
+            ],
+            "normalized_correlation": 0.9976323626671594,
+            "source_template_bbox_fullres": [
+              690,
+              210,
+              760,
+              275
+            ]
+          },
+          "near_sleeve_rim": {
+            "shift_fullres_pixels": [
+              1,
+              11
+            ],
+            "normalized_correlation": 0.9482446461263323,
+            "source_template_bbox_fullres": [
+              886,
+              451,
+              936,
+              472
+            ]
+          },
+          "chest_internal_line": {
+            "shift_fullres_pixels": [
+              1,
+              13
+            ],
+            "normalized_correlation": 0.9914933236484869,
+            "source_template_bbox_fullres": [
+              977,
+              509,
+              1017,
+              542
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "gaussian_sigma": 0.4,
+      "minimum_gradient_magnitude": 6,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.389157043614659,
+        -8.575233869579733
+      ]
+    },
+    {
+      "gaussian_sigma": 0.4,
+      "minimum_gradient_magnitude": 8,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.389157043614659,
+        -8.575233869579733
+      ]
+    },
+    {
+      "gaussian_sigma": 0.4,
+      "minimum_gradient_magnitude": 10,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.389157043614659,
+        -8.575233869579733
+      ]
+    },
+    {
+      "gaussian_sigma": 0.6,
+      "minimum_gradient_magnitude": 6,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.36346366695625,
+        -8.581760810537276
+      ]
+    },
+    {
+      "gaussian_sigma": 0.6,
+      "minimum_gradient_magnitude": 8,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.36346366695625,
+        -8.581760810537276
+      ]
+    },
+    {
+      "gaussian_sigma": 0.6,
+      "minimum_gradient_magnitude": 10,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.36346366695625,
+        -8.581760810537276
+      ]
+    },
+    {
+      "gaussian_sigma": 0.8,
+      "minimum_gradient_magnitude": 6,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.340430143390449,
+        -8.582185118346558
+      ]
+    },
+    {
+      "gaussian_sigma": 0.8,
+      "minimum_gradient_magnitude": 8,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.340430143390449,
+        -8.582185118346558
+      ]
+    },
+    {
+      "gaussian_sigma": 0.8,
+      "minimum_gradient_magnitude": 10,
+      "native_minus_source_displacement_fullres_pixels": [
+        -4.340430143390449,
+        -8.582185118346558
+      ]
+    }
+  ],
+  "input_hashes": [
+    {
+      "frame": 8058,
+      "kind": "source",
+      "png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317"
+    },
+    {
+      "frame": 8058,
+      "kind": "native",
+      "png_sha256": "21f4291180a09d853f8d53e996e387995812b0795b6ac92a58d7870b013392cc"
+    },
+    {
+      "frame": 8064,
+      "kind": "source",
+      "png_sha256": "8336a211d3fae3e51b7859b32ba101f5c070caa455cd95a4c7124f46840d0d50"
+    },
+    {
+      "frame": 8064,
+      "kind": "native",
+      "png_sha256": "fee464e4836d1bb4de169520d864f7fd7e25b5ef1d3d97903577c7f7067c4cb0"
+    },
+    {
+      "frame": 8066,
+      "kind": "source",
+      "png_sha256": "bb854a535a6539464360d46679eb9c8ea0785f8ec85a16b120b08a909c391f7a"
+    },
+    {
+      "frame": 8066,
+      "kind": "native",
+      "png_sha256": "9be119b7fc28bf9c3374de4e8456c55ba8ab70188d7eec7afaa93d97e4befb66"
+    }
+  ],
+  "interpretation": "At8066 the native head has descended about8.6 full-resolution pixels (4.3 design pixels) less than the source relative to8058. Window motion is0px source/+1px native, while sleeve/chest displacement differences are only1-2px. Thus most of the discrepancy is head motion relative to torso, not global camera drift. At8064 the head discrepancy is smaller and nearer the preexisting landmark uncertainty.",
+  "uncertainty": [
+    "The fitted radius is an inner contrast edge, not an anatomical head radius. The static edge-center bias is removed by comparing temporal displacements.",
+    "Fit residuals and parameter sensitivity describe algorithm consistency, not absolute source-art certainty. Existing motion anchors carry approximately2 design-pixel head uncertainty.",
+    "Patch tracking uses integer full-resolution shifts and deforming garment drawings; allow at least2 full-resolution pixels of interpretation uncertainty. Chest correlation at8066 is weaker than window correlation.",
+    "Only8058,8064,8066 are quantified here. This is not a complete early motion solve or permission to retime the shot."
+  ],
+  "recommendation": "Keep as a P1 sub-key motion issue. If corrected, fit a coherent early head/neck-to-torso trajectory through source-supported breakdowns, retaining reviewed endpoints, camera and planted feet; use the same control for rig and authored head/neck. Do not shift facial features alone or change source timing.",
+  "runtime_modified": false,
+  "local_render_calls": 0,
+  "G1_pass": false,
+  "G2_pass": false,
+  "G3_pass": false
+}

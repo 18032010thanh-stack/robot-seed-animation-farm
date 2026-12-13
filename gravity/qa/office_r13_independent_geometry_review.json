@@ -1,0 +1,33 @@
+{
+  "schema": "gravity.qa.office-r13-independent-geometry.v1",
+  "status": "READ_ONLY_NATIVE_GEOMETRY_NOT_VISUAL_PASS",
+  "source_scene": "office_actor_build_check_r13.blend",
+  "blend_sha256_before": "7626f2979cc63345cea2bace0acf7e87f129c47002fc89d65f12acdc6a71cc84",
+  "blend_sha256_after": "7626f2979cc63345cea2bace0acf7e87f129c47002fc89d65f12acdc6a71cc84",
+  "sampled_frames": [
+    309,
+    354
+  ],
+  "sampled_count": 46,
+  "source_visible_in_frame_probe_count": 686,
+  "structural_obstruction_count": 0,
+  "intentional_foreground_obstruction_count": 5,
+  "foreground_objects": [
+    "OFFICE floor0 source wire glass4",
+    "OFFICE native impact star"
+  ],
+  "method": "Replay saved native timeline without current runtime setters; camera rays to head center/front/four extents, halo extents, chest/pelvis/shin endpoints. Skip camera-invisible or hidden objects. Star/impact/shard and explicit gravity_expected_foreground_fx tags are reported separately, never remove generic architecture/chair/column blockers.",
+  "private_full_receipt": "private_qa/office_pairs/office_r13_independent_ray_audit.json",
+  "private_full_receipt_sha256": "f43290e8972077f66d26e44d188f4a8eb6d3eff7768568b6ff83f29bf6ba7225",
+  "probe_sha256": "ffd344d9391618fab5b9a4d98fae96e71472d515ec742b4437abfa27546c96ab",
+  "render_calls": 0,
+  "scene_saved_or_modified_on_disk": false,
+  "G1_visual_pass": false,
+  "G2_motion_pass": false,
+  "production_expansion_allowed": false,
+  "limits": [
+    "No pixel render or facial-art quality check.",
+    "Finite target rays do not certify every surface silhouette, hand/finger contact or reflection.",
+    "Foreground FX classification requires actual source/render comparison; 5 such rays are retained separately."
+  ]
+}

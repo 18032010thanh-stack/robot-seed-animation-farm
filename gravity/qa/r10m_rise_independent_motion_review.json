@@ -1,0 +1,610 @@
+{
+  "schema": "gravity.qa.r10m-independent-motion-review.v1",
+  "status": "FULL60_ACTUAL_SEQUENCE_REVIEW_P1_OPEN_NO_PRODUCTION_GATE",
+  "native_run_id": 49092440361,
+  "native_commit": "8a49c6c91e4670b91e4be710ae614389db9ff7b5",
+  "native_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "reference_canonical_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "basis": "qa/r10m_motion_review_preflight.json and its frozen existing timing/expectations; approved V2.0 gates unchanged",
+  "coverage": {
+    "required_frames": [
+      8058,
+      8117
+    ],
+    "required_count": 60,
+    "actual_png_verified_count": 60,
+    "actual_visually_reviewed_frames": [
+      8058,
+      8117
+    ],
+    "actual_visually_reviewed_count": 60,
+    "same_frame_source_visually_reviewed_count": 60,
+    "remaining_frames": [],
+    "all60_reviewed": true
+  },
+  "evidence_method": {
+    "sequence_tool": "Video Understanding",
+    "review_sampling_fps": 30,
+    "sequence_resolution_height": 540,
+    "native_clip_first_frame": 8058,
+    "native_clip_sha256": "bde4d3363056e87b89d6b991a8f1b8b7e29962e228e41c55df9273c2775474c7",
+    "native_clip_seconds": 2.0,
+    "native_clip_creation": "FFmpeg encode of verified actual GitHub PNGs, no Blender render",
+    "source_clip_path_private": "private_qa/RISE_REFERENCE_F008058_F008117_CFR.mp4",
+    "source_clip_seconds": 2.0,
+    "alignment": "both full clips: F = 8058 + round(30*t)",
+    "pages_completed": true,
+    "original_pixels_authoritative": true,
+    "audio_present": false,
+    "audio_reviewed": false,
+    "native_clip_path": "artifacts/r10m/GRAVITY_R10C_RISE_FULL60_GITHUB_RENDER_SILENT.mp4",
+    "normal_speed_playback_claim": false,
+    "completed_dense_windows": [
+      {
+        "source_frame_range": [
+          8058,
+          8072
+        ],
+        "method": "all15 video frames at30FPS for native/source"
+      },
+      {
+        "source_frame_range": [
+          8070,
+          8090
+        ],
+        "method": "all21 video frames at30FPS for native/source, includes both early batch boundaries"
+      },
+      {
+        "source_frame_range": [
+          8088,
+          8102
+        ],
+        "method": "all15 video frames at30FPS for native/source"
+      },
+      {
+        "source_frame_range": [
+          8100,
+          8117
+        ],
+        "method": "all18 video frames at30FPS for native/source, includes late batch boundary"
+      }
+    ]
+  },
+  "verified_native_frames": [
+    {
+      "frame": 8058,
+      "batch": "b001",
+      "png_sha256": "21f4291180a09d853f8d53e996e387995812b0795b6ac92a58d7870b013392cc",
+      "native_receipt_sha256": "c4496bf4605944210f4146c6783abc0a92a4c7d8b8d6b904a2a93568c630df82"
+    },
+    {
+      "frame": 8059,
+      "batch": "b001",
+      "png_sha256": "8f8c2f5db1bbf57cc6c51d8cba2952e28c86f420a43a9cf974c18bfa55af2766",
+      "native_receipt_sha256": "a07745557a5d2847be96dc8274db562cc9ab379d2e3d8c8811788a600534b1b0"
+    },
+    {
+      "frame": 8060,
+      "batch": "b001",
+      "png_sha256": "c232a8f900927b276eea9d8f46808b01aee85afc9653b3317997c52a406ec3b6",
+      "native_receipt_sha256": "76b8a2ff13a7337ce06a55a643475fa0ac0b1070f573a3796fa3619110075aad"
+    },
+    {
+      "frame": 8061,
+      "batch": "b001",
+      "png_sha256": "f84db82dec9cc009c7651e9bc4d08eea5989f15459e31d2f303f18b97dc0d3d3",
+      "native_receipt_sha256": "ee94620f2c718e99d66193eeea5c9c72708b1bcdcebb4f2625ed5d1493aafd3f"
+    },
+    {
+      "frame": 8062,
+      "batch": "b001",
+      "png_sha256": "cbdb2ab3b48363d3f0549d078a57b877195903b5c198826b93deacd0ee935b3b",
+      "native_receipt_sha256": "ab08d53d3bd7646484592fd0430ac37670539712e60d498c1c8fa025b29367f3"
+    },
+    {
+      "frame": 8063,
+      "batch": "b001",
+      "png_sha256": "9a8d8a0bd4814872efb2d123105b1f5c6c362b0f5f838ebc09104317932c9fe1",
+      "native_receipt_sha256": "c832f834df073ebc1bcd9d9ad86fe0729f9f8bf1b92a517ed5a3cf4a7eab2aae"
+    },
+    {
+      "frame": 8064,
+      "batch": "b001",
+      "png_sha256": "fee464e4836d1bb4de169520d864f7fd7e25b5ef1d3d97903577c7f7067c4cb0",
+      "native_receipt_sha256": "24ebaae39c1bcd913b40e325e61b58b6b8d77f1ff193e768131223dba068e973"
+    },
+    {
+      "frame": 8065,
+      "batch": "b001",
+      "png_sha256": "780d3881f09aa1dc1d83fbb013a7daa111d6241f6149569518f0623e006e1806",
+      "native_receipt_sha256": "248bb31e22d42e39484eb92683398609766c235f8234e4aa74ff5348a258203b"
+    },
+    {
+      "frame": 8066,
+      "batch": "b001",
+      "png_sha256": "9be119b7fc28bf9c3374de4e8456c55ba8ab70188d7eec7afaa93d97e4befb66",
+      "native_receipt_sha256": "479aad4d4179d0acd166e34120501732f909e4caa29a74b48f31ae92257fa570"
+    },
+    {
+      "frame": 8067,
+      "batch": "b001",
+      "png_sha256": "ab83c5c91bc7a677cf9e42c484fb4cc93019fe9a16e4c6f60743f4ef32462252",
+      "native_receipt_sha256": "a43b62836b554c8052ec14fe08978f81690ed226736f181d298bffcdecfe6342"
+    },
+    {
+      "frame": 8068,
+      "batch": "b001",
+      "png_sha256": "d5cc065d8eee9a48d5fe77f1d16fb69602cb3c1e04c56bd53b58ec25e013d1ca",
+      "native_receipt_sha256": "94c9c468fbaf95260c81c9924114810ff2a396f42c3dee50f4bb2eff7884e11e"
+    },
+    {
+      "frame": 8069,
+      "batch": "b001",
+      "png_sha256": "54f4da8f227520c6c233b8b54d073e67f2aa8e9d686e209c161e2120438709f4",
+      "native_receipt_sha256": "fb4b4c4ca69aaed6aff980a59a7dcab858b4a25693c710f3e4a55e4c2f826237"
+    },
+    {
+      "frame": 8070,
+      "batch": "b001",
+      "png_sha256": "32edf41e6d7075896cb0edce8c2afbea90a136adbe5cd4cdd96a8f749b77689b",
+      "native_receipt_sha256": "4d74e071e9a861dde5e83a2f19d1f9cb0364fa7da39a5755ec5c7abadf519dda"
+    },
+    {
+      "frame": 8071,
+      "batch": "b001",
+      "png_sha256": "e8eb68ed8c7f09aa39e5f3a443819f836cdf0fd99548b4ea803e61fd3b658f62",
+      "native_receipt_sha256": "98ad5796ab7de3e192991bd6c6c8d3d9e91e78172dbfbefa5c3366b659fdcc14"
+    },
+    {
+      "frame": 8072,
+      "batch": "b001",
+      "png_sha256": "ef7a22f1f0dee286c38fa9f94b3f0c26e0b96771eb7fec5a1636bed1d8cac8d1",
+      "native_receipt_sha256": "b5b639f3751db4ad33cbf2dabaa5532122d0a8259c068a7f21babf04c9984f8f"
+    },
+    {
+      "frame": 8073,
+      "batch": "b002",
+      "png_sha256": "e7553dc52073f931e0de3d97542eaa456e8deb806f724858f7a67845b42399b7",
+      "native_receipt_sha256": "e583414bb90c0ed4821c675d7840180b485ebb70171df82cc66b2a37619cd4c7"
+    },
+    {
+      "frame": 8074,
+      "batch": "b002",
+      "png_sha256": "c6d6e58c3a8fd1dd0da37bdba3bac79b302d9c2117fc91659024d68cd3ebdddc",
+      "native_receipt_sha256": "578022f29481e7fb41f00ef8226579cadda936401fc193e191cbefcd425e5a4e"
+    },
+    {
+      "frame": 8075,
+      "batch": "b002",
+      "png_sha256": "d86fb6de824d79b265ac9b2d8529f078a005809b16801bb01297574195b2c980",
+      "native_receipt_sha256": "9417092b7fa2a35b675b39dd5fa3531895554be2b49d7da54b6a237c32bec1c6"
+    },
+    {
+      "frame": 8076,
+      "batch": "b002",
+      "png_sha256": "38c90f9412159e0c6c57920e22566aa8458e5d5bcfe98d34177d9181dfda018b",
+      "native_receipt_sha256": "0a8835c09f7185112d3aaeac96e904d02be86373041fbd16467f09ade9d0dfe9"
+    },
+    {
+      "frame": 8077,
+      "batch": "b002",
+      "png_sha256": "2d2a812d40df23ddaea7a2abe698fa4defea7255da9d9e1f087347d848a569ef",
+      "native_receipt_sha256": "6d5e620fc3ef762e5990fff50a83aeb3e0a07851a03226c8153ab71b6210e82e"
+    },
+    {
+      "frame": 8078,
+      "batch": "b002",
+      "png_sha256": "96e8d6ee5da564024f3fa3837372041bf5b6646b2865fc2a54645ee1b29a66d4",
+      "native_receipt_sha256": "867ab9b52a00abee88ddffbe92f1fb6b3b9d45f165888bb4b942f4d03a30aafd"
+    },
+    {
+      "frame": 8079,
+      "batch": "b002",
+      "png_sha256": "28b9273c86bb97d374e05ebdeb0a00aa1560eb6f0b5f79d4e4afc19324626226",
+      "native_receipt_sha256": "93c96f8f22ebddc4c13fe28e6d0b1e9433bfb872a9856168c7a7ed1d01fc6207"
+    },
+    {
+      "frame": 8080,
+      "batch": "b002",
+      "png_sha256": "d4de5390a6dfc9ddebd95e2e4956f2028ea7ed88f960721a74260f8082d72524",
+      "native_receipt_sha256": "ef43016a6a2f5462db81ccce7c3f5cb7b068451c53fe9297340503ca81ecf7ac"
+    },
+    {
+      "frame": 8081,
+      "batch": "b002",
+      "png_sha256": "0c837c6e7b78252fe64c1bc87e296bebb8e186ba393237d11727f0e2d8a6f2d0",
+      "native_receipt_sha256": "422355fd82323f9728bf291f778547e8abd1cb51c3937949af8ac55ba5d48d19"
+    },
+    {
+      "frame": 8082,
+      "batch": "b002",
+      "png_sha256": "abacba81a8f4cd6b253455ad441849dcc57ea12fef1bac6fe19cda6779293ec3",
+      "native_receipt_sha256": "b4f47aa691a815e24ba3e5f3998369b81d27538409ffb52d41555246532e7c5c"
+    },
+    {
+      "frame": 8083,
+      "batch": "b002",
+      "png_sha256": "29fe416c8e5257920ce7d37a707ff24e2a0b957ceab74e2c9278a71d923b31f1",
+      "native_receipt_sha256": "be1d70110d9fc79beab37325d6db592931db80f881eac09ffc9f64a71086171d"
+    },
+    {
+      "frame": 8084,
+      "batch": "b002",
+      "png_sha256": "094f3733e545e2d1fa8677e91af8026d5596167272a95af7fe013b86479418aa",
+      "native_receipt_sha256": "5650a0fd469ee3c2e03bad1644622f31015f12d88659c6bc2367efcb27dc3c4a"
+    },
+    {
+      "frame": 8085,
+      "batch": "b002",
+      "png_sha256": "0f2b0427d1159ed867248ee03d734ce2c79fba0707254b2521d877919840ccec",
+      "native_receipt_sha256": "4345952f80590226b40a7eddd538d294f339f7127e890a64793e957f3fdd2504"
+    },
+    {
+      "frame": 8086,
+      "batch": "b002",
+      "png_sha256": "0f390580c398b63bc7db0a0c1c420e68cf361d54ab757f0d79499103a9f9363e",
+      "native_receipt_sha256": "60dd58497bf3dbf559af0665a846ea2b9c2ec2db4a792c8bc9445f785e0e2a51"
+    },
+    {
+      "frame": 8087,
+      "batch": "b002",
+      "png_sha256": "a73b5d07e143e9c0b71c4225c42afe83961a455b89b2b3444be3b1a384ebf6f1",
+      "native_receipt_sha256": "dff4f96a0735477aec4d2d53bfd7ab46e90e508aff34bc87eb7e309f46f8fd13"
+    },
+    {
+      "frame": 8088,
+      "batch": "b003",
+      "png_sha256": "f5c40ac1836a351d25fe2f1183ef1bb12b32882a83186600e53b380b0b2a3b4b",
+      "native_receipt_sha256": "79fb6caa9ad59440cb8b9c3fcc769184ab88e4ea89af70736b6f7da45ed6d670"
+    },
+    {
+      "frame": 8089,
+      "batch": "b003",
+      "png_sha256": "8884624954ce4628a97636e16e306005911739ef4f2a67de8a61dbf360aaf0ff",
+      "native_receipt_sha256": "bf42f023eef2978346dc3a1284ea886134dd3be18131af97edc064d838035038"
+    },
+    {
+      "frame": 8090,
+      "batch": "b003",
+      "png_sha256": "8f6b1e35701dd38ead8c34a227a662d93cb28f5f8bae57d2cbb7c39acfb3df2b",
+      "native_receipt_sha256": "26cfa206c090d9cd78881c583fb39bbd864a689bbf2bb8b7f2d8d77f762ccfb6"
+    },
+    {
+      "frame": 8091,
+      "batch": "b003",
+      "png_sha256": "021508fd46a792d75c0d6fce9c5d658d66bc530a4397f4e7de1b898b19adaf9a",
+      "native_receipt_sha256": "92502a1e94ba7d0b26cab3af46b850438eef72170f4b8d17f985ef95d03b1efa"
+    },
+    {
+      "frame": 8092,
+      "batch": "b003",
+      "png_sha256": "f5c8fd2e59a7e9fb8ce89ee8f3d1105adc415ddb4b873b12d020dd82c980c087",
+      "native_receipt_sha256": "4eeeb4b8180f1c6bb545811aebb8eb28bc42a4976a0a9fc9233ff31764dbc3a8"
+    },
+    {
+      "frame": 8093,
+      "batch": "b003",
+      "png_sha256": "d1423f1942ad28ce75c2068bcde916d95c62c19a063bcc717ee38edff33d36f8",
+      "native_receipt_sha256": "39e1cc8c749e8a3f591e1b01456584febf953066979b48fdc72da1bd4287ba70"
+    },
+    {
+      "frame": 8094,
+      "batch": "b003",
+      "png_sha256": "f157c43462e4a9ac72001c30efd741b1ab486dbb1510fbcf63bb47da2965ec53",
+      "native_receipt_sha256": "69c481fec361838eb7472b1b42d7250ef18a6147c779e05900a9ef314da1c9bd"
+    },
+    {
+      "frame": 8095,
+      "batch": "b003",
+      "png_sha256": "bb6b94fce1c5647c026f950033361e37124ebe614d92124e97e8a06b1cc54d84",
+      "native_receipt_sha256": "713494bc3c57fbf763707726c6c8ee2fc1ddd2b147ca486eb0cf3802e55cf6af"
+    },
+    {
+      "frame": 8096,
+      "batch": "b003",
+      "png_sha256": "c8684c883cdce4c84a9dd50198e0b39bd277bbaa65efb0f5a1df72550ef9a75b",
+      "native_receipt_sha256": "e51d0867ea5a4277aab539732d9d09924af2427d9d71497a27b0d62d94f34031"
+    },
+    {
+      "frame": 8097,
+      "batch": "b003",
+      "png_sha256": "7cd259a39f362fd651aea3045c3f085a7d1a40af6a41cd78e96757d9da209325",
+      "native_receipt_sha256": "50ee26435ff79b9d06f9ffefc9a03630d48488500d40ab489163ad74829abcd8"
+    },
+    {
+      "frame": 8098,
+      "batch": "b003",
+      "png_sha256": "d57ee0510a41376fa4a658e501cf6ccd6e1917fc02d82ff07bb6b5d6fab4b8de",
+      "native_receipt_sha256": "e0e2dd052db6fc2b169e4f92ea9b390bef43c79363e0ab3cd031704b6910e017"
+    },
+    {
+      "frame": 8099,
+      "batch": "b003",
+      "png_sha256": "4be6b30fb58c67ba799d3f2de226eda34ce5828d3d8adccf6aec16cc00e49232",
+      "native_receipt_sha256": "6bb61764a031f8500e1d2ca612c15ff4a30977fbe66848da00ef53f846722f44"
+    },
+    {
+      "frame": 8100,
+      "batch": "b003",
+      "png_sha256": "82895063a23d63bec942944940cab9679aaea9a6b554e450b2fc5575bcf1d27f",
+      "native_receipt_sha256": "7c579804c567bc45f8055ecc2a8b18648d9ca9c0ac00d4a9b95250b5f6b902c4"
+    },
+    {
+      "frame": 8101,
+      "batch": "b003",
+      "png_sha256": "da045de74cad55003174260570937be1720f877fad20b74f903a994495bd682a",
+      "native_receipt_sha256": "b3baa4c6f8577c50a790ba8d393cf8219d2025d1d048112a4cb98317915da786"
+    },
+    {
+      "frame": 8102,
+      "batch": "b003",
+      "png_sha256": "e18e0fd704c4d614fd05d3af8b4f145eec5571a769332aa8c91b428d7e862be9",
+      "native_receipt_sha256": "6eaf4c1d1feab00daab5f61ac8a1e61bb933ab7fb36e9f4e8831747dda7cc8f4"
+    },
+    {
+      "frame": 8103,
+      "batch": "b004",
+      "png_sha256": "06d4af53ed01d12234cb0e79eb6eabba2315fef3c2fbe581e4e58693129749d3",
+      "native_receipt_sha256": "47f87b6a7ff805db3a4477fbffaf98dc592f121baf6f44e2265c10d079572d40"
+    },
+    {
+      "frame": 8104,
+      "batch": "b004",
+      "png_sha256": "33733e4acd4d910012614f811c8bf4cc975c9879cbde50102293069775fd2672",
+      "native_receipt_sha256": "7b228558d02971f07e103fed07198e961394142b700a1f3c72a2539ff2a4f429"
+    },
+    {
+      "frame": 8105,
+      "batch": "b004",
+      "png_sha256": "025802c909208142af8666a55766643520465938eaecc63b5910507e451bd9d1",
+      "native_receipt_sha256": "9d21d9e2e09bd86a92f49397b6c77cfc252a39d42dd57ea3ba6c6531f20c9005"
+    },
+    {
+      "frame": 8106,
+      "batch": "b004",
+      "png_sha256": "5d30111ab6f187eb484629b0532c0273e80dadb04c982d64564ed14e638428a7",
+      "native_receipt_sha256": "a6c37acde62d3968d34b7d9736eb211f54d3c66ea797b8fbf72f8ac4c96fe107"
+    },
+    {
+      "frame": 8107,
+      "batch": "b004",
+      "png_sha256": "be045145b5fe7662d78ed5ca3b660d27435eac81cd7f90461fc202d62e23df5f",
+      "native_receipt_sha256": "e5034a51cc42917ed64eb1e156f4d66e4310c16fafee8170cc40d9031c43e016"
+    },
+    {
+      "frame": 8108,
+      "batch": "b004",
+      "png_sha256": "b6aefd054fc5f0c0327f12b13a578e85264ac2d0abc081fb879ba12961e959ac",
+      "native_receipt_sha256": "74e831cce8336ef233553ffe357913a1a7afd150efd0bf4fd5fe8bc56a3f0ce7"
+    },
+    {
+      "frame": 8109,
+      "batch": "b004",
+      "png_sha256": "84335b06b586ba61d74a8a02627f7e0cc1de0a28b7ba57c4cc2209854cadb21e",
+      "native_receipt_sha256": "4144fafec6f2807b303c507c5790332df8d6d19453ef5c48b6fc48b672be86fb"
+    },
+    {
+      "frame": 8110,
+      "batch": "b004",
+      "png_sha256": "3d3d3966bc38edcf3268e0f23320aefb01bfa04cebbfd4cd1268fff3f332611b",
+      "native_receipt_sha256": "0345e59270ed4c0795776892102034aeb4cc8d1a5b8805d89b7524545f002223"
+    },
+    {
+      "frame": 8111,
+      "batch": "b004",
+      "png_sha256": "43392ceafe80aa24232eda93a4263527b56cf41649226e3cb1af28841d49c63a",
+      "native_receipt_sha256": "21e72be2eb902977aea0026c9a331ed8dd86bd66179e16b696b5af15b4f47274"
+    },
+    {
+      "frame": 8112,
+      "batch": "b004",
+      "png_sha256": "4614144d4ae29b6cd568ca85aeb5f5b8b9f2eb274adebc82e5c03a36c9cde4c7",
+      "native_receipt_sha256": "45ce01db9215b83648e6775c85f63839d2ac0cae45c65f2588ef4f5c4b22cac4"
+    },
+    {
+      "frame": 8113,
+      "batch": "b004",
+      "png_sha256": "0e6408f2006291285de8bc1915b88441d239ea9064469279278e862d9a639882",
+      "native_receipt_sha256": "4df4d778eb5345e2722b5e4416d7cbd3bc4b88fe3a061c82288711594878b7f1"
+    },
+    {
+      "frame": 8114,
+      "batch": "b004",
+      "png_sha256": "7bb8652587fdfbb1c770f89661caf402dc93c78d9a1379932b692d046af12ca2",
+      "native_receipt_sha256": "350d69d58a2937ee0ee6a8dbd73848b1f6ec0443bf8ff09bd5d4e88751073a52"
+    },
+    {
+      "frame": 8115,
+      "batch": "b004",
+      "png_sha256": "382f6234dad31a535a866d096d7eb5d267cecf0d4d6f0654990ae38e1966fca2",
+      "native_receipt_sha256": "1c243739d440018fdba622eef09e7177329af947732c3431cf76f46ed1a13ac1"
+    },
+    {
+      "frame": 8116,
+      "batch": "b004",
+      "png_sha256": "56e8e43e20fa60d4a1f92dfb75c6a4df63789e902edb1d559c65382f7296b94a",
+      "native_receipt_sha256": "e6a190d8523f9f32f819ea726b8974c932685a47b748e4654499dbf3dbc53735"
+    },
+    {
+      "frame": 8117,
+      "batch": "b004",
+      "png_sha256": "675245ac261f25b2e373f1ce6f2d95f1c770ba10207c9be30318e5084fbffa40",
+      "native_receipt_sha256": "3b8ab437da6b95e152d34048d66220a745d7250b577da88c688f08c37a794611"
+    }
+  ],
+  "observations": [
+    {
+      "id": "M01_BODY_CAMERA_CONTACT",
+      "coverage": [
+        8058,
+        8117
+      ],
+      "status": "ALL60_OBSERVED_P1_HEAD_SUBKEY_MOTION_OPEN",
+      "finding": "The deeper crouch, loaded fist, partly occluded planted feet, coherent curl/rim/face movement and modest room/camera drift are present through all60 frames. No gross foot lift, anatomy disconnect or unplanned visibility loss observed. The downward8098->8099 beat occurs in source too. A bounded P1 early head-to-torso descent discrepancy at8066 is quantified separately; this prevents a broad motion equivalence claim."
+    },
+    {
+      "id": "M02_NECK_AND_SPIKE_REGRESSION",
+      "status": "OBSERVED_NO_NEW_GAP_OR_SPIKE_WITH_P1_CONTOUR_OPEN",
+      "coverage": [
+        8060,
+        8065
+      ],
+      "finding": "All adjacent states8060..8065 reviewed, with rechecks8074/8087 and neighbors. No reopened neck gap, long spur, depth swap or garment spike observed. The small shared cuff/neck hook and garment contour design remain P1."
+    },
+    {
+      "id": "M03_EARLY_FACE_ORDER",
+      "status": "OBSERVED_TIMING_CONSISTENT",
+      "coverage": [
+        8067,
+        8072
+      ],
+      "finding": "Eyes change before mouth in8068-8069;8069 remains pant.8070 first teeth/angry brows and small red spot;8072 vein forms and early cheeks/large sweat disappear. No duplicate facial-feature set observed."
+    },
+    {
+      "id": "M04_PARTICLES_TO_BONES",
+      "coverage": [
+        8071,
+        8092
+      ],
+      "status": "OBSERVED_TIMING_CONSISTENT_NOT_PIXEL_IDENTITY",
+      "finding": "Sparse flecks around8071-8072, increasing particle cloud8073-8084, recognizable bone pieces at8085, partial bones8087, essentially connected by8092. Formation is progressive rather than a whole-overlay fade/pop."
+    },
+    {
+      "id": "M05_LABEL_AND_ARROWS",
+      "coverage": [
+        8089,
+        8098
+      ],
+      "status": "OBSERVED_TIMING_CONSISTENT_NOT_STYLE_PASS",
+      "finding": "First x stroke at8090; x formed by8092.5 and0 draw progressively; arrow shafts precede arrowheads and completed x50/arrows are present8097-8098. No entire opaque overlay pop observed."
+    },
+    {
+      "id": "M06_PRESSURE_STREAKS_HEAD_BEAT",
+      "coverage": [
+        8100,
+        8115
+      ],
+      "status": "OBSERVED_TIMING_CONSISTENT",
+      "finding": "Foot-region pressure streak arrival8103, prominent group8107-8109, fading through8113-8114 and absent by8115. Small head beat8106-8108 is also in source; curl/rim/features move together. No new dust lifetime inferred."
+    },
+    {
+      "id": "M07_LATE_FACE_ORDER",
+      "coverage": [
+        8112,
+        8117
+      ],
+      "status": "OBSERVED_TIMING_CONSISTENT",
+      "finding": "Eye/lid relaxation precedes mouth change;8115 remains teeth,8116 first late pant with flatter brows. Red vein persists through8117. Fine sweat pixel correspondence is not certified at540p."
+    },
+    {
+      "id": "M08_COMPLETE_OVERLAY_CONTACT",
+      "coverage": [
+        8098,
+        8117
+      ],
+      "status": "OBSERVED_CONTINUITY_NO_NEW_P0",
+      "finding": "Completed chalk bones/x50/arrows remain visible across the end of the interval with no unexpected body/overlay front-back swap."
+    },
+    {
+      "id": "M09_BATCH_BOUNDARY_REPLAY",
+      "status": "ALL_THREE_BOUNDARIES_OBSERVED_NO_CHUNK_REGRESSION",
+      "reviewed_pairs": [
+        [
+          8072,
+          8073
+        ],
+        [
+          8087,
+          8088
+        ],
+        [
+          8102,
+          8103
+        ]
+      ],
+      "pending_pairs": [],
+      "finding": "All three15-state batch transitions reviewed against same-frame source. No hidden-art, layer, pose or FX discontinuity introduced by chunking was observed. Same-source retained8058/8087/8117 keys are decoded-RGB identical to R10C."
+    }
+  ],
+  "retained_key_comparison": [
+    {
+      "frame": 8058,
+      "R10C_png_sha256": "b2a29021353bede81bacc5e6e4c8c4b63ca36914b10627062a6dd296098b62af",
+      "R10M_png_sha256": "21f4291180a09d853f8d53e996e387995812b0795b6ac92a58d7870b013392cc",
+      "decoded_RGB_equal": true,
+      "max_channel_difference": 0,
+      "mean_abs_channel_difference": 0.0,
+      "different_channel_count": 0,
+      "interpretation": "PNG binary hashes differ, decoded image content is identical; not an image regression."
+    },
+    {
+      "frame": 8087,
+      "R10C_png_sha256": "6217aa2a1fb2f68b7941e5ca9f013d3bf02fd2e23b4dcc4da0cc29ace5f9dfb5",
+      "R10M_png_sha256": "a73b5d07e143e9c0b71c4225c42afe83961a455b89b2b3444be3b1a384ebf6f1",
+      "decoded_RGB_equal": true,
+      "max_channel_difference": 0,
+      "mean_abs_channel_difference": 0.0,
+      "different_channel_count": 0,
+      "interpretation": "PNG binary hashes differ, decoded image content is identical; not an image regression."
+    },
+    {
+      "frame": 8117,
+      "R10C_png_sha256": "74dca0ef91cbd65c0f94a2a694ee1924bc2e13a57c5d8dfc2c51eefa1e7c7ea2",
+      "R10M_png_sha256": "675245ac261f25b2e373f1ce6f2d95f1c770ba10207c9be30318e5084fbffa40",
+      "decoded_RGB_equal": true,
+      "max_channel_difference": 0,
+      "mean_abs_channel_difference": 0.0,
+      "different_channel_count": 0,
+      "interpretation": "PNG binary hashes differ, decoded image content is identical; not an image regression."
+    }
+  ],
+  "retained_key_comparison_pending": [],
+  "open_system_issues": [
+    {
+      "severity": "P1",
+      "id": "SHARED_CUFF_CLOTH_CONTOURS",
+      "finding": "Visible cuff/neck hook and garment hem/U-cloth/force-fold design differ from source across poses. Isolated R10D art candidate is preserved, not active in this render.",
+      "candidate": "research/rise_art_r10d/candidate_receipt.json"
+    },
+    {
+      "severity": "P1",
+      "id": "UNDER_FOOT_FOOTPRINT",
+      "finding": "Dark oval under/forward of feet and pale surrounding pool remain too dominant relative to source. Isolated R10D floor numeric fit is not a visual approval.",
+      "candidate": "research/rise_floor_r10d/contact_field_candidate.json"
+    },
+    {
+      "severity": "P1",
+      "id": "ROOM_FLOOR_STYLE",
+      "finding": "Room/floor line hierarchy, wear pattern, surface shading and light distribution remain visibly different from source; motion timing does not close this graphics issue."
+    },
+    {
+      "severity": "P1",
+      "id": "EARLY_HEAD_TO_TORSO_SUBKEY_MOTION",
+      "finding": "At8066, baseline-subtracted high-contrast head-outline displacement descends about8.58 full-resolution pixels less than source (4.29 design pixels). Sleeve/chest motion differs by only1-2px and window by1px; most discrepancy is relative head motion.8064 discrepancy is smaller and near preexisting landmark uncertainty.",
+      "diagnostic": "qa/r10m_early_head_motion_diagnostic.json",
+      "next_step": "If corrected, fit one coherent early head/neck-to-torso trajectory and shared rig/art control, retain endpoints/camera/planted feet; do not shift face alone or retime reference."
+    }
+  ],
+  "quality_gates": {
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "G3_full_film": false,
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "local_render_calls": 0,
+  "runtime_modified": false,
+  "limitations": [
+    "All60 native and same-frame source states were inspected through30FPS frame sequences. This record does not claim a separately observed normal-speed audiovisual playback.",
+    "Sequence inspection used540p frames; exact original/native PNGs and numerical checks were used for retained keys and the newly found early-head discrepancy. It is not pixel-level certification of every frame.",
+    "Silent diagnostic only; no audio or full-scene/full-film completion claim.",
+    "Native receipts intentionally retain NOT_REVIEWED/risk-key metadata. This independent QA receipt does not rewrite native evidence.",
+    "Only this60-frame shot and modest camera family are covered; no unrelated shot expansion is approved."
+  ],
+  "next_scope": {
+    "allowed_recommendation": "Preserve this complete native motion baseline, then bounded same-shot R10D art/floor canary with the P1 head-motion issue tracked separately.",
+    "production_family_expansion_allowed": false,
+    "reason": "All60 diagnostic evidence is now available and no new P0 chunk/ownership regression was found; graphics and small motion discrepancies remain. A successful diagnostic does not close approved G1/G2/G3."
+  },
+  "independent_verification_receipt": "qa/r10m_native_outputs_verified.json"
+}
