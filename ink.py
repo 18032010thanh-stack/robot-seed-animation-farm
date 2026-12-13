@@ -15,7 +15,7 @@ def finish():
     b,g,r,a=Image.frombytes('RGBa',(surf.get_width(),surf.get_height()),bytes(surf.get_data())).convert('RGBA').split()
     return Image.merge('RGBA',(r,g,b,a))
 def push(x=0,y=0,a=0,s=1,t=None):
-    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(s,s if t is None else t)
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(s or 0.0001,(s if t is None else t) or 0.0001)
 def pop():ctx.restore()
 @functools.lru_cache(200)
 def col(c):return [int(c[i:i+2],16)/255 for i in (0,2,4)]+[int(c[6:8],16)/255 if len(c)==8 else 1]
