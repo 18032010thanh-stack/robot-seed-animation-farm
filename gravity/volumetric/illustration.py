@@ -1,8 +1,10 @@
-"""V1 R11 + R10C authored art on a skinned, nonplanar 3D support surface.
+"""V1 R11 + R10D authored art on a skinned, nonplanar 3D support surface.
 
 This candidate is confined to the authored RISE shot. It does not replace
 the volumetric runtime. It imports the retained V1 Canvas and R11 drawing
-with the recorded R10C neck, cloth-mark and head-boundary corrections. It
+with the recorded R10C neck/head-boundary and R10D garment corrections. One
+shared R10D head-phase control drives the early art and native rig while
+retaining the previous torso warp. This candidate
 preserves those authored colours/UVs/contours and binds native triangles to
 the existing 58-bone actor. No image, texture, or external asset is accepted.
 
@@ -31,7 +33,7 @@ from character_native import draw_character, wide_layout
 from volumetric.camera import BASE_LENS, BASE_POSITION, BASE_TARGET, basis, ray_plane
 from volumetric.character import _rise_targets, _skeleton, _hand_bones
 
-VERSION = 'gravity_v1_r11_r10c_art_on_skinned_depth_support_candidate_2'
+VERSION = 'gravity_v1_r11_r10d_art_head_on_skinned_depth_support_candidate_1'
 GRID = 16.
 LAYER_SEPARATION = .000012
 BOUNDS = (352., 72., 640., 368.)
@@ -341,7 +343,7 @@ def _lift_object(obj, actor, camera, cells, frame, definitions):
     obj['gravity_raster_inputs'] = 0
     obj['gravity_reference_pixels'] = 0
     obj['gravity_source_art_module'] = 'gravity/character_native.py'
-    obj['gravity_source_art_lineage'] = 'V1 R11 + R10C authored art corrections'
+    obj['gravity_source_art_lineage'] = 'V1 R11 + R10C + R10D garment and shared early head control'
     obj['gravity_native_uv_layers_preserved'] = uv_names
     for name in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'):
         if hasattr(obj, name):
@@ -369,7 +371,7 @@ def build_frame(scene, actor, frame, design_camera=None):
     canvas = _AuthoredCanvas((0, 0, 960, 540), 2,
                                   name=f'V1HybridRise_F{frame:06d}', scene=scene)
     _, controls = wide_layout(frame)
-    # The head construction point is obtained from the preserved 3D target,
+    # The head construction point is obtained from the shared 3D target,
     # while the R11 design radius remains the approved illustration gauge.
     _, expected_markers, _ = _skeleton(_rise_targets(frame))
     head_xy, _ = _project(camera, expected_markers['head'])
@@ -396,11 +398,13 @@ def build_frame(scene, actor, frame, design_camera=None):
                'maximum_absolute_bind_coordinate_m': max(row['maximum_absolute_bind_coordinate_m'] for row in details),
                'semantic_art_domains': {name: sum(row['anatomical_domain'] == name for row in details) for name in DOMAINS},
                'source_art_modified': True,
-               'source_art_lineage': 'V1 R11 + R10C authored art corrections',
-               'source_art_correction_receipt': 'research/rise_art_r10c/candidate_receipt.json',
+               'source_art_lineage': 'V1 R11 + R10C + R10D garment and shared early head control',
+               'source_art_correction_receipt': 'qa/r10d_integrated_native.json',
+               'isolated_art_candidate': 'research/rise_art_r10d/candidate_receipt.json',
+               'isolated_head_candidate': 'research/rise_head_motion_r10d/candidate_receipt.json',
                'reference_pixels': 0, 'raster_inputs': 0,
                'status': 'NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL',
-               'limits': ['V1 R11 + R10C authored art is confined to this shot and its modest camera motion.',
+               'limits': ['V1 R11 + R10D authored art is confined to this shot and its modest camera motion.',
                           'Support depth is inferred; a large novel camera rotation needs a new drawing/view.',
                           'Rig-edit response, actual room occlusion and source-frame clips require verification.']}
     return {'objects': objects, 'collection': canvas.collection, 'receipt': receipt,
@@ -444,7 +448,8 @@ def hide_support_from_camera(scene, actor):
 
 def source_identity():
     gravity = Path(native_canvas.__file__).resolve().parent
-    paths = [gravity/'character_native.py', gravity/'head_native.py', gravity/'native_canvas.py', Path(__file__)]
+    paths = [gravity/'character_native.py', gravity/'head_native.py', gravity/'native_canvas.py',
+             gravity/'rise_head_track.py', Path(__file__)]
     return {path.relative_to(gravity).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
 
 

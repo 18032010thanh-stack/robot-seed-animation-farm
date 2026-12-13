@@ -30,7 +30,8 @@ from volumetric.face import build_face, set_expression
 def source_id():
     paths=sorted((ROOT/'volumetric').glob('*.py'))
     paths+=[ROOT/n for n in ('build_volume.py','prepare_garment.py','native_canvas.py','room_native.py',
-                             'head_native.py','character_native.py','contact_native.py','rise_fx.py','render_config.json')]
+                             'head_native.py','character_native.py','rise_head_track.py',
+                             'contact_native.py','rise_fx.py','render_config.json')]
     paths+=sorted((ROOT/'legacy_contours').glob('*.py'))
     h=hashlib.sha256()
     for path in sorted(set(paths)):

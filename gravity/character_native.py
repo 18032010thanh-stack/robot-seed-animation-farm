@@ -1,12 +1,15 @@
-"""Authored reference-specific crouch contours, evaluated as native meshes.
+"""Isolated R10D V1 garment-contour candidate, evaluated as native meshes.
 
 The first shot is source frames 8058–8117. Coordinates are observed in the
 960-wide reference view. Closed silhouettes are authored per visible limb;
 there is no generic tube around a sharply bent skeleton and no image input.
+The production R10C module is unchanged. This candidate gives neighboring
+garment surfaces one shared cuff junction and one posed hem/force guide.
 """
 from math import sin, cos, pi, hypot
 from tools2 import tx, ease, at
 from head_native import draw_head
+from rise_head_track import source_head_xy
 from native_canvas import _triangles, _area
 
 INK='090817'
@@ -190,11 +193,17 @@ def wide_layout(frame):
     """Measured screen landmarks converted to the shared chamber camera."""
     h=at(frame,(8058,526.5,181.5,57),(8074,534.75,198,56.88),(8087,537.5,211.25,56.88),
          (8098,539.5,217.5,57.5),(8117,543.5,221.75,58.12))
+    # Shared source-space head phase also drives the volumetric Skull target.
+    original_head_xy=h[:2]
+    h=(*source_head_xy(frame,original_head_xy),h[2])
+    head_motion_delta=(h[0]-original_head_xy[0],h[1]-original_head_xy[1])
     load=late_load_offsets(frame)
     h=(h[0],h[1]+load['head_y'],h[2])
     camera=wide_camera(frame)
     h=(*_world(frame,*h[:2]),h[2]*camera[2]/960)
-    return camera,{'Skull':h,'Hip':(449,313,1),
+    # Retain the preexisting torso warp while the whole head/neck advances.
+    body_reference_delta=tuple(v*camera[2]/960 for v in head_motion_delta)
+    return camera,{'Skull':h,'HeadMotionDelta':body_reference_delta,'Hip':(449,313,1),
         'KneeL':(399,288,1),'KneeR':(531,294,1),
         'FootL':(409,349,1),'FootR':(482,349,1)}
 
@@ -264,10 +273,96 @@ def _connected_neck_bridge(shoulder, head):
                    sx+.72*distance,sy+.72*distance*vy-.10,ex,ey)]
 
 
+def _mix_point(a,b,t):
+    return tuple(x+(y-x)*t for x,y in zip(a,b))
+
+
+def _split_cubic(start,curve,t):
+    """Exact de Casteljau split; the hem return shares its real boundary."""
+    a,b,c=tuple(curve[:2]),tuple(curve[2:4]),tuple(curve[4:])
+    ab,bc,cd=_mix_point(start,a,t),_mix_point(a,b,t),_mix_point(b,c,t)
+    abc,bcd=_mix_point(ab,bc,t),_mix_point(bc,cd,t)
+    point=_mix_point(abc,bcd,t)
+    return point,(*ab,*abc,*point),(*bcd,*cd,*c)
+
+
+def _shared_garment_guides(sleeve,front):
+    """One posed guide for the visible return and cuff-to-knee force marks.
+
+    The shared anchors come from the actual posed sleeve and shirt. These
+    few dimensionless proportions describe the source-visible fold design;
+    they introduce no frame-specific keys, camera shift or new rig pose.
+    The underside return was visible at8058 and remains under the later FX.
+    """
+    shoulder=tuple(sleeve[3][-2:]);armpit=tuple(sleeve[4][-2:])
+    upper=tuple(front[4][-2:]);turn=tuple(front[5][-2:])
+    low=tuple(front[6][-2:]);span=tuple(a-b for a,b in zip(upper,turn))
+    length=hypot(*span)
+    if length<20:raise ValueError('Collapsed posed garment guide')
+    tangent=tuple(q/length for q in span);normal=(-tangent[1],tangent[0])
+    def offset(point,along=0.,across=0.):
+        return tuple(point[i]+tangent[i]*along+normal[i]*across for i in range(2))
+    attach,_,hem_tail=_split_cubic(upper,front[5],.72)
+    tip=offset(turn,.48*length,3.8)
+    c1=offset(_mix_point(turn,tip,.32),0.,.55)
+    c2=offset(_mix_point(turn,tip,.78),0.,.30)
+    return_edge=[*turn,(*c1,*c2,*tip)]
+    # The hidden upper boundary is exactly the existing hem, not a second
+    # fitted line. Only the open underside return owns a visible stroke.
+    return_fill=[*attach,hem_tail,return_edge[2],attach,'Z']
+    crease_start=_mix_point(armpit,low,.20)
+    crease_end=_mix_point(armpit,turn,.55)
+    crease=[*crease_start,(crease_start[0]-.8,
+            crease_start[1]+.40*(crease_end[1]-crease_start[1]),
+            crease_end[0]-2.3,crease_end[1]-3.,*crease_end)]
+    center=offset(turn,.365*length,-15.5)
+    marks=[]
+    for along,across,half,width in ((-2.,0.,5.3,1.10),(0.,1.45,5.5,1.10),
+                                   (3.,2.0,4.5,.95)):
+        middle=offset(center,along,across)
+        start=offset(middle,-half,.4);end=offset(middle,half,-.4)
+        a=offset(middle,-half*.35,-.2);b=offset(middle,half*.35,-.45)
+        marks.append({'path':[*start,(*a,*b,*end)],'width':width})
+    return {'shoulder':shoulder,'armpit':armpit,'hem_upper':upper,
+            'hem_turn':turn,'hem_low':low,'hem_attach':attach,
+            'hem_tail':hem_tail,'hem_return_fill':return_fill,
+            'hem_return_edge':return_edge,'force_crease':crease,
+            'tension_marks':marks,'length':length,
+            'boundary_owners':{'upper_shoulder':'neck_bridge',
+                               'cuff':'near_sleeve',
+                               'hanging_U':'open_U_contour',
+                               'neck_front':'open_neck_contour',
+                               'front_hem':'front_current',
+                               'underside_return':'open_return_contour'}}
+
+
+def _owned_cuff_neck_contours(sleeve,neck,U):
+    """Join the two visible cloth returns beneath one cuff-owned junction.
+
+    The closed U fill is retained, but its hidden closing edge is not inked.
+    Both visible curves begin at the actual cuff endpoint and are covered by
+    the later sleeve fill. A monotone U departure removes the old protruding
+    loop/cap; the neck curve remains a distinct source-visible branch.
+    """
+    s=tuple(sleeve[3][-2:]);u_end=tuple(U[2][-2:])
+    uc1=_mix_point(s,u_end,.28);uc2=_mix_point(s,u_end,.76)
+    u_curve=(*uc1,*uc2,*u_end)
+    u_fill=[*s,u_curve,*U[3:]]
+    u_ink=[*s,u_curve,*U[3:6]]
+    n_end=tuple(neck[2][-2:])
+    nc1=(s[0]+.62*(n_end[0]-s[0]),s[1]+.12*(n_end[1]-s[1]))
+    nc2=(n_end[0]+1.6,n_end[1]-5.0)
+    neck_ink=[*s,(*nc1,*nc2,*n_end),*neck[3:]]
+    return {'junction':s,'U_fill':u_fill,'U_ink':u_ink,'neck_ink':neck_ink,
+            'hidden_U_closure_inked':False,'cuff_owns_shared_junction':True}
+
+
 def draw_character(p,frame,controls):
     if not 8058<=frame<=8117:
         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
-    hx,hy,r=controls['Skull'];dx=hx-539.5;dy=hy-217.5
+    hx,hy,r=controls['Skull']
+    head_motion_delta=controls.get('HeadMotionDelta',(0.,0.))
+    dx=hx-539.5-head_motion_delta[0];dy=hy-217.5-head_motion_delta[1]
     load=late_load_offsets(frame)
     # Observed silhouette anchors: the loaded fist moves differently from the
     # descending shoulder. Hidden anatomical joint positions are not assumed.
@@ -545,6 +640,8 @@ def draw_character(p,frame,controls):
     # One broad folded shirt front bridges the visible legs. A separately
     # outlined pelvis band is not present in the source; it created the R04
     # bag-like seam. Keep both trouser contours/contact positions above intact.
+    warp_group='left'
+    near_sleeve_current=posed(near_sleeve_outline,near_sleeve_early)
     warp_group='torso'
     front_outline=[477,264,(484,270,494,286,510,294),(523,295,536,290,542,289),
           (542,296,536,301,527,305),(505,313,482,321,462,329),
@@ -578,6 +675,11 @@ def draw_character(p,frame,controls):
         for i in range(0,len(edge),2):edge_world.extend(_world(frame,edge[i],edge[i+1]))
         edge_world[-2:]=front_current[:2]
         front_current=front_current[:8]+[tuple(edge_world[i:i+6]) for i in (0,6,12)]+['Z']
+    garment_guide=_shared_garment_guides(near_sleeve_current,front_current)
+    # Source-visible underside return: the main front owns the common hem
+    # and covers its upper edge. The return owns only its lower open stroke.
+    p.path(garment_guide['hem_return_fill'],'303247',None)
+    p.path(garment_guide['hem_return_edge'],None,INK,2.0)
     p.path(front_current,
          grad((468,272,457,330),['646173','42465e','2d3446'],early=(469,242,454,321)),INK,2.5)
     path([425,286,(418,294,418,310,425,321),(432,327,440,330,449,329),
@@ -601,32 +703,21 @@ def draw_character(p,frame,controls):
         return_width=at(frame,(8058,3.8),(8070,4),(8077,2.7),(8079,2))[0]
         _surface_reflection(p,front_current,return_ridge,return_width,'ffd8a3',
                             strength=return_gain,surface_profile=False,start_gain=True)
-    # Source-visible force folds flow down from the loaded sleeve and turn
-    # towards the raised knee. They share the existing cloth deformation,
-    # including late-load offsets; clip them to this same shirt surface.
-    # The long shallow crease and three short tension marks are distinct
-    # from the neck's U contour and its two existing chest folds below.
+    # All force marks now use the actual posed cuff/hem guide that also
+    # owns the underside return. The same front surface clips every mark;
+    # no separate per-frame fold translation can detach from the cloth.
     near_clip(front_current)
-    line([469,287,(469.8,294,472.5,300,476,304)],
-         grad((469,287,476,304),[(0,'292e4400'),(.38,'292e445e'),
-              (.72,'292e448a'),(1,'292e4400')],early=(462,269,470,286)),
-         1.15,True,early=[462,269,(463,275,466,282.5,470,286)])
-    for contour,early,width in (
-        ([474,307,(478.5,305,483,303,489,302)],
-         [474,289,(477.5,287,481,285.2,485,285)],1.0),
-        ([475,310,(481,307,486,305,492,304)],
-         [476,291,(480,289,484,286.5,488.5,286)],1.0),
-        ([482,310,(485.5,308.5,489,307,494,306.5)],
-         [481,291,(484,289.5,487,288,490.5,287.5)],.85)):
-        line(contour,'2b304794',width,True,early=early)
+    force=garment_guide['force_crease']
+    p.path(force,None,p.grad((*force[:2],*force[2][-2:]),
+         [(0,'292e4400'),(.25,'292e446e'),(.70,'292e44a4'),(1,'292e4400')]),1.15)
+    for mark in garment_guide['tension_marks']:
+        p.path(mark['path'],None,'292d43bc',mark['width'])
     p.c.restore()
 
     # Observed U-shaped front below the head. Its exact anatomical label is
     # uncertain; the source outline, contact and occlusion are the evidence.
     # R06's small isolated neck oval ended too high. The source front reaches
     # y278 at 8058 and about y306 at 8098, then joins a shaded shoulder fold.
-    warp_group='left'
-    near_sleeve_current=posed(near_sleeve_outline,near_sleeve_early)
     bridge=_connected_neck_bridge(near_sleeve_current[3][-2:],(hx,hy,r))
     warp_group='junction'
     neck_front=posed([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
@@ -651,13 +742,22 @@ def draw_character(p,frame,controls):
     bridge_rim=_deform(bridge,lambda x,y:(x,y+1.75))
     p.path(bridge_rim,None,'e7cdab50',3.6)
     p.path(bridge_rim,None,'e7cdab',1.9)
-    # Only the visible U contour is inked. The upper-right surface reaches
-    # the shared shoulder point without an invented closing capsule edge.
-    # Start the visible ink below the sleeve; preserve the covering fill.
-    line([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
-          (491,305,497,309,505,306),(519,304,532,296,538,287)],INK,2.1,True,
+    # The neck and hanging cloth inherit one actual cuff junction. Their
+    # hidden closure/caps are not separate black loops behind the sleeve.
+    neck_ink=posed([480,266,(483,268,484,270,483,274),(480,281,481,291,486,298),
+          (491,305,497,309,505,306),(519,304,532,296,538,287)],
          early=[477,237,(480,239,481,242,479,248),(477,255,478,265,484,272),
           (490,277,498,281,506,277),(514,275,522,272,526,267)])
+    warp_group='left'
+    hanging_U=posed([471,264,(478,268,480,271,478,277),(476,286,473,291,466,292),
+          (459,293,453,287,454,282),(459,279,462,272,464,266),
+          (467,266,469,265,471,264),'Z'],
+         early=[468,239,(474,240,477,243,474,250),(472,261,470,265,464,265),
+          (458,266,454,263,454,257),(458,254,461,246,462,240),
+          (465,241,466,240,468,239),'Z'])
+    cuff_ownership=_owned_cuff_neck_contours(near_sleeve_current,neck_ink,hanging_U)
+    warp_group='junction'
+    p.path(cuff_ownership['neck_ink'],None,INK,2.1)
     # Two short folds remain visible in the relaxed front. The extra long
     # strain branches appear in the exact source at8070, persist through8115,
     # and disappear at8116. This changes surface marks, not the body motion.
@@ -697,13 +797,9 @@ def draw_character(p,frame,controls):
     # Loose U-shaped cloth below the loaded sleeve, observed in both exact
     # source poses. Draw before the arm/cuff so its upper part is occluded.
     warp_group='left'
-    path([471,264,(478,268,480,271,478,277),(476,286,473,291,466,292),
-          (459,293,453,287,454,282),(459,279,462,272,464,266),
-          (467,266,469,265,471,264),'Z'],
-         grad((465,266,465,292),['86818c','777584','686c80'],early=(467,240,464,265)),INK,2.0,True,
-         early=[468,239,(474,240,477,243,474,250),(472,261,470,265,464,265),
-          (458,266,454,263,454,257),(458,254,461,246,462,240),
-          (465,241,466,240,468,239),'Z'])
+    p.path(cuff_ownership['U_fill'],
+         grad((465,266,465,292),['86818c','777584','686c80'],early=(467,240,464,265)),None)
+    p.path(cuff_ownership['U_ink'],None,INK,2.0)
 
     # Source-visible far shoulder/arm overlap, authored as connected surfaces.
     # R06 left a narrow background gap and a fully closed oval outline.

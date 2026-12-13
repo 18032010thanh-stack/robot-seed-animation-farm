@@ -85,14 +85,68 @@ def _contact_occlusion(material):
     return True
 
 
+def _configure_hybrid_floor_pigment():
+    """Apply the reviewed R10D shared footprint on the retained native floor.
+
+    These scalar coefficients were fitted to the actual R10C render and
+    checked on an unused key. They do not contain or sample a source image.
+    The inner/back region remains a visual canary, and the floor's separate
+    illumination field, cracks, relief and geometry AO are not changed here.
+    """
+    group=bpy.data.node_groups.get('GravityBasinFloorShadowR08E')
+    if group is None:
+        raise RuntimeError('Expected preserved V1 floor pigment group')
+    subtract=[n for n in group.nodes if n.bl_idname=='ShaderNodeVectorMath'
+              and n.operation=='SUBTRACT']
+    multiply=[n for n in group.nodes if n.bl_idname=='ShaderNodeVectorMath'
+              and n.operation=='MULTIPLY']
+    ramps=[n for n in group.nodes if n.bl_idname=='ShaderNodeValToRGB']
+    if len(subtract)!=1 or len(multiply)!=1 or len(ramps)!=1:
+        raise RuntimeError('Floor pigment graph changed; recheck its contract')
+    parameters=(437.2012604467661,358.61229425573293,
+                92.83666511230078,17.205873564769462,.27460430851698087)
+    positions=(0.,.40,.58,.73,.85,1.)
+    brightness=(parameters[4],parameters[4],.35197984894183626,
+                .6131222978757231,.9322964021282516,1.)
+    if (not all(math.isfinite(v) for v in parameters+positions+brightness)
+            or min(parameters[2:4])<=0
+            or not all(0<=v<=1 for v in brightness)):
+        raise ValueError('Invalid shared floor pigment coefficients')
+    ramp=ramps[0].color_ramp
+    if ramp.interpolation!='EASE' or len(ramp.elements)!=len(positions):
+        raise RuntimeError('Unexpected retained V1 floor pigment profile')
+    if any(abs(e.position-p)>1e-6 for e,p in zip(ramp.elements,positions)):
+        raise RuntimeError('Retained floor pigment knots changed')
+    existing=tuple(subtract[0].inputs[1].default_value)
+    expected=(parameters[0],parameters[1],0.) if group.get('gravity_contact_candidate') else (449.,365.,0.)
+    if any(abs(a-b)>1e-4 for a,b in zip(existing,expected)):
+        raise RuntimeError('Unexpected floor pigment baseline or double application')
+    cx,cy,sx,sy,_=parameters
+    subtract[0].inputs[1].default_value=(cx,cy,0)
+    multiply[0].inputs[1].default_value=(1/sx,1/sy,0)
+    for element,value in zip(ramp.elements,brightness):
+        element.color=(value,value,value,1)
+    group['gravity_contact_candidate']='R10D_SHARED_FOOTPRINT_NOT_VISUALLY_APPROVED'
+    return {'version':'r10d_shared_contact_footprint_candidate',
+            'parameters':parameters,'profile_knots':positions,
+            'profile_brightness':brightness,'source_pixels':0,
+            'camera_or_actor_moved':False,'floor_light_field_changed':False,
+            'geometry_AO_changed':False,
+            'peer_review':'qa/r10d_floor_independent_peer_review.json',
+            'limits':['Unsampled inner/back footprint needs actual visual review.',
+                      'Floor marks, room wear and directional shadow remain open.'],
+            'status':'ACTUAL_GITHUB_COMPARISON_REQUIRED'}
+
+
 def configure_hybrid_contact(room):
     """Keep geometric foot contact below the authored floor-shadow drawing.
 
     The retained V1 floor already includes the illustrated basin/contact
     field. R10's .65 m body-wide AO multiplied another broad shadow over
     that drawing. For the hybrid representation only, constrain additional
-    geometric darkening to a short foot-scale neighbourhood. The native
-    drawing and its low-order illumination field remain unchanged.
+    geometric darkening to a short foot-scale neighbourhood. R10D adjusts
+    the shared illustrated contact footprint; its independent low-order
+    illumination field is retained.
     """
     materials={material for obj in room['objects'] if obj.type=='MESH'
                for material in obj.data.materials if material}
@@ -111,7 +165,9 @@ def configure_hybrid_contact(room):
                         'minimum_linear_multiplier':.84,'maximum_extra_darkening':.16})
     if not changed:
         raise RuntimeError('Hybrid contact policy did not reach the native floor')
-    return {'version':'V1_hybrid_local_contact_candidate_1','materials':changed,
+    pigment=_configure_hybrid_floor_pigment()
+    return {'version':'V1_hybrid_local_contact_candidate_2','materials':changed,
+            'authored_contact_footprint':pigment,
             'authored_floor_light_field_changed':False,'image_inputs':0,
             'status':'ACTUAL_GITHUB_CONTACT_COMPARISON_REQUIRED'}
 

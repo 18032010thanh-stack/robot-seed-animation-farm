@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 from collections import OrderedDict
+from rise_head_track import source_head_xy
 
 import bpy
 from mathutils import Matrix, Quaternion, Vector
@@ -156,6 +157,8 @@ def _rise_targets(frame):
     head_xy = _at(frame,((8058,526.5,181.5),(8074,534.75,198),
                         (8087,537.5,211.25),(8098,539.5,217.5),
                         (8117,543.5,221.75)))
+    # Same pure source-space control as the authored V1 head and neck.
+    head_xy = source_head_xy(frame,head_xy)
     load = (0.,)*5 if frame < 8098 else _at(frame,_LOAD)
     # The old near/far controls were outer clothing silhouettes, not joint
     # centers.  R02 places shoulder joints inside the observed sleeve ends.
