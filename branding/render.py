@@ -6,7 +6,7 @@ def mat(name,c):
  m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;n.clear();e=n.new("ShaderNodeEmission");e.inputs[0].default_value=(*c,1);o=n.new("ShaderNodeOutputMaterial");m.node_tree.links.new(e.outputs[0],o.inputs[0]);return m
 def reset(w,h):
  bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
- s=bpy.context.scene;s.render.engine="BLENDER_EEVEE";s.render.resolution_x=w;s.render.resolution_y=h;s.render.resolution_percentage=100;s.render.image_settings.file_format="PNG";s.view_settings.view_transform="Standard";s.world.color=(0,0,0)
+ s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=8;s.render.resolution_x=w;s.render.resolution_y=h;s.render.resolution_percentage=100;s.render.image_settings.file_format="PNG";s.view_settings.view_transform="Standard";s.world.color=(0,0,0)
  bpy.ops.object.camera_add(location=(0,0,30));c=bpy.context.object;c.rotation_euler=(0,0,0);c.data.type="ORTHO";c.data.ortho_scale=w/100;s.camera=c
 def poly(name,pts,z,m):
  mesh=bpy.data.meshes.new(name);mesh.from_pydata([(x,y,z) for x,y in pts],[],[list(range(len(pts)))]);mesh.update();o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);o.data.materials.append(m);return o
