@@ -1,0 +1,131 @@
+{
+  "schema": "gravity-repaired-thumb-front-hold-decision/1",
+  "status": "REJECTED_POSED_CONTACT_AND_SELF_COLLISION_GATES",
+  "repaired_cage_rest_status": "PASS_REST_ONLY_GRASP_AND_VISUAL_UNAPPROVED",
+  "mode": "front_hold",
+  "candidates_in_this_directory": 1,
+  "random_restarts": 0,
+  "over_lip_started": false,
+  "full_trajectory_started": false,
+  "global_scene_trials_added": 0,
+  "production_edited": false,
+  "local_render": false,
+  "causal_fixes_active_before_optimization": [
+    "Frozen native thumb-port transport loft with zero native rest triangle crossings.",
+    "Full native anatomical old-frame to new-frame bind mapping; fixed58bones and phalanx lengths.",
+    "Global signed shell distance from closed-shell parity; nearest surface distance is magnitude only."
+  ],
+  "budget": {
+    "unique_native_evaluations": 800,
+    "seconds": 240.0,
+    "main_steps": 18
+  },
+  "actual_objective_evaluations": 786,
+  "actual_initial_final_detail_evaluations": 2,
+  "posthoc_selected_native_geometry_evaluations": 1,
+  "elapsed_optimizer_seconds": 195.1307902030003,
+  "selected_evaluation": 768,
+  "optimizer": {
+    "optimizer_success": false,
+    "status": 0,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "main_function_evaluations": 18,
+    "jacobian_evaluations": 16
+  },
+  "native_pose_max_matrix_error": 8.708487818642752e-07,
+  "sides": {
+    "l": {
+      "inside_bowl_count": 51,
+      "inside_bowl_regions": {
+        "thumb": 51
+      },
+      "minimum_true_bowl_gap_m": -0.011768010444939137,
+      "other_hand_clearance_m": 0.05675911530852318,
+      "self_triangle_crossings": 148,
+      "self_triangle_crossing_regions": {
+        "thumb / thumb": 14,
+        "finger1 / thumb": 23,
+        "palm / thumb": 76,
+        "palm / palm": 2,
+        "forearm / upper_arm": 33
+      }
+    },
+    "r": {
+      "inside_bowl_count": 57,
+      "inside_bowl_regions": {
+        "thumb": 57
+      },
+      "minimum_true_bowl_gap_m": -0.011271185241639614,
+      "other_hand_clearance_m": 0.05675911530852318,
+      "self_triangle_crossings": 182,
+      "self_triangle_crossing_regions": {
+        "palm / thumb": 59,
+        "finger4 / thumb": 22,
+        "thumb / thumb": 14,
+        "forearm / palm": 47,
+        "palm / palm": 5,
+        "forearm / upper_arm": 35
+      }
+    }
+  },
+  "hard_failures": [
+    "l_skin_inside_closed_bowl_shell",
+    "l_finger2_contact_normals",
+    "l_support_normals",
+    "l_hand_bowl_proper_triangle_crossings",
+    "l_hand_self_crossings",
+    "r_skin_inside_closed_bowl_shell",
+    "r_support_normals",
+    "r_hand_bowl_proper_triangle_crossings",
+    "r_hand_self_crossings",
+    "GravityNail1.R_dorsal_facing",
+    "GravityNail1.R_canonical_front_visibility"
+  ],
+  "parameters_near_bounds": [
+    {
+      "side": "l",
+      "parameter": "thumb_IP",
+      "value": 1.3999987776111018,
+      "lower": 0.0,
+      "upper": 1.4,
+      "fraction_to_lower": 0.9999991268650728,
+      "fraction_to_upper": 8.731349272166662e-07
+    },
+    {
+      "side": "r",
+      "parameter": "thumb_IP",
+      "value": 1.3999931439024775,
+      "lower": 0.0,
+      "upper": 1.4,
+      "fraction_to_lower": 0.999995102787484,
+      "fraction_to_upper": 4.897212515984708e-06
+    }
+  ],
+  "supported_findings": [
+    "The repaired native REST skin is clean but the selected posed thumb again crosses the bowl and the palm/adjacent finger. Rest validity is necessary, not sufficient.",
+    "Both thumb IP parameters reach the declared1.4rad upper bound. This is a measured local construction result, not justification to extend an anatomical bound.",
+    "The complete actual skin rejects the result even when a few selected distal contacts have small gaps.",
+    "Self-collision is measured as a hard post-gate but is not yet an optimizer constraint. Therefore this least-squares setup is not a complete constrained contact solver.",
+    "The nearest palm-or-thumb support union has an inferred, changing contact identity. Source images do not require a particular hidden thumb pad to touch.",
+    "Virtual arm support shoulders/poles and a canonical viewing direction do not recover source camera, elbow crop entry or whole-scene posture."
+  ],
+  "next_method_requirements_not_executed": [
+    "Keep the zero-crossing thumb construction as a reusable native rest asset.",
+    "Qualify a bounded articulated thumb/wrist range with native surfaces; where deformation folds the skin, use a joint-driven volume/corrective model with fixed bones rather than per-frame patches.",
+    "Use explicitly assigned actual contact patches and full-surface/self-collision inequalities; distinguish source-observed contact evidence from optional hidden-thumb support.",
+    "Only after a feasible front-hold asset exists, solve one shared source trajectory with bowl/head occlusion, surface grasp, forearm crop-entry and arm-pole continuity.",
+    "Use source-time lighting states independently of any revised bowl depth or withdrawal distance."
+  ],
+  "claims_not_supported": [
+    "No feasible grasp, no source visual pass, no motion pass, no full video completion.",
+    "No proof of impossibility for the source camera, head sphere, limb lengths, source staging or all possible FK poses.",
+    "No approval to substitute a generic similar hold for the source pose."
+  ],
+  "provenance": {
+    "native_sha256": "9a19a9dd55e9a28f03f69c61137ded615dd9799aade78cd3d2452bffcd0003ec",
+    "thumb_freeze_manifest_sha256": "d3ebf0978a39c68352265fd9d724ed343252ee3582542f83a55fd8bf172b8ecc",
+    "pose_sha256": "6135f3689f698bea9c75179e38fbf78c4703edefc822c0c3a6f696ff4aa57453",
+    "receipt_sha256": "62741cb74f3d0937479cdc77dc86f220111e99a550215adc6b87688a02e5b0f0",
+    "source_lighting": "../cup_light_timeline/cup_light_timeline.py"
+  }
+}

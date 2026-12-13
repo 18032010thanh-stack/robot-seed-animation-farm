@@ -19,35 +19,44 @@
   "full_video_rendered": false,
   "full_video_qa_passes_completed": 0,
   "latest_completed_actual": {
-    "revision": "VOLUME_R07_FOUR_KEY_GATE",
-    "run": 49076349723,
-    "commit": "5d8e4bb3e848648ca3bdfb3f0dc57e44f74aca55",
-    "source_sha256": "7a33804d8cbcfb0721a6785474d19d0d931bd021feba8d6ac5f4340223b21269",
+    "revision": "VOLUME_R09_SEVEN_KEY_GARMENT_HEAD_GATE",
+    "run": 49078740594,
+    "commit": "0252d50a2ad89fe32faa5a27cbd10627a3e46907",
+    "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
     "frames": [
-      7990,
+      7954,
+      7969,
+      7994,
       8058,
       8064,
-      8117
-    ],
-    "technical_render": "SUCCESS",
-    "visual_status": "ROOT_CAUSE_GAINS_SCENE_GRAPHICS_FAIL",
-    "qa": "qa/volume_r07_actual_review.json",
-    "native_archive": "qa/volume_r07_native_archive.json",
-    "archive_live_api_verified": true
-  },
-  "current_implementation": {
-    "revision": "VOLUME_R08_FACE_CANDIDATE",
-    "status": "FACE_BUILD_CALIBRATION_COMPLETE_PREPARED_FOR_GITHUB_THREE_KEY_GATE",
-    "source_sha256": "25eb0c7f5e3bea66218e12c6195a019cf41e291ef5e61931ae51dd4b0c4fa6ff",
-    "changes": [
-      "Fixed rise-family head-local chart metric; scene geometry/pose/camera unchanged."
-    ],
-    "planned_risk_frames": [
-      8058,
       8087,
       8117
     ],
-    "build_receipt": "qa/volume_r08_face_chart_build.json"
+    "technical_render": "SUCCESS",
+    "visual_status": "SHARED_CACHE_TECHNICAL_PASS_GARMENT_AND_FULL_GRAPHICS_FAIL",
+    "qa": "qa/volume_r09_actual_review.json",
+    "native_archive": "qa/volume_r09_native_archive.json",
+    "archive_live_api_verified": true
+  },
+  "current_implementation": {
+    "revision": "VOLUME_R09_RETAINED_FAILED_DIAGNOSTIC",
+    "status": "FOUNDATION_METHOD_REPAIRS_IN_PROGRESS_NO_LONG_RENDER_OPEN",
+    "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+    "changes": [
+      "Single GitHub full-shot bake reused by all frame jobs; exact native cache attachment verified.",
+      "Neutral-pattern garment experiment rejected after actual images and native causal diagnosis.",
+      "Rise head normal-field improves sampled color but source shadow boundary remains wrong."
+    ],
+    "planned_risk_frames": [
+      7954,
+      7969,
+      7994,
+      8058,
+      8064,
+      8087,
+      8117
+    ],
+    "build_receipt": "qa/volume_r09_integrated_build.json"
   },
   "verified_milestones": {
     "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
@@ -55,9 +64,11 @@
     "rig": "58-bone real armature, semantic limb controls and deterministic baked poses; visual anatomy and interaction remain unapproved.",
     "actual_r04": "Six GitHub keys at7954/7969/7974/7994/8058/8117 reviewed; graphics FAIL. See qa/volume_r04_actual_review.json.",
     "actual_r05": "False wrist outline bands removed by native visible contour rendering; brow stroke and return-wall native paint improved. Palms, neck, garments, source lighting and cup overlap remain unapproved.",
-    "preservation": "R05motion8nativeZIPs+manifest and R06two nativeZIPs+manifest verified in separate draft GitHub checkpoint releases. Original V1 source retained. No reference pixels/audio uploaded as public render assets.",
+    "preservation": "R05motion,R06,R07,R08,R09 native draft checkpoints verified. R09 archive also includes its single full-shot native garment cache. OriginalV1 and failed research source retained; no reference media redistributed.",
     "audio": "Original source audio and exact source-offset PCM slices preserved privately; no subjective listening PASS in this takeover.",
-    "actual_r07": "Large shirt spikes gone at exact7990/8064; rear-bank black band corrected; trouser root rims removed. These root-cause gains do not establish scene/film likeness."
+    "actual_r07": "Large shirt spikes gone at exact7990/8064; rear-bank black band corrected; trouser root rims removed. These root-cause gains do not establish scene/film likeness.",
+    "actual_r08": "Fixed rise face-chart metric improves far brow/eye foreshortening in3actual states; full graphics/motion remain unapproved.",
+    "actual_r09": "Seven native images, scenes and common garment cache independently hash-verified and archived. Cache adapter exact, garment construction FAIL; sampled head-color gain is not a shader approval."
   },
   "production_manifest": "production_manifest.json",
   "production_state": {
@@ -69,19 +80,19 @@
     "new_volumetric_diagnostics_are_not_final_routes": true
   },
   "next": [
-    "RenderR08three expressions and compare native actual results; do not accept geometrybbox as source approval.",
-    "Finish bounded coupled cup/hand solver feasibility without independent wrist-depth patching.",
-    "Resolve shirt coverage, ground contact, actor silhouette, facial deformation, lighting and environment deviations by shared cause.",
-    "Validate complete scene closure8118–8265 and actual source multiview shots.",
-    "Implement all remaining source content, render34015 approved frames, assemble audio, and complete three genuine full-film QA rounds."
+    "Replace invalid upper garment construction; validate actual posed post-subdivision surface before any new cloth bake.",
+    "Complete shared native thumb articulation study, then explicit-contact grasp constraints; do not keep retrying the failed nearest-union contact objective.",
+    "Resolve near/far spatial camera trajectory for source8266\u20138315 before refitting actor motion; separate sole contact from fixed ankle assumptions.",
+    "Correct source-timed cup upper-lid closure and smile as an isolated expression track; actual render verification remains required.",
+    "Validate two complete short motion scenes and true changing-camera Gravity proof before expanding the same character foundation.",
+    "Implement remaining full-film content, render34015approved frames, assemble audio, complete3genuine full-film QA rounds."
   ],
   "open_limits": [
-    "Zero final-approved frames/scenes; full film unproduced.",
-    "R05continuous motion revealed garment spikes and grip/expression deviations. Shared cause now diagnosed; R07 actual correction still unverified.",
-    "R06static keys remain graphicsFAIL.",
-    "Build-only topology/thickness checks do not prove source likeness or interaction.",
-    "Only two short diagnostic candidate intervals implemented;889indexsegments remain unimplemented.",
-    "No complete-film visual, motion or audio QA round passed."
+    "Zero final-approved frames/scenes; full film unproduced and no full-film QA round passed.",
+    "R09 seven-key graphics FAIL despite correct cache/replay and successful workflow.",
+    "R05 is still the latest fully rendered101-frame continuous diagnostic; its source motion and graphics fail.",
+    "New camera and hand research candidates are unrendered and not production routes.",
+    "Only two short volumetric diagnostic intervals implemented;889indexed segments remain unimplemented."
   ],
   "documentation": {
     "foundation": "docs/FOUNDATION_SPEC.md",
@@ -91,7 +102,8 @@
     "legacy_checkpoint": "qa/checkpoint_before_volume_r06.json",
     "r06_method": "docs/VOLUME_R06_METHOD_AND_GATE.md",
     "r07_method": "docs/VOLUME_R07_CLOTH_GATE.md",
-    "r08_method": "docs/VOLUME_R08_FACE_CHART_GATE.md"
+    "r08_method": "docs/VOLUME_R08_FACE_CHART_GATE.md",
+    "r09_method": "docs/VOLUME_R09_GARMENT_HEAD_GATE.md"
   },
   "history": "All earlier code and QA remain in Git history and referenced records. V2 source and methods are excluded.",
   "completed_motion_diagnostic": {
@@ -115,8 +127,8 @@
     "archive_live_api_verified": true
   },
   "parallel_private_work": [
-    "New garment pattern, pinned uppercloth and lowerpanel contact/bake.",
-    "Bowl-local whole-surface grasp asset after both global coupled trials failed.",
-    "Actual source8266–8315 downward camera/body-extension route."
+    "New anatomical garment upper support after R09 native diagnosis; no actor-pose changes.",
+    "Native thumb volume/articulation with explicit fixed contact-patch proposal; actual retained pose checks pending.",
+    "Actual source8266\u20138315 spatial camera-path correction after timing-only and near-field diagnosis."
   ]
 }

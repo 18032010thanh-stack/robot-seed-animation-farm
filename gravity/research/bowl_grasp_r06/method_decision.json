@@ -1,0 +1,139 @@
+{
+  "schema": "gravity-bowl-local-grasp-method-decision/1",
+  "status": "GRASP_REJECTED_SHARED_THUMB_REST_REPAIR_PASSES_REST_ONLY",
+  "production_edits": false,
+  "local_render": false,
+  "new_global_H0_H1_trials": 0,
+  "front_hold_hypothesis_count": 1,
+  "invalid_implementation_run_count": 1,
+  "causally_corrected_run_count": 1,
+  "budgets": {
+    "invalid_sign_run": {
+      "objective_evaluations": 351,
+      "initial_final_detail_evaluations": 2,
+      "posthoc_geometry_evaluations": 2,
+      "elapsed_optimizer_seconds": 35.110204479999084
+    },
+    "corrected_parity_sign_run": {
+      "objective_evaluations": 800,
+      "initial_final_detail_evaluations": 2,
+      "elapsed_optimizer_seconds": 193.51445589499963,
+      "selected_evaluation": 792,
+      "declared_budget": {
+        "unique_native_evaluations": 800,
+        "seconds": 240.0,
+        "main_steps": 18
+      },
+      "optimizer": {
+        "optimizer_success": false,
+        "status": "BUDGET_REACHED",
+        "message": "One candidate stopped at its declared evaluation/time budget."
+      }
+    },
+    "corrected_pose_rest_bind_diagnosis_geometry_evaluations": 3,
+    "independent_native_REST_check": "Both hands, pre-SUBSURF and limit-SUBSURF, no FK matrices.",
+    "thumb_repair_construction_candidates": 1,
+    "thumb_repair_optimization_trials": 0
+  },
+  "failure_taxonomy": {
+    "invalid_objective_sign": {
+      "evidence": "invalid_sign_trial/trial_classification.json",
+      "cause": "The sign of one nearest face normal is not a global inside test at a nonconvex closed-shell edge.",
+      "known_false_negative_m": -0.42711323499679565,
+      "corrected_method": "Closed-shell 3-ray majority; bounding box outside proof; nearest surface distance is magnitude only."
+    },
+    "private_forearm_roll_sign": {
+      "evidence": "invalid_sign_trial/candidate_diagnosis.json",
+      "cause": "atan2(target dot Z,target dot X) requires negative right-hand rotation around Y.",
+      "old_target_axis_errors_degrees": [
+        173.72190316710936,
+        157.23712989490642
+      ]
+    },
+    "private_bind_frame_offset": {
+      "evidence": "bind_frame_algebra_check.json",
+      "cause": "Native rest bone-X differs by about179.158 degrees from hand anatomical-X. A new anatomical frame must preserve the old bind frame.",
+      "deterministic_correction": "new_frame @ old_frame.T @ native_rest_rotation",
+      "correction_changes_no_wrist_or_finger_or_thumb_parameter": true,
+      "correction_was_not_followed_by_another_optimization": true
+    },
+    "native_rest_thumb_construction": {
+      "evidence": "direct_native_rest_check.json",
+      "cause": "Irregular side port was connected to uniform rings using one average phase; first ring station was independent of the port, and each segment reset its frame.",
+      "native_rest_base_self_crossings": {
+        "l": 44,
+        "r": 41
+      },
+      "native_rest_limit_self_crossings": {
+        "l": 74,
+        "r": 47
+      },
+      "max_native_REST_pre_subsurf_error_m": 2.384185791015625e-07
+    },
+    "corrected_grasp_still_fails": {
+      "evidence": "front_hold_receipt.json",
+      "actual_skin_inside_bowl_regions": {
+        "l": {
+          "thumb": 50
+        },
+        "r": {
+          "thumb": 55
+        }
+      },
+      "minimum_true_bowl_gaps_m": {
+        "l": -0.01207076758146286,
+        "r": -0.011012690141797066
+      },
+      "hard_failures": [
+        "l_skin_inside_closed_bowl_shell",
+        "l_finger3_contact_normals",
+        "l_hand_bowl_proper_triangle_crossings",
+        "l_hand_self_crossings",
+        "r_skin_inside_closed_bowl_shell",
+        "r_support_normals",
+        "r_hand_bowl_proper_triangle_crossings",
+        "r_hand_self_crossings",
+        "GravityNail4.R_dorsal_facing"
+      ],
+      "interpretation": "Required distal sample contacts never grant progress while the complete thumb/palm/cage intersects. Self-collision is a final gate, not yet an optimization constraint."
+    }
+  },
+  "shared_thumb_repair": {
+    "receipt": "../thumb_port_r06/rest_geometry_receipt.json",
+    "status": "PASS_REST_ONLY_GRASP_AND_VISUAL_UNAPPROVED",
+    "retained_58bones_exact": true,
+    "changed_vertices_per_hand": {
+      "l": 121,
+      "r": 121
+    },
+    "max_changed_vertex_displacement_m": {
+      "l": 0.031347822956877845,
+      "r": 0.029966860794761754
+    },
+    "non_thumb_and_port_displacement_m": 0,
+    "faces_weights_topology_retained": true,
+    "rest_crossings_before_after": {
+      "l": {
+        "before_base": 44,
+        "before_limit": 74,
+        "after_base": 0,
+        "after_limit": 0
+      },
+      "r": {
+        "before_base": 41,
+        "before_limit": 47,
+        "after_base": 0,
+        "after_limit": 0
+      }
+    }
+  },
+  "method_decision": [
+    "Keep the corrected closed-shell sign and explicit rest-bind frame mapping as prerequisites.",
+    "Use the one shared thumb port/transport loft repair as a REST candidate; the source silhouette, posed deformation, nails and surface contacts remain unapproved.",
+    "Before any next grasp optimization, validate the repaired native skin at bounded thumb articulations and use actual self-surface constraints. Do not infer feasibility from pad centroids or six close vertices.",
+    "Only a feasible native front-hold asset can be transported along a shared source trajectory. Early over-lip mode and global scene solve have not started.",
+    "Preserve source-time lighting states from cup_light_timeline independently of changed bowl position.",
+    "No result proves that the fixed camera, head sphere, limb lengths or source pose is impossible."
+  ],
+  "source_native_sha256": "9a19a9dd55e9a28f03f69c61137ded615dd9799aade78cd3d2452bffcd0003ec"
+}

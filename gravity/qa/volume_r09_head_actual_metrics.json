@@ -1,0 +1,62 @@
+{
+  "status": "ACTUAL_GITHUB_IMAGE_MEASUREMENT_NOT_FULL_SCENE_PASS",
+  "run_id": 49078740594,
+  "method": "Reuse frozen pre-R09 source-interior sample exclusions, head geometry and R08 baseline. Encoded RGB MAE of corresponding actual R09 pixels. No new fit.",
+  "rows": [
+    {
+      "frame": 8058,
+      "role": "fit frame",
+      "samples": 1672,
+      "baseline_R08": {
+        "display_rgb_mae": 10.964912280701755,
+        "display_rgb_p90": 24.0
+      },
+      "actual_R09": {
+        "display_rgb_mae": 6.656897926634769,
+        "display_rgb_p90": 15.000000000000004
+      },
+      "actual_png_sha256": "618734b1fcb5a8fd498fe398164022a215ce3c6f69b99d0de7241d604226b498"
+    },
+    {
+      "frame": 8087,
+      "role": "fit frame",
+      "samples": 1632,
+      "baseline_R08": {
+        "display_rgb_mae": 12.109477124183007,
+        "display_rgb_p90": 25.00000000000001
+      },
+      "actual_R09": {
+        "display_rgb_mae": 7.6683006535947715,
+        "display_rgb_p90": 16.000000000000014
+      },
+      "actual_png_sha256": "29f738c8076fa538304047e49ba1de368f6f89c70885547b3a2f5d464f6c09ea"
+    },
+    {
+      "frame": 8117,
+      "role": "previously held-out numeric fit",
+      "samples": 1678,
+      "baseline_R08": {
+        "display_rgb_mae": 11.938220103297576,
+        "display_rgb_p90": 24.999999999999996
+      },
+      "actual_R09": {
+        "display_rgb_mae": 7.264799364322606,
+        "display_rgb_p90": 16.0
+      },
+      "actual_png_sha256": "89ca21908401dfdb043f7bd67a6929c14fc8e6d618791fd9b3d5729facd76689"
+    }
+  ],
+  "limits": [
+    "Narrow fixed sampled head interior only; not silhouette, facial alignment, rim, full-frame or temporal quality.",
+    "Native mesh normals differ from analytic sphere normals used in the earlier prediction.",
+    "No reference image is used by the renderer."
+  ],
+  "visual_review_pending": false,
+  "visual_decision": "PARTIAL_COLOR_GAIN_SHADOW_BOUNDARY_FAIL",
+  "observations": [
+    "Sampled interior colors improve in all three actual states; face readability and retained metric compensation remain coherent.",
+    "Source shows a broad light face plane with a distinct curved left/lower shadow edge. R09 still has an incorrect diagonal dark field and broad smooth transition.",
+    "Rim is too uniform and bright at the upper edge. Head silhouette, pose/feature vertical offsets and the original-light model remain unapproved."
+  ],
+  "decision": "Retain reproducible palette/normal-field research, not a final shader approval. Keep the shared graph separable from garment repairs; next graphics candidate must address the actual shadow-boundary failure, not simply optimize the mean color."
+}

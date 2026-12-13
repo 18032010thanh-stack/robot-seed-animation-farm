@@ -1,0 +1,77 @@
+{
+  "status": "SOURCE_DENSE_OBSERVATIONS_CANDIDATE_NATIVE_BUILD_ONLY",
+  "source_media_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_frames": [
+    7987,
+    7988,
+    7989,
+    7990,
+    7991,
+    7992,
+    7993,
+    7994
+  ],
+  "source_images": [
+    {
+      "frame": 7987,
+      "sha256": "a51c9868d9e404d04950b247715cb9f28558e90164c83e1b2b4d1d728aa3bea4"
+    },
+    {
+      "frame": 7988,
+      "sha256": "5eb5579b29c65bf194b958d91d693958ed217b6e7ac0f965ac702c837245ba23"
+    },
+    {
+      "frame": 7989,
+      "sha256": "2696551535147c5df4cee34b3d22d1a08ff6f62dc920067e3b09839cbd253af4"
+    },
+    {
+      "frame": 7990,
+      "sha256": "c60a4e950f3e653aedc0018a97423ed4557ffe77936c11fae3b867c97e7f69b5"
+    },
+    {
+      "frame": 7991,
+      "sha256": "52992e1f0cbcef50e7300e2ed169e3a0bf6d826fbfe9f1ebf4a2c9bdcb17719d"
+    },
+    {
+      "frame": 7992,
+      "sha256": "331a304444bf53db30b5eb3fcfac01ceb74918797d5f7fc07eccb6b4200ad3b8"
+    },
+    {
+      "frame": 7993,
+      "sha256": "d47a143aba062d4cdd3f2191b249434e696e4ba0efdd9283b916e7414cb31f61"
+    },
+    {
+      "frame": 7994,
+      "sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1"
+    }
+  ],
+  "observations": {
+    "7987_7988": "Flat mouth, worried/open heavy eyes;7988 mouth is still flat.",
+    "7989": "First small smile, descending upper eyelid and calm brow transition.",
+    "7990": "Low horizontal lid with small dark pupil remnant.",
+    "7991_7994": "Curved closed lids, held smile."
+  },
+  "source_eye_vertical_bbox_y": {
+    "7988": [
+      293,
+      359
+    ],
+    "7989": [
+      312,
+      357
+    ],
+    "7990": [
+      332,
+      355
+    ],
+    "7991": [
+      302,
+      329
+    ]
+  },
+  "bbox_limits": "Source near eye connected dark component maxRGB75, fixed private ROI; antialiasing/steam affects edge. Measurement is diagnostic only, never runtime coordinates.",
+  "cause": "Prior blink constructor fixed the upper lid and raised the pupil bottom; source intermediate upper lid moves down with nearly stationary lower edge. Old grouped thresholds also smiled1frame early and closed1frame late.",
+  "candidate": "Correct state boundaries, add intermediate low-lid state, anchor pupil bottom while upper lid descends. Shared fixed head-local glyph charts and camera/actor transform remain unchanged.",
+  "visual_status": "NOT_RENDERED",
+  "reference_media_redistributed": false
+}

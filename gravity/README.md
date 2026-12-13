@@ -6,6 +6,10 @@ This project reconstructs the entire supplied *What If You Grew Up in 100x Gravi
 
 Start with `CHECKPOINT.json`, then `docs/PRODUCTION.md`, `analysis/source.json`, and `qa/issues.json`. The supplied controller is preserved in `control/`; read its `MASTER.md`. All frame identities use zero-based reference video frame numbers; source time is `frame / 30`. Blender's timeline can use those same integers.
 
+## Active volumetric reconstruction checkpoint
+
+The active result is **VOLUME_R09**, GitHub run49078740594 at commit0252d50a. Seven1920×1080 native keys and the common full-shot garment bake are preserved. **All seven scenes remain visually unapproved.** The exact cache adapter passed; the garment pattern/support failed actual image and native geometry checks. Head color improved locally while the source shadow boundary remains wrong. Read `qa/volume_r09_actual_review.json` and `qa/volume_r09_native_archive.json`. Later sections also preserve earlier V1 history; they are not current scene approvals.
+
 ## Current production decision
 
 Observed: outlined drawn characters, cel shadow shapes, expressive faces and hands, perspective environments, atmosphere, bloom and extensive action. The original authoring software is unknown. The recreation will use actual Blender geometry/curves/materials and camera rendering. The old `staging/` custom Cairo/PIL render engine is preserved as prior work and is not a native-render quality baseline.

@@ -1,0 +1,63 @@
+{
+  "solver": {
+    "nfev": 120,
+    "success": false,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "cost": 57.184647732382246,
+    "seconds": 48.844172484999945,
+    "budget_nfev": 120,
+    "single_optimization": true
+  },
+  "training_max_normalized_error": 6.371073670728628,
+  "training_max_forearm_angle_error_degrees": 2.113603843154376,
+  "analytic_50_frame_check": {
+    "max_point_step_m_per_frame": {
+      "pelvis": 0.1133340044907278,
+      "chest": 0.1191236632220982,
+      "head": 0.11907377359996847,
+      "shoulder_l": 0.12557192043206516,
+      "shoulder_r": 0.11343558717570504,
+      "elbow_l": 0.23403667139344994,
+      "elbow_r": 0.30976391112772483,
+      "wrist_l": 0.20027860016377022,
+      "wrist_r": 0.3034142558180876,
+      "knee_l": 0.0761241810723097,
+      "knee_r": 0.10970913395883476,
+      "ankle_l": 0.0,
+      "ankle_r": 0.0
+    },
+    "max_length_error_m": 3.3306690738754696e-16,
+    "max_reach_residual_m": 0.0,
+    "plant_displacement_m": 0.0,
+    "camera_source_sha256": "ae3174143e288b4ff4fe43e4e6ac6897eefebbf000d39e252195e53f62637a8c"
+  },
+  "bound_hits": [
+    {
+      "frame": 8296,
+      "control": "torso_slope_y",
+      "value": -0.9989904665134721,
+      "bounds": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "frame": 8296,
+      "control": "shoulder_yaw",
+      "value": 0.6496032259748574,
+      "bounds": [
+        -0.65,
+        0.65
+      ]
+    },
+    {
+      "frame": 8304,
+      "control": "shoulder_yaw",
+      "value": 0.6494299014349098,
+      "bounds": [
+        -0.65,
+        0.65
+      ]
+    }
+  ]
+}

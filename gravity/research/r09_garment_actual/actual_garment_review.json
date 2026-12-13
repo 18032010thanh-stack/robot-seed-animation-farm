@@ -1,0 +1,185 @@
+{
+  "version": "gravity_r09_actual_garment_review_1",
+  "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+  "commit": "0252d50a2ad89fe32faa5a27cbd10627a3e46907",
+  "status": "FAIL_ACTUAL_GARMENT_SOURCE_MATCH",
+  "image_render_origin": "Verified GitHub Blender4.3.2 artifacts; no local render",
+  "component_gates": {
+    "cache_content_attachment_and_world_transform": "PASS_EXACT_ALL7",
+    "runtime_no_cloth_no_garment_armature": "PASS",
+    "source_upper_pattern_neckline_and_sleeve_fidelity": "FAIL",
+    "pinned_sleeve_target_fidelity": "FAIL_SOFT095_SPRINGS",
+    "kinematic_pattern_post_subdivision_clearance": "FAIL",
+    "cloth_base_to_final_subdivision_clearance": "FAIL",
+    "source_lower_panel_drape": "FAIL",
+    "native_constant_normal_solidify_spike_fix": "PASS_AT7_KEYS_ONLY",
+    "whole_shot_temporal_visual_quality": "NOT_REVIEWED_NO_R09_MOTION_RENDER",
+    "hand_grasp_face_skin_staging": "KNOWN_PRIOR_FAILURES_NOT_GARMENT_REGRESSIONS"
+  },
+  "evidence": [
+    {
+      "frame": 7954,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F007954.png",
+      "source_sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F007954.png",
+      "render_sha256": "32ea4aebc856b481aaf44935b80865552ec46d2f2cee27395c1317a7252cbe31",
+      "status": "FAIL",
+      "observed": [
+        "White skin patch breaks the visible near sleeve shoulder cap around pixel636,1048.",
+        "Neckline descends below the lower image border; source has a broad visible curved shoulder/neck opening.",
+        "Far shoulder cap looks detached from the visible arm."
+      ],
+      "qualification": "Near/far body staging and head-neck anatomical proportions already differed in R06. R09 does not resolve them; white patch is now ray-confirmed skin in front of cloth."
+    },
+    {
+      "frame": 7969,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F007969.png",
+      "source_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F007969.png",
+      "render_sha256": "5403bc507f20f5fab69c5f1233785308107d1075513d1468cd86ecc454822c07",
+      "status": "FAIL",
+      "observed": [
+        "Narrow gray and black strips descend to bottom-center around1036\u20131067,1028\u20131040 instead of a coherent visible front panel.",
+        "Near shoulder and triceps are largely bare; source shows a coherent sleeve/neckline boundary.",
+        "Source two front hand clusters, finger articulation, bowl occlusion and nails remain mismatched; they are unchanged hand/pose issues."
+      ],
+      "qualification": "R06 already had exposed shoulder and a wrong sleeve cap. The R09 garment redistributes that failure into collapsed sleeve and narrow panels; this is not a newly introduced hand or camera error."
+    },
+    {
+      "frame": 7994,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F007994.png",
+      "source_sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F007994.png",
+      "render_sha256": "147c8261a8da427a6ae52b92904aa1ef552035e06e7d9f23b10cc829ed3fe26d",
+      "status": "FAIL",
+      "observed": [
+        "Left cuff binding is exposed as a wing behind the shoulder at664,785; right outline/cap also forms a doubled dark edge near1185,750.",
+        "Front neck opening and lower cloth folds remain sharply separated from arm skin.",
+        "Bowl framing and the uncurling hand pose remain known prior failures."
+      ],
+      "qualification": "No full motion or temporal quality pass can be inferred from this last key."
+    },
+    {
+      "frame": 8058,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F008058.png",
+      "source_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F008058.png",
+      "render_sha256": "618734b1fcb5a8fd498fe398164022a215ce3c6f69b99d0de7241d604226b498",
+      "status": "FAIL_WITH_LOCAL_PROGRESS",
+      "observed": [
+        "Front cloth is more visible ahead of the pelvis than R08.",
+        "Hem gathers into a small central pouch rather than the broad diagonal source drape across the raised knees.",
+        "Sleeves retract toward shoulder roots and upper arms are nearly bare.",
+        "Internal dark outline segments remain at the sleeve root and neck."
+      ],
+      "qualification": "Forward cloth is real geometry improvement, not a whole-garment or contact pass. Root owns head shading review."
+    },
+    {
+      "frame": 8064,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/r05m_lower_full/stroke_evidence/SOURCE_F008064.png",
+      "source_sha256": "8336a211d3fae3e51b7859b32ba101f5c070caa455cd95a4c7124f46840d0d50",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F008064.png",
+      "render_sha256": "ff77bdd604b70773879db1af8a68e31263242f86c9b3e91218783ec469ec3562",
+      "status": "FAIL",
+      "observed": [
+        "No recurrence of the old R05 meter-long Solidify spike at this key.",
+        "Central pouch, retracted cuffs and narrow neckline persist.",
+        "Dark internal strips at left sleeve are present even with constant-normal Solidify."
+      ],
+      "qualification": "Old spike fix is preserved. The new visible failure is not diagnosed as the former even-offset singularity."
+    },
+    {
+      "frame": 8087,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F008087.png",
+      "source_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F008087.png",
+      "render_sha256": "29f738c8076fa538304047e49ba1de368f6f89c70885547b3a2f5d464f6c09ea",
+      "status": "FAIL",
+      "observed": [
+        "Lower panel remains pinched below the belly and cannot reproduce the source broad drape.",
+        "Left sleeve collapses close to its root.",
+        "Effect overlay partly occludes garment; only visible surfaces are judged."
+      ],
+      "qualification": "Post-subdivision left sleeve has8 sampled inside vertices, max45.78mm; raw cloth sleeve interior samples were0, so base cloth checks alone missed the rendered surface risk."
+    },
+    {
+      "frame": 8117,
+      "source_path": "/workspace/scratch/21938aeb3c20/private_qa/reference_keys/SOURCE_F008117.png",
+      "source_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "render_path": "/workspace/scratch/21938aeb3c20/private_qa/r09_keys/GRAVITY_VOLUME_R09_F008117.png",
+      "render_sha256": "89ca21908401dfdb043f7bd67a6929c14fc8e6d618791fd9b3d5729facd76689",
+      "status": "FAIL",
+      "observed": [
+        "Source has a broad hanging front shirt silhouette; actual cloth is a compact central fold among exposed thighs.",
+        "Left cuff remains retracted; a dark sleeve-root contour and bare upperarm persist.",
+        "The lower edge remains behind parts of the source-required broad cover region."
+      ],
+      "qualification": "No pose or camera changes are proposed to hide this garment error."
+    }
+  ],
+  "findings": [
+    {
+      "finding": "Cache adapter preserves all authored cached deformation exactly",
+      "evidence": "All4objects x7states have rawkey0m,evaluatedlocal0m,worldmatrix0 difference. Embedded source-frame eval_time also matches.",
+      "implication": "Do not rebake per chunk or change reparenting to cure a garment-design failure."
+    },
+    {
+      "finding": "Sleeve near-hard weights are not attached boundaries",
+      "evidence": "36pins1 have max2.149076e-7m drift;96pins.95 drift max.279117m at7969 and.426011m at8117. CuffL center moves from nominal.258upperarm length to.098at7969 and.0488at8087.",
+      "implication": "A sewn cuff/support must use a rigorously verified kinematic support rule; changing global gravity/stiffness is not a root fix."
+    },
+    {
+      "finding": "Hard pinning the current sleeve would lock an invalid target",
+      "evidence": "WithoutCloth, evaluatedSleeve intrudes into nativeArmHand up to.102473m cup7994 and.086861m rise8117. Raw cage already intrudes, so this is not only postSubdiv shrink.",
+      "implication": "Repair upper rest-space surface/semantic skinning before considering hard support."
+    },
+    {
+      "finding": "Forced side-port construction creates long invalid material spans",
+      "evidence": "Canonicalneutral edges67\u201384=.547981m and51\u201368=.545538m beforephysics; overwrite12side-grid vertices toellipse while adjacentbody rows remain low.",
+      "implication": "Rebuild side-port panel topology with a regular upper surface; do not add arbitrary full-body garment fullness."
+    },
+    {
+      "finding": "Neck strip originates in the supported pattern, not cache drift",
+      "evidence": "All24neckboundary points have identicalkinematic/clothprojection; cup7969 fullboundarybbox reachesy1235.16. Ray1036,1040 firsthitsGravityNeckBinding;1053,1038 hitsGravityShirt;1067,1028 hitsGravityShirt_outline.",
+      "implication": "The visible strips comprise real cloth/binder/hull geometry. A shader-only or hull-only patch cannot restore the intended neckline."
+    },
+    {
+      "finding": "Render subdivision reintroduces some sleeve penetration",
+      "evidence": "At8087 rawL cloth sleeve0inside vs8 postSubsurf/Solidify verticesinside max.045783m; at8058 rawR sleeve0inside vs5post verticesmax.015574m.",
+      "implication": "Evaluate final surface, not only410cagevertices or free-front nearest-normal probes."
+    }
+  ],
+  "next_private_candidate": {
+    "scope": "One rest-space upper surface/support rule with stable cuff/neck targets, regular port topology, and a separately bounded lower cloth response. Retain58bones,poses,camera,cache pipeline.",
+    "prerequisite": "Upper kinematic postSubsurf clearance and boundary-goal fidelity must pass before a new bake.",
+    "forbidden_shortcuts": [
+      "No screen-coordinate patches",
+      "No increasing global fullness to camouflage wrong ports",
+      "No pin.95\u21921 alone on current invalid sleeves",
+      "No re-render claim before GitHub"
+    ]
+  },
+  "primary_documentation": [
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.ClothSettings.html",
+      "claim": "pin_stiffness is target-position spring stiffness; allowed0\u201350. Existingactualsetting1.0.",
+      "ref": "turn815545869search0"
+    },
+    {
+      "url": "https://docs.blender.org/manual/zh-hant/4.3/physics/cloth/settings/shape.html",
+      "claim": "Pin weight controls how strongly a vertex is pinned. DynamicMesh changes restshape eachframe; existingcandidateFalse retainsfirstframe rest.",
+      "ref": "turn670048023search0"
+    }
+  ],
+  "limitations": [
+    "Inside counts are three-ray parity plus negative nearest-normal diagnostics; they are not a complete exact surface intersection certificate.",
+    "All7actualimages were inspected, but noR09continuousclip hasbeenrendered/reviewed.",
+    "Source shoulders and body staging differ beforeR09; garment changes alone cannot establish source identity."
+  ],
+  "receipts": {
+    "native_geometry_diagnosis.json": "e16abc51dabef0530c38d9a5d619919d271677d4db0dff4b76e6f28617825804",
+    "pin_and_pattern_mechanism.json": "f1211a2c74b7c6956b1bb4136d95b3895bf1f570f8104e667d147a833e9cff94",
+    "check_native.py": "b3e0f8bee715c085e423a13b0c1c50d89b3774275db33fb7490b3c6e55d29d0f",
+    "check_pin_mechanism.py": "1abf958807c88ba5b3f1f7d426919a8d737f51f33a7f8c56b29dd4656f30cbcc"
+  }
+}

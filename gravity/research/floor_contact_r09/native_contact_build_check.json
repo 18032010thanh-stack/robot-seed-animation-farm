@@ -1,0 +1,160 @@
+{
+  "version": "gravity_private_floor_local_contact_ao_candidate_1",
+  "status": "PRIVATE_NATIVE_CONTACT_ISOLATION_NOT_VISUAL_PASS",
+  "materials": [
+    {
+      "original_material": "ChamberSurfaceArtwork_mat_293_basin_shadow",
+      "candidate_material": "ChamberSurfaceArtwork_mat_293_basin_shadow_local_contact_resear",
+      "old_distance_m": 0.6499999761581421,
+      "new_distance_m": 0.08,
+      "authored_basin_shadow_preserved": true,
+      "ao_strength_unchanged": true
+    }
+  ],
+  "affected_objects": [
+    "fill_01105"
+  ],
+  "added_geometry": 0,
+  "camera_or_image_inputs": 0,
+  "added_view_layers": 0,
+  "added_lights": 0,
+  "directional_cast_shadow_implemented": false,
+  "reason": "Actual under-foot area is too dark while far foreground is close; isolate existing body-sized AO before adding directional shadow.",
+  "source_blend_sha256": "aa2c161c0c5fa19ad85de4d6713b934dd989ce6cb4b461d9f8f7374afb1cd454",
+  "unchanged_camera_geometry_rig_lights": true,
+  "material_chains": [
+    {
+      "material": "ChamberSurfaceArtwork_mat_293_basin_shadow_local_contact_resear",
+      "authored_basin_group": [
+        "GravityBasinFloorShadowR08E"
+      ],
+      "additional_ao_distance": 0.07999999821186066,
+      "additional_factor_min": 0.41999998688697815,
+      "emission_target": "Emission",
+      "pigment_source_node": "Mix (Legacy).006"
+    }
+  ],
+  "physical_lights": {
+    "Warm chamber key": {
+      "type": "AREA",
+      "location": [
+        -3.0,
+        -4.0,
+        7.0
+      ],
+      "energy": 650.0
+    },
+    "Cool chamber fill": {
+      "type": "AREA",
+      "location": [
+        4.0,
+        -1.0,
+        4.0
+      ],
+      "energy": 160.0
+    }
+  },
+  "outline_ray_visibility": {
+    "GravityShirt_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityConnectedPants_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityFoot.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe1.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe2.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe3.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe4.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe5.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityArmHand.L_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityFoot.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe1.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe2.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe3.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe4.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityToe5.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityArmHand.R_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    },
+    "GravityHeadVolume_outline": {
+      "visible_shadow": false,
+      "visible_diffuse": false,
+      "visible_glossy": false
+    }
+  },
+  "feet": [
+    {
+      "name": "GravityFoot.L",
+      "world_min_z": 0.008299614302814007,
+      "world_max_z": 0.1861366331577301
+    },
+    {
+      "name": "GravityFoot.R",
+      "world_min_z": 0.00829992163926363,
+      "world_max_z": 0.18613693118095398
+    }
+  ],
+  "renders": 0,
+  "new_simulations": 0,
+  "source_image_inputs": 0,
+  "limitation": "No pixel output produced. Short-range contact appearance and remaining source mismatch require an actual GitHub comparison; no directional-shadow pipeline justified yet."
+}

@@ -1,0 +1,1170 @@
+{
+  "schema": "gravity-bowl-local-front-hold-native/2",
+  "status": "REJECTED_HARD_CONSTRAINTS",
+  "trial_kind": "ONE_CAUSAL_EVALUATOR_CORRECTION_SAME_HYPOTHESIS_AND_BOUNDS",
+  "invalid_previous_trial": "invalid_sign_trial/trial_classification.json",
+  "corrections": [
+    "Forearm twist uses negative atan2 roll about local Y.",
+    "Every complete-shell global distance sign uses three-ray parity; nearest triangle supplies only distance magnitude and contact normal."
+  ],
+  "candidate_count": 1,
+  "random_restarts": 0,
+  "global_trajectory_solves": 0,
+  "over_lip_started": false,
+  "budget": {
+    "unique_native_evaluations": 800,
+    "seconds": 240.0,
+    "main_steps": 18
+  },
+  "actual_unique_native_evaluations": 800,
+  "actual_detail_native_evaluations": 2,
+  "elapsed_seconds": 193.51445589499963,
+  "selected_evaluation": 792,
+  "optimizer": {
+    "optimizer_success": false,
+    "status": "BUDGET_REACHED",
+    "message": "One candidate stopped at its declared evaluation/time budget."
+  },
+  "initial_parameters": [
+    -0.105,
+    -0.105,
+    -0.17,
+    -0.3,
+    0.0,
+    0.0,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.0,
+    0.8,
+    0.4,
+    0.1,
+    0.45,
+    0.35,
+    0.105,
+    -0.105,
+    -0.17,
+    -0.3,
+    0.0,
+    0.0,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.1,
+    0.2,
+    0.25,
+    0.0,
+    0.8,
+    0.4,
+    0.1,
+    0.45,
+    0.35
+  ],
+  "parameter_lower_bounds": [
+    -0.205,
+    -0.3,
+    -0.28,
+    -0.75,
+    -0.55,
+    -0.55,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.2,
+    -0.15,
+    -0.25,
+    -0.3,
+    0.0,
+    0.0,
+    0.045,
+    -0.3,
+    -0.28,
+    -0.75,
+    -0.55,
+    -0.55,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.15,
+    0.0,
+    0.0,
+    -0.2,
+    -0.15,
+    -0.25,
+    -0.3,
+    0.0,
+    0.0
+  ],
+  "parameter_upper_bounds": [
+    -0.045,
+    -0.045,
+    -0.09,
+    0.3,
+    0.55,
+    0.55,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    0.2,
+    1.4,
+    1.15,
+    1.15,
+    1.6,
+    1.4,
+    0.205,
+    -0.045,
+    -0.09,
+    0.3,
+    0.55,
+    0.55,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    1.25,
+    1.5,
+    1.25,
+    0.2,
+    1.4,
+    1.15,
+    1.15,
+    1.6,
+    1.4
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "native_runtime": {
+    "blender": "4.3.2",
+    "native_sha256": "9a19a9dd55e9a28f03f69c61137ded615dd9799aade78cd3d2452bffcd0003ec",
+    "bone_count": 58,
+    "subdivision": {
+      "type": "CATMULL_CLARK",
+      "levels": 1,
+      "render_levels": 1,
+      "quality": 3,
+      "use_limit_surface": true,
+      "boundary_smooth": "ALL",
+      "uv_smooth": "PRESERVE_BOUNDARIES"
+    },
+    "nails": 8,
+    "corrected_sign_precheck": {
+      "known_outside_upper_arm": {
+        "point": [
+          -0.5340278148651123,
+          0.3652006983757019,
+          0.14025498926639557
+        ],
+        "three_ray_votes": [
+          false,
+          false,
+          false
+        ],
+        "inside": false,
+        "signed_gap_m": 0.42711323499679565,
+        "expected_inside": false
+      },
+      "known_inside_thumb": {
+        "point": [
+          0.04103965684771538,
+          -0.14694254100322723,
+          -0.04577901214361191
+        ],
+        "three_ray_votes": [
+          true,
+          true,
+          true
+        ],
+        "inside": true,
+        "signed_gap_m": -0.012525239028036594,
+        "expected_inside": true
+      }
+    },
+    "signed_distance_method": "3ray_parity_not_closest_face_normal"
+  },
+  "source_hashes": {
+    "anatomy.json": "c842d8639b8f7bc60e4096e6d4a171a2660f1954d5697a69b4b40273a783d4e4",
+    "fk.py": "de7fc87f114ce427431ae048b4414ac9e74a122971ddbba30ea55a6c99e94eaf",
+    "transport.py": "71ceeb6bc67923d9c6e007bd8257ef740d40cbb5efca9b7fdc7a1a8415d9d62b",
+    "native_server.py": "64d1c6d625482c0e6cdbf0f76464fd23ac4ad57429e39063ca4d8baf6aaf6822",
+    "solve_front_hold.py": "c3e07b72651e1ed1b2dd6bfdc8704103b96f956999f13b23c6e214a95d161c9f"
+  },
+  "hard_failures": [
+    "l_skin_inside_closed_bowl_shell",
+    "l_finger3_contact_normals",
+    "l_hand_bowl_proper_triangle_crossings",
+    "l_hand_self_crossings",
+    "r_skin_inside_closed_bowl_shell",
+    "r_support_normals",
+    "r_hand_bowl_proper_triangle_crossings",
+    "r_hand_self_crossings",
+    "GravityNail4.R_dorsal_facing"
+  ],
+  "native_check": {
+    "sides": {
+      "l": {
+        "vertices": 3766,
+        "minimum_signed_bowl_gap_m": -0.01207076758146286,
+        "minimum_signed_other_hand_gap_m": 0.06261126697063446,
+        "contacts": {
+          "1": {
+            "required": false,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              3246,
+              1805,
+              1807,
+              3245,
+              1806,
+              442
+            ],
+            "gaps_m": [
+              0.0004148930311203003,
+              0.0005277536110952497,
+              0.0022718310356140137,
+              0.0049060978926718235,
+              0.005174275953322649,
+              0.005517682991921902
+            ],
+            "opposed_normal_dots": [
+              -0.9797232747077942,
+              -0.9711900949478149,
+              -0.8436586856842041,
+              0.16691436246037483,
+              -0.9572521448135376,
+              -0.9486479163169861
+            ]
+          },
+          "2": {
+            "required": true,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              564,
+              3371,
+              2052,
+              2053,
+              2055,
+              2054
+            ],
+            "gaps_m": [
+              0.0007194820791482925,
+              0.0007262376020662487,
+              0.0010479983175173402,
+              0.0011575262760743499,
+              0.0015072074020281434,
+              0.0018512541428208351
+            ],
+            "opposed_normal_dots": [
+              -0.6102743614464998,
+              -0.6486441940069199,
+              -0.5851257992908359,
+              -0.6130960881710052,
+              -0.6035696687176824,
+              -0.5234765317291021
+            ]
+          },
+          "3": {
+            "required": true,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              2300,
+              685,
+              2315,
+              686,
+              3502,
+              3503
+            ],
+            "gaps_m": [
+              0.000411037151934579,
+              0.0008515665540471673,
+              0.0013544883113354445,
+              0.0015363580314442515,
+              0.0018353669438511133,
+              0.0023700499441474676
+            ],
+            "opposed_normal_dots": [
+              -0.9511989951133728,
+              -0.9166164696216583,
+              -0.1276572309434414,
+              -0.86385078728199,
+              -0.1477099834010005,
+              -0.040934838354587555
+            ]
+          },
+          "4": {
+            "required": false,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              3627,
+              2561,
+              3628,
+              2559,
+              2544,
+              807
+            ],
+            "gaps_m": [
+              0.002488639671355486,
+              0.00266760541126132,
+              0.003768540220335126,
+              0.004360151942819357,
+              0.0044860090129077435,
+              0.004693822003901005
+            ],
+            "opposed_normal_dots": [
+              -0.9120109640061855,
+              -0.8936958061531186,
+              -0.7790675200521946,
+              -0.8336205370724201,
+              -0.8524922095239162,
+              -0.8333569206297398
+            ]
+          }
+        },
+        "negative_bowl_vertices": 50,
+        "negative_other_vertices": 0,
+        "palm_or_thumb_support": {
+          "selected_surface_vertices": [
+            2693,
+            3696,
+            287,
+            1527,
+            1523,
+            2725
+          ],
+          "gaps_m": [
+            1.7402187950210646e-05,
+            8.919550600694492e-05,
+            9.648108971305192e-05,
+            -0.00011639644799288362,
+            0.0001243924198206514,
+            -0.0001877306349342689
+          ],
+          "opposed_normal_dots": [
+            0.013335160911083221,
+            -0.08568862592801452,
+            -0.9841916710138321,
+            -0.9892373383045197,
+            -0.9936888217926025,
+            0.3628433048725128
+          ]
+        },
+        "parity_confirmed_vertices_inside_bowl_shell": 50,
+        "inside_closed_bowl_regions": {
+          "thumb": 50
+        }
+      },
+      "r": {
+        "vertices": 3766,
+        "minimum_signed_bowl_gap_m": -0.011012690141797066,
+        "minimum_signed_other_hand_gap_m": 0.06261126697063446,
+        "contacts": {
+          "1": {
+            "required": false,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              1804,
+              3245,
+              3253,
+              442,
+              1821,
+              1805
+            ],
+            "gaps_m": [
+              0.015149625949561596,
+              0.01555629912763834,
+              0.015625519677996635,
+              0.016447508707642555,
+              0.016742974519729614,
+              0.016948655247688293
+            ],
+            "opposed_normal_dots": [
+              -0.9961698651313782,
+              -0.9880029913038015,
+              -0.9863089062273502,
+              -0.8934794068336487,
+              -0.8884113281965256,
+              -0.8825061619281769
+            ]
+          },
+          "2": {
+            "required": true,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              3378,
+              2069,
+              2067,
+              2052,
+              564,
+              563
+            ],
+            "gaps_m": [
+              0.00030804763082414865,
+              0.0008278408786281943,
+              0.0012629303382709622,
+              0.0020415668841451406,
+              0.002645275555551052,
+              0.0029282437171787024
+            ],
+            "opposed_normal_dots": [
+              -0.9631757149472833,
+              -0.9177663791924715,
+              -0.8918331563472748,
+              -0.9223917052149773,
+              -0.8752414584159851,
+              -0.8533075031737098
+            ]
+          },
+          "3": {
+            "required": true,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              685,
+              2298,
+              2299,
+              3494,
+              2315,
+              2300
+            ],
+            "gaps_m": [
+              0.0007075770990923047,
+              0.0010826472425833344,
+              0.0018432897049933672,
+              0.00190587411634624,
+              0.0020168148912489414,
+              0.002149015199393034
+            ],
+            "opposed_normal_dots": [
+              -0.9936363995075226,
+              -0.9657765924930573,
+              -0.9362116288393736,
+              -0.9325038408860564,
+              0.17400143295526505,
+              -0.8842114359140396
+            ]
+          },
+          "4": {
+            "required": false,
+            "patch_vertex_count": 21,
+            "selected_surface_vertices": [
+              2559,
+              3626,
+              3627,
+              2557,
+              2561,
+              806
+            ],
+            "gaps_m": [
+              0.013423120602965355,
+              0.013846023008227348,
+              0.013849838636815548,
+              0.015031520277261734,
+              0.015038711950182915,
+              0.015869533643126488
+            ],
+            "opposed_normal_dots": [
+              -0.8641506545245647,
+              -0.8216486684978008,
+              -0.8212482258677483,
+              -0.699719263240695,
+              -0.6989709362387657,
+              -0.7907606065273285
+            ]
+          }
+        },
+        "negative_bowl_vertices": 55,
+        "negative_other_vertices": 0,
+        "palm_or_thumb_support": {
+          "selected_surface_vertices": [
+            2651,
+            2668,
+            2652,
+            3683,
+            859,
+            2667
+          ],
+          "gaps_m": [
+            9.149896504823118e-05,
+            0.00017182587180286646,
+            -0.000188372956472449,
+            0.0002380570222157985,
+            0.0003081614850088954,
+            0.00039281207136809826
+          ],
+          "opposed_normal_dots": [
+            -0.7927414067089558,
+            0.6115672141313553,
+            -0.6145756300538778,
+            0.8776758555322886,
+            -0.31165172532200813,
+            0.27716779708862305
+          ]
+        },
+        "parity_confirmed_vertices_inside_bowl_shell": 55,
+        "inside_closed_bowl_regions": {
+          "thumb": 55
+        }
+      }
+    },
+    "nails": {
+      "GravityNail1.L": {
+        "minimum_skin_gap_m": 0.0014973190845921636,
+        "maximum_skin_gap_m": 0.0015001427382230759,
+        "dorsal_facing_dot": 0.7112740315496922,
+        "centre": [
+          -0.08802204579114914,
+          -0.23141269385814667,
+          0.14363545179367065
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail1.R": {
+        "minimum_skin_gap_m": 0.0014985974412411451,
+        "maximum_skin_gap_m": 0.0015004562446847558,
+        "dorsal_facing_dot": 0.6899132579565048,
+        "centre": [
+          0.23612923920154572,
+          -0.07603416591882706,
+          0.11012878268957138
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail2.L": {
+        "minimum_skin_gap_m": 0.001499797566793859,
+        "maximum_skin_gap_m": 0.0015062162419781089,
+        "dorsal_facing_dot": 0.3556396337226033,
+        "centre": [
+          -0.12781821191310883,
+          -0.1785791516304016,
+          0.15527266263961792
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail2.R": {
+        "minimum_skin_gap_m": 0.0014992024516686797,
+        "maximum_skin_gap_m": 0.0015007840702310205,
+        "dorsal_facing_dot": 0.6121661141514778,
+        "centre": [
+          0.219925656914711,
+          -0.10375387966632843,
+          0.1357378512620926
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail3.L": {
+        "minimum_skin_gap_m": 0.0014960780972614884,
+        "maximum_skin_gap_m": 0.0015003428561612964,
+        "dorsal_facing_dot": 0.41545718908309937,
+        "centre": [
+          -0.18086791038513184,
+          -0.14034250378608704,
+          0.14592382311820984
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail3.R": {
+        "minimum_skin_gap_m": 0.001499876263551414,
+        "maximum_skin_gap_m": 0.0015007348265498877,
+        "dorsal_facing_dot": 0.6370489131659269,
+        "centre": [
+          0.19563192129135132,
+          -0.13095203042030334,
+          0.14040713012218475
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail4.L": {
+        "minimum_skin_gap_m": 0.0014928883174434304,
+        "maximum_skin_gap_m": 0.0015030668582767248,
+        "dorsal_facing_dot": 0.3496292717754841,
+        "centre": [
+          -0.21557313203811646,
+          -0.09547410905361176,
+          0.10453962534666061
+        ],
+        "canonical_front_visible": true
+      },
+      "GravityNail4.R": {
+        "minimum_skin_gap_m": 0.001496491371653974,
+        "maximum_skin_gap_m": 0.0015047843335196376,
+        "dorsal_facing_dot": 0.2461356818675995,
+        "centre": [
+          0.16590122878551483,
+          -0.16198915243148804,
+          0.11236213147640228
+        ],
+        "canonical_front_visible": true
+      }
+    },
+    "support_pose": {
+      "l": {
+        "wrist": [
+          -0.10962793272765929,
+          -0.13355342354664212,
+          -0.11654714147116038
+        ],
+        "shoulder_support": [
+          -0.42,
+          0.38,
+          0.15
+        ],
+        "elbow_support": [
+          -0.5295705601695119,
+          0.0023403249110779747,
+          -0.32934065356056463
+        ],
+        "forearm_roll_radians": -1.6945251531443166,
+        "wrist_anatomical_basis": [
+          [
+            -0.8477920063823902,
+            -0.26312537174484474,
+            0.46044951151918795
+          ],
+          [
+            0.5225826918704115,
+            -0.26663897237146683,
+            0.8098215782319971
+          ],
+          [
+            -0.09031081923887091,
+            0.9271832058211719,
+            0.36355915443236825
+          ]
+        ],
+        "asset_support_only_not_scene_shoulder_reconstruction": true
+      },
+      "r": {
+        "wrist": [
+          0.12676298783772927,
+          -0.12010138729289041,
+          -0.11708018278129961
+        ],
+        "shoulder_support": [
+          0.42,
+          0.38,
+          0.15
+        ],
+        "elbow_support": [
+          0.5461998015532408,
+          0.012349891828013475,
+          -0.33301864151298477
+        ],
+        "forearm_roll_radians": -1.8568027523655537,
+        "wrist_anatomical_basis": [
+          [
+            -0.7944488030148028,
+            0.45619823024465767,
+            -0.400916792003016
+          ],
+          [
+            -0.5492751602233616,
+            -0.25805118117212095,
+            0.7947995887374839
+          ],
+          [
+            0.25912911405310607,
+            0.8516412170728445,
+            0.45558680800999585
+          ]
+        ],
+        "asset_support_only_not_scene_shoulder_reconstruction": true
+      }
+    },
+    "evaluation": 802,
+    "seconds": 0.2350469829998474,
+    "residual_count": 15848,
+    "sum_squared_residual": 596.324069483681,
+    "local_render": false,
+    "full_evaluated_surfaces": true,
+    "native_pose_max_error": 7.410750794134557e-07,
+    "hand_bowl_crossings": {
+      "l": {
+        "count_up_to_limit": 80,
+        "limit": 80,
+        "truncated": true,
+        "samples": [
+          {
+            "face_a": 4372,
+            "face_b": 648,
+            "point": [
+              -0.11864523589611053,
+              -0.17615234851837158,
+              0.13484534621238708
+            ]
+          },
+          {
+            "face_a": 4372,
+            "face_b": 651,
+            "point": [
+              -0.11817023158073425,
+              -0.17813484370708466,
+              0.13495193421840668
+            ]
+          },
+          {
+            "face_a": 4372,
+            "face_b": 584,
+            "point": [
+              -0.11936037242412567,
+              -0.17762446403503418,
+              0.13342532515525818
+            ]
+          },
+          {
+            "face_a": 4372,
+            "face_b": 587,
+            "point": [
+              -0.11877796053886414,
+              -0.17820687592029572,
+              0.13407838344573975
+            ]
+          },
+          {
+            "face_a": 4371,
+            "face_b": 648,
+            "point": [
+              -0.11979895830154419,
+              -0.1746261864900589,
+              0.13481900095939636
+            ]
+          },
+          {
+            "face_a": 4371,
+            "face_b": 584,
+            "point": [
+              -0.122111976146698,
+              -0.17487286031246185,
+              0.1328468769788742
+            ]
+          },
+          {
+            "face_a": 4370,
+            "face_b": 648,
+            "point": [
+              -0.12179665267467499,
+              -0.1719793826341629,
+              0.1347731053829193
+            ]
+          },
+          {
+            "face_a": 4370,
+            "face_b": 584,
+            "point": [
+              -0.12298498302698135,
+              -0.1739998608827591,
+              0.13266243040561676
+            ]
+          }
+        ]
+      },
+      "r": {
+        "count_up_to_limit": 80,
+        "limit": 80,
+        "truncated": true,
+        "samples": [
+          {
+            "face_a": 7092,
+            "face_b": 852,
+            "point": [
+              0.08567818999290466,
+              -0.1486806422472,
+              0.028196807950735092
+            ]
+          },
+          {
+            "face_a": 7093,
+            "face_b": 852,
+            "point": [
+              0.08371799439191818,
+              -0.15105517208576202,
+              0.029038721695542336
+            ]
+          },
+          {
+            "face_a": 7098,
+            "face_b": 852,
+            "point": [
+              0.08066805452108383,
+              -0.15450900793075562,
+              0.029859444126486778
+            ]
+          },
+          {
+            "face_a": 7099,
+            "face_b": 852,
+            "point": [
+              0.0801672711968422,
+              -0.1549803614616394,
+              0.02979961782693863
+            ]
+          },
+          {
+            "face_a": 7014,
+            "face_b": 468,
+            "point": [
+              0.09462575614452362,
+              -0.15795080363750458,
+              -0.0019568591378629208
+            ]
+          },
+          {
+            "face_a": 7009,
+            "face_b": 468,
+            "point": [
+              0.09302277117967606,
+              -0.15825049579143524,
+              -0.004116810858249664
+            ]
+          },
+          {
+            "face_a": 7008,
+            "face_b": 468,
+            "point": [
+              0.09039227664470673,
+              -0.1587505042552948,
+              -0.007639026269316673
+            ]
+          },
+          {
+            "face_a": 7024,
+            "face_b": 468,
+            "point": [
+              0.0932314544916153,
+              -0.16586509346961975,
+              0.016903208568692207
+            ]
+          }
+        ]
+      }
+    },
+    "hand_hand_crossings": {
+      "count_up_to_limit": 0,
+      "limit": 80,
+      "truncated": false,
+      "samples": []
+    },
+    "self_crossings": {
+      "l": {
+        "count_up_to_limit": 80,
+        "limit": 80,
+        "truncated": true,
+        "samples": [
+          {
+            "face_a": 7154,
+            "face_b": 7219,
+            "point": [
+              -0.05026104673743248,
+              -0.14312861859798431,
+              -0.002914390293881297
+            ]
+          },
+          {
+            "face_a": 7160,
+            "face_b": 7287,
+            "point": [
+              -0.04639242962002754,
+              -0.1475924700498581,
+              0.0007179406238719821
+            ]
+          },
+          {
+            "face_a": 7160,
+            "face_b": 7288,
+            "point": [
+              -0.04597916081547737,
+              -0.14879965782165527,
+              0.0022738457191735506
+            ]
+          },
+          {
+            "face_a": 7160,
+            "face_b": 7289,
+            "point": [
+              -0.04566636309027672,
+              -0.14984369277954102,
+              0.004849829711019993
+            ]
+          },
+          {
+            "face_a": 7156,
+            "face_b": 7281,
+            "point": [
+              -0.0492696575820446,
+              -0.144014373421669,
+              -0.002756271278485656
+            ]
+          },
+          {
+            "face_a": 7157,
+            "face_b": 7281,
+            "point": [
+              -0.0489363968372345,
+              -0.14480088651180267,
+              -0.0023709526285529137
+            ]
+          },
+          {
+            "face_a": 7157,
+            "face_b": 7286,
+            "point": [
+              -0.048288580030202866,
+              -0.14544352889060974,
+              -0.0017377743497490883
+            ]
+          },
+          {
+            "face_a": 7155,
+            "face_b": 7218,
+            "point": [
+              -0.0496702715754509,
+              -0.14372481405735016,
+              -0.0029274476692080498
+            ]
+          }
+        ]
+      },
+      "r": {
+        "count_up_to_limit": 80,
+        "limit": 80,
+        "truncated": true,
+        "samples": [
+          {
+            "face_a": 5579,
+            "face_b": 6817,
+            "point": [
+              0.10283327847719193,
+              -0.17786379158496857,
+              -0.009195297956466675
+            ]
+          },
+          {
+            "face_a": 5579,
+            "face_b": 6754,
+            "point": [
+              0.10212895274162292,
+              -0.17506290972232819,
+              -0.011619430035352707
+            ]
+          },
+          {
+            "face_a": 5579,
+            "face_b": 6822,
+            "point": [
+              0.10283268243074417,
+              -0.17788287997245789,
+              -0.009186006151139736
+            ]
+          },
+          {
+            "face_a": 6819,
+            "face_b": 6951,
+            "point": [
+              0.09973350912332535,
+              -0.1762932389974594,
+              -0.002520147478207946
+            ]
+          },
+          {
+            "face_a": 6816,
+            "face_b": 6951,
+            "point": [
+              0.09861208498477936,
+              -0.17339429259300232,
+              -0.00455579673871398
+            ]
+          },
+          {
+            "face_a": 6816,
+            "face_b": 6950,
+            "point": [
+              0.09782756865024567,
+              -0.17143209278583527,
+              -0.005891922861337662
+            ]
+          },
+          {
+            "face_a": 6815,
+            "face_b": 6944,
+            "point": [
+              0.09546410292387009,
+              -0.16898959875106812,
+              -0.008300445042550564
+            ]
+          },
+          {
+            "face_a": 6815,
+            "face_b": 6950,
+            "point": [
+              0.09782756865024567,
+              -0.17143209278583527,
+              -0.005891923326998949
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "history": [
+    {
+      "unique_native_evaluations": 50,
+      "seconds": 11.806749553999907,
+      "best_square_sum": 1963.5882908772871,
+      "best_min_bowl_gap_m": -0.013118548318743706,
+      "best_min_other_hand_gap_m": 0.05029916763305664
+    },
+    {
+      "unique_native_evaluations": 100,
+      "seconds": 23.40437398299946,
+      "best_square_sum": 1533.3853467677689,
+      "best_min_bowl_gap_m": -0.012509637512266636,
+      "best_min_other_hand_gap_m": 0.057550378143787384
+    },
+    {
+      "unique_native_evaluations": 150,
+      "seconds": 34.78951837999921,
+      "best_square_sum": 1279.1301176711263,
+      "best_min_bowl_gap_m": -0.013017878867685795,
+      "best_min_other_hand_gap_m": 0.061031803488731384
+    },
+    {
+      "unique_native_evaluations": 200,
+      "seconds": 46.871865335999246,
+      "best_square_sum": 1165.79514764949,
+      "best_min_bowl_gap_m": -0.012421811930835247,
+      "best_min_other_hand_gap_m": 0.06504998356103897
+    },
+    {
+      "unique_native_evaluations": 250,
+      "seconds": 60.002307707,
+      "best_square_sum": 1041.994091690997,
+      "best_min_bowl_gap_m": -0.012795669957995415,
+      "best_min_other_hand_gap_m": 0.06926169991493225
+    },
+    {
+      "unique_native_evaluations": 300,
+      "seconds": 72.1102332570008,
+      "best_square_sum": 991.1767479719003,
+      "best_min_bowl_gap_m": -0.012976967729628086,
+      "best_min_other_hand_gap_m": 0.09071500599384308
+    },
+    {
+      "unique_native_evaluations": 350,
+      "seconds": 83.75178717199924,
+      "best_square_sum": 892.4713281167376,
+      "best_min_bowl_gap_m": -0.012184156104922295,
+      "best_min_other_hand_gap_m": 0.0913834348320961
+    },
+    {
+      "unique_native_evaluations": 400,
+      "seconds": 96.0318027079993,
+      "best_square_sum": 824.9877688239638,
+      "best_min_bowl_gap_m": -0.012784329243004322,
+      "best_min_other_hand_gap_m": 0.08282183855772018
+    },
+    {
+      "unique_native_evaluations": 450,
+      "seconds": 108.85177710599964,
+      "best_square_sum": 753.2295783867761,
+      "best_min_bowl_gap_m": -0.01247323490679264,
+      "best_min_other_hand_gap_m": 0.07447364181280136
+    },
+    {
+      "unique_native_evaluations": 500,
+      "seconds": 121.28378642499956,
+      "best_square_sum": 710.4725474819259,
+      "best_min_bowl_gap_m": -0.01197989471256733,
+      "best_min_other_hand_gap_m": 0.06903666257858276
+    },
+    {
+      "unique_native_evaluations": 550,
+      "seconds": 133.53978348300006,
+      "best_square_sum": 696.0014618162843,
+      "best_min_bowl_gap_m": -0.012715148739516735,
+      "best_min_other_hand_gap_m": 0.06614338606595993
+    },
+    {
+      "unique_native_evaluations": 600,
+      "seconds": 145.21639791800044,
+      "best_square_sum": 682.7533278462597,
+      "best_min_bowl_gap_m": -0.012783161364495754,
+      "best_min_other_hand_gap_m": 0.0677046850323677
+    },
+    {
+      "unique_native_evaluations": 650,
+      "seconds": 156.911793923,
+      "best_square_sum": 651.7942279992961,
+      "best_min_bowl_gap_m": -0.011884085834026337,
+      "best_min_other_hand_gap_m": 0.06535954028367996
+    },
+    {
+      "unique_native_evaluations": 700,
+      "seconds": 168.7597906560004,
+      "best_square_sum": 626.0725339377902,
+      "best_min_bowl_gap_m": -0.011609046719968319,
+      "best_min_other_hand_gap_m": 0.0641959011554718
+    },
+    {
+      "unique_native_evaluations": 750,
+      "seconds": 180.63179603900062,
+      "best_square_sum": 613.5626739296614,
+      "best_min_bowl_gap_m": -0.012224541045725346,
+      "best_min_other_hand_gap_m": 0.0633988156914711
+    },
+    {
+      "unique_native_evaluations": 800,
+      "seconds": 193.1079660359992,
+      "best_square_sum": 596.32406948368,
+      "best_min_bowl_gap_m": -0.01207076758146286,
+      "best_min_other_hand_gap_m": 0.06261126697063446
+    }
+  ],
+  "scope_limits": [
+    "Physical contact identities are a stated front-hold hypothesis, not directly measured source finger-pad identities.",
+    "Required contacts use middle/ring distal patches and palm-or-thumb support; other visible pads are not all forced to touch.",
+    "Complete evaluated skins and complete closed bowl are tested; no distance proxy grants acceptance.",
+    "Actual source image and motion comparison still requires GitHub render.",
+    "No new global H0/H1 trial or production edit; no local image rendering."
+  ]
+}

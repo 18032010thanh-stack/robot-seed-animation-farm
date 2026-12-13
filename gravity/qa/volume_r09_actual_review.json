@@ -1,0 +1,74 @@
+{
+  "status": "SHARED_CACHE_TECHNICAL_PASS_GARMENT_AND_FULL_GRAPHICS_FAIL",
+  "run_id": 49078740594,
+  "commit": "0252d50a2ad89fe32faa5a27cbd10627a3e46907",
+  "source_sha256": "61c232dc5bcc8347953307f88301ad7b8fd2c2a92f374e52c780839341f206d9",
+  "source_media_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reviewed_actual_native_frames": [
+    {
+      "frame": 7954,
+      "sha256": "32ea4aebc856b481aaf44935b80865552ec46d2f2cee27395c1317a7252cbe31"
+    },
+    {
+      "frame": 7969,
+      "sha256": "5403bc507f20f5fab69c5f1233785308107d1075513d1468cd86ecc454822c07"
+    },
+    {
+      "frame": 7994,
+      "sha256": "147c8261a8da427a6ae52b92904aa1ef552035e06e7d9f23b10cc829ed3fe26d"
+    },
+    {
+      "frame": 8058,
+      "sha256": "618734b1fcb5a8fd498fe398164022a215ce3c6f69b99d0de7241d604226b498"
+    },
+    {
+      "frame": 8064,
+      "sha256": "ff77bdd604b70773879db1af8a68e31263242f86c9b3e91218783ec469ec3562"
+    },
+    {
+      "frame": 8087,
+      "sha256": "29f738c8076fa538304047e49ba1de368f6f89c70885547b3a2f5d464f6c09ea"
+    },
+    {
+      "frame": 8117,
+      "sha256": "89ca21908401dfdb043f7bd67a6929c14fc8e6d618791fd9b3d5729facd76689"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "native_render_origin": "GitHub Actions, Blender4.3.2,Cycles CPU16samples",
+  "workflow": {
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-13T06:51:06Z",
+    "updated_at": "2026-12-13T06:59:12Z"
+  },
+  "garment_decision": {
+    "visual": "REJECT_CURRENT_PATTERN_AND_UPPER_SUPPORT",
+    "cache_adapter": "PASS_EXACT_ALL7",
+    "cause": "Bad neutral side-port construction and semantic weights generate intersecting kinematic sleeve targets. Soft0.95 pin springs permit sleeve retraction; hard pinning the same bad target is not a correction. Neckline error is already in the supported pattern. Final subdivision can reintroduce penetration.",
+    "reuse": "One bake per complete shot, cache digest/source/rig binding, embedded shape keys, deterministic per-chunk replay and constant-normal thickness are retained.",
+    "next": "Replace garment upper pattern/semantic support, preserve actor rig and poses, validate post-subdivision geometry before baking lower secondary cloth.",
+    "evidence": "research/r09_garment_actual/actual_garment_review.json"
+  },
+  "head_decision": {
+    "status": "PARTIAL_COLOR_GAIN_SHADOW_BOUNDARY_FAIL",
+    "evidence": "qa/volume_r09_head_actual_metrics.json"
+  },
+  "unresolved": [
+    "Cup hand/bowl pose, nail visibility, occlusion and late articulation differ from source.",
+    "Body proportions, shoulder/neck staging, feet/sole contact, source clothing silhouette and internal strokes remain wrong.",
+    "Environment pigment/detail, lighting/rim and floor contact darkening remain unapproved.",
+    "R09 has only seven sparse images. Its101baked garment states are not101rendered or reviewed picture frames."
+  ],
+  "G1_full_graphics": "FAIL",
+  "G2_r09_continuous_motion": "NOT_RENDERED",
+  "G3_full_video": "NOT_PRODUCED",
+  "final_approved_frames": 0,
+  "full_video_qa_passes_completed": 0,
+  "local_blender_render": false,
+  "reference_pixels_used_as_render_input": false,
+  "archive": "qa/volume_r09_native_archive.json"
+}

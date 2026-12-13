@@ -1,0 +1,265 @@
+{
+  "reference_gauge": {
+    "head_radius_m": 0.57,
+    "native_room": true,
+    "floor_z": 0
+  },
+  "fit_status": "BOUNDED_CANDIDATE_NOT_VISUALLY_APPROVED",
+  "base_position": [
+    1.6472085390957558,
+    -4.001221038523744,
+    1.520219786934274
+  ],
+  "right": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "up": [
+    -0.0,
+    0.17715299831526518,
+    0.9841833239736953
+  ],
+  "forward": [
+    0.0,
+    0.9841833239736953,
+    -0.17715299831526518
+  ],
+  "lens_mm": 25.817305029572513,
+  "pixel_offset": [
+    599.9999999999999,
+    371.4469168579721
+  ],
+  "camera_keys": [
+    {
+      "frame": 8266,
+      "pitch_down_radians": 0.0,
+      "lens_scale": 1.0,
+      "pixel_offset_delta": [
+        0.0,
+        0.0
+      ],
+      "rms_static_landmark_error_px": 1.6077746776921858e-13,
+      "max_static_landmark_error_px": 2.2737367544323206e-13,
+      "observed_landmark_count": 7
+    },
+    {
+      "frame": 8272,
+      "pitch_down_radians": 0.0007903351980137295,
+      "lens_scale": 0.9996890910283333,
+      "pixel_offset_delta": [
+        -0.26819190750885097,
+        0.6411027376043384
+      ],
+      "rms_static_landmark_error_px": 0.5900370403196781,
+      "max_static_landmark_error_px": 0.9473768485261845,
+      "observed_landmark_count": 7
+    },
+    {
+      "frame": 8280,
+      "pitch_down_radians": -0.01414879104832597,
+      "lens_scale": 0.9876294465800677,
+      "pixel_offset_delta": [
+        -9.787962359533925,
+        -47.541332654008286
+      ],
+      "rms_static_landmark_error_px": 3.9596132029632174,
+      "max_static_landmark_error_px": 6.805143933564816,
+      "observed_landmark_count": 7
+    },
+    {
+      "frame": 8290,
+      "pitch_down_radians": 0.04208423449716678,
+      "lens_scale": 0.988967995916461,
+      "pixel_offset_delta": [
+        25.221785611778056,
+        -265.0150132235484
+      ],
+      "rms_static_landmark_error_px": 10.790193332918895,
+      "max_static_landmark_error_px": 17.905897254127655,
+      "observed_landmark_count": 6
+    },
+    {
+      "frame": 8296,
+      "pitch_down_radians": 0.10658185744806122,
+      "lens_scale": 1.0388644774359543,
+      "pixel_offset_delta": [
+        92.87167004815191,
+        -343.4823430000656
+      ],
+      "rms_static_landmark_error_px": 14.924134826150487,
+      "max_static_landmark_error_px": 22.717959937782705,
+      "observed_landmark_count": 5
+    },
+    {
+      "frame": 8302,
+      "pitch_down_radians": 0.10243621474719991,
+      "lens_scale": 1.0634254657213444,
+      "pixel_offset_delta": [
+        117.92926818276429,
+        -399.99999999999955
+      ],
+      "rms_static_landmark_error_px": 16.599539744397543,
+      "max_static_landmark_error_px": 26.42648450998046,
+      "observed_landmark_count": 5
+    },
+    {
+      "frame": 8315,
+      "pitch_down_radians": 0.10243621474719991,
+      "lens_scale": 1.0634254657213444,
+      "pixel_offset_delta": [
+        117.92926818276429,
+        -399.99999999999955
+      ],
+      "rms_static_landmark_error_px": 16.599539744397543,
+      "max_static_landmark_error_px": 26.42648450998046,
+      "observed_landmark_count": 5,
+      "hold_from": 8302
+    }
+  ],
+  "max_nfev": 140,
+  "actual_nfev": 17,
+  "solver_success": true,
+  "camera_hypothesis": "One fixed 3D camera centre and room; downward perspective pitch with small focal/filmback controls; final floor centre constrained with initial native wall landmarks",
+  "limitations": [
+    "Nonunique metric/depth/lens gauge.",
+    "Source points are approximate manual semantic landmarks; floor z and native plane geometry are inherited hypotheses.",
+    "Held camera from8302 based dense source evidence; exact end-key fitted parameters do not drift when a tracked feature leaves crop.",
+    "Residuals of native art and perspective mapping remain; not visual approval."
+  ],
+  "landmarks": [
+    {
+      "name": "window_upper_left",
+      "native_design_pixel": [
+        346.5,
+        108.5
+      ],
+      "source_pixel_estimated": [
+        766,
+        440
+      ],
+      "uncertainty_px": 6,
+      "world": [
+        -1.5425635681815486,
+        1.7026097858177849,
+        2.3896175371572106
+      ],
+      "projected": [
+        755.5323892489314,
+        440.8129822590675
+      ],
+      "error_px": 10.499134011405204
+    },
+    {
+      "name": "vault_far_right",
+      "native_design_pixel": [
+        231,
+        175
+      ],
+      "source_pixel_estimated": [
+        421,
+        651
+      ],
+      "uncertainty_px": 18,
+      "world": [
+        -2.870983251219489,
+        1.541731533772353,
+        1.63544668137779
+      ],
+      "projected": [
+        415.31698247044255,
+        633.9389250333054
+      ],
+      "error_px": 17.982685207177223
+    },
+    {
+      "name": "tally_upper_left",
+      "native_design_pixel": [
+        240,
+        174
+      ],
+      "source_pixel_estimated": [
+        450,
+        633
+      ],
+      "uncertainty_px": 14,
+      "world": [
+        -2.7696644846183105,
+        1.5540017419590608,
+        1.6459498404327606
+      ],
+      "projected": [
+        443.08544330455607,
+        631.2959083572725
+      ],
+      "error_px": 7.12144807053468
+    },
+    {
+      "name": "tally_lower_left",
+      "native_design_pixel": [
+        240,
+        285
+      ],
+      "source_pixel_estimated": [
+        431,
+        952
+      ],
+      "uncertainty_px": 14,
+      "world": [
+        -2.8235563386079088,
+        1.5474751695361721,
+        0.34214613650902015
+      ],
+      "projected": [
+        474.23340951032606,
+        954.3048397007028
+      ],
+      "error_px": 43.29480319776829
+    },
+    {
+      "name": "tally_lower_right",
+      "native_design_pixel": [
+        344,
+        285
+      ],
+      "source_pixel_estimated": [
+        781,
+        960
+      ],
+      "uncertainty_px": 18,
+      "world": [
+        -1.6202077806154456,
+        1.693206684269903,
+        0.313651555767942
+      ],
+      "projected": [
+        786.7279189811942,
+        953.7382056869435
+      ],
+      "error_px": 8.486408184511951
+    }
+  ],
+  "final_basin": {
+    "frame": 8315,
+    "native_design_pixel": [
+      453,
+      350
+    ],
+    "world": [
+      -0.2743391331910196,
+      -0.14399999999999835,
+      0.0
+    ],
+    "source_pixel_estimated": [
+      991.0,
+      648.0
+    ],
+    "uncertainty_px": 12,
+    "projected": [
+      996.2213494507916,
+      650.8243411583657
+    ],
+    "error_px": 5.936277711337342
+  },
+  "initial_room_rms_coordinate_error_px": 15.590968259472652
+}

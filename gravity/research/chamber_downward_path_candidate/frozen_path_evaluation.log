@@ -1,0 +1,216 @@
+{
+  "heldout": {
+    "frame": 8292,
+    "excluded_from_fit": true,
+    "points": {
+      "elbow_l": {
+        "source_estimated": [
+          887,
+          113
+        ],
+        "tolerance_px": 24,
+        "projected": [
+          869.7632321124726,
+          28.3570900808715
+        ],
+        "error_px": 86.38013872868113,
+        "error_over_tolerance": 3.5991724470283804
+      },
+      "elbow_r": {
+        "source_estimated": [
+          1310,
+          146
+        ],
+        "tolerance_px": 28,
+        "projected": [
+          1317.5948873731388,
+          106.29277651895364
+        ],
+        "error_px": 40.42704429938482,
+        "error_over_tolerance": 1.443823010692315
+      },
+      "wrist_l": {
+        "source_estimated": [
+          893,
+          344
+        ],
+        "tolerance_px": 15,
+        "projected": [
+          891.1914078928198,
+          352.9014133014581
+        ],
+        "error_px": 9.08329038253922,
+        "error_over_tolerance": 0.6055526921692813
+      },
+      "wrist_r": {
+        "source_estimated": [
+          1240,
+          365
+        ],
+        "tolerance_px": 23,
+        "projected": [
+          1236.5171416476269,
+          363.8980306641075
+        ],
+        "error_px": 3.6530314425066845,
+        "error_over_tolerance": 0.15882745402202977
+      },
+      "palm_l": {
+        "source_estimated": [
+          901,
+          399
+        ],
+        "tolerance_px": 20,
+        "projected": [
+          900.2293884124924,
+          397.29953218907184
+        ],
+        "error_px": 1.8669314381636384,
+        "error_over_tolerance": 0.09334657190818192
+      },
+      "knuckles_l": {
+        "source_estimated": [
+          905,
+          448
+        ],
+        "tolerance_px": 20,
+        "projected": [
+          904.958254630868,
+          420.5295849768672
+        ],
+        "error_px": 27.470446742253806,
+        "error_over_tolerance": 1.3735223371126903
+      },
+      "middle_tip_l": {
+        "source_estimated": [
+          959,
+          516
+        ],
+        "tolerance_px": 20,
+        "projected": [
+          956.8058368297461,
+          516.1991767870188
+        ],
+        "error_px": 2.203184833414057,
+        "error_over_tolerance": 0.11015924167070286
+      },
+      "knee_l": {
+        "source_estimated": [
+          942,
+          552
+        ],
+        "tolerance_px": 25,
+        "projected": [
+          936.6078843226966,
+          543.0100545269942
+        ],
+        "error_px": 10.483035394628763,
+        "error_over_tolerance": 0.41932141578515053
+      },
+      "knee_r": {
+        "source_estimated": [
+          1218,
+          546
+        ],
+        "tolerance_px": 25,
+        "projected": [
+          1229.845353849066,
+          532.4394101440747
+        ],
+        "error_px": 18.005610377052097,
+        "error_over_tolerance": 0.7202244150820839
+      },
+      "ankle_l": {
+        "source_estimated": [
+          855,
+          864
+        ],
+        "tolerance_px": 14,
+        "projected": [
+          820.6228195455177,
+          924.3478017126433
+        ],
+        "error_px": 69.45248525105892,
+        "error_over_tolerance": 4.9608918036470655
+      },
+      "ankle_r": {
+        "source_estimated": [
+          1098,
+          866
+        ],
+        "tolerance_px": 14,
+        "projected": [
+          1055.8405260433467,
+          928.251833335636
+        ],
+        "error_px": 75.18451966960703,
+        "error_over_tolerance": 5.3703228335433595
+      }
+    },
+    "forearm_axes": {
+      "l": {
+        "error_degrees": 0.507007294539424,
+        "tolerance_degrees": 7
+      },
+      "r": {
+        "error_degrees": 5.116625006351982,
+        "tolerance_degrees": 9
+      }
+    },
+    "structural_residuals_m": {
+      "leg_reach_l": 0.0,
+      "leg_reach_r": 0.0,
+      "spine_reach": 0.0
+    }
+  },
+  "room_max": [
+    [
+      8286,
+      66.27629947777392
+    ],
+    [
+      8290,
+      85.88070811620283
+    ],
+    [
+      8292,
+      66.3551173289995
+    ],
+    [
+      8296,
+      16.66827116935461
+    ],
+    [
+      8304,
+      9.711318861365077
+    ]
+  ],
+  "camera_change": 0.0,
+  "gate": {
+    "scope": [
+      8266,
+      8315
+    ],
+    "status": "FAIL_DO_NOT_BUILD_OR_RENDER",
+    "analytic_build_eligible": false,
+    "AssetReady": false,
+    "training_max_error_over_tolerance": 6.371073670728628,
+    "heldout_max_error_over_tolerance": 5.3703228335433595,
+    "nominal_train_and_holdout_limit": 2.5,
+    "max_chain_length_error_m": 3.3306690738754696e-16,
+    "max_chain_reach_residual_m": 0.0,
+    "planted_ankles_displacement_m": 0.0,
+    "exact_source_soles_contact_verified": false,
+    "camera_changed": false,
+    "blocking_causes": [
+      "Frozen camera time interpolation misses static room/feet at intermediate frames; this cannot be repaired by planted-leg pose controls.",
+      "Continuous control curves still traverse ambiguous arm-depth branches quickly. C1 continuity and fixed bone lengths do not prove correct motion.",
+      "Solver reached the single120-evaluation budget; off-crop shoulder/neck poses remain inferred and some bounds are active."
+    ],
+    "native_scene_build_performed": false,
+    "native_scene_render_performed": false,
+    "graphics_pass": false,
+    "motion_pass": false,
+    "next_causal_action_not_executed": "Validate/re-time only the frozen spatial camera path against dense static room landmarks, then constrain actor depth branch continuity; do not change focal length/gauge/proportions or slide planted feet."
+  }
+}

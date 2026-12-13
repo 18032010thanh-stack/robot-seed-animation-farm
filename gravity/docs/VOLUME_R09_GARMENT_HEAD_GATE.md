@@ -27,3 +27,9 @@ Compare exact source and actual native keys. Evaluate the shirt as a continuous 
 For head pigment, compare all three8058/8087/8117 states against R08 and source: shape of shadow region, forehead transition, cheek/chin tonal grouping, rim interaction and unchanged expression readability. An average-color improvement cannot overrule an obviously wrong shadow boundary.
 
 A successful workflow or cache is technical preservation only. If either visible change regresses, reject that component independently. If major shape failures remain, record them and change the responsible construction method; do not open a long render of the same flawed geometry. Continuous clips and real changing-camera scenes are still required before any final scene acceptance. Final-approved frame count remains0.
+
+## Observed result — 2026-12-13
+
+Run49078740594 completed seven native keys and preserved seven scenes plus the common native garment cache in draft checkpoint480168114. All seven keys were directly reviewed. Cache attachment and replay are exact, but garment graphics FAIL: the kinematic sleeve pattern already intersects the arms and soft pins retract it toward the shoulders. A hard-pin-only change would lock the invalid geometry. Source neckline and lower-panel drape also fail. See `../research/r09_garment_actual/actual_garment_review.json`.
+
+The head interior RGB error improves in all three measured actual frames, including the previously held-out state. The actual shadow boundary remains incorrect. This is a retained research/color gain, not a shader or scene PASS. See `../qa/volume_r09_head_actual_metrics.json`. No R09 continuous clip or full film has been rendered.

@@ -1,0 +1,27 @@
+{
+  "scope": [
+    8266,
+    8315
+  ],
+  "status": "FAIL_DO_NOT_BUILD_OR_RENDER",
+  "analytic_build_eligible": false,
+  "AssetReady": false,
+  "training_max_error_over_tolerance": 6.371073670728628,
+  "heldout_max_error_over_tolerance": 5.3703228335433595,
+  "nominal_train_and_holdout_limit": 2.5,
+  "max_chain_length_error_m": 3.3306690738754696e-16,
+  "max_chain_reach_residual_m": 0.0,
+  "planted_ankles_displacement_m": 0.0,
+  "exact_source_soles_contact_verified": false,
+  "camera_changed": false,
+  "blocking_causes": [
+    "Frozen camera time interpolation misses static room/feet at intermediate frames; this cannot be repaired by planted-leg pose controls.",
+    "Continuous control curves still traverse ambiguous arm-depth branches quickly. C1 continuity and fixed bone lengths do not prove correct motion.",
+    "Solver reached the single120-evaluation budget; off-crop shoulder/neck poses remain inferred and some bounds are active."
+  ],
+  "native_scene_build_performed": false,
+  "native_scene_render_performed": false,
+  "graphics_pass": false,
+  "motion_pass": false,
+  "next_causal_action_not_executed": "Validate/re-time only the frozen spatial camera path against dense static room landmarks, then constrain actor depth branch continuity; do not change focal length/gauge/proportions or slide planted feet."
+}
