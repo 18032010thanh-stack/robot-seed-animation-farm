@@ -1,0 +1,255 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64, ubuntu22.04 CyclesCPU16; corrected CUP root animation; V1 R11 authored art skinned to RISE native rig",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "v1-approved-specV2-R10B-cup-root-native-bake-and-R11-skinned-art-CyclesCPU16-1080p",
+  "shared_dependencies": [
+    "volumetric/*.py",
+    "build_volume.py",
+    "native_canvas.py",
+    "room_native.py",
+    "head_native.py",
+    "character_native.py",
+    "legacy_contours/*.py",
+    "render_config.json",
+    "contact_native.py",
+    "rise_fx.py",
+    "prepare_garment.py"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 330,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_CUP_R10B_F007969_007969",
+      "frames": [
+        7969,
+        7969
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_R10B_F007988_007991",
+      "frames": [
+        7988,
+        7991
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_R10B_F007994_007994",
+      "frames": [
+        7994,
+        7994
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_R10B_F008058_008058",
+      "frames": [
+        8058,
+        8058
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--art-profile",
+        "hybrid_rise",
+        "--art-frames",
+        "8058,8087,8117"
+      ]
+    },
+    {
+      "id": "G_RISE_R10B_F008087_008087",
+      "frames": [
+        8087,
+        8087
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--art-profile",
+        "hybrid_rise",
+        "--art-frames",
+        "8058,8087,8117"
+      ]
+    },
+    {
+      "id": "G_RISE_R10B_F008117_008117",
+      "frames": [
+        8117,
+        8117
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "build_volume.py",
+        "volumetric/illustration.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 100,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--art-profile",
+        "hybrid_rise",
+        "--art-frames",
+        "8058,8087,8117"
+      ]
+    }
+  ]
+}

@@ -232,10 +232,16 @@ def main():
     parser.add_argument('--out',required=True,type=Path);parser.add_argument('--save-scene',action='store_true')
     parser.add_argument('--build-only',action='store_true')
     parser.add_argument('--garment-profile',choices=['kinematic','cloth_cache'],default='kinematic')
+    parser.add_argument('--art-profile',choices=['volume','hybrid_rise'],default='volume')
+    parser.add_argument('--art-frames',help='Optional comma-separated native illustration states; defaults to the requested range')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     scope=(8058,8117) if args.shot=='rise' else (7954,7994)
     if not scope[0]<=args.start<=args.end<=scope[1]:
         raise ValueError('No candidate implementation outside its declared source interval')
+    if args.art_profile=='hybrid_rise' and args.shot!='rise':
+        raise ValueError('V1 authored hybrid illustration is implemented only for RISE')
+    if args.art_frames and args.art_profile!='hybrid_rise':
+        raise ValueError('Art-state selection requires the hybrid RISE profile')
     if not args.build_only and os.environ.get('GITHUB_ACTIONS')!='true':
         raise RuntimeError('User requires all Blender rendering on GitHub Actions')
     args.out.mkdir(parents=True,exist_ok=True)
@@ -250,6 +256,18 @@ def main():
         overlay_scene.frame_start=scope[0];overlay_scene.frame_end=scope[1]
     for frame in range(scope[0],scope[1]+1):
         _frame_state(scene,camera,actor,face,frame,args.shot,keyframe=True)
+    hybrid=None
+    if args.art_profile=='hybrid_rise':
+        from volumetric.illustration import bake_illustration,verify_native_animation
+        art_frames=([int(value) for value in args.art_frames.split(',')]
+                    if args.art_frames else list(range(args.start,args.end+1)))
+        if not set(range(args.start,args.end+1)).issubset(art_frames):
+            raise ValueError('Every requested render frame needs its own native art state')
+        hybrid=bake_illustration(scene,camera,actor,art_frames,
+            pose_callback=lambda frame:_frame_state(scene,camera,actor,face,frame,args.shot))
+        verify_native_animation(hybrid,scene)
+        room['stats']['hybrid_illustration']=hybrid['receipt']
+        scene['pipeline']='V1_authored_native_illustration_skinned_to_3D_rig_in_shared_room_depth'
     for action in bpy.data.actions:
         for fcurve in action.fcurves:
             for point in fcurve.keyframe_points:point.interpolation=('CONSTANT' if fcurve.data_path in ('hide_render','hide_viewport') else 'LINEAR')
@@ -260,7 +278,10 @@ def main():
                       'renderer':'CYCLES','device':'CPU','samples':scene.cycles.samples,
                       'build_seconds':build_seconds,'actor_animation_scope':list(scope),
                       'fx_animation_scope':[args.start,args.end] if args.shot=='rise' else list(scope),
-                      'full_scene_animation_complete':args.shot=='cup' or (args.start,args.end)==scope,
+                      'full_scene_animation_complete':(args.shot=='cup' or (args.start,args.end)==scope)
+                          and (hybrid is None or hybrid['receipt']['full_art_animation_complete']),
+                      'art_profile':args.art_profile,
+                      'art_animation_scope':hybrid['receipt']['art_animation_scope'] if hybrid else 'VOLUMETRIC_RIG',
                       'animation_completeness_scope':'implemented_candidate_components_only_not_source_content_approval',
                       'picture_fps':30,'size':[1920,1080]})
     if args.save_scene:
