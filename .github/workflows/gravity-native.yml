@@ -21,8 +21,10 @@ permissions:
   actions: read
 concurrency:
   group: gravity-native-${{ github.ref }}
-  # Explicit marker is reserved for replacing an observed unexecuted request.
-  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[supersede-queued]') }}
+  # Replacement is explicit and limited to this branch's render group.
+  # Invalid-foundation replacement is used only after a concrete rig/render
+  # defect is recorded; completed artifacts remain available for diagnosis.
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[supersede-queued]') || contains(github.event.head_commit.message, '[replace-invalid-foundation]') }}
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true

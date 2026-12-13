@@ -18,7 +18,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 
-VERSION = "gravity_v1_volume_actor_candidate_2"
+VERSION = "gravity_v1_volume_actor_candidate_2b"
 HEAD_RADIUS = .57
 _EPS = 1.e-8
 _ARM_UPPER, _ARM_FORE = .62, .49
@@ -737,6 +737,7 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     rig=actor['rig']
     if set(bones)!=set(actor['rest_bones']):
         raise RuntimeError('Pose cannot change the actor bone topology')
+    target_matrices={}
     for name,(a,b,parent) in bones.items():
         pb=rig.pose.bones[name];rest=rig.data.bones[name]
         rest_direction=(rest.tail_local-rest.head_local).normalized()
@@ -750,12 +751,30 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
                 rotation=transform.to_quaternion()@yaw@pitch@rest.matrix_local.to_quaternion()
             else:rotation=yaw@pitch@rotation
         matrix=rotation.to_matrix().to_4x4();matrix.translation=a
-        pb.matrix=matrix
+        # Setting PoseBone.matrix against stale evaluated parent matrices
+        # made the original setter depend on the preceding frame. In a
+        # long hierarchy it displaced fingers by entire body lengths.
+        # Convert explicitly using the *desired* parent pose for this
+        # frame. Blender handles inherit-scale rules in this native API.
+        target_matrices[name]=matrix.copy()
+        conversion=({'parent_matrix':target_matrices[parent],
+                     'parent_matrix_local':rig.data.bones[parent].matrix_local}
+                    if parent else {})
+        pb.matrix_basis=rest.convert_local_to_pose(
+            matrix,rest.matrix_local,invert=True,**conversion)
         if keyframe:
             pb.keyframe_insert(data_path='location',frame=frame,group=name)
             pb.keyframe_insert(data_path='rotation_quaternion',frame=frame,group=name)
             pb.keyframe_insert(data_path='scale',frame=frame,group=name)
     bpy.context.view_layer.update()
+    evaluated_head_errors={name:(rig.pose.bones[name].head-a).length
+                           for name,(a,b,parent) in bones.items()}
+    worst_bone=max(evaluated_head_errors,key=evaluated_head_errors.get)
+    worst_error=evaluated_head_errors[worst_bone]
+    residuals['evaluated_bone_head_max']=worst_error
+    if worst_error>1.e-4:
+        raise RuntimeError(f'Evaluated pose target mismatch at F{frame}: '
+                           f'{worst_bone} head residual {worst_error:.8f}')
     if keyframe and rig.animation_data and rig.animation_data.action:
         for curve in rig.animation_data.action.fcurves:
             for point in curve.keyframe_points:point.interpolation='LINEAR'
@@ -767,10 +786,12 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     actor['current_frame']=int(frame)
     rig['source_frame']=int(frame);rig['source_shot']=shot
     rig['gravity_pose_candidate']=True
+    rig['gravity_pose_conversion']='explicit_parent_target_to_local_basis'
     actor['head_world_center']=tuple(actor['head'].matrix_world.translation)
     # This checks rig targets only. Geometric contact/cloth collisions need
     # evaluated meshes and actual image/motion evidence in the QA driver.
     return dict(frame=int(frame),shot=shot,landmarks=actor['landmarks'],
                 head_world_center=actor['head_world_center'],
                 goal_clamp_residuals=residuals,topology_unchanged=True,
+                evaluated_bone_head_max=worst_error,
                 visual_status='NOT_REVIEWED')

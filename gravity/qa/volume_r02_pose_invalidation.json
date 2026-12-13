@@ -1,0 +1,18 @@
+{
+  "status": "INVALID_POSE_HISTORY_DO_NOT_REUSE",
+  "run_id": 49067915628,
+  "commit": "6cb1c0a4cb747d90ad9cb89f781d5a822f50be48",
+  "source_sha256": "be2802e34f0c6effd3b67a9a3992fba4a8831c31152cb137816339af361855f2",
+  "defect": "PoseBone.matrix setter depends on parent evaluated matrix while hierarchy is being updated. Child targets therefore depended on previous pose/frame order.",
+  "diagnostic_max_bone_head_error_by_frame": {
+    "8058": 2.3,
+    "8098": 7.98,
+    "8117": 11.38
+  },
+  "fix": "Build desired armature-space parent matrices explicitly; convert_local_to_pose(...,parent_matrix=desired_parent,parent_matrix_local=parent_rest,invert=True); assign matrix_basis.",
+  "fixed_regression": "qa/volume_r02b_pose_history.json",
+  "visual_approval": false,
+  "reuse_render_frames": false,
+  "replacement_scope": "Same branch render group only; completed artifacts retained for diagnosis.",
+  "official_api": "https://docs.blender.org/api/4.3/bpy.types.Bone.html#bpy.types.Bone.convert_local_to_pose"
+}
