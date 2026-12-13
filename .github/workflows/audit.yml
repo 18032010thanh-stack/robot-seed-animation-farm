@@ -1,0 +1,25 @@
+name: Per Floor | Reopen delivery
+on:
+  push:
+    branches: [dream-house/after-hours]
+    paths: [audit.queue]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -u audit_blends.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: blender-audit.json
+          retention-days: 7
