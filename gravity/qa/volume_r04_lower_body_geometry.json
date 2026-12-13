@@ -1,0 +1,890 @@
+{
+  "status": "READONLY_ACTUAL_R04_LOWER_BODY_GEOMETRY_DIAGNOSIS",
+  "frame": 8058,
+  "blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r04_b003/outputs/volume-0899265de76aada8/rise_8058_8058_animated.blend",
+  "blend_sha256": "d1a2709decf3728041afadb183436b09996207877b75bcedc1942c179edfd2b3",
+  "method": "Read saved actual R04 blend; no modifications/render/save. Trace chosen actual dark pixel rays over actor meshes. Outline near faces transparent and backfaces opaque per material contract. Environment/FX are not in the ray set; absent actor hit does not identify the environment object.",
+  "base_assets": [
+    {
+      "name": "GravityPelvisTrousers",
+      "role": "trouser_pelvis_volume",
+      "base_vertices": 60,
+      "base_faces": 42,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityTrouserLeg.L",
+      "role": "continuous_trouser_knee_volume",
+      "base_vertices": 260,
+      "base_faces": 240,
+      "base_boundary_edges": 40,
+      "base_ngons": 0,
+      "modifier_order": [
+        "ARMATURE",
+        "SOLIDIFY"
+      ],
+      "solidify": [
+        {
+          "thickness": 0.012000000104308128,
+          "offset": 0.0,
+          "use_rim": true,
+          "use_rim_only": false
+        }
+      ]
+    },
+    {
+      "name": "GravityTrouserCuff.L",
+      "role": "trouser_cuff_annulus",
+      "base_vertices": 40,
+      "base_faces": 20,
+      "base_boundary_edges": 40,
+      "base_ngons": 0,
+      "modifier_order": [
+        "ARMATURE",
+        "SOLIDIFY"
+      ],
+      "solidify": [
+        {
+          "thickness": 0.012000000104308128,
+          "offset": 0.0,
+          "use_rim": true,
+          "use_rim_only": false
+        }
+      ]
+    },
+    {
+      "name": "GravityFoot.L",
+      "role": "bare_foot_heel_instep_ball",
+      "base_vertices": 90,
+      "base_faces": 74,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe1.L",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe2.L",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe3.L",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe4.L",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe5.L",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityTrouserLeg.R",
+      "role": "continuous_trouser_knee_volume",
+      "base_vertices": 260,
+      "base_faces": 240,
+      "base_boundary_edges": 40,
+      "base_ngons": 0,
+      "modifier_order": [
+        "ARMATURE",
+        "SOLIDIFY"
+      ],
+      "solidify": [
+        {
+          "thickness": 0.012000000104308128,
+          "offset": 0.0,
+          "use_rim": true,
+          "use_rim_only": false
+        }
+      ]
+    },
+    {
+      "name": "GravityTrouserCuff.R",
+      "role": "trouser_cuff_annulus",
+      "base_vertices": 40,
+      "base_faces": 20,
+      "base_boundary_edges": 40,
+      "base_ngons": 0,
+      "modifier_order": [
+        "ARMATURE",
+        "SOLIDIFY"
+      ],
+      "solidify": [
+        {
+          "thickness": 0.012000000104308128,
+          "offset": 0.0,
+          "use_rim": true,
+          "use_rim_only": false
+        }
+      ]
+    },
+    {
+      "name": "GravityFoot.R",
+      "role": "bare_foot_heel_instep_ball",
+      "base_vertices": 90,
+      "base_faces": 74,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe1.R",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe2.R",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe3.R",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe4.R",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    },
+    {
+      "name": "GravityToe5.R",
+      "role": "bare_toe_volume",
+      "base_vertices": 40,
+      "base_faces": 32,
+      "base_boundary_edges": 0,
+      "base_ngons": 2,
+      "modifier_order": [
+        "ARMATURE"
+      ],
+      "solidify": []
+    }
+  ],
+  "pixels": [
+    {
+      "region": "far_proximal_edge",
+      "requested_pixel": [
+        1080,
+        562
+      ],
+      "sampled_pixel": [
+        1080,
+        561
+      ],
+      "rgb": [
+        10,
+        9,
+        24
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.R_outline",
+        "depth": 9.535915233194828,
+        "normal_dot_ray": 0.4631284028291702,
+        "outline": true,
+        "opaque": true,
+        "polygon": 118
+      },
+      "without_outline_actor_hit": null,
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.48630465567112,
+          "normal_dot_ray": -0.48360891826450825,
+          "outline": true,
+          "opaque": false,
+          "polygon": 137
+        },
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.535915233194828,
+          "normal_dot_ray": 0.4631284028291702,
+          "outline": true,
+          "opaque": true,
+          "polygon": 118
+        }
+      ]
+    },
+    {
+      "region": "central_thigh_root",
+      "requested_pixel": [
+        916,
+        610
+      ],
+      "sampled_pixel": [
+        908,
+        602
+      ],
+      "rgb": [
+        20,
+        20,
+        34
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.R_outline",
+        "depth": 10.027037607040256,
+        "normal_dot_ray": 0.6665699910372496,
+        "outline": true,
+        "opaque": true,
+        "polygon": 490
+      },
+      "without_outline_actor_hit": {
+        "object": "GravityPelvisTrousers",
+        "depth": 10.053558960556984,
+        "normal_dot_ray": -0.2106678617652018,
+        "outline": false,
+        "opaque": true,
+        "polygon": 41
+      },
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.977436364628375,
+          "normal_dot_ray": -0.5770335514098406,
+          "outline": true,
+          "opaque": false,
+          "polygon": 10
+        },
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 10.027037607040256,
+          "normal_dot_ray": 0.6665699910372496,
+          "outline": true,
+          "opaque": true,
+          "polygon": 490
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 10.028246027417481,
+          "normal_dot_ray": -0.41063256189227104,
+          "outline": true,
+          "opaque": false,
+          "polygon": 39
+        },
+        {
+          "object": "GravityPelvisTrousers",
+          "depth": 10.053558960556984,
+          "normal_dot_ray": -0.2106678617652018,
+          "outline": false,
+          "opaque": true,
+          "polygon": 41
+        },
+        {
+          "object": "GravityShirt_outline",
+          "depth": 10.072832034435123,
+          "normal_dot_ray": -0.9341890399809927,
+          "outline": true,
+          "opaque": false,
+          "polygon": 108
+        },
+        {
+          "object": "GravityTrouserLeg.L",
+          "depth": 10.081189755816013,
+          "normal_dot_ray": -0.41064141131937504,
+          "outline": false,
+          "opaque": true,
+          "polygon": 39
+        },
+        {
+          "object": "GravityShirt",
+          "depth": 10.092070125974715,
+          "normal_dot_ray": -0.9341918448917568,
+          "outline": false,
+          "opaque": true,
+          "polygon": 108
+        }
+      ]
+    },
+    {
+      "region": "central_root_lower",
+      "requested_pixel": [
+        910,
+        626
+      ],
+      "sampled_pixel": [
+        909,
+        627
+      ],
+      "rgb": [
+        9,
+        8,
+        23
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.R_outline",
+        "depth": 9.99851636774838,
+        "normal_dot_ray": 0.668993754312396,
+        "outline": true,
+        "opaque": true,
+        "polygon": 488
+      },
+      "without_outline_actor_hit": {
+        "object": "GravityPelvisTrousers",
+        "depth": 10.002319297287613,
+        "normal_dot_ray": -0.8902028668671846,
+        "outline": false,
+        "opaque": true,
+        "polygon": 4
+      },
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.97063824115321,
+          "normal_dot_ray": -0.6741286125034094,
+          "outline": true,
+          "opaque": false,
+          "polygon": 8
+        },
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.99851636774838,
+          "normal_dot_ray": 0.668993754312396,
+          "outline": true,
+          "opaque": true,
+          "polygon": 488
+        },
+        {
+          "object": "GravityPelvisTrousers",
+          "depth": 10.002319297287613,
+          "normal_dot_ray": -0.8902028668671846,
+          "outline": false,
+          "opaque": true,
+          "polygon": 4
+        },
+        {
+          "object": "GravityShirt_outline",
+          "depth": 10.027800359297544,
+          "normal_dot_ray": -0.9456924552796409,
+          "outline": true,
+          "opaque": false,
+          "polygon": 39
+        },
+        {
+          "object": "GravityShirt",
+          "depth": 10.046912998426706,
+          "normal_dot_ray": -0.9421155963791534,
+          "outline": false,
+          "opaque": true,
+          "polygon": 34
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 10.067600080743432,
+          "normal_dot_ray": -0.4792014714330435,
+          "outline": true,
+          "opaque": false,
+          "polygon": 1
+        },
+        {
+          "object": "GravityShirt_outline",
+          "depth": 10.074531023856252,
+          "normal_dot_ray": 0.9421115833101794,
+          "outline": true,
+          "opaque": true,
+          "polygon": 1666
+        }
+      ]
+    },
+    {
+      "region": "near_knee_inner",
+      "requested_pixel": [
+        837,
+        618
+      ],
+      "sampled_pixel": [
+        846,
+        629
+      ],
+      "rgb": [
+        25,
+        25,
+        40
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.L_outline",
+        "depth": 9.86620343849063,
+        "normal_dot_ray": 0.259577851742506,
+        "outline": true,
+        "opaque": true,
+        "polygon": 181
+      },
+      "without_outline_actor_hit": {
+        "object": "GravityTrouserLeg.L",
+        "depth": 9.86689743772149,
+        "normal_dot_ray": -0.18558893725275993,
+        "outline": false,
+        "opaque": true,
+        "polygon": 45
+      },
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 9.730779500678182,
+          "normal_dot_ray": -0.2272041254909709,
+          "outline": true,
+          "opaque": false,
+          "polygon": 179
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 9.792379599064589,
+          "normal_dot_ray": -0.3731930274516344,
+          "outline": true,
+          "opaque": false,
+          "polygon": 64
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 9.86620343849063,
+          "normal_dot_ray": 0.259577851742506,
+          "outline": true,
+          "opaque": true,
+          "polygon": 181
+        },
+        {
+          "object": "GravityTrouserLeg.L",
+          "depth": 9.86689743772149,
+          "normal_dot_ray": -0.18558893725275993,
+          "outline": false,
+          "opaque": true,
+          "polygon": 45
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 10.155463457107544,
+          "normal_dot_ray": 0.3514307402074337,
+          "outline": true,
+          "opaque": true,
+          "polygon": 28
+        },
+        {
+          "object": "GravityShirt_outline",
+          "depth": 10.161231879144907,
+          "normal_dot_ray": -0.45970090106129646,
+          "outline": true,
+          "opaque": false,
+          "polygon": 1
+        },
+        {
+          "object": "GravityShirt_outline",
+          "depth": 10.251423217356205,
+          "normal_dot_ray": 0.5201696478761733,
+          "outline": true,
+          "opaque": true,
+          "polygon": 642
+        }
+      ]
+    },
+    {
+      "region": "near_cuff",
+      "requested_pixel": [
+        830,
+        696
+      ],
+      "sampled_pixel": [
+        836,
+        706
+      ],
+      "rgb": [
+        30,
+        29,
+        41
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityFoot.L_outline",
+        "depth": 9.963572517037392,
+        "normal_dot_ray": 0.11454361159121618,
+        "outline": true,
+        "opaque": true,
+        "polygon": 59
+      },
+      "without_outline_actor_hit": null,
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 9.942063845694065,
+          "normal_dot_ray": -0.5805559232831001,
+          "outline": true,
+          "opaque": false,
+          "polygon": 236
+        },
+        {
+          "object": "GravityFoot.L_outline",
+          "depth": 9.956548869609833,
+          "normal_dot_ray": -0.035229906905442476,
+          "outline": true,
+          "opaque": false,
+          "polygon": 60
+        },
+        {
+          "object": "GravityFoot.L_outline",
+          "depth": 9.963572517037392,
+          "normal_dot_ray": 0.11454361159121618,
+          "outline": true,
+          "opaque": true,
+          "polygon": 59
+        },
+        {
+          "object": "GravityTrouserLeg.L_outline",
+          "depth": 9.975798346102238,
+          "normal_dot_ray": 0.7169280028901994,
+          "outline": true,
+          "opaque": true,
+          "polygon": 517
+        }
+      ]
+    },
+    {
+      "region": "far_cuff",
+      "requested_pixel": [
+        991,
+        700
+      ],
+      "sampled_pixel": [
+        991,
+        704
+      ],
+      "rgb": [
+        30,
+        28,
+        41
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.R_outline",
+        "depth": 9.941514667589217,
+        "normal_dot_ray": 0.6808021422475576,
+        "outline": true,
+        "opaque": true,
+        "polygon": 515
+      },
+      "without_outline_actor_hit": null,
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.907769713085145,
+          "normal_dot_ray": -0.5228572476189584,
+          "outline": true,
+          "opaque": false,
+          "polygon": 235
+        },
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.941514667589217,
+          "normal_dot_ray": 0.6808021422475576,
+          "outline": true,
+          "opaque": true,
+          "polygon": 515
+        }
+      ]
+    },
+    {
+      "region": "floor_left_black_arc",
+      "requested_pixel": [
+        782,
+        722
+      ],
+      "sampled_pixel": [
+        782,
+        722
+      ],
+      "rgb": [
+        65,
+        70,
+        90
+      ],
+      "dark_sample_found": false,
+      "visible_actor_hit": null,
+      "without_outline_actor_hit": null,
+      "first_actor_events": []
+    },
+    {
+      "region": "floor_under_pelvis",
+      "requested_pixel": [
+        874,
+        710
+      ],
+      "sampled_pixel": [
+        874,
+        706
+      ],
+      "rgb": [
+        31,
+        32,
+        43
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": null,
+      "without_outline_actor_hit": null,
+      "first_actor_events": []
+    },
+    {
+      "region": "far_foot_region",
+      "requested_pixel": [
+        1015,
+        714
+      ],
+      "sampled_pixel": [
+        1007,
+        704
+      ],
+      "rgb": [
+        15,
+        16,
+        31
+      ],
+      "dark_sample_found": true,
+      "visible_actor_hit": {
+        "object": "GravityTrouserLeg.R_outline",
+        "depth": 9.997825635131449,
+        "normal_dot_ray": 0.6509161749854684,
+        "outline": true,
+        "opaque": true,
+        "polygon": 517
+      },
+      "without_outline_actor_hit": null,
+      "first_actor_events": [
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.948154437821358,
+          "normal_dot_ray": -0.3522226484492421,
+          "outline": true,
+          "opaque": false,
+          "polygon": 236
+        },
+        {
+          "object": "GravityTrouserLeg.R_outline",
+          "depth": 9.997825635131449,
+          "normal_dot_ray": 0.6509161749854684,
+          "outline": true,
+          "opaque": true,
+          "polygon": 517
+        }
+      ]
+    }
+  ],
+  "joints": {
+    "pelvis": {
+      "projected_head_tail": [
+        [
+          909.8850059509277,
+          616.0000705718994,
+          10.151334762573242
+        ],
+        [
+          909.7270774841309,
+          581.2460446357727,
+          10.119447708129883
+        ]
+      ],
+      "model_length": 0.18000002205371857
+    },
+    "thigh.L": {
+      "projected_head_tail": [
+        [
+          889.9999809265137,
+          616.0000705718994,
+          10.209692001342773
+        ],
+        [
+          799.9999237060547,
+          572.0000517368317,
+          9.512504577636719
+        ]
+      ],
+      "model_length": 0.8399935960769653
+    },
+    "thigh.R": {
+      "projected_head_tail": [
+        [
+          930.0,
+          616.000006198883,
+          10.092978477478027
+        ],
+        [
+          1057.9999923706055,
+          583.9999866485596,
+          9.55336856842041
+        ]
+      ],
+      "model_length": 0.8399931788444519
+    },
+    "shin.L": {
+      "projected_head_tail": [
+        [
+          799.9999237060547,
+          572.0000839233398,
+          9.512504577636719
+        ],
+        [
+          821.9999885559082,
+          678.0000400543213,
+          9.985296249389648
+        ]
+      ],
+      "model_length": 0.7199864983558655
+    },
+    "shin.R": {
+      "projected_head_tail": [
+        [
+          1057.9999923706055,
+          583.9999866485596,
+          9.55336856842041
+        ],
+        [
+          990.0,
+          678.0000078678131,
+          9.985295295715332
+        ]
+      ],
+      "model_length": 0.7200005054473877
+    },
+    "foot.L": {
+      "projected_head_tail": [
+        [
+          821.9999885559082,
+          678.0000400543213,
+          9.985296249389648
+        ],
+        [
+          842.5918006896973,
+          695.5233728885651,
+          9.942028999328613
+        ]
+      ],
+      "model_length": 0.1415097564458847
+    },
+    "foot.R": {
+      "projected_head_tail": [
+        [
+          990.0,
+          678.0000078678131,
+          9.985295295715332
+        ],
+        [
+          968.9381790161133,
+          695.5233407020569,
+          9.942028045654297
+        ]
+      ],
+      "model_length": 0.14150971174240112
+    },
+    "toes.L": {
+      "projected_head_tail": [
+        [
+          842.5917434692383,
+          695.5233728885651,
+          9.942028999328613
+        ],
+        [
+          860.6547546386719,
+          699.7001838684082,
+          9.893961906433105
+        ]
+      ],
+      "model_length": 0.10530439019203186
+    },
+    "toes.R": {
+      "projected_head_tail": [
+        [
+          968.9381790161133,
+          695.5233407020569,
+          9.942028045654297
+        ],
+        [
+          950.3482246398926,
+          699.7001516819,
+          9.893960952758789
+        ]
+      ],
+      "model_length": 0.10530434548854828
+    }
+  },
+  "source_joint_status": "These are rig projections, not measured anatomical source joint centers."
+}

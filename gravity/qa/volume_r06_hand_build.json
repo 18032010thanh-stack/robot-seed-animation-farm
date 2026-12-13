@@ -1,0 +1,903 @@
+{
+  "status": "R06_PRIVATE_HAND_CAGE_BUILD_ONLY_NO_VISUAL_APPROVAL",
+  "blender": "4.3.2",
+  "elapsed_seconds": 2.6053553570000076,
+  "reference_actual_blend": "/workspace/scratch/21938aeb3c20/private_qa/volume_r05_b001/outputs/volume-e679e999e91b171e/cup_7969_7969_animated.blend",
+  "reference_blend_sha256": "f69a06c96091acfb1628c94164368947f762b9f07c6ecfad42e1b873976c4b49",
+  "bone_count": 58,
+  "rest_bone_differences": {
+    "thumb.3.L": {
+      "max": 1.1920928955078125e-07,
+      "parent": "thumb.2.L",
+      "reference_parent": "thumb.2.L"
+    },
+    "thumb.2.R": {
+      "max": 1.1920928955078125e-07,
+      "parent": "thumb.1.R",
+      "reference_parent": "thumb.1.R"
+    },
+    "thumb.3.R": {
+      "max": 1.4901161193847656e-07,
+      "parent": "thumb.2.R",
+      "reference_parent": "thumb.2.R"
+    }
+  },
+  "pose_function_ast_changes": [],
+  "structure": [
+    {
+      "vertices": 947,
+      "edges": 1882,
+      "faces": 937,
+      "euler": 2,
+      "components": [
+        947
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonquad_faces": 1,
+      "name": "GravityArmHand.L",
+      "bone_weight_sum_max_error": 3.3527612686157227e-08,
+      "unweighted_vertices": 0,
+      "modifiers": [
+        [
+          "GravityArmature",
+          "ARMATURE"
+        ],
+        [
+          "Anatomical cage subdivision",
+          "SUBSURF"
+        ]
+      ],
+      "geometry_role": "R06_EXPLICIT_HAND_PORT_CAGE_1",
+      "distal_finger_branches": [
+        89,
+        97,
+        97,
+        105
+      ]
+    },
+    {
+      "vertices": 947,
+      "edges": 1882,
+      "faces": 937,
+      "euler": 2,
+      "components": [
+        947
+      ],
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonquad_faces": 1,
+      "name": "GravityArmHand.R",
+      "bone_weight_sum_max_error": 3.3527612686157227e-08,
+      "unweighted_vertices": 0,
+      "modifiers": [
+        [
+          "GravityArmature",
+          "ARMATURE"
+        ],
+        [
+          "Anatomical cage subdivision",
+          "SUBSURF"
+        ]
+      ],
+      "geometry_role": "R06_EXPLICIT_HAND_PORT_CAGE_1",
+      "distal_finger_branches": [
+        89,
+        97,
+        97,
+        105
+      ]
+    }
+  ],
+  "poses": [
+    {
+      "shot": "cup",
+      "frame": 7954,
+      "bone_head_target_max_error": 9.655403417597587e-07,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 9.655403417597587e-07
+      },
+      "head_projected": [
+        880.7615661621094,
+        464.5129179954529,
+        2.3924601078033447
+      ],
+      "meshes": [
+        {
+          "name": "GravityArmHand.L",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 5,
+          "cage_proxy_regions": {
+            "dorsal_palm": 4,
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.8207577764375976,
+          "cage_proxy_min_area_ratio": 0.31344021700916924,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              -0.40716037154197693,
+              -0.126474991440773,
+              1.214813470840454
+            ],
+            [
+              -0.3185294270515442,
+              -0.029871869832277298,
+              1.2794755697250366
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.9398081551335054e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 92,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 212,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        },
+        {
+          "name": "GravityArmHand.R",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 5,
+          "cage_proxy_regions": {
+            "volar_palm": 4,
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.3166198158685096,
+          "cage_proxy_min_area_ratio": 0.3179973526644003,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              0.385747492313385,
+              -0.06937611848115921,
+              1.2148385047912598
+            ],
+            [
+              0.41051945090293884,
+              0.05449098348617554,
+              1.2794269323349
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.9399445793387713e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 92,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 0,
+              "samples_outside_bowl_height": 214,
+              "signed_normal_gap_min": null,
+              "signed_normal_gap_max": null,
+              "median": null,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 0
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "shot": "cup",
+      "frame": 7969,
+      "bone_head_target_max_error": 1.2063421884195438e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.2063421884195438e-06
+      },
+      "head_projected": [
+        897.4321174621582,
+        456.11262559890747,
+        2.2085635662078857
+      ],
+      "meshes": [
+        {
+          "name": "GravityArmHand.L",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 4,
+          "cage_proxy_regions": {
+            "arm": 3,
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.8207432882999801,
+          "cage_proxy_min_area_ratio": 0.16009940234561384,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              -0.44101694226264954,
+              -0.5841158032417297,
+              2.133993625640869
+            ],
+            [
+              0.03217409551143646,
+              -0.536399781703949,
+              2.427016019821167
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.939622845588019e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 57,
+              "samples_outside_bowl_height": 35,
+              "signed_normal_gap_min": 0.046050360426306725,
+              "signed_normal_gap_max": 0.13785978501618956,
+              "median": 0.0759253753349185,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 57
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": -0.01276290393434465,
+              "signed_normal_gap_max": 0.07097580283880234,
+              "median": 0.01155493336868868,
+              "samples_below_minus_5mm": 48,
+              "samples_above_5mm": 124
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": -0.009361986303701997,
+              "signed_normal_gap_max": 0.08247812232002616,
+              "median": 0.016536244482267648,
+              "samples_below_minus_5mm": 26,
+              "samples_above_5mm": 143
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.007479245898139197,
+              "signed_normal_gap_max": 0.10612422332633287,
+              "median": 0.03977858605867368,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.07067896879379987,
+              "signed_normal_gap_max": 0.13136173754173797,
+              "median": 0.09029061115079105,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 168,
+              "samples_outside_bowl_height": 44,
+              "signed_normal_gap_min": -0.0022813919349573553,
+              "signed_normal_gap_max": 0.05910660699009895,
+              "median": 0.022542736725881696,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 145
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        },
+        {
+          "name": "GravityArmHand.R",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 2,
+          "cage_proxy_regions": {
+            "arm": 1,
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.30569943608101224,
+          "cage_proxy_min_area_ratio": 0.2560738544583888,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              -0.012289166450500488,
+              -0.5487629771232605,
+              2.1374082565307617
+            ],
+            [
+              0.4086849093437195,
+              -0.5173597931861877,
+              2.426966667175293
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.9395446290436666e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 68,
+              "samples_outside_bowl_height": 24,
+              "signed_normal_gap_min": 0.04840468615293503,
+              "signed_normal_gap_max": 0.1101963222026825,
+              "median": 0.06991594471037388,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 68
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.00616477191215381,
+              "signed_normal_gap_max": 0.10269236844033003,
+              "median": 0.03552158358354868,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": -0.0007379085291177034,
+              "signed_normal_gap_max": 0.0859261006116867,
+              "median": 0.024163555121049285,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 174
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.002975773881189525,
+              "signed_normal_gap_max": 0.07709747925400734,
+              "median": 0.02587785664945841,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 197
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.006198117276653647,
+              "signed_normal_gap_max": 0.08528237044811249,
+              "median": 0.03302359255030751,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 170,
+              "samples_outside_bowl_height": 44,
+              "signed_normal_gap_min": 0.0019747850601561368,
+              "signed_normal_gap_max": 0.08115264680236578,
+              "median": 0.035060804802924395,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 160
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        }
+      ],
+      "vs_saved_R05_pose_matrix_max_error": 7.152557373046875e-07,
+      "vs_saved_R05_rig_world_max_error": 0.0
+    },
+    {
+      "shot": "cup",
+      "frame": 7994,
+      "bone_head_target_max_error": 1.4547067818324582e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.4547067818324582e-06
+      },
+      "head_projected": [
+        936.1384963989258,
+        337.65700578689575,
+        2.797175645828247
+      ],
+      "meshes": [
+        {
+          "name": "GravityArmHand.L",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 1,
+          "cage_proxy_regions": {
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.8207423092825609,
+          "cage_proxy_min_area_ratio": 0.30910974797356583,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              0.07958757877349854,
+              -0.8061347007751465,
+              2.078007698059082
+            ],
+            [
+              0.07958757877349854,
+              -0.8061347007751465,
+              2.078007698059082
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.9398272545222426e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 67,
+              "samples_outside_bowl_height": 25,
+              "signed_normal_gap_min": 0.042201058473438025,
+              "signed_normal_gap_max": 0.13831265270709991,
+              "median": 0.06913622841238976,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 67
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": -0.028125722892582417,
+              "signed_normal_gap_max": 0.06388503685593605,
+              "median": -0.001451805503165815,
+              "samples_below_minus_5mm": 99,
+              "samples_above_5mm": 96
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": -0.007005401886999607,
+              "signed_normal_gap_max": 0.07838652469217777,
+              "median": 0.017507679061964154,
+              "samples_below_minus_5mm": 16,
+              "samples_above_5mm": 148
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.007478347048163414,
+              "signed_normal_gap_max": 0.1046980731189251,
+              "median": 0.03967744670808315,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.0715637132525444,
+              "signed_normal_gap_max": 0.1316893808543682,
+              "median": 0.09082235762431187,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 168,
+              "samples_outside_bowl_height": 44,
+              "signed_normal_gap_min": -0.007138949353247881,
+              "signed_normal_gap_max": 0.052355190739035606,
+              "median": 0.01613445713883266,
+              "samples_below_minus_5mm": 5,
+              "samples_above_5mm": 129
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        },
+        {
+          "name": "GravityArmHand.R",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 1,
+          "cage_proxy_regions": {
+            "thumb": 1
+          },
+          "cage_proxy_min_normal_dot": -0.3057415097171743,
+          "cage_proxy_min_area_ratio": 0.31371168976883224,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              0.08624908328056335,
+              -0.8365112543106079,
+              2.077958583831787
+            ],
+            [
+              0.08624908328056335,
+              -0.8365112543106079,
+              2.077958583831787
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 2.9395500860118773e-06,
+          "evaluated_volar_surface_bowl_gaps": {
+            "GravityPadPalm": {
+              "samples_in_bowl_height": 68,
+              "samples_outside_bowl_height": 24,
+              "signed_normal_gap_min": 0.04935348860453814,
+              "signed_normal_gap_max": 0.12423243373632431,
+              "median": 0.07207526575803058,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 68
+            },
+            "GravityPadFinger1": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.0077516259625554085,
+              "signed_normal_gap_max": 0.1167384497821331,
+              "median": 0.043654381975509915,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadFinger2": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.0007611505061504431,
+              "signed_normal_gap_max": 0.09539017174392939,
+              "median": 0.02730265643913299,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 189
+            },
+            "GravityPadFinger3": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.0031269677419913933,
+              "signed_normal_gap_max": 0.07968523213639855,
+              "median": 0.025645524845458567,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 198
+            },
+            "GravityPadFinger4": {
+              "samples_in_bowl_height": 214,
+              "samples_outside_bowl_height": 0,
+              "signed_normal_gap_min": 0.006055138249394076,
+              "signed_normal_gap_max": 0.07888865726999938,
+              "median": 0.03072775362199743,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 214
+            },
+            "GravityPadThumb": {
+              "samples_in_bowl_height": 170,
+              "samples_outside_bowl_height": 44,
+              "signed_normal_gap_min": 0.00019429247907964964,
+              "signed_normal_gap_max": 0.07257375260815024,
+              "median": 0.029145198132027872,
+              "samples_below_minus_5mm": 0,
+              "samples_above_5mm": 153
+            }
+          },
+          "contact_status": "RESIDUALS_ONLY_SOURCE_GRASP_NOT_APPROVED"
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8058,
+      "bone_head_target_max_error": 6.899736465686694e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.899736465686694e-07
+      },
+      "head_projected": [
+        1052.9999542236328,
+        363.00001859664917,
+        10.00670337677002
+      ],
+      "meshes": [
+        {
+          "name": "GravityArmHand.L",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 0,
+          "cage_proxy_regions": {},
+          "cage_proxy_min_normal_dot": 0.15952461352765523,
+          "cage_proxy_min_area_ratio": 0.19617901616230568,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 1.0898814934989787e-06
+        },
+        {
+          "name": "GravityArmHand.R",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 4,
+          "cage_proxy_regions": {
+            "arm": 4
+          },
+          "cage_proxy_min_normal_dot": -0.20953731199219044,
+          "cage_proxy_min_area_ratio": 0.12920007184338514,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              0.9801250100135803,
+              -0.15053710341453552,
+              0.7213553190231323
+            ],
+            [
+              1.0371425151824951,
+              -0.09424994140863419,
+              0.7307196855545044
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 1.0228833389192005e-06
+        }
+      ]
+    },
+    {
+      "shot": "rise",
+      "frame": 8117,
+      "bone_head_target_max_error": 6.39188605234838e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.39188605234838e-07
+      },
+      "head_projected": [
+        1087.0000076293945,
+        443.5000205039978,
+        10.06595516204834
+      ],
+      "meshes": [
+        {
+          "name": "GravityArmHand.L",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 0,
+          "cage_proxy_regions": {},
+          "cage_proxy_min_normal_dot": 0.5852454269301309,
+          "cage_proxy_min_area_ratio": 0.4586133563738899,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 1.0900421330006793e-06
+        },
+        {
+          "name": "GravityArmHand.R",
+          "cage_zero_area_faces": 0,
+          "cage_proxy_reversed_face_count": 3,
+          "cage_proxy_regions": {
+            "arm": 3
+          },
+          "cage_proxy_min_normal_dot": -0.1647908780205461,
+          "cage_proxy_min_area_ratio": 0.11391045540062374,
+          "cage_proxy_warning": "Weighted-rest-normal disagreement is a fold proxy, not proof of an exposed hole or visual error.",
+          "cage_proxy_bad_centroid_bounds": [
+            [
+              0.9134076833724976,
+              -0.22375446557998657,
+              0.5310653448104858
+            ],
+            [
+              0.9637022614479065,
+              -0.204088032245636,
+              0.5443118810653687
+            ]
+          ],
+          "evaluated_topology": {
+            "vertices": 3766,
+            "edges": 7528,
+            "faces": 3764,
+            "euler": 2,
+            "components": [
+              3766
+            ],
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "nonquad_faces": 0
+          },
+          "evaluated_min_face_area": 1.0233040939056082e-06
+        }
+      ]
+    }
+  ],
+  "input_sha256": {
+    "character.py": "69c476b78309c819f6dfd0774791399a6512b42f1d14044e38bffbc780ce3bb5",
+    "hand_cage.py": "7e1f4d04eaf4151785342354f37325c223f87fba3f581bf8e8ee4b4aa424a61a",
+    "cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46"
+  },
+  "no_local_render": true,
+  "no_saved_blend": true,
+  "limitations": [
+    "No actual R06 image or motion approval.",
+    "Source finger articulation and bowl occlusion were deliberately not changed.",
+    "Contact distances use evaluated volar surface samples; nearest profile normals are still a diagnostic proxy rather than a full collision solver.",
+    "Original neck and garment retained to isolate hands."
+  ]
+}

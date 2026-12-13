@@ -1,20 +1,20 @@
 {
-  "request": "G_VOLUME_R05_CONTIGUOUS_CUP_RISE_DIAGNOSTIC",
+  "request": "G_VOLUME_R06_CONNECTED_SURFACES_NATIVE_FOREGROUND_FOUR_KEY_GATE",
   "authorized": true,
-  "scope": "41 contiguous cup frames7954\u20137994 plus60 contiguous rise8058\u20138117; two separate source intervals,101nativeframes,1920x1080,30fps",
-  "purpose": "Inspect full temporal behavior of real rig, camera, native contours, expressions and FX before expanding implementation. Known graphics failures remain; this is diagnostic motion, not final production.",
-  "visual_status": "FAIL_SOURCE_LIKENESS_NOT_FINAL",
-  "predecessor_review": "qa/volume_r05_probe_actual_review.json",
+  "scope": "Four exact source risk keys7954,7969,8058,8117 at1920x1080; not contiguous motion or final film",
+  "native_source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "native_source_sha256": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2",
-  "frozen_source_commit": "1211b03b1ee63bcd0204b8203ae2a6e6163c33eb",
+  "purpose": "Compare connected hand/neck surfaces, rest neckline attachment, native foreground steam and temporal cel shadow with exact source and prior actual renders. R05 continuous motion remains a separate valid frozen run.",
+  "visual_status": "UNRENDERED_CANDIDATE_NOT_FINAL",
+  "review_contract": "qa/volume_r06_graphics_review_contract.json",
+  "predecessor_actual_review": "qa/volume_r05_probe_actual_review.json",
   "reuse_run_ids": [],
   "archive_native_checkpoint": true,
   "known_open": [
-    "Anatomical neck/palm cage and cup articulation remain unapproved",
-    "Toon contrast/boundary differs; field is active, not an Attribute failure",
-    "Cup steam in this frozen source is occluded inside head; foreground native FX candidate is separate future work",
-    "Source-specific wall art and garments differ",
-    "This does not certify full film, audio or third-angle body proof"
+    "Source hand articulation and bowl/head clearance are unapproved",
+    "Neckline rest anchoring materially changes projection and needs this actual gate",
+    "Leg/pelvis tube seams and source foot orientation remain unresolved",
+    "Room pigment, detailed garments and late lighting differ",
+    "These four keys do not validate complete motion or34015frame production"
   ]
 }

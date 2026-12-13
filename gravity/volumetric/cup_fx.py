@@ -1,9 +1,9 @@
 """Bounded native steam/rim candidate for Gravity source F7954--7994.
 
-Private standalone candidate; not integrated into the frozen R04 scene.
-The default is four thin 3D curve wisps plus one bowl-surface rim curve.
-An optional single emission-only haze volume is disabled by default.
-No image input, camera-space mask, particle simulation or local render.
+Four thin 3D curve wisps are rendered in a native foreground layer; the
+bowl-surface rim remains depth-tested in the base scene. This reconstructs
+the source's graphic wisps across the face, not physical steam or the
+original authoring software. No image input, actor mask or local render.
 
 The native curve/transparent-emission construction follows retained V1
 props._ink_curve and native_canvas's analytic glow approach. Geometry is
@@ -15,7 +15,7 @@ import math
 import bpy
 from mathutils import Euler,Vector
 
-VERSION='gravity_cup_native_fx_candidate_1'
+VERSION='gravity_cup_native_fx_candidate_2'
 FRAME_START,FRAME_END=7954,7994
 CONFIG={
     'steam_color':'f7ecd8','steam_opacity':.27,'steam_radius':.0016,
@@ -24,7 +24,7 @@ CONFIG={
     'haze_enabled':False,'haze_color':'e4bb83','haze_strength':.060,
     'haze_radii':(.40,.36,.62),
     'source_onset':'7954 absent;7958 emerging;between-key onset uncertain',
-    'status':'UNRENDERED_CANDIDATE_NOT_VISUALLY_APPROVED',
+    'status':'R06_NATIVE_FOREGROUND_CANDIDATE_NOT_VISUALLY_APPROVED',
 }
 # Local mouth offsets, approximate peak length, period, phase. These are
 # compact stream identities, not independently traced screen coordinates.
@@ -175,9 +175,12 @@ def build_cup_fx(scene,bowl,config=None):
 
     Does not alter the bowl, shader foundation, camera, scene compositor or
     render settings. All new geometry is parented through one FX root to the
-    real bowl. Haze remains disabled unless explicitly enabled in config.
+    real bowl. Call configure_overlay only after all base objects exist.
+    The R06 proof explicitly excludes volumetric haze.
     """
     c=dict(CONFIG);c.update(config or {})
+    if c['haze_enabled']:
+        raise ValueError('R06 native foreground proof does not enable volumetric haze')
     if 'root' not in bowl or 'body' not in bowl or 'steam_origin' not in bowl.get('landmarks_local',{}):
         raise ValueError('Cup FX requires the real bowl root/body/steam_origin contract')
     collection=bpy.data.collections.new('GravityCupNativeFXCandidate');scene.collection.children.link(collection)
@@ -201,6 +204,7 @@ def build_cup_fx(scene,bowl,config=None):
     if c['haze_enabled']:
         haze=_optional_haze(collection,root,c);objects.append(haze[0]);controls.append(haze[1])
     return {'version':VERSION,'root':root,'bowl_root':bowl['root'],'objects':objects,
+            'collection':collection,
             'streams':streams,'rim':rim,'rim_gain':gain,'haze':haze,'controls':controls,
             'steam_origin':origin,'rim_center':rim_center,'config':c,'keyed_frames':set(),
             'stats':{'status':'UNRENDERED_CANDIDATE_NOT_APPROVED','source_scope':[FRAME_START,FRAME_END],
@@ -210,8 +214,152 @@ def build_cup_fx(scene,bowl,config=None):
                 'animation_dependency':'bowl_parent_pose_must_be_baked_by_scene_driver',
                 'source_onset':c['source_onset'],
                 'limitations':['stream count/opacity/phase approximate; needs actual render and motion comparison',
-                               'optional volume CPU cost not measured; disabled in initial candidate',
-                               'no image texture, actor mask, compositor edit or smoke simulation']}}
+                               'bowl/head volume overlap remains unapproved; foreground FX does not certify clearance',
+                               'no image texture, actor mask or smoke simulation']}}
+
+
+def configure_overlay(scene,fx):
+    """Render only the four native steam curves over the existing base image.
+
+    The secondary scene shares the actual animated camera, steam objects
+    and their empty transform ancestors. It never links the room, actor,
+    bowl mesh or rim. The base scene excludes only the steam collection.
+    Separate film settings keep the base world/background unchanged while
+    the steam render has transparent film. Base compositor nodes and any
+    Freestyle contribution are retained upstream of one Alpha Over node.
+
+    Call after scene construction and before saving/rendering. The render
+    pipeline evaluates linked Render Layers scenes at the current frame;
+    no handlers, image loading, raster cache or manual camera copy is used.
+    This foreground convention deliberately bypasses actor occlusion for
+    the graphic wisps. It does not resolve or approve bowl/head overlap.
+    """
+    if fx.get('overlay'):
+        return fx['overlay']['stats']
+    if fx.get('haze') or fx['config']['haze_enabled']:
+        raise ValueError('The native foreground steam proof requires haze disabled')
+    if scene.camera is None:
+        raise ValueError('Configure native steam after the base camera exists')
+    if scene.use_nodes and len([n for n in scene.node_tree.nodes if n.bl_idname=='CompositorNodeComposite'])>1:
+        raise ValueError('Explicitly select one base Composite output before adding steam')
+    steam=[stream['object'] for stream in fx['streams']]
+    if len(steam)!=4 or any(obj.type!='CURVE' for obj in steam):
+        raise ValueError('Foreground steam requires exactly four native curves')
+    # Validate transform dependencies before changing scene membership.
+    controls={scene.camera}
+    for obj in steam+[scene.camera]:
+        parent=obj.parent
+        while parent is not None:
+            if parent.type not in {'EMPTY','ARMATURE','CAMERA'}:
+                raise ValueError('Steam transform ancestor would render geometry: '+parent.name)
+            controls.add(parent);parent=parent.parent
+    original_camera=scene.camera
+    original_film=scene.render.film_transparent
+    original_freestyle=scene.render.use_freestyle
+    original_layer_freestyle={layer.name:layer.use_freestyle for layer in scene.view_layers}
+    base_objects={obj.as_pointer() for obj in scene.objects}- {obj.as_pointer() for obj in steam}
+    foreground=bpy.data.collections.new('GravityCupForegroundSteam')
+    scene.collection.children.link(foreground)
+    for obj in steam:
+        # Exclusive membership prevents duplicate rendering from a second
+        # collection path when the base layer excludes this collection.
+        for owner in tuple(obj.users_collection):owner.objects.unlink(obj)
+        foreground.objects.link(obj)
+        obj['gravity_fx_compositing_role']='native_foreground_graphic_wisp_not_depth_clearance_proof'
+    def layer_collection(parent,collection):
+        if parent.collection==collection:return parent
+        for child in parent.children:
+            found=layer_collection(child,collection)
+            if found:return found
+        return None
+    for layer in scene.view_layers:
+        target=layer_collection(layer.layer_collection,foreground)
+        if target is None:raise RuntimeError('Steam collection is absent from base view layer')
+        target.exclude=True
+    overlay=bpy.data.scenes.new(scene.name+'_CupSteamForeground')
+    overlay.collection.children.link(foreground)
+    dependency=bpy.data.collections.new('GravityCupSteamTransformDependencies')
+    overlay.collection.children.link(dependency)
+    for obj in sorted(controls,key=lambda o:o.name):dependency.objects.link(obj)
+    overlay.camera=original_camera
+    overlay.world=scene.world
+    overlay.frame_start,overlay.frame_end=scene.frame_start,scene.frame_end
+    overlay.frame_set(scene.frame_current,subframe=scene.frame_subframe)
+    for name in ('engine','resolution_x','resolution_y','resolution_percentage',
+                 'pixel_aspect_x','pixel_aspect_y','fps','fps_base',
+                 'use_border','use_crop_to_border','border_min_x','border_max_x',
+                 'border_min_y','border_max_y','use_motion_blur','motion_blur_shutter',
+                 'filter_size','threads_mode','threads'):
+        if hasattr(scene.render,name):setattr(overlay.render,name,getattr(scene.render,name))
+    overlay.render.film_transparent=True
+    overlay.render.use_freestyle=False
+    overlay.render.use_compositing=False
+    overlay.render.use_sequencer=False
+    overlay.render.image_settings.file_format='PNG'
+    overlay.render.image_settings.color_mode='RGBA'
+    if scene.render.engine=='CYCLES':
+        for name in ('device','samples','use_adaptive_sampling','adaptive_threshold',
+                     'adaptive_min_samples','max_bounces','diffuse_bounces',
+                     'glossy_bounces','transmission_bounces','transparent_max_bounces',
+                     'volume_bounces','seed','use_animated_seed','pixel_filter_type',
+                     'filter_width','shading_system'):
+            if hasattr(scene.cycles,name):setattr(overlay.cycles,name,getattr(scene.cycles,name))
+        # Denoising thin transparent lines can erase their small footprint.
+        overlay.cycles.use_denoising=False
+    for name in ('view_transform','look','exposure','gamma'):
+        if hasattr(scene.view_settings,name):
+            setattr(overlay.view_settings,name,getattr(scene.view_settings,name))
+    overlay.display_settings.display_device=scene.display_settings.display_device
+    overlay_layer=overlay.view_layers[0]
+    overlay_layer.name='CupSteamForeground'
+    overlay_layer.use_freestyle=False
+    overlay_layer.use_pass_combined=True
+    overlay['gravity_fx_role']='only_four_native_steam_curves_no_base_geometry'
+    overlay['gravity_reference_images']=0
+    # Enable, but never clear, the base compositor. Existing grading,
+    # Freestyle mixing and other authored base work remain upstream.
+    scene.use_nodes=True
+    nodes,links=scene.node_tree.nodes,scene.node_tree.links
+    composite=next((n for n in nodes if n.bl_idname=='CompositorNodeComposite'),None)
+    if composite is None:
+        composite=nodes.new('CompositorNodeComposite')
+    prior=list(composite.inputs['Image'].links)
+    if prior:
+        base_image=prior[0].from_socket
+    else:
+        base_node=nodes.new('CompositorNodeRLayers');base_node.name='Cup unchanged base render'
+        base_node.scene=scene;base_node.layer=scene.view_layers[0].name
+        base_image=base_node.outputs['Image']
+    rendered=nodes.new('CompositorNodeRLayers');rendered.name='Cup native steam render'
+    rendered.scene=overlay;rendered.layer=overlay_layer.name
+    over=nodes.new('CompositorNodeAlphaOver');over.name='Cup graphic steam over preserved base'
+    over.inputs[0].default_value=1.
+    # Blender Render Layers images are already premultiplied; do not
+    # multiply their edge opacity twice.
+    over.use_premultiply=False;over.premul=0.
+    links.new(base_image,over.inputs[1]);links.new(rendered.outputs['Image'],over.inputs[2])
+    links.new(over.outputs['Image'],composite.inputs['Image'])
+    scene.render.use_compositing=True
+    assert scene.camera==original_camera and scene.render.film_transparent==original_film
+    assert scene.render.use_freestyle==original_freestyle
+    assert all(layer.use_freestyle==original_layer_freestyle[layer.name] for layer in scene.view_layers)
+    assert base_objects.issubset({obj.as_pointer() for obj in scene.objects})
+    assert set(overlay.objects)==set(steam)|controls
+    assert fx['rim'] not in overlay.objects.values()
+    stats={'version':VERSION,'status':'NATIVE_FOREGROUND_CANDIDATE_NOT_RENDER_APPROVAL',
+           'base_scene':scene.name,'overlay_scene':overlay.name,
+           'overlay_view_layer':overlay_layer.name,'steam_objects':[obj.name for obj in steam],
+           'base_exclusion':'steam_collection_only','rim_in_base':True,
+           'overlay_renderable_curves':4,'overlay_room_actor_bowl_meshes':0,
+           'base_camera_shared':True,'base_film_transparent_preserved':original_film,
+           'overlay_film_transparent':True,'base_freestyle_preserved':original_freestyle,
+           'overlay_freestyle':False,'premultiplied_alpha':True,
+           'reference_image_inputs':0,'haze_enabled':False,
+           'overlap_status':'BOWL_HEAD_VOLUME_OVERLAP_UNAPPROVED_FOREGROUND_FX_IS_NOT_CLEARANCE_PROOF'}
+    fx['overlay']={'scene':overlay,'collection':foreground,'controls':controls,
+                   'render_node':rendered,'alpha_over':over,'stats':stats}
+    fx['stats']['foreground_overlay']=stats
+    return stats
 
 
 def set_frame(fx,stage,frame,keyframe=False):

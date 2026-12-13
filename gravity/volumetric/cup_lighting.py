@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import math
 
-VERSION='gravity_cup_authored_npr_candidate_3'
+VERSION='gravity_cup_authored_npr_candidate_5'
 # R04's scalar field is retained as a starting point, not re-fitted. Actual
 # images require an explicit head shadow zone and independent rim gates.
 # All directions remain in the fixed hatch/world frame, never image axes.
@@ -27,10 +27,18 @@ CONFIG={
     'skin_cool_palette':['4f4f68','77748a','a1a0af','c7c2cc','e1dadc'],
     'skin_warm_palette':['4f4b60','756778','a18c92','c4afa5','e4ccae'],
     'rim_facing':[.14,.37],
-    'head_shadow_early':'76718e','head_shadow_late':'51516a',
-    'head_shadow_threshold_early':-.25,'head_shadow_threshold_late':.04,
-    'head_shadow_transition':.025,'head_bowl_form_gain':1.6,
-    'status':'R05_AUTHORED_NPR_FROM_ACTUAL_IMAGES_NOT_NEW_POINT_FIT',
+    # R05 F7969 actual pixels proved the Attribute and shadow band work.
+    # Source7954/7964 retain #76718e; source7969 darkens to #66637f.
+    # Hold until the observed7964 bowl withdrawal, then blend smoothly to
+    # the7969 observation. A single constant darker color regresses7954.
+    # Late cap/left-side source shading is nonuniform; preserve the prior
+    # late candidate pending actual review, not a new sparse-point fit.
+    'head_shadow_initial':'76718e',
+    'head_shadow_dim_withdrawal':[.14002056399233043,.3977861566377645],
+    'head_shadow_early':'66637f','head_shadow_late':'51516a',
+    'head_shadow_threshold_early':-.31,'head_shadow_threshold_late':.04,
+    'head_shadow_transition':.006,'head_bowl_form_gain':1.6,
+    'status':'R06_OBSERVED_EARLY_SHADOW_HOLD_AND_WITHDRAWAL_TRANSITION',
 }
 
 def _add(a,b):return tuple(x+y for x,y in zip(a,b))
@@ -81,6 +89,7 @@ def emitter_positions(stage,config=None):
             'withdrawal_distance':withdrawal,'transfer_weight':transfer,
             'head_bowl_direction':head_direction,'head_band_direction':band_direction,
             'head_bowl_strength':bowl_strength*c['head_bowl_form_gain']/(1+(_length(head_delta)/c['range'])**2),
+            'head_early_shadow_weight':_smooth(*c['head_shadow_dim_withdrawal'],withdrawal),
             'head_band_threshold':c['head_shadow_threshold_early']*(1-transfer)+c['head_shadow_threshold_late']*transfer}
 
 def numeric_field(normal,position,emitters,config=None):
@@ -215,8 +224,15 @@ def configure(scene,materials,config=None):
                               'Cup explicit toon boundary',(-800,-2100))
             mask=math_node('Broad shadow region','SUBTRACT',1.,gate)
             mask=math_node('Shadow zone belongs to head','MULTIPLY',mask.outputs[0],is_head.outputs[0])
+            early_weight=node('ShaderNodeValue','Observed early shadow withdrawal weight')
+            lighting['value_nodes'].append(('head_early_shadow_weight',early_weight))
+            early_color=node('ShaderNodeMixRGB','Observed early shadow hold and dim')
+            early_color.blend_type='MIX'
+            early_color.inputs[1].default_value=linear_rgba(c['head_shadow_initial'])
+            early_color.inputs[2].default_value=linear_rgba(c['head_shadow_early'])
+            links.new(early_weight.outputs[0],early_color.inputs[0])
             color=node('ShaderNodeMixRGB','Authored cool shadow colors');color.blend_type='MIX'
-            color.inputs[1].default_value=linear_rgba(c['head_shadow_early'])
+            links.new(early_color.outputs[0],color.inputs[1])
             color.inputs[2].default_value=linear_rgba(c['head_shadow_late'])
             links.new(transfer.outputs[0],color.inputs[0])
             band=node('ShaderNodeMixRGB','Continuous form plus explicit broad toon zone');band.blend_type='MIX'

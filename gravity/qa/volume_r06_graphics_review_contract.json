@@ -1,0 +1,681 @@
+{
+  "schema": "gravity-r06-source-specific-qa/1",
+  "status": "PREREGISTERED_INSTRUCTIONS_NOT_QA_PASS",
+  "author_scope": "shader/steam diagnosis plus full-film scope audit; no character/camera/room approval",
+  "source_media_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_indexing": "zero-based inclusive global frames,1920x1080,30fps; pixel origin top-left; boxes half-open",
+  "versions": {
+    "r05_motion_commit": "823c9654f05c6c109463eca443c65287a1ccd1b8",
+    "r06_lighting": "gravity_cup_authored_npr_candidate_5",
+    "r06_module_sha256": {
+      "cup_lighting.py": "de35893fcb6c394a1ddcf4edfd48f24dd1417cc0ae16b3eeee98438b213e50af",
+      "cup_fx.py": "b80a35db75701fe1e5c3caa5edcb3d420dc22c3d9f3b43d5de2817ed25fe7ecf"
+    },
+    "r05_actual_key_png_sha256": "a6f5b24a728dc412cfaf297add8cf54d36fbc168c6ad4bfebbcd7fad63d14aa3"
+  },
+  "canary_keys": [
+    7954,
+    7969,
+    8058,
+    8117
+  ],
+  "measurement_rules": [
+    "Compare exact same source frame; verify frame/hash/source identity before pixels.",
+    "Check head/room alignment before interpreting a fixed pixel ROI. A moved surface is a framing failure, not a color improvement.",
+    "Source video compression, antialiasing, curve projection and manually chosen region introduce uncertainty; the numbers below are evidence and bounded falsification tests, not a recovered renderer.",
+    "No scalar ROI score can approve the whole frame, actor, motion, grip or full film.",
+    "Source crops remain private evidence; no reference raster enters a Blender shader or compositor."
+  ],
+  "shadow_observations": [
+    {
+      "frame": 7954,
+      "source_png": "private_qa/reference_keys/SOURCE_F007954.png",
+      "sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        535,
+        425,
+        595,
+        455
+      ],
+      "median_srgb": [
+        118.0,
+        113.0,
+        142.0
+      ],
+      "percentile10_srgb": [
+        117.0,
+        113.0,
+        142.0
+      ],
+      "percentile90_srgb": [
+        118.0,
+        114.0,
+        143.0
+      ],
+      "withdrawal_candidate_m": 0.0535994717966016,
+      "early_shadow_weight": 0.0,
+      "existing_main_transfer": 0.0
+    },
+    {
+      "frame": 7964,
+      "source_png": "private_qa/r06_shadow_evidence/SOURCE_F007964.png",
+      "sha256": "17106d3950a2c6ffc564300ee24cc3c72aaca4945ad3c326f038281fc0475d39",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        535,
+        425,
+        595,
+        455
+      ],
+      "median_srgb": [
+        118.0,
+        113.0,
+        142.0
+      ],
+      "percentile10_srgb": [
+        118.0,
+        113.0,
+        140.0
+      ],
+      "percentile90_srgb": [
+        118.0,
+        113.0,
+        142.0
+      ],
+      "withdrawal_candidate_m": 0.14002056399233043,
+      "early_shadow_weight": 0.0,
+      "existing_main_transfer": 0.0
+    },
+    {
+      "frame": 7969,
+      "source_png": "private_qa/reference_keys/SOURCE_F007969.png",
+      "sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        535,
+        425,
+        595,
+        455
+      ],
+      "median_srgb": [
+        102.0,
+        99.0,
+        127.0
+      ],
+      "percentile10_srgb": [
+        102.0,
+        99.0,
+        127.0
+      ],
+      "percentile90_srgb": [
+        103.0,
+        100.0,
+        128.0
+      ],
+      "withdrawal_candidate_m": 0.3977861566377645,
+      "early_shadow_weight": 1.0,
+      "existing_main_transfer": 0.0
+    },
+    {
+      "frame": 7972,
+      "source_png": "private_qa/r06_shadow_evidence/SOURCE_F007972.png",
+      "sha256": "d5593f5152183d5b06db3d9233c104028a077ed74065fe3957e16a912918d777",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        555,
+        345,
+        585,
+        385
+      ],
+      "median_srgb": [
+        85.0,
+        82.0,
+        112.0
+      ],
+      "percentile10_srgb": [
+        85.0,
+        82.0,
+        110.9
+      ],
+      "percentile90_srgb": [
+        85.0,
+        82.0,
+        113.0
+      ],
+      "withdrawal_candidate_m": 0.5436757827874763,
+      "early_shadow_weight": 1.0,
+      "existing_main_transfer": 0.7224343750273116
+    },
+    {
+      "frame": 7974,
+      "source_png": "private_qa/reference_keys/SOURCE_F007974.png",
+      "sha256": "387422c1c1776a4fe14203d30d69fa85c28b719bc3c158160f76e7134cf81420",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        600,
+        310,
+        625,
+        350
+      ],
+      "median_srgb": [
+        86.0,
+        82.0,
+        109.0
+      ],
+      "percentile10_srgb": [
+        85.0,
+        81.0,
+        108.0
+      ],
+      "percentile90_srgb": [
+        88.0,
+        83.0,
+        110.0
+      ],
+      "withdrawal_candidate_m": 0.6025195419477706,
+      "early_shadow_weight": 1.0,
+      "existing_main_transfer": 0.9820632089314294
+    },
+    {
+      "frame": 7994,
+      "source_png": "private_qa/reference_keys/SOURCE_F007994.png",
+      "sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1",
+      "surface": "unoccluded left head shadow band; region follows changing source framing",
+      "box_xyxy_half_open": [
+        650,
+        245,
+        680,
+        285
+      ],
+      "median_srgb": [
+        94.0,
+        85.0,
+        109.0
+      ],
+      "percentile10_srgb": [
+        91.0,
+        83.0,
+        107.0
+      ],
+      "percentile90_srgb": [
+        98.0,
+        89.0,
+        112.0
+      ],
+      "withdrawal_candidate_m": 0.8069816662549321,
+      "early_shadow_weight": 1.0,
+      "existing_main_transfer": 1.0
+    }
+  ],
+  "late_shadow_nonuniformity": {
+    "7974_crown_box": [
+      875,
+      78,
+      935,
+      102
+    ],
+    "7974_crown_median_srgb": [
+      69,
+      68,
+      96
+    ],
+    "7994_crown_box": [
+      875,
+      66,
+      935,
+      90
+    ],
+    "7994_crown_median_srgb": [
+      59,
+      58,
+      86
+    ],
+    "consequence": "Late crown is darker than the same-frame left shadow band. Existing flat late color remains an approximation; do not change it from a single crown probe or claim exact shade reproduction."
+  },
+  "shader_cases": [
+    {
+      "id": "SHADOW_START_REGRESSION",
+      "frame": 7954,
+      "box": [
+        535,
+        425,
+        595,
+        455
+      ],
+      "source_median_srgb": [
+        118,
+        113,
+        142
+      ],
+      "expected_r06": "Restored initial #76718e; the rejected constant #66637f must not darken this whole region.",
+      "falsifies_improvement": [
+        "Median near102/99/127 instead of118/113/142: early hold/controller not applied.",
+        "Color error greater than8 in any channel in this clean shadow interior, once surface alignment is verified.",
+        "Hard boundary/skin silhouette moves off source while only this interior patch improves."
+      ]
+    },
+    {
+      "id": "SHADOW_BOUNDARY_7969",
+      "frame": 7969,
+      "boxes": {
+        "shadow": [
+          535,
+          425,
+          595,
+          455
+        ],
+        "boundary_strip": [
+          590,
+          436,
+          650,
+          445
+        ],
+        "lit_adjacent": [
+          612,
+          425,
+          642,
+          455
+        ]
+      },
+      "source_profile_y440": {
+        "shadow_rgb": [
+          102,
+          99,
+          127
+        ],
+        "edge_x_range": [
+          602,
+          606
+        ],
+        "lit_near_rgb": [
+          123,
+          123,
+          144
+        ]
+      },
+      "r05_profile_y440": {
+        "shadow_rgb": [
+          118,
+          113,
+          142
+        ],
+        "edge_x_range": [
+          618,
+          638
+        ],
+        "lit_near_rgb": [
+          127,
+          125,
+          145
+        ]
+      },
+      "expected_r06": "Darker flat shadow and a narrower edge nearer source; existing world normal band and valid object Attribute retained.",
+      "falsifies_improvement": [
+        "Shadow retains R05color: new early-withdrawal scalar absent or not baked.",
+        "Transition remains about20px or becomes an unstable one-pixel jagged stair.",
+        "Boundary remains beyondx615 at y440 after unchanged head projection is verified.",
+        "Lit face is lifted globally to manufacture contrast or a new rim appears on the shadowed side."
+      ],
+      "boundary_annotation_uncertainty_px": 3
+    },
+    {
+      "id": "LATE_LIGHT_TRANSITION_REGRESSION",
+      "frames": [
+        7972,
+        7974,
+        7994
+      ],
+      "boxes_by_frame": {
+        "7972": [
+          555,
+          345,
+          585,
+          385
+        ],
+        "7974": [
+          600,
+          310,
+          625,
+          350
+        ],
+        "7994": [
+          650,
+          245,
+          680,
+          285
+        ]
+      },
+      "expected_r06": "Prior window-to-bowl timing and late #51516a candidate are unchanged; only early shadow color develops from the observed hold.",
+      "falsifies_improvement": [
+        "A discontinuity appears at7964/7969 as the new scalar starts/stops.",
+        "The early shadow remains bright after the existing bowl-light transition.",
+        "Color changes on fingers/clothes as if the head semantic mask leaked."
+      ],
+      "remaining_limit": "Source shadow region contains angular/position variation; exact late cap is not covered by this bounded correction."
+    },
+    {
+      "id": "RISE_PATH_UNCHANGED",
+      "frames": [
+        8058,
+        8117
+      ],
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "expected_r06": "Cup-only shader and compositor not used by rise. Character/cage changes are reviewed separately.",
+      "falsifies_improvement": [
+        "A CupSteamForeground scene/node is wired into rise.",
+        "Cup shadow colors or foreground wisps appear in rise.",
+        "Native rise background/rim changes trace to cup-only module execution."
+      ]
+    }
+  ],
+  "steam_cases": [
+    {
+      "id": "ABSENT_AT_ONSET",
+      "frame": 7954,
+      "box": [
+        1000,
+        280,
+        1450,
+        760
+      ],
+      "source_observation": "No visible steam at first source frame; existing FX onset is exactly0.",
+      "falsifies_improvement": [
+        "Any foreground wisp survives because the secondary scene reused a later frame.",
+        "Opaque or dark full-frame plate appears over the base.",
+        "Bowl surface rim is drawn by both scenes."
+      ]
+    },
+    {
+      "id": "VISIBLE_ACROSS_FACE",
+      "frame": 7969,
+      "box": [
+        1020,
+        280,
+        1280,
+        810
+      ],
+      "source_visible_plume_region_approx": [
+        1060,
+        400,
+        1190,
+        790
+      ],
+      "r05_native_curve_projection_bbox": [
+        1141,
+        301,
+        1209,
+        562
+      ],
+      "r05_baseline": "All36 sampled curve centerline points lay inside the .57m head sphere and were occluded; baseline render has no visible wisps.",
+      "expected_r06": "Four bowl-anchored native curves can contribute in front of the face through the explicit transparent overlay; source visibility/style still needs review.",
+      "falsifies_improvement": [
+        "All wisps still absent despite nonzero gains.",
+        "Steam is an opaque line/rod, dense haze or broad white mask obscuring face/hand defects.",
+        "Wisps float with the camera instead of following the shared bowl transform.",
+        "Plume remains substantially displaced from source; visibility alone is not a match.",
+        "Doubled room/actor, extra Freestyle ink or wrong alpha darkens the base."
+      ]
+    },
+    {
+      "id": "FOLLOW_WITHDRAWAL",
+      "frames": [
+        7974,
+        7994
+      ],
+      "boxes_by_frame": {
+        "7974": [
+          930,
+          500,
+          1120,
+          795
+        ],
+        "7994": [
+          900,
+          595,
+          1070,
+          830
+        ]
+      },
+      "expected_r06": "Wisps remain rooted at the moving bowl and rise as narrow source-style graphics; actual bowl rim remains depth-tested.",
+      "falsifies_improvement": [
+        "Camera/layer frames differ, causing one-frame plume lag.",
+        "The curve cycle wraps at nonzero opacity and visibly jumps downward.",
+        "Steam crosses well outside source plume zone or forms persistent contour over brows/hair."
+      ],
+      "limitation": "Underlying bowl/head overlap remains unapproved even when overlay visibility improves."
+    },
+    {
+      "id": "BASE_LAYER_PRESERVED",
+      "frames": [
+        7954,
+        7969
+      ],
+      "boxes": {
+        "left_wall": [
+          40,
+          350,
+          400,
+          700
+        ],
+        "right_wall": [
+          1560,
+          250,
+          1870,
+          800
+        ]
+      },
+      "expected_r06": "No steam scene geometry duplicates room/actor/bowl; primary film/world/Freestyle retained.",
+      "falsifies_improvement": [
+        "Whole background exposure/alpha changes after adding foreground scene.",
+        "Steam scene inventory contains any room/actor/bowl mesh.",
+        "Render log or native receipt shows a stale secondary frame or a second room render."
+      ],
+      "runtime_source": "Blender v4.3.2 pipeline.cc do_render_compositor_scenes/do_render_compositor_scene synchronizes cfra and renders referenced scene once."
+    }
+  ],
+  "motion_review": {
+    "status": "WAITING_FOR_FIRST_DOWNLOADED_R05_MOTION_ARTIFACT",
+    "source_intervals": [
+      {
+        "shot": "cup",
+        "frames": [
+          7954,
+          7994
+        ],
+        "count": 41,
+        "duration_seconds": 1.3666666666666667
+      },
+      {
+        "shot": "rise",
+        "frames": [
+          8058,
+          8117
+        ],
+        "count": 60,
+        "duration_seconds": 2.0
+      }
+    ],
+    "combined_proof_count": 101,
+    "missing_source_gap": [
+      7995,
+      8057
+    ],
+    "combined_join_is_editorial_not_source_cut": true,
+    "first_artifact_steps": [
+      "Verify source commit/SID, exact frame identities, fps/dimensions and receipt hashes.",
+      "Review each contiguous interval separately at30fps and inspect suspicious neighbor frames.",
+      "For cup mark baseline absence/occlusion of steam, lighting change7964–7974, grip/contact, face switches, camera/room seams.",
+      "For rise inspect foot anchors, knee/hip lift, hand contacts, face-state switches, chalk/particle onset and retirement.",
+      "At render-chunk joins compare neighboring source frames and room/FX state; distinguish intended source cut from cache/state reset.",
+      "Never call the joined101frame clip a full scene or full-film continuous sequence."
+    ],
+    "falsification": [
+      "Dropped/duplicated/wrong-order frames.",
+      "One-frame camera, layer, shader or FX reset at a batch boundary.",
+      "Invisible steam described as visible physical steam.",
+      "Full-film or contact approval inferred from an encoded/decoded proof clip."
+    ],
+    "audio_status": "Proof intervals do not certify complete source audio or subjective listening."
+  },
+  "production_scope_audit": {
+    "audited_files": {
+      "production_manifest.json": "918873bf1945355c255efa205b060194b7ca7111ed27abfc58dacc9a8e709ddd",
+      "docs/FOUNDATION_SPEC.md": "277f45d1a22be46346be9395f0a46963fa42f445d60e9db1e2c7c06a3ae10637",
+      "build_volume.py": "1c3ce8c9168ca800eafe30452a87f135900b80ab07deba062d846dce6b270986",
+      "build_scene.py": "72f5ec046e124b866fe6d3e4a5606217b524bc14c40a47f22f5b283cc6975a1a",
+      "build_closeup.py": "b998bffccb8149aee653779b6c3b632f89dbfa921a7fd1fd31dd7d8641cadc14",
+      "ASSET_REGISTER.json": "a553b66b102246193eb4b96d489d5d58ee8f9c681c76dea2593c808b7d043417",
+      "CHECKPOINT.json": "b5b8070e42c20628b54768a72a9f72579ea0c6f5fa749a7309353ef1d318a741"
+    },
+    "target": {
+      "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+      "fps": 30,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "picture_frames_inclusive": [
+        0,
+        34014
+      ],
+      "picture_frame_count": 34015,
+      "picture_duration_seconds": 1133.8333333333333,
+      "container_audio_end_seconds": 1133.9000453514739,
+      "frame_indexing": "ZERO_BASED_SOURCE_GLOBAL_INCLUSIVE",
+      "media_bytes_checked_by_this_generator": false,
+      "identity_basis": "EXISTING_CANONICAL_SOURCE_METADATA_AND_FROZEN_MAPS"
+    },
+    "manifest_validation": {
+      "segment_count": 892,
+      "unique_segment_ids": 892,
+      "covered_frames": 34015,
+      "gap_frames": 0,
+      "overlap_frames": 0,
+      "all_source_frames_covered_exactly_once": true,
+      "content_block_overlap_partition_verified": true,
+      "resource_group_exact_overlap_verified": true,
+      "observations_stored_as_source_pointers": true,
+      "quality_gates_validated_after_expanding_defaults": true,
+      "source_order_preserved": true,
+      "all_quality_gates_false": true,
+      "all_final_routes_null": true,
+      "routing_rejection_checks": 6,
+      "implementation_status_counts": {
+        "UNIMPLEMENTED": 889,
+        "CANDIDATE_NOT_APPROVED": 3
+      },
+      "numeric_validation_is_visual_or_motion_approval": false,
+      "all_evidence_and_detail_pointers_resolve": true,
+      "resolved_observation_field_pointers": 5338
+    },
+    "status_counts_recomputed": {
+      "UNIMPLEMENTED": 889,
+      "CANDIDATE_NOT_APPROVED": 3
+    },
+    "approved_final_frames": 0,
+    "all_G1_G2_G3_false": true,
+    "scope_statements": [
+      "892 records are source editorial/index segments, not892 completed scenes or necessarily892 distinct cuts.",
+      "Current volumetric implementation is restricted to cup7954–7994 and rise8058–8117:101 candidate frames, zero final-approved frames.",
+      "33914 source frames are outside those volumetric proof ranges; all34015 still require final scene-specific approval.",
+      "Three candidate segment records include a separate preserved26frame legacy insert; this does not expand volumetric proof coverage.",
+      "All scene final routes remain null; unknown ranges fail rather than emit placeholder/fallback footage.",
+      "23 content blocks/resource families schedule reuse; they do not certify that the named characters/assets exist or are ready."
+    ],
+    "existing_V1_routes_beyond_current_volume_proofs": [
+      {
+        "range": [
+          8118,
+          8143
+        ],
+        "entrypoint": "build_closeup.py",
+        "content_module": "closeup_native.py",
+        "method": "authored native contour geometry in scoped orthographic insert",
+        "status": "PRESERVED_CANDIDATE_NOT_APPROVED",
+        "reuse_limit": "Actual26frame legacy route exists; not proof that the new volumetric actor works at insert camera."
+      },
+      {
+        "range": [
+          8144,
+          8265
+        ],
+        "entrypoint": "build_scene.py",
+        "status": "LEGACY_ONLY_NOT_UPGRADED",
+        "selection_blocked": true,
+        "reuse_limit": "Historical weight.press/rise_layout fallback preserved. Do not silently use broad8058–8265 acceptance for production or route8118–8143 through this driver."
+      }
+    ],
+    "existing_reusable_infrastructure_not_scene_completion": [
+      {
+        "paths": [
+          "native_canvas.py",
+          "room_native.py",
+          "rise_fx.py",
+          "contact_native.py"
+        ],
+        "use": "Authored pigment/line/FX/contact vocabulary and research timings, subject to each new scene/camera gate."
+      },
+      {
+        "paths": [
+          "control/renderctl.py",
+          "control/tools/assemble_motion_intervals.py"
+        ],
+        "use": "Frozen source identity, GitHub render planning, verified-frame collection and interval assembly; does not create missing scene content."
+      },
+      {
+        "paths": [
+          "native_room_cache.py"
+        ],
+        "use": "Only camera/source/runtime-bound native cache with existing guards; not a novel-camera background solution."
+      },
+      {
+        "paths": [
+          "tools/audio_verify.py"
+        ],
+        "use": "Existing source-audio technical verification; not new audio production, mix approval or listening PASS."
+      }
+    ],
+    "required_but_unimplemented_proofs": [
+      {
+        "name": "volumetric rise insert",
+        "frames": [
+          8118,
+          8143
+        ]
+      },
+      {
+        "name": "upgraded rise return",
+        "frames": [
+          8144,
+          8265
+        ]
+      },
+      {
+        "name": "chamber pullback",
+        "frames": [
+          6807,
+          6892
+        ]
+      }
+    ],
+    "remaining_pipeline": [
+      "Foundation G1/G2 including contacts and actual camera changes.",
+      "Scene-specific assets/rig/action/environment/camera/FX/audio for all remaining source segments.",
+      "Per-scene graphics and continuous-motion comparison with preserved source evidence.",
+      "Verified assembly of34015frames plus permitted complete audio/tail and full playback/three quality rounds."
+    ],
+    "documentation_lag": [
+      "CHECKPOINT.current_interval still records legacyR11 and foundation_reassessment latestR01. It honestly reports zero final scenes, but latest candidate evidence needs an updated checkpoint after current review.",
+      "ASSET_REGISTER currently lists3 legacy asset entries; it is not a complete registry of the new volumetric candidate assets or asset-ready proof."
+    ],
+    "spec_accuracy": "FOUNDATION_SPEC and production_manifest correctly distinguish target/future work from unapproved proofs; stale checkpoint/asset inventory must not be mistaken for current completion."
+  },
+  "outputs_approved": false,
+  "production_edits_in_this_QA_file": false
+}

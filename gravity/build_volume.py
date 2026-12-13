@@ -113,6 +113,9 @@ def build_scene(shot,fx_scope):
         room['stats']['cup_fx']=actor['cup_fx']['stats']
     lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
             _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
+    if shot=='cup':
+        from volumetric.cup_fx import configure_overlay
+        room['stats']['cup_foreground_fx']=configure_overlay(scene,actor['cup_fx'])
     scene['candidate_status']='NOT_VISUALLY_APPROVED'
     scene['source_reference_sha256']='b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b'
     scene['pipeline']='native_volume_rig_plus_authored_surface_graphics'
@@ -179,6 +182,7 @@ def _structure(scene,camera,actor,room):
             'camera_type':camera.data.type,'camera_lens':camera.data.lens,
             'head_projected_pixel':projected_pixel(scene,camera,centre),
             'native_room':room['stats'],'external_reference_images':0,
+            'actor_structure':actor.get('structure_metrics',{}),
             'pose_evaluated_max_head_error':actor.get('pose_residuals',{}).get('evaluated_bone_head_max'),
             'visual_status':'NOT_REVIEWED','motion_status':'NOT_REVIEWED',
             'limitations':['candidate geometry and depth need source comparison',
@@ -206,6 +210,9 @@ def main():
     # Store the complete declared candidate shot as editable animation even
     # when this request only renders selected risk frames.
     scene.frame_start=scope[0];scene.frame_end=scope[1]
+    if args.shot=='cup' and actor['cup_fx'].get('overlay'):
+        overlay_scene=actor['cup_fx']['overlay']['scene']
+        overlay_scene.frame_start=scope[0];overlay_scene.frame_end=scope[1]
     for frame in range(scope[0],scope[1]+1):
         _frame_state(scene,camera,actor,face,frame,args.shot,keyframe=True)
     for action in bpy.data.actions:

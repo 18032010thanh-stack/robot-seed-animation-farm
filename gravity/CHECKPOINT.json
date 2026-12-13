@@ -1,90 +1,114 @@
 {
-  "project": "Gravity full native recreation",
+  "project": "Gravity V1 full native recreation",
   "branch": "gravity-full-native-20261213",
-  "status": "IN_PROGRESS",
+  "status": "FOUNDATION_RECONSTRUCTION_GRAPHICS_FAIL_PRODUCTION_IN_PROGRESS",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "original_v1_preserved_commit": "66919c6b417b478e23499519acc365c55aa505f3",
+  "scope": {
+    "picture_frames": 34015,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "picture_duration_seconds": 1133.8333333333333,
+    "audio_container_duration_seconds": 1133.9000453514739
+  },
   "visual_final_scenes": 0,
+  "final_approved_frames": 0,
   "full_video_rendered": false,
   "full_video_qa_passes_completed": 0,
-  "current_interval": {
-    "start_frame": 8058,
-    "end_frame": 8117,
-    "fps": 30,
-    "gate": "R11_CLOUD60_DOWNLOADED_ALL60_REVIEWED_REPAIRS_REQUIRED",
-    "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
-    "qa": "qa/github_motion_r11.json"
+  "latest_completed_actual": {
+    "revision": "VOLUME_R05_SINGLE_PROBE",
+    "run": 49072835743,
+    "commit": "1211b03b1ee63bcd0204b8203ae2a6e6163c33eb",
+    "source_sha256": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2",
+    "frames": [
+      7969
+    ],
+    "technical_render": "SUCCESS",
+    "visual_status": "FAIL",
+    "qa": "qa/volume_r05_probe_actual_review.json"
+  },
+  "running_diagnostic": {
+    "revision": "VOLUME_R05_CONTIGUOUS_MOTION",
+    "run": 49073866398,
+    "commit": "823c9654f05c6c109463eca443c65287a1ccd1b8",
+    "source_intervals": [
+      [
+        7954,
+        7994
+      ],
+      [
+        8058,
+        8117
+      ]
+    ],
+    "requested_frames": 101,
+    "last_observed_status": "RENDER_IN_PROGRESS",
+    "source_frozen_from": "1211b03b1ee63bcd0204b8203ae2a6e6163c33eb",
+    "visual_status": "KNOWN_GRAPHICS_FAIL_MOTION_NOT_REVIEWED",
+    "archive_requested": true,
+    "archive_verified": false
+  },
+  "current_implementation": {
+    "revision": "VOLUME_R06_CANDIDATE",
+    "status": "INTEGRATED_BUILD_PASSED_AWAITING_GITHUB_FOUR_KEY_GATE",
+    "changes": [
+      "Continuous anatomical arm/hand quad cages replacing union surfaces",
+      "Continuous torso/neck cage with rest-space garment neckline attachment",
+      "Native foreground steam layer sharing animated camera and bowl parents",
+      "Observation-supported head shadow transition and narrower cel edge"
+    ],
+    "planned_risk_frames": [
+      7954,
+      7969,
+      8058,
+      8117
+    ],
+    "source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+    "integrated_build_receipt": "qa/volume_r06_integrated_build.json"
   },
   "verified_milestones": {
-    "controller": "Supplied MASTER read;18 supplied checksums verified; original toolkit retained in control.",
-    "source": "analysis/source.json;34015frames30fps1920x1080, original reference kept private.",
-    "cloud": "R11 run49035705925 all3 jobsSUCCESS;60native PNGs/controller receipts/native receipts and MP4 downloaded, hashes/source/cache verified. All60 overview/body/feet/FX pairs reviewed; visual repairs remain. See qa/github_motion_r11.json.",
-    "native_method": "Editable native contour meshes/materials. Direct mode has no image input; cached mode admits only verified Blender EXR, never reference pixels.",
-    "source_analysis": "analysis/shotmap_index.json:16 frozen maps plus3 active-interval shots,892 editorial segments indexed over all34015frames with no gap/overlap.7563 explicit inspected source frames after dedup; sampling/blur/audio limitations remain. This is not production completion.",
-    "current_repairs": "R11 all60 reviewed. H4 sleeve retains three-key contour/rim/seam gains. I3 restores the ankle glint covered by I2 at8117 and preserves8058; source-only R12a composes G2/H4/I3 across60 states. HeadC-D retain curl/grit-face gains at four real keys, with early/weary face pixels exactB outside curl. M particle morphology and N segmented zero reveal show bounded gains but remain incomplete. InsertN7/N8 contain new local topology regressions and must not be propagated.",
-    "audio": "Original AAC packet/PCM/timestamp preservation technically verified. Active-model audio input is explicitly unsupported; no subjective listening PASS. See qa/audio_input_capability_probe.json.",
-    "preservation": "R11 cloud60 and all previous native checkpoints remain durable. New HeadC/D, I2/I3, M/N and insertN7/N8 actual17 archive is SHA/CRC/source verified and durably saved; source104cb1b, retrieval qa/native_outputs_checkpoint_cd_i23_mn_n78.json. Closed source/QA54 objects verified on GitHub104cb1b.",
-    "native_cache": "New correctly bound N3-head native room cache3eb63ca6/e94756da rendered93.896s with1274meshes. All33,177,600 linear RGBA components exactly equal priorW5; unchanged consumer/camera projection QA is reusable. Old guard/provenance were not overridden. See qa/cache_head_n3_r12.json.",
-    "head_and_fissure": "HeadN3 retains D face/curl and improves label scale/tone/assembly at8096/8117 after N2 three-key gates. FissureF actual8117/8098/8078 improves measured foreground drift and core tone; late tail/floor details remain. Both are separate from active R11 footage and await combined motion QA."
+    "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
+    "production_index": "892 editorial/index segments,23 content blocks,25 resource groups and34015 timeline frames indexed. These counts are not implementation or approval.",
+    "rig": "58-bone real armature, semantic limb controls and deterministic baked poses; visual anatomy and interaction remain unapproved.",
+    "actual_r04": "Six GitHub keys at7954/7969/7974/7994/8058/8117 reviewed; graphics FAIL. See qa/volume_r04_actual_review.json.",
+    "actual_r05": "False wrist outline bands removed by native visible contour rendering; brow stroke and return-wall native paint improved. Palms, neck, garments, source lighting and cup overlap remain unapproved.",
+    "preservation": "Original V1 source and prior rendered artifacts retained; native archive workflow added. R05 motion archive request is not yet a verified durable archive.",
+    "audio": "Original source audio and exact source-offset PCM slices preserved privately; no subjective listening PASS in this takeover."
   },
-  "in_progress": [
-    "New user directive: rebuild suitable volumetric/rig foundation using retained V1 design data; legacy repair queue preserved, not propagated blindly.",
-    "R12b four real keys confirm continuous cloth gain, but8117 exposes an inherited upper-cuff gap and second ink spur. R12c changes the actual center receiver boundary/overlap before integration; first gate8117.",
-    "FX O/O2 failed tail distribution. Source family reassessment separates joined shaft, detached chain and shoulder scatter. P has two actual keys with coverage gain but overregular/overlong scatter; Q is checking source clusters/retirement before mature gate.",
-    "Insert N9 explicit gray-strip/wrist-occluder architecture restores upper/corner geometry but leaves a thin false continuation; N9b repairs that at8126 and is checking8137. Outer carrier silhouette and finger lengths remain a larger next issue; full26 is held."
-  ],
+  "production_manifest": "production_manifest.json",
+  "production_state": {
+    "editorial_segments": 892,
+    "unimplemented": 889,
+    "legacy_candidates": 3,
+    "all_final_route_null": true,
+    "G1_G2_G3_pass_count": 0,
+    "new_volumetric_diagnostics_are_not_final_routes": true
+  },
   "next": [
-    "Complete grouped R02 anatomy/pose, shader/rim, face coordinates, projective room UV/contact corrections.",
-    "Render exact risk frames8058/8074/8098/8117 on GitHub and compare with canonical source; no production batch on a failed foundation.",
-    "Prove continuous source motion and shared character through source cup angle change before expanding the23 full-film content blocks.",
-    "Complete remaining production systems and all34015frames, audio mux and three QA rounds before any final claim."
+    "Review actual continuous R05 cup and squat-preparation intervals, including chunk boundaries, at source timing.",
+    "Render and directly compare four R06 risk keys. Geometry build checks cannot substitute for visual/source approval.",
+    "Resolve source grip and bowl/head depth, garment continuity, lower-body shape/pose, lighting and environment deviations by shared cause.",
+    "Validate full scene closure including8118–8265 and source multi-view shots before scaling actor reuse.",
+    "Implement all remaining source content, render34015 approved frames, assemble audio, and complete three genuine full-film QA rounds."
   ],
-  "limitations": [
-    "GitHub rendering,60-frame coverage, artifact download and clean-runner assembly now verified; this is not a visual pass.",
-    "Zero scenes have final graphics+motion approval",
-    "Full action specification and production remain incomplete",
-    "No human-like listening pass; original AAC PCM/packets/timing preservation verified"
+  "open_limits": [
+    "No scene or frame has final graphics+motion approval.",
+    "Only two short volumetric intervals are implemented as candidates; the whole film is not produced.",
+    "R05 motion is diagnostic and retains known serious graphics deviations.",
+    "R06 build-only topology/visibility results do not establish source likeness or dynamic contact.",
+    "Source camera/lens/depth reconstruction remains nonunique.",
+    "No full-film visual, motion or audio QA round has passed."
   ],
-  "run": {
-    "id": 49035705925,
-    "commit": "a1adb472145b183bcd09d53e55674460f772e8d0",
-    "state_last_observed": "All3 jobsSUCCESS; native60,roomEXR,scene and motion downloaded+verified; all60 pairs reviewed. Visual repairs required; no final pass.",
-    "plan_job": 150829922974,
-    "render_job": 150829967333,
-    "qa": "qa/github_motion_r11.json",
-    "assemble_job": 150836413626
-  },
-  "new_request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
-  "previous_run": {
-    "id": 49026649120,
-    "commit": "1e70c5ae086841f2399c37b1eedc4880b0100525",
-    "state_last_observed": "All3 jobsSUCCESS;60native frames and exact comparison downloaded, hash/source/cache verified; all60 visually reviewed, FAIL with targeted fixes.",
-    "plan_job": 150800642071,
-    "render_job": 150800706536,
-    "qa": "qa/github_motion_r10.json",
-    "assemble_job": 150806981061
-  },
-  "steering_note": "Mistaken V1/V2 instruction explicitly withdrawn by user; continue full100xGravity task. No V1/V2 mutation occurred.",
-  "history": "Earlier detailed iteration milestones remain in Git history and the linked QA records. This checkpoint records current state only.",
-  "prior_patch_queue_at_takeover": [
-    "Commit/preserve closed head/cache/contact/body/FX/insert evidence and exact rejection causes; archive new keys only with committed source.",
-    "Integrate N3 head, F contact and corrected body/FX only after their actual gates; use strict new cache3eb63ca6 and inspect real shared-boundary keys.",
-    "Render full actual8058–8117 motion on GitHub after integrated gates, review all60 exact pairs; continue complete-video scope without passing unresolved scenes."
-  ],
-  "foundation_reassessment": {
-    "status": "VOLUME_R01_ACTUAL_RENDER_VISUAL_FAIL_GROUPED_REPAIR",
-    "original_head": "66919c6b417b478e23499519acc365c55aa505f3",
-    "source_recovery": "qa/source_recovery_20261213.json",
-    "source_sha256_verified": true,
-    "full_source_av_decode_exit": 0,
-    "spec": "docs/FOUNDATION_SPEC.md",
+  "documentation": {
+    "foundation": "docs/FOUNDATION_SPEC.md",
     "audit": "docs/V1_FOUNDATION_AUDIT.md",
-    "new_render_available": true,
-    "new_visual_pass": false,
-    "latest_run": 49066849418,
-    "latest_commit": "d66a3fb4a75ecc32c8c6381343021d9587233245",
-    "latest_qa": "qa/volume_r01_actual_review.json",
-    "full_production_manifest": "production_manifest.json",
-    "segments_indexed": 892,
-    "full_frame_coverage": 34015,
-    "production_completion_from_manifest": false
-  }
+    "style": "docs/STYLE_EVIDENCE.md",
+    "technical_research": "docs/TECHNICAL_METHOD_RESEARCH.md",
+    "legacy_checkpoint": "qa/checkpoint_before_volume_r06.json",
+    "r06_method": "docs/VOLUME_R06_METHOD_AND_GATE.md"
+  },
+  "history": "All earlier code and QA remain in Git history and referenced records. V2 source and methods are excluded."
 }

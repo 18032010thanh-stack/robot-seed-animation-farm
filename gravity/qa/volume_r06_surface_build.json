@@ -1,0 +1,1909 @@
+{
+  "status": "R06_COMBINED_BUILD_CONTRACT_PASS_ACTUAL_IMAGE_AND_CONTACT_UNAPPROVED",
+  "blender": "4.3.2",
+  "elapsed_seconds": 2.4684780050010886,
+  "bone_count": 58,
+  "bone_names_unchanged": true,
+  "rest_matrix_endpoint_max_error": 1.4901161193847656e-07,
+  "parent_changes": [],
+  "pose_function_ast_changes": [],
+  "actor_registry_unique_and_complete": true,
+  "removed_separate_skin_objects": [
+    "GravityTorsoSkin",
+    "GravityNeck"
+  ],
+  "continuous_cage_excluded_from_inflated_outline": true,
+  "structure_metrics": {
+    "version": "gravity_v1_volume_actor_candidate_4",
+    "bone_count": 58,
+    "mesh_objects": 33,
+    "vertices": 6510,
+    "faces": 6118,
+    "armature_deformed_meshes": 32,
+    "head_bone_parented": true,
+    "reference_image_inputs": 0,
+    "fixed_topology": true,
+    "thumb_bones_per_hand": 3,
+    "finger_bones_per_hand": 12,
+    "bilateral_limb_lengths": {
+      "upper_arm": 0.62,
+      "forearm": 0.49,
+      "thigh": 0.84,
+      "shin": 0.72
+    },
+    "garment_topology": "one_connected_curved_neck_shoulders_sleeves_open_hem",
+    "hand_skin_topology": "R06_explicit_shared_vertex_palm_finger_ports_thumb_web",
+    "surface_revision": {
+      "version": "R06_SHARED_HAND_PORTS_AND_CONTINUOUS_TORSO_NECK",
+      "code_sha256": {
+        "character.py": "87550a942ee44e5c12c6f94d5f2c8988da49d07ddc4c11e329a72aa98b5a2209",
+        "hand_cage.py": "7e1f4d04eaf4151785342354f37325c223f87fba3f581bf8e8ee4b4aa424a61a",
+        "torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f",
+        "neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9"
+      },
+      "hand_subdivision_after_armature": 1,
+      "torso_neck": {
+        "version": "gravity_private_r06_continuous_torso_neck_1",
+        "vertices": 194,
+        "quads": 192,
+        "rings": 12,
+        "neck_chest_shared_vertex_surface": true,
+        "internal_junction_caps": 0,
+        "per_frame_rebuilds": 0
+      },
+      "neckline_anchor": {
+        "version": "gravity_private_r06_rest_neckline_anchor_1",
+        "boundary_unique_vertices": 28,
+        "transition_vertices": 68,
+        "rest_max_displacement_m": 0.08595012450485903,
+        "front_back_U_lateral_up_profile_max_change_m": 1.1074007488787174e-08,
+        "binder_centres_and_weights_shared_with_cloth": true,
+        "per_frame_pushout": false
+      },
+      "contact_status": "UNAPPROVED_RETAINED_ARTICULATION_HAS_MEASURED_GAPS",
+      "visual_status": "ACTUAL_GITHUB_SOURCE_COMPARISON_REQUIRED"
+    },
+    "hand_build_metrics": {
+      "GravityArmHand.L": {
+        "vertices": 947,
+        "seconds": 0.01446537500123668,
+        "voxel_size": 0.0,
+        "transfer_max_distance": 0.0
+      },
+      "GravityArmHand.R": {
+        "vertices": 947,
+        "seconds": 0.011977910000496195,
+        "voxel_size": 0.0,
+        "transfer_max_distance": 0.0
+      }
+    },
+    "garment_controls": "gravity_aligned_hem_to_shoulder_sections_plus_posture_sag_bone",
+    "status": "STRUCTURE_CANDIDATE_REQUIRES_GITHUB_BUILD_AND_VISUAL_QA"
+  },
+  "surface_receipts": {
+    "torso_neck": {
+      "version": "gravity_private_r06_continuous_torso_neck_1",
+      "status": "PRIVATE_CANDIDATE_BUILD_NOT_VISUAL_APPROVAL",
+      "vertices": 194,
+      "quads": 192,
+      "rings": 12,
+      "preserved_lower_torso_rings": 4,
+      "preserved_lower_vertices": 64,
+      "upper_half_width_range_m": [
+        0.178,
+        0.185
+      ],
+      "neck_chest_shared_vertex_surface": true,
+      "internal_junction_caps": 0,
+      "modifiers": [
+        "ARMATURE",
+        "SUBSURF_LEVEL_1"
+      ],
+      "no_new_bones": true,
+      "semantic_weights": "retained pelvis/spine; chest/clavicles to neck/head; no nearest-surface transfer",
+      "per_frame_rebuilds": 0,
+      "source_screen_coordinates_used": false,
+      "no_outline_added": true,
+      "ring_rows": [
+        {
+          "name": "retained_lower_torso_0",
+          "vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "center": [
+            -0.25436702370643616,
+            -0.08295536041259766,
+            0.292038232088089
+          ],
+          "radii": [
+            0.28,
+            0.12
+          ],
+          "region": "retained_torso"
+        },
+        {
+          "name": "retained_lower_torso_1",
+          "vertices": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "center": [
+            -0.1603037416934967,
+            0.01502501592040062,
+            0.45125335454940796
+          ],
+          "radii": [
+            0.31,
+            0.14
+          ],
+          "region": "retained_torso"
+        },
+        {
+          "name": "retained_lower_torso_2",
+          "vertices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "center": [
+            -0.056834131479263306,
+            0.10951513051986694,
+            0.6263899803161621
+          ],
+          "radii": [
+            0.33,
+            0.145
+          ],
+          "region": "retained_torso"
+        },
+        {
+          "name": "retained_lower_torso_3",
+          "vertices": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "center": [
+            0.05604184418916702,
+            0.18721066415309906,
+            0.8174481987953186
+          ],
+          "radii": [
+            0.35,
+            0.145
+          ],
+          "region": "retained_torso"
+        },
+        {
+          "name": "chest_to_neck_0.0",
+          "vertices": [
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ],
+          "center": [
+            0.14069876074790955,
+            0.22921499609947205,
+            0.9607417583465576
+          ],
+          "radii": [
+            0.33,
+            0.13
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_0.18",
+          "vertices": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "center": [
+            0.16927576065063477,
+            0.21186544001102448,
+            1.0076379776000977
+          ],
+          "radii": [
+            0.305,
+            0.141
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_0.36",
+          "vertices": [
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111
+          ],
+          "center": [
+            0.22995486855506897,
+            0.16805951297283173,
+            1.058648943901062
+          ],
+          "radii": [
+            0.26,
+            0.145
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_0.54",
+          "vertices": [
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "center": [
+            0.30404132604599,
+            0.11259669810533524,
+            1.1115062236785889
+          ],
+          "radii": [
+            0.215,
+            0.14
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_0.72",
+          "vertices": [
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143
+          ],
+          "center": [
+            0.3728404641151428,
+            0.06027655676007271,
+            1.1639411449432373
+          ],
+          "radii": [
+            0.185,
+            0.134
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_0.86",
+          "vertices": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159
+          ],
+          "center": [
+            0.4107280373573303,
+            0.031229671090841293,
+            1.2029798030853271
+          ],
+          "radii": [
+            0.178,
+            0.13
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "chest_to_neck_1.0",
+          "vertices": [
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "center": [
+            0.4253118932247162,
+            0.019999979063868523,
+            1.2393231391906738
+          ],
+          "radii": [
+            0.18,
+            0.13
+          ],
+          "region": "continuous_neck_transition"
+        },
+        {
+          "name": "buried_skull_attachment",
+          "vertices": [
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191
+          ],
+          "center": [
+            0.4253118932247162,
+            0.019999980926513672,
+            1.2943230867385864
+          ],
+          "radii": [
+            0.175,
+            0.125
+          ],
+          "region": "inside_head"
+        }
+      ],
+      "unverified": [
+        "visible source silhouette",
+        "shirt clearance",
+        "compressed fold behavior",
+        "continuous motion",
+        "head attachment under posed skin",
+        "full-film suitability"
+      ]
+    },
+    "neckline_anchor": {
+      "version": "gravity_private_r06_rest_neckline_anchor_1",
+      "status": "REST_ATTACHMENT_CANDIDATE_VISIBILITY_CHECK_REQUIRED",
+      "boundary_unique_vertices": 28,
+      "transition_vertices": 68,
+      "transition_edge_rings": 2,
+      "clearance_m": 0.012,
+      "rest_max_displacement_m": 0.08595012450485903,
+      "front_back_U_lateral_up_profile_max_change_m": 1.1074007488787174e-08,
+      "binder_centres_and_weights_shared_with_cloth": true,
+      "surface_weights": "barycentric evaluated shared cage at REST, then copied to existing bone groups",
+      "new_bones": 0,
+      "per_frame_pushout": false,
+      "camera_or_frame_inputs": false,
+      "skin_cage_modified": false,
+      "anchors": [
+        {
+          "sample": 0,
+          "garment_vertex": 172,
+          "triangle": 830,
+          "triangle_vertices": [
+            385,
+            681,
+            418
+          ],
+          "barycentric": [
+            0.22047752397098627,
+            0.7795223753121161,
+            1.0071689762035704e-07
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "nearest_patch_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.009220825508236885,
+            -0.003703892230987549,
+            0.021468400955200195
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.049016449600458145,
+          "weights": {
+            "chest": 0.3999436406872113,
+            "clavicle.L": 0.13312799051358876,
+            "head": 0.08897613212008486,
+            "neck": 0.3779522366791151
+          }
+        },
+        {
+          "sample": 1,
+          "garment_vertex": 173,
+          "triangle": 557,
+          "triangle_vertices": [
+            647,
+            86,
+            350
+          ],
+          "barycentric": [
+            0.26689281704934475,
+            0.642721255186778,
+            0.09038592776387724
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0023109307512640953,
+            -0.0166638046503067,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.915319237858057,
+          "weights": {
+            "neck": 0.08213606244533941,
+            "chest": 0.6956231477462022,
+            "clavicle.L": 0.12794964388901586,
+            "spine.upper": 0.09429114591944247
+          }
+        },
+        {
+          "sample": 2,
+          "garment_vertex": 174,
+          "triangle": 427,
+          "triangle_vertices": [
+            316,
+            317,
+            631
+          ],
+          "barycentric": [
+            0.2332094651727584,
+            0.22018094907104244,
+            0.5466095857561991
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.004392821341753006,
+            -0.0316760390996933,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9388788817450404,
+          "weights": {
+            "spine.lower": 0.020521553423416505,
+            "chest": 0.4659298580612038,
+            "clavicle.L": 0.04654613905557848,
+            "spine.upper": 0.46700244945980113
+          }
+        },
+        {
+          "sample": 3,
+          "garment_vertex": 175,
+          "triangle": 292,
+          "triangle_vertices": [
+            614,
+            283,
+            53
+          ],
+          "barycentric": [
+            0.017784236051544902,
+            0.005815667366845725,
+            0.9764000965816094
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0034025385975837708,
+            -0.02453523874282837,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9273114886600524,
+          "weights": {
+            "spine.upper": 0.9417523474564731,
+            "spine.lower": 0.05824765254352688
+          }
+        },
+        {
+          "sample": 4,
+          "garment_vertex": 176,
+          "triangle": 292,
+          "triangle_vertices": [
+            614,
+            283,
+            53
+          ],
+          "barycentric": [
+            0.7251177159299721,
+            0.03193507911355541,
+            0.24294720495647246
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.002906687557697296,
+            -0.0209597647190094,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9273114886600524,
+          "weights": {
+            "spine.upper": 0.7183838781288517,
+            "spine.lower": 0.28161612187114826
+          }
+        },
+        {
+          "sample": 5,
+          "garment_vertex": 177,
+          "triangle": 288,
+          "triangle_vertices": [
+            36,
+            282,
+            614
+          ],
+          "barycentric": [
+            0.05918365425750179,
+            0.3111594686047904,
+            0.6296568771377078
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0028162971138954163,
+            -0.020307958126068115,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9282126175239682,
+          "weights": {
+            "spine.lower": 0.3871106348297934,
+            "spine.upper": 0.6128893651702065
+          }
+        },
+        {
+          "sample": 6,
+          "garment_vertex": 178,
+          "triangle": 288,
+          "triangle_vertices": [
+            36,
+            282,
+            614
+          ],
+          "barycentric": [
+            0.16626461909553286,
+            0.8204680396975168,
+            0.01326734120695036
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0026839999482035637,
+            -0.01935391128063202,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9282126175239682,
+          "weights": {
+            "spine.lower": 0.4209256778100047,
+            "spine.upper": 0.5790743221899952
+          }
+        },
+        {
+          "sample": 7,
+          "garment_vertex": 179,
+          "triangle": 286,
+          "triangle_vertices": [
+            249,
+            613,
+            282
+          ],
+          "barycentric": [
+            0.05865659418825005,
+            0.5472354850122054,
+            0.39410792079954454
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.002816285938024521,
+            -0.020307838916778564,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9408965893089771,
+          "weights": {
+            "spine.upper": 0.6130558051997581,
+            "spine.lower": 0.3869441948002418
+          }
+        },
+        {
+          "sample": 8,
+          "garment_vertex": 180,
+          "triangle": 283,
+          "triangle_vertices": [
+            280,
+            281,
+            613
+          ],
+          "barycentric": [
+            0.23022598524887142,
+            0.27574019245334597,
+            0.49403382229778264
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0029105767607688904,
+            -0.020987749099731445,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9596857540309429,
+          "weights": {
+            "spine.upper": 0.718654796578094,
+            "spine.lower": 0.281345203421906
+          }
+        },
+        {
+          "sample": 9,
+          "garment_vertex": 181,
+          "triangle": 282,
+          "triangle_vertices": [
+            280,
+            51,
+            281
+          ],
+          "barycentric": [
+            0.021948134941910506,
+            0.9441123391659586,
+            0.03393952589213085
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0033254772424697876,
+            -0.02397957071661949,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9573718830943108,
+          "weights": {
+            "spine.upper": 0.940437432053873,
+            "spine.lower": 0.05956256794612694
+          }
+        },
+        {
+          "sample": 10,
+          "garment_vertex": 182,
+          "triangle": 405,
+          "triangle_vertices": [
+            628,
+            67,
+            312
+          ],
+          "barycentric": [
+            0.7647294063663382,
+            0.19975641916147557,
+            0.03551417447218617
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.004205673933029175,
+            -0.030326679348945618,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9754132330417633,
+          "weights": {
+            "chest": 0.46181176118636724,
+            "clavicle.R": 0.04208593134073658,
+            "spine.upper": 0.47504326636028693,
+            "spine.lower": 0.02105904111260934
+          }
+        },
+        {
+          "sample": 11,
+          "garment_vertex": 183,
+          "triangle": 530,
+          "triangle_vertices": [
+            342,
+            82,
+            343
+          ],
+          "barycentric": [
+            0.5766292889195997,
+            0.1387031134320816,
+            0.28466759764831867
+          ],
+          "rest_delta": [
+            6.702542304992676e-05,
+            -0.00048339366912841797,
+            0.0
+          ],
+          "delta_m": 0.00048801828519888074,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0020453035831451416,
+            -0.014748424291610718,
+            0.0
+          ],
+          "lateral_delta_m": -1.1074007488787174e-08,
+          "up_delta_m": -1.7125785234384239e-09,
+          "skin_normal_alignment": 0.8059332109987736,
+          "weights": {
+            "chest": 0.7021436374369686,
+            "clavicle.R": 0.12362265873737431,
+            "spine.upper": 0.10306516804521214,
+            "neck": 0.07116853578044485
+          }
+        },
+        {
+          "sample": 12,
+          "garment_vertex": 184,
+          "triangle": 782,
+          "triangle_vertices": [
+            373,
+            675,
+            406
+          ],
+          "barycentric": [
+            0.45385438880107387,
+            0.5154392796075237,
+            0.030706331591402465
+          ],
+          "rest_delta": [
+            0.011806517839431763,
+            -0.08513536304235458,
+            0.0
+          ],
+          "delta_m": 0.08595012450485903,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.0027593672275543213,
+            -0.019897468388080597,
+            0.0
+          ],
+          "lateral_delta_m": -1.862645149230957e-09,
+          "up_delta_m": -4.656612873077393e-10,
+          "skin_normal_alignment": 0.5973748825490475,
+          "weights": {
+            "chest": 0.4554708378148728,
+            "clavicle.R": 0.11260731932391407,
+            "head": 0.07730728606855718,
+            "neck": 0.35461455679265597
+          }
+        },
+        {
+          "sample": 13,
+          "garment_vertex": 375,
+          "triangle": 873,
+          "triangle_vertices": [
+            109,
+            687,
+            397
+          ],
+          "barycentric": [
+            0.12727751406777713,
+            0.5831406973216249,
+            0.2895817886105979
+          ],
+          "rest_delta": [
+            0.0030194222927093506,
+            0.00041872262954711914,
+            -0.0004712343215942383
+          ],
+          "delta_m": 0.003084526177157137,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            0.052602678537368774,
+            0.007294893264770508,
+            -0.008210420608520508
+          ],
+          "lateral_delta_m": 0.003084526066231774,
+          "up_delta_m": 4.808589437743649e-08,
+          "skin_normal_alignment": 0.22331015765666962,
+          "weights": {
+            "neck": 0.35831405545066514,
+            "head": 0.0791570392089635,
+            "clavicle.R": 0.05860126892339633,
+            "chest": 0.5039276364169751
+          }
+        },
+        {
+          "sample": 14,
+          "garment_vertex": 365,
+          "triangle": 755,
+          "triangle_vertices": [
+            398,
+            399,
+            672
+          ],
+          "barycentric": [
+            0.3566497866727551,
+            0.33029028723785375,
+            0.3130599260893911
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.0176984965801239,
+            0.12762156128883362,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.7089729867875576,
+          "weights": {
+            "spine.upper": 0.026788387036462583,
+            "chest": 0.569583186015712,
+            "clavicle.R": 0.1373421386496714,
+            "head": 0.0332572565899048,
+            "neck": 0.23302903170824912
+          }
+        },
+        {
+          "sample": 15,
+          "garment_vertex": 364,
+          "triangle": 749,
+          "triangle_vertices": [
+            671,
+            110,
+            398
+          ],
+          "barycentric": [
+            0.20830183755676812,
+            0.11039062342664696,
+            0.6813075390165849
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.01505628228187561,
+            0.10856902599334717,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.7529615201056004,
+          "weights": {
+            "head": 0.027759764683276664,
+            "chest": 0.6105464438413896,
+            "clavicle.R": 0.11507035948595581,
+            "spine.upper": 0.03558437258056803,
+            "neck": 0.21103905940880982
+          }
+        },
+        {
+          "sample": 16,
+          "garment_vertex": 363,
+          "triangle": 745,
+          "triangle_vertices": [
+            93,
+            671,
+            365
+          ],
+          "barycentric": [
+            0.07888088492871649,
+            0.8162545683421876,
+            0.10486454672909598
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.012780308723449707,
+            0.09215715527534485,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.8327573165297508,
+          "weights": {
+            "neck": 0.18162546198706647,
+            "spine.upper": 0.04734981367480884,
+            "clavicle.R": 0.08619419404867068,
+            "chest": 0.6644241668685343,
+            "head": 0.020406363420919605
+          }
+        },
+        {
+          "sample": 17,
+          "garment_vertex": 362,
+          "triangle": 744,
+          "triangle_vertices": [
+            93,
+            396,
+            671
+          ],
+          "barycentric": [
+            0.5540546319483951,
+            0.4269967454239686,
+            0.01894862262763637
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.01078060269355774,
+            0.0777374804019928,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.8478528931736946,
+          "weights": {
+            "neck": 0.1445945337179885,
+            "spine.upper": 0.062162181513630586,
+            "clavicle.R": 0.054360925319293894,
+            "chest": 0.7277337255075967,
+            "head": 0.011148633941490262
+          }
+        },
+        {
+          "sample": 18,
+          "garment_vertex": 361,
+          "triangle": 743,
+          "triangle_vertices": [
+            363,
+            396,
+            93
+          ],
+          "barycentric": [
+            0.7677849187947101,
+            0.05947158964850353,
+            0.17274349155678637
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.009207457304000854,
+            0.06639385223388672,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.8440104629844427,
+          "weights": {
+            "clavicle.R": 0.03458240544863442,
+            "chest": 0.780362511973917,
+            "spine.upper": 0.07762113366880896,
+            "neck": 0.10594715916462338,
+            "head": 0.0014867897440160658
+          }
+        },
+        {
+          "sample": 19,
+          "garment_vertex": 360,
+          "triangle": 610,
+          "triangle_vertices": [
+            362,
+            92,
+            363
+          ],
+          "barycentric": [
+            0.27225066135887777,
+            0.12682630395967742,
+            0.6009230346814448
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.00831003487110138,
+            0.059922635555267334,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9503319801297039,
+          "weights": {
+            "chest": 0.8056514819840178,
+            "spine.upper": 0.09089002456266336,
+            "neck": 0.08638746835225995,
+            "clavicle.R": 0.017071025101058946
+          }
+        },
+        {
+          "sample": 20,
+          "garment_vertex": 359,
+          "triangle": 605,
+          "triangle_vertices": [
+            653,
+            92,
+            362
+          ],
+          "barycentric": [
+            0.022663965765136195,
+            0.39175525053346455,
+            0.5855807837013992
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.007447287440299988,
+            0.053701430559158325,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.9369626510888338,
+          "weights": {
+            "neck": 0.06958776455805288,
+            "chest": 0.8254922614109251,
+            "clavicle.L": 0.0005901848933923657,
+            "spine.upper": 0.10432978913762961
+          }
+        },
+        {
+          "sample": 21,
+          "garment_vertex": 358,
+          "triangle": 604,
+          "triangle_vertices": [
+            653,
+            361,
+            92
+          ],
+          "barycentric": [
+            0.2244916558265686,
+            0.4552766978740692,
+            0.3202316462993622
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.008233003318309784,
+            0.05936715006828308,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.937283887527883,
+          "weights": {
+            "neck": 0.08877541885053992,
+            "chest": 0.8034654999889868,
+            "clavicle.L": 0.018779416596515584,
+            "spine.upper": 0.08897966456395773
+          }
+        },
+        {
+          "sample": 22,
+          "garment_vertex": 357,
+          "triangle": 729,
+          "triangle_vertices": [
+            91,
+            669,
+            361
+          ],
+          "barycentric": [
+            0.39888736605644226,
+            0.17498713731765747,
+            0.42612549662590027
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.009279318153858185,
+            0.06691205501556396,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.7813614197075367,
+          "weights": {
+            "neck": 0.1174987155971743,
+            "spine.upper": 0.07300051132675318,
+            "clavicle.L": 0.03911822017332936,
+            "chest": 0.7660078744974315,
+            "head": 0.004374678405311673
+          }
+        },
+        {
+          "sample": 23,
+          "garment_vertex": 356,
+          "triangle": 726,
+          "triangle_vertices": [
+            359,
+            668,
+            392
+          ],
+          "barycentric": [
+            0.319412668960909,
+            0.06695133248116575,
+            0.6136359985579253
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.011212512850761414,
+            0.08085209131240845,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.6977859735488892,
+          "weights": {
+            "chest": 0.6939348272227908,
+            "clavicle.L": 0.0682152577202543,
+            "spine.upper": 0.052776503214067946,
+            "neck": 0.16805872907573666,
+            "head": 0.01701468276715028
+          }
+        },
+        {
+          "sample": 24,
+          "garment_vertex": 355,
+          "triangle": 723,
+          "triangle_vertices": [
+            390,
+            391,
+            668
+          ],
+          "barycentric": [
+            0.6144277178751952,
+            0.2104315067634803,
+            0.17514077536132447
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.014212638139724731,
+            0.10248559713363647,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.547673374414444,
+          "weights": {
+            "spine.upper": 0.031582737515862755,
+            "chest": 0.609359079577521,
+            "clavicle.L": 0.10775424863534781,
+            "head": 0.03026078667544521,
+            "neck": 0.2210431475958232
+          }
+        },
+        {
+          "sample": 25,
+          "garment_vertex": 354,
+          "triangle": 715,
+          "triangle_vertices": [
+            388,
+            389,
+            667
+          ],
+          "barycentric": [
+            0.02452781009621706,
+            0.6704529436121024,
+            0.30501924629168053
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.018526922911405563,
+            0.13359546661376953,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.3546597845852375,
+          "weights": {
+            "spine.upper": 0.013181881673159878,
+            "chest": 0.5364907363276642,
+            "clavicle.L": 0.1415207566459347,
+            "head": 0.041761323301079664,
+            "neck": 0.2670453020521615
+          }
+        },
+        {
+          "sample": 26,
+          "garment_vertex": 353,
+          "triangle": 833,
+          "triangle_vertices": [
+            104,
+            682,
+            387
+          ],
+          "barycentric": [
+            0.3186206638299176,
+            0.06042831616209135,
+            0.6209510200079911
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.026894643902778625,
+            0.19393396377563477,
+            0.0
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.09054043516516685,
+          "weights": {
+            "neck": 0.30604283657118597,
+            "head": 0.05302141621597598,
+            "clavicle.L": 0.17028070548074142,
+            "chest": 0.4706550417320966
+          }
+        },
+        {
+          "sample": 27,
+          "garment_vertex": 374,
+          "triangle": 853,
+          "triangle_vertices": [
+            684,
+            123,
+            424
+          ],
+          "barycentric": [
+            0.7063633256134638,
+            0.09693076533772621,
+            0.1967059090488099
+          ],
+          "rest_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_m": 0.0,
+          "binding_mode": "anatomical_depth_ray_with_preserved_cloth_rest_offset",
+          "rest_offset_from_skin": [
+            -0.15592339634895325,
+            -0.021623358130455017,
+            0.024337172508239746
+          ],
+          "lateral_delta_m": 0.0,
+          "up_delta_m": 0.0,
+          "skin_normal_alignment": 0.19298208504915237,
+          "weights": {
+            "chest": 0.4394012829327889,
+            "clavicle.L": 0.04605911498383214,
+            "head": 0.1048465445901832,
+            "neck": 0.4096930574931958
+          }
+        }
+      ]
+    },
+    "code_sha256": {
+      "character.py": "87550a942ee44e5c12c6f94d5f2c8988da49d07ddc4c11e329a72aa98b5a2209",
+      "hand_cage.py": "7e1f4d04eaf4151785342354f37325c223f87fba3f581bf8e8ee4b4aa424a61a",
+      "torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f",
+      "neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9"
+    },
+    "status": "R06_SURFACE_CANDIDATE_NO_VISUAL_OR_CONTACT_APPROVAL"
+  },
+  "base_meshes": {
+    "GravityArmHand.L": {
+      "vertices": 947,
+      "faces": 937,
+      "euler": 2,
+      "boundary_edges": 0,
+      "nonmanifold_gt2_edges": 0,
+      "weight_sum_max_error": 3.3527612686157227e-08,
+      "modifiers": [
+        "ARMATURE",
+        "SUBSURF"
+      ]
+    },
+    "GravityArmHand.R": {
+      "vertices": 947,
+      "faces": 937,
+      "euler": 2,
+      "boundary_edges": 0,
+      "nonmanifold_gt2_edges": 0,
+      "weight_sum_max_error": 3.3527612686157227e-08,
+      "modifiers": [
+        "ARMATURE",
+        "SUBSURF"
+      ]
+    },
+    "GravityTorsoNeck": {
+      "vertices": 194,
+      "faces": 192,
+      "euler": 2,
+      "boundary_edges": 0,
+      "nonmanifold_gt2_edges": 0,
+      "weight_sum_max_error": 4.0978193283081055e-08,
+      "modifiers": [
+        "ARMATURE",
+        "SUBSURF"
+      ]
+    },
+    "GravityShirt": {
+      "vertices": 452,
+      "faces": 408,
+      "euler": -2,
+      "boundary_edges": 92,
+      "nonmanifold_gt2_edges": 0,
+      "weight_sum_max_error": 3.725290298461914e-08,
+      "modifiers": [
+        "ARMATURE",
+        "SUBSURF",
+        "SOLIDIFY"
+      ]
+    },
+    "GravityNeckBinding": {
+      "vertices": 232,
+      "faces": 226,
+      "euler": 2,
+      "boundary_edges": 0,
+      "nonmanifold_gt2_edges": 0,
+      "weight_sum_max_error": 3.3527612686157227e-08,
+      "modifiers": [
+        "ARMATURE"
+      ]
+    }
+  },
+  "poses": [
+    {
+      "shot": "cup",
+      "frame": 7954,
+      "bone_head_target_max_error": 9.655403417597587e-07,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 9.655403417597587e-07
+      },
+      "head_projected": [
+        880.7615661621094,
+        464.5129179954529,
+        2.3924601078033447
+      ],
+      "meshes": {
+        "GravityArmHand.L": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.9398081551335054e-06
+        },
+        "GravityArmHand.R": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.9399445793387713e-06
+        },
+        "GravityTorsoNeck": {
+          "vertices": 770,
+          "faces": 768,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.000543470901902765
+        },
+        "GravityShirt": {
+          "vertices": 3444,
+          "faces": 3448,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 6.00205112277763e-07
+        },
+        "GravityNeckBinding": {
+          "vertices": 232,
+          "faces": 226,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 9.24498526728712e-05
+        }
+      }
+    },
+    {
+      "shot": "cup",
+      "frame": 7969,
+      "bone_head_target_max_error": 1.2063421884195438e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.2063421884195438e-06
+      },
+      "head_projected": [
+        897.4321174621582,
+        456.11262559890747,
+        2.2085635662078857
+      ],
+      "meshes": {
+        "GravityArmHand.L": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.939622845588019e-06
+        },
+        "GravityArmHand.R": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.9395446290436666e-06
+        },
+        "GravityTorsoNeck": {
+          "vertices": 770,
+          "faces": 768,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.0005476111546158791
+        },
+        "GravityShirt": {
+          "vertices": 3444,
+          "faces": 3448,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.3722693640593207e-06
+        },
+        "GravityNeckBinding": {
+          "vertices": 232,
+          "faces": 226,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 9.157462045550346e-05
+        }
+      },
+      "saved_R05_pose_matrix_max_error": 7.152557373046875e-07
+    },
+    {
+      "shot": "cup",
+      "frame": 7994,
+      "bone_head_target_max_error": 1.4547067818324582e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.4547067818324582e-06
+      },
+      "head_projected": [
+        936.1384963989258,
+        337.65700578689575,
+        2.797175645828247
+      ],
+      "meshes": {
+        "GravityArmHand.L": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.9398272545222426e-06
+        },
+        "GravityArmHand.R": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.9395500860118773e-06
+        },
+        "GravityTorsoNeck": {
+          "vertices": 770,
+          "faces": 768,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.0005621231975965202
+        },
+        "GravityShirt": {
+          "vertices": 3444,
+          "faces": 3448,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 2.7023486381949624e-06
+        },
+        "GravityNeckBinding": {
+          "vertices": 232,
+          "faces": 226,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 9.054400288732722e-05
+        }
+      }
+    },
+    {
+      "shot": "rise",
+      "frame": 8058,
+      "bone_head_target_max_error": 6.899736465686694e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.899736465686694e-07
+      },
+      "head_projected": [
+        1052.9999542236328,
+        363.00001859664917,
+        10.00670337677002
+      ],
+      "meshes": {
+        "GravityArmHand.L": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 1.0898814934989787e-06
+        },
+        "GravityArmHand.R": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 1.0228833389192005e-06
+        },
+        "GravityTorsoNeck": {
+          "vertices": 770,
+          "faces": 768,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.00043649959843605757
+        },
+        "GravityShirt": {
+          "vertices": 3444,
+          "faces": 3448,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 1.6847892538862652e-06
+        },
+        "GravityNeckBinding": {
+          "vertices": 232,
+          "faces": 226,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.00010013517021434382
+        }
+      }
+    },
+    {
+      "shot": "rise",
+      "frame": 8117,
+      "bone_head_target_max_error": 6.39188605234838e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.39188605234838e-07
+      },
+      "head_projected": [
+        1087.0000076293945,
+        443.5000205039978,
+        10.06595516204834
+      ],
+      "meshes": {
+        "GravityArmHand.L": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 1.0900421330006793e-06
+        },
+        "GravityArmHand.R": {
+          "vertices": 3766,
+          "faces": 3764,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 1.0233040939056082e-06
+        },
+        "GravityTorsoNeck": {
+          "vertices": 770,
+          "faces": 768,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.00032223027665168047
+        },
+        "GravityShirt": {
+          "vertices": 3444,
+          "faces": 3448,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 6.512610752906767e-07
+        },
+        "GravityNeckBinding": {
+          "vertices": 232,
+          "faces": 226,
+          "constant_topology": true,
+          "finite_coordinates": true,
+          "zero_area_faces": 0,
+          "minimum_face_area": 0.00010062135697808117
+        }
+      }
+    }
+  ],
+  "prior_hand_contact_receipt": "hand_build_only.json",
+  "prior_neck_visibility_qualification": "../r06_neck_candidate/neck_anchor_qualification.json",
+  "limits": [
+    "No local render or saved blend.",
+    "Hand articulation and contact residuals remain from the isolated hand check; this combined build did not refit them.",
+    "Rest neckline anchoring has substantial source-projection effects, pending actual images.",
+    "Finite meshes and constant topology do not prove collision-free or visually accurate animation.",
+    "Current main cup_fx.py, cup_lighting.py and driver are not copied or modified."
+  ]
+}

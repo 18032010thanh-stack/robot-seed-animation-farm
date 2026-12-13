@@ -11,7 +11,7 @@
       "path": "room_native.py",
       "origin": "newly authored native geometry based on visible reference layout",
       "external_binary_dependencies": [],
-      "status": "NOT_VISUALLY_REVIEWED"
+      "status": "LEGACY_RETAINED_NOT_FINAL_APPROVED"
     },
     {
       "id": "protagonist-contours",
@@ -19,14 +19,77 @@
       "origin": "prior user project authored code at commit 5476a23a159a685a83b78c3fbafa16f09a6e36bb",
       "original_reference_source_asset": false,
       "render_method": "ported paths into native Blender mesh geometry",
-      "status": "NOT_VISUALLY_REVIEWED"
+      "status": "LEGACY_RETAINED_NOT_FINAL_APPROVED"
     },
     {
       "id": "chalk-force-labels",
       "path": "build_scene.py:chalk_label",
       "origin": "newly authored vector strokes",
       "external_binary_dependencies": [],
-      "status": "NOT_VISUALLY_REVIEWED"
+      "status": "LEGACY_RETAINED_NOT_FINAL_APPROVED"
+    },
+    {
+      "id": "volumetric-actor",
+      "path": "volumetric/character.py",
+      "origin": "New V1 real armature and native body/garment surfaces; retained V1 proportions and markings",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "R06_BUILD_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-anatomical-cages",
+      "path": "volumetric/hand_cage.py;volumetric/torso_neck.py;volumetric/neckline_anchor.py",
+      "origin": "New authored connected cages and rest garment binding",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "R06_BUILD_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-native-face",
+      "path": "volumetric/face.py",
+      "origin": "Retained V1 expression designs rebuilt on curved native surface",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "R05_ACTUAL_REVIEWED_INCOMPLETE_SOURCE_LIKENESS",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-chamber-surfaces",
+      "path": "volumetric/environment.py",
+      "origin": "Retained V1 authored room geometry and pigment attached to reconstructed3D wall/floor surfaces",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "R05_ACTUAL_REVIEWED_INCOMPLETE_SOURCE_LIKENESS",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-cup-prop",
+      "path": "volumetric/props.py",
+      "origin": "New native closed bowl shell and continuous staging; no image or external binary",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "GRASP_AND_HEAD_CLEARANCE_UNAPPROVED",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-native-steam",
+      "path": "volumetric/cup_fx.py",
+      "origin": "New bowl-attached curves and native foreground composition using shared scene camera",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "R06_BUILD_CANDIDATE_NOT_VISUALLY_APPROVED",
+      "asset_ready": false
+    },
+    {
+      "id": "volumetric-material-contours",
+      "path": "volumetric/materials.py;volumetric/cup_lighting.py;volumetric/contours.py",
+      "origin": "New V1 hybrid NPR material field and native visible contours",
+      "external_binary_dependencies": [],
+      "reference_image_inputs": 0,
+      "status": "PARTIAL_ACTUAL_GAINS_SOURCE_LIGHTING_UNAPPROVED",
+      "asset_ready": false
     }
   ],
   "runtime": {
@@ -34,5 +97,6 @@
     "distribution_url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
     "license": "Blender distributed under GPL; fetched by workflow, no installer binary committed"
   },
-  "font_note": "First native render uses authored chalk stroke geometry; no font file is required or redistributed."
+  "font_note": "First native render uses authored chalk stroke geometry; no font file is required or redistributed.",
+  "approval_policy": "Renderability, connected topology and available source are not ASSET_READY. Graphics, deformation and interaction need direct source validation."
 }

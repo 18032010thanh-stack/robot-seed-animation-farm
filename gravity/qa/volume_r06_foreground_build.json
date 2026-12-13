@@ -1,0 +1,130 @@
+{
+  "status": "NATIVE_LAYERS_AND_BAKED_INPUTS_PASS_ONLY",
+  "visual_status": "AWAIT_GITHUB_RENDER",
+  "local_render_performed": false,
+  "blender": "4.3.2",
+  "lighting_version": "gravity_cup_authored_npr_candidate_4",
+  "fx_version": "gravity_cup_native_fx_candidate_2",
+  "lighting_changes": {
+    "head_shadow_early": "66637f",
+    "head_shadow_threshold_early": -0.31,
+    "head_shadow_transition": 0.006
+  },
+  "source": "R05 F7969 actual and source horizontal profile; no fit search",
+  "attribute_binding_unchanged": true,
+  "baked_frames": 41,
+  "shader_fcurves": 40,
+  "shader_input_error_max": 8.858827893476473e-08,
+  "overlay": {
+    "version": "gravity_cup_native_fx_candidate_2",
+    "status": "NATIVE_FOREGROUND_CANDIDATE_NOT_RENDER_APPROVAL",
+    "base_scene": "Scene",
+    "overlay_scene": "Scene_CupSteamForeground",
+    "overlay_view_layer": "CupSteamForeground",
+    "steam_objects": [
+      "CupSteam_00",
+      "CupSteam_01",
+      "CupSteam_02",
+      "CupSteam_03"
+    ],
+    "base_exclusion": "steam_collection_only",
+    "rim_in_base": true,
+    "overlay_renderable_curves": 4,
+    "overlay_room_actor_bowl_meshes": 0,
+    "base_camera_shared": true,
+    "base_film_transparent_preserved": false,
+    "overlay_film_transparent": true,
+    "base_freestyle_preserved": true,
+    "overlay_freestyle": false,
+    "premultiplied_alpha": true,
+    "reference_image_inputs": 0,
+    "haze_enabled": false,
+    "overlap_status": "BOWL_HEAD_VOLUME_OVERLAP_UNAPPROVED_FOREGROUND_FX_IS_NOT_CLEARANCE_PROOF"
+  },
+  "samples": [
+    {
+      "frame": 7954,
+      "steam_opacity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent_anchor_error": 0.0,
+      "secondary_frame": 7954,
+      "camera_matrix_shared": true,
+      "head_threshold": -0.31
+    },
+    {
+      "frame": 7958,
+      "steam_opacity": [
+        0.13175420463085175,
+        0.19899554550647736,
+        0.013358878903090954,
+        0.005386210046708584
+      ],
+      "parent_anchor_error": 0.0,
+      "secondary_frame": 7958,
+      "camera_matrix_shared": true,
+      "head_threshold": -0.31
+    },
+    {
+      "frame": 7969,
+      "steam_opacity": [
+        0.012011942453682423,
+        0.06957239657640457,
+        0.24035809934139252,
+        0.2555597424507141
+      ],
+      "parent_anchor_error": 0.0,
+      "secondary_frame": 7969,
+      "camera_matrix_shared": true,
+      "head_threshold": -0.31
+    },
+    {
+      "frame": 7974,
+      "steam_opacity": [
+        0.11511427164077759,
+        0.25808534026145935,
+        0.016698598861694336,
+        0.08343104273080826
+      ],
+      "parent_anchor_error": 0.0,
+      "secondary_frame": 7974,
+      "camera_matrix_shared": true,
+      "head_threshold": 0.03372212312600029
+    },
+    {
+      "frame": 7994,
+      "steam_opacity": [
+        0.24566496908664703,
+        0.26942169666290283,
+        0.0699632540345192,
+        0.12249645590782166
+      ],
+      "parent_anchor_error": 0.0,
+      "secondary_frame": 7994,
+      "camera_matrix_shared": true,
+      "head_threshold": 0.04
+    }
+  ],
+  "dependency_evidence": {
+    "official_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/render/intern/pipeline.cc",
+    "local_source_sha256": "0eb0193be99d99e362b6ade947bbdc3e95009c7cddbcc8efa493fceb2fed53d3",
+    "functions": [
+      "do_render_compositor_scenes",
+      "do_render_compositor_scene"
+    ],
+    "behavior": "Render Layers referenced scenes rendered once per main render; secondary cfra set to main cfra; same camera object; no manual pre-render"
+  },
+  "module_sha256": {
+    "cup_fx.py": "b80a35db75701fe1e5c3caa5edcb3d420dc22c3d9f3b43d5de2817ed25fe7ecf",
+    "cup_lighting.py": "888a81120a5f8f4a75205e4826468b603c01b018d7993995d8c12cc933dc157a"
+  },
+  "limitations": [
+    "Actual foreground opacity/antialiasing requires GitHub proof",
+    "Bowl/head volume overlap remains UNAPPROVED",
+    "Line geometry/actor pose not changed by overlay",
+    "Base shader/rise path unchanged"
+  ]
+}

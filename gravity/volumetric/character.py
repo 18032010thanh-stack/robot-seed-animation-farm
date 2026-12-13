@@ -906,32 +906,26 @@ def build_actor(materials: dict) -> dict:
     for obj in trims:keep(obj,False)
     torso_ts=(0.,.20,.42,.66,.84,1.)
     torso_sections=[_torso_section(pelvis,chest,shoulder_axis,t) for t in torso_ts]
-    torso_centers=[s[0] for s in torso_sections]
-    keep(_loft('GravityTorsoSkin',torso_centers,
-               [(.28,.12),(.31,.14),(.33,.145),(.35,.145),(.33,.13),(.27,.115)],
-               [_torso_weights(t) for t in torso_ts],materials['skin'],rig,
-               collection,preferred=shoulder_axis,
-               section_frames=[s[1] for s in torso_sections]),False)
+    from .torso_neck import build_torso_neck
+    from .neckline_anchor import bind_neckline_to_cage
+    torso_neck,torso_neck_receipt=build_torso_neck(
+        materials['skin'],rig,collection,rest_targets,markers,torso_sections)
+    keep(torso_neck,False)
+    neckline_binder=next(o for o in trims if o.name=='GravityNeckBinding')
+    neckline_receipt=bind_neckline_to_cage(shirt,neckline_binder,torso_neck,rig)
     keep(_loft('GravityPelvisTrousers',
                [pelvis+Vector((0,0,-.10)),pelvis,pelvis+Vector((0,0,.09))],
                [(.24,.15),(.27,.175),(.24,.15)],
                [{'pelvis':1.}]*3,materials['pants'],rig,collection,
                sides=20,kind='trouser_pelvis_volume'),False)
-    neck_start=markers['neck'];neck_end=rest_targets['head']+Vector((-.04,.02,-.43))
-    keep(_loft('GravityNeck',[neck_start,neck_start.lerp(neck_end,.25),
-                            neck_start.lerp(neck_end,.65),neck_end],
-               [(.20,.14),(.17,.125),(.15,.115),(.14,.115)],
-               [{'neck':1.},{'neck':.85,'head':.15},
-                {'neck':.45,'head':.55},{'head':1.}],
-               materials['skin'],rig,collection,sides=18),False)
     for side in ('l','r'):
         suffix='L' if side=='l' else 'R'
         shoulder,elbow,wrist=(markers[k+'_'+side] for k in ('shoulder','elbow','wrist'))
         arm=_chain_loft('GravityArmSource.'+suffix,[shoulder,elbow,wrist],
                    ['upper_arm.'+suffix,'forearm.'+suffix],
                    [(.112,.115),(.092,.096),(.064,.070)],
-                   materials['skin'],rig,collection,sides=18)
-        skin_sources=[arm]
+                   materials['skin'],rig,collection,sides=20)
+        # R06 private: explicit hand ports consume this unchanged-bone arm cage.
         hip,knee,ankle=(markers[k+'_'+side] for k in ('hip','knee','ankle'))
         # Loose trouser cuffs cover the ankle; the old +.075 cuff exposed
         # a complete splayed foot where the source shows a narrow glint.
@@ -948,26 +942,14 @@ def build_actor(materials: dict) -> dict:
                    kind='trouser_cuff_annulus'),False)
         for obj in _foot(side,markers,materials['skin'],rig,collection):keep(obj)
         basis,finger_specs=hands[side]
-        palm_centers=[wrist+basis@Vector((0,y,0)) for y in (-.022,.012,.048,.077,.108)]
-        skin_sources.append(_loft('GravityPalmSource.'+suffix,palm_centers,
-                   [(.059,.041),(.071,.045),(.088,.046),(.091,.043),(.082,.034)],
-                   [{'forearm.'+suffix:.65,'hand.'+suffix:.35},
-                    {'forearm.'+suffix:.30,'hand.'+suffix:.70},
-                    {'hand.'+suffix:1.},{'hand.'+suffix:1.},{'hand.'+suffix:1.}],
-                   materials['skin'],rig,collection,
-                   sides=20,preferred=basis.col[0],kind='palm_thenar_volume'))
-        for finger_index,(names,points,radius) in enumerate(finger_specs,1):
-            radii=[(radius,radius*.92),(radius*.95,radius*.90),
-                   (radius*.82,radius*.77),(radius*.55,radius*.51)]
-            skin_sources.append(_chain_loft(f'GravityDigitSource{finger_index}.{suffix}',points,names,radii,
-                             materials['skin'],rig,collection,sides=12,
-                             kind='articulated_finger_volume'))
-        from .hand_skin import connected_arm_hand
-        skin=connected_arm_hand(skin_sources,rig,collection,materials['skin'],suffix,
-                                wrist,wrist-elbow,basis.col[1])
-        skin['gravity_actor_version']=VERSION
+        from .hand_cage import build_connected_hand, fit_rest_nails
+        skin=build_connected_hand(arm,rig,collection,materials['skin'],suffix,
+                                  wrist,elbow,basis,finger_specs)
+        skin['gravity_actor_version']=VERSION+' R06_PRIVATE_HAND_CAGE'
         keep(skin)
-        for nail in _nails(suffix,basis,finger_specs,materials,rig,collection):keep(nail,False)
+        nails=_nails(suffix,basis,finger_specs,materials,rig,collection)
+        fit_rest_nails(nails,skin)
+        for nail in nails:keep(nail,False)
     head=keep(_sphere_head(materials['skin'],rig,collection,rest_targets['head']))
     actor=dict(rig=rig,head=head,objects=objects,outline_objects=outline,
                collection=collection,rest_bones=bones,landmarks={},controls=list(bones),
@@ -983,6 +965,16 @@ def build_actor(materials: dict) -> dict:
                    'No garment wrinkle corrective shape keys have passed visual QA.',
                    'Finger joint anatomy, thumb opposition and knee contact are unapproved.',
                    'No scene visual or motion approval follows from mesh/rig validity.'])
+    # Code provenance travels with the actual actor build receipt. Hash at
+    # build time so a later integrated copy records the files it truly ran.
+    import hashlib
+    from pathlib import Path
+    source_dir=Path(__file__).resolve().parent
+    surface_code_sha256={name:hashlib.sha256((source_dir/name).read_bytes()).hexdigest()
+                        for name in ('character.py','hand_cage.py','torso_neck.py','neckline_anchor.py')}
+    actor['surface_receipts']={'torso_neck':torso_neck_receipt,'neckline_anchor':neckline_receipt,
+                               'code_sha256':surface_code_sha256,
+                               'status':'R06_SURFACE_CANDIDATE_NO_VISUAL_OR_CONTACT_APPROVAL'}
     actor['structure_metrics']={
         'version':VERSION,'bone_count':len(bones),'mesh_objects':len(objects),
         'vertices':sum(len(obj.data.vertices) for obj in objects),
@@ -994,7 +986,20 @@ def build_actor(materials: dict) -> dict:
         'bilateral_limb_lengths':{'upper_arm':_ARM_UPPER,'forearm':_ARM_FORE,
                                   'thigh':_LEG_THIGH,'shin':_LEG_SHIN},
         'garment_topology':'one_connected_curved_neck_shoulders_sleeves_open_hem',
-        'hand_skin_topology':'one_time_neutral_bind_voxel_union_arm_palm_webs_five_digits',
+        'hand_skin_topology':'R06_explicit_shared_vertex_palm_finger_ports_thumb_web',
+        'surface_revision':{
+            'version':'R06_SHARED_HAND_PORTS_AND_CONTINUOUS_TORSO_NECK',
+            'code_sha256':surface_code_sha256,
+            'hand_subdivision_after_armature':1,
+            'torso_neck':{key:torso_neck_receipt[key] for key in
+                          ('version','vertices','quads','rings','neck_chest_shared_vertex_surface',
+                           'internal_junction_caps','per_frame_rebuilds')},
+            'neckline_anchor':{key:neckline_receipt[key] for key in
+                               ('version','boundary_unique_vertices','transition_vertices',
+                                'rest_max_displacement_m','front_back_U_lateral_up_profile_max_change_m',
+                                'binder_centres_and_weights_shared_with_cloth','per_frame_pushout')},
+            'contact_status':'UNAPPROVED_RETAINED_ARTICULATION_HAS_MEASURED_GAPS',
+            'visual_status':'ACTUAL_GITHUB_SOURCE_COMPARISON_REQUIRED'},
         'hand_build_metrics':{o.name:{'vertices':len(o.data.vertices),
                                     'seconds':float(o.get('gravity_build_seconds',0.)),
                                     'voxel_size':float(o.get('gravity_voxel_size',0.)),

@@ -1,0 +1,66 @@
+{
+  "status": "TWO_INTEGRATED_BUILD_ONLY_PASSES_NO_RENDER_OR_VISUAL_APPROVAL",
+  "runs": [
+    {
+      "shot": "cup",
+      "frame": 7969,
+      "source_sha256_at_build": "78717d41ed83089578355c78ce3e39f351df99cb4ba0a3b2133efcaf0782bb1d",
+      "runtime": "4.3.2",
+      "build_seconds": 32.770595496998794,
+      "bones": 58,
+      "actor_meshes": 33,
+      "pose_max_error": 1.2063421884195438e-06,
+      "external_reference_images": 0,
+      "cup_foreground": {
+        "version": "gravity_cup_native_fx_candidate_2",
+        "status": "NATIVE_FOREGROUND_CANDIDATE_NOT_RENDER_APPROVAL",
+        "base_scene": "Scene",
+        "overlay_scene": "Scene_CupSteamForeground",
+        "overlay_view_layer": "CupSteamForeground",
+        "steam_objects": [
+          "CupSteam_00",
+          "CupSteam_01",
+          "CupSteam_02",
+          "CupSteam_03"
+        ],
+        "base_exclusion": "steam_collection_only",
+        "rim_in_base": true,
+        "overlay_renderable_curves": 4,
+        "overlay_room_actor_bowl_meshes": 0,
+        "base_camera_shared": true,
+        "base_film_transparent_preserved": false,
+        "overlay_film_transparent": true,
+        "base_freestyle_preserved": true,
+        "overlay_freestyle": false,
+        "premultiplied_alpha": true,
+        "reference_image_inputs": 0,
+        "haze_enabled": false,
+        "overlap_status": "BOWL_HEAD_VOLUME_OVERLAP_UNAPPROVED_FOREGROUND_FX_IS_NOT_CLEARANCE_PROOF"
+      },
+      "full_actor_animation_scope": [
+        7954,
+        7994
+      ],
+      "not_a_render": true
+    },
+    {
+      "shot": "rise",
+      "frame": 8117,
+      "source_sha256_at_build": "78717d41ed83089578355c78ce3e39f351df99cb4ba0a3b2133efcaf0782bb1d",
+      "runtime": "4.3.2",
+      "build_seconds": 32.06151352300003,
+      "bones": 58,
+      "actor_meshes": 33,
+      "pose_max_error": 6.39188605234838e-07,
+      "external_reference_images": 0,
+      "cup_foreground": null,
+      "full_actor_animation_scope": [
+        8058,
+        8117
+      ],
+      "not_a_render": true
+    }
+  ],
+  "final_source_sha256": "ffd5074c7a3f2b8b150f957ad7de42adab17f6d57bf0608e1623870e0ffde9b2",
+  "post_build_driver_change": "Added already-JSON-serialized actor structure_metrics dictionary to structure receipt; no scene, pose, material, camera or render path change. Its serialization is covered in qa/volume_r06_surface_build.json. Final driver AST passes; actual GitHub receipt remains the authoritative executed identity."
+}
