@@ -1,0 +1,28 @@
+name: After Hours | Blender
+on:
+  push:
+    branches: [dream-house/after-hours]
+    paths: [queue]
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: |
+          pip install -q -r requirements.txt
+          python -c 'import bpy, cairocffi, imageio_ffmpeg; print(bpy.app.version_string, imageio_ffmpeg.get_ffmpeg_exe())'
+          nproc && free -h && df -h .
+          if test -f build.py; then python -u build.py; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rushes
+          path: export/
+          if-no-files-found: ignore
+          retention-days: 7
