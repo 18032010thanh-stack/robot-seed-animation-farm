@@ -1,0 +1,57 @@
+{
+  "status": "GRAPHICS_FAIL_CUP_ROOT_REGRESSION_IDENTIFIED",
+  "run": 49088716901,
+  "commit": "e6f614e2f82f9363d39c9d682679d103fed41b7b",
+  "source_sha256": "e248a421531a0b92fea97141285f59a8f17f4ee01169817f3b9f87d37b4c9d9d",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "actual_frames_retrieved": [
+    7954,
+    7969,
+    7988,
+    7989,
+    7990,
+    7991,
+    7994,
+    8087
+  ],
+  "directly_viewed_by_root": [
+    7954,
+    7994,
+    8087
+  ],
+  "exact_pairs_built": [
+    7954,
+    7994,
+    8087
+  ],
+  "findings": [
+    {
+      "severity": "P0",
+      "scope": "CUP after7954",
+      "cause": "Rig root transform overwritten by shared-action evaluation while pose bone keys insert",
+      "actual_evidence": "F7994 face and both hands turn toward wall while bowl remains correctly staged",
+      "fix": "Key root before pose/depsgraph evaluation; world-root fail-fast check; full41-frame scrub validation",
+      "receipt": "qa/r10_root_bake_regression.json",
+      "visual_fix_status": "NOT_RERENDERED"
+    },
+    {
+      "severity": "P1",
+      "scope": "RISE8087",
+      "observation": "Kinematic tee has cleaner forward drape than R09 crumpled/simulated garment, but overall chair-like symmetric crouch, pointed far elbow, open near fingers and lack of source contour art remain",
+      "action": "Retain technical kinematic gain; actual Hybrid native R11 art supported by3D rig/depth candidate in development",
+      "gate": "FAIL"
+    },
+    {
+      "severity": "P1",
+      "scope": "CUP7954",
+      "observation": "Long narrow neck, neckline/sleeve structure, bowl facets, room panel palette/paint layout and head value boundary still differ from source",
+      "action": "Review actual corrected root before further late-CUP art adjustment",
+      "gate": "FAIL"
+    }
+  ],
+  "minimum_three_full_video_QA_rounds_completed": 0,
+  "final_approved_frames": 0,
+  "technical_render_is_not_visual_pass": true,
+  "local_blender_renders": 0,
+  "reference_images_used_in_render": 0
+}

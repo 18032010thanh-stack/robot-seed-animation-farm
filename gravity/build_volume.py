@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/'legacy_contours'))
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 import native_canvas
 sys.modules['ink']=native_canvas
 from volumetric.materials import make_materials, add_outline
@@ -152,6 +152,13 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
         actor['rig'].location=staging['actor_offset']
         actor['rig'].rotation_mode='XYZ'
         actor['rig'].rotation_euler=(0,0,staging['actor_yaw'])
+        if keyframe:
+            # Object transforms and pose-bone curves share this Action.
+            # Key the staged root before set_pose inserts bone keys and
+            # evaluates the depsgraph; otherwise the previous root key is
+            # restored and then accidentally baked into every later frame.
+            for path in ('location','rotation_euler','rotation_quaternion','scale'):
+                actor['rig'].keyframe_insert(data_path=path,frame=frame)
         set_bowl_pose(actor['bowl']['root'],staging['bowl_position'],staging['bowl_euler'])
         actor['cup_staging']=staging
         from volumetric.cup_lighting import set_frame as set_cup_lighting
@@ -163,6 +170,14 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
     set_expression(face,frame,shot=shot)
     set_camera(camera,frame,shot=shot)
     bpy.context.view_layer.update()
+    if shot=='cup':
+        expected_root=(Matrix.Translation(Vector(staging['actor_offset'])) @
+                       Matrix.Rotation(staging['actor_yaw'],4,'Z'))
+        root_error=max(abs(actor['rig'].matrix_world[row][column]-expected_root[row][column])
+                       for row in range(4) for column in range(4))
+        actor['pose_residuals']['evaluated_root_world_matrix_max']=root_error
+        if root_error>1.e-5:
+            raise RuntimeError(f'Evaluated staged root mismatch at F{frame}: {root_error:.8f}')
     from volumetric.contours import set_frame as set_native_contours
     actor['native_contour_state']=set_native_contours(actor['native_contours'],frame,keyframe=keyframe)
     if keyframe:

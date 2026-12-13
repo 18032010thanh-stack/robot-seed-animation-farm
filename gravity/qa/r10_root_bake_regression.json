@@ -1,0 +1,1013 @@
+{
+  "schema": "gravity.r10.root_bake_regression.v1",
+  "status": "NATIVE_BUILD_AND_REPLAY_PASS_VISUAL_RERENDER_REQUIRED",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "failed_github_run_id": "49088716901",
+  "failed_commit": "e6f614e2f82f9363d39c9d682679d103fed41b7b",
+  "failed_source_sha256": "e248a421531a0b92fea97141285f59a8f17f4ee01169817f3b9f87d37b4c9d9d",
+  "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
+  "blender": "4.3.2",
+  "rendered_locally": false,
+  "diagnosis": "Pose-bone key insertion tags the shared rig Action; set_pose view-layer evaluation restores unkeyed object root transforms from the previous frame, then the driver keys those stale transforms. R10 has 41 root keys but all hold the F7954 actor offset and yaw. R09 native root keys track cup_state correctly.",
+  "fix": "Key rig object transforms immediately after cup staging, before pose-bone key insertion / dependency-graph evaluation. Assert evaluated world root matrix against cup_state at every CUP frame. No art, camera, rig hierarchy, or pose target changes.",
+  "validation": "Fresh build-only bakes full 7954..7994 shot and saves editable native scene. Reopen and scrub in reverse plus nonsequential order, using scene.frame_set only and no setters. Compare world root, head center, and hand-bone wrist positions against staged authored _skeleton targets. Stage wrist annotations are deliberately adjusted by the existing grasp fit and are not treated as exact joints. Compare native camera, bowl and all armature-local bone matrices to failed R10.",
+  "replay_order": [
+    7994,
+    7993,
+    7992,
+    7991,
+    7990,
+    7989,
+    7988,
+    7987,
+    7986,
+    7985,
+    7984,
+    7983,
+    7982,
+    7981,
+    7980,
+    7979,
+    7978,
+    7977,
+    7976,
+    7975,
+    7974,
+    7973,
+    7972,
+    7971,
+    7970,
+    7969,
+    7968,
+    7967,
+    7966,
+    7965,
+    7964,
+    7963,
+    7962,
+    7961,
+    7960,
+    7959,
+    7958,
+    7957,
+    7956,
+    7955,
+    7954,
+    7954,
+    7994,
+    7969,
+    7989,
+    7955
+  ],
+  "unchanged_from_r10": {
+    "camera_matrix_delta": 1.1920928955078125e-07,
+    "camera_data_delta": 0.0,
+    "bowl_matrix_delta": 0.0,
+    "armature_local_bone_matrix_delta": 9.5367431640625e-07
+  },
+  "results": {
+    "r10_failed": {
+      "blend_sha256": "1353ca540f81b9f0c14b65c98f73cbe6ca7a4194e29801505011bc947a214c9d",
+      "checks": [
+        {
+          "frame": 7994,
+          "root_world_matrix_max_error": 0.7107880413532257,
+          "yaw_error_deg": 50.02350161871827,
+          "head_world_center_error_m": 0.17758826260233035,
+          "wrist_world_target_error_m": {
+            "l": 0.8789939328008352,
+            "r": 0.9140248576181688
+          }
+        },
+        {
+          "frame": 7993,
+          "root_world_matrix_max_error": 0.7104937136173248,
+          "yaw_error_deg": 50.00646484475793,
+          "head_world_center_error_m": 0.1616764779543359,
+          "wrist_world_target_error_m": {
+            "l": 0.8480298410021454,
+            "r": 0.87658202681691
+          }
+        },
+        {
+          "frame": 7992,
+          "root_world_matrix_max_error": 0.7108305543661118,
+          "yaw_error_deg": 50.02594408760238,
+          "head_world_center_error_m": 0.15696972585053873,
+          "wrist_world_target_error_m": {
+            "l": 0.8172522911222051,
+            "r": 0.8382125182829788
+          }
+        },
+        {
+          "frame": 7991,
+          "root_world_matrix_max_error": 0.7115921676158905,
+          "yaw_error_deg": 50.06996971372151,
+          "head_world_center_error_m": 0.16720991970456744,
+          "wrist_world_target_error_m": {
+            "l": 0.7876395482217085,
+            "r": 0.7998260290264235
+          }
+        },
+        {
+          "frame": 7990,
+          "root_world_matrix_max_error": 0.7125712335109711,
+          "yaw_error_deg": 50.12658024970205,
+          "head_world_center_error_m": 0.19154148773834637,
+          "wrist_world_target_error_m": {
+            "l": 0.7601200051994296,
+            "r": 0.7623498405280863
+          }
+        },
+        {
+          "frame": 7989,
+          "root_world_matrix_max_error": 0.7135612964630127,
+          "yaw_error_deg": 50.18382415923815,
+          "head_world_center_error_m": 0.22589897548195953,
+          "wrist_world_target_error_m": {
+            "l": 0.7355040927768776,
+            "r": 0.7266874257228174
+          }
+        },
+        {
+          "frame": 7988,
+          "root_world_matrix_max_error": 0.7143558114767075,
+          "yaw_error_deg": 50.229761470266496,
+          "head_world_center_error_m": 0.26601516769817485,
+          "wrist_world_target_error_m": {
+            "l": 0.7143986709110939,
+            "r": 0.6936650905112353
+          }
+        },
+        {
+          "frame": 7987,
+          "root_world_matrix_max_error": 0.7147486060857773,
+          "yaw_error_deg": 50.25246522850657,
+          "head_world_center_error_m": 0.30858351895719677,
+          "wrist_world_target_error_m": {
+            "l": 0.6971217678735975,
+            "r": 0.6639632571617052
+          }
+        },
+        {
+          "frame": 7986,
+          "root_world_matrix_max_error": 0.7145335376262665,
+          "yaw_error_deg": 50.240022750723206,
+          "head_world_center_error_m": 0.3511620598675016,
+          "wrist_world_target_error_m": {
+            "l": 0.6836357671946657,
+            "r": 0.6380313335580148
+          }
+        },
+        {
+          "frame": 7985,
+          "root_world_matrix_max_error": 0.7135041207075119,
+          "yaw_error_deg": 50.180536649319016,
+          "head_world_center_error_m": 0.39185770438286227,
+          "wrist_world_target_error_m": {
+            "l": 0.6735245760374285,
+            "r": 0.6160229140644919
+          }
+        },
+        {
+          "frame": 7984,
+          "root_world_matrix_max_error": 0.7114560902118683,
+          "yaw_error_deg": 50.062125599301126,
+          "head_world_center_error_m": 0.42911490468269514,
+          "wrist_world_target_error_m": {
+            "l": 0.6660196235683842,
+            "r": 0.5977529525634278
+          }
+        },
+        {
+          "frame": 7983,
+          "root_world_matrix_max_error": 0.7064509391784668,
+          "yaw_error_deg": 49.77259664849037,
+          "head_world_center_error_m": 0.46116883879590265,
+          "wrist_world_target_error_m": {
+            "l": 0.6593985046021569,
+            "r": 0.5822509419805849
+          }
+        },
+        {
+          "frame": 7982,
+          "root_world_matrix_max_error": 0.6968772262334824,
+          "yaw_error_deg": 49.218220001999946,
+          "head_world_center_error_m": 0.4869637108626927,
+          "wrist_world_target_error_m": {
+            "l": 0.6520456158197876,
+            "r": 0.5682238419452944
+          }
+        },
+        {
+          "frame": 7981,
+          "root_world_matrix_max_error": 0.6830279231071472,
+          "yaw_error_deg": 48.41483379961996,
+          "head_world_center_error_m": 0.5064074955480949,
+          "wrist_world_target_error_m": {
+            "l": 0.6432962260384456,
+            "r": 0.5548528811736082
+          }
+        },
+        {
+          "frame": 7980,
+          "root_world_matrix_max_error": 0.6652071923017502,
+          "yaw_error_deg": 47.378292192006796,
+          "head_world_center_error_m": 0.5195951395620646,
+          "wrist_world_target_error_m": {
+            "l": 0.6326762688553501,
+            "r": 0.5414666617955771
+          }
+        },
+        {
+          "frame": 7979,
+          "root_world_matrix_max_error": 0.6437306255102158,
+          "yaw_error_deg": 46.12446443227397,
+          "head_world_center_error_m": 0.5267232653018326,
+          "wrist_world_target_error_m": {
+            "l": 0.6198571207978024,
+            "r": 0.5272994102274992
+          }
+        },
+        {
+          "frame": 7978,
+          "root_world_matrix_max_error": 0.6189264953136444,
+          "yaw_error_deg": 44.66923357476016,
+          "head_world_center_error_m": 0.5280353245521495,
+          "wrist_world_target_error_m": {
+            "l": 0.6046053175069783,
+            "r": 0.5120527073157033
+          }
+        },
+        {
+          "frame": 7977,
+          "root_world_matrix_max_error": 0.5911376178264618,
+          "yaw_error_deg": 43.02849477071893,
+          "head_world_center_error_m": 0.5237825709895768,
+          "wrist_world_target_error_m": {
+            "l": 0.5867423379173808,
+            "r": 0.49550876895532947
+          }
+        },
+        {
+          "frame": 7976,
+          "root_world_matrix_max_error": 0.5607198178768158,
+          "yaw_error_deg": 41.2181531552053,
+          "head_world_center_error_m": 0.5142045758107574,
+          "wrist_world_target_error_m": {
+            "l": 0.5661045388994284,
+            "r": 0.4773258833343811
+          }
+        },
+        {
+          "frame": 7975,
+          "root_world_matrix_max_error": 0.528042733669281,
+          "yaw_error_deg": 39.254121324185654,
+          "head_world_center_error_m": 0.4995136111793207,
+          "wrist_world_target_error_m": {
+            "l": 0.5425100790575057,
+            "r": 0.45716166265844005
+          }
+        },
+        {
+          "frame": 7974,
+          "root_world_matrix_max_error": 0.49348852038383484,
+          "yaw_error_deg": 37.15231640584812,
+          "head_world_center_error_m": 0.4798914233993365,
+          "wrist_world_target_error_m": {
+            "l": 0.5157411617866615,
+            "r": 0.434655419064348
+          }
+        },
+        {
+          "frame": 7973,
+          "root_world_matrix_max_error": 0.4454689025878906,
+          "yaw_error_deg": 34.18153789502313,
+          "head_world_center_error_m": 0.41870609564158917,
+          "wrist_world_target_error_m": {
+            "l": 0.4525803219128554,
+            "r": 0.3848613895778296
+          }
+        },
+        {
+          "frame": 7972,
+          "root_world_matrix_max_error": 0.3804948031902313,
+          "yaw_error_deg": 30.04933853587633,
+          "head_world_center_error_m": 0.31141952609781404,
+          "wrist_world_target_error_m": {
+            "l": 0.35109098391894866,
+            "r": 0.3095615258624175
+          }
+        },
+        {
+          "frame": 7971,
+          "root_world_matrix_max_error": 0.3117949962615967,
+          "yaw_error_deg": 25.429761218304613,
+          "head_world_center_error_m": 0.19904422975509828,
+          "wrist_world_target_error_m": {
+            "l": 0.2531427131636478,
+            "r": 0.24440356811327246
+          }
+        },
+        {
+          "frame": 7970,
+          "root_world_matrix_max_error": 0.26787352561950684,
+          "yaw_error_deg": 20.996837859157285,
+          "head_world_center_error_m": 0.10966112027563071,
+          "wrist_world_target_error_m": {
+            "l": 0.1843348364498795,
+            "r": 0.1957275950677963
+          }
+        },
+        {
+          "frame": 7969,
+          "root_world_matrix_max_error": 0.22898143529891968,
+          "yaw_error_deg": 17.424584697981725,
+          "head_world_center_error_m": 0.06197204973106344,
+          "wrist_world_target_error_m": {
+            "l": 0.143213646312337,
+            "r": 0.16506125227877605
+          }
+        },
+        {
+          "frame": 7968,
+          "root_world_matrix_max_error": 0.19557404518127441,
+          "yaw_error_deg": 14.553814786012593,
+          "head_world_center_error_m": 0.03799496079661364,
+          "wrist_world_target_error_m": {
+            "l": 0.11306566244443886,
+            "r": 0.1354652777560114
+          }
+        },
+        {
+          "frame": 7967,
+          "root_world_matrix_max_error": 0.16247183084487915,
+          "yaw_error_deg": 11.852829119133036,
+          "head_world_center_error_m": 0.011373687507425774,
+          "wrist_world_target_error_m": {
+            "l": 0.09164690007112584,
+            "r": 0.1106422928285768
+          }
+        },
+        {
+          "frame": 7966,
+          "root_world_matrix_max_error": 0.1315515637397766,
+          "yaw_error_deg": 9.436860834298498,
+          "head_world_center_error_m": 0.01562347350410504,
+          "wrist_world_target_error_m": {
+            "l": 0.08585246373661848,
+            "r": 0.09833396977770405
+          }
+        },
+        {
+          "frame": 7965,
+          "root_world_matrix_max_error": 0.10484778881072998,
+          "yaw_error_deg": 7.421142748363381,
+          "head_world_center_error_m": 0.040430673242200385,
+          "wrist_world_target_error_m": {
+            "l": 0.09197336977277236,
+            "r": 0.09892158814727406
+          }
+        },
+        {
+          "frame": 7964,
+          "root_world_matrix_max_error": 0.08445906639099121,
+          "yaw_error_deg": 5.920907457413316,
+          "head_world_center_error_m": 0.06046056845778663,
+          "wrist_world_target_error_m": {
+            "l": 0.10080588035647745,
+            "r": 0.10525341024483373
+          }
+        },
+        {
+          "frame": 7963,
+          "root_world_matrix_max_error": 0.06899875402450562,
+          "yaw_error_deg": 4.803570250936173,
+          "head_world_center_error_m": 0.0703838420244914,
+          "wrist_world_target_error_m": {
+            "l": 0.10213944813139474,
+            "r": 0.10536787277430844
+          }
+        },
+        {
+          "frame": 7962,
+          "root_world_matrix_max_error": 0.05561625957489014,
+          "yaw_error_deg": 3.849540110334259,
+          "head_world_center_error_m": 0.0698837271781705,
+          "wrist_world_target_error_m": {
+            "l": 0.09372939191377794,
+            "r": 0.09579827787348881
+          }
+        },
+        {
+          "frame": 7961,
+          "root_world_matrix_max_error": 0.04727470874786377,
+          "yaw_error_deg": 3.0435400622210302,
+          "head_world_center_error_m": 0.06449611631678195,
+          "wrist_world_target_error_m": {
+            "l": 0.08098729833854697,
+            "r": 0.08213394767050736
+          }
+        },
+        {
+          "frame": 7960,
+          "root_world_matrix_max_error": 0.05115056037902832,
+          "yaw_error_deg": 2.3702931748178075,
+          "head_world_center_error_m": 0.05984413276909867,
+          "wrist_world_target_error_m": {
+            "l": 0.06979957892750659,
+            "r": 0.07031303975271731
+          }
+        },
+        {
+          "frame": 7959,
+          "root_world_matrix_max_error": 0.05503666400909424,
+          "yaw_error_deg": 1.8145225898739987,
+          "head_world_center_error_m": 0.059596795992022285,
+          "wrist_world_target_error_m": {
+            "l": 0.06513142303463565,
+            "r": 0.06528511372856924
+          }
+        },
+        {
+          "frame": 7958,
+          "root_world_matrix_max_error": 0.054070353507995605,
+          "yaw_error_deg": 1.36197013292423,
+          "head_world_center_error_m": 0.057545004247423176,
+          "wrist_world_target_error_m": {
+            "l": 0.06060507451795783,
+            "r": 0.061267142028669036
+          }
+        },
+        {
+          "frame": 7957,
+          "root_world_matrix_max_error": 0.04501509666442871,
+          "yaw_error_deg": 0.9868336885679121,
+          "head_world_center_error_m": 0.04804631331985802,
+          "wrist_world_target_error_m": {
+            "l": 0.04861068950161621,
+            "r": 0.051233777004552596
+          }
+        },
+        {
+          "frame": 7956,
+          "root_world_matrix_max_error": 0.030864477157592773,
+          "yaw_error_deg": 0.6565206205306355,
+          "head_world_center_error_m": 0.033570739763476125,
+          "wrist_world_target_error_m": {
+            "l": 0.03209457928854289,
+            "r": 0.03656311492228757
+          }
+        },
+        {
+          "frame": 7955,
+          "root_world_matrix_max_error": 0.01476144790649414,
+          "yaw_error_deg": 0.3384383621122937,
+          "head_world_center_error_m": 0.0167592219959317,
+          "wrist_world_target_error_m": {
+            "l": 0.014956326651044263,
+            "r": 0.01882917046423127
+          }
+        },
+        {
+          "frame": 7954,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -5.6170238367527584e-06,
+          "head_world_center_error_m": 5.092623081992585e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.5288109106536417e-07,
+            "r": 5.623090941939713e-07
+          }
+        },
+        {
+          "frame": 7954,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -5.6170238367527584e-06,
+          "head_world_center_error_m": 5.092623081992585e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.5288109106536417e-07,
+            "r": 5.623090941939713e-07
+          }
+        },
+        {
+          "frame": 7994,
+          "root_world_matrix_max_error": 0.7107880413532257,
+          "yaw_error_deg": 50.02350161871827,
+          "head_world_center_error_m": 0.17758826260233035,
+          "wrist_world_target_error_m": {
+            "l": 0.8789939328008352,
+            "r": 0.9140248576181688
+          }
+        },
+        {
+          "frame": 7969,
+          "root_world_matrix_max_error": 0.22898143529891968,
+          "yaw_error_deg": 17.424584697981725,
+          "head_world_center_error_m": 0.06197204973106344,
+          "wrist_world_target_error_m": {
+            "l": 0.143213646312337,
+            "r": 0.16506125227877605
+          }
+        },
+        {
+          "frame": 7989,
+          "root_world_matrix_max_error": 0.7135612964630127,
+          "yaw_error_deg": 50.18382415923815,
+          "head_world_center_error_m": 0.22589897548195953,
+          "wrist_world_target_error_m": {
+            "l": 0.7355040927768776,
+            "r": 0.7266874257228174
+          }
+        },
+        {
+          "frame": 7955,
+          "root_world_matrix_max_error": 0.01476144790649414,
+          "yaw_error_deg": 0.3384383621122937,
+          "head_world_center_error_m": 0.0167592219959317,
+          "wrist_world_target_error_m": {
+            "l": 0.014956326651044263,
+            "r": 0.01882917046423127
+          }
+        }
+      ],
+      "maximum_root_world_matrix_error": 0.7147486060857773,
+      "maximum_abs_yaw_error_deg": 50.25246522850657,
+      "maximum_head_world_center_error_m": 0.5280353245521495,
+      "maximum_wrist_world_target_error_m": 0.9140248576181688
+    },
+    "fixed_build_only": {
+      "blend_sha256": "87301f44e5b7adaee5b29be6682f7c1cb78cbae0fd28fef03373505d55f5f7cd",
+      "checks": [
+        {
+          "frame": 7994,
+          "root_world_matrix_max_error": 2.2351741790771484e-07,
+          "yaw_error_deg": 2.09986694407331e-06,
+          "head_world_center_error_m": 6.795975119466412e-07,
+          "wrist_world_target_error_m": {
+            "l": 8.12898975431076e-07,
+            "r": 8.780312456283709e-07
+          }
+        },
+        {
+          "frame": 7993,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -1.823033894542502e-07,
+          "head_world_center_error_m": 8.344650268554688e-07,
+          "wrist_world_target_error_m": {
+            "l": 7.731391055031327e-07,
+            "r": 6.051045806481526e-07
+          }
+        },
+        {
+          "frame": 7992,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -6.389718070620236e-07,
+          "head_world_center_error_m": 2.6656007498500226e-07,
+          "wrist_world_target_error_m": {
+            "l": 3.371747880871523e-07,
+            "r": 3.725290298461914e-07
+          }
+        },
+        {
+          "frame": 7991,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": -2.412242577669504e-06,
+          "head_world_center_error_m": 8.616943535090066e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.156996677685774e-07,
+            "r": 9.610960183499514e-07
+          }
+        },
+        {
+          "frame": 7990,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": -4.841031062347355e-07,
+          "head_world_center_error_m": 5.990192664337689e-07,
+          "wrist_world_target_error_m": {
+            "l": 7.362138823888078e-07,
+            "r": 5.447082736025524e-07
+          }
+        },
+        {
+          "frame": 7989,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -3.90000887262929e-07,
+          "head_world_center_error_m": 4.3392836387637365e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.081241685181114e-07,
+            "r": 7.318370480284414e-07
+          }
+        },
+        {
+          "frame": 7988,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -2.9313300424563726e-06,
+          "head_world_center_error_m": 4.3392836387637365e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.247769252342085e-07,
+            "r": 7.216782514663088e-07
+          }
+        },
+        {
+          "frame": 7987,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -2.7218910891818426e-06,
+          "head_world_center_error_m": 3.4240261593687705e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.6151431761360534e-07,
+            "r": 2.666641796853137e-07
+          }
+        },
+        {
+          "frame": 7986,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -5.95006694366904e-07,
+          "head_world_center_error_m": 3.4240261593687705e-07,
+          "wrist_world_target_error_m": {
+            "l": 3.268079787412481e-07,
+            "r": 1.2731557704981462e-07
+          }
+        },
+        {
+          "frame": 7985,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": -2.5789292400822687e-06,
+          "head_world_center_error_m": 8.429369702178807e-08,
+          "wrist_world_target_error_m": {
+            "l": 4.2173182064547854e-07,
+            "r": 7.822754829172306e-07
+          }
+        },
+        {
+          "frame": 7984,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": 1.360693377493556e-06,
+          "head_world_center_error_m": 5.057621821307283e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.908080220699015e-07,
+            "r": 8.356615837103101e-07
+          }
+        },
+        {
+          "frame": 7983,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -2.7013897044272214e-06,
+          "head_world_center_error_m": 3.2098083538618706e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.460403188197543e-07,
+            "r": 3.816559456248789e-07
+          }
+        },
+        {
+          "frame": 7982,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": -2.1370687599049218e-07,
+          "head_world_center_error_m": 2.7314279645418166e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.995779578161303e-07,
+            "r": 3.2098083538618706e-07
+          }
+        },
+        {
+          "frame": 7981,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": 9.246575488821234e-07,
+          "head_world_center_error_m": 6.107658604359387e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.777675730550706e-07,
+            "r": 7.372687385590661e-07
+          }
+        },
+        {
+          "frame": 7980,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": 1.995296349200684e-06,
+          "head_world_center_error_m": 5.092623081992585e-07,
+          "wrist_world_target_error_m": {
+            "l": 1.0049173414759258e-06,
+            "r": 1.3463922736735961e-06
+          }
+        },
+        {
+          "frame": 7979,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -1.1083080686328167e-06,
+          "head_world_center_error_m": 3.998401124775034e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.462855929083633e-07,
+            "r": 6.59029018506288e-07
+          }
+        },
+        {
+          "frame": 7978,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": 1.3085518729343923e-06,
+          "head_world_center_error_m": 2.980232238769531e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.960464477539063e-08,
+            "r": 5.840038639982171e-07
+          }
+        },
+        {
+          "frame": 7977,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -3.11344724223957e-06,
+          "head_world_center_error_m": 2.457562461863554e-07,
+          "wrist_world_target_error_m": {
+            "l": 7.562981570034933e-07,
+            "r": 7.562981570034933e-07
+          }
+        },
+        {
+          "frame": 7976,
+          "root_world_matrix_max_error": 2.384185791015625e-07,
+          "yaw_error_deg": -3.0894489902793045e-06,
+          "head_world_center_error_m": 2.457562461863554e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.851466594964178e-07,
+            "r": 3.769728732309794e-07
+          }
+        },
+        {
+          "frame": 7975,
+          "root_world_matrix_max_error": 2.086162567138672e-07,
+          "yaw_error_deg": -3.642531266723591e-07,
+          "head_world_center_error_m": 3.769728732309794e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.623090941939713e-07,
+            "r": 2.9200193199910854e-07
+          }
+        },
+        {
+          "frame": 7974,
+          "root_world_matrix_max_error": 8.940696716308594e-08,
+          "yaw_error_deg": 1.0193731696297969e-06,
+          "head_world_center_error_m": 2.6656007498500226e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.5000519962732493e-07,
+            "r": 7.539457464619588e-07
+          }
+        },
+        {
+          "frame": 7973,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -3.7233310956289876e-07,
+          "head_world_center_error_m": 6.743495761743046e-07,
+          "wrist_world_target_error_m": {
+            "l": 6.336060650786549e-07,
+            "r": 4.777675730550706e-07
+          }
+        },
+        {
+          "frame": 7972,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": 3.24467527450832e-06,
+          "head_world_center_error_m": 7.372687385590661e-07,
+          "wrist_world_target_error_m": {
+            "l": 1.259126077549315e-06,
+            "r": 8.596304119739507e-07
+          }
+        },
+        {
+          "frame": 7971,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -2.9485149992335377e-06,
+          "head_world_center_error_m": 5.990192664337689e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.057621821307283e-07,
+            "r": 5.990192664337689e-07
+          }
+        },
+        {
+          "frame": 7970,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 3.0674593476559142e-06,
+          "head_world_center_error_m": 3.769728732309794e-07,
+          "wrist_world_target_error_m": {
+            "l": 3.348619498944913e-07,
+            "r": 1.1473894119262695e-06
+          }
+        },
+        {
+          "frame": 7969,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -6.516286183169643e-06,
+          "head_world_center_error_m": 1.3328003749250113e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.851466594964178e-07,
+            "r": 7.325857015420112e-07
+          }
+        },
+        {
+          "frame": 7968,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": 6.721414403462198e-06,
+          "head_world_center_error_m": 4.2981520598697533e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.724839184373184e-07,
+            "r": 5.591411304263389e-07
+          }
+        },
+        {
+          "frame": 7967,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 5.701438047998171e-06,
+          "head_world_center_error_m": 2.384185791015625e-07,
+          "wrist_world_target_error_m": {
+            "l": 8.616943535090066e-07,
+            "r": 6.336060650786549e-07
+          }
+        },
+        {
+          "frame": 7966,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -1.730557918623765e-06,
+          "head_world_center_error_m": 6.9510363278929e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.9200193199910854e-07,
+            "r": 5.990192664337689e-07
+          }
+        },
+        {
+          "frame": 7965,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": 5.611361126309006e-06,
+          "head_world_center_error_m": 6.107658604359387e-07,
+          "wrist_world_target_error_m": {
+            "l": 7.450580596923828e-07,
+            "r": 6.107658604359387e-07
+          }
+        },
+        {
+          "frame": 7964,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -5.949152317920401e-06,
+          "head_world_center_error_m": 1.0728836059570312e-06,
+          "wrist_world_target_error_m": {
+            "l": 8.920806376395086e-07,
+            "r": 7.251217997429632e-07
+          }
+        },
+        {
+          "frame": 7963,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -6.169685414868218e-06,
+          "head_world_center_error_m": 1.3328003749250113e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.140270945265831e-07,
+            "r": 5.331201499700045e-07
+          }
+        },
+        {
+          "frame": 7962,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 4.512980052281349e-06,
+          "head_world_center_error_m": 4.1295309247228556e-07,
+          "wrist_world_target_error_m": {
+            "l": 6.743495761743046e-07,
+            "r": 7.633118912497578e-07
+          }
+        },
+        {
+          "frame": 7961,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -5.8923149915406494e-06,
+          "head_world_center_error_m": 4.805480091749757e-07,
+          "wrist_world_target_error_m": {
+            "l": 6.664001874625056e-07,
+            "r": 3.2098083538618706e-07
+          }
+        },
+        {
+          "frame": 7960,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -1.0332300575993724e-06,
+          "head_world_center_error_m": 8.018984822674817e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.805480091749757e-07,
+            "r": 5.462855929083633e-07
+          }
+        },
+        {
+          "frame": 7959,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 8.745900713085232e-07,
+          "head_world_center_error_m": 3.998401124775034e-07,
+          "wrist_world_target_error_m": {
+            "l": 7.152557373046875e-07,
+            "r": 2.980232238769531e-07
+          }
+        },
+        {
+          "frame": 7958,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": 3.091667007336407e-06,
+          "head_world_center_error_m": 3.371747880871523e-07,
+          "wrist_world_target_error_m": {
+            "l": 3.371747880871523e-07,
+            "r": 9.310543150790517e-07
+          }
+        },
+        {
+          "frame": 7957,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -5.703093870209778e-06,
+          "head_world_center_error_m": 2.980232238769531e-07,
+          "wrist_world_target_error_m": {
+            "l": 3.1680303253932744e-07,
+            "r": 7.372687385590661e-07
+          }
+        },
+        {
+          "frame": 7956,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": 2.8375090099628447e-06,
+          "head_world_center_error_m": 5.748063779469106e-07,
+          "wrist_world_target_error_m": {
+            "l": 1.4901161193847656e-07,
+            "r": 3.769728732309794e-07
+          }
+        },
+        {
+          "frame": 7955,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 2.4887381619244766e-06,
+          "head_world_center_error_m": 5.990192664337689e-07,
+          "wrist_world_target_error_m": {
+            "l": 8.55487590694864e-07,
+            "r": 1.6858739404357614e-07
+          }
+        },
+        {
+          "frame": 7954,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -5.6170238367527584e-06,
+          "head_world_center_error_m": 4.915124923727108e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.5288109106536417e-07,
+            "r": 6.848052318737541e-07
+          }
+        },
+        {
+          "frame": 7954,
+          "root_world_matrix_max_error": 0.0,
+          "yaw_error_deg": -5.6170238367527584e-06,
+          "head_world_center_error_m": 4.915124923727108e-07,
+          "wrist_world_target_error_m": {
+            "l": 2.5288109106536417e-07,
+            "r": 6.848052318737541e-07
+          }
+        },
+        {
+          "frame": 7994,
+          "root_world_matrix_max_error": 2.2351741790771484e-07,
+          "yaw_error_deg": 2.09986694407331e-06,
+          "head_world_center_error_m": 6.795975119466412e-07,
+          "wrist_world_target_error_m": {
+            "l": 8.12898975431076e-07,
+            "r": 8.780312456283709e-07
+          }
+        },
+        {
+          "frame": 7969,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": -6.516286183169643e-06,
+          "head_world_center_error_m": 1.3328003749250113e-07,
+          "wrist_world_target_error_m": {
+            "l": 4.851466594964178e-07,
+            "r": 7.325857015420112e-07
+          }
+        },
+        {
+          "frame": 7989,
+          "root_world_matrix_max_error": 1.1920928955078125e-07,
+          "yaw_error_deg": -3.90000887262929e-07,
+          "head_world_center_error_m": 4.3392836387637365e-07,
+          "wrist_world_target_error_m": {
+            "l": 5.081241685181114e-07,
+            "r": 7.318370480284414e-07
+          }
+        },
+        {
+          "frame": 7955,
+          "root_world_matrix_max_error": 1.7881393432617188e-07,
+          "yaw_error_deg": 2.4887381619244766e-06,
+          "head_world_center_error_m": 5.990192664337689e-07,
+          "wrist_world_target_error_m": {
+            "l": 8.55487590694864e-07,
+            "r": 1.6858739404357614e-07
+          }
+        }
+      ],
+      "maximum_root_world_matrix_error": 2.384185791015625e-07,
+      "maximum_abs_yaw_error_deg": 6.721414403462198e-06,
+      "maximum_head_world_center_error_m": 1.0728836059570312e-06,
+      "maximum_wrist_world_target_error_m": 1.3463922736735961e-06
+    }
+  },
+  "limitations": [
+    "Correct root bake is an integration validation, not a source contact/silhouette/face visual PASS.",
+    "Actual corrected GitHub renders are required at 7954, 7969 and 7994 (and expression window if evaluated).",
+    "Failed R10 frames after 7954 should not be used to reject or tune pose/art while their world root is wrong."
+  ]
+}
