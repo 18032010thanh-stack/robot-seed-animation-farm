@@ -1,3 +1,4 @@
+from props import shutter as door_slats
 from props import *
 from stage import *
 import stage as st
@@ -8,7 +9,6 @@ def env():
     S=st.S;nt=S.world.node_tree
     t=nt.nodes.new('ShaderNodeTexEnvironment')
     t.image=D.images.load(os.path.abspath('assets/Park.hdr'))
-    t.image.filepath_raw='//../assets/Park.hdr'
     t.location=(-420,0)
     nt.links.new(t.outputs[0],nt.nodes['Background'].inputs[0])
     nt.nodes['Background'].inputs[1].default_value=.58
@@ -59,7 +59,7 @@ def exterior(key):
             box((x+j*1.47,-.14,1.32),(.16,.23,2.64),black if n!=2 else masonry,.016)
             box((x+j*1.546,-.245,2.12),(.12,.11,.36),black,.018)
             box((x+j*1.546,-.31,2.12),(.071,.04,.26),mat('ffdb98',.3,0,0,2),.012)
-        door=shutter(x,-.128,2.79,2.61,.03,['','625d59','d6d1c9','39373a'][n])
+        door=door_slats(x,-.128,2.79,2.61,.03,['','625d59','d6d1c9','39373a'][n])
         for z in [.57,1.11,1.65,2.19]:
             box((x,-.203,z),(2.8,.024,.022),dark)
         if n!=1:
@@ -189,7 +189,12 @@ def build(key):
     else:
         from vault import floor
         floor(key)
-    save(key);shoot(key)
+    save(key)
+    if key in ("double","triple","shed","lawn"):
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.file.make_paths_relative()
+        save(key)
+    shoot(key)
 if __name__=='__main__':
     import sys
     for k in sys.argv[1:]:build(k)
