@@ -1,0 +1,53 @@
+{
+  "schema": "gravity.rise-art.r10c-readonly-followup.v1",
+  "status": "READ_ONLY_NEXT_CORRECTION_RECOMMENDATION_WAITING_FOR_MOTION_CHECKPOINT",
+  "runtime_changed": false,
+  "local_render_calls": 0,
+  "reviewed_native_commit": "119779dc191a26c7f50d97a8a643278868291943",
+  "reviewed_native_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "runtime_art_files": {
+    "character_native.py": "fa7f2918482b63cb90eef5ab47a6a1910fb80428be449ed644a369760a3c98cc",
+    "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a"
+  },
+  "source_frames": [
+    8058,
+    8087,
+    8117
+  ],
+  "evidence": [
+    {
+      "crop": "private_qa/r10c_pairs/NECK8058_EQUAL3X.png",
+      "method": "Identical source/native rectangle(850,440,1020,570), equal nearest-neighbour3x display only; no timing shift.",
+      "observation": "Neck bridge is connected. A narrow black hook behind the near cuff remains from overlapping border ownership; the source transition is smoother."
+    },
+    {
+      "crop": "private_qa/r10c_pairs/CLOTH8058_EQUAL2X.png",
+      "method": "Identical source/native rectangle(800,505,1100,670), equal2x display only.",
+      "observation": "Source has a diagonal return/fold beneath the shirt hem and visible tension/knee-corner marks. Native front is a broader plain diagonal surface with no equivalent return. This is visible shape/occlusion evidence; exact hidden anatomical ownership is not established."
+    },
+    {
+      "crop": "private_qa/r10c_pairs/NECK_CLOTH_SAME_PIXEL_CROPS.png",
+      "method": "Source/R10B/R10C at the same fixed crop for each of the three exact frames.",
+      "observation": "The cloth design differences were present in retained R11/R10B art and remain after the R10C bridge/force-line patch; they are not evidence of native support projection drift."
+    }
+  ],
+  "code_root_cause": {
+    "file": "character_native.py",
+    "paths": [
+      "draw_character: near_sleeve_current",
+      "draw_character: visible neck U ink contour",
+      "draw_character: loose U cloth closed shape",
+      "draw_character: near sleeve final closed stroke",
+      "draw_character: front_current and force fold lines"
+    ],
+    "finding": "The near sleeve, loose hanging U cloth and neck border are deformed in neighboring groups and each retains its own complete stroke. The bridge uses the correct shared sleeve endpoint but does not resolve ownership among those existing internal borders. The new force strokes use the torso warp while the loaded cuff/flap use the left-arm warp; marks alone do not change the missing front-return shape."
+  },
+  "one_grouped_correction": "After the exact60 motion checkpoint is preserved, construct shared visible contour guides for sleeve/cuff, hanging U cloth, neck and front hem. Retain safe fill overlap but draw each visible boundary once. Let a source-supported cuff-to-raised-knee guide govern the diagonal return, large force crease and short tension marks together, using the existing load/phase controls. Keep head/camera/root/foot placement and validated feature ownership unchanged.",
+  "regression_scope": [
+    "All60 poses, emphasizing8060-8065 and both expression/FX transitions.",
+    "No shoulder-neck background reopening, dark hook, contour popping or double ink; no lost cuff overlap.",
+    "Source silhouette/hem return correspondence at8058,8087,8117 and risk frames selected from motion.",
+    "Preserve the current three native keys as the reproducible baseline; do not claim a new visual PASS from geometric checks."
+  ],
+  "approval_basis": "Execution recommendation under the existing approved V2.0 A+B+D method; does not replace or relax any approved gate."
+}

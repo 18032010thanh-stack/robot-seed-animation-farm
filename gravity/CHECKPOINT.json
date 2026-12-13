@@ -36,7 +36,7 @@
   },
   "current_implementation": {
     "revision": "R10C_RISE_FULL60_MOTION_DIAGNOSTIC",
-    "status": "PREPARING_AFTER_ACTUAL_KEY_REVIEW",
+    "status": "NATIVE15FRAME_CHUNK_BUILD_VERIFIED_FULL60_GITHUB_REQUEST_READY",
     "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
     "scope": [
       8058,
@@ -50,7 +50,8 @@
       "Each requested source frame gets its own native rig-bound art and chalk FX state",
       "Four independent15-frame GitHub chunks, native scenes and receipts preserved",
       "Foot/contact, neck/shoulder seam, line and expression continuity remain to review"
-    ]
+    ],
+    "native_chunk_evidence": "qa/r10m_native_chunk_build.json"
   },
   "verified_milestones": {
     "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
@@ -135,16 +136,16 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "revision": "OFFICE_R12_ACTUAL_KEYS",
+    "revision": "R10C_RISE_FULL60_MOTION_DIAGNOSTIC",
     "run": null,
     "commit": null,
-    "source_sha256": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
-    "frames_requested": 5,
-    "status": "READY_FOR_GITHUB_REQUEST",
-    "visual_status": "NOT_REVIEWED"
+    "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+    "frames_requested": 60,
+    "status": "READY_TO_QUEUE_AFTER_OFFICE_R12_KEYS",
+    "visual_status": "G1_NOT_PASSED_DIAGNOSTIC_ONLY"
   },
   "parallel_office": {
-    "status": "R12_NATIVE_REPLAY_AND_VISIBILITY_VERIFIED_ACTUAL_KEYS_READY",
+    "status": "R12_FIVE_ACTUAL_KEYS_RUNNING",
     "source_sha256": "a422b299352eecb20477144cf6f95321d6069ee2c84046d6cbb8f46a49c93539",
     "scope": [
       309,
@@ -165,7 +166,9 @@
     "commit": "f0076e31fc02b75155e7f6ef4d21c2021e57a585",
     "technical_render": "SUCCESS",
     "pending_source_sha256": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
-    "native_evidence": "data/office_actor_native_build_r12.json"
+    "native_evidence": "data/office_actor_native_build_r12.json",
+    "pending_run": 49092350137,
+    "pending_commit": "3e480f5d216616632b360b5272921ce40b4e13d8"
   },
   "root_bake_fix": {
     "status": "NATIVE_SAVE_REPLAY_PASS_AND_ACTUAL_GITHUB_ROOT_ORIENTATION_RESTORED",
@@ -173,5 +176,5 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-13T16:21:10.677661+07:00"
+  "updated_at": "2026-12-13T16:24:14.385264+07:00"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "renderctl/1",
   "authorized": true,
-  "stage": "preview",
+  "stage": "motion",
   "fps": "30/1",
   "size": [
     1920,
@@ -9,42 +9,45 @@
   ],
   "runtime": {
     "kind": "blender",
-    "identity": "Blender4.3.2 official Linux x64; OFFICE R12 native depth/scale occlusion repair and joint window/furniture camera fit",
+    "identity": "Blender4.3.2 official Linux x64; same R10C rig-bound illustration; full60 RISE motion diagnostic",
     "version": "4.3.2",
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
   },
-  "quality_identity": "v1-approved-specV2-OFFICE-R12-shared3D-visibility-camera-furniture-CyclesCPU16-1080p",
+  "quality_identity": "v1-approved-specV2-R10C-full60-motion-diagnostic-CyclesCPU16-1080p",
   "shared_dependencies": [
-    "build_office.py",
-    "data/office_309_354.json",
-    "data/office_actors_309_354.json",
-    "illustrated_office.py",
-    "office_actors.py",
+    "volumetric/*.py",
+    "build_volume.py",
+    "native_canvas.py",
+    "room_native.py",
+    "head_native.py",
+    "character_native.py",
+    "legacy_contours/*.py",
     "render_config.json",
-    "volumetric/character.py",
-    "volumetric/materials.py"
+    "contact_native.py",
+    "rise_fx.py",
+    "prepare_garment.py"
   ],
   "limits": {
     "runners": 4,
-    "batch_seconds": 240,
+    "batch_seconds": 1100,
     "runner_setup_seconds": 60,
-    "chunk_timeout_seconds": 900
+    "chunk_timeout_seconds": 1500
   },
   "shots": [
     {
-      "id": "G_OFFICE_PAIR_R12_F000309",
+      "id": "G_RISE_R10C_MOTION_8058_8117",
       "frames": [
-        309,
-        309
+        8058,
+        8117
       ],
-      "range_mode": "whole",
+      "range_mode": "independent",
       "dependencies": [
-        "office_actors.py",
-        "data/office_actors_309_354.json"
+        "build_volume.py",
+        "volumetric/illustration.py"
       ],
-      "seconds_per_frame": 60,
-      "startup_seconds": 25,
+      "seconds_per_frame": 55,
+      "startup_seconds": 200,
       "command": [
         "blender",
         "-b",
@@ -53,8 +56,10 @@
         "--python-exit-code",
         "1",
         "--python",
-        "build_office.py",
+        "build_volume.py",
         "--",
+        "--shot",
+        "rise",
         "--start",
         "{start}",
         "--end",
@@ -62,139 +67,8 @@
         "--out",
         "{out}",
         "--save-scene",
-        "--with-actors"
-      ]
-    },
-    {
-      "id": "G_OFFICE_PAIR_R12_F000316",
-      "frames": [
-        316,
-        316
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "office_actors.py",
-        "data/office_actors_309_354.json"
-      ],
-      "seconds_per_frame": 60,
-      "startup_seconds": 25,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_office.py",
-        "--",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--with-actors"
-      ]
-    },
-    {
-      "id": "G_OFFICE_PAIR_R12_F000330",
-      "frames": [
-        330,
-        330
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "office_actors.py",
-        "data/office_actors_309_354.json"
-      ],
-      "seconds_per_frame": 60,
-      "startup_seconds": 25,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_office.py",
-        "--",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--with-actors"
-      ]
-    },
-    {
-      "id": "G_OFFICE_PAIR_R12_F000340",
-      "frames": [
-        340,
-        340
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "office_actors.py",
-        "data/office_actors_309_354.json"
-      ],
-      "seconds_per_frame": 60,
-      "startup_seconds": 25,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_office.py",
-        "--",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--with-actors"
-      ]
-    },
-    {
-      "id": "G_OFFICE_PAIR_R12_F000350",
-      "frames": [
-        350,
-        350
-      ],
-      "range_mode": "whole",
-      "dependencies": [
-        "office_actors.py",
-        "data/office_actors_309_354.json"
-      ],
-      "seconds_per_frame": 60,
-      "startup_seconds": 25,
-      "command": [
-        "blender",
-        "-b",
-        "-t",
-        "3",
-        "--python-exit-code",
-        "1",
-        "--python",
-        "build_office.py",
-        "--",
-        "--start",
-        "{start}",
-        "--end",
-        "{end}",
-        "--out",
-        "{out}",
-        "--save-scene",
-        "--with-actors"
+        "--art-profile",
+        "hybrid_rise"
       ]
     }
   ]
