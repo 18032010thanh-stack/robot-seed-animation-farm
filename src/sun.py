@@ -352,13 +352,18 @@ def sun(c,x,y,h,pose='hover',face='smile',turn=0,angle=0,t=0,**kw):
    A=(d*78,99);B=(d*125,-20);C=(d*144,-123);mode='fist'
   elif pose=='heart' and r==-1:
    f=kw.get('heart',kw.get('wave',1))
-   B=mix((d*156,192),(d*114,246),f)
-   C=mix((d*154,243),(d*25,192),f)
-   roll=-19*flip*f
+   if 'heart' not in kw:
+    B=mix((d*156,192),(d*114,246),f)
+    C=mix((d*154,243),(d*25,192),f)
+    roll=-19*flip*f
+   else:
+    B=mix((d*156,192),(d*114,216),f)
+    C=mix((d*154,243),(d*17,172),f)
+    roll=-24*flip*f;mode='open' if f>.67 else 'relax'
   elif pose=='reach':
    f=kw.get('reach',1)
    B=mix(B,(d*157,160),f);C=mix(C,(d*178,162+sin(t*8)*4),f)
-   roll=-d*72*f;mode='reach'
+   roll=-d*26*f;mode='fist' if f>.72 else 'reach'
   elif pose=='fly':
    A=(d*71,100);B=(d*124,118);C=(d*166,123);mode='open';roll=-83*d
   elif back:
@@ -373,6 +378,10 @@ def sun(c,x,y,h,pose='hover',face='smile',turn=0,angle=0,t=0,**kw):
  _core(c,p,back or pose=='grab',col,sh,gold,w,light)
  if pose=='grab' or pose=='carry' or pose=='wave':
   arm(-1 if pose=='wave' else 1)
+ if 'heart' in kw:
+  P(c,'-54 294,54 294,56 322,9 320,0 306,-9 320,-54 319',col)
+  L(c,'-45 274,-28 288 -17 286 -1 300,16 287 23 290 43 280',sh,2.4)
+  L(c,'-8 322,-1 303,9 324',K,1.5)
  if pose=='heart':arm(-flip)
  if pose=='reach':arm(-1);arm(1)
  if back:_cloak(c,dx,dy,t,w)

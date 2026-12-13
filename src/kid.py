@@ -310,9 +310,9 @@ class Puppet:
             s.dline([(47,-9),(54,-6,55,4,49,3)],1.1,s.i)
     def block(s):
         s.legs();s.torso();s.head()
-        s.arm((-40,69),(-79,30),(-71,-58),True,-pi*.55)
+        s.arm((-40,69),(-72,30),(-58,-58),True,-pi*.55)
         if s.face=='back':s.arm((42,67),(79,29),(53,-59),False,-pi*.69)
-        else:s.arm((-23,69),(-48,34),(-51,-58),False,-pi*.57)
+        else:s.arm((30,69),(57,22),(46,-56),False,-pi*.57)
     def draw(s):
         c=s.c;k=s.kw;pose=s.pose
         if pose=='feet':

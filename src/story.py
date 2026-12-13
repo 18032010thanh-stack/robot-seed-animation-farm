@@ -398,9 +398,9 @@ def story(c,f,layer):
     x=r.randint(0,950);y=r.randint(306,517);z=r.randint(48,178)
     poly(c,[(x-z,584),(x-z*.7,y-26),(x,y-z),(x+z*.5,y),(x+z,596)],'25212caa')
   if ac:
-   x=491+7*sin(t*4);h=key(f,(854,67),(882,81),(883,99),(915,113));y=key(f,(854,126),(881,115),(883,110),(914,92))
+   x=491+7*sin(t*4);h=key(f,(854,67),(882,81),(883,99),(915,113));y=key(f,(854,166),(881,143),(883,119),(914,108))
    m=abs(sin(f*.52))*.62+.06 if 868<=f<888 or 897<=f<916 else .03
-   sun(c,x,y,h,'heart','talk' if m>.06 else 'smile',-.1,2*sin(t*3),t,heart=ease(f,901,910),wink=.96 if 886<f<893 else 0,tilt=10*sin(f*.19),mouth=m)
+   sun(c,x,y,h,'heart','talk' if m>.06 else 'smile',-.1,2*sin(t*3),t,heart=ease(f,898,907),wink=.96 if 886<f<893 else 0,tilt=key(f,(854,-6),(874,11),(885,10),(901,8),(914,-2)),mouth=m)
  elif f<946:
   if ac:
    from action import smoke
@@ -415,7 +415,7 @@ def story(c,f,layer):
  elif f<1034:
   if back:soft(c,lambda q:skyline(q,0),9)
   elif f<1007:
-   q=ease(f,994,1002);sun(c,480+128*q,176+64*q,285+4*q,'hover','grin',q,14*q,t,tilt=q*18,wink=.3*q)
+   q=ease(f,996,1003);sun(c,480+128*q,176+64*q,274+4*q,'hover','grin',q,14*q,t,tilt=q*18,wink=.3*q)
   else:
    q=ease(f,1010,1027);kid(c,467+q*34,281+q*24,313+30*q,'stand','smile',.05+.39*q,t=t,blink=1 if 1028<=f<1030 else 0)
  elif f<1141:

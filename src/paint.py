@@ -27,7 +27,9 @@ def draw(f,width,part):
  c.save();plate(f,part)(c,f,part);c.restore()
  s.flush()
  from optics import optics
- return optics(np.frombuffer(s.get_data(),np.uint8).reshape((height,width,4)),f,part,width)
+ # The lifetime of a Cairo CFFI buffer ends with its owning surface.
+ a=optics(np.frombuffer(s.get_data(),np.uint8).reshape((height,width,4)),f,part,width)
+ return a.copy()
 
 def check(f,w,filename):
  from PIL import Image

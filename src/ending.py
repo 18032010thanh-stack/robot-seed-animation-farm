@@ -1,6 +1,6 @@
 """The last 329 frames. Scene coordinates in 960 x 540 camera space."""
 from ink import *
-from math import sin,cos,pi,radians
+from math import sin,cos,pi,radians,tau
 from random import Random
 def sat(x):return max(0.,min(1.,x))
 def ease(x):x=sat(x);return x*x*(3-2*x)
@@ -119,6 +119,11 @@ def swing(c,f,layer):
    if 1469<=f<1475:
     glow(c,223,192,344,'ffdfa5',.9)
     for i in range(15):streak(c,227+340*cos(i*2.4),194+122*sin(i*2.4),227,194,1.4,'fffac0',.9)
+   if 1471<=f<1481:
+    rect(c,0,0,960,540,'221d3fa1')
+    for j in range(65):
+     X=(31*j+f*23)%1036-30;Y=153+(j*169)%411
+     streak(c,X-72,Y+23,X,Y,1.6,'f5eecd',.45)
    if f==1471:rect(c,0,0,960,540,'ffefbbc2')
    if f==1481:burst(c,756,154,85,True,.61)
   if ac:
@@ -127,7 +132,7 @@ def swing(c,f,layer):
    if 1473<=f<=1480:
     for i in range(13):line(c,[(32,36),(514,-365+i*11)],'b4bbd747',4)
    c.restore()
-   if f>=1469 and f<1481:a+=ease((f-1471)/9)*177
+   if f>=1469 and f<1481:a+=ease((f-1471)/9)*65
    k=1.07 if f<1469 else .61 if f<1481 else 1.24
    polearm(c,x+27,y+34,k,a,f==1481)
    kid(c,x,y,h,'swing','back' if 1469<=f<1475 else 'smirk',.94 if f>=1475 else .57,-8*q,t,wrists=((-0.53,.36),(.59,.51)) if f<1475 else ((.54,.38),(.96,.59)))
@@ -145,9 +150,13 @@ def swing(c,f,layer):
    for i in range(13):line(c,[(0,278+i*i*2),(980,277+i*i*2)],'7e7b9859',3)
    for i in [1,2,3]:car(c,381+i*43,321-i*11,.35/i+.23,-32*q*i)
    if f>1484:
-    poly(c,[(1012,-42),(881-360*q,-14),(802-374*q,306),(551-143*q,351),(962,388)],'536c90')
+    pts=[(1020,332),(486-33*q,343)]
+    for j in range(22):
+     m=45+q*(169+143*abs(sin(j*12.1)))
+     pts.extend([(541+23*j,341-m*.56),(520+23*j+49*sin(j*6),318-m)])
+    pts.extend([(1016,331),(1016,476),(573,436),(457,343)]);poly(c,pts,'536c90','23263a',2)
     debris(c,f-1485,595,231,286,224,52)
-   car(c,167-211*q,334+105*q,1.32+q*.2,4-17*q)
+   car(c,184-225*q,391+82*q,1.65+q*.2,4-17*q)
   if layer=='front' and q>.36:rect(c,0,0,960,540,lin(0,323,0,529,'708ba000','9aaed3ae'))
 def window(c,f,l):
  p=ease((f-1683)/6)
@@ -161,7 +170,7 @@ def window(c,f,l):
  if l=='actors' and f>1681:
   xx=key(f,(1681,1150),(1683,691),(1685,522),(1688,467),(1694,466),(1706,464))[0]
   if f<1688:trail(c,f,xx,336,1157,137,.41)
-  sun(c,xx,y,56+p*96,'fly','shock',.85,2*sin(f),f/30,tilt=-11+9*sin(f*.13),light='cool',width=1.14,cape=-1)
+  sun(c,xx+13*p,y+25*p,56+p*96,'fly','shock' if f<1698 else 'grim',.88-.65*ease((f-1695)/8),2*sin(f),f/30,tilt=-28+32*ease((f-1695)/8),light='warm',width=.94,cape=-1,wink=1 if 1699<=f<=1703 else 0)
  if l=='front':
   if f>1685:
    for a in [[(172,242),(267,199),(251,284),(275,321),(328,337),(337,427),(400,586)],[(640,132),(682,251),(634,294),(274,321),(181,402)],[(554,303),(527,368),(472,385),(458,471),(370,571)],[(593,311),(541,440),(627,401)]]:
@@ -175,7 +184,15 @@ def window(c,f,l):
   if f<1689:
    rect(c,206,429+110*p,488,29,'111435')
    rect(c,346-251*p,0,38,540,'0d163d')
-  if f>1686:glow(c,226,304,330,'f4ac70',.23)
+  if f>1686:
+   glow(c,226,304,330,'f4ac70',.23)
+   rect(c,202,0,492,540,lin(205,0,692,30,'2a2a4b55','efba7d10','14194040','33477f50'))
+   for side in (-1,1):
+    tr(c,449+203*side,443+sin(tau*f*.03)*4,.86,18*side)
+    c.scale(-side,1)
+    poly(c,[(-35,36),(-21,3),(-37,-32),(-29,-43),(-13,-15),(7,-23),(26,2),(35,38),(23,56)],'f7d39f','312541',2)
+    for j in range(4):capsule(c,-22+j*12,-13,-35+j*15,-40-16*sin(.8*j),9,'f6d2aa','261b35',1.6)
+    c.restore()
 def ending(c,f,l):
  t=f/30;ac=l=='actors';bg=l=='back';fg=l=='front'
  if f<1497:return swing(c,f,l)
@@ -236,7 +253,7 @@ def ending(c,f,l):
    ct.flag(c,712 if wide else 293,91 if wide else 210,141,f)
    if not close:polearm(c,x,y-h*.93,h/57,3.2+1.6*sin(f*.2))
   if ac:
-   kid(c,x,y,h,'block','back' if wide else 'flat',-.76 if not wide else 0,t=t,blink=.84*ease((f-1783)/7),light='night')
+   kid(c,x+163 if close else x,y,h,'block','back' if wide else 'flat',-.67 if not wide else 0,t=t,blink=.84*ease((f-1783)/7),light='night')
   if fg and not close:
    debris(c,f-1765,475,152,448,284,16,True)
    for u in [-.69,.59]:

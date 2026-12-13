@@ -55,9 +55,10 @@ def news(c):
 def burst(c,x,y,seed,neg=False,h=1):
  z=Random(seed); fg,bg=('36374e','ded0b4') if neg else ('f5e9d0','1b1e2e')
  rect(c,0,0,960,540,bg)
- tr(c,x,y,1,0,h)
- for i in range(120):
-  a=z.random()*tau; co=cos(a); si=sin(a); l=z.uniform(100,730); w=z.random()**5*39+1; m=z.uniform(.28,.68)
+ tr(c,x,y,1,0,h if seed not in (60,545,759) else .34 if seed==60 else .47)
+ for i in range(103):
+  a=z.random()*tau; co=cos(a); si=sin(a); l=z.uniform(60,613); w=z.random()**6*34+1; m=z.uniform(.28,.68)
+  if seed!=313 and i<23:si=-z.uniform(.6,1.1);co=z.uniform(-1,1);w=z.uniform(1,5)
   def q(t,u):return co*l*t-si*u,si*l*t+co*u
   poly(c,[q(.02,0),q(m*.6,-w*.46),q(m,-w*.19),q(1,0),q(m-.1,w*.55),q(m-.15,w*.22),q(.08,w*.17)],fg)
   if i%5==0:
@@ -69,9 +70,30 @@ def burst(c,x,y,seed,neg=False,h=1):
   line(c,[(x+22,y-170),(x+15,y-202,x+4,y-189,x+11,y-184)],fg,5)
   shape(c,[x+2,y-56,x+38,y-59,x+61,y-12,x+55,y+82,x+72,y+308,x+22,y+308,x+11,y+123],fg,bg,2.5)
   shape(c,[-8,-20,95,-22,x-152,y-142,x-92,y-116,x-37,y-62,x+4,y+4,x-75,y-23,x-130,y-30,x-207,y-76,x-357,y-85,-10,159],'0a0d18' if not neg else fg,fg,2)
+  for w,col in ((22,'ffe6bd19'),(12,'ffe6bd45'),(3,'e1ce9f')):ell(c,x-115,y-149,36,39,None,col,w)
  if seed==313:
   ell(c,x-39,y-7,32,33,fg,bg,2);shape(c,[x-54,y+22,x-30,y+22,x-8,y+54,x-13,y+157,x-43,y+152,x-49,y+84,x-61,y+31],fg,bg,2)
- if seed==759:statue(c,x-65,y-176,1.06,-25,True)
+ if seed in (60,545,759):
+  for i in range(17):
+   u,v=x+z.uniform(-282,257),y-z.uniform(24,202);r=z.uniform(3,11)
+   poly(c,[(u-r,v),(u,v+r),(u+r,v-2),(u+r*.36,v-r)],fg)
+  for d in (-1,1):
+   line(c,[(x,y),(x+d*126,y-16),(x+d*140,y-37),(x+d*262,y-86),(x+d*276,y-86),(x+d*249,y-78),(x+d*285,y-59)],fg,2)
+  if seed==545:
+   for i in range(14):
+    a=i*3.7;line(c,[(x,y),(x+cos(a)*32,y+sin(a)*18),(x+cos(a+.2)*49,y+sin(a+.2)*24)],'141424',4)
+ if seed==759:
+  tr(c,x-4,y,.63,-21)
+  dark='303348' if neg else '090e19';edge='ebdbbd' if not neg else dark
+  for i in (-1,1,0):
+   tr(c,i*66,-362+abs(i)*61,.89 if i else 1,10*i)
+   for j in (-1,1):
+    capsule(c,23*j,126,35*j,345,33,dark,edge,2)
+    capsule(c,36*j,48,j*63,168,23,dark,edge,2)
+   poly(c,[(-22,6),(-49,33),(-31,160),(37,160),(52,27),(19,9)],dark,edge,2)
+   ell(c,0,-12,30,39,dark,edge,2)
+   c.restore()
+  c.restore()
  if seed in (313,60):
   poly(c,[(x+cos(i*pi/8)*(12 if i%2 else 39),y+sin(i*pi/8)*(12 if i%2 else 39)) for i in range(16)],fg,bg,6)
 def approach(c,f):
@@ -316,7 +338,7 @@ def action(c,f,layer):
   if f>=57:
    glow(c,x-30,y+31,165,'ffbd43',.69);trail(c,f,x-40,y,-251,-190,1.65)
    sun(c,x-44,y-33,20,'dive','grim',1,125,t,target=(x,y+32))
- elif f<63:burst(c,466,284,60,f==62)
+ elif f<63:burst(c,466,316,60,f==62)
  elif f<71:punch(c,f)
  elif f<79:
   q=f-74;pair(c,f,521+q*6,261,55,436+q*6,258,26,b=23,p='carry',g='grim')
@@ -353,7 +375,7 @@ def action(c,f,layer):
    hoop(c,x-51,y+45,21+(f-290)*39,21+(f-290)*19,43,'eee8ff',.48)
    if f<298:trail(c,f,x,y-47,-174,341,.87)
  elif f<313:pass
- elif f<316:burst(c,443,212,313,f==315)
+ elif f<316:burst(c,434,178+(f==315)*84,313,f==315)
  elif f<355:
   r=f-316 if f<324 else f-324 if f<338 else f-338; x=473 if f<324 else 301 if f<338 else 420;y=22+64*r
   if r<=10:
@@ -452,7 +474,7 @@ def late(c,f,layer):
    c.restore()
  elif f<627:
   if ac:
-   q=f-600;sun(c,498-q*1.6,153-2*q,129+1.2*q,'hover','laugh' if q<8 else 'grim',-.16,9-q*.28,t,tilt=q*.23,light='cool')
+   q=f-600;sun(c,498-q*1.6,153-2*q,132+1.2*q,'hover','laugh' if q<8 else 'grim',-.16,9-q*.28,t,tilt=5-q*.31,light='base')
   if fg:debris(c,f-600,511,250,508,384,10,True)
  elif f<670:
   q=f-627
@@ -518,8 +540,11 @@ def late(c,f,layer):
   if bg:rubble(c,f,485,326,1.76,True)
   if ac:
    statue(c,680-(f-755)*52,-52+(f-755)*97,1.21,-39);debris(c,f-755,465,284,481,254,125)
- elif f<763:
-  if ac:burst(c,506,274,759,f in (761,762))
+ elif f==762:
+  if bg:rubble(c,f,486,271,1.25,True)
+  if ac:smoke(c,f,484,314,.54);debris(c,1,482,225,96,73,32)
+ elif f<762:
+  if ac:burst(c,501,405,759,f==761)
  else:
   q=f-763;m=sat(q/20)
   if bg:
