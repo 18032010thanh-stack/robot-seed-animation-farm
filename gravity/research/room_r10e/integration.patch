@@ -1,0 +1,113 @@
+--- a/gravity/room_native.py
++++ b/gravity/room_native.py
+@@ -559,13 +559,65 @@
+         _draw_observed_scuff_w4(p,pigment,opacity,width,pts,index)
+ 
+ 
++def _seam_cluster_envelope_r10e(value, intervals):
++    """Coarse authored occupancy zones, not pixel masks or per-frame fitting."""
++    result=0.
++    for lo,hi in intervals:
++        if lo<=value<=hi:
++            t=min(1.,4.*(value-lo)/(hi-lo),4.*(hi-value)/(hi-lo))
++            result=max(result,t*t*(3.-2.*t))
++    return result
++
++
++def _seam_wear_strength_r10e(a,b,x,y):
++    """One surface-space hierarchy for the overly even pale seam chains.
++
++    Three actual R10M keys support different upper-left and right-wall wear
++    classes. Lower-left blue seam and left vertical chains are deliberately
++    retained. The coarse occupancy intervals are authored interpretations
++    of visible groups, not exact reconstructed source flake positions.
++    Values are fixed on the same wall; there is no frame or camera input.
++    """
++    key=tuple(round(v,3) for v in (*a,*b))
++    if key==(226.,-24.87,509.,76.):
++        if x<305.:return 1.
++        intervals=((314.,345.),(357.,398.),(416.,449.),(467.,506.))
++        value=x;peak=.82;quiet=.10
++    elif key==(544.,75.,867.,-28.31):
++        intervals=((548.,579.),(602.,627.),(646.,676.),(690.,718.),
++                   (751.,778.),(804.,832.),(846.,867.))
++        value=x;peak=.64;quiet=.12
++    elif key==(544.,189.,867.,142.29):
++        intervals=((549.,578.),(612.,640.),(652.,672.),(682.,707.),
++                   (748.,773.),(801.,827.),(840.,867.))
++        value=x;peak=.60;quiet=.09
++    elif key==(598.,-10.,598.,290.):
++        intervals=((6.,32.),(73.,96.),(115.,134.),(164.,190.),(240.,265.))
++        value=y;peak=.60;quiet=.12
++    elif key==(720.,-10.,720.,294.):
++        intervals=((3.,37.),(77.,110.),(137.,166.),(217.,245.),(270.,294.))
++        value=y;peak=.64;quiet=.12
++    elif key==(867.,-10.,867.,297.):
++        intervals=((0.,29.),(57.,91.),(129.,163.),(215.,243.),(266.,297.))
++        value=y;peak=.64;quiet=.16
++    else:
++        # Other wall seams, the vault, source scuffs and separate cup return
++        # paths retain W5. No broad wall/base-pigment correction is implied.
++        return 1.
++    return peak*(quiet+(1.-quiet)*_seam_cluster_envelope_r10e(value,intervals))
++
++
+ def _seam_paint_loss(p, paths, seed=486):
+-    """Broken strips of paint on the observed seams, not repeated triangles.
+-
+-    Local RNG is isolated from the room's props. Unequal upper/lower chains
+-    define simple ragged silhouettes along a seam; no image mask is used.
++    """Retained W4 chip contours with R10E surface-space wear hierarchy.
++
++    The original random sequence and candidate positions are consumed in
++    full before visible-occupancy modulation. All531 contours and their draw
++    order stay exact, preserving downstream paint depths. Fixed coarse envelopes
++    provide quiet gaps and clustered bodies; class-specific pale response
++    avoids changing the already reasonable lower-left/left-vertical wear.
+     """
+     r=random.Random(seed);groups=[[],[],[]]
++    palette=('b9adb985','aea3b477','9b92ab69')
+     for a,b in paths:
+         dx=b[0]-a[0];dy=b[1]-a[1];length=(dx*dx+dy*dy)**.5
+         tangent=(dx/length,dy/length);normal=(-tangent[1],tangent[0])
+@@ -574,22 +626,32 @@
+         while at<length-3:
+             at+=r.uniform(3.0,7.5)
+             if r.random()<.18:continue
+-            # Source pale losses are detached/wider beside horizontal
+-            # joints; small V beads on the black centreline were incorrect.
+             half=r.uniform(1.10,3.50) if horizontal else r.uniform(.85,3.15)
+             side=r.choice([-1,1])
+             reach=r.uniform(1.30,3.40) if horizontal else r.uniform(1.10,3.10)
+             offset=r.uniform(1.20,2.20) if horizontal else r.uniform(.25,1.10)
+-            # Both chains progress monotonically, avoiding self-crossing.
+             local=_seam_profile_w4(half,reach,at,seed)
+             x=a[0]+tangent[0]*at;y=a[1]+tangent[1]*at
+             pts=[(x+tangent[0]*u+normal[0]*((v+offset)*side),
+                   y+tangent[1]*u+normal[1]*((v+offset)*side)) for u,v in local]
+-            groups[r.randrange(3)].append(pts)
+-    for shapes,color in zip(groups,['b9adb985','aea3b477','9b92ab69']):
+-        for shape in shapes:_poly(p,shape,color)
+-        _material_wear(p,color,.25,.54,.34)
+-        _broken_paint_opacity_r(p,color,gain=2.20)
++            group=r.randrange(3)
++            strength=_seam_wear_strength_r10e(a,b,x,y)
++            # Sixteenth-step material sharing bounds the node/object cost.
++            # Retained W5 regions take their exact original material.
++            level=1. if strength==1. else max(1.,min(16.,round(strength*16)))/16.
++            color=palette[group]
++            if level!=1.:
++                color=color[:6]+format(round(int(color[6:8],16)*level),'02x')
++            groups[group].append((pts,color))
++    for shapes in groups:
++        colors=[]
++        for shape,color in shapes:
++            _poly(p,shape,color)
++            if color not in colors:colors.append(color)
++        for color in colors:
++            _material_wear(p,color,.25,.54,.34)
++            _broken_paint_opacity_r(p,color,gain=2.20)
++
+ 
+ 
+ def _vault_cool_field_q(p, fill):

@@ -1,0 +1,535 @@
+{
+  "schema": "gravity.room.r10e-independent-findings.v1",
+  "status": "SYSTEM_CAUSE_CANDIDATE_WITH_RESIDUALS_OPEN",
+  "approved_spec_rewritten": false,
+  "baseline_is_frozen_W5": true,
+  "actual_source_keys_reviewed": [
+    8058,
+    8087,
+    8117
+  ],
+  "prior_reviews": [
+    "qa/room_r10w4_actual_review.json",
+    "qa/room_r10w5_actual_review.json"
+  ],
+  "root_causes": [
+    {
+      "id": "ROOM_SEAM_OCCUPANCY",
+      "priority": "P1",
+      "domain": "authored distribution and pale pigment response",
+      "evidence": "Near-constant placement cadence/material grouping across unlike seam classes;3keys show right/upper-left excessive positive response while lower-left and left verticals do not.",
+      "candidate": "Fixed surface-space coarse occupancy envelopes on selected seam contracts, exact contour/draw-order/RNG preserved."
+    },
+    {
+      "id": "ROOM_PANEL_SIGN_AND_LAYOUT",
+      "priority": "P1",
+      "domain": "coarse paint coverage and material body",
+      "evidence": "Upper-right native medium dark coverage is about half source while some isolated pale peaks are too strong. Review crops shows missing broad dark interruptions and scattered pale emblems.",
+      "status": "OPEN_CANDIDATE_NOT_APPLIED",
+      "next": "Review source-directed broad patch contours and their compounded opacity independently. Do not apply uniform opacity or general wall noise."
+    },
+    {
+      "id": "ROOM_GEOMETRY_CONTEXT",
+      "priority": "P1",
+      "domain": "room positions and perspective",
+      "evidence": "Current source-to-native room is a fitted reconstruction with visible residuals; no new camera/geometry solve was performed. Static seam-class brightness/distribution errors persist at all3keys.",
+      "status": "UNCHANGED_NO_WHOLE_ROOM_GEOMETRY_PASS"
+    },
+    {
+      "id": "ROOM_FLOOR_STYLE",
+      "priority": "P1",
+      "domain": "floor mark definition and broad light",
+      "evidence": "R10M source/native comparisons differ in foreground line definition and broad floor tone. Existing R10D footprint update is not present in these baseline images.",
+      "status": "DEFER_FIT_UNTIL_ACTUAL_R10D",
+      "floor_changes_here": false
+    }
+  ],
+  "new_method_limits": [
+    "Coarse occupancy intervals are authored interpretations, not exact original flake recovery.",
+    "Three keys informed the method; none is represented as a blind validation key.",
+    "Numerical strip contrast is contaminated by neighboring paint/calibration and is not a quality metric.",
+    "No new raster data, fitted pixel arrays or source-centroid tables enter rendering.",
+    "Panel patches remain open. This bounded seam candidate does not certify C+D."
+  ],
+  "diagnostic_sha256": "b540a0d1d994c12b53ebaf752345b03a719bf6dcef2a5e65a1ba2d0047cbfafe",
+  "three_frame_summary": [
+    {
+      "kind": "seam",
+      "region": "far_right_vertical",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            7.287389467773436,
+            7.874267690429686
+          ],
+          "fraction_along_over5": [
+            0.5625,
+            0.625
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.23706974299969755,
+            0.3684485286224953
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            23.364512872721345,
+            23.481168782552075
+          ],
+          "fraction_along_over5": [
+            0.8515625,
+            0.8828125
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.23262172928910232,
+            0.24027417856997366
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "inner_left_vertical",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            10.769886068313948,
+            11.335229458031586
+          ],
+          "fraction_along_over5": [
+            0.7558139534883721,
+            0.8023255813953488
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.3637457308422859,
+            0.41657207777295946
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            10.053895253484276,
+            10.473193609496123
+          ],
+          "fraction_along_over5": [
+            0.5348837209302325,
+            0.5348837209302325
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.49644041831925756,
+            0.5121750272296292
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "inner_right_vertical",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            3.643022818100357,
+            4.646430743884689
+          ],
+          "fraction_along_over5": [
+            0.06989247311827956,
+            0.45161290322580644
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.1739762566209445,
+            0.21425949002471728
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            18.058567107974902,
+            18.323998569668454
+          ],
+          "fraction_along_over5": [
+            0.7043010752688172,
+            0.7258064516129032
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.3748043907470431,
+            0.38405692955070014
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "left_mid",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            18.319358857964385,
+            19.40283382887238
+          ],
+          "fraction_along_over5": [
+            0.6272727272727273,
+            0.6863636363636364
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.529189618744539,
+            0.5377448070989721
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            11.802185278498328,
+            11.831757747307293
+          ],
+          "fraction_along_over5": [
+            0.6227272727272727,
+            0.6363636363636364
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.32550239232330486,
+            0.33469486430094786
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "left_top",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            8.108523762391025,
+            8.184120527559374
+          ],
+          "fraction_along_over5": [
+            0.4223300970873786,
+            0.4538834951456311
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.6809985939993848,
+            0.7463565979790807
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            18.31731156283407,
+            18.395854493345325
+          ],
+          "fraction_along_over5": [
+            0.808252427184466,
+            0.8179611650485437
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.5741198117039309,
+            0.5837985335475612
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "left_vertical",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            12.630764114583329,
+            12.89854927666603
+          ],
+          "fraction_along_over5": [
+            0.6691176470588235,
+            0.6985294117647058
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.25072006354675824,
+            0.2634494586649636
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            11.466264250919115,
+            11.609588768687033
+          ],
+          "fraction_along_over5": [
+            0.4632352941176471,
+            0.47058823529411764
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.6286259639523335,
+            0.6347547658311627
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "right_far_mid",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            5.695859218759001,
+            6.4702688223764
+          ],
+          "fraction_along_over5": [
+            0.37446808510638296,
+            0.41702127659574467
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.6473934731164684,
+            0.711388627363393
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            23.169450209578404,
+            23.283977153155522
+          ],
+          "fraction_along_over5": [
+            0.8212765957446808,
+            0.825531914893617
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.25364542859465006,
+            0.2589961497580078
+          ]
+        }
+      }
+    },
+    {
+      "kind": "seam",
+      "region": "right_mid",
+      "three_frame_ranges": {
+        "reference": {
+          "pale_profile_mean": [
+            8.783880632128577,
+            9.180344058456441
+          ],
+          "fraction_along_over5": [
+            0.47715736040609136,
+            0.49238578680203043
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.7351645152061753,
+            0.8361330276955976
+          ]
+        },
+        "native": {
+          "pale_profile_mean": [
+            25.379396408598538,
+            25.409102198494633
+          ],
+          "fraction_along_over5": [
+            0.8020304568527918,
+            0.8121827411167513
+          ],
+          "bin12_mean_coefficient_of_variation": [
+            0.3418318709336837,
+            0.3670416731642489
+          ]
+        }
+      }
+    },
+    {
+      "kind": "panel",
+      "region": "left_upper",
+      "three_frame_ranges": {
+        "reference": {
+          "median_luma": [
+            43.8912,
+            44.591296117816185
+          ],
+          "medium_positive_p95": [
+            3.056325787711015,
+            3.247464883851709
+          ],
+          "medium_negative_p05": [
+            -2.6814743615173935,
+            -2.646054804387646
+          ],
+          "positive_medium_area_over3": [
+            0.05145161290322581,
+            0.05793010752688172
+          ],
+          "negative_medium_area_below_minus3": [
+            0.0381989247311828,
+            0.038655913978494626
+          ]
+        },
+        "native": {
+          "median_luma": [
+            44.221957306791424,
+            44.227599999999995
+          ],
+          "medium_positive_p95": [
+            2.5486222615780543,
+            2.5622090365447554
+          ],
+          "medium_negative_p05": [
+            -2.317107163189377,
+            -2.30578350079229
+          ],
+          "positive_medium_area_over3": [
+            0.04099462365591398,
+            0.04153225806451613
+          ],
+          "negative_medium_area_below_minus3": [
+            0.022661290322580647,
+            0.023010752688172043
+          ]
+        }
+      }
+    },
+    {
+      "kind": "panel",
+      "region": "right_far_lower",
+      "three_frame_ranges": {
+        "reference": {
+          "median_luma": [
+            17.799599999999998,
+            18.023248711378386
+          ],
+          "medium_positive_p95": [
+            0.6847797176090217,
+            0.7684451611869478
+          ],
+          "medium_negative_p05": [
+            -0.8855383959184397,
+            -0.745928989097054
+          ],
+          "positive_medium_area_over3": [
+            0.0,
+            6.127450980392157e-05
+          ],
+          "negative_medium_area_below_minus3": [
+            0.0,
+            0.0
+          ]
+        },
+        "native": {
+          "median_luma": [
+            16.942,
+            16.956673258347678
+          ],
+          "medium_positive_p95": [
+            0.8243380408735448,
+            0.8344702203810543
+          ],
+          "medium_negative_p05": [
+            -0.9689543116868232,
+            -0.9493000473624555
+          ],
+          "positive_medium_area_over3": [
+            0.026715686274509803,
+            0.02696078431372549
+          ],
+          "negative_medium_area_below_minus3": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "kind": "panel",
+      "region": "right_lower",
+      "three_frame_ranges": {
+        "reference": {
+          "median_luma": [
+            20.516199999999998,
+            21.200488974354073
+          ],
+          "medium_positive_p95": [
+            1.7691135094442605,
+            2.0095347262249317
+          ],
+          "medium_negative_p05": [
+            -1.792569594042969,
+            -1.7098243615890758
+          ],
+          "positive_medium_area_over3": [
+            0.007669789227166276,
+            0.01088992974238876
+          ],
+          "negative_medium_area_below_minus3": [
+            0.0064988290398126465,
+            0.009953161592505855
+          ]
+        },
+        "native": {
+          "median_luma": [
+            22.103761295838062,
+            22.1222
+          ],
+          "medium_positive_p95": [
+            1.3838566384210575,
+            1.424064455756766
+          ],
+          "medium_negative_p05": [
+            -1.3915316466878604,
+            -1.376022313244664
+          ],
+          "positive_medium_area_over3": [
+            0.03401639344262295,
+            0.034660421545667446
+          ],
+          "negative_medium_area_below_minus3": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "kind": "panel",
+      "region": "right_upper",
+      "three_frame_ranges": {
+        "reference": {
+          "median_luma": [
+            38.515,
+            39.0898
+          ],
+          "medium_positive_p95": [
+            3.830621542451482,
+            4.245064059093899
+          ],
+          "medium_negative_p05": [
+            -3.8880161324592066,
+            -3.626923337037722
+          ],
+          "positive_medium_area_over3": [
+            0.07057699308336367,
+            0.08040589734255552
+          ],
+          "negative_medium_area_below_minus3": [
+            0.06843829632326175,
+            0.07267018565708046
+          ]
+        },
+        "native": {
+          "median_luma": [
+            41.144617115274116,
+            41.17295
+          ],
+          "medium_positive_p95": [
+            4.194183934645556,
+            4.235818839389186
+          ],
+          "medium_negative_p05": [
+            -2.7455776300138446,
+            -2.7315099785414976
+          ],
+          "positive_medium_area_over3": [
+            0.07426283218056061,
+            0.07567346195850018
+          ],
+          "negative_medium_area_below_minus3": [
+            0.03731343283582089,
+            0.03776847469967237
+          ]
+        }
+      }
+    }
+  ],
+  "runtime_modified": false,
+  "render_calls": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "production_expansion_allowed": false
+}

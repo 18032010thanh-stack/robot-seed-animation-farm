@@ -1,0 +1,103 @@
+{
+  "schema": "gravity.room.r10e-candidate-freeze.v1",
+  "status": "FROZEN_ISOLATED_SEAM_DISTRIBUTION_CANDIDATE_NOT_RENDERED_NOT_APPROVED",
+  "lineage": "AI V1 frozen W5 room retained in R10M, with bounded R10E authored seam-wear occupancy classes",
+  "approved_spec_rewritten": false,
+  "baseline_git_head": "a424f9d4453139d34334b82a5848a68ef91072c6",
+  "baseline_sha256": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+  "candidate_room_sha256": "1a014e2a153cbb2c3538ba74c4e5f0f1f3309e31e8c708b687667178d9f5a4d6",
+  "executed_room_source_sha256": "1a014e2a153cbb2c3538ba74c4e5f0f1f3309e31e8c708b687667178d9f5a4d6",
+  "actual_input_run": 49092440361,
+  "actual_input_keys": [
+    8058,
+    8087,
+    8117
+  ],
+  "actual_input_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "candidate_method": {
+    "scope": "Only pale chip visible-occupancy on upper-left horizontal and right-wall seam classes",
+    "controls": "Fixed coarse intervals in room design coordinates, not time-varying controls; smooth plateau/taper and bounded class-specific pigment response",
+    "authored_interval_status": "Source-informed coarse interpretation, not exact source chip/centroid recovery or optimized pixel matching",
+    "known_preservation": "Lower-left blue seam and left vertical classes retain exact pigment commands; black seams, all531 chip contours and draw order remain exact.",
+    "changed_existing_functions": [
+      "_seam_paint_loss"
+    ],
+    "new_pure_helpers": [
+      "_seam_cluster_envelope_r10e",
+      "_seam_wear_strength_r10e"
+    ],
+    "material_combinations": 36,
+    "original_material_combinations": 3,
+    "new_geometry": 0,
+    "unchanged_pigment_commands": 245,
+    "changed_pigment_commands": 286
+  },
+  "proof": {
+    "source_preservation_receipt": "source_preservation_receipt.json",
+    "source_preservation_sha256": "1ed23a368fd17050e02c60fd96538aa6847076eaa196fc15a2bc0dd6c54655ec",
+    "native_preservation_receipt": "native_preservation_receipt.json",
+    "native_preservation_sha256": "93d0193bb239ad61f573b91fc42704ea93182cac640b53bc067f92577b43c213",
+    "actual_and_candidate_geometry_uv_depth_and_order_exactly_equal": true,
+    "actual_saved_scene_sha256": "af1a21157c2a59db80b93c1b3ff717bd1143fd4634e5acbc45730db82d44e108",
+    "candidate_saved_scene": "room_r10e_native_candidate.blend",
+    "candidate_saved_scene_sha256": "1c2e5730f75fc71d6b66dd796281947f35b9f38317bd9633f76196ae7ce159f2",
+    "candidate_saved_scene_bytes": 9633592,
+    "room_mesh_count": 1272,
+    "finite_vertices": 456156,
+    "polygons": 152052,
+    "saved_reload_verified": true,
+    "runtime_room_unchanged": true,
+    "no_render_layers_or_opacity_groups": true
+  },
+  "findings": "findings.json",
+  "diagnostic": "distribution_diagnostic.json",
+  "protected": [
+    "camera",
+    "actor",
+    "shot timing",
+    "wall geometry",
+    "black seam lines",
+    "source scuff41 paths",
+    "coarse panel paint envelopes",
+    "floor footprint",
+    "floor lighting",
+    "all source after skirting",
+    "room RNG final state"
+  ],
+  "open": [
+    "Medium dark/pale panel-paint layout and body response",
+    "Whole-room geometry and overall source likeness",
+    "Floor mark definition and broad light, pending actual R10D footprint review",
+    "Actual shader/render cost and outside-region pixel regression"
+  ],
+  "integration": {
+    "patch": "integration.patch",
+    "runtime_dependencies_added": false,
+    "root_must_keep_runtime_frozen_until_actual_R10D_review": true,
+    "next_gate": "Actual integrated GitHub canary8058/8087/8117; inspect source-aligned wall strips, retained left wear, and pixels outside the target wall region. Recheck any affected shared-room shots before production expansion."
+  },
+  "validation_disclosure": "All3keys informed this method and are not blind holdouts. Native data checks do not predict exact alpha compositing or certify visible improvement.",
+  "local_render_calls": 0,
+  "reference_image_inputs": 0,
+  "production_runtime_modified": false,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "production_expansion_allowed": false,
+  "final_approved_frames": 0,
+  "files_sha256": {
+    "README.md": "7dee77a8a5c77f7dabc14adfa4fc1660c7e363695932ec19261cc02088108c11",
+    "baseline_receipt.json": "9ef89b23591ef30569394d145668e2bad08b2cd3e6cad03374f8ec082e24d42c",
+    "baseline_room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e",
+    "check_native_candidate.py": "13b0ae53a58a9851bc3861a0acc756d96e829abf4d0f8e34a901d8be3fc53c7f",
+    "check_source_preservation.py": "5f786ce99f59809870805a60413aff8299635b04173004abc129922d6d4a22fc",
+    "distribution_diagnostic.json": "b540a0d1d994c12b53ebaf752345b03a719bf6dcef2a5e65a1ba2d0047cbfafe",
+    "findings.json": "7a41ca1c9c9ed6c700aa01ba25ccc219d6059ff8b10b99e721bce61d4d8d96e0",
+    "integration.patch": "4c5417c12190381de77a8c2373c2145b7ac0b26e913b147945932c8f4b57461f",
+    "measure_wall_distribution.py": "5213d7d6560da18b0647367a39fbf3185a1a7f4e2c0be37fed8e380e9c85b53e",
+    "native_preservation_receipt.json": "93d0193bb239ad61f573b91fc42704ea93182cac640b53bc067f92577b43c213",
+    "room_native.py": "1a014e2a153cbb2c3538ba74c4e5f0f1f3309e31e8c708b687667178d9f5a4d6",
+    "source_preservation_receipt.json": "1ed23a368fd17050e02c60fd96538aa6847076eaa196fc15a2bc0dd6c54655ec"
+  }
+}
