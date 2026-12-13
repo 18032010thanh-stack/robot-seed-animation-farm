@@ -106,7 +106,7 @@ def face(mood,op,turn,blink,look,brow,green=False):
         p(f'M-72 -20 L-81 -77 -45 -113 Q0 -117 49 -112 L87 -75 75 -12 68 -14 66 -43 {21+u*23} -47 {1+u*32} -39 {-18+u*22} -47 -64 -45 -66 -16 -72 -17Z','2a1711',7)
         p(f'M-77 -75 L-43 -108 26 -109 {u*24} -73 {u*30} -45 {-18+u*20} -51 -67 -49 -69 -24Z','361e18')
     for side in (-1,1):
-        push(31*u+side*(35-7*u),3,0,1-(.44 if side>0 else .05)*u,1)
+        push(31*u+side*(35-7*u),3,0,1-(.47 if side>0 else .05)*u,1)
         eye(side,mood,blink,look,brow*(1 if side==-1 else .63));pop()
     push(u*44,0,0,1-.24*u,1)
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
@@ -170,7 +170,7 @@ def arm(a,e,b,side,g,kind,rot,front=False):
             taper(e,b,33+d,29+d,c,False)
     if not g:
         if side>0:
-            taper((e[0]+8,e[1]),(b[0]+10,b[1]-3),11,6,L,False)
+            taper((e[0]+8,e[1]),(b[0]+10,b[1]-3),9,4,L,False)
         else:
             taper((e[0]-7,e[1]),(b[0]-7,b[1]),10,7,R,False)
     if kind:
@@ -207,7 +207,7 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
                 if pose in ('present','ask'):
                     arms[j]=((side*136,274),(side*(247+gesture*14),216+gesture*16),'palm',side*(.92+.26*gesture))
                 else:
-                    arms[j]=((side*171,245+gesture*12),(side*(155+gesture*30),116+gesture*26),'palm',side*(.27+gesture*.61))
+                    arms[j]=((side*171,245+gesture*12),(side*(145+gesture*18),116+gesture*26),'palm',side*(.28+gesture*.54))
         if pose=='lean':arms=[((-123,292),(-98,382),'grip',pi*.77),((132,287),(114,441),'hang',.1)]
         if pose=='back':arms=[((-112,284),(-112,408),'hang',0),((120,284),(115,411),'hang',0)]
         if pose=='cross':arms=[((-151,257),(-65,228),None,0),((146,266),(61,229),None,0)]

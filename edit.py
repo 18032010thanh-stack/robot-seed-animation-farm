@@ -8,7 +8,7 @@ def banner(title):
     font=ImageFont.truetype('fonts/Lilita.ttf',78)
     d.text((560,60),title,font=font,fill='black',stroke_width=1,anchor='mm')
     im=im.crop(im.getbbox())
-    w=round(51*im.width/im.height)
+    w=round(48*im.width/im.height)
     a=Image.new('RGBA',(w+32,86));d=ImageDraw.Draw(a)
     d.rounded_rectangle((0,0,w+31,85),10,'#fbff03')
     a.alpha_composite(im.resize((w,51),Image.Resampling.LANCZOS),(16,17))
