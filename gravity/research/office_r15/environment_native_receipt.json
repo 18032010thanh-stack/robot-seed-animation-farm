@@ -1,0 +1,75 @@
+{
+  "version": "office_adult_pair_r14_1",
+  "source_sha256": "8e87c2fd87e142957cc4e974b0435153a2a722da987027346377360ad3b14d70",
+  "render_invoked": false,
+  "actor_rigs": 2,
+  "actor_bones": {
+    "protagonist": 38,
+    "hero": 46
+  },
+  "mesh_objects": 173,
+  "curve_objects": 37,
+  "native_v1_goldface_objects": 22,
+  "portrait_binding": "V1 vector art on shared nonplanar head-bone support; real depth and environment occlusion retained",
+  "external_images": [],
+  "image_texture_nodes": [],
+  "unweighted_skinned_meshes": [],
+  "actor_pair_renderable": true,
+  "body_design": "independent_source_specific_adults",
+  "structural_status": "NATIVE_GEOMETRY_ONLY_NOT_A_VISUAL_PASS",
+  "known_open": [
+    "Actual GitHub comparison of source likeness and projected silhouette remains required.",
+    "Environment metric camera calibration is inferred; actor/window depth and exact collision must be reviewed.",
+    "Source-hidden intervals are explicit authored visibility events; no final temporal approval is claimed.",
+    "Cape is native articulated cloth geometry, not a claim of physically simulated cloth.",
+    "Hero face and anatomical grip need native same-frame review, including alternate view and occlusion."
+  ],
+  "environment_expectation_phase": "Baked scene after production-matched LINEAR/CONSTANT interpolation finalization, before save",
+  "expected_interpolation_finalization_changed_frames": [
+    313,
+    315,
+    317,
+    318,
+    319,
+    320
+  ],
+  "native_runtime": "4.3.2",
+  "local_render_calls": 0,
+  "visual_pass": false,
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "environment_source_sha256": "3cbb8b63697dcdc1c6365997435be15a96cc6f24a19a9d52a69f9bc0470686d3",
+  "driver_source_sha256": null,
+  "isolated_environment_candidate": true,
+  "actor_version": "production_R14_for_environment_regression_only",
+  "build_and_evaluate_seconds": 15.1544571430004,
+  "maximum_head_center_error_px": 0.0009012075957871293,
+  "maximum_hero_head_center_error_px": 0.0020909224023938325,
+  "visible_maximum_grip_gap_m": 8.596304119739507e-07,
+  "saved_scene_sha256_before": "ef8e08b6212c6749f3161619458ac21458b537f3a705b93d3ab097efe4283764",
+  "saved_scene_sha256_after": "ef8e08b6212c6749f3161619458ac21458b537f3a705b93d3ab097efe4283764",
+  "total_elapsed_seconds": 19.841572183999233,
+  "full_evidence": {
+    "path": "gravity/research/office_r15/environment_native_receipt.full.json.gz",
+    "sha256_uncompressed": "7a58e6133bac51939585b8ddd9c6aca7f890d9462e5bf8e0c3d2644ebae52e75",
+    "sha256_gzip": "6d3fc32b2935142aed5f644c129b52745df1b58816f9de238a46580d8570f50f",
+    "uncompressed_bytes": 1179944
+  },
+  "saved_native_visibility": {
+    "all46frames": true,
+    "unexpected_obstructions": 0,
+    "visible_sample_count": 913,
+    "method": "Saved evaluated geometry rays for head extents, halo, chest/pelvis, arms and feet. Real environment occlusion retained; expected foreground FX reported separately."
+  },
+  "saved_blend_frame_set_only": {
+    "frame_count": 46,
+    "max_head_error_px": 0.0009012075957871293,
+    "max_hero_head_error_px": 0.0020909224023938325,
+    "max_bone_world_replay_error_m": 0.0,
+    "max_visible_grip_gap_m": 8.596304119739507e-07,
+    "all_visibility_events_match": true,
+    "shuffle_replay_max_bone_error_m": 0.0,
+    "all_environment_animation_signatures_match": true,
+    "all_shuffled_environment_animation_signatures_match": true,
+    "method": "Saved .blend reopened with scripts disabled; only scene.frame_set for46 sequential and46 deterministic shuffled frames. Side/rear chart visibility is evaluated separately."
+  }
+}

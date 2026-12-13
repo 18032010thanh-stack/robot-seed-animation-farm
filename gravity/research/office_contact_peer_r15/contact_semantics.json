@@ -1,0 +1,231 @@
+{
+  "schema": "gravity.office.contact_semantics_peer.r15.v1",
+  "scope": "Read-only peer interpretation of original source F316/F330/F350. No runtime change; no local render; no source image stored in Git.",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "coordinate_system": {
+    "origin": "top-left",
+    "width": 1920,
+    "height": 1080,
+    "frame_index": "zero-based",
+    "uncertainty": "Approximate visual localization radius in original-image pixels; not statistical confidence."
+  },
+  "source_frame_hashes": {
+    "316": "4ba19ca94f1016a64a135b6524643dad4c2f412bed0aa22a0acb8bdd88607981",
+    "330": "a986f55f9d7c6671c9dfc9ec1acb0281e9f2a459a98c1a691e921226f4cd93b6",
+    "350": "d1962e64d37685f88d0f510e11c2ef673626ba3fa41cc250d129b9c9358cd1cb"
+  },
+  "supersedes_semantic_labels_only": {
+    "path": "gravity/research/office_r15/arm_geometry_peer_review.json",
+    "sha256": "d9e4396a569fd402dbe472426f901d81b3736ebdaf272e49e2caa295d04a56de",
+    "correction": "The previous points called wrist are distal visible-hand/overlap estimates, not verified wrist-joint centers. F316 previous elbow (919,656) lies too near the sleeve-end region to serve as an identified elbow. The prior numerical width profiles remain an independent uncertain silhouette observation; they do not validate these joint labels."
+  },
+  "frames": [
+    {
+      "frame": 316,
+      "head_view_observed": "Mostly blank rear/side of round head; facial landmarks insufficient to classify which hidden anatomical surface the hand grips.",
+      "landmarks": [
+        {
+          "semantic": "shoulder/upper-sleeve origin estimate",
+          "xy": [
+            873,
+            617
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred_joint_region",
+          "use": "Weak projected shoulder constraint only."
+        },
+        {
+          "semantic": "elbow joint",
+          "xy": null,
+          "status": "not_identifiable",
+          "use": "Do not fit a precise elbow center from this crop. Sleeve is nearly straight in projection and wire crosses the distal region."
+        },
+        {
+          "semantic": "sleeve-to-distal gold/hand region transition",
+          "xy": [
+            923,
+            659
+          ],
+          "uncertainty_px": 6,
+          "status": "visible_material_and_contour_transition",
+          "use": "Approximate sleeve-end/cuff region; not a directly observed wrist skeleton endpoint or an exact cuff-band center."
+        },
+        {
+          "semantic": "visible hand-mass anchor",
+          "xy": [
+            937,
+            671
+          ],
+          "uncertainty_px": 4,
+          "status": "observed_2d_region",
+          "use": "Suitable for matching the visible distal hand mass; does not specify a unique palm joint, fingertip, or contact-surface point."
+        },
+        {
+          "semantic": "previous point called wrist",
+          "xy": [
+            947,
+            670
+          ],
+          "uncertainty_px": 7,
+          "status": "withdrawn_anatomical_label",
+          "use": "Too distal and mixed with protagonist contour/wire to treat as wrist; do not average it with the hand-mass anchor."
+        },
+        {
+          "semantic": "previous point called elbow",
+          "xy": [
+            919,
+            656
+          ],
+          "uncertainty_px": 6,
+          "status": "withdrawn_anatomical_label",
+          "use": "At the distal sleeve/cuff neighborhood rather than a verified elbow bend."
+        },
+        {
+          "semantic": "alternative sleeve-shaft point",
+          "xy": [
+            910,
+            650
+          ],
+          "uncertainty_px": 8,
+          "status": "not_a_verified_joint",
+          "use": "This is only a visible sleeve area. It is not a replacement elbow target."
+        }
+      ],
+      "fingertips": "No individually identifiable fingertip or digit-contact point. Wire and overlapping head/neck contours obscure the distal hand.",
+      "contact_semantics": "Only overlap/contact at the lower-left head and upper-neck silhouette is supported. A nape/neck grip and a lower-jaw support cannot be distinguished reliably from this view alone."
+    },
+    {
+      "frame": 330,
+      "head_view_observed": "Face points toward the hero; eye and mouth/lower-face detail are readable above the distal hand region.",
+      "landmarks": [
+        {
+          "semantic": "shoulder/upper-sleeve origin estimate",
+          "xy": [
+            554,
+            410
+          ],
+          "uncertainty_px": 5,
+          "status": "inferred_joint_region",
+          "use": "Weak projected shoulder constraint."
+        },
+        {
+          "semantic": "apparent elbow bend region",
+          "xy": [
+            583,
+            432
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred_from_visible_sleeve_contour",
+          "use": "Strongest of the three elbow observations, but it is a contour bend rather than a directly visible skeletal center."
+        },
+        {
+          "semantic": "sleeve-to-distal gold/hand region transition",
+          "xy": [
+            599,
+            433
+          ],
+          "uncertainty_px": 3,
+          "status": "visible_material_and_contour_transition",
+          "use": "Use as a sleeve-end/cuff landmark; wrist-joint center may differ."
+        },
+        {
+          "semantic": "visible hand-mass anchor",
+          "xy": [
+            609,
+            438
+          ],
+          "uncertainty_px": 3,
+          "status": "observed_2d_region",
+          "use": "Visible hand/lower-face overlap anchor, not an independently identified fingertip or skeletal wrist."
+        },
+        {
+          "semantic": "previous point called wrist",
+          "xy": [
+            606,
+            436
+          ],
+          "uncertainty_px": 5,
+          "status": "withdrawn_anatomical_label",
+          "use": "Inside the visible distal hand region; it is not the sleeve-to-hand transition."
+        }
+      ],
+      "fingertips": "Distal hand contour is visible, but individual digit endpoints and contact normals are not sufficiently separable to assign exact fingertip targets.",
+      "contact_semantics": "The visible hand overlaps the lower-left jaw/upper-neck region in projection. The image supports preserving eye and mouth readability and placing the proximal sleeve/forearm below that facial detail. It does not uniquely establish how fingers wrap around hidden neck, jaw, or nape surfaces."
+    },
+    {
+      "frame": 350,
+      "head_view_observed": "Blank rear/side head dominates; hand and distal sleeve are crossed by wire.",
+      "landmarks": [
+        {
+          "semantic": "shoulder/upper-sleeve origin estimate",
+          "xy": [
+            775,
+            339
+          ],
+          "uncertainty_px": 6,
+          "status": "inferred_joint_region",
+          "use": "Weak projected shoulder constraint."
+        },
+        {
+          "semantic": "apparent elbow bend region",
+          "xy": [
+            814,
+            369
+          ],
+          "uncertainty_px": 8,
+          "status": "weak_inferred_region_obscured_by_wire",
+          "use": "Broad bend region only; unsuitable as a strict skeletal elbow target."
+        },
+        {
+          "semantic": "sleeve-to-distal gold/hand region transition",
+          "xy": [
+            823,
+            375
+          ],
+          "uncertainty_px": 5,
+          "status": "partly_visible_material_and_contour_transition",
+          "use": "Approximate sleeve-end/cuff region; not a directly observed wrist-joint center."
+        },
+        {
+          "semantic": "visible hand-mass anchor",
+          "xy": [
+            841,
+            381
+          ],
+          "uncertainty_px": 4,
+          "status": "observed_2d_region",
+          "use": "Anchor for visible distal hand mass underneath/left of the head; not a unique anatomical joint or contact point."
+        },
+        {
+          "semantic": "previous point called wrist",
+          "xy": [
+            839,
+            385
+          ],
+          "uncertainty_px": 7,
+          "status": "withdrawn_anatomical_label",
+          "use": "Lower portion of visible hand mass, rather than wrist."
+        }
+      ],
+      "fingertips": "The rounded distal dark contour can be seen, but wire prevents a reliable digit-specific endpoint or surface-contact label.",
+      "contact_semantics": "Only lower-left head/upper-neck silhouette overlap is directly supported. This rear/side view cannot distinguish a nape/neck grip from lower-jaw support in hidden 3D."
+    }
+  ],
+  "joint_fit_implications": [
+    "Keep sleeve-end/cuff landmarks, inferred skeletal joints, and visible hand-mass anchors as separate observations. They are not interchangeable target names.",
+    "The three root hand anchors are consistent with the visible hand masses. They cannot independently justify a single hidden anatomical contact normal or finger arrangement.",
+    "F330 gives the strongest projected elbow-bend observation. F316 provides no reliable elbow center, and F350 supplies only a broad bend region.",
+    "Three small, partly occluded 2D crops do not uniquely determine common 3D elbow pole, forearm roll, or contact anatomy. Use visible arm-contour envelopes plus reasonable fixed-length rig geometry and collision constraints; keep unobserved dimensions explicit.",
+    "An apparent hand placement that keeps numerical gap near zero is not sufficient: source F330 requires a readable eye/mouth and a distal hand under the lower-face contour, not a proximal forearm crossing the central face."
+  ],
+  "frozen_cd_manifest": {
+    "path": "gravity/research/office_r15/CANDIDATE_MANIFEST.json",
+    "sha256": "b83048ca63926e3337335dcb1d05fae374897a56759453c309dea5ea8ff9a83b"
+  },
+  "validation_claims": {
+    "render_count": 0,
+    "runtime_edits": 0,
+    "visual_quality_pass": false,
+    "contact_anatomy_solved": false
+  }
+}

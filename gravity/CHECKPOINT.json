@@ -45,7 +45,7 @@
   },
   "current_implementation": {
     "revision": "RISE_R10E_COMBINED_COMMON_SECTION_SEAM_FLOOR",
-    "status": "INTEGRATED_NATIVE_9KEY_60POSE_SAVE_REPLAY_VERIFIED_WAITING_ACTUAL_CANARY",
+    "status": "GITHUB_9KEY_RENDER_IN_PROGRESS",
     "scope": [
       8058,
       8117
@@ -141,7 +141,30 @@
     "RISE R10E art native60 and combined9art/60pose proof complete. Exact GitHub canary required before full60 motion."
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
-  "active_render": null,
+  "active_render": {
+    "revision": "RISE_R10E_COMMON_SECTION_FLOOR_9KEY_CANARY",
+    "frames": [
+      8058,
+      8066,
+      8070,
+      8087,
+      8098,
+      8099,
+      8107,
+      8108,
+      8117
+    ],
+    "source_sha256": "6acb269bde8ec7ecd76ef672486d9349b5897b9b52b1f54d80f2b26116913981",
+    "status": "FIRST_BATCH_RENDER_IN_PROGRESS_ACTUAL_IMAGES_NOT_YET_VERIFIED",
+    "run": 49101821377,
+    "native_evidence": "qa/r10e_integrated_native.json",
+    "freeze_receipt": "qa/r10e_freeze.json",
+    "lock_id": "0074bbf2477ffe2b9ea2263636548db0606a7ae69dcd47f3b680de664cb856ae",
+    "plan_id": "b526403e7b270491e67ecef8adb9799c144b31ad6cb7c7f6c7a7c5b20ca1a8b0",
+    "estimated_wall_seconds": 705,
+    "estimate_is_not_a_completion_promise": true,
+    "commit": "6ed67f989b811f763d31127c8b0cd654eaf0631f"
+  },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
     "run": 49098244508,
@@ -224,14 +247,15 @@
       8117
     ],
     "source_sha256": "6acb269bde8ec7ecd76ef672486d9349b5897b9b52b1f54d80f2b26116913981",
-    "status": "PREPARED_PENDING_GITHUB_PUSH",
-    "run": null,
+    "status": "IN_PROGRESS_NOT_QUEUED",
+    "run": 49101821377,
     "native_evidence": "qa/r10e_integrated_native.json",
     "freeze_receipt": "qa/r10e_freeze.json",
     "lock_id": "0074bbf2477ffe2b9ea2263636548db0606a7ae69dcd47f3b680de664cb856ae",
     "plan_id": "b526403e7b270491e67ecef8adb9799c144b31ad6cb7c7f6c7a7c5b20ca1a8b0",
     "estimated_wall_seconds": 705,
-    "estimate_is_not_a_completion_promise": true
+    "estimate_is_not_a_completion_promise": true,
+    "commit": "6ed67f989b811f763d31127c8b0cd654eaf0631f"
   },
   "isolated_office_r14": {
     "snapshot": "research/office_r14/snapshot_manifest.json",

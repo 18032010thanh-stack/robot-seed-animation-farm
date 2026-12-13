@@ -1,0 +1,3763 @@
+{
+  "schema": "gravity.office.r15.anatomical-grip-candidate-diagnostic.v1",
+  "actual_scene_sha256": "5d8289abe47e59b772c01c7a59f5fb8dd3d3ca370baaaf9c309e10c7f1c5d3d3",
+  "source_run": 49098244508,
+  "runtime_modified": false,
+  "render_calls": 0,
+  "method": "Same saved R14 cameras and environment. Rebuilt V1 actors with one fixed anatomical target per candidate. Evaluated actual hand meshes and fixed-length arm IK. Signed head-sphere distances in unscaled protagonist head-local meters; ray tests only for hero hand/left arm occlusion, not global visibility.",
+  "results": {
+    "r15_surface_constraint": [
+      {
+        "frame": 309,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          277.4201202392578,
+          172.4010443687439
+        ],
+        "point_gap_m": 2.4755668231600746e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.008574789902195333,
+          "sample_finger_clearance_body_m": 0.0029999414163987548,
+          "evaluated_bone_head_max_m": 6.669102049396496e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.013668554049883264,
+            "nearest_abs_surface_m": 0.013668554049883264,
+            "exact_triangle_minimum_signed_m": 0.013600391149520885,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              272.0874309539795,
+              181.76100969314575,
+              277.09739685058594,
+              185.05053520202637
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007207056664337241,
+            "nearest_abs_surface_m": 0.007207056664337241,
+            "exact_triangle_minimum_signed_m": 0.007087182998657238,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              276.27408027648926,
+              183.47210884094238,
+              278.10888290405273,
+              185.21327018737793
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006191017782136821,
+            "nearest_abs_surface_m": 0.006191017782136821,
+            "exact_triangle_minimum_signed_m": 0.00615299940109254,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              274.8973274230957,
+              183.21970224380493,
+              276.7306709289551,
+              184.96215105056763
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004789904573304138,
+            "nearest_abs_surface_m": 0.004789904573304138,
+            "exact_triangle_minimum_signed_m": 0.0047898709774017445,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              273.5603427886963,
+              182.8364896774292,
+              275.3925132751465,
+              184.5799684524536
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0029996192569330393,
+            "nearest_abs_surface_m": 0.0029996192569330393,
+            "exact_triangle_minimum_signed_m": 0.0029996156692504994,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 7,
+            "screen_bounds": [
+              272.26338386535645,
+              182.32195615768433,
+              274.0945529937744,
+              184.0664005279541
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.0025199021783778863,
+            "nearest_abs_surface_m": 0.0025199021783778863,
+            "exact_triangle_minimum_signed_m": 0.002519887685775768,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              271.7714023590088,
+              182.7884030342102,
+              274.07169342041016,
+              185.3250217437744
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.00783158137040696,
+            "nearest_abs_surface_m": 0.00783158137040696,
+            "exact_triangle_minimum_signed_m": 0.007725667953491222,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              271.85583114624023,
+              181.47255420684814,
+              277.41414070129395,
+              185.34130811691284
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003404167844875128,
+            "nearest_abs_surface_m": 0.003404167844875128,
+            "exact_triangle_minimum_signed_m": 0.0034041821956634633,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              276.1233615875244,
+              183.33151817321777,
+              278.2624340057373,
+              185.36203622817993
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002326241260101669,
+            "nearest_abs_surface_m": 0.002326241260101669,
+            "exact_triangle_minimum_signed_m": 0.0023262619972229115,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              274.74635124206543,
+              183.0789828300476,
+              276.8844223022461,
+              185.110981464386
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0009054295478504448,
+            "nearest_abs_surface_m": 0.0009054295478504448,
+            "exact_triangle_minimum_signed_m": 0.0009054362773895375,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 11,
+            "screen_bounds": [
+              273.40930938720703,
+              182.6955771446228,
+              275.54649353027344,
+              184.72899198532104
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0008631317664295479,
+            "nearest_abs_surface_m": 6.992423821905458e-05,
+            "exact_triangle_minimum_signed_m": -0.0008631229400634655,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 17,
+            "screen_bounds": [
+              272.11212158203125,
+              182.18091487884521,
+              274.2486763000488,
+              184.2156171798706
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0020686664857466064,
+            "nearest_abs_surface_m": 1.256826859941107e-05,
+            "exact_triangle_minimum_signed_m": -0.0020686566829681285,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              271.5612602233887,
+              182.612407207489,
+              274.24524307250977,
+              185.5048155784607
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              277.2689723968506,
+              177.7942156791687
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              277.8763675689697,
+              173.89591455459595
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              270.31949043273926,
+              175.4614019393921
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              270.92888832092285,
+              171.54855251312256
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              273.5591697692871,
+              180.36611080169678
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.077153403206486
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.08012409870209147
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              272.42268562316895,
+              179.65182781219482
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.06969160446684786
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07544130692046114
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              274.9772357940674,
+              180.47528743743896
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.07624573291059278
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07948822558637403
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              274.9772357940674,
+              180.47528743743896
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.07624573291059278
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07948822558637403
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              273.5125923156738,
+              180.09690284729004
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.07458831695443102
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07807542709237048
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              272.42268562316895,
+              179.65182781219482
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.06969160446684786
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07544130692046114
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 311,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          467.9999828338623,
+          -113.9999771118164
+        ],
+        "point_gap_m": 2.457562461863554e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.008574789902195333,
+          "sample_finger_clearance_body_m": 0.0029999414163987548,
+          "evaluated_bone_head_max_m": 6.669102049396496e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.013666743989055097,
+            "nearest_abs_surface_m": 0.013666743989055097,
+            "exact_triangle_minimum_signed_m": 0.013598841428756725,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              455.9596538543701,
+              -92.29777336120605,
+              465.02686500549316,
+              -85.51054000854492
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007206780032595339,
+            "nearest_abs_surface_m": 0.007206780032595339,
+            "exact_triangle_minimum_signed_m": 0.007086735963821422,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              463.7102794647217,
+              -88.91046524047852,
+              468.0780029296875,
+              -86.16302490234375
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006190959800885798,
+            "nearest_abs_surface_m": 0.006190959800885798,
+            "exact_triangle_minimum_signed_m": 0.006152820587158214,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              461.37245178222656,
+              -89.90116596221924,
+              465.73777198791504,
+              -87.14909076690674
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004789362820685816,
+            "nearest_abs_surface_m": 0.004789362820685816,
+            "exact_triangle_minimum_signed_m": 0.004789304733276378,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              459.1227436065674,
+              -91.17562294006348,
+              463.4864044189453,
+              -88.41904163360596
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002997278931986813,
+            "nearest_abs_surface_m": 0.002997278931986813,
+            "exact_triangle_minimum_signed_m": 0.002997291088104259,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 7,
+            "screen_bounds": [
+              456.96112632751465,
+              -92.73563861846924,
+              461.3238716125488,
+              -89.97429370880127
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.002521376896326921,
+            "nearest_abs_surface_m": 0.002521376896326921,
+            "exact_triangle_minimum_signed_m": 0.0025213778018951527,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              455.63404083251953,
+              -92.79460430145264,
+              460.2593994140625,
+              -85.48144340515137
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.0078294490028874,
+            "nearest_abs_surface_m": 0.0078294490028874,
+            "exact_triangle_minimum_signed_m": 0.007724118232727062,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              455.4056739807129,
+              -92.86309719085693,
+              465.60436248779297,
+              -84.92564678192139
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0034038823740432655,
+            "nearest_abs_surface_m": 0.0034038823740432655,
+            "exact_triangle_minimum_signed_m": 0.0034038841724395863,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              463.4224319458008,
+              -89.19447898864746,
+              468.3691120147705,
+              -85.83176136016846
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002325740482363059,
+            "nearest_abs_surface_m": 0.002325740482363059,
+            "exact_triangle_minimum_signed_m": 0.0023257553577423207,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              461.0840034484863,
+              -90.18569469451904,
+              466.0293674468994,
+              -86.81718349456787
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0009046791744307114,
+            "nearest_abs_surface_m": 0.0009046791744307114,
+            "exact_triangle_minimum_signed_m": 0.0009046912193298451,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 11,
+            "screen_bounds": [
+              458.8337230682373,
+              -91.46079540252686,
+              463.778715133667,
+              -88.08610439300537
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0008635592708129414,
+            "nearest_abs_surface_m": 7.234411641898753e-05,
+            "exact_triangle_minimum_signed_m": -0.0008635401725768932,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 17,
+            "screen_bounds": [
+              456.67144775390625,
+              -93.02132606506348,
+              461.6168689727783,
+              -89.64032649993896
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0020682361775978264,
+            "nearest_abs_surface_m": 2.0211681046100605e-05,
+            "exact_triangle_minimum_signed_m": -0.002068239450454701,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              455.33658027648926,
+              -93.18830966949463,
+              460.58924674987793,
+              -85.15597343444824
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              464.5483589172363,
+              -98.16447257995605
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1454560858466687
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.14782835070872924
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              465.5746364593506,
+              -105.52205085754395
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.14948475106730186
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1527723048545333
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              452.64012336730957,
+              -105.10066509246826
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1436842731033381
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.14604652438507637
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              453.6759853363037,
+              -112.5106430053711
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1437212734901574
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.14789073760148552
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              458.5906219482422,
+              -95.06800174713135
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12120675506283618
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.12409614982296802
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              456.70366287231445,
+              -96.95812225341797
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12251113403543945
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1250066613028955
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              461.0781955718994,
+              -94.4683027267456
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12207252612557751
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.12501365771737438
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              461.0781955718994,
+              -94.4683027267456
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12207252612557751
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.12501365771737438
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              458.57068061828613,
+              -95.7103157043457
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12183776183628003
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.12472524924777906
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              456.70366287231445,
+              -96.95812225341797
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12251113403543945
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1250066613028955
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 316,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          958.923225402832,
+          635.5649292469025
+        ],
+        "point_gap_m": 1.3328003749250113e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.008574789902195333,
+          "sample_finger_clearance_body_m": 0.0029999414163987548,
+          "evaluated_bone_head_max_m": 6.669102049396496e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.013670302027253556,
+            "nearest_abs_surface_m": 0.013670302027253556,
+            "exact_triangle_minimum_signed_m": 0.013602507114410411,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              930.0610542297363,
+              657.3865449428558,
+              943.4196281433105,
+              668.4503996372223
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007210743800616537,
+            "nearest_abs_surface_m": 0.007210743800616537,
+            "exact_triangle_minimum_signed_m": 0.007090878486633312,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              942.1924781799316,
+              662.7179181575775,
+              953.1852149963379,
+              671.7916166782379
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006195463295525894,
+            "nearest_abs_surface_m": 0.006195463295525894,
+            "exact_triangle_minimum_signed_m": 0.006157320737838756,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              939.7396087646484,
+              663.3671200275421,
+              950.7472801208496,
+              672.4744534492493
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004792925338553078,
+            "nearest_abs_surface_m": 0.004792925338553078,
+            "exact_triangle_minimum_signed_m": 0.004792881011962902,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              937.5014877319336,
+              663.6597275733948,
+              948.5275840759277,
+              672.7991187572479
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0030017356673835427,
+            "nearest_abs_surface_m": 0.0030017356673835427,
+            "exact_triangle_minimum_signed_m": 0.0030017316341400258,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 7,
+            "screen_bounds": [
+              935.4793739318848,
+              663.5924255847931,
+              946.527156829834,
+              672.7625226974487
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.002525354337090724,
+            "nearest_abs_surface_m": 0.002525354337090724,
+            "exact_triangle_minimum_signed_m": 0.002525341510772716,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              929.6186256408691,
+              664.4533824920654,
+              943.1025123596191,
+              672.9403853416443
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.007833669382016684,
+            "nearest_abs_surface_m": 0.007833669382016684,
+            "exact_triangle_minimum_signed_m": 0.007728081941604625,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              929.1291618347168,
+              656.4438986778259,
+              944.3543243408203,
+              669.4022190570831
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003406990308159996,
+            "nearest_abs_surface_m": 0.003406990308159996,
+            "exact_triangle_minimum_signed_m": 0.0034069836139679066,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              941.7283630371094,
+              662.2451949119568,
+              953.6577415466309,
+              672.2181522846222
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002329826003552471,
+            "nearest_abs_surface_m": 0.002329826003552471,
+            "exact_triangle_minimum_signed_m": 0.0023298084735870472,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              939.2739486694336,
+              662.8928518295288,
+              951.2214088439941,
+              672.9024374485016
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0009086785168251343,
+            "nearest_abs_surface_m": 0.0009086785168251343,
+            "exact_triangle_minimum_signed_m": 0.0009086847305297963,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 11,
+            "screen_bounds": [
+              937.0343399047852,
+              663.1839144229889,
+              949.0033149719238,
+              673.2285189628601
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0008599600415646891,
+            "nearest_abs_surface_m": 6.701231747779923e-05,
+            "exact_triangle_minimum_signed_m": -0.0008599638938903698,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 17,
+            "screen_bounds": [
+              935.0104522705078,
+              663.1150996685028,
+              947.0047187805176,
+              673.1933391094208
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.002062792955278836,
+            "nearest_abs_surface_m": 2.942713161735444e-05,
+            "exact_triangle_minimum_signed_m": -0.0020627856254577526,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              929.0774345397949,
+              663.9004504680634,
+              943.6674499511719,
+              673.5098612308502
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              938.9387512207031,
+              640.2822804450989
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.19159507222064454
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1946246571052881
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              940.0973510742188,
+              627.2791242599487
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1775917383123966
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.18411367854371985
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              925.8858489990234,
+              639.4958996772766
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.16108463607817036
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.16461680732756
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              927.0566940307617,
+              626.304806470871
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1657234865283881
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.16897790013312441
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              934.2971992492676,
+              653.6765348911285
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.09107200393154313
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.09946123847438981
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              932.5593566894531,
+              652.7708065509796
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.06998090940110568
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.08249263959519748
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              937.3162078857422,
+              652.8721940517426
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.11439928474190708
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1612006134009647
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              937.3162078857422,
+              652.8721940517426
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.11439928474190708
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1612006134009647
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              934.5847320556641,
+              653.1101810932159
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.09123101234984032
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.09956660271238915
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              932.5593566894531,
+              652.7708065509796
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.06998090940110568
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.08249263959519748
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 319,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          1079.1807174682617,
+          930.3498762845993
+        ],
+        "point_gap_m": 2.4027400458748785e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.008574789902195333,
+          "sample_finger_clearance_body_m": 0.0029999414163987548,
+          "evaluated_bone_head_max_m": 8.156259169223314e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.013667757394297597,
+            "nearest_abs_surface_m": 0.013667757394297597,
+            "exact_triangle_minimum_signed_m": 0.013600003719329845,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1052.7302169799805,
+              942.2907811403275,
+              1063.7307357788086,
+              954.1351908445358
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.00720613733651837,
+            "nearest_abs_surface_m": 0.00720613733651837,
+            "exact_triangle_minimum_signed_m": 0.0070867061614990345,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1062.8421020507812,
+              947.5350898504257,
+              1073.0315780639648,
+              957.489483654499
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0061909786210307405,
+            "nearest_abs_surface_m": 0.0061909786210307405,
+            "exact_triangle_minimum_signed_m": 0.006153059005737316,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1061.084976196289,
+              948.9121815562248,
+              1071.2886428833008,
+              958.9035898447037
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0047907384464866976,
+            "nearest_abs_surface_m": 0.0047907384464866976,
+            "exact_triangle_minimum_signed_m": 0.0047907054424286,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              1059.528465270996,
+              950.0328674912453,
+              1069.749641418457,
+              960.0609764456749
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002998874850178801,
+            "nearest_abs_surface_m": 0.002998874850178801,
+            "exact_triangle_minimum_signed_m": 0.002998870611190807,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 7,
+            "screen_bounds": [
+              1058.174171447754,
+              950.8957073092461,
+              1068.4154891967773,
+              960.9598329663277
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.0025210083377690262,
+            "nearest_abs_surface_m": 0.0025210083377690262,
+            "exact_triangle_minimum_signed_m": 0.0025210201740265004,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              1052.4362182617188,
+              949.5070606470108,
+              1065.1546096801758,
+              958.8586896657944
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.007829484079195093,
+            "nearest_abs_surface_m": 0.007829484079195093,
+            "exact_triangle_minimum_signed_m": 0.007723909616470348,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1051.9322204589844,
+              941.4364063739777,
+              1064.5144271850586,
+              954.9925348162651
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0034037757061097795,
+            "nearest_abs_surface_m": 0.0034037757061097795,
+            "exact_triangle_minimum_signed_m": 0.0034037649631500355,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              1062.4443054199219,
+              947.1080312132835,
+              1073.4291458129883,
+              957.8977373242378
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0023253151768194424,
+            "nearest_abs_surface_m": 0.0023253151768194424,
+            "exact_triangle_minimum_signed_m": 0.0023253083229065052,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              1060.685920715332,
+              948.4837308526039,
+              1071.687355041504,
+              959.3133321404457
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.000906510474005584,
+            "nearest_abs_surface_m": 0.000906510474005584,
+            "exact_triangle_minimum_signed_m": 0.0009065091609954945,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 11,
+            "screen_bounds": [
+              1059.1287231445312,
+              949.6031856536865,
+              1070.149269104004,
+              960.4721429944038
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0008619759315106057,
+            "nearest_abs_surface_m": 6.990531631950736e-05,
+            "exact_triangle_minimum_signed_m": -0.0008619606494903453,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 17,
+            "screen_bounds": [
+              1057.7730560302734,
+              950.464528799057,
+              1068.8164901733398,
+              961.3723996281624
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0020677376851891416,
+            "nearest_abs_surface_m": 2.1181935816294573e-05,
+            "exact_triangle_minimum_signed_m": -0.00206773281097411,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              1051.9671249389648,
+              948.9896383881569,
+              1065.6356048583984,
+              959.2864885926247
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              1059.1065216064453,
+              926.273358464241
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.07578373110709324
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.08647108233389988
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              1059.972038269043,
+              915.046044588089
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              1049.5590591430664,
+              929.6076554059982
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.076075745324935
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.07869525025352386
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              1050.424461364746,
+              918.2346653938293
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.08014935217197139
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.08280414305026729
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              1056.3481521606445,
+              940.5452585220337
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.04939359536310772
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.05396360268732647
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              1055.1937866210938,
+              940.6087946891785
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.04574652799848722
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.050004803030530676
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              1058.6563110351562,
+              939.209132194519
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.05180748328712914
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.056877096743855216
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              1058.6563110351562,
+              939.209132194519
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.05180748328712914
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.056877096743855216
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              1056.664924621582,
+              940.2543890476227
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.04865588559901757
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.05319001092708153
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              1055.1937866210938,
+              940.6087946891785
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.04574652799848722
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.050004803030530676
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 321,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          1132.056770324707,
+          1037.7049608528614
+        ],
+        "point_gap_m": 0.0,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.008574789902195333,
+          "sample_finger_clearance_body_m": 0.0029999414163987548,
+          "evaluated_bone_head_max_m": 7.396741894478117e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.013666899962003376,
+            "nearest_abs_surface_m": 0.013666899962003376,
+            "exact_triangle_minimum_signed_m": 0.01359916925430299,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1108.5516357421875,
+              1045.4574555158615,
+              1117.8863525390625,
+              1056.694544032216
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007206504916396794,
+            "nearest_abs_surface_m": 0.007206504916396794,
+            "exact_triangle_minimum_signed_m": 0.007086437940597545,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1117.1586227416992,
+              1050.2721527963877,
+              1126.226806640625,
+              1059.56202596426
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006190420289571286,
+            "nearest_abs_surface_m": 0.006190420289571286,
+            "exact_triangle_minimum_signed_m": 0.006152641773223888,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1115.7773208618164,
+              1051.7309579998255,
+              1124.8576354980469,
+              1061.0515049099922
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0047898466597230405,
+            "nearest_abs_surface_m": 0.0047898466597230405,
+            "exact_triangle_minimum_signed_m": 0.004789811372756969,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              1114.5766067504883,
+              1052.9867508262396,
+              1123.6714553833008,
+              1062.3377642780542
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0029975684359170307,
+            "nearest_abs_surface_m": 0.0029975684359170307,
+            "exact_triangle_minimum_signed_m": 0.0029975593090057484,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 7,
+            "screen_bounds": [
+              1113.5573959350586,
+              1054.0382538735867,
+              1122.6690673828125,
+              1063.4196322783828
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.002521865901937592,
+            "nearest_abs_surface_m": 0.002521865901937592,
+            "exact_triangle_minimum_signed_m": 0.002521854639053356,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              1108.3361434936523,
+              1052.154240757227,
+              1119.7401809692383,
+              1061.3878559321165
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.00783125991841438,
+            "nearest_abs_surface_m": 0.00783125991841438,
+            "exact_triangle_minimum_signed_m": 0.007725340127944957,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              1107.8585815429688,
+              1044.6941605210304,
+              1118.5786056518555,
+              1057.4610476195812
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0034027842297102984,
+            "nearest_abs_surface_m": 0.0034027842297102984,
+            "exact_triangle_minimum_signed_m": 0.0034027814865112416,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              1116.8132400512695,
+              1049.8891554772854,
+              1126.5665817260742,
+              1059.9363067746162
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0023247760833737807,
+            "nearest_abs_surface_m": 0.0023247760833737807,
+            "exact_triangle_minimum_signed_m": 0.0023247718811035267,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              1115.431251525879,
+              1051.3469166308641,
+              1125.198097229004,
+              1061.4270470291376
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0009047419101452792,
+            "nearest_abs_surface_m": 0.0009047419101452792,
+            "exact_triangle_minimum_signed_m": 0.0009047508239746205,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 11,
+            "screen_bounds": [
+              1114.229850769043,
+              1052.601675465703,
+              1124.0127182006836,
+              1062.7145093679428
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0008649728416595948,
+            "nearest_abs_surface_m": 7.065452741772393e-05,
+            "exact_triangle_minimum_signed_m": -0.0008649706840515026,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 17,
+            "screen_bounds": [
+              1113.2098388671875,
+              1053.6519091576338,
+              1123.011131286621,
+              1063.797491826117
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.002065963711523122,
+            "nearest_abs_surface_m": 2.1118687950461013e-05,
+            "exact_triangle_minimum_signed_m": -0.002065974473953236,
+            "physical_skin": false,
+            "inside_head_count": 2,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              1107.931137084961,
+              1051.6975202411413,
+              1120.1535415649414,
+              1061.7850897461176
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              1113.6177062988281,
+              1031.461792141199
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              1114.3391418457031,
+              1021.8400982022285
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              1106.0381698608398,
+              1035.7127246260643
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.03378579664242931
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.03686974096310802
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              1106.7534255981445,
+              1025.981387346983
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              1111.6944122314453,
+              1044.6180514991283
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.019462979987209916
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.023777879431789994
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              1110.8327865600586,
+              1044.9619522690773
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.016818625789962738
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.020542485576950043
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              1113.5747909545898,
+              1043.2512393593788
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.015898220662699192
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.021298639897928684
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              1113.5747909545898,
+              1043.2512393593788
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.015898220662699192
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.021298639897928684
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              1111.995506286621,
+              1044.4357471168041
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.017549690024859288
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.021960433738238194
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              1110.8327865600586,
+              1044.9619522690773
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.016818625789962738
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.020542485576950043
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 330,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          623.4400177001953,
+          423.636953830719
+        ],
+        "point_gap_m": 2.457562461863554e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.006191708380356433,
+          "sample_finger_clearance_body_m": 0.0029999949175052443,
+          "evaluated_bone_head_max_m": 9.200863731544391e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.012234196273087472,
+            "nearest_abs_surface_m": 0.012234196273087472,
+            "exact_triangle_minimum_signed_m": 0.012159687280654918,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              601.6049194335938,
+              435.01012086868286,
+              609.2551231384277,
+              442.1098208427429
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007634938480993059,
+            "nearest_abs_surface_m": 0.007634938480993059,
+            "exact_triangle_minimum_signed_m": 0.0076349496841430775,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              608.5221862792969,
+              438.64558696746826,
+              617.5380706787109,
+              444.4511318206787
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006051938994627137,
+            "nearest_abs_surface_m": 0.006051938994627137,
+            "exact_triangle_minimum_signed_m": 0.0060518503189087025,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              607.9597091674805,
+              438.94028663635254,
+              616.9924736022949,
+              444.75664615631104
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004666526084764644,
+            "nearest_abs_surface_m": 0.004666526084764644,
+            "exact_triangle_minimum_signed_m": 0.004615199565887462,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              607.5901222229004,
+              439.00453090667725,
+              616.6398811340332,
+              444.83176946640015
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003109293707746208,
+            "nearest_abs_surface_m": 0.003109293707746208,
+            "exact_triangle_minimum_signed_m": 0.0029902279376983754,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 9,
+            "screen_bounds": [
+              607.4143409729004,
+              438.83703231811523,
+              616.4810943603516,
+              444.6752142906189
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.0028821153997526383,
+            "nearest_abs_surface_m": 0.0028821153997526383,
+            "exact_triangle_minimum_signed_m": 0.0028821051120758168,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              601.5079307556152,
+              439.5260167121887,
+              613.2891082763672,
+              445.0882315635681
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.005507395816836347,
+            "nearest_abs_surface_m": 0.005507395816836347,
+            "exact_triangle_minimum_signed_m": 0.005392146110534679,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              600.9743499755859,
+              434.3965816497803,
+              609.8814010620117,
+              442.7227807044983
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003269098916911295,
+            "nearest_abs_surface_m": 0.003269098916911295,
+            "exact_triangle_minimum_signed_m": 0.0032690882682800404,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              608.2169151306152,
+              438.3396863937378,
+              617.8228569030762,
+              444.72439527511597
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.001597603610246301,
+            "nearest_abs_surface_m": 0.001597603610246301,
+            "exact_triangle_minimum_signed_m": 0.0015974760055542103,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 8,
+            "screen_bounds": [
+              607.653923034668,
+              438.63380670547485,
+              617.277946472168,
+              445.0304889678955
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.00018912202263632327,
+            "nearest_abs_surface_m": 0.00018912202263632327,
+            "exact_triangle_minimum_signed_m": 0.00013644695281983532,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 14,
+            "screen_bounds": [
+              607.2836494445801,
+              438.6975359916687,
+              616.9258117675781,
+              445.1061272621155
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.001339736101983735,
+            "nearest_abs_surface_m": 0.0003724034117136843,
+            "exact_triangle_minimum_signed_m": -0.001457470655441273,
+            "physical_skin": false,
+            "inside_head_count": 5,
+            "within_5mm_surface_count": 18,
+            "screen_bounds": [
+              607.1073532104492,
+              438.5294580459595,
+              616.7675399780273,
+              444.95002269744873
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0024314380008092495,
+            "nearest_abs_surface_m": 0.00042817246614618165,
+            "exact_triangle_minimum_signed_m": -0.0024314403533935436,
+            "physical_skin": false,
+            "inside_head_count": 3,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              601.1279296875,
+              439.1677165031433,
+              613.6408996582031,
+              445.4521322250366
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              603.8010406494141,
+              424.57924604415894
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.040171772201084366
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.05411925907852577
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              604.321117401123,
+              417.19411611557007
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              610.8707427978516,
+              423.8298797607422
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              611.3779449462891,
+              416.40709161758423
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              608.7542152404785,
+              432.1750044822693
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              610.3839683532715,
+              431.63169622421265
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              607.756404876709,
+              431.822304725647
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              607.756404876709,
+              431.822304725647
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              609.2296028137207,
+              431.879403591156
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              610.3839683532715,
+              431.63169622421265
+            ],
+            "hero_arm_blocks": []
+          }
+        ]
+      },
+      {
+        "frame": 335,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          600.7028961181641,
+          580.7939851284027
+        ],
+        "point_gap_m": 5.462855929083633e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.0061917139682918804,
+          "sample_finger_clearance_body_m": 0.0029999850241236303,
+          "evaluated_bone_head_max_m": 8.018984822674817e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.01223602023118614,
+            "nearest_abs_surface_m": 0.01223602023118614,
+            "exact_triangle_minimum_signed_m": 0.012161415815353405,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              576.4588165283203,
+              593.1482291221619,
+              585.0738716125488,
+              601.2979173660278
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.007635309001597423,
+            "nearest_abs_surface_m": 0.007635309001597423,
+            "exact_triangle_minimum_signed_m": 0.00763530731201173,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              584.2888069152832,
+              596.7937052249908,
+              594.316577911377,
+              603.2541167736053
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0060538792949441644,
+            "nearest_abs_surface_m": 0.0060538792949441644,
+            "exact_triangle_minimum_signed_m": 0.006053787469863903,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              583.5920333862305,
+              597.449859380722,
+              593.6407470703125,
+              603.9237892627716
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004667999487180274,
+            "nearest_abs_surface_m": 0.004667999487180274,
+            "exact_triangle_minimum_signed_m": 0.004616719484329235,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              583.1088638305664,
+              597.8509032726288,
+              593.1785202026367,
+              604.3383514881134
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003110892972867152,
+            "nearest_abs_surface_m": 0.003110892972867152,
+            "exact_triangle_minimum_signed_m": 0.0029917776584625355,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 9,
+            "screen_bounds": [
+              582.8404426574707,
+              597.995195388794,
+              592.9312133789062,
+              604.4961941242218
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.002882033915735327,
+            "nearest_abs_surface_m": 0.002882033915735327,
+            "exact_triangle_minimum_signed_m": 0.0028820157051086537,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              576.3009452819824,
+              598.4787011146545,
+              589.390983581543,
+              604.9142324924469
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.005508293582648205,
+            "nearest_abs_surface_m": 0.005508293582648205,
+            "exact_triangle_minimum_signed_m": 0.005393218994140636,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              575.7513999938965,
+              592.467645406723,
+              585.7757377624512,
+              601.9802069664001
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0032687734446020245,
+            "nearest_abs_surface_m": 0.0032687734446020245,
+            "exact_triangle_minimum_signed_m": 0.0032687604427337758,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              583.949089050293,
+              596.4566481113434,
+              594.6367263793945,
+              603.5536766052246
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0015985189972170244,
+            "nearest_abs_surface_m": 0.0015985189972170244,
+            "exact_triangle_minimum_signed_m": 0.0015983998775482289,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 8,
+            "screen_bounds": [
+              583.2515716552734,
+              597.1120941638947,
+              593.9615821838379,
+              604.2237675189972
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.00019066548892388013,
+            "nearest_abs_surface_m": 0.00019066548892388013,
+            "exact_triangle_minimum_signed_m": 0.00013820528984070934,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 14,
+            "screen_bounds": [
+              582.7676010131836,
+              597.5124621391296,
+              593.5001564025879,
+              604.6390378475189
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.00133840457616341,
+            "nearest_abs_surface_m": 0.00036952206204693416,
+            "exact_triangle_minimum_signed_m": -0.0014558315277099498,
+            "physical_skin": false,
+            "inside_head_count": 5,
+            "within_5mm_surface_count": 18,
+            "screen_bounds": [
+              582.4984931945801,
+              597.6560461521149,
+              593.2535362243652,
+              604.7974920272827
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.002431470863446028,
+            "nearest_abs_surface_m": 0.00042068645934112414,
+            "exact_triangle_minimum_signed_m": -0.0024314701557159313,
+            "physical_skin": false,
+            "inside_head_count": 3,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              575.8748245239258,
+              598.0742454528809,
+              589.7879791259766,
+              605.321456193924
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              578.4966087341309,
+              583.5179936885834
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              579.0907859802246,
+              575.1925027370453
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              586.1665534973145,
+              583.5724532604218
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              586.7463684082031,
+              575.2003240585327
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              583.9494323730469,
+              592.2751700878143
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              585.7387733459473,
+              591.7793047428131
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              582.8860473632812,
+              591.6674888134003
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              582.8860473632812,
+              591.6674888134003
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              584.4842147827148,
+              591.9182538986206
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              585.7387733459473,
+              591.7793047428131
+            ],
+            "hero_arm_blocks": []
+          }
+        ]
+      },
+      {
+        "frame": 346,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          712.0000076293945,
+          -130.00027656555176
+        ],
+        "point_gap_m": 4.915124923727108e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.009633674612268805,
+          "sample_finger_clearance_body_m": 0.0030001054736217836,
+          "evaluated_bone_head_max_m": 9.180856824367859e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.014169305183333314,
+            "nearest_abs_surface_m": 0.014169305183333314,
+            "exact_triangle_minimum_signed_m": 0.014103931188583385,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              683.3508110046387,
+              -81.00507259368896,
+              700.4789543151855,
+              -67.85160541534424
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006881356808371986,
+            "nearest_abs_surface_m": 0.006881356808371986,
+            "exact_triangle_minimum_signed_m": 0.0068540096282959095,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              698.2767105102539,
+              -74.76784229278564,
+              708.3277702331543,
+              -69.39140796661377
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006273984737711125,
+            "nearest_abs_surface_m": 0.006273984737711125,
+            "exact_triangle_minimum_signed_m": 0.006179136037826549,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              694.222412109375,
+              -76.65384292602539,
+              704.267463684082,
+              -71.26144409179688
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004971630774730285,
+            "nearest_abs_surface_m": 0.004971630774730285,
+            "exact_triangle_minimum_signed_m": 0.004909586906433117,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              690.3603172302246,
+              -79.12898540496826,
+              700.4027938842773,
+              -73.71959209442139
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0030001251162985465,
+            "nearest_abs_surface_m": 0.0030001251162985465,
+            "exact_triangle_minimum_signed_m": 0.0029988110065460316,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              686.6897964477539,
+              -82.20086574554443,
+              696.7342185974121,
+              -76.77383422851562
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.002294534289555672,
+            "nearest_abs_surface_m": 0.002294534289555672,
+            "exact_triangle_minimum_signed_m": 0.002294522523880016,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              682.7029037475586,
+              -82.76129722595215,
+              694.0268898010254,
+              -67.3438310623169
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.008695310071217432,
+            "nearest_abs_surface_m": 0.008695310071217432,
+            "exact_triangle_minimum_signed_m": 0.008593422174453746,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              682.2588157653809,
+              -82.12722301483154,
+              701.6169548034668,
+              -66.70010089874268
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.003606348029108919,
+            "nearest_abs_surface_m": 0.003606348029108919,
+            "exact_triangle_minimum_signed_m": 0.0035876750946045033,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              697.7162933349609,
+              -75.3268575668335,
+              708.8990020751953,
+              -68.72836589813232
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0027379981716288415,
+            "nearest_abs_surface_m": 0.0027379981716288415,
+            "exact_triangle_minimum_signed_m": 0.0027379810810089222,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              693.6600494384766,
+              -77.21530437469482,
+              704.8406410217285,
+              -70.59531211853027
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0013315606926641022,
+            "nearest_abs_surface_m": 0.0013315606926641022,
+            "exact_triangle_minimum_signed_m": 0.001331549882888805,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 10,
+            "screen_bounds": [
+              689.7956657409668,
+              -79.69250679016113,
+              700.9782028198242,
+              -73.04998397827148
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.000623358524391826,
+            "nearest_abs_surface_m": 0.00045537850215515707,
+            "exact_triangle_minimum_signed_m": -0.0006233632564544567,
+            "physical_skin": false,
+            "inside_head_count": 1,
+            "within_5mm_surface_count": 15,
+            "screen_bounds": [
+              686.1230850219727,
+              -82.76683330535889,
+              697.3117446899414,
+              -76.10087871551514
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0020102282202157373,
+            "nearest_abs_surface_m": 0.0001559137004707445,
+            "exact_triangle_minimum_signed_m": -0.002010214328765858,
+            "physical_skin": false,
+            "inside_head_count": 3,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              682.100658416748,
+              -83.56428623199463,
+              694.6867561340332,
+              -66.67654037475586
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              698.609619140625,
+              -93.92679691314697
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2972898101378987
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.30221625323787427
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              700.6485557556152,
+              -109.5322322845459
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.3217282898814404
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.3268373616130078
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              676.4132308959961,
+              -108.337082862854
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2793408092723504
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.2839167770610467
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              678.5025215148926,
+              -124.18005466461182
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.29794832813510697
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.3040599499917964
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              688.172550201416,
+              -87.3100233078003
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2260524951627998
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23346230618269725
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              684.7820663452148,
+              -91.30668640136719
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2295232268585612
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23617343628544107
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              692.9433059692383,
+              -86.15671634674072
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.23246770762374602
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23977738284042083
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              692.9433059692383,
+              -86.15671634674072
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.23246770762374602
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23977738284042083
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              688.2659912109375,
+              -88.70846271514893
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.22912785054930218
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23643466474302777
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              684.7820663452148,
+              -91.30668640136719
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2295232268585612
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.23617343628544107
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 350,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          860.4591178894043,
+          336.49030923843384
+        ],
+        "point_gap_m": 5.331201499700045e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.009633674612268805,
+          "sample_finger_clearance_body_m": 0.0030001054736217836,
+          "evaluated_bone_head_max_m": 9.94701341884055e-07
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.01417078719310888,
+            "nearest_abs_surface_m": 0.01417078719310888,
+            "exact_triangle_minimum_signed_m": 0.01410554051399232,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              830.6204795837402,
+              369.1297459602356,
+              845.5215454101562,
+              380.33921241760254
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006881204309792444,
+            "nearest_abs_surface_m": 0.006881204309792444,
+            "exact_triangle_minimum_signed_m": 0.006853830814361583,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              843.8574600219727,
+              374.88115310668945,
+              854.2442321777344,
+              382.18266248703003
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006273834977528092,
+            "nearest_abs_surface_m": 0.006273834977528092,
+            "exact_triangle_minimum_signed_m": 0.006179195642471325,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              840.6789207458496,
+              374.5712614059448,
+              851.0698127746582,
+              381.89388513565063
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004970939434030153,
+            "nearest_abs_surface_m": 0.004970939434030153,
+            "exact_triangle_minimum_signed_m": 0.004909050464630138,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              837.7115821838379,
+              373.8247275352478,
+              848.1102561950684,
+              381.16601943969727
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0030010458713469745,
+            "nearest_abs_surface_m": 0.0030010458713469745,
+            "exact_triangle_minimum_signed_m": 0.0029996752738952748,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              834.9560165405273,
+              372.63614416122437,
+              845.3664207458496,
+              379.99417304992676
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.0022921214969870984,
+            "nearest_abs_surface_m": 0.0022921214969870984,
+            "exact_triangle_minimum_signed_m": 0.0022921383380890004,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              829.9826431274414,
+              375.2374577522278,
+              842.362003326416,
+              382.79221057891846
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.008696407112728621,
+            "nearest_abs_surface_m": 0.008696407112728621,
+            "exact_triangle_minimum_signed_m": 0.008594822883605968,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              829.6255302429199,
+              368.1244969367981,
+              846.5417861938477,
+              381.34658575057983
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0036071049420006163,
+            "nearest_abs_surface_m": 0.0036071049420006163,
+            "exact_triangle_minimum_signed_m": 0.003588390350341808,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              843.3540344238281,
+              374.3852233886719,
+              854.7596740722656,
+              382.69455671310425
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0027384250123852483,
+            "nearest_abs_surface_m": 0.0027384250123852483,
+            "exact_triangle_minimum_signed_m": 0.0027384281158447377,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              840.1738357543945,
+              374.07378673553467,
+              851.5869140625,
+              382.40745306015015
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0013306170889070268,
+            "nearest_abs_surface_m": 0.0013306170889070268,
+            "exact_triangle_minimum_signed_m": 0.0013305962085723988,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 10,
+            "screen_bounds": [
+              837.2047805786133,
+              373.32557916641235,
+              848.6291313171387,
+              381.6811966896057
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.00062199431267429,
+            "nearest_abs_surface_m": 0.0004566479249037969,
+            "exact_triangle_minimum_signed_m": -0.0006219923496246227,
+            "physical_skin": false,
+            "inside_head_count": 1,
+            "within_5mm_surface_count": 15,
+            "screen_bounds": [
+              834.4473838806152,
+              372.1353220939636,
+              845.8871841430664,
+              380.51153898239136
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.0020120204189602586,
+            "nearest_abs_surface_m": 0.00016327021163847766,
+            "exact_triangle_minimum_signed_m": -0.0020120024681091198,
+            "physical_skin": false,
+            "inside_head_count": 3,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              829.4209098815918,
+              374.66904401779175,
+              842.9689979553223,
+              383.41135025024414
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              842.7603149414062,
+              352.04720735549927
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.31763869809049394
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.32273632573026445
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              844.6380043029785,
+              337.41934061050415
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              825.1883125305176,
+              345.9763813018799
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.27961356951645255
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.2844868452732885
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              827.0994758605957,
+              331.1279082298279
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.27405901744309924
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.28131099536363147
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              835.0520324707031,
+              363.6485767364502
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.25879698230226733
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.2661443276544402
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              832.5320434570312,
+              361.54093980789185
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2520183557943283
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.25843801445521697
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              838.9729499816895,
+              363.5842037200928
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.27128564257068666
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.27705441851062806
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              838.9729499816895,
+              363.5842037200928
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.27128564257068666
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.27705441851062806
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              835.2718734741211,
+              362.76267528533936
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.25959095836801627
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.2655900466553698
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              832.5320434570312,
+              361.54093980789185
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.2520183557943283
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.25843801445521697
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "frame": 354,
+        "grip_target": [
+          -0.025037956136732556,
+          -0.24449112477527418,
+          1.4947711979705751
+        ],
+        "head_center_px": [
+          925.7347869873047,
+          524.2875123023987
+        ],
+        "point_gap_m": 5.982890446322398e-07,
+        "hero_pose": {
+          "clavicle_protraction_rad": 0.0,
+          "clavicle_fixed_length_error_m": 4.110963458536787e-09,
+          "neck_grip_wrist_goal_error_m": 0.0,
+          "hero_leg_L_goal_error_m": 0.0,
+          "hero_leg_R_goal_error_m": 0.0,
+          "thumb_tip_goal_error_m": 0.0,
+          "thumb_head_clearance_target_m": 0.014,
+          "radial_surface_offset_body_m": -0.009633675729855894,
+          "sample_finger_clearance_body_m": 0.002999994581322385,
+          "evaluated_bone_head_max_m": 1.1573128604261636e-06
+        },
+        "hand_surface": [
+          {
+            "object": "OFFICE HERO neck-grip palm",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.014172309770693337,
+            "nearest_abs_surface_m": 0.014172309770693337,
+            "exact_triangle_minimum_signed_m": 0.01410580873489381,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              902.460823059082,
+              543.3692193031311,
+              912.8881072998047,
+              551.7486548423767
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006878988140290143,
+            "nearest_abs_surface_m": 0.006878988140290143,
+            "exact_triangle_minimum_signed_m": 0.006851744651794445,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              911.8381690979004,
+              547.7385377883911,
+              919.8385047912598,
+              554.4966423511505
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.006273053106550852,
+            "nearest_abs_surface_m": 0.006273053106550852,
+            "exact_triangle_minimum_signed_m": 0.0061781227588653675,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              909.7701072692871,
+              547.9637467861176,
+              917.7763366699219,
+              554.7390389442444
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.004970846388315464,
+            "nearest_abs_surface_m": 0.004970846388315464,
+            "exact_triangle_minimum_signed_m": 0.004908871650695812,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 1,
+            "screen_bounds": [
+              907.8749656677246,
+              547.9074847698212,
+              915.8890914916992,
+              554.6994495391846
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0030011854347461453,
+            "nearest_abs_surface_m": 0.0030011854347461453,
+            "exact_triangle_minimum_signed_m": 0.002999854087829601,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 6,
+            "screen_bounds": [
+              906.1531448364258,
+              547.5683355331421,
+              914.1773414611816,
+              554.3758463859558
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": 0.0022866731227463855,
+            "nearest_abs_surface_m": 0.0022866731227463855,
+            "exact_triangle_minimum_signed_m": 0.0022866547107696644,
+            "physical_skin": true,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 3,
+            "screen_bounds": [
+              901.951732635498,
+              548.6072516441345,
+              911.7907905578613,
+              554.6532618999481
+            ]
+          },
+          {
+            "object": "OFFICE HERO neck-grip palm_outline",
+            "vertices": 40,
+            "min_signed_to_head_sphere_m": 0.008695919780142558,
+            "nearest_abs_surface_m": 0.008695919780142558,
+            "exact_triangle_minimum_signed_m": 0.0085940182209015,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 0,
+            "screen_bounds": [
+              901.7428207397461,
+              542.6385855674744,
+              913.6173820495605,
+              552.481541633606
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger1_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0036050067472223057,
+            "nearest_abs_surface_m": 0.0036050067472223057,
+            "exact_triangle_minimum_signed_m": 0.0035864531993866078,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 4,
+            "screen_bounds": [
+              911.4781951904297,
+              547.3732531070709,
+              920.207576751709,
+              554.8235929012299
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger2_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.002739304263992659,
+            "nearest_abs_surface_m": 0.002739304263992659,
+            "exact_triangle_minimum_signed_m": 0.002739262580871593,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              909.4093322753906,
+              547.5973677635193,
+              918.1464958190918,
+              555.0667297840118
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger3_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": 0.0013320687848422663,
+            "nearest_abs_surface_m": 0.0013320687848422663,
+            "exact_triangle_minimum_signed_m": 0.0013320565223693959,
+            "physical_skin": false,
+            "inside_head_count": 0,
+            "within_5mm_surface_count": 10,
+            "screen_bounds": [
+              907.5130462646484,
+              547.5402045249939,
+              916.2602233886719,
+              555.0279772281647
+            ]
+          },
+          {
+            "object": "OFFICE HERO grip finger4_outline",
+            "vertices": 84,
+            "min_signed_to_head_sphere_m": -0.0006214532182356458,
+            "nearest_abs_surface_m": 0.00045777117309775406,
+            "exact_triangle_minimum_signed_m": -0.0006214559078216442,
+            "physical_skin": false,
+            "inside_head_count": 1,
+            "within_5mm_surface_count": 15,
+            "screen_bounds": [
+              905.7903671264648,
+              547.2000896930695,
+              914.549446105957,
+              554.7051787376404
+            ]
+          },
+          {
+            "object": "OFFICE HERO opposing grip thumb_outline",
+            "vertices": 42,
+            "min_signed_to_head_sphere_m": -0.002015303149475123,
+            "nearest_abs_surface_m": 0.0001855778799007557,
+            "exact_triangle_minimum_signed_m": -0.002015310525894154,
+            "physical_skin": false,
+            "inside_head_count": 3,
+            "within_5mm_surface_count": 5,
+            "screen_bounds": [
+              901.5406036376953,
+              548.1914985179901,
+              912.2303581237793,
+              555.088005065918
+            ]
+          }
+        ],
+        "face_visibility_rays": [
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil-1",
+            "sample": 0,
+            "pixel": [
+              910.550422668457,
+              529.4911694526672
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.12540693076155596
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.12743682654402666
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow-1",
+            "sample": 0,
+            "pixel": [
+              911.9903755187988,
+              518.7809157371521
+            ],
+            "hero_arm_blocks": []
+          },
+          {
+            "feature": "OFFICE PROTAGONIST relaxed pupil1",
+            "sample": 0,
+            "pixel": [
+              899.0493965148926,
+              527.4253106117249
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.10834966447673411
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1103555991920051
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST calm brow1",
+            "sample": 0,
+            "pixel": [
+              900.4975318908691,
+              516.5899801254272
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.10384364307556715
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.10708291710053053
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 0,
+            "pixel": [
+              905.7168960571289,
+              539.7079396247864
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.10094610553544059
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.10562876563828483
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 1,
+            "pixel": [
+              904.1598701477051,
+              538.6909103393555
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.09646128295740808
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.10114334701380456
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 2,
+            "pixel": [
+              908.3621406555176,
+              539.3094706535339
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1097684595433186
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.112163851007552
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 3,
+            "pixel": [
+              908.3621406555176,
+              539.3094706535339
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.1097684595433186
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.112163851007552
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 4,
+            "pixel": [
+              905.9396553039551,
+              539.2017102241516
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.10248707066604101
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.1060179306132456
+              }
+            ]
+          },
+          {
+            "feature": "OFFICE PROTAGONIST small calm mouth",
+            "sample": 5,
+            "pixel": [
+              904.1598701477051,
+              538.6909103393555
+            ],
+            "hero_arm_blocks": [
+              {
+                "object": "OFFICE HERO anatomical arm L",
+                "distance_before_feature_m": 0.09646128295740808
+              },
+              {
+                "object": "OFFICE HERO anatomical arm L_outline",
+                "distance_before_feature_m": 0.10114334701380456
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 4.0119784729995445,
+  "visual_pass": false
+}
