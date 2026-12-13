@@ -67,7 +67,7 @@ def _mouth(c,mood,amount,s):
  c.restore()
 def _head(c,p,mood,q,a,t,b,light,w):
  warm=light=='warm';cold=light=='cool';day=light=='day'
- s='fbc58b' if warm else 'e1c1a9'; sh='ad796a' if warm else ('5b4153' if cold else 'a37a72')
+ s='fbc58b' if warm else 'f0cfb2'; sh='ad796a' if warm else ('5b4153' if cold else 'a37a72')
  hair='d6a459' if warm else ('c6b68a' if not day else 'e6e0c7')
  hi='ffe39c' if warm else 'fff4d0'
  c.save()
@@ -88,7 +88,7 @@ def _head(c,p,mood,q,a,t,b,light,w):
   if mood in ('grim','angry','shock'):L(c,'22 25,26 21 33 21 36 23',K,1.2)
   else:
    P(c,[(12,13),(22,18,27,18,36,17),(36,22+a*10),(28,25+a*8,19,20+a*4,12,13)],'472331',K,.7)
-   if a>.05 or mood=='grin':P(c,'16 15,21 17 27 19 36 18,36 21,27 22 20 18 16 15','fffaf1')
+   if a>.05 or mood in ('grin','smile'):P(c,'16 15,21 17 27 19 36 18,36 21,27 22 20 18 16 15','fffaf1')
    L(c,'21 16,22 22 25 28 34 29',D,.5)
   L(c,'18 29,21 33 23 37 20 42',D,.45)
   c.restore();return
@@ -285,7 +285,7 @@ def sun(c,x,y,h,pose='hover',face='smile',turn=0,angle=0,t=0,**kw):
  if wind is None:wind=-1.25 if pose=='grab' else -.61 if side else .51*flip if pose!='back' else 0
  else:wind*=flip
  dx=wind*166+7*sin(4*t);dy=240+22*sin(5.6*t)
- if pose=='grab':dy=194+19*sin(5*t)
+ if pose=='grab':dy=205+27*sin(7*t)
  if pose=='dive':dx=101;dy=-160
  if not back:_cloak(c,dx,dy,t,w)
  def limb(A,B,C,W,V,R,kind,*args):
@@ -294,7 +294,7 @@ def sun(c,x,y,h,pose='hover',face='smile',turn=0,angle=0,t=0,**kw):
  for d in [1,-1]:
   A=(30*d,286)
   if side:
-   B=(98+d*21,415+d*10);C=(27+d*28,535+d*17);roll=-33
+   B=(101+d*30,415+d*13+10*sin(9*t));C=(11+d*34,532+d*22+16*sin(t*7+d));roll=-39
    if pose=='dive':B=(18+d*24,403);C=(-73+d*42,558);roll=-45
   elif back:
    B=(54*d,420);C=(55*d,565);roll=8
@@ -343,7 +343,11 @@ def sun(c,x,y,h,pose='hover',face='smile',turn=0,angle=0,t=0,**kw):
     B=mix(B,(d*164,88),v);C=mix(C,(d*205,19),v)
     mode='relax'
   elif pose=='strike':
-   if d==-1:B=(-134,-43);C=(-55,-132);roll=0
+   if d==-1:
+    B=(-134,-43);C=(-55,-132);roll=0
+    windup=max(0,min(1,(t*30-628)/14));snap=max(0,min(1,(t*30-659)/6))
+    B=mix(mix((-119,114),B,windup),(-129,54),snap)
+    C=mix(mix((-91,207),C,windup),(-42,17),snap)
   elif pose=='lift':
    A=(d*78,99);B=(d*125,-20);C=(d*144,-123);mode='fist'
   elif pose=='heart' and r==-1:

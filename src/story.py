@@ -310,6 +310,11 @@ def bar(c,f):
  tr(c,852,455,1,4*sin(f*.27))
  rect(c,-63,-49,126,207,'38655a',D,4);ell(c,0,-92,39,49,'976856',D,3)
  poly(c,[(-43,-70),(-55,-128),(-26,-146),(16,-143),(42,-122),(35,-56),(12,-124),(-3,-121)],'aaccbe',D,3)
+ for a in [-1,1]:
+  line(c,[(a*7,-100),(a*21,-105)],D,3)
+  line(c,[(a*4,-96),(a*12,-96)],D,2)
+ line(c,[(-9,-76),(4,-71),(16,-78)],D,3)
+ line(c,[(-39,-52),(-6,-35),(22,-44)],'2c3c33',3)
  line(c,[(-46,-11),(-81,-97),(-115,-195)],D,38);line(c,[(-46,-11),(-81,-97),(-115,-195)],'417064',31)
  ell(c,-116,-204,13,21,'a58067',D,2);c.restore()
 def phone(c,f):
@@ -339,7 +344,7 @@ def phone(c,f):
  c.restore()
  if f>=1301:streak(c,f,29)
 def pole(c,f):
- tr(c,300,223,1,3)
+ tr(c,322,223,1,3)
  rect(c,-71,-366,140,830,lin(-72,0,74,0,'bd8862','807773','535467','26324b','15172a'),D,3)
  rect(c,-51,-370,4,883,'d1c5bb82');rect(c,19,-370,2,888,'b5d0d02b')
  rect(c,-72,-32,143,8,'17152580')
@@ -403,8 +408,8 @@ def story(c,f,layer):
  elif f<985:
   if back:emergent(c,f)
   if ac:
-   q=ease(f,946,963);H=57+9*q+7*ease(f,965,984);Y=210-58*q+4*sin(t*11)
-   ell(c,476,390,49,17,'17132292')
+   q=ease(f,946,963);H=57+9*q+11*ease(f,965,984);Y=210-58*q+15*ease(f,965,984)+4*sin(t*11)
+   ell(c,476,Y+H*3.01,49,17,'17132292')
    c.save();c.rectangle(0,0,960,284+q*208);c.clip()
    kid(c,476,Y,H,'walk' if f<966 else 'stand','flat' if f<971 else 'smirk',0,t=t,step=(f-946)/16);c.restore()
  elif f<1034:
@@ -438,9 +443,9 @@ def story(c,f,layer):
   q=ease(f,1328,1339)
   if f<1364:
    if back:pole(c,f)
-   if ac:kid(c,486,205,156+f%3*.2,'reach','flat' if q<.3 else 'smirk',-.11,t=t,extend=q,target=(367,295),tilt=17*q,light='night',mouth=.59*abs(sin(f*.66)) if 1332<=f<1350 else 0)
+   if ac:kid(c,486,205,156+f%3*.2,'reach','flat' if q<.3 else 'smirk',-.11,t=t,extend=q,target=(385,328),tilt=17*q,light='night',mouth=.59*abs(sin(f*.66)) if 1332<=f<1350 else 0)
   else:
-   if back:tr(c,-396,-160,1.64);pole(c,f);c.restore()
+   if back:tr(c,-515,-160,1.64);pole(c,f);c.restore()
    if ac:kid(c,482,265,427+1.38*(f-1364),'stand','angry' if f>=1379 else 'flat',-.11,t=t,tilt=11*(1-ease(f,1364,1380)),light='night',mouth=.58*abs(sin(f*.63)) if 1370<=f<1386 else 0)
  elif f<1410:
   if back:

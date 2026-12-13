@@ -281,7 +281,11 @@ def action(c,f,layer):
   if 89<=f<113 or 526<=f<581:news(c)
   if f<13 or 49<=f<60 or 250<=f<290 or 413<=f<420 or 511<=f<526:rush(c,f,463,235,24)
   if 355<=f<429:debris(c,(f-355)%18,635,229,360,390,63,True)
-  if 429<=f<468:debris(c,f-429,560,25,512,400,35,True)
+  if 429<=f<468:
+   debris(c,f-429,560,25,512,400,64,True)
+   for j in range(22):
+    v=(j*133+f*13)%719-80
+    streak(c,233+(j*87)%776,v-41,207+(j*87)%776,v,1.9,'faf4ff',.45)
   if 486<=f<495:debris(c,f-486,365,225,296,331,19,True)
   if 71<=f<79:debris(c,f-71,519,315,214,165,39)
   if 113<=f<150:
@@ -344,7 +348,10 @@ def action(c,f,layer):
   capsule(c,u+.35*k,v+1.22*k,xx,yy,.51*k,W,I,1.5)
   ell(c,xx-7,yy,.36*k,.21*k,H,I,1.1)
   sun(c,u+.38*k,v,k,'back','grim',0,b,t)
-  if 293<=f<=306:hoop(c,x,y,15+(f-292)*47,12+(f-292)*36,21,'eee8ff',.74)
+  if 291<=f<=306:
+   hoop(c,x,y,15+(f-290)*44,12+(f-290)*25,19,'eee8ff',1.14)
+   hoop(c,x-51,y+45,21+(f-290)*39,21+(f-290)*19,43,'eee8ff',.48)
+   if f<298:trail(c,f,x,y-47,-174,341,.87)
  elif f<313:pass
  elif f<316:burst(c,443,212,313,f==315)
  elif f<355:
@@ -452,15 +459,19 @@ def late(c,f,layer):
   if ac:
    x,y,h,b=key(f,(627,478,167,41,19),(637,495,190,47,7),(655,487,204,53,-12),(665,492,201,56,-5),(669,541,227,57,20))
    sun(c,x,y,h,'strike' if f<664 else 'carry','angry',.88,b,t,target=(603,326),cape=-.51)
+  if fg and 638<f<666:
+   v=sat((f-638)/12);z=sat((f-657)/7);x=454-33*z;y=126+79*z
+   for w,col in [(27,'ffca5740'),(14,'ffe7958e'),(5,'fffcdc')]:
+    line(c,[(x,y),(x+v*83,y-(1-z)*106*v-16)],col,w)
   if fg and f>=657:
    m=sat((f-657)/10);glow(c,427,100+m*152,300*m+1,'fffef4',m)
-   if f>=666:
+   if 667<=f<=668:
     for w,col in [(176,'f2edff34'),(104,'fff4fe7a'),(51,'fffefc')]:line(c,[(411,252),(1102,558+(668-f)*69)],col,w)
  elif f<679:
-  if bg:rubble(c,f,506,279,1.05,True)
+  if bg:rubble(c,f,506,279,1.05,f>=673)
   if ac:sun(c,105-(f-670)*6,201,76,'back','flat',0,-17,t)
-  if fg:
-   glow(c,503,260,274,'fffce1',max(.26,1-(f-670)*.1));debris(c,f-670,496,271,160,119,81)
+  if fg and f>=673:
+   glow(c,503,260,274,'fffce1',max(.35,1-(f-673)*.14));debris(c,f-670,496,271,160,119,81)
    for j in range(25):
     a=j*2.4;L=115+50*sin(4*j);streak(c,491+L*cos(a),271+L*sin(a),502,261,6,'fffced',.89)
  elif f<699:

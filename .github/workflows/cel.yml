@@ -14,9 +14,9 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 10
       matrix:
-        block: [0]
+        block: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -26,13 +26,14 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends libsm6 libxi6 libxrender1 libgl1 libegl1 libxkbcommon0 libcairo2 fonts-dejavu-core libxxf86vm1
           PY=$(ls -d /opt/hostedtoolcache/Python/3.11.*/x64/bin/python3 | tail -1)
           "$PY" -m venv .env
-          .env/bin/pip install --disable-pip-version-check -q 'numpy<2' bpy==4.3.0 cairocffi pillow opencv-python-headless==4.11.0.86
+          .env/bin/pip install --disable-pip-version-check -q 'numpy<2' bpy==4.3.0 imageio-ffmpeg==0.6.0 cairocffi pillow opencv-python-headless==4.11.0.86
           .env/bin/python src/blend.py --batch ${{ matrix.block }}
+          .env/bin/python src/pack.py ${{ matrix.block }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: gravity-${{ matrix.block }}
-          path: rendered
+          path: delivery
           if-no-files-found: error
           compression-level: 0
           retention-days: 3

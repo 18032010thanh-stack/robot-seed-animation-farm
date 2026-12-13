@@ -74,7 +74,8 @@ def mural(c,f):
   rect(c,0,0,960,540,'161831')
   c.save();c.translate(480,310-20*p);c.transform(cairo.Matrix(z,.19*z,0,z,0,0))
   rect(c,-390,-650,758,1450,lin(-390,0,360,0,'da873c','ffee84','feb957'));portrait(c)
-  rect(c,-390,-650,758,1450,'fff8bc5c')
+  rect(c,-390,-650,758,1450,'fff8bc65')
+  glow(c,-118,-139,387,'ffdf87',.27)
   for x in range(-390,370,28):rect(c,x,-680,3,1470,'342232d1')
   for i,y in enumerate(range(-672,812,34)):rect(c,-390,y,758,6 if i%2==0 else 3,'38243acd')
   c.restore()
@@ -82,3 +83,161 @@ def mural(c,f):
   rect(c,0,0,960,540,rad(480,260,610,'221e3000','221e3004','100d27bb'))
   R=52+33*(1-p)+3*sin(f/3)
   for w,col in [(6,'392538'),(3,'fffde3')]:ell(c,480,298,R*.86,R*.86,None,col,w)
+from action import key,streak,rush,tr,capsule,debris,burst,trail
+from sun import sun
+from kid import kid
+import city as ct
+from story import person,foliage,glass,dust
+def polearm(c,x,y,k,a,sil=False):
+ tr(c,x,y,k,a)
+ D='19172a'
+ bar=D if sil else lin(0,-34,0,34,'797989','cdd3ed','9b9fb8','606684','32344d','26263d')
+ rect(c,-1248,-34,1579,68,bar,D,2)
+ for i in range(-4,1):
+  rect(c,80+i*317,-40,15,82,D if sil else lin(0,-13,0,14,'83849a','343142','201c2f'))
+ if not sil:
+  rect(c,-1248,-27,1579,4,'ffffff7a');rect(c,-1248,9,1579,3,'34294357')
+ poly(c,[(181,-63),(336,-165),(550,-185),(554,161),(346,164),(181,121)],D if sil else lin(187,-99,398,156,'a39db0','89859b','4d495c'),D,2)
+ poly(c,[(202,-8),(566,-70),(563,23),(226,61)],'d9d8ec34' if not sil else D)
+ rect(c,162,-41,91,88,D if sil else lin(209,-40,209,46,'7d829a','5c617a','1e1e35'),D,2)
+ for j in [-1,1]:
+  line(c,[(290,53*j),(504,43*j)],D,1.8);rect(c,327,j*83,70,3,D)
+ c.restore()
+def car(c,x,y,k,a=0):
+ tr(c,x,y,k,a)
+ for X in [-138,102]:ell(c,X,22,24,39,'101123');ell(c,X+8,25,16,31,'373951')
+ poly(c,[(-211,18),(-197,-51),(-157,-62),(-134,-104),(-10,-114),(71,-68),(142,-51),(177,8),(28,24),(-12,2),(-33,29)],lin(-40,-109,-22,26,'14152c','262942','172330'),'171627',2)
+ poly(c,[(-150,-59),(-130,-97),(-9,-102),(33,-68)],'19182d')
+ rect(c,-189,-48,49,19,'fffefd');glow(c,-169,-35,74,'ffffe7',.19);c.restore()
+def swing(c,f,layer):
+ t=f/30;ac=layer=='actors';bg=layer=='back'
+ if f<1482:
+  q=sat((f-1469)/10)
+  if bg:
+   ct.ground(c,f);ct.face(c,(52,4,792,-46,729,127,37,157),16,5,.5,4)
+   ct.fracture(c,411,390,1.32)
+   if 1469<=f<1475:
+    glow(c,223,192,344,'ffdfa5',.9)
+    for i in range(15):streak(c,227+340*cos(i*2.4),194+122*sin(i*2.4),227,194,1.4,'fffac0',.9)
+   if f==1471:rect(c,0,0,960,540,'ffefbbc2')
+   if f==1481:burst(c,756,154,85,True,.61)
+  if ac:
+   x,y,h,a=key(f,(1465,267,281,90,-11),(1468,308,284,83,-8),(1469,471,240,49,29),(1472,460,238,49,16),(1475,451,238,53,8),(1478,418,229,55,35),(1481,350,246,55,-15))
+   tr(c,x,y,1.1 if f<1469 else .73)
+   if 1473<=f<=1480:
+    for i in range(13):line(c,[(32,36),(514,-365+i*11)],'b4bbd747',4)
+   c.restore()
+   if f>=1469 and f<1481:a+=ease((f-1471)/9)*177
+   k=1.07 if f<1469 else .61 if f<1481 else 1.24
+   polearm(c,x+27,y+34,k,a,f==1481)
+   kid(c,x,y,h,'swing','back' if 1469<=f<1475 else 'smirk',.94 if f>=1475 else .57,-8*q,t,wrists=((-0.53,.36),(.59,.51)) if f<1475 else ((.54,.38),(.96,.59)))
+   if f==1481:rect(c,0,0,960,540,'fff0cd1a')
+  if layer=='front' and 1469<=f<1481:
+   debris(c,f-1469,389,330,520,246,35,True);rush(c,f,512,277,18)
+   for j in range(27):
+    X=(j*17+25*f)%422;Y=298+46*sin(j)
+    streak(c,X-44,Y+7,X,Y,2.2,'ffdc7e',.9)
+ elif f<1497:
+  q=ease((f-1482)/13)
+  if bg:
+   ct.avenue(c,f);poly(c,[(-54,607),(395,284),(618,277),(1104,561)],'262438')
+   for i in range(15):line(c,[(465,268),(i*146-432,583)],'4d4b61',3)
+   for i in range(13):line(c,[(0,278+i*i*2),(980,277+i*i*2)],'7e7b9859',3)
+   for i in [1,2,3]:car(c,381+i*43,321-i*11,.35/i+.23,-32*q*i)
+   if f>1484:
+    poly(c,[(1012,-42),(881-360*q,-14),(802-374*q,306),(551-143*q,351),(962,388)],'536c90')
+    debris(c,f-1485,595,231,286,224,52)
+   car(c,167-211*q,334+105*q,1.32+q*.2,4-17*q)
+  if layer=='front' and q>.36:rect(c,0,0,960,540,lin(0,323,0,529,'708ba000','9aaed3ae'))
+def window(c,f,l):
+ p=ease((f-1683)/6)
+ x=475+79*p;y=216+44*p
+ if l=='back':
+  rect(c,0,0,960,540,lin(0,0,0,542,'0d1b48','283965','28315c','121842'))
+  for j in range(6):
+   ell(c,520+93*j,182-36*j,92,77,'1a284e98')
+  for j in range(97):line(c,[(j*18-427,545),(j*14-296,356)],'7692df31',.69)
+  if f>1680:glow(c,491,352,496,'ffe6ad',.33)
+ if l=='actors' and f>1681:
+  xx=key(f,(1681,1150),(1683,691),(1685,522),(1688,467),(1694,466),(1706,464))[0]
+  if f<1688:trail(c,f,xx,336,1157,137,.41)
+  sun(c,xx,y,56+p*96,'fly','shock',.85,2*sin(f),f/30,tilt=-11+9*sin(f*.13),light='cool',width=1.14,cape=-1)
+ if l=='front':
+  if f>1685:
+   for a in [[(172,242),(267,199),(251,284),(275,321),(328,337),(337,427),(400,586)],[(640,132),(682,251),(634,294),(274,321),(181,402)],[(554,303),(527,368),(472,385),(458,471),(370,571)],[(593,311),(541,440),(627,401)]]:
+    line(c,a,'1d28557e',3.5);line(c,a,'e6ecffc7',1.5)
+   rect(c,0,0,960,540,lin(148,0,668,0,'17264c77','ecc99063','534e8e77','fffde12c','191f496b'))
+   for i in [202,664]:glow(c,i,427,163,'ffe2ab',.39)
+  for x1,w in [(0,202),(694,276)]:
+   rect(c,x1,0,w,540,lin(x1,0,x1+w,10,'1d2142','0c1336','151b43'))
+   rect(c,x1+16,0,w*.39,540,'32365f26')
+   line(c,[(x1,0),(x1,540)],'bd9a79',2)
+  if f<1689:
+   rect(c,206,429+110*p,488,29,'111435')
+   rect(c,346-251*p,0,38,540,'0d163d')
+  if f>1686:glow(c,226,304,330,'f4ac70',.23)
+def ending(c,f,l):
+ t=f/30;ac=l=='actors';bg=l=='back';fg=l=='front'
+ if f<1497:return swing(c,f,l)
+ if f<1544:
+  if fg:
+   q=ease((f-1521)/20)
+   rect(c,0,0,960,540,lin(0,0,0,530,'cedaff%02x'%int(128*q),'789ad100'))
+   for j in range(9):ell(c,456+sin(j)*66,529-8*j,16,6,'fbcc8347')
+ elif f<1593:
+  m=ease((f-1553)/18);z=1+.36*ease((f-1544)/47)
+  if bg:
+   ct.ground(c,f);ct.face(c,(17,-20,974,-10,972,284,12,305),17,7,.34,1)
+   rect(c,16,201,935,89,'1d1c30');rect(c,18,197,940,4,'fed699')
+   for i in range(32):person(c,11+i*29+16*sin(i),313,.41+.15*sin(i*3.7),i%3==0,['20263c','526578','877173'][i%3])
+   poly(c,[(155,-10),(219,-16),(288,313),(213,336)],'292537','171425',3)
+   ct.fracture(c,431,431,1.52)
+   poly(c,[(960,63),(960,568),(1253-m*1502,567),(1450-m*1536,-44)],'070819c7')
+   rect(c,0,0,960,540,'070819%02x'%int(m*46))
+  if ac:
+   face='smile' if f<1577 or f>=1585 else 'smirk'
+   kid(c,361-25*m,217+46*m,98*z,'reach',face,.94-.86*ease((f-1574)/13),t=t,fist=False,light='night',blink=.82 if f==1578 else 0)
+   glow(c,293,245,182,'fec486',.18)
+  if fg:dust(c,f,29);debris(c,f-1544,587,19,521,118,15,True)
+ elif f<1654:
+  k=ease((f-1605)/14);z=ease((f-1625)/23)
+  if ac:
+   h=126+k*13+z*36
+   x=490+6*cos(t*5); y=78+9*sin(9*t)-z*69
+   sun(c,x+1230*ease((f-1648)/4),y,h,'reach','laugh' if f<1608 else 'shock',-.08,-2,t,reach=k,tilt=-12*k,wink=.99 if 1632<f<1638 else 0,mouth=.19 if f>=1611 else .76,halo=f<1645)
+  if fg:
+   debris(c,f-1593,386,112,551,282,19,True)
+   if f>=1650:
+    rect(c,0,0,960,540,'414364af');streak(c,-31,148,1140,693,7,'fff5dd',1);rush(c,f,95,23,49)
+ elif f<1677:
+  y=435-(f-1662)*3.5
+  if ac:kid(c,579+(f-1661)*.57,y-8,78,'back','back',0,t=t)
+  if fg:
+   glow(c,358,y,43,'fffdea',.43)
+   line(c,[(333,y-21),(378,y+24)],'f1efff',2);line(c,[(342,y+17),(370,y-22)],'fff',1)
+   if f<=1658:trail(c,f,78,211,778,660,1)
+   debris(c,f-1654,655,44,517,271,12,True)
+ elif f<1707:window(c,f,l)
+ elif f>=1765:
+  close=1779<=f<1793;wide=f>=1793
+  x,y,h=key(f,(1765,487,200,83),(1778,521,185,89),(1779,598,217,904),(1792,587,225,1009),(1793,596,216,53),(1799,638,200,58))
+  if bg:
+   ct.sky(c,497);ct.cloud(c,-59,183,1.19);ct.cloud(c,679,176,1.07)
+   ct.skyline(c,311)
+   if wide:
+    ct.tower(c,29,308,192,299,15,.55,1)
+    poly(c,[(315,314),(1002,265),(1033,583),(580,578)],'373947','181729',5)
+    poly(c,[(317,314),(595,573),(335,589)],'242339')
+    line(c,[(324,325),(572,572)],'71708a',29)
+    ct.fracture(c,579,422,.68);ct.grit(c,512,384,490,164,1000)
+   else:
+    ct.tower(c,584,185,212,270,16,.35,1);rect(c,0,442,960,119,'2b2b3c')
+    ct.grit(c,0,458,960,83,820);ct.fracture(c,749,523,.76)
+   ct.flag(c,712 if wide else 293,91 if wide else 210,141,f)
+   if not close:polearm(c,x,y-h*.93,h/57,3.2+1.6*sin(f*.2))
+  if ac:
+   kid(c,x,y,h,'block','back' if wide else 'flat',-.76 if not wide else 0,t=t,blink=.84*ease((f-1783)/7),light='night')
+  if fg and not close:
+   debris(c,f-1765,475,152,448,284,16,True)
+   for u in [-.69,.59]:
+    for i in range(4):line(c,[(x+u*h,y-.54*h),(x+u*h+(i-1.5)*10,y-h*.85-i*3)],'161326',1.2)

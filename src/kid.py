@@ -25,7 +25,7 @@ class Puppet:
         s.b=kw.get('body',s.u);s.q=abs(s.b)
         s.l=kw.get('light','mono' if pose=='mug' else 'warm' if pose in ('prone','baby') else 'cool' if pose in ('back','top') else 'dusk')
         s.i,s.w,s.d,s.sh,s.r,s.f,s.p,s.v=swatches.get(s.l,swatches['dusk'])
-        s.out=min(3.15,max(1.7,2.34+20/h))
+        s.out=min(3.35,max(2.1,2.54+20/h))
         s.skin=lin(-55,67,47,111,s.w,s.d if s.l=='night' else 'ded6dc' if s.l=='dusk' else s.d,s.d)
         s.tr=lin(-31,0,32,0,s.p,s.p,s.v)
         s.phase=kw.get('step',t*1.6)
@@ -74,7 +74,7 @@ class Puppet:
         if pose in ('back','top') or face=='back':
             c.restore();return
         # wrap expression around the head cylinder
-        xo=u*34.4; eyeY=k.get('lookY',-2.35)
+        xo=u*38.7; eyeY=k.get('lookY',-2.35)
         eyeGap=16.6-5.45*at**2
         closed=face in ('closed','sleep','blink')
         blink=max(0,min(1,k.get('blink',1 if closed else 0)))
@@ -93,6 +93,7 @@ class Puppet:
             by=-14.5+(0 if joy else 1.0 if sly else -1.35)
             bd=(-2.35*side if face=='angry' else (.38*side if sly else 1.2*side if pose=='block' else .24*side))
             s.dline([(-bw,by-bd),(-bw*.32,by-1.05,bw*.2,by-.91,bw,by+bd)],2.92,i)
+            if far>.87: c.restore();continue
             if blink>=.89:
                 s.dline([(-ew*1.22,0),(-ew*.33,2.2,ew*.5,2.2,ew*1.24,-.1)],2.35,i)
             else:
@@ -175,6 +176,7 @@ class Puppet:
         # x offset, normalisation of screen-space projected stride
         x=d*(16-13*profile)
         c.translate(x,163)
+        if s.pose in ('block','swing'):c.rotate(-d*.25)
         alt=s.kw.get('bend',0)
         if s.pose=='walk':
             a=sin(s.phase*tau)*d
@@ -306,6 +308,11 @@ class Puppet:
             s.a([(-46,-20),(-42,-46,30,-68,47,-16),(51,0,48,24,38,26),(11,31,-27,12,-46,-20)],'f8dfb2')
             s.a([(45,-9),(54,-6,55,4,48,3),(42,0,43,5,47,9)],'f8dfb2')
             s.dline([(47,-9),(54,-6,55,4,49,3)],1.1,s.i)
+    def block(s):
+        s.legs();s.torso();s.head()
+        s.arm((-40,69),(-79,30),(-71,-58),True,-pi*.55)
+        if s.face=='back':s.arm((42,67),(79,29),(53,-59),False,-pi*.69)
+        else:s.arm((-23,69),(-48,34),(-51,-58),False,-pi*.57)
     def draw(s):
         c=s.c;k=s.kw;pose=s.pose
         if pose=='feet':
