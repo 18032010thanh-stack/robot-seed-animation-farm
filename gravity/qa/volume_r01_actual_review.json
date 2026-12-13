@@ -1,0 +1,127 @@
+{
+  "schema": "gravity-foundation-qa/1",
+  "round": "R01",
+  "status": "VISUAL_FAIL",
+  "final_approval": false,
+  "source_frame": 8058,
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "render_receipt": {
+    "armature_objects": 1,
+    "deform_bones": 53,
+    "bone_count": 53,
+    "actor_meshes": 39,
+    "mesh_objects": 1507,
+    "mesh_vertices": 620873,
+    "camera_type": "PERSP",
+    "camera_lens": 37.5,
+    "head_projected_pixel": [
+      1052.9634475708008,
+      359.8684000968933,
+      10.003927230834961
+    ],
+    "native_room": {
+      "objects": 1273,
+      "triangles": 151618,
+      "opacity_groups": 0,
+      "render_layers": 0,
+      "surface_triangles": {
+        "left": 70681,
+        "right": 22944,
+        "floor": 58427
+      },
+      "transferred_meshes": 1272,
+      "camera_calibration": "candidate_not_original_camera",
+      "hidden_architecture": "not_implemented",
+      "reference_images": 0,
+      "camera_cache": false
+    },
+    "external_reference_images": 0,
+    "visual_status": "NOT_REVIEWED",
+    "motion_status": "NOT_REVIEWED",
+    "limitations": [
+      "candidate geometry and depth need source comparison",
+      "dynamic cast shadow pass not yet implemented",
+      "wide chalk FX not yet migrated to volume anchors",
+      "new room camera calibration is inferred, not original"
+    ],
+    "source_sha256": "92e175779d477f51669fe2b43825d6533fd582609603b9adcc182ccc57d1e310",
+    "commit": "d66a3fb4a75ecc32c8c6381343021d9587233245",
+    "run_id": "49066849418",
+    "runtime": "4.3.2",
+    "renderer": "CYCLES",
+    "device": "CPU",
+    "samples": 16,
+    "build_seconds": 15.83497015799999,
+    "animation_scope": [
+      8058,
+      8117
+    ],
+    "picture_fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "frame": 8058,
+    "source_seconds": 268.6,
+    "render_seconds": 31.44064071199999,
+    "png_sha256": "2674c336cbfc324e776874891e7975176da60fad0d27c62929b831da68c3110d",
+    "bytes": 2448177
+  },
+  "github": {
+    "run_id": 49066849418,
+    "commit": "d66a3fb4a75ecc32c8c6381343021d9587233245",
+    "artifact_id": 16656765445,
+    "artifact_sha256": "785e0e5b74062b8deb099f5a3d84666d5aba97f7673d47f8f0698c1d4a667cdf",
+    "archive_bytes": 11996935,
+    "sha_verified": true,
+    "all_three_jobs_success": true
+  },
+  "evidence_reviewed": [
+    "actual GitHub F8058 PNG",
+    "canonical source F8058 PNG at full1080p",
+    "rig structural projection receipts"
+  ],
+  "visual_findings": [
+    {
+      "group": "anatomy_pose",
+      "severity": "blocking",
+      "observed": "Torso/thighs inflated; shins foreshortened; knees and ankles above source targets; hands poorly readable.",
+      "cause": "Screen-to-world linear Z seed was not perspective fitted; tubular torso and limb lofts lack garment boundaries."
+    },
+    {
+      "group": "lighting_material",
+      "severity": "blocking",
+      "observed": "Large grey concentric bands, bright left side and dark right edge; missing source warm upper/right rim.",
+      "cause": "Quantized form ramp and wrong world key direction; no active warm grazing rim."
+    },
+    {
+      "group": "face",
+      "severity": "major",
+      "observed": "Head silhouette close but facial features left/down; oversized inward sweat droplets.",
+      "cause": "Orthographic XY-to-sphere mapping does not preserve semantic positions under view direction/yaw."
+    },
+    {
+      "group": "floor_contact",
+      "severity": "blocking",
+      "observed": "Floor grid/crack visibility lost, black region under body, incomplete foot-bank occlusion.",
+      "cause": "Affine design UVs interpolated on perspective projected triangles; foreground contact bank omitted; no dynamic contact shadow."
+    }
+  ],
+  "next_grouped_corrections": [
+    "perspective joint fit with fixed limb lengths and actual clothing boundaries",
+    "continuous form shader plus directional warm rim",
+    "semantic facial surface coordinates",
+    "homogeneous design-UV reconstruction and mesh-driven floor AO",
+    "retain authored V1 chalk and bank with explicit depth roles"
+  ],
+  "graphics_gate": false,
+  "motion_gate": "NOT_TESTED",
+  "full_video_gate": "NOT_TESTED",
+  "new_final_frame_count": 0,
+  "not_equivalent_to_approval": [
+    "GitHub workflow success",
+    "one armature and53 bones",
+    "reference head-centre projection fit",
+    "successful .blend write"
+  ]
+}
