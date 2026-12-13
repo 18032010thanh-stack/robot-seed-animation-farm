@@ -1,0 +1,111 @@
+{
+  "schema": "gravity.rise.r10d.authored-candidate.v1",
+  "date": "2026-12-13",
+  "status": "ISOLATED_NATIVE_GEOMETRY_VERIFIED_NOT_VISUALLY_REVIEWED",
+  "lineage": "V1 R11 + R10C baseline + isolated R10D authored garment correction",
+  "baseline_commit": "119779dc191a26c7f50d97a8a643278868291943",
+  "baseline_render_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "baseline_receipt": "baseline_receipt.json",
+  "baseline_art_copy": "baseline_character_native.py",
+  "candidate_art": "character_native.py",
+  "candidate_art_sha256": "df011162d8d0f6686e51c82ee1a3a418b48a0ea70dd2e2ea2fc814a53ae8db8a",
+  "checker_sha256": "b8aac501bae4540080e797e202747d164fdee1c7a1e2ad8895ae3dbf516347ae",
+  "native_receipt": "native_geometry_receipt.json",
+  "native_receipt_sha256": "3fe398fe932b52bd14dd62db6825cec3161220f9e61e930f8a81a234ed8b17d0",
+  "scope": [
+    "Use the actual posed sleeve endpoint as one junction for the neck and hanging U-cloth visible contours. Preserve the existing safe neck-to-head bridge.",
+    "Retain opaque cloth fills but omit the hidden U closing stroke. Give the later sleeve fill its covering edge; remove the independent protruding loop/cap.",
+    "Add a source-supported underside hem return whose hidden upper boundary is an exact de Casteljau subdivision of the current shirt hem. The primary front owns the common hem stroke.",
+    "Derive the broad force crease and three short marks from the same posed cuff/hem guide; clip all marks to the current front. No new per-frame controls or timing branches."
+  ],
+  "preservation": {
+    "production_runtime_modified": false,
+    "all_recorded_dependency_hashes_unchanged": true,
+    "protected_functions": [
+      "wide_camera",
+      "_world",
+      "wide_layout",
+      "late_load_offsets",
+      "_connected_neck_bridge"
+    ],
+    "foot_and_lower_art_byte_identical": true,
+    "lower_art_sha256": "c36de969b92ff1cd4e9340e06a6212b979e5ab10f8425ca5636ea9e8f7197b45",
+    "head_module_sha256": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+    "head_draw_call_unchanged": true,
+    "camera_and_source_controls_equal_baseline_all60": true,
+    "root_head_and_pose_bone_matrices_unchanged_by_art_build_all60": true
+  },
+  "native_geometry": {
+    "frame_range": [
+      8058,
+      8117
+    ],
+    "frame_count": 60,
+    "blender": "4.3.2",
+    "elapsed_seconds": 280.1233788969994,
+    "image_inputs": 0,
+    "render_calls": 0,
+    "art_objects_range": [
+      103,
+      112
+    ],
+    "total_evaluated_finite_vertices": 5712762,
+    "maximum_reprojection_design_pixels": 8.631674575031098e-05,
+    "maximum_relative_art_area_error": 2.356481648092589e-11,
+    "minimum_inverse_skin_determinant": 0.08000510185956955,
+    "maximum_absolute_bind_coordinate_m": 2.4690864086151123,
+    "maximum_shared_hem_attachment_error": 8.038873388460929e-14,
+    "bone_count": 58,
+    "open_U_ink_has_no_hidden_closing_segment_all60": true
+  },
+  "adjacent_guide_displacement_diagnostic": {
+    "shared_cuff_junction": {
+      "from": 8098,
+      "to": 8099,
+      "distance_design_pixels": 4.501590337928574
+    },
+    "hem_return_tip": {
+      "from": 8098,
+      "to": 8099,
+      "distance_design_pixels": 4.821034768624981
+    },
+    "force_crease_start": {
+      "from": 8098,
+      "to": 8099,
+      "distance_design_pixels": 4.595788614923408
+    },
+    "force_crease_end": {
+      "from": 8098,
+      "to": 8099,
+      "distance_design_pixels": 4.772066235405415
+    }
+  },
+  "measurement_limits": [
+    "Reprojection, finite geometry and exact path attachment are structural checks, not image likeness or motion approval.",
+    "Guide displacements report existing posed controls; their maxima do not establish temporal line stability.",
+    "The authored hem-return proportions and mark strength still require actual same-frame review.",
+    "The broader torso/sleeve silhouette, trouser detail and environment findings are not automatically closed by this isolated correction."
+  ],
+  "integration_state": "WAIT_FOR_ACTUAL_R10C_FULL60_REVIEW_AND_PRESERVED_CHECKPOINT",
+  "actual_next_gate": {
+    "frames": [
+      8058,
+      8087,
+      8117
+    ],
+    "requirements": [
+      "Compare original source, retained actual R10C and actual candidate at identical frames and crops.",
+      "Check no reopened neck gap, no new cuff knot or missing U cloth boundary, and a source-like underside hem return rather than a dangling dark spur.",
+      "Check cuff/hem-driven force marks, upper cloth silhouette and retained face/head/feet; then inspect affected consecutive motion including8060-8065."
+    ]
+  },
+  "quality_gates": {
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "G3_full_film": false,
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "reference_pixels_in_repository": false,
+  "local_image_renders": 0
+}
