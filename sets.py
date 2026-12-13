@@ -5,13 +5,21 @@ import stage as st
 import os,json
 V=Vector
 wall='cbc4b7';dark='252730'
-def env():
+def env(clear=False):
     S=st.S;nt=S.world.node_tree
     t=nt.nodes.new('ShaderNodeTexEnvironment')
     t.image=D.images.load(os.path.abspath('assets/Park.hdr'))
     t.location=(-420,0)
     nt.links.new(t.outputs[0],nt.nodes['Background'].inputs[0])
     nt.nodes['Background'].inputs[1].default_value=.58
+    if clear:
+        sky=nt.nodes.new('ShaderNodeTexEnvironment');sky.image=D.images.load(os.path.abspath('assets/Sky.hdr'))
+        sky.location=(-440,-310)
+        sel=nt.nodes.new('ShaderNodeMixRGB');sel.location=(-105,60)
+        rays=nt.nodes.new('ShaderNodeLightPath');rays.location=(-412,270)
+        nt.links.new(rays.outputs['Is Camera Ray'],sel.inputs[0])
+        nt.links.new(t.outputs[0],sel.inputs[1]);nt.links.new(sky.outputs[0],sel.inputs[2])
+        nt.links.new(sel.outputs[0],nt.nodes['Background'].inputs[0])
     l=D.lights.new('Rim sun','SUN');l.energy=3.4;l.angle=.13;l.color=lin('fff0d8')[:3]
     o=D.objects.new('Sun',l);S.collection.objects.link(o);o.location=(-6,-5,9);look(o,(0,0,0))
 def window(x,y,z,w,h):
@@ -31,13 +39,13 @@ def road(w):
     for x in (-1,1):
         for j in range(12):
             cyl((x*(.5*w+.75),1+j*.3,.29),.031,.65,mat('888e65',.7,0,5),n=9)
-        tree(x*(.5*w+1.9),.9,5.9)
-        tree(x*(.5*w+3.2),4.4,7.9)
+        tree(x*(.5*w+1.9),.9,5.9,True)
+        tree(x*(.5*w+3.2),4.4,7.9,True)
         for j in range(8):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=.36,location=(x*(.5*w+.67),.27+j*.58,.21))
             bpy.context.object.data.materials.append(mat('496332',.84,0,7))
 def exterior(key):
-    env()
+    env(key!='lawn')
     if key=='lawn':
         box((0,2,-.1),(15,32,.18),mat('597934',.88,0,2))
         for i in range(9):box((.5,1.86*i,0),(2.2,1.847,.03),mat('c5bcae',.7,0,5),.005)
@@ -46,6 +54,15 @@ def exterior(key):
         return
     n=dict(double=2,triple=3,shed=1)[key]
     w=n*3.25+.44;road(w)
+    for side in (-1,1):
+        for j in range(15):
+            x=side*(w*.5+1+j*.54)
+            box((x,3.6,.64),(.53,.14,1.29),mat('80705a',.75,0,3),.008)
+        for j in range(3):
+            box((side*(w*.5+3+j*2.8),7,1.6),(2.81,3.74,3.24),mat('b6ae9d',.78,0,3))
+        box((side*(w*.5+5.8),6.8,3.28),(9.3,4.46,.17),'333435')
+    for j in (-1,1):
+        box((j*(w*.5+4.1),-3.86,.026),(6.91,.16,.113),'aeaaa2',.009)
     masonry=mat('e1dccf',.64,0,4)
     wood=mat('a36a45',.68,0,5)
     black=mat('25262b',.33,.64,3)

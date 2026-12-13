@@ -121,7 +121,7 @@ def sunny():
     tree.links.new(ns.new('ShaderNodeTexCoord').outputs['Normal'],a.inputs[0]);tree.links.new(a.outputs[0],r.inputs[0])
     tree.links.new(r.outputs[0],ns['Background'].inputs[0]);ns['Background'].inputs[1].default_value=1.55
 U=random.uniform
-def tree(x,y,h=7):
+def tree(x,y,h=7,fine=False):
     bark=mat('615246',.82,0,3)
     a=Vector((x,y,0));o=a+Vector((.18,0,.43*h))
     rod(a,o,h*.042,bark,12,h*.028)
@@ -133,10 +133,11 @@ def tree(x,y,h=7):
         for k in range(7):
             b=p+Vector((U(-1,1),U(-1,1),U(-.65,.9)))*h*.115
             rod(p,b,.036,bark,5,.012)
-            for i in range(105):
+            for i in range(188 if fine else 105):
                 l=b+Vector((U(-1,1),U(-1,1),U(-1,1)))*h*.105
                 d=Vector((U(-1,1),U(-1,1),U(-1,1)))*h*.023
                 e=Vector((U(-1,1),U(-1,1),U(-1,1)))*h*.019
+                if fine:d*=.73;e*=.367
                 m=len(vs);vs.extend([l-d,l+e,l+d,l-e]);fs.append((m,m+1,m+2,m+3))
     ob=mesh('Leaf canopy',vs,fs)
     for c in ['4f7521','647d25','304d18','8b9c31','335c20']:ob.data.materials.append(mat(c,.84))
