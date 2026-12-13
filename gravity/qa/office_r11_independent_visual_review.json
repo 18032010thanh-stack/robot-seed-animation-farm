@@ -1,0 +1,196 @@
+{
+  "schema": "gravity.qa.office-r11-independent.v1",
+  "status": "G1_BLOCKED_P0_JOINT_DEPTH_OCCLUSION_NOT_FINAL",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "approved_basis": [
+    "docs/approved/APPROVED_FOUNDATION_V2.0.md sections20-21",
+    "docs/approved/R01_R09_AUDIT_AND_R10_SPEC.md Stage1-3"
+  ],
+  "native_run_id": "49090924134",
+  "native_commit": "f0076e31fc02b75155e7f6ef4d21c2021e57a585",
+  "native_source_sha256": "a422b299352eecb20477144cf6f95321d6069ee2c84046d6cbb8f46a49c93539",
+  "frames": [
+    {
+      "frame_zero_based": 309,
+      "png_sha256": "783f5cfaddb34154458dd2b00900c9d49bf5c246fab69b3fcf0f1a697ab7cb19",
+      "receipt": "artifacts/office_r11/b001/outputs/volume-a422b299352eecb2/F000309.json",
+      "matches_native_receipt": true
+    },
+    {
+      "frame_zero_based": 316,
+      "png_sha256": "00bfeb1d5315d6352e2b5cd57248181c562926fecf3db7113a1eb354ae3c42fb",
+      "receipt": "artifacts/office_r11/b001/outputs/volume-a422b299352eecb2/F000316.json",
+      "matches_native_receipt": true
+    },
+    {
+      "frame_zero_based": 330,
+      "png_sha256": "51834c8c585bd4616a9095da03956d00701b3bafcb1a238ef835f3630be2cf84",
+      "receipt": "artifacts/office_r11/b002/outputs/volume-a422b299352eecb2/F000330.json",
+      "matches_native_receipt": true
+    },
+    {
+      "frame_zero_based": 340,
+      "png_sha256": "b4e63d35662f191fa7939f1845b16633aa514c5267432df736cfefb6e5109ac2",
+      "receipt": "artifacts/office_r11/b002/outputs/volume-a422b299352eecb2/F000340.json",
+      "matches_native_receipt": true
+    },
+    {
+      "frame_zero_based": 350,
+      "png_sha256": "a9f7013647aa388257bc9e4a858fb25c7546d2206ee1c9aef8327aefcca1a946",
+      "receipt": "artifacts/office_r11/b003/outputs/volume-a422b299352eecb2/F000350.json",
+      "matches_native_receipt": true
+    }
+  ],
+  "review_method": "Exact original-video frames at identical zero-based F, compared at 1920x1080. Independent native-scene ray queries use saved actual R11 .blend with its recorded 46-frame animation; no image render or current runtime pose setter used.",
+  "errors": [
+    {
+      "id": "OFFICE-R11-P0-DEPTH",
+      "severity": "P0",
+      "root_cause": "Actor world depth was derived from fixed head radius and screen radius without solving room, column, chair and ceiling constraints together. Center projection does not establish visible actor extent.",
+      "evidence": {
+        "309": "Both source-visible tiny bodies disappear behind Floor0 architecture.",
+        "316": "Source-visible protagonist is covered by the foreground chair.",
+        "330": "Hero is mostly covered by Floor1 architecture/column; protagonist head left/right/top extents are also cut even when its center is clear.",
+        "350": "Hero head/halo are covered by Floor2 architecture; protagonist head top is partly cut. This is not a claim that the entire protagonist head is absent."
+      },
+      "required_fix": "Solve per-shot depth and actor scale with fixed exact-frame projection constraints, room/camera/furniture and expected occlusion; then validate evaluated head/halo extents, chest, pelvis and feet across all source-visible frames. Preserve source-authored foreground effects."
+    },
+    {
+      "id": "OFFICE-R11-P1-COMPOSITION",
+      "severity": "P1",
+      "root_cause": "Camera, foreground partition and furniture dimensions/positions have not been jointly matched to the source room. Repeated furniture and simplified sign/back wall amplify the mismatch.",
+      "frames": [
+        309,
+        316,
+        330,
+        340,
+        350
+      ],
+      "required_fix": "Constrain room perspective and foreground desk/partition/chair layout as a shared environment/camera solve, then recheck actor occlusion."
+    },
+    {
+      "id": "OFFICE-R11-P1-ILLUSTRATION",
+      "severity": "P1",
+      "root_cause": "Environment shading and surface organization remain simplified: repetitive flat-bottom clouds, near-uniform dense city horizon, broad warm bands, absent ceiling tile/grid cues and soft lamp pools.",
+      "frames": [
+        309,
+        316,
+        330,
+        340,
+        350
+      ],
+      "required_fix": "Restore source-like value hierarchy, structural ceiling detail, city depth and varied furniture/light patterns through native materials/geometry; do not compensate with arbitrary exposure."
+    }
+  ],
+  "retained_work": [
+    "Native three-floor environment, windows, architecture and furniture primitives remain useful after the joint solve.",
+    "Native protagonist/hero rigs, 46-frame animation and source-space projected tracks are reusable controls; projection alone is not G1 or visible-body proof.",
+    "Existing floor light/crash timing and authored foreground star/wire effects must be checked against their source phases, not excluded as generic obstructions."
+  ],
+  "native_ray_evidence": [
+    {
+      "frame": 309,
+      "actor": "adult_protagonist",
+      "target": "head_front_surface",
+      "first_hit_object": "OFFICE Floor0 architecture and desks",
+      "first_hit_camera_depth_m": 6.1836848706007,
+      "target_camera_depth_m": 37.54774212837219
+    },
+    {
+      "frame": 309,
+      "actor": "adult_protagonist",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor0 architecture and desks",
+      "first_hit_camera_depth_m": 6.0409157276153564,
+      "target_camera_depth_m": 37.73550069332123
+    },
+    {
+      "frame": 309,
+      "actor": "adult_hero",
+      "target": "head_front_surface",
+      "first_hit_object": "OFFICE Floor0 architecture and desks",
+      "first_hit_camera_depth_m": 6.261409804224968,
+      "target_camera_depth_m": 37.68511629104614
+    },
+    {
+      "frame": 309,
+      "actor": "adult_hero",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor0 architecture and desks",
+      "first_hit_camera_depth_m": 6.164158865809441,
+      "target_camera_depth_m": 37.74317908287048
+    },
+    {
+      "frame": 316,
+      "actor": "adult_protagonist",
+      "target": "head_front_surface",
+      "first_hit_object": "OFFICE Floor0 chair 0-0-3.65--1",
+      "first_hit_camera_depth_m": 6.209960099309683,
+      "target_camera_depth_m": 11.174901847727597
+    },
+    {
+      "frame": 330,
+      "actor": "adult_protagonist",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor1 architecture and desks",
+      "first_hit_camera_depth_m": 15.017127975821495,
+      "target_camera_depth_m": 20.702700496651232
+    },
+    {
+      "frame": 330,
+      "actor": "adult_hero",
+      "target": "head_front_surface",
+      "first_hit_object": "OFFICE Floor1 architecture and desks",
+      "first_hit_camera_depth_m": 7.509517038939521,
+      "target_camera_depth_m": 20.582454883493483
+    },
+    {
+      "frame": 330,
+      "actor": "adult_hero",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor1 architecture and desks",
+      "first_hit_camera_depth_m": 7.475435839733109,
+      "target_camera_depth_m": 20.694286907091737
+    },
+    {
+      "frame": 350,
+      "actor": "adult_protagonist",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor2 architecture and desks",
+      "first_hit_camera_depth_m": 8.911710903048515,
+      "target_camera_depth_m": 10.157203048467636
+    },
+    {
+      "frame": 350,
+      "actor": "adult_hero",
+      "target": "head_front_surface",
+      "first_hit_object": "OFFICE Floor2 architecture and desks",
+      "first_hit_camera_depth_m": 9.11060082912445,
+      "target_camera_depth_m": 10.065190240740776
+    },
+    {
+      "frame": 350,
+      "actor": "adult_hero",
+      "target": "head_extent_top",
+      "first_hit_object": "OFFICE Floor2 architecture and desks",
+      "first_hit_camera_depth_m": 8.448189660906792,
+      "target_camera_depth_m": 10.201251223683357
+    }
+  ],
+  "ray_interpretation_limits": [
+    "Raw obstruction rows are geometric queries, not per-frame visual failure classifications.",
+    "Graphic insert313-315 intentionally places native foreground star ahead of actors; source-authored wire shards may also cover the pair. These must be separated from unintended architecture/chair/slab occlusion.",
+    "Head extent rays query points3percent inward from evaluated mesh extrema; center ray alone can miss a partial head cut."
+  ],
+  "gates": {
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "scene_specific_completeness": false,
+    "G3_full_film": false,
+    "diagnostic_motion_scope": "Correct the P0 key visibility failures first. A limited diagnostic sequence may investigate a remaining system question but cannot establish production approval.",
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "local_render_calls": 0,
+  "reference_pixels_committed": false
+}

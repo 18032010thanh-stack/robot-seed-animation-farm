@@ -1,0 +1,60 @@
+{
+  "schema": "gravity-office-visual-review/1",
+  "round": "R11 actual GitHub",
+  "native_commit": "f0076e31",
+  "run": 49090924134,
+  "status": "FAIL_P0_OCCLUSION",
+  "render_evidence": [
+    {
+      "frame": 309,
+      "artifact": "OFFICE_R11_FRAME_000309.png",
+      "sha256": "783f5cfaddb34154458dd2b00900c9d49bf5c246fab69b3fcf0f1a697ab7cb19"
+    },
+    {
+      "frame": 316,
+      "artifact": "OFFICE_R11_FRAME_000316.png",
+      "sha256": "00bfeb1d5315d6352e2b5cd57248181c562926fecf3db7113a1eb354ae3c42fb"
+    },
+    {
+      "frame": 330,
+      "artifact": "OFFICE_R11_FRAME_000330.png",
+      "sha256": "51834c8c585bd4616a9095da03956d00701b3bafcb1a238ef835f3630be2cf84"
+    },
+    {
+      "frame": 340,
+      "artifact": "OFFICE_R11_FRAME_000340.png",
+      "sha256": "b4e63d35662f191fa7939f1845b16633aa514c5267432df736cfefb6e5109ac2"
+    },
+    {
+      "frame": 350,
+      "artifact": "OFFICE_R11_FRAME_000350.png",
+      "sha256": "a9f7013647aa388257bc9e4a858fb25c7546d2206ee1c9aef8327aefcca1a946"
+    }
+  ],
+  "observed_progress": [
+    "Dense native city layers and curved cloud massing are now present.",
+    "Rectangular ceiling fixtures include dark rows.",
+    "Two-tone worktop pigments and broad shared light shapes exist."
+  ],
+  "p0_system_errors": [
+    "F309 complete pair hidden by ceiling/architecture.",
+    "F316 main body/head blocked by incorrect chair placement.",
+    "F330 hero hidden behind near column, main head clipped by header.",
+    "F350 both heads/halo intersect/are occluded by ceiling.",
+    "Fixed 0.30m head radius converted screen size directly to depth; screen-center equality did not prove visibility."
+  ],
+  "other_errors": [
+    "F340 camera/furniture calibration gives wrong partition slope and near furniture layout.",
+    "Floor40 foreground bank too wide; sign/drawing and plant still differ.",
+    "Source cracks cover large glazing panels; native radial growth at onset is too small.",
+    "Native cloud lower wash is too flat and interior patches are too round/regular."
+  ],
+  "repair_plan": [
+    "Solve pair depth and uniform illustration scale jointly from source size and native room visibility; preserve real environment occlusion.",
+    "Audit head extents, halo, chest, pelvis, arms and feet for all46 scene.frame_set-only states.",
+    "Refit window rail landmarks consistently, then camera plus real furniture dimensions/layout.",
+    "Recompare actual GitHub images and continuous motion before any pass."
+  ],
+  "reference_pixels_in_render": 0,
+  "local_render_invoked": false
+}

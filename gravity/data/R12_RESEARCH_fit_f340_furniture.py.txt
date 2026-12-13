@@ -1,0 +1,25 @@
+import numpy as np,json
+from scipy.optimize import least_squares
+exec(open('/workspace/scratch/0caf86e1af75/office_research/refit_source340_consistent.py').read().split('# Same rail center')[0])
+c=json.load(open('/workspace/scratch/0caf86e1af75/office_research/camera340_measured_True.json'))['camera'];p=np.array(c[:7]);p[2]+=.24
+# Quantities inferred from true source appearance and standard office scale.
+# Near/far privacy divider upper edge; near left worktop corner; visible rear
+# edge of first table; these are candidate manual correspondences, not QA.
+source=np.array([[1078,840],[1675,734],[653,1038],[1686,851]])
+def pts(a):
+ x,y,length,width,part_z,top_z=a
+ return np.array([[x,y,part_z],[x,y+length,part_z],[x-width/2,y,top_z],[x,y+length,top_z]])
+r=least_squares(lambda a:(project(p,pts(a))-source).ravel(),[4.60,.53,4.2,2.45,1.435,.76],bounds=([3,-2,2,1.5,1.1,.6],[6,3,8,3.5,1.6,1]),loss='soft_l1',f_scale=4,max_nfev=5000)
+a=r.x
+print('camera',p.tolist(),'window_pitch',c[7]);print('furniture',a.tolist(),'projection',project(p,pts(a)).tolist(),'resid',r.fun.tolist())
+# Fit source column in source physical height for the revised camera.
+src=np.array([[1323,457],[1407,447],[1437,462],[1344,477]])
+def col(v):
+ x,y,w,d=v;z=3.94;return np.array([[x-w/2,y-d/2,z],[x+w/2,y-d/2,z],[x+w/2,y+d/2,z],[x-w/2,y+d/2,z]])
+best=None
+# Use top-loop ordered corners; perspective order must be kept explicit.
+for shift in range(4):
+ rr=least_squares(lambda v:(project(p,col(v))-np.roll(src,shift,axis=0)).ravel(),[1.35,10.6,.78,.9],bounds=([.4,4,.4,.4],[3,20,1.2,1.5]),loss='soft_l1',f_scale=4,max_nfev=3000)
+ if best is None or np.linalg.norm(rr.fun)<best[0]:best=(np.linalg.norm(rr.fun),rr.x,project(p,col(rr.x)))
+print('column',best[0],best[1].tolist(),best[2].tolist())
+json.dump({'source_frame':340,'camera':p.tolist(),'window_height_offset':.24,'window_pitch':c[7],'furniture_parameters_x_y_length_width_partition_z_top_z':a.tolist(),'furniture_source':source.tolist(),'furniture_projected':project(p,pts(a)).tolist(),'column_parameters':best[1].tolist(),'column_source':src.tolist(),'column_projected':best[2].tolist(),'status':'scratch only; requires native GitHub proof'},open('/workspace/scratch/0caf86e1af75/office_research/candidate_f340_joint_layout.json','w'),indent=2)

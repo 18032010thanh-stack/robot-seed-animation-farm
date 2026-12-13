@@ -1,0 +1,137 @@
+{
+  "schema": "gravity.qa.r10c-rise-independent.v1",
+  "status": "THREE_KEY_IMPROVEMENT_VERIFIED_FULL60_DIAGNOSTIC_ONLY_NOT_G1_PASS",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "native_run_id": "49091473083",
+  "native_commit": "119779dc191a26c7f50d97a8a643278868291943",
+  "native_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "frames": [
+    {
+      "frame_zero_based": 8058,
+      "native_png_sha256": "b2a29021353bede81bacc5e6e4c8c4b63ca36914b10627062a6dd296098b62af",
+      "native_receipt": "artifacts/r10c/b001/outputs/volume-73809edbecdfdd8f/F008058.json",
+      "matches_native_receipt": true,
+      "reference_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "previous_r10b_png_sha256": "2b8390f0c3c64cd3b281fc8d6cd7290694f8c440431211deccdff935edeb8a44",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "frame_zero_based": 8087,
+      "native_png_sha256": "6217aa2a1fb2f68b7941e5ca9f013d3bf02fd2e23b4dcc4da0cc29ace5f9dfb5",
+      "native_receipt": "artifacts/r10c/b002/outputs/volume-73809edbecdfdd8f/F008087.json",
+      "matches_native_receipt": true,
+      "reference_png_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+      "previous_r10b_png_sha256": "8cb4b4e28c07333bc022e5c33e6956bf3ba385d482827ff95b7b05021cf329b0",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "frame_zero_based": 8117,
+      "native_png_sha256": "74dca0ef91cbd65c0f94a2a694ee1924bc2e13a57c5d8dfc2c51eefa1e7c7ea2",
+      "native_receipt": "artifacts/r10c/b003/outputs/volume-73809edbecdfdd8f/F008117.json",
+      "matches_native_receipt": true,
+      "reference_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "previous_r10b_png_sha256": "339d5e6bd205e6808cbcd96ee442c70c66bce1bcff3f995137ce6b335cc8abcd",
+      "size": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "approved_gate_basis": [
+    "docs/approved/APPROVED_FOUNDATION_V2.0.md sections20-21",
+    "docs/approved/R01_R09_AUDIT_AND_R10_SPEC.md Stage1-3"
+  ],
+  "comparison_method": "Exact same zero-based F, original reference at 1920x1080, actual GitHub native PNG and previous actual R10B. Retained legacy R11 style evidence remains secondary to original source. No temporal shift, no fitted comparison scale, no source pixels in render.",
+  "visually_verified_progress": [
+    {
+      "component": "Face ownership",
+      "evidence": "The overlapping second brow/eye set seen in R10B is absent at all three keys. The three expected expression phases remain readable.",
+      "scope": "Only these stills; transition continuity is unreviewed."
+    },
+    {
+      "component": "Neck and shoulder continuity",
+      "evidence": "The old background gap between the near shoulder and head is closed at 8058,8087,8117. The warm shoulder-to-neck rim now connects beneath the head.",
+      "scope": "A local shoulder/collar kink remains; the full motion and outline stability are unreviewed."
+    },
+    {
+      "component": "Head shadow crescent",
+      "evidence": "The left-and-lower cool shadow boundary now follows the observed source head form more closely at all three keys, including holdout8117.",
+      "scope": "Improved source correspondence, not a whole-frame G1 PASS."
+    },
+    {
+      "component": "Hybrid figure recovery",
+      "evidence": "The retained V1 art preserves readable crouch, hands, sleeves, trousers, expression and drawn line character through the three integrated native images. No new anatomy separation or spike is visible at the inspected keys.",
+      "scope": "No claim of complete deformation, contact, parallax or other-camera validation."
+    }
+  ],
+  "remaining_issues": [
+    {
+      "id": "RISE-R10C-P1-CLOTH-CONTOUR",
+      "severity": "P1",
+      "frames": [
+        8058,
+        8087,
+        8117
+      ],
+      "observation": "The near sleeve/neck contour has a small hard kink/overdraw at the join. Shirt body, sleeve shape and force folds still differ visibly from source, particularly the diagonal hem and front-body tension structure.",
+      "system_fix_direction": "Review shared sleeve-neck contour ownership and garment/torso warp with the source force-fold design. Preserve valid root, head and camera placement.",
+      "classification_limit": "No current evidence that the small join kink is a P0 anatomical hole; inspect it in the continuous motion before grouping the correction."
+    },
+    {
+      "id": "RISE-R10C-P1-GROUND-SHADOW",
+      "severity": "P1",
+      "frames": [
+        8058,
+        8087,
+        8117
+      ],
+      "observation": "A dense rounded dark shadow extends in front of the feet; its weight and separation differ from the source graphic ground contact, ring and cracks. The pale light pool is also overly dominant.",
+      "system_fix_direction": "Audit support visibility, shadow casting geometry, contact AO and light placement together. Do not move the actor/camera to conceal a shading problem.",
+      "classification_limit": "Still comparison does not prove foot sliding or physical penetration. Those are explicit full60 diagnostic checks and would be P0 if found."
+    },
+    {
+      "id": "RISE-R10C-P1-ENVIRONMENT-STYLE",
+      "severity": "P1",
+      "frames": [
+        8058,
+        8087,
+        8117
+      ],
+      "observation": "Floor line/grunge/crack organization, light pool/value hierarchy, wall wear, panel detail and some perspective features remain visibly different from the exact source.",
+      "system_fix_direction": "Treat the shared room/floor material-light-layout system as one correction after motion evidence, rather than patch each frame."
+    }
+  ],
+  "gates": {
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "G3_full_film": false,
+    "scene_specific_completeness": false,
+    "new_P0_confirmed_in_three_reviewed_keys": false,
+    "full60_diagnostic_recommended": true,
+    "full60_diagnostic_range": [
+      8058,
+      8117
+    ],
+    "full60_frame_count": 60,
+    "full60_fps": 30,
+    "diagnostic_rationale": "Key regressions that prevented meaningful motion inspection are visibly improved and no new P0 is identified in the three stills. The exact 60-frame RISE diagnostic is needed to evaluate shared bridge/face/FX/ground continuity. This is evidence collection for the existing shot, not G1 approval, completed G2, family expansion or final production.",
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "required_motion_review": [
+    "All60 consecutive frames at original30FPS, then risk frames8060-8065 for deformation and shoulder/neck seam.",
+    "Facial expression/eyelid/brow continuity, single feature ownership and left-bottom crescent stability across all60.",
+    "Sleeve/neck contact, hands, trouser silhouette, hem deformation and line stability without temporal popping.",
+    "Ground anchoring/foot contact, shadow consistency, chalk arrows/bone overlay and particle onset/occlusion/timing.",
+    "Retain the source-hash native scene and receipts before grouped followup changes."
+  ],
+  "next_action": "Render and inspect the exact60-frame diagnostic only; retain P1 errors and all quality gates false. Do not expand production or overwrite the reviewed source before its motion checkpoint is archived.",
+  "local_image_render_calls": 0,
+  "reference_pixels_committed": false
+}

@@ -30,7 +30,7 @@ from volumetric.materials import linear_rgba
 
 ROOT = Path(__file__).resolve().parent
 CONTRACT_PATH = ROOT / "data" / "office_309_354.json"
-VERSION = "office_native_r11_1"
+VERSION = "office_native_r12_1"
 FRAME_SCOPE = (309, 354)
 REFERENCE_SHA256 = "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b"
 INK = "3d354f"
@@ -330,23 +330,26 @@ def _fixture(collection, mats, name, center, halo_material, *, lit=True, size=(.
     return [obj,h]
 
 
-def _table_bank(b, x, y, z, *, length=6.5, warmth=False):
+def _table_bank(b, x, y, z, *, length=6.5, width=2.75, top=.76,
+                divider_top=1.435,back_top=None,warmth=False):
     # The two sides have distinct source pigments; a whole tan table erased
     # the source's cool left worktop and warm right worktop separation.
-    b.box((x-.6875,y+length/2,z+.76),(1.375,length,.075),4,edge=0)
-    b.box((x+.6875,y+length/2,z+.76),(1.375,length,.075),5 if warmth else 4,edge=0)
+    b.box((x-width/4,y+length/2,z+top),(width/2,length,.075),4,edge=0)
+    b.box((x+width/4,y+length/2,z+top),(width/2,length,.075),5 if warmth else 4,edge=0)
     # Opposing under-desk panels and metal runners are actual depth geometry.
     for side in (-1,1):
-        b.box((x+side*1.18,y+length/2,z+.38),(.055,length-.12,.69),6,edge=0)
+        b.box((x+side*(width/2-.195),y+length/2,z+top/2),(.055,length-.12,top-.07),6,edge=0)
         for yy in (y+.18,y+length-.18):
-            b.box((x+side*1.1,yy,z+.10),(.12,.52,.07),2,edge=0)
-    b.box((x,y+length/2,z+1.10),(.055,length,.67),6,edge=0)
+            b.box((x+side*(width/2-.275),yy,z+.10),(.12,.52,.07),2,edge=0)
+    divider_low=top+.005;divider_height=divider_top-divider_low
+    b.box((x,y+length/2,z+(divider_top+divider_low)/2),(.055,length,divider_height),6,edge=0)
     for yy in (y+length,):
-        b.box((x,yy,z+1.10),(2.75,.055,.67),7,edge=0)
+        back=divider_top if back_top is None else back_top
+        b.box((x,yy,z+(back+divider_low)/2),(width,.055,back-divider_low),7,edge=0)
     # Small attached paper rectangles have thinner colored edges than props.
-    for i in range(7):
-        yy = y+.50+i*.77
-        zz = z+1.08+(.12 if i%2 else -.10)
+    for i in range(max(3,int(length/.85))):
+        yy = y+.45+i*.77
+        zz = z+divider_low+divider_height*.5+(.10 if i%2 else -.09)
         sx = x-.030
         w,h = (.11,.20) if i%3 else (.16,.23)
         points=[(sx,yy-w/2,zz-h/2),(sx,yy+w/2,zz-h/2),
@@ -402,11 +405,14 @@ def _build_floor(state, level):
     collection,mats=state['collection'],state['materials']
     z=-4.5*level
     corridor=level==1
+    lower=level==2
+    ceiling_height=3.94 if lower else 3.7
+    window_pitch=1.7028142104 if lower else 2.4
     b=_Mesh(mats)
     # Open front edge is a deliberate cutaway needed to see the lower storey
     # through the source slab transition. It never uses a reference plate.
     b.box((10.75,38.25,z-.12),(21.5,79.5,.24),16)
-    b.box((10.75,38.25,z+3.74),(21.5,79.5,.08),17)
+    b.box((10.75,38.25,z+ceiling_height+.04),(21.5,79.5,.08),17)
     # Dark structural section crosses the image during each downward wipe.
     # Its depth, seams and light ticks are actual editable 3D geometry.
     if level in (0,1):
@@ -417,50 +423,56 @@ def _build_floor(state, level):
             b.box((x+.55,-1.585,z-.68),(1.05,.018,.075),20)
     # Window wall: repeated real mullions and sill/lintel rails.
     for i in range(-1,34):
-        yy=i*2.4
-        b.box((0,yy,z+1.85),(.18,.13,3.7),1,edge=0,width=.006)
-    for zz,thick in ((.09,.17),(.91,.20),(3.63,.15)):
+        yy=i*window_pitch
+        b.box((0,yy,z+ceiling_height/2),(.18,.13,ceiling_height),1,edge=0,width=.006)
+    for zz,thick in ((.09,.17),(1.15 if lower else .91,.20),(ceiling_height-.07,.15)):
         b.box((0,38.25,z+zz),(.19,79.5,thick),1,edge=0,width=.006)
-    first_col=2.5 if corridor else 10.6
+    first_col=2.5 if corridor else (9.50765 if lower else 10.6)
     for i in range(9):
-        yy=first_col+i*8.4
-        b.box((1.35,yy,z+1.85),(.78,.90,3.7),1,edge=0,width=.009,
+        yy=first_col+i*(5.96 if lower else 8.4)
+        b.box((1.40368 if lower else 1.35,yy,z+ceiling_height/2),
+              (.89746 if lower else .78,.69108 if lower else .90,ceiling_height),1,edge=0,width=.009,
               face_mats=[1,1,21,1,22,1])
     # Three furniture banks, using shared chair/lamp meshes rather than copies
     # of source appearance. Only source-visible layout families are built.
-    centers=(4.80,12.0,18.0) if corridor else (5.65,12.0,18.0)
-    first_y=.60 if corridor else -1.50
+    centers=(4.80,12.0,18.0) if corridor else ((4.47895,10.9,17.2) if lower else (5.65,12.0,18.0))
+    first_y=.60 if corridor else (.68923 if lower else -1.50)
     objects=[]
     for row in range(8):
-        yy=first_y+row*8.4
+        yy=first_y+row*(6.17554 if lower else 8.4)
         for bank,x in enumerate(centers):
             if corridor and bank==1 and row<2:
                 continue  # occupied by the source floor40 wall block
-            _table_bank(b,x,yy,z,warmth=(bank%2==0))
-            for step in (1.0,3.65,5.75):
+            _table_bank(b,x,yy,z,length=4.37554 if lower else 6.5,
+                        width=2.51855 if lower else 2.75,top=.84759 if lower else .76,
+                        divider_top=1.41501 if lower else 1.435,warmth=(bank%2==0))
+            for step in ((.9,2.7) if lower else (1.0,3.65,5.75)):
                 for side in (-1,1):
                     angle=0 if side<0 else math.pi
-                    objects.append(_instance(collection,state['chair_mesh'],
+                    chair=_instance(collection,state['chair_mesh'],
                         f'OFFICE Floor{level} chair {row}-{bank}-{step}-{side}',
-                        (x+side*2.12,yy+step,z),angle))
-            for step in (2.0,5.2):
+                        (x+side*2.12,yy+step+(.90 if level==0 else 0),z),angle)
+                    chair.scale.z=.80 if level==0 else (.95 if lower else 1.)
+                    objects.append(chair)
+            for step in ((1.9,) if lower else (2.0,5.2)):
                 for side in (-1,1):
-                    objects.append(_instance(collection,state['lamp_mesh'],
+                    lamp=_instance(collection,state['lamp_mesh'],
                         f'OFFICE Floor{level} angle lamp {row}-{bank}-{step}-{side}',
-                        (x+side*.85,yy+step,z+.802),0 if side<0 else math.pi))
+                        (x+side*.85,yy+step,z+(.89 if lower else .802)),0 if side<0 else math.pi)
+                    if lower:lamp.scale=(.82,)*3
+                    objects.append(lamp)
     if corridor:
         # Source has a cropped foreground bank in front of the first complete
         # work station. Omitting it exposed a full empty table front at F330.
-        _table_bank(b,4.20,-5.0,z,length=4.70,warmth=True)
+        _table_bank(b,4.20,-5.0,z,length=4.70,width=1.65,back_top=1.56,warmth=True)
         for step in (-3.2,-1.25):
             for side in (-1,1):
                 objects.append(_instance(collection,state['chair_mesh'],
                     f'OFFICE Floor1 foreground chair {step}-{side}',
                     (4.20+side*2.12,step,z),0 if side<0 else math.pi))
-        for side in (-1,1):
-            objects.append(_instance(collection,state['lamp_mesh'],
-                f'OFFICE Floor1 foreground lamp {side}',
-                (4.20+side*.85,-2.0,z+.802),0 if side<0 else math.pi))
+        lamp=_instance(collection,state['lamp_mesh'],'OFFICE Floor1 foreground lamp',
+                       (4.72,.10,z+.802),math.pi)
+        lamp.scale.z=.85;objects.append(lamp)
         _floor40_room(b,z);_plant(b,z)
     # Native diagonal amber pigment on physical surfaces. The stencil pattern
     # represents illustrated light entering repeated windows, not reference RGB.
@@ -470,15 +482,15 @@ def _build_floor(state, level):
         if i>=1:
             b.face([(.101,yy+.02,z+1.04),(.101,yy+.28,z+1.04),(.101,yy+.28,z+3.50),(.101,yy+.02,z+3.50)],23)
     objects.append(b.object(collection,f'OFFICE Floor{level} architecture and desks'))
-    light_x=((3.96,11.25,18.5),(2.559,9.0,15.5),(4.086,11.25,18.5))[level]
-    light_y=(-1.120,-.940,.854)[level]
-    sizes=((.7073,1.6564),(.6746,1.4660),(.7398,1.7247))[level]
-    angle=(-.0162,.03825,.06565)[level]
+    light_x=((3.96,11.25,18.5),(2.559,9.0,15.5),(2.9438064,9.2,15.5))[level]
+    light_y=(-1.120,-.940,1.5996625)[level]
+    sizes=((.7073,1.6564),(.6746,1.4660),(.6851976,1.4829437))[level]
+    angle=(-.0162,.03825,.0369976)[level]
     lit_rows={0,1,2,3,8,9,10} if corridor else {0,1,6,7,8,9,10}
     for row in range(11):
         for x in light_x:
             objects.extend(_fixture(collection,mats,f'OFFICE Floor{level} ceiling panel {x}-{row}',
-                                    (x,light_y+row*6.4,z+3.681),state['halo_material'],
+                                    (x,light_y+row*(5.2 if lower else 6.4),z+ceiling_height-.019),state['halo_material'],
                                     lit=row in lit_rows,size=sizes,angle=angle))
     return objects
 
@@ -615,9 +627,16 @@ def _ray_window(camera,px,py,x=.18):
 
 def _fx_network(state,event):
     mats=state['materials'];level=event['floor'];z=-4.5*level
+    ceiling=3.94 if level==2 else 3.7
     root=bpy.data.objects.new(f'OFFICE impact floor{level}',None)
     state['collection'].objects.link(root)
-    root.location=(.16,event['window_y'],z+event['window_z'])
+    values=_camera_values(state['contract'],event['start']);right,up,forward=_camera_basis(values)
+    origin=Vector(values['position']);focal=1920*values['lens_mm']/36
+    px,py=((890,573),(555,410),(799,302))[level]
+    ray=forward+right*((px-960)/focal)+up*((540-py)/focal)
+    anchor=origin+ray*((.16-origin.x)/ray.x)
+    root.location=anchor
+    impact_height=anchor.z-z
     rng=random.Random(209+level)
     b=_Mesh(mats)
     paths=[]
@@ -631,7 +650,7 @@ def _fx_network(state,event):
             d=length*step/4
             yy=math.cos(angle)*d+rng.uniform(-.24,.24)
             zz=math.sin(angle)*d*.68+rng.uniform(-.14,.14)
-            zz=min(3.54-event['window_z'],max(.12-event['window_z'],zz))
+            zz=min(ceiling-.16-impact_height,max(.12-impact_height,zz))
             pts.append((0,yy,zz))
         paths.append(pts)
         b.polyline(pts,.014+(branch%3)*.005,24)
@@ -649,16 +668,17 @@ def _fx_network(state,event):
         pts=[(0,-w/2,-h/2),(.035,w/2,-h/4),(.018,w/5,h/2)]
         shape.face(pts,22 if i%2 else 23);shape.polyline(pts,.006,24,True)
         shard=shape.object(state['collection'],f'OFFICE floor{level} glass fragment{i}')
+        shard['gravity_expected_foreground_fx']=True
         shard.parent=root;shard.location=(0,yy,zz)
         debris.append({'object':shard,'origin':tuple(shard.location),'velocity':(rng.uniform(.8,3.8),rng.uniform(-1.4,1.4),rng.uniform(-.8,2.8)),
                        'spin':(rng.uniform(-3,3),rng.uniform(-3,3),rng.uniform(-3,3))})
     # Broad native ceiling slash polygons are floor-attached lighting art.
     slash=_Mesh(mats)
     for i in range(9):
-        yy=event['window_y']+rng.uniform(-1,2.0)
+        yy=anchor.y+rng.uniform(-1,2.0)
         end_y=yy+rng.uniform(2,8)
         end_x=rng.uniform(8,19)
-        pts=[(.13,yy,z+3.692),(end_x,end_y,z+3.692),(end_x,end_y+rng.uniform(.18,1.0),z+3.692),(.13,yy+.25,z+3.692)]
+        pts=[(.13,yy,z+ceiling-.008),(end_x,end_y,z+ceiling-.008),(end_x,end_y+rng.uniform(.18,1.0),z+ceiling-.008),(.13,yy+.25,z+ceiling-.008)]
         slash.face(pts,23)
     slashobj=slash.object(state['collection'],f'OFFICE floor{level} impact ceiling slashes')
     return {'root':root,'cracks':crack,'debris':debris,'slashes':slashobj,'event':event}
@@ -812,7 +832,10 @@ def set_frame(state,frame,*,keyframe=False):
     for fx in state['fx']:
         event=fx['event'];active=event['start']<=frame<=event['end'] and not insert
         age=max(0.,(frame-event['start'])/30)
-        growth=min(1.0,.42+age*4.2)
+        # Source already shows a propagated window network on the first
+        # post-insert office frame. A new tiny radial burst at this time was
+        # a different event and did not match the reviewed source.
+        growth=1.0
         fx['cracks'].scale=(1,growth,growth)
         fx['cracks'].hide_render=not active;fx['slashes'].hide_render=not active
         animated.extend([fx['cracks'],fx['slashes']])

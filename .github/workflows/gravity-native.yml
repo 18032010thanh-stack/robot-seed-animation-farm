@@ -176,11 +176,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python control/tools/archive_native_checkpoint.py
+      - name: Preserve opt-in recovered V1 legacy staging separately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python control/tools/archive_recovered_v1.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: gravity-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
-          path: gravity/checkpoint-archive.json
+          path: |
+            gravity/checkpoint-archive.json
+            gravity/recovered-v1-archive.json
           if-no-files-found: ignore
           retention-days: 90
   assemble:

@@ -24,7 +24,7 @@ from volumetric.materials import linear_rgba, add_outline, _make_ink
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'/'office_actors_309_354.json'
-VERSION='office_adult_pair_r10_1'
+VERSION='office_adult_pair_r12_1'
 RADIUS=.30
 # Source-visible hand wraps the rear/near surface of the narrow neck. The
 # old torso-center point was inside the body and overextended the arm on the
@@ -611,6 +611,13 @@ def _pose(actor,grip_world,frame,*,keyframe=False):
                 @Matrix.Rotation(angle,4,'X'))
     else:
         residuals['hands_in_pockets']='SOURCE_AUTHORED_FIXED_POSE'
+        if 326<=frame<=335:
+            # The corridor source shows a left facial profile while the
+            # window-entry shots show the blank rear of the round head.
+            # Turn the actual head bone, retaining the same facial chart.
+            rest=actor['rest_matrices']['head']
+            actor['pose_targets']['head']=(Matrix.Translation(rest.translation)
+                @Matrix.Rotation(math.radians(30),4,'Z')@rest.to_3x3().to_4x4())
     for name in actor['pose_targets']:
         if name.startswith(('finger','thumb')):
             rest=rig.data.bones[name];parent=rest.parent
@@ -674,8 +681,15 @@ def set_frame(pair,frame,*,keyframe=False):
     x,y,r=_track(pair['head_track'],frame);hx,hy=_track(pair['contract']['hero_head_track'],frame)
     focal=1920*camera.data.lens/camera.data.sensor_width
     insert=313<=frame<=315
-    depth=.42 if insert else focal*RADIUS/r
-    scale=depth*r/(focal*RADIUS) if insert else 1.
+    nominal_depth=focal*RADIUS/r
+    stage=pair['contract'].get('stage_depth_track',{})
+    depth=.42 if insert else float(stage.get(str(frame),nominal_depth))
+    # The reference is an illustrated stage. Its screen size cannot uniquely
+    # determine metric depth: fixed-radius depth put the R11 heads through
+    # ceilings and bodies behind source-foreground furniture. Solve scale
+    # WITH visibility-constrained world depth while retaining the same adult
+    # anatomy, actual geometry, rig and grip, and real scene occlusion.
+    scale=depth*r/(focal*RADIUS)
     protagonist=pair['protagonist'];hero=pair['hero']
     head_world=_camera_point(camera,x,y,depth)
     hero_world=_camera_point(camera,hx,hy,depth)
@@ -726,11 +740,85 @@ def set_frame(pair,frame,*,keyframe=False):
              'protagonist_world_head':list(ph),'hero_world_head':list(hh),
              'native_grip_neck_gap_m':(actual_grip-grip).length,'pose_residuals':pose_receipts,
              'neck_grip_local_surface_target':list(NECK_GRIP_LOCAL),
+             'native_stage_depth_m':depth,'native_uniform_illustration_scale':scale,
+             'nominal_fixed_radius_depth_m':nominal_depth,
              'graphic_insert':insert,'source_occlusion_hidden':hidden,'actors_renderable':True,
              'actor_design':'INDEPENDENT_ADULT_PAIR_NOT_CUP_CHILD','visual_status':'UNRENDERED_NOT_APPROVED',
              'motion_status':'NOT_VISUALLY_APPROVED'}
     pair['frame_state']=receipt
     return receipt
+
+
+def audit_scene_visibility(scene,frame=None):
+    """Read evaluated native geometry, including head extents, after frame_set.
+
+    No setter, render, visibility override, source image or composited actor
+    layer is used. Expected native graphic/star/shard foreground is reported
+    separately. Architecture/chairs/columns are never ignored.
+    """
+    from bpy_extras.object_utils import world_to_camera_view
+    if frame is not None:scene.frame_set(int(frame))
+    bpy.context.view_layer.update();deps=bpy.context.evaluated_depsgraph_get()
+    camera=scene.camera;origin=camera.matrix_world.translation
+    forward=camera.matrix_world.to_quaternion()@Vector((0,0,-1));rows=[]
+    def owner(obj):
+        while obj:
+            if obj.type=='ARMATURE':return obj.name
+            obj=obj.parent
+        return None
+    for rig in [o for o in scene.objects if o.type=='ARMATURE' and o.get('gravity_actor_version')]:
+        children=list(rig.children_recursive)
+        heads=[o for o in children if 'circular adult head' in o.name or 'anatomical human head' in o.name]
+        if not heads:continue
+        head=heads[0];targets=[('head_center',head.matrix_world.translation.copy())]
+        evaluated=head.evaluated_get(deps);mesh=evaluated.to_mesh()
+        points=[evaluated.matrix_world@v.co for v in mesh.vertices];evaluated.to_mesh_clear()
+        projected=[world_to_camera_view(scene,camera,p) for p in points]
+        for label,axis,sign in (('left',0,1),('right',0,-1),('top',1,-1),('bottom',1,1)):
+            i=min(range(len(points)),key=lambda k:sign*projected[k][axis])
+            targets.append(('head_extent_'+label,points[i].lerp(head.matrix_world.translation,.03)))
+        for name,kind in (('chest','head'),('pelvis','head'),('upper_arm.L','head'),
+                          ('forearm.L','head'),('hand.L','tail'),('shin.L','tail'),('shin.R','tail'),
+                          ('foot.L','tail'),('foot.R','tail')):
+            bone=rig.pose.bones.get(name)
+            if bone:targets.append((name+'_'+kind,rig.matrix_world@getattr(bone,kind)))
+        for halo in [o for o in children if 'vertical fine halo' in o.name]:
+            evaluated=halo.evaluated_get(deps);mesh=evaluated.to_mesh()
+            points=[evaluated.matrix_world@v.co for v in mesh.vertices];evaluated.to_mesh_clear()
+            projected=[world_to_camera_view(scene,camera,p) for p in points]
+            for label,axis,sign in (('left',0,1),('right',0,-1),('top',1,-1),('bottom',1,1)):
+                i=min(range(len(points)),key=lambda k:sign*projected[k][axis]);targets.append(('halo_'+label,points[i]))
+        for label,target in targets:
+            ray=target-origin;distance=ray.length;direction=ray.normalized();offset=0.;first=None
+            for iteration in range(40):
+                hit,location,normal,index,obj,matrix=scene.ray_cast(deps,origin+direction*offset,direction,distance=max(0.,distance-offset+.002))
+                if not hit:break
+                hitdistance=(location-origin).length
+                if obj.hide_render or not obj.visible_camera or 'ceiling glow' in obj.name:
+                    offset=hitdistance+.0001
+                    if offset>=distance:break
+                    continue
+                first=(location,obj,hitdistance);break
+            screen=world_to_camera_view(scene,camera,target);onscreen=0<=screen.x<1 and 0<=screen.y<1 and screen.z>0
+            row={'frame':scene.frame_current,'actor':rig.get('gravity_body_design'),
+                 'target':label,'actor_hidden':bool(head.hide_render),'onscreen':onscreen,
+                 'screen_xy':[screen.x*1920,(1-screen.y)*1080],
+                 'target_camera_depth_m':ray.dot(forward),'environment_obstruction_before_target':False}
+            if first:
+                location,obj,hitdistance=first;actor_owner=owner(obj)
+                expected_fx=(obj.name.startswith('OFFICE native impact star')
+                             or bool(obj.get('gravity_expected_foreground_fx')))
+                row.update(first_hit_object=obj.name,first_hit_actor_rig=actor_owner,
+                           first_hit_camera_depth_m=(location-origin).dot(forward),
+                           first_hit_distance_before_target_m=distance-hitdistance,
+                           expected_foreground_fx=expected_fx,
+                           environment_obstruction_before_target=bool(hitdistance<distance-.001 and not actor_owner and not expected_fx))
+            rows.append(row)
+    visible=[r for r in rows if not r['actor_hidden'] and r['onscreen']]
+    blocked=[r for r in visible if r['environment_obstruction_before_target']]
+    return {'frame':scene.frame_current,'visible_sample_count':len(visible),
+            'unexpected_environment_blocked_count':len(blocked),'samples':rows,
+            'status':'NATIVE_RAY_VISIBILITY_ONLY_NOT_VISUAL_APPROVAL','render_invoked':False}
 
 
 def validate(pair):

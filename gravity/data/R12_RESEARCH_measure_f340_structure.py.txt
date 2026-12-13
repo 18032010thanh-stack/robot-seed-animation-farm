@@ -1,0 +1,44 @@
+from PIL import Image,ImageDraw
+import numpy as np,json
+from scipy.optimize import least_squares
+im=np.asarray(Image.open('/workspace/scratch/0caf86e1af75/office_source/F000340.png'))[:,:,:3].astype(float)
+Y=im.mean(2)
+# Robust pixel observations are analysis only; no module reads source images.
+def fit_line(points,typ='yx'):
+ xy=np.array(points);x,y=xy[:,0],xy[:,1];r=least_squares(lambda p:p[0]+p[1]*x-y,[120,.29],loss='soft_l1',f_scale=1)
+ return r.x
+rail=[]
+for x in range(20,1300,3):
+ yy=np.arange(round(118+.293*x)-7,round(118+.293*x)+8);v=Y[yy,x];y=yy[np.argmin(v)];rail.append((x,float(y)))
+btop,mtop=fit_line(rail)
+sill=[]
+for x in list(range(215,490,3))+list(range(575,660,3)):
+ yy=np.arange(round(795-.056*x)-6,round(795-.056*x)+7);v=Y[yy,x];sill.append((x,float(yy[np.argmax(v)])))
+bsill,msill=fit_line(sill)
+print('rail',btop,mtop,'sill',bsill,msill)
+seeds=[(215,-.12,35,245,760),(582,-.065,30,330,730),(813,-.02,25,410,710),(966,.03,21,460,710),(1088,.05,21,510,710),(1198,.055,20,530,700)]
+result=[]
+for j,(a,b,w,y0,y1) in enumerate(seeds):
+ points=[]
+ for y in range(y0,y1,5):
+  center=a+b*y;lo=max(1,round(center-w/2-8));hi=min(1918,round(center+w/2+8));v=Y[y-2:y+3].mean(0);d=v[2:]-v[:-2]
+  xleft=np.arange(lo,round(center-2));xright=np.arange(round(center+2),hi)
+  if len(xleft)==0 or len(xright)==0:continue
+  left=int(xleft[np.argmax(d[xleft-1])]);right=int(xright[np.argmin(d[xright-1])])
+  if d[left-1]>8 and d[right-1]<-8:points.append((y,(left+right)/2))
+ if len(points)<5:continue
+ # x=a+b*y
+ aa,bb=fit_line(points)
+ points2=[(yy,xx) for yy,xx in points if abs(aa+bb*yy-xx)<4]
+ aa,bb=fit_line(points2)
+ topx=(aa+bb*btop)/(1-bb*mtop);topy=btop+mtop*topx
+ sillx=(aa+bb*bsill)/(1-bb*msill);silly=bsill+msill*sillx
+ result.append({'column':j,'points_kept':len(points2),'centerline_x_a_plus_b_y':[float(aa),float(bb)],'top':[float(topx),float(topy)],'sill':[float(sillx),float(silly)],'pixels':points2})
+ print(j,result[-1]['centerline_x_a_plus_b_y'],result[-1]['top'],result[-1]['sill'])
+out={'frame':340,'rail_y_a_plus_b_x':[float(btop),float(mtop)],'sill_y_a_plus_b_x':[float(bsill),float(msill)],'landmark_convention':'Top outer rail z3.7; sill upper bright edge z1.01; mullion face center from paired color gradients','columns':result}
+open('/workspace/scratch/0caf86e1af75/office_research/measured_f340_structure.json','w').write(json.dumps(out,indent=2))
+p=Image.fromarray(im.astype('uint8'));d=ImageDraw.Draw(p)
+for row in result:
+ for y,x in row['pixels']:d.ellipse((x-2,y-2,x+2,y+2),fill='#e83a39')
+ for x,y in [row['top'],row['sill']]:d.ellipse((x-4,y-4,x+4,y+4),fill='#ffff30')
+p.save('/workspace/scratch/0caf86e1af75/office_research/F340_measurement_overlay.png')
