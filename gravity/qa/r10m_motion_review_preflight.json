@@ -1,0 +1,231 @@
+{
+  "schema": "gravity.qa.r10m-motion-review-preflight.v1",
+  "status": "EXISTING_EXPECTATIONS_PREPARED_ACTUAL_NATIVE_REVIEW_PENDING",
+  "native_run_id": 49092440361,
+  "native_commit": null,
+  "native_source_sha256": null,
+  "reference": {
+    "canonical_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "source_frame_range": [
+      8058,
+      8117
+    ],
+    "count": 60,
+    "fps": 30,
+    "local_frame_equation": "source_frame = 8058 + local_frame",
+    "local_first_last_pts_seconds": [
+      0,
+      1.9666666666666666
+    ],
+    "picture_span_if_each_frame_has_one_30fps_duration_seconds": 2.0,
+    "duration_interpretation": "Original derived clip preserved60 decoded frames but reported its last PTS as duration. The CFR diagnostic now has2.000000s duration and60 frames at30FPS; frame-index mapping remains8058+n.",
+    "initial_private_clip": "private_qa/RISE_REFERENCE_F008058_F008117_SILENT.mp4",
+    "initial_video_tool_metadata": {
+      "source_fps": 30,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration_seconds_reported": 1.9666666666666666,
+      "has_audio": false
+    },
+    "private_clip": "private_qa/RISE_REFERENCE_F008058_F008117_CFR.mp4",
+    "private_clip_sha256": "2c24d81e0a34eb7da93e6c72a81d0ad25d5380086432646d3e61e3931418a3d8",
+    "CFR_diagnostic": {
+      "duration_seconds": 2.0,
+      "source_fps": 30,
+      "size": [
+        1920,
+        1080
+      ],
+      "has_audio": false,
+      "root_decoded_frame_count_verified": 60,
+      "pixel_authority": "Original reference MP4 and exact original-source PNGs remain authoritative. CFR re-encode is for order/time playback and may change compressed pixel values."
+    }
+  },
+  "frozen_basis": {
+    "rise_motion_expectations.md": "5e8635358b873e69f5ccd5849fe41fa0d07f8fa8164ed2dcbdd3fbb921e44806",
+    "rise_timing.md": "37b6c1de64bef05299176cde343732618d1e465fa24389e60e5781a2d532b86d"
+  },
+  "native_provenance_checks": [
+    "Verify run/commit/source identity, complete consecutive frame IDs8058..8117, each PNG SHA against its native receipt,1080p30 and no reference image inputs.",
+    "Verify assembled native MP4 SHA/decoded frame coverage against its completion manifest. Equal neighboring frame hashes alone do not establish a faulty duplicate; a held source pose can be intentional.",
+    "Keep actual R10M evidence separate from isolated R10D art/floor candidates, which are not active in this run."
+  ],
+  "review_windows": [
+    {
+      "id": "M01_BODY_CAMERA_CONTACT",
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "local_frame_range": [
+        0,
+        59
+      ],
+      "local_time_first_last_seconds": [
+        0.0,
+        1.9666666666666666
+      ],
+      "expected_from_existing_audit": "Review the entire deeper crouch, loaded fist, elbow/neck continuity, hem/U cloth, planted partly occluded feet, and camera/window drift. This interval does not contain the later upward rise.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M02_NECK_AND_SPIKE_REGRESSION",
+      "source_frame_range": [
+        8060,
+        8065
+      ],
+      "local_frame_range": [
+        2,
+        7
+      ],
+      "local_time_first_last_seconds": [
+        0.06666666666666667,
+        0.23333333333333334
+      ],
+      "expected_from_existing_audit": "Inspect every adjacent frame for a neck gap, isolated dark spur, depth swap, sleeve/arm flattening or garment spike. Repeat connection checks at8074 and8087 and their neighbors.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M03_EARLY_FACE_ORDER",
+      "source_frame_range": [
+        8067,
+        8072
+      ],
+      "local_frame_range": [
+        9,
+        14
+      ],
+      "local_time_first_last_seconds": [
+        0.3,
+        0.4666666666666667
+      ],
+      "expected_from_existing_audit": "8068-8069 eyes lead the mouth;8069 remains open pant.8070 first teeth/angry brows and small vein.8072 formed vein and disappearance of the early large sweat/cheeks.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M04_PARTICLES_TO_BONES",
+      "source_frame_range": [
+        8071,
+        8092
+      ],
+      "local_frame_range": [
+        13,
+        34
+      ],
+      "local_time_first_last_seconds": [
+        0.43333333333333335,
+        1.1333333333333333
+      ],
+      "expected_from_existing_audit": "Sparse particle onset bounded8071-8072; particles dominate through8084. Recognizable bone pieces begin8085, partial at8087, essentially connected by8092.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M05_LABEL_AND_ARROWS",
+      "source_frame_range": [
+        8089,
+        8098
+      ],
+      "local_frame_range": [
+        31,
+        40
+      ],
+      "local_time_first_last_seconds": [
+        1.0333333333333334,
+        1.3333333333333333
+      ],
+      "expected_from_existing_audit": "8090 first x stroke, x by8092;5 draws8093-8095;0 completes8097-8098. Arrow shafts precede arrowheads, complete by8097-8098.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M06_PRESSURE_STREAKS_HEAD_BEAT",
+      "source_frame_range": [
+        8100,
+        8115
+      ],
+      "local_frame_range": [
+        42,
+        57
+      ],
+      "local_time_first_last_seconds": [
+        1.4,
+        1.9
+      ],
+      "expected_from_existing_audit": "Higher-body streaks can begin around8100; foot-region arrival8103, prominent floor group8107-8109, fades through8113-8114 and absent by8115. Head nearly holds8106-8107 then small downward beat8108; curl/rim/features move together.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M07_LATE_FACE_ORDER",
+      "source_frame_range": [
+        8112,
+        8117
+      ],
+      "local_frame_range": [
+        54,
+        59
+      ],
+      "local_time_first_last_seconds": [
+        1.8,
+        1.9666666666666666
+      ],
+      "expected_from_existing_audit": "Lids relax before the mouth;8115 still teeth.8116 first late pant with flat brows and tiny residual sweat. Red vein remains through8117.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M08_COMPLETE_OVERLAY_CONTACT",
+      "source_frame_range": [
+        8098,
+        8117
+      ],
+      "local_frame_range": [
+        40,
+        59
+      ],
+      "local_time_first_last_seconds": [
+        1.3333333333333333,
+        1.9666666666666666
+      ],
+      "expected_from_existing_audit": "Completed porous chalk remains with body/camera relationship maintained; no unintended front/back swap, full opaque glyph pop or substitution of dust for pressure streaks.",
+      "actual_status": "PENDING_NATIVE_ARTIFACT_REVIEW"
+    },
+    {
+      "id": "M09_BATCH_BOUNDARY_REPLAY",
+      "source_frame_pairs": [
+        [
+          8072,
+          8073
+        ],
+        [
+          8087,
+          8088
+        ],
+        [
+          8102,
+          8103
+        ]
+      ],
+      "expected_from_existing_pipeline": "No visibility/surface/FX discontinuity introduced by15-state chunk baking. Compare retained actual R10C keys8058/8087/8117 against same-source R10M keys; investigate real changes, not stochastic pixel differences alone.",
+      "actual_status": "PENDING_ALL_BATCHES"
+    }
+  ],
+  "review_method": [
+    "Use Video Understanding as the primary sequence inspection, with dense30FPS windows for exact transitions. Reuse the already established source timing and keep source/native local indices aligned.",
+    "Review all60 native states and compare the same-frame source where a discrepancy is suspected. Use exact original/native PNGs for small details and the final endpoint if video pagination does not expose it.",
+    "Preserve the full candidate clip and per-frame receipts. Do not shift time, alter playback speed, infer missing source events from sparse overview samples, or treat successful encoding as motion approval."
+  ],
+  "known_P1_not_closed_by_motion": [
+    "Cuff/neck small hook and cloth silhouette/force-fold design from R10C actual review.",
+    "Under-foot dark footprint and floor/room style differences.",
+    "No transfer approval to unrelated camera/resource families."
+  ],
+  "quality_gates": {
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "G3_full_film": false,
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "local_render_calls": 0,
+  "runtime_modified": false
+}

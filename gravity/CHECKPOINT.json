@@ -66,7 +66,7 @@
     "actual_r09": "Seven native images, scenes and common garment cache independently hash-verified and archived. Cache adapter exact, garment construction FAIL; sampled head-color gain is not a shader approval.",
     "actual_r10": "Eleven exact native images independently hash-verified. RISE garment drape improved but art fails; CUP root Action regression isolated and fixed. All native scene artifacts preserved in a verified draft archive.",
     "hybrid_native": "V1 R11 art retained without image inputs, inverse-bound to actual 58-bone rig with nonplanar support, demonstrated bone response and parallax. Three risk states are not full 60-frame artwork and not visual approval.",
-    "office_environment": "R11 adult pair plus revised environment rendered at309/316/330/340/350 and archived. Actual actor occlusion by furniture/ceiling is P0; depth/scale and shared camera/furniture repair under native46frame verification.",
+    "office_environment": "R12 actual309/316/330/340/350 and native archive preserved. The shared depth/scale staging closes sampled environment occlusion. Graphics still fail: hero silhouette/profile, fracture/shards, lower-wall/ceiling and shared moving-camera furniture fit. R13 grouped repair active.",
     "actual_r10b": "Nine actual GitHub frames and draft native checkpoint preserved. CUP root orientation restored at7969/7994; RISE hybrid recovered V1 illustration but exposed legacy neck opening and doubled construction face, addressed by R10C.",
     "actual_r10c": "All3 exact native images SHA verified against receipts. Single face, continuous neck/shoulder and head crescent visibly improved. Residual P1 cloth/contact/room prevents G1 pass; bounded full60 diagnostic is next.",
     "extended_v1_recovery": "Five original V1 staging artifact ZIPs with46 members recovered and hash verified. Legacy Cairo/PIL outputs are evidence only; separate draft archive is requested with next run."
@@ -91,7 +91,7 @@
     "Zero final-approved frames/scenes; full film unproduced; no full-film QA round passed.",
     "R10C has3 actual states only. Full60 native motion not yet rendered/reviewed.",
     "R10B CUP root regression fixed in actual output; hand/palm proportions, grasp and bowl/lighting remain unapproved.",
-    "OFFICE R11 actual5keys fail P0 environment occlusion; R12 fix in development.",
+    "OFFICE R12 actual5keys close prior structural actor occlusion, but G1/G2 remain unpassed; R13 grouped visual repair active.",
     "Production index retains889unimplemented routes; recovered legacy Cairo/PIL is not native final content."
   ],
   "documentation": {
@@ -142,11 +142,17 @@
     "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
     "frames_requested": 60,
     "status": "IN_PROGRESS_FOUR_NATIVE_CHUNKS",
-    "visual_status": "G1_NOT_PASSED_DIAGNOSTIC_ONLY"
+    "visual_status": "G1_NOT_PASSED_DIAGNOSTIC_ONLY",
+    "locally_verified_partial_frames": [
+      8088,
+      8117
+    ],
+    "locally_verified_partial_frame_count": 30,
+    "partial_actual_quality": "F8088-F8102 peer-reviewed no new P0 observed; existing garment/contact P1 persists. Full60 and G2 pending."
   },
   "parallel_office": {
     "status": "R12_FIVE_KEYS_ACTUAL_OCCLUSION_CLOSED_GRAPHICS_NOT_PASSED_R13_GROUPED_REPAIR",
-    "source_sha256": "a422b299352eecb20477144cf6f95321d6069ee2c84046d6cbb8f46a49c93539",
+    "source_sha256": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
     "scope": [
       309,
       354
@@ -162,20 +168,18 @@
     "native_archive": "qa/office_r12_native_archive_verified.json",
     "scene_gate": "NOT_PASSED_ACTOR_PROFILE_SILHOUETTE_FRACTURE_AND_ENVIRONMENT",
     "local_render": false,
-    "run": 49090924134,
-    "commit": "f0076e31fc02b75155e7f6ef4d21c2021e57a585",
-    "technical_render": "SUCCESS",
-    "pending_source_sha256": "c84254652724f9cdef92c065abcb411c43d67c5410aa72c5627f4a99fe27d95b",
+    "run": 49092350137,
+    "commit": "3e480f5d216616632b360b5272921ce40b4e13d8",
+    "technical_render": "ALL5_IMAGES_AND_NATIVE_ARCHIVE_SUCCESS; EXTRA_LEGACY_ARCHIVE_HTTP403",
     "native_evidence": "data/office_actor_native_build_r12.json",
-    "pending_run": 49092350137,
-    "pending_commit": "3e480f5d216616632b360b5272921ce40b4e13d8",
     "actual_frames": [
       309,
       316,
       330,
       340,
       350
-    ]
+    ],
+    "next_revision": "R13_GROUPED_ACTOR_FRACTURE_CAMERA_ENVIRONMENT_REPAIR"
   },
   "root_bake_fix": {
     "status": "NATIVE_SAVE_REPLAY_PASS_AND_ACTUAL_GITHUB_ROOT_ORIENTATION_RESTORED",
@@ -196,5 +200,22 @@
     "archive_payloads": 5,
     "hashed_payload_members": 46,
     "receipt_members": 5
+  },
+  "isolated_r10d_art": {
+    "preserved_commit": "f2b8e185101dc88b7d607736708d0bb3dc5acfcf",
+    "candidate": "research/rise_art_r10d/candidate_receipt.json",
+    "candidate_art_sha256": "df011162d8d0f6686e51c82ee1a3a418b48a0ea70dd2e2ea2fc814a53ae8db8a",
+    "status": "ISOLATED_ALL60_NATIVE_GEOMETRY_CHECKED_NOT_RENDERED_NOT_INTEGRATED",
+    "integration_waits_for": "Actual R10C full60 review and native checkpoint"
+  },
+  "unresolved_camera_causal_probe": {
+    "scope": [
+      8266,
+      8315
+    ],
+    "receipt": "research/chamber_camera_timing_r10/timing_probe_receipt.json",
+    "status": "TIMING_REDUCES_NUMERIC_ROOM_RESIDUALS_BUT_SPATIAL_PATH_OR_TRACKING_STILL_UNRESOLVED",
+    "runtime_changed": false,
+    "gates_passed": false
   }
 }

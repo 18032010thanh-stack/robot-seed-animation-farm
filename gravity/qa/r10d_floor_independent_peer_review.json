@@ -1,0 +1,116 @@
+{
+  "schema": "gravity.qa.r10d-floor-independent-peer.v1",
+  "status": "REASONABLE_BOUNDED_RENDER_EXPERIMENT_NOT_VISUAL_OR_G1_APPROVAL",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reviewed_files": {
+    "README.md": "0120f14093cffb9f27a4e1627edde0bebc34a7a6cd97e143158403b69cd2c3b2",
+    "candidate.py": "c47cc36c97f097c35f4a7a4c9c445745f227e450c6c7dcefa05e4caa563e42a8",
+    "check_native_candidate.py": "c237721577d08e005f4a10cafb77fbb1b8b332a515964d58182a7da12a7bce9a",
+    "contact_field_candidate.json": "3a2622e234d66268397b1e145e6fe35cb9b9f837f363e13897f4ac1289208300",
+    "fit_contact_field.py": "cf5230d06b1c74a313554a61a7b44644465bcd995e5456ddd2eccef7879129c2",
+    "native_candidate_receipt.json": "312d6a731b507e89e71db9b4acd4236dae38849f1b01d450fa2b31f0a62c41b9",
+    "probe_floor_uv.py": "d901883e88c8b428dcc4c3ef01a22a88817edd948981d39a2dd512eb1d421e13"
+  },
+  "actual_input_png_hashes_verified": 3,
+  "supported_reasoning": [
+    "The probe barycentrically interpolates stored BasinFloorDesignUV and ChamberDesignDepth at the actual native mesh ray hit, then divides them. This matches the projective coordinate operation in volumetric.environment._projective_uv.",
+    "The native render uses Standard/None, exposure0, gamma1, supporting conversion of encoded PNG values to linear RGB for the bounded factor-replacement estimate. Alpha/antialiasing and any non-floor contribution still limit exactness.",
+    "Actual R10C reduces additional AO yet retains most of the forward dark patch. Correcting the retained shared pigment footprint is therefore a more directly supported next experiment than adding another dark shadow layer or moving the actor.",
+    "Recomputing the fit from the preserved private samples reproduces the reported five parameters exactly. Fit-only8058 and fit-only8087 solutions remain nearby and improve the same-view8117 holdout under the approximation."
+  ],
+  "fit_sensitivity": {
+    "sample_count": 440,
+    "sample_uv_bounds": [
+      [
+        349.3179626464844,
+        361.74993896484375
+      ],
+      [
+        545.3596801757812,
+        398.25006103515625
+      ]
+    ],
+    "joint_parameters": [
+      437.2012604467661,
+      358.61229425573293,
+      92.83666511230078,
+      17.205873564769462,
+      0.27460430851698087
+    ],
+    "separate_frame_fits": [
+      {
+        "fit": "fit_only8058",
+        "parameters": [
+          437.5582165309417,
+          359.5300572320921,
+          92.42423531599782,
+          15.501369424396394,
+          0.2699869040303444
+        ],
+        "median_abs_rgb_errors": {
+          "8058": 3.0,
+          "8087": 3.0,
+          "8117": 4.0
+        }
+      },
+      {
+        "fit": "fit_only8087",
+        "parameters": [
+          436.9949830292747,
+          358.412418455965,
+          92.88099837798298,
+          17.577032440133145,
+          0.2789300082525202
+        ],
+        "median_abs_rgb_errors": {
+          "8058": 3.0,
+          "8087": 2.7736681494773627,
+          "8117": 3.8037288579677195
+        }
+      }
+    ]
+  },
+  "risks": [
+    {
+      "id": "FLOOR-PEER-P1-UNOBSERVED-FOOTPRINT",
+      "priority": "P1",
+      "finding": "Observed sample v range starts at361.74994, while the proposed center_v is358.61229. The center and back portion of the proposed footprint are outside the sampled floor strip.",
+      "consequence": "The fit cannot validate the new darkening beneath or behind the feet/raised bank. Review full candidate keys and motion; do not infer inner-foot occlusion correctness from the sampled error reduction."
+    },
+    {
+      "id": "FLOOR-PEER-P1-CORRELATED-HOLDOUT",
+      "priority": "P1",
+      "finding": "The two training keys and8117 holdout share the same room, illumination and modest camera movement. Many floor samples are spatially and temporally correlated.",
+      "consequence": "The holdout supports a shared correction within this shot, not a different camera family or an independently recovered physical shadow."
+    },
+    {
+      "id": "FLOOR-PEER-P1-MODEL-LIMIT",
+      "priority": "P1",
+      "finding": "The fit rescales medians from composed PNG patches by a scalar factor. It does not ray-test source visibility or estimate an isolated shadow matte; native paint, transparent layers, AO and antialiasing can depart from this model.",
+      "consequence": "Actual same-frame GitHub render comparison is mandatory. Keep the existing local AO and all actor/camera placement fixed for the canary, so remaining differences can be attributed."
+    },
+    {
+      "id": "FLOOR-PEER-P2-APPLIER-GUARDS",
+      "priority": "P2",
+      "finding": "The applier checks node counts and profile length but not finite positive radii, current baseline parameter values, EASE interpolation or consistency between candidate minimum and profile_brightness. Current checked JSON is valid and hashed.",
+      "consequence": "Before generic reuse or later handoff, add explicit assertions for those trusted-input assumptions. This is not a demonstrated failure of the present candidate."
+    }
+  ],
+  "gate_decision": {
+    "candidate_can_enter_actual_render_experiment": true,
+    "production_runtime_change_performed": false,
+    "G1_graphics": false,
+    "G2_motion_contact_camera": false,
+    "G3_full_film": false,
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "required_actual_review": [
+    "Inspect foot/bank occlusion and the unsampled back/inner footprint, not only the sampled forward strip.",
+    "Compare the darkening center/extent, pale light pool, nearby cracks and fixed far foreground together at8058/8087/8117.",
+    "Check the full source camera drift/pressure-streak interval after motion evidence; keep chalk/FX visibility and contact readable.",
+    "Retain broader floor-mark, wear, lighting and architecture findings even if the scalar footprint improves."
+  ],
+  "runtime_files_changed": [],
+  "local_render_calls": 0
+}
