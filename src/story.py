@@ -375,3 +375,80 @@ def crush(c,f):
  if f<1456:hand(0,0,1)
  else:hand(0,-178,.8);hand(0,91,.85)
  c.restore();dust(c,f,27)
+def story(c,f,layer):
+ ac=layer=='actors';back=layer=='back';front=layer=='front';t=f/30
+ if front:
+  if 820<=f<916 or 946<=f<1034 or 1141<=f<1259 or 1324<=f<1410:
+   dust(c,f,46);glow(c,419+193*sin(t),100,318,'ffd8a6',.082)
+  if 946<=f<970:
+   q=1-ease(f,946,970);cloud(c,487,314,663,154,'bf9b86%02x'%int(155*q))
+  return
+ if f<854:
+  if back:beetle(c,f)
+  else:kid(c,484,231,174+3*sin(t),'stand','closed' if f in range(838,844) else 'flat',.02,t=t,tilt=3.2*sin(f*.2))
+ elif f<916:
+  if back:
+   r=Random(62)
+   for i in range(15):
+    x=r.randint(0,950);y=r.randint(306,517);z=r.randint(48,178)
+    poly(c,[(x-z,584),(x-z*.7,y-26),(x,y-z),(x+z*.5,y),(x+z,596)],'25212caa')
+  if ac:
+   x=491+7*sin(t*4);h=key(f,(854,67),(882,81),(883,99),(915,113));y=key(f,(854,126),(881,115),(883,110),(914,92))
+   m=abs(sin(f*.52))*.62+.06 if 868<=f<888 or 897<=f<916 else .03
+   sun(c,x,y,h,'heart','talk' if m>.06 else 'smile',-.1,2*sin(t*3),t,heart=ease(f,901,910),wink=.96 if 886<f<893 else 0,tilt=10*sin(f*.19),mouth=m)
+ elif f<946:
+  if ac:
+   from action import smoke
+   smoke(c,f,669,343,.29);glow(c,520,186,145,'fff4c6',.35)
+ elif f<985:
+  if back:emergent(c,f)
+  if ac:
+   q=ease(f,946,963);H=57+9*q+7*ease(f,965,984);Y=210-58*q+4*sin(t*11)
+   ell(c,476,390,49,17,'17132292')
+   c.save();c.rectangle(0,0,960,284+q*208);c.clip()
+   kid(c,476,Y,H,'walk' if f<966 else 'stand','flat' if f<971 else 'smirk',0,t=t,step=(f-946)/16);c.restore()
+ elif f<1034:
+  if back:soft(c,lambda q:skyline(q,0),9)
+  elif f<1007:
+   q=ease(f,994,1002);sun(c,480+128*q,176+64*q,285+4*q,'hover','grin',q,14*q,t,tilt=q*18,wink=.3*q)
+  else:
+   q=ease(f,1010,1027);kid(c,467+q*34,281+q*24,313+30*q,'stand','smile',.05+.39*q,t=t,blink=1 if 1028<=f<1030 else 0)
+ elif f<1141:
+  if back:
+   if f<1054:instrument(c,f)
+   elif f<1070 or 1110<=f<1120:dripper(c,f)
+   elif f<1094:lantern(c,f)
+   elif f<1110:soft(c,lambda q:skyline(q,1),7)
+   else:chamber(c,f)
+  if ac and 1094<=f<1110:kid(c,489,185,302,'stand','smile',.44,t=t)
+ elif f<1172:
+  if back:soft(c,lambda q:skyline(q,1),5)
+  if ac:kid(c,449-(f-1141)*1.1,244,211,'brush' if f<1162 else 'stand','smile' if f<1158 else 'smirk',-.46+.39*ease(f,1141,1167),t=t,brush=u(f,1141,1162))
+ elif f<1227:
+  if back:giant(c,f)
+ elif f<1259:
+  if back:bar(c,f)
+ elif f<1324:
+  if back:
+   if f<1317:bokeh(c,True)
+   else:soft(c,lambda q:skyline(q,3),5)
+  if ac:phone(c,f)
+ elif f<1388:
+  if back:soft(c,lambda q:skyline(q,3),5)
+  q=ease(f,1328,1339)
+  if f<1364:
+   if back:pole(c,f)
+   if ac:kid(c,486,205,156+f%3*.2,'reach','flat' if q<.3 else 'smirk',-.11,t=t,extend=q,target=(367,295),tilt=17*q,light='night',mouth=.59*abs(sin(f*.66)) if 1332<=f<1350 else 0)
+  else:
+   if back:tr(c,-396,-160,1.64);pole(c,f);c.restore()
+   if ac:kid(c,482,265,427+1.38*(f-1364),'stand','angry' if f>=1379 else 'flat',-.11,t=t,tilt=11*(1-ease(f,1364,1380)),light='night',mouth=.58*abs(sin(f*.63)) if 1370<=f<1386 else 0)
+ elif f<1410:
+  if back:
+   bokeh(c);bg(c,'30435b91');poly(c,[(9,0),(129,0),(664,393),(379,470)],'e2f3ff22')
+  if ac:sun(c,484,188+8*sin(t*9),133,'hover','laugh' if f<1400 else 'shock',-.16,2,t,light='cool')
+ elif f<1465:
+  if back:bokeh(c,True)
+  if ac:crush(c,f)
+ else:
+  from ending import swing
+  swing(c,f,layer)
