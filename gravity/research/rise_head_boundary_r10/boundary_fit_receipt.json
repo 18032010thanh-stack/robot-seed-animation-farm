@@ -1,0 +1,594 @@
+{
+  "schema": "gravity.head_boundary.numeric_candidate.v1",
+  "status": "NUMERIC_FIT_AND_NATIVE_NODE_BUILD_ONLY_NOT_VISUAL_PASS",
+  "date": "2026-12-13",
+  "scope": "RISE head painted left/bottom value boundary; no actor/camera/face/garment/room edit",
+  "runtime_integrated": false,
+  "r10_frozen_runtime_source_unchanged": true,
+  "baseline_source_path": "gravity/volumetric/rise_head_style.py",
+  "baseline_source_sha256": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+  "candidate_sha256": "892b954357374ab8b548f4f879f9449c4dde1300683b742efbc71bb65d083ecd",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reference_frame_index": "zero based; timestamp = frame / 30",
+  "evidence": "Exact source 8058/8087 for fit; 8117 held out. Retained native R09 b004/b006/b007 scenes exported evaluated head triangles/normals and camera matrices, read-only. No render was performed locally.",
+  "method": {
+    "boundary_points": "Manual clean arc regions, subregion luminance-gradient maxima on exact source pixels; integer-pixel annotations; 22 train and 5 unobscured bottom-arc holdout points. No holdout point used in optimization.",
+    "normal_correspondence": "Ray from source pixel center through native R09 projection/camera matrix; Moller-Trumbore intersection with evaluated head triangles; barycentric smooth normal transformed by inverse-transpose head matrix and normalized.",
+    "fit": "Total least squares plane on unit normals: last right-singular vector of centered 22x3 normal matrix, chosen positive world Z; threshold = mean(normal) dot direction.",
+    "error": "First-order signed screen distance = (normal dot direction - threshold) / norm(screen gradient of normal dot direction), finite difference 1 px. It is an approximate local distance, not a pixel render metric.",
+    "tint": "For each training boundary point, source RGB converted IEC sRGB to linear; separate linear regressions over signed distances -7..-3 and +3..+7 px, extrapolated to boundary. Median shadow/lit linear RGB ratios used as constant outside multiplier. Preserves existing R09 broad form gradient; adds no image texture.",
+    "transition": "0.028 normal-field width is authored for a narrow antialiased boundary, not an independently fitted variable.",
+    "runtime": "Fixed world-normal DOT_PRODUCT, cubic smoothstep boundary, shadow tint multiplier applied to retained R09 pigment before existing directional rim. No camera, source pixels, frame branches, or image lookup in material."
+  },
+  "parameters": {
+    "world_boundary_direction": [
+      0.16750041019119358,
+      -0.8904725518100302,
+      0.42308657158874097
+    ],
+    "threshold": 0.37658651345804106,
+    "transition_width": 0.028,
+    "shadow_tint_linear_rgb": [
+      0.6734937402375833,
+      0.6632341321572035,
+      0.7421356283354272
+    ]
+  },
+  "training_combined": {
+    "sample_count": 22,
+    "mae_px_first_order": 0.5539302666593183,
+    "rms_px_first_order": 0.6790383376953922,
+    "maximum_abs_px_first_order": 1.566948131169308
+  },
+  "frames": [
+    {
+      "frame": 8058,
+      "role": "train",
+      "samples": [
+        {
+          "pixel_xy": [
+            957,
+            350
+          ],
+          "native_world_smooth_normal": [
+            -0.8394256798734547,
+            -0.5209367412556406,
+            0.1548852464857198
+          ],
+          "plane_residual": 0.012219078080965728,
+          "signed_pixel_error_first_order": 0.8541725851533931,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.4948892720820584,
+            0.5450909460605848,
+            0.6365085240986285
+          ]
+        },
+        {
+          "pixel_xy": [
+            961,
+            370
+          ],
+          "native_world_smooth_normal": [
+            -0.804700267286684,
+            -0.5936198845992737,
+            -0.008538877975726321
+          ],
+          "plane_residual": 0.013615390526802496,
+          "signed_pixel_error_first_order": 1.0839645442443777,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6778057900632263,
+            0.6839759080029538,
+            0.8015311984436402
+          ]
+        },
+        {
+          "pixel_xy": [
+            970,
+            390
+          ],
+          "native_world_smooth_normal": [
+            -0.7291031587500397,
+            -0.6625276373855866,
+            -0.17165579978837567
+          ],
+          "plane_residual": 0.018625820461258824,
+          "signed_pixel_error_first_order": 1.566948131169308,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6111452535833959,
+            0.6487373625914045,
+            0.6998100299014461
+          ]
+        },
+        {
+          "pixel_xy": [
+            982,
+            410
+          ],
+          "native_world_smooth_normal": [
+            -0.6272143040414919,
+            -0.7020473624680956,
+            -0.33724133444365545
+          ],
+          "plane_residual": 0.0008264596979131733,
+          "signed_pixel_error_first_order": 0.06860461568819526,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6259394566600057,
+            0.6416693052406552,
+            0.7164902940337139
+          ]
+        },
+        {
+          "pixel_xy": [
+            1003,
+            430
+          ],
+          "native_world_smooth_normal": [
+            -0.4491469288773871,
+            -0.738503084418152,
+            -0.502871982302541
+          ],
+          "plane_residual": -0.006960465120124437,
+          "signed_pixel_error_first_order": -0.5790970706588315,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6734937402375833,
+            0.6419690259294826,
+            0.7538138247755304
+          ]
+        },
+        {
+          "pixel_xy": [
+            1021,
+            440
+          ],
+          "native_world_smooth_normal": [
+            -0.2966079980183987,
+            -0.7540786302367146,
+            -0.5859941253390156
+          ],
+          "plane_residual": -0.002708398120639277,
+          "signed_pixel_error_first_order": -0.2274458041643216,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6734937402375833,
+            0.6419690259294827,
+            0.75381382477553
+          ]
+        },
+        {
+          "pixel_xy": [
+            1030,
+            443
+          ],
+          "native_world_smooth_normal": [
+            -0.22052304853645383,
+            -0.7600995533709681,
+            -0.611243203667283
+          ],
+          "plane_residual": 0.004714782928891326,
+          "signed_pixel_error_first_order": 0.4100976275769854,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6357109319540439,
+            0.6568251071934331,
+            0.7223111145031643
+          ]
+        },
+        {
+          "pixel_xy": [
+            1050,
+            449
+          ],
+          "native_world_smooth_normal": [
+            -0.04987326852399615,
+            -0.7462870115254018,
+            -0.6637532323953068
+          ],
+          "plane_residual": -0.0012172863327551964,
+          "signed_pixel_error_first_order": -0.09804041651966977,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6978622563004837,
+            0.664517097903912,
+            0.7727917968739835
+          ]
+        },
+        {
+          "pixel_xy": [
+            1070,
+            450
+          ],
+          "native_world_smooth_normal": [
+            0.12100177433008462,
+            -0.7277677526240092,
+            -0.6750649367650272
+          ],
+          "plane_residual": 0.006127631484576956,
+          "signed_pixel_error_first_order": 0.48430280819250604,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6806641183376021,
+            0.6873512185269559,
+            0.7109398871714736
+          ]
+        },
+        {
+          "pixel_xy": [
+            1090,
+            448
+          ],
+          "native_world_smooth_normal": [
+            0.292985533568073,
+            -0.6893777498552862,
+            -0.6625087132440554
+          ],
+          "plane_residual": 0.006062107535294625,
+          "signed_pixel_error_first_order": 0.4430854997137376,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.7431020212688361,
+            0.6371467610212014,
+            0.795339103291596
+          ]
+        },
+        {
+          "pixel_xy": [
+            1110,
+            443
+          ],
+          "native_world_smooth_normal": [
+            0.46861758536706644,
+            -0.6191571510268747,
+            -0.6301126732712364
+          ],
+          "plane_residual": -0.013342638088865266,
+          "signed_pixel_error_first_order": -0.8979701614114108,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.722055731348269,
+            0.7155035414993983,
+            0.723290460107953
+          ]
+        }
+      ],
+      "mae_px_first_order": 0.6103390240447943,
+      "rms_px_first_order": 0.7487398113942361,
+      "maximum_abs_px_first_order": 1.566948131169308,
+      "baseline_blend_sha256": "f7835e3cb8a8698d3bf06e045d603733d1b763c3c5e2a7f7cb6615b0e7a2f316",
+      "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "fast_seek_matches_full_decode_png_bytes": true
+    },
+    {
+      "frame": 8087,
+      "role": "train",
+      "samples": [
+        {
+          "pixel_xy": [
+            978,
+            410
+          ],
+          "native_world_smooth_normal": [
+            -0.8576144060527353,
+            -0.4879087244622869,
+            0.16261182959550702
+          ],
+          "plane_residual": -0.016969069852105945,
+          "signed_pixel_error_first_order": -1.1748089795109553,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6136096230876456,
+            0.6329613479272571,
+            0.7202991071310607
+          ]
+        },
+        {
+          "pixel_xy": [
+            982,
+            430
+          ],
+          "native_world_smooth_normal": [
+            -0.8233191637553939,
+            -0.5675786631555488,
+            0.00012539409379603582
+          ],
+          "plane_residual": -0.009026538015051266,
+          "signed_pixel_error_first_order": -0.7100248511968468,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6247639613094375,
+            0.6905175891952292,
+            0.7634129010506019
+          ]
+        },
+        {
+          "pixel_xy": [
+            990,
+            450
+          ],
+          "native_world_smooth_normal": [
+            -0.756021570623823,
+            -0.6338473133850533,
+            -0.16330636260120976
+          ],
+          "plane_residual": -0.007889531114575132,
+          "signed_pixel_error_first_order": -0.6470917990769732,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6316988914399566,
+            0.6528956011042657,
+            0.7197149967006252
+          ]
+        },
+        {
+          "pixel_xy": [
+            1004,
+            470
+          ],
+          "native_world_smooth_normal": [
+            -0.6371682828391775,
+            -0.6983003010736667,
+            -0.32617981063241835
+          ],
+          "plane_residual": 0.0005024910304239905,
+          "signed_pixel_error_first_order": 0.040952770947748234,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.7205333880896002,
+            0.6855169750704899,
+            0.7904235834510758
+          ]
+        },
+        {
+          "pixel_xy": [
+            1024,
+            490
+          ],
+          "native_world_smooth_normal": [
+            -0.4666084939704357,
+            -0.7347883241289854,
+            -0.4923033943396684
+          ],
+          "plane_residual": -0.008721748862101197,
+          "signed_pixel_error_first_order": -0.728853179657996,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6803324664758053,
+            0.6482968667809667,
+            0.7591397607251359
+          ]
+        },
+        {
+          "pixel_xy": [
+            1040,
+            500
+          ],
+          "native_world_smooth_normal": [
+            -0.33008864671271815,
+            -0.7480010895790961,
+            -0.5757915033237738
+          ],
+          "plane_residual": -0.009411711278879353,
+          "signed_pixel_error_first_order": -0.7833686941446284,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6851620389968821,
+            0.6619511664104949,
+            0.7633594922518525
+          ]
+        },
+        {
+          "pixel_xy": [
+            1052,
+            504
+          ],
+          "native_world_smooth_normal": [
+            -0.2284903673333596,
+            -0.7591104359104776,
+            -0.6095436802458631
+          ],
+          "plane_residual": 0.0032185173509060028,
+          "signed_pixel_error_first_order": 0.2709517645745338,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.662374046268395,
+            0.7062424361568802,
+            0.7422461338184004
+          ]
+        },
+        {
+          "pixel_xy": [
+            1072,
+            510
+          ],
+          "native_world_smooth_normal": [
+            -0.05679254512564269,
+            -0.7466189218095629,
+            -0.6628233493277659
+          ],
+          "plane_residual": -0.001687289965024097,
+          "signed_pixel_error_first_order": -0.1319300166515744,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6466583710397308,
+            0.6875205115847236,
+            0.7295512633856265
+          ]
+        },
+        {
+          "pixel_xy": [
+            1092,
+            511
+          ],
+          "native_world_smooth_normal": [
+            0.11514640640801538,
+            -0.728993233462242,
+            -0.6747667527802369
+          ],
+          "plane_residual": 0.006364269644853038,
+          "signed_pixel_error_first_order": 0.48121917281259946,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6980628683331216,
+            0.6949142298316588,
+            0.797122046370401
+          ]
+        },
+        {
+          "pixel_xy": [
+            1112,
+            509
+          ],
+          "native_world_smooth_normal": [
+            0.2883216939629598,
+            -0.6909411588694824,
+            -0.662926025865953
+          ],
+          "plane_residual": 0.006496525936286912,
+          "signed_pixel_error_first_order": 0.44994313175982714,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.6248622482584628,
+            0.668240439070087,
+            0.6912808625521047
+          ]
+        },
+        {
+          "pixel_xy": [
+            1132,
+            503
+          ],
+          "native_world_smooth_normal": [
+            0.4646566368851168,
+            -0.6301406901560276,
+            -0.6221068400269345
+          ],
+          "plane_residual": -0.0008383979280531806,
+          "signed_pixel_error_first_order": -0.05359224167858315,
+          "shadow_to_lit_linear_rgb_ratio_extrapolated_at_boundary": [
+            0.7022259989992798,
+            0.6973179024250101,
+            0.742025122852454
+          ]
+        }
+      ],
+      "mae_px_first_order": 0.4975215092738423,
+      "rms_px_first_order": 0.601310920367797,
+      "maximum_abs_px_first_order": 1.1748089795109553,
+      "baseline_blend_sha256": "78c3143dca7215d17cb5d7a9c3404000a0ac4353a457865c810c6ebb8ed3a21e",
+      "source_png_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+      "fast_seek_matches_full_decode_png_bytes": true
+    },
+    {
+      "frame": 8117,
+      "role": "holdout",
+      "samples": [
+        {
+          "pixel_xy": [
+            1064,
+            526
+          ],
+          "native_world_smooth_normal": [
+            -0.22610524287704442,
+            -0.7674199323981671,
+            -0.5999525535419492
+          ],
+          "plane_residual": 0.015075282132177403,
+          "signed_pixel_error_first_order": 1.2958458710850147
+        },
+        {
+          "pixel_xy": [
+            1084,
+            532
+          ],
+          "native_world_smooth_normal": [
+            -0.05777834756229002,
+            -0.7556531544172943,
+            -0.6524185564284357
+          ],
+          "plane_residual": 0.01059445204219045,
+          "signed_pixel_error_first_order": 0.9353706889016478
+        },
+        {
+          "pixel_xy": [
+            1104,
+            533
+          ],
+          "native_world_smooth_normal": [
+            0.11062907868918147,
+            -0.7400283774187499,
+            -0.6634148080675885
+          ],
+          "plane_residual": 0.020236963566862387,
+          "signed_pixel_error_first_order": 1.6045484968671222
+        },
+        {
+          "pixel_xy": [
+            1124,
+            531
+          ],
+          "native_world_smooth_normal": [
+            0.2805799207883509,
+            -0.7039167022905961,
+            -0.652515275136709
+          ],
+          "plane_residual": 0.02115878984895453,
+          "signed_pixel_error_first_order": 1.7249256298007452
+        },
+        {
+          "pixel_xy": [
+            1144,
+            526
+          ],
+          "native_world_smooth_normal": [
+            0.453907805347527,
+            -0.6381994059128705,
+            -0.621827325338032
+          ],
+          "plane_residual": 0.004655492476068668,
+          "signed_pixel_error_first_order": 0.30205514294222674
+        }
+      ],
+      "mae_px_first_order": 1.1725491659193514,
+      "rms_px_first_order": 1.2802590725149585,
+      "maximum_abs_px_first_order": 1.7249256298007452,
+      "baseline_blend_sha256": "37641534631e281383454f3baa1686dfbbd77f7506e2f6c9ac96a913363f2a7b",
+      "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+      "fast_seek_matches_full_decode_png_bytes": true
+    }
+  ],
+  "native_node_build": {
+    "blender": "4.3.2",
+    "rendered": false,
+    "saved_blend": false,
+    "rows": [
+      {
+        "frame": 8058,
+        "object_count": 1527,
+        "all_object_world_matrices_unchanged": true,
+        "head_mesh_unchanged": true,
+        "other_objects_material_slots_unchanged": true,
+        "image_texture_node_count": 0,
+        "second_install_idempotent": true,
+        "boundary_node_count": 8,
+        "rim_input": "Head form with independent boundary",
+        "material_status": "UNRENDERED_CANDIDATE"
+      },
+      {
+        "frame": 8087,
+        "object_count": 1605,
+        "all_object_world_matrices_unchanged": true,
+        "head_mesh_unchanged": true,
+        "other_objects_material_slots_unchanged": true,
+        "image_texture_node_count": 0,
+        "second_install_idempotent": true,
+        "boundary_node_count": 8,
+        "rim_input": "Head form with independent boundary",
+        "material_status": "UNRENDERED_CANDIDATE"
+      },
+      {
+        "frame": 8117,
+        "object_count": 1573,
+        "all_object_world_matrices_unchanged": true,
+        "head_mesh_unchanged": true,
+        "other_objects_material_slots_unchanged": true,
+        "image_texture_node_count": 0,
+        "second_install_idempotent": true,
+        "boundary_node_count": 8,
+        "rim_input": "Head form with independent boundary",
+        "material_status": "UNRENDERED_CANDIDATE"
+      }
+    ]
+  },
+  "limitations": [
+    "Only numeric correspondence to retained R09 geometry; new actor/camera transforms require rechecking actual rendered boundary.",
+    "Holdout tests five unobscured lower-arc points only; white FX prevents trustworthy left-arc measurement at 8117.",
+    "Tint fit does not prove absolute face colors, source-like gradients, rim thickness, or face-expression quality.",
+    "This is an authored pigment boundary, not physical cast/self shadow reconstruction.",
+    "No visual PASS; actual GitHub 8058, 8087, 8117 stills and movement continuity required.",
+    "Candidate saved separately because R10 source hash was being frozen."
+  ],
+  "next_action": "After R10 native renders are reviewed, integrate this candidate as rise_head_style.py only if the missing lower-left boundary remains. Recompute source_id then render same three frames on GitHub; compare original/reference vs native output at identical frame IDs."
+}

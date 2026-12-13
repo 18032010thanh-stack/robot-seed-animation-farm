@@ -1,0 +1,319 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64, ubuntu22.04 CyclesCPU16; retained V1 rig plus authored kinematic tee, source expression and native artistic integration",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "v1-approved-specV2-R10-kinematic-art-grasp-spill-CyclesCPU16-Standard-1080p",
+  "shared_dependencies": [
+    "volumetric/*.py",
+    "build_volume.py",
+    "native_canvas.py",
+    "room_native.py",
+    "head_native.py",
+    "character_native.py",
+    "legacy_contours/*.py",
+    "render_config.json",
+    "contact_native.py",
+    "rise_fx.py",
+    "prepare_garment.py"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 330,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_CUP_FOUNDATION_R10_F007954_007954",
+      "frames": [
+        7954,
+        7954
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_FOUNDATION_R10_F007969_007969",
+      "frames": [
+        7969,
+        7969
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_FOUNDATION_R10_F007988_007991",
+      "frames": [
+        7988,
+        7991
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CUP_FOUNDATION_R10_F007994_007994",
+      "frames": [
+        7994,
+        7994
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_FOUNDATION_R10_F008058_008058",
+      "frames": [
+        8058,
+        8058
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_FOUNDATION_R10_F008064_008064",
+      "frames": [
+        8064,
+        8064
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_FOUNDATION_R10_F008087_008087",
+      "frames": [
+        8087,
+        8087
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_FOUNDATION_R10_F008117_008117",
+      "frames": [
+        8117,
+        8117
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py",
+        "volumetric/garment_kinematic.py"
+      ],
+      "seconds_per_frame": 65,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ]
+}
