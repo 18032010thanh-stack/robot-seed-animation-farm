@@ -62,13 +62,25 @@ def build_scene(shot,fx_scope):
     scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.008,.010,.024,1)
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.12
     camera=make_camera(scene)
-    room=build_chamber(scene,camera)
+    architecture=None
+    if shot=='cup':
+        from volumetric.cup_stage import cup_state
+        cup_frames=list(range(7954,7995))
+        architecture={'kind':'cup_corner','hatch':cup_state(7954)['required_hatch'],
+                      'cameras':[cup_state(f)['camera'] for f in cup_frames],
+                      'source_frames':cup_frames}
+    room=build_chamber(scene,camera,architecture=architecture)
     if shot=='rise':
         contact=build_contact(scene,camera)
         fx=bake_rise_fx(scene,camera,*fx_scope)
         room['stats']['contact_bank']=contact['stats'];room['stats']['chalk_fx']=fx['stats']
     mats=make_materials()
+    cup_lighting=None
+    if shot=='cup':
+        from volumetric.cup_lighting import configure
+        cup_lighting=configure(scene,mats)
     actor=build_actor(mats)
+    if cup_lighting is not None:actor['cup_lighting']=cup_lighting
     for obj in actor.get('outline_objects',actor.get('objects',[])):
         if obj.type=='MESH' and not obj.get('gravity_no_outline',False):
             default_thickness=.027 if obj==actor['head'] else .022
@@ -90,6 +102,9 @@ def build_scene(shot,fx_scope):
         room['stats']['cup_hatch']=hatch.get('stats',{'status':'CANDIDATE_NOT_REVIEWED'})
         room['stats']['cup_bowl']={'nominal_dimensions':list(bowl['nominal_dimensions']),
                                   'status':bowl['status'],'limitations':bowl['limitations']}
+        room['stats']['cup_lighting']={
+            'version':cup_lighting['version'],'config':cup_lighting['config'],
+            'status':'POSITION_AWARE_NPR_CANDIDATE_NOT_VISUALLY_APPROVED'}
     lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
             _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
     scene['candidate_status']='NOT_VISUALLY_APPROVED'
@@ -111,6 +126,9 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
         actor['rig'].rotation_euler=(0,0,staging['actor_yaw'])
         set_bowl_pose(actor['bowl']['root'],staging['bowl_position'],staging['bowl_euler'])
         actor['cup_staging']=staging
+        from volumetric.cup_lighting import set_frame as set_cup_lighting
+        actor['cup_lighting_emitters']=set_cup_lighting(
+            actor['cup_lighting'],staging,frame,keyframe=keyframe)
     set_pose(actor,frame,shot=shot)
     set_expression(face,frame,shot=shot)
     set_camera(camera,frame,shot=shot)
@@ -202,6 +220,7 @@ def main():
         if args.shot=='cup':
             receipt['cup_stage']=actor['cup_staging']
             receipt['hand_bowl_contact_status']='NOT_VISUALLY_APPROVED'
+            receipt['cup_lighting_emitters']=actor['cup_lighting_emitters']
         if not args.build_only:
             scene.render.filepath=str(args.out.resolve()/f'frame_{frame:06d}.png')
             t=time.perf_counter();bpy.ops.render.render(write_still=True)

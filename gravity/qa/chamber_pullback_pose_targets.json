@@ -1,0 +1,718 @@
+{
+  "schema": "gravity_v1_chamber_pullback_pose_targets_1",
+  "status": "SOURCE_OBSERVATIONS_AND_BOUNDED_3D_HYPOTHESIS_NO_RENDER_APPROVAL",
+  "date": "2026-12-13",
+  "timezone": "Asia/Bangkok",
+  "source": {
+    "title": "What If You Grew Up in 100x Gravity",
+    "video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "frame_basis": "zero-based global",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "range": [
+      6807,
+      6892
+    ],
+    "inclusive_frames": 86,
+    "local_reference_clip": "private_qa/gravity_orbit_reference.mp4",
+    "clip_sha256": "c67ec45f934b4aecf8abbf760176ef9b15eded07b4421bd5b2bd0fbf7d55d6bd",
+    "clip_probe": {
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": "30/1",
+      "frames": 86,
+      "duration_seconds": 2.866667
+    },
+    "review_scope": "Three exact still keys; clip metadata checked. This receipt does not claim continuous video review."
+  },
+  "coordinate_system": {
+    "image_origin": "top-left",
+    "x": "right",
+    "y": "down",
+    "unit": "1920x1080 source pixel",
+    "angle": "clockwise degrees from image +X where stated",
+    "near_far": "relative to the observed camera, not anatomical left/right",
+    "joint_target_rule": "A visible contour or clothing boundary is not itself a measured internal joint. Amodal joint candidates have separate uncertainty and low fit weight."
+  },
+  "keys": [
+    {
+      "frame": 6807,
+      "seconds": 226.9,
+      "source_png": "private_qa/reference_keys/SOURCE_F006807.png",
+      "png_sha256": "f3056a912e7d79384a1d23cf3297bd41ada050e57b0edf6b14307f62442cf334",
+      "head_outline": {
+        "center_px": [
+          524,
+          280
+        ],
+        "outer_radius_px": 351,
+        "uncertainty_px": 12,
+        "kind": "manual_outer_silhouette_estimate",
+        "visibility": "top_cropped",
+        "image_clockwise_roll_degrees": -61,
+        "roll_uncertainty_degrees": 5,
+        "roll_evidence": "Curl attachment and eye-line point toward upper-left; camera-space angle, not a recovered world Euler angle."
+      },
+      "head_fill_numeric_crosscheck": {
+        "center_px": [
+          524.326,
+          279.646
+        ],
+        "radius_px": 333.819,
+        "radial_rms_px": 16.411,
+        "method": "Read-only RGB threshold connected component, fill holes, least-squares circle on exterior boundary; image border excluded. No output image was made.",
+        "limit": "Interior fill omits black stroke; hand occlusion and crop distort the first fit. Do not use this radius as the true head outline radius."
+      },
+      "anchors": {
+        "near_shoulder_region_center": {
+          "xy_px": [
+            1110,
+            440
+          ],
+          "uncertainty_px": 22,
+          "kind": "anatomical_joint_candidate",
+          "visibility": "partly_visible",
+          "note": "Joint lies inside the visible upper-arm cap; this is not a directly drawn joint."
+        },
+        "near_elbow_region_center": {
+          "xy_px": [
+            1200,
+            599
+          ],
+          "uncertainty_px": 24,
+          "kind": "anatomical_joint_candidate",
+          "visibility": "visible_surface_only",
+          "note": "The rounded outer turn is visible; internal hinge center is inferred."
+        },
+        "near_wrist_junction": {
+          "xy_px": [
+            839,
+            578
+          ],
+          "uncertainty_px": 10,
+          "kind": "visible_hand_forearm_junction",
+          "visibility": "visible"
+        },
+        "near_hand_cluster_center": {
+          "xy_px": [
+            742,
+            581
+          ],
+          "uncertainty_px": 15,
+          "kind": "visible_finger_cluster",
+          "visibility": "visible"
+        },
+        "near_hand_cluster_bounds": {
+          "xyxy_px": [
+            650,
+            488,
+            847,
+            668
+          ],
+          "uncertainty_px": 15,
+          "kind": "manual_visible_region",
+          "note": "Includes the bent knuckle/thumb cluster; not a source-derived mesh contour."
+        },
+        "far_shoulder": {
+          "xy_px": null,
+          "kind": "occluded_joint",
+          "visibility": "occluded_by_head",
+          "note": "Must be fitted as a hidden 3D joint with fixed clavicle/arm lengths; do not infer its location from the visible torso edge."
+        },
+        "far_elbow": {
+          "xy_px": null,
+          "kind": "joint_not_identifiable",
+          "visibility": "cropped_or_occluded"
+        },
+        "far_wrist": {
+          "xy_px": null,
+          "kind": "outside_crop",
+          "visibility": "outside_left_crop"
+        },
+        "far_arm_visible_strip": {
+          "box_px": [
+            0,
+            442,
+            340,
+            592
+          ],
+          "kind": "visible_limb_region",
+          "uncertainty_px": 12,
+          "note": "Extends through left crop; the crop boundary is not a wrist or hand endpoint."
+        },
+        "hip_seam_center": {
+          "xy_px": [
+            1375,
+            475
+          ],
+          "uncertainty_px": 22,
+          "kind": "shirt_trouser_junction_candidate",
+          "visibility": "visible_boundary",
+          "note": "Pelvis center remains inferred under the garment."
+        },
+        "visible_knee": {
+          "xy_px": null,
+          "kind": "hidden_joint_under_continuous_trouser_surface",
+          "visibility": "not_identifiable",
+          "candidate_region_px": [
+            1390,
+            425,
+            1630,
+            550
+          ]
+        },
+        "visible_pant_stitch": {
+          "xy_px": [
+            1485,
+            499
+          ],
+          "uncertainty_px": 10,
+          "kind": "visible_clothing_mark",
+          "visibility": "visible",
+          "note": "Do not equate this decorative/dashed line with the knee joint."
+        },
+        "visible_ankle_cuff_center": {
+          "xy_px": [
+            1689,
+            479
+          ],
+          "uncertainty_px": 13,
+          "kind": "visible_cuff_skin_junction",
+          "visibility": "visible"
+        },
+        "visible_toe_tip": {
+          "xy_px": [
+            1858,
+            533
+          ],
+          "uncertainty_px": 8,
+          "kind": "visible_foot_extremity",
+          "visibility": "visible"
+        },
+        "hidden_leg": {
+          "xy_px": null,
+          "kind": "amodal_limb",
+          "visibility": "mostly_or_fully_occluded",
+          "note": "A second leg cannot be reconstructed exactly from this image; retain a real second leg and validate its occlusion."
+        }
+      }
+    },
+    {
+      "frame": 6857,
+      "seconds": 228.56666666666666,
+      "source_png": "private_qa/reference_keys/SOURCE_F006857.png",
+      "png_sha256": "401ac413331ba33111842a3a19c101e528d95af8f4ac1e345105779f63b08d88",
+      "head_outline": {
+        "center_px": [
+          476,
+          463
+        ],
+        "outer_radius_px": 153,
+        "uncertainty_px": 5,
+        "kind": "manual_outer_silhouette_estimate",
+        "visibility": "visible",
+        "image_clockwise_roll_degrees": -62,
+        "roll_uncertainty_degrees": 4,
+        "roll_evidence": "Curl attachment and eye-line point toward upper-left; camera-space angle, not a recovered world Euler angle."
+      },
+      "head_fill_numeric_crosscheck": {
+        "center_px": [
+          476.083,
+          462.943
+        ],
+        "radius_px": 144.228,
+        "radial_rms_px": 3.724,
+        "method": "Read-only RGB threshold connected component, fill holes, least-squares circle on exterior boundary; image border excluded. No output image was made.",
+        "limit": "Interior fill omits black stroke; hand occlusion and crop distort the first fit. Do not use this radius as the true head outline radius."
+      },
+      "anchors": {
+        "near_shoulder_region_center": {
+          "xy_px": [
+            730,
+            538
+          ],
+          "uncertainty_px": 9,
+          "kind": "anatomical_joint_candidate",
+          "visibility": "partly_visible"
+        },
+        "near_elbow_region_center": {
+          "xy_px": [
+            771,
+            612
+          ],
+          "uncertainty_px": 10,
+          "kind": "anatomical_joint_candidate",
+          "visibility": "visible_surface_only"
+        },
+        "near_wrist_junction": {
+          "xy_px": [
+            609,
+            598
+          ],
+          "uncertainty_px": 5,
+          "kind": "visible_hand_forearm_junction",
+          "visibility": "visible"
+        },
+        "near_hand_cluster_center": {
+          "xy_px": [
+            561,
+            609
+          ],
+          "uncertainty_px": 6,
+          "kind": "visible_finger_cluster",
+          "visibility": "visible"
+        },
+        "near_hand_cluster_bounds": {
+          "xyxy_px": [
+            519,
+            570,
+            614,
+            648
+          ],
+          "uncertainty_px": 6,
+          "kind": "manual_visible_region"
+        },
+        "far_shoulder": {
+          "xy_px": null,
+          "kind": "occluded_joint",
+          "visibility": "occluded_by_head",
+          "candidate_region_px": [
+            475,
+            480,
+            620,
+            552
+          ],
+          "uncertainty_px": 60,
+          "note": "This is a loose amodal region, not a measured target. Shoulder placement is constrained jointly by the trunk and extended arm."
+        },
+        "far_elbow": {
+          "xy_px": [
+            294,
+            566
+          ],
+          "uncertainty_px": 18,
+          "kind": "amodal_joint_candidate",
+          "visibility": "visible_surface_only",
+          "note": "The extended limb has no explicit elbow seam; solve the depth/joint angle instead of hard-locking this pixel."
+        },
+        "far_wrist": {
+          "xy_px": [
+            199,
+            566
+          ],
+          "uncertainty_px": 7,
+          "kind": "visible_hand_forearm_junction",
+          "visibility": "visible"
+        },
+        "far_fingertip_extreme": {
+          "xy_px": [
+            133,
+            574
+          ],
+          "uncertainty_px": 5,
+          "kind": "visible_hand_extremity",
+          "visibility": "visible"
+        },
+        "far_thumb_tip": {
+          "xy_px": [
+            182,
+            589
+          ],
+          "uncertainty_px": 6,
+          "kind": "visible_hand_extremity",
+          "visibility": "visible"
+        },
+        "hip_seam_center": {
+          "xy_px": [
+            840,
+            548
+          ],
+          "uncertainty_px": 8,
+          "kind": "shirt_trouser_junction_candidate",
+          "visibility": "visible_boundary"
+        },
+        "visible_knee": {
+          "xy_px": null,
+          "kind": "hidden_joint_under_continuous_trouser_surface",
+          "visibility": "not_identifiable",
+          "candidate_region_px": [
+            858,
+            518,
+            950,
+            586
+          ]
+        },
+        "visible_pant_stitch": {
+          "xy_px": [
+            889,
+            550
+          ],
+          "uncertainty_px": 5,
+          "kind": "visible_clothing_mark",
+          "visibility": "visible",
+          "note": "Clothing mark, not an anatomical knee target."
+        },
+        "visible_ankle_cuff_center": {
+          "xy_px": [
+            973,
+            551
+          ],
+          "uncertainty_px": 6,
+          "kind": "visible_cuff_skin_junction",
+          "visibility": "visible"
+        },
+        "visible_toe_tip": {
+          "xy_px": [
+            1044,
+            577
+          ],
+          "uncertainty_px": 5,
+          "kind": "visible_foot_extremity",
+          "visibility": "visible"
+        },
+        "hidden_leg": {
+          "xy_px": null,
+          "kind": "amodal_limb",
+          "visibility": "mostly_or_fully_occluded"
+        }
+      }
+    },
+    {
+      "frame": 6892,
+      "seconds": 229.73333333333332,
+      "source_png": "private_qa/reference_keys/SOURCE_F006892.png",
+      "png_sha256": "2f92e9446aefad6076570513979b3f7954dcb9eae77ce1c146c45f555bf3eb4f",
+      "head_outline": {
+        "center_px": [
+          772,
+          558
+        ],
+        "outer_radius_px": 22.5,
+        "uncertainty_px": 2.5,
+        "kind": "manual_outer_silhouette_estimate",
+        "visibility": "visible",
+        "image_clockwise_roll_degrees": -64,
+        "roll_uncertainty_degrees": 10,
+        "roll_evidence": "Curl attachment and eye-line point toward upper-left; camera-space angle, not a recovered world Euler angle."
+      },
+      "head_fill_numeric_crosscheck": {
+        "center_px": [
+          771.974,
+          557.864
+        ],
+        "radius_px": 19.912,
+        "radial_rms_px": 1.152,
+        "method": "Read-only RGB threshold connected component, fill holes, least-squares circle on exterior boundary; image border excluded. No output image was made.",
+        "limit": "Interior fill omits black stroke; hand occlusion and crop distort the first fit. Do not use this radius as the true head outline radius."
+      },
+      "anchors": {
+        "near_shoulder_region_center": {
+          "xy_px": [
+            809,
+            568
+          ],
+          "uncertainty_px": 4,
+          "kind": "small_image_anatomical_candidate",
+          "visibility": "partly_visible"
+        },
+        "near_elbow_region_center": {
+          "xy_px": [
+            816,
+            580
+          ],
+          "uncertainty_px": 4,
+          "kind": "small_image_anatomical_candidate",
+          "visibility": "visible_surface_only"
+        },
+        "near_wrist_junction": {
+          "xy_px": [
+            792,
+            578
+          ],
+          "uncertainty_px": 3,
+          "kind": "small_image_junction_candidate",
+          "visibility": "visible"
+        },
+        "near_hand_cluster_center": {
+          "xy_px": [
+            784,
+            579
+          ],
+          "uncertainty_px": 3,
+          "kind": "small_image_cluster_candidate",
+          "visibility": "visible"
+        },
+        "far_shoulder": {
+          "xy_px": null,
+          "kind": "occluded_joint",
+          "visibility": "occluded_by_head"
+        },
+        "far_elbow": {
+          "xy_px": [
+            746,
+            574
+          ],
+          "uncertainty_px": 5,
+          "kind": "small_image_amodal_candidate",
+          "visibility": "not_identifiable"
+        },
+        "far_wrist": {
+          "xy_px": [
+            732,
+            575
+          ],
+          "uncertainty_px": 3,
+          "kind": "small_image_junction_candidate",
+          "visibility": "visible"
+        },
+        "far_fingertip_extreme": {
+          "xy_px": [
+            724,
+            576
+          ],
+          "uncertainty_px": 3,
+          "kind": "visible_hand_extremity",
+          "visibility": "visible"
+        },
+        "hip_seam_center": {
+          "xy_px": [
+            825,
+            571
+          ],
+          "uncertainty_px": 4,
+          "kind": "small_image_junction_candidate",
+          "visibility": "visible"
+        },
+        "visible_knee": {
+          "xy_px": null,
+          "kind": "unresolvable_at_this_scale",
+          "visibility": "not_identifiable"
+        },
+        "visible_ankle_cuff_center": {
+          "xy_px": [
+            846,
+            573
+          ],
+          "uncertainty_px": 3,
+          "kind": "small_image_junction_candidate",
+          "visibility": "visible"
+        },
+        "visible_toe_tip": {
+          "xy_px": [
+            857,
+            577
+          ],
+          "uncertainty_px": 3,
+          "kind": "visible_foot_extremity",
+          "visibility": "visible"
+        },
+        "hidden_leg": {
+          "xy_px": null,
+          "kind": "amodal_limb",
+          "visibility": "unresolvable_at_this_scale"
+        }
+      }
+    }
+  ],
+  "pose_observation": {
+    "high_confidence": [
+      "Actor is reclining with head at image left and legs/feet extending to image right.",
+      "Near arm is folded: upper arm descends toward a low elbow beside the torso, forearm returns toward the cheek/head, hand is curled.",
+      "Other arm extends past the head toward image left; the visible distal hand is open/relaxed at F6857.",
+      "Visible leg lies extended with cuff and bare foot; a second full leg is not independently resolved.",
+      "Hair/curl axis and face are rolled toward upper-left by about61–64 image degrees. Both eyes and mouth remain visible.",
+      "One long gray support slab and a separate raised gold pad are present; the pad occupies an end of the slab, not its full length."
+    ],
+    "not_uniquely_observed": [
+      "Exact torso roll: lateral-facing, partly supine, and a turned-head prone interpretation cannot be separated confidently from the stylized three images. Do not label a recovered exact prone/supine pose.",
+      "Far shoulder and much of its upper arm are hidden by the oversized head.",
+      "Internal knee locations, the hidden leg, exact hand pad pressure and pad indentation are not measured.",
+      "The anatomical names of the near/far arms cannot be established solely from these three images."
+    ],
+    "motion_evidence_limit": "The arrangement persists in all three keys. This supports a held reclining base pose while the camera/scene perspective changes. It does not prove zero breathing, blink or finger motion between keys."
+  },
+  "normalized_anchor_crosscheck": {
+    "keys": [
+      {
+        "frame": 6807,
+        "normalization": "(anchor-head_center)/manual_head_outer_radius",
+        "values": {
+          "near_wrist_junction": [
+            0.8974358974358975,
+            0.8490028490028491
+          ],
+          "hip_seam_center": [
+            2.4245014245014245,
+            0.5555555555555556
+          ],
+          "visible_toe_tip": [
+            3.8005698005698005,
+            0.7207977207977208
+          ]
+        }
+      },
+      {
+        "frame": 6857,
+        "normalization": "(anchor-head_center)/manual_head_outer_radius",
+        "values": {
+          "near_wrist_junction": [
+            0.869281045751634,
+            0.8823529411764706
+          ],
+          "hip_seam_center": [
+            2.3790849673202614,
+            0.5555555555555556
+          ],
+          "visible_toe_tip": [
+            3.712418300653595,
+            0.7450980392156863
+          ]
+        }
+      },
+      {
+        "frame": 6892,
+        "normalization": "(anchor-head_center)/manual_head_outer_radius",
+        "values": {
+          "near_wrist_junction": [
+            0.8888888888888888,
+            0.8888888888888888
+          ],
+          "hip_seam_center": [
+            2.3555555555555556,
+            0.5777777777777777
+          ],
+          "visible_toe_tip": [
+            3.7777777777777777,
+            0.8444444444444444
+          ]
+        }
+      }
+    ],
+    "interpretation": "Several actor anchors remain close in head-radius-normalized image coordinates despite major environment/pad perspective changes. A held actor appearance or hybrid treatment is possible; this is not proof of a rigid3D actor or proof of a billboard. Fit the world camera independently before attributing residuals to body rotation."
+  },
+  "pad_and_support_contract": {
+    "authoritative_camera_targets": "gravity/qa/chamber_pullback_camera_targets.json",
+    "corner_labels": "Use that file: A near-left, B near-right, C far-right, D far-left at6857/6892. Correspondence of6807 cropped corners remains provisional.",
+    "pad_frame": {
+      "U": "along gray slab A->B width",
+      "V": "along gray slab A->D length",
+      "N": "upward normal U cross V, sign chosen toward chamber ceiling",
+      "actor_axis_seed": "Head lies toward negative U, visible legs toward positive U; actor spans the near portion of the slab approximately crosswise, not along its full long dimension."
+    },
+    "dimensions": {
+      "measured_pixels": "Use slab/pad top corners and thickness edges in the camera-target receipt.",
+      "absolute_world_dimensions": "UNRECOVERED",
+      "conditional_width_over_length_seed": 0.412,
+      "conditional_gray_slab_width_units": [
+        2.5,
+        2.8
+      ],
+      "conditional_gray_slab_length_units": [
+        6.0,
+        6.8
+      ],
+      "status": "OPTIONAL_OPTIMIZATION_SEED_NOT_ADOPTED_MEASUREMENT",
+      "assumptions": [
+        "Centered no-distortion perspective camera and a physical rectangular slab.",
+        "F6857 focal length approximately1335px from orthogonal vanishing axes.",
+        "Shared model head radius.57 plus outline.027; uncertain head center height over gray slab includes the raised pad thickness."
+      ],
+      "restriction": "Do not hard-code these absolute dimensions as source truth. Jointly fit all three views with real shared geometry, then retain or reject this seed."
+    },
+    "contact_constraints": [
+      {
+        "part": "head",
+        "observable": "Lower head silhouette overlaps the pad/slab region; precise contact point is occluded.",
+        "implementation": "Constrain sphere center height to chosen support plane plus head radius, allowing a bounded soft indentation. Validate near silhouette and no floating."
+      },
+      {
+        "part": "near_hand_and_forearm",
+        "observable": "Folded forearm and curled hand lie at the near pad edge/face.",
+        "implementation": "Place a real bent arm with wrist/palm near cheek; constrain elbow/forearm support to pad/slab surfaces, and use a separate near-hand curl."
+      },
+      {
+        "part": "far_forearm_and_hand",
+        "observable": "Extended hand protrudes left of head and may overhang the support.",
+        "implementation": "Use a separate relaxed hand state; do not force an unobserved contact to the same plane if the hand overhangs."
+      },
+      {
+        "part": "pelvis_visible_leg_ankle",
+        "observable": "Body lies on the slab; bare toe can overhang the side in the mid view.",
+        "implementation": "Keep thigh/shin lengths, solve knee depth and support heights; constrain ankle/foot to platform support only where visible. Retain hidden leg rather than deleting it."
+      }
+    ]
+  },
+  "current_placeholder_audit": {
+    "path": "gravity/volumetric/character.py",
+    "function": "_targets, orbit/chamber_pullback branch",
+    "r03_character_sha256": "f641f844a5a049b7f8720fdf3556f7163f6ab8d319dfaa096b78fd89caadbcef",
+    "current_behavior": [
+      "Calls _cup_targets(7994), inheriting a standing cup torso/pelvis/leg configuration and unrelated staging metadata.",
+      "Changes two wrist endpoints and one shared curl value, then rotates the entire standing skeleton82degrees around worldY.",
+      "Translates the head to(.38,-.12,.69), with no relation to a calibrated pad plane.",
+      "Does not author independent open far hand, closed near hand, reclining shoulder/pelvis offsets, hidden-leg arrangement or cloth support."
+    ],
+    "why_insufficient": [
+      "A rigid rotation preserves standing knee, elbow, spine and foot relationships; the observed limb arrangement is different.",
+      "Under the current front-facing world convention the +82degY rotation places the lower body toward negativeX relative to the head, whereas the source body runs toward image right. No calibrated camera currently resolves that mismatch.",
+      "The large world rotation is not a measured image head-roll angle, and cannot explain the changing slab/environment perspective.",
+      "No pad contact, body intersection or supporting-surface evidence is encoded.",
+      "Reuse of the cup target function makes this placeholder change when cup staging changes, even though the two source scenes are unrelated."
+    ],
+    "decision": "REPLACE_PLACEHOLDER_POSE_ONLY; retain the shared mesh/rig/material/face assets and existing verified pose conversion."
+  },
+  "bounded_implementation_proposal": [
+    {
+      "step": 1,
+      "owner_scope": "camera_and_support_geometry",
+      "action": "Fit a single gray slab and raised pad in world space from the camera-target file. Establish U/V/N and fit three cameras using slab corners plus wall/bench anchors, without using actor rotation to absorb room parallax.",
+      "verification": "Project independent environment points and all visible slab corners; report residuals against stated pixel uncertainty."
+    },
+    {
+      "step": 2,
+      "owner_scope": "character.py new dedicated reclining target function",
+      "action": "Author one held reclining base skeleton in pad-local coordinates. Fit head, visible near wrist, near elbow region, hip/seam region, visible ankle/toe and extended far wrist to all three cameras. Solve hidden shoulder/knee depths with fixed .62/.49 arm and .84/.72 leg lengths.",
+      "verification": "Evaluate actual bone endpoints; clamp residual must be reported and resolved without silent stretch. Maintain consistent3D contact planes."
+    },
+    {
+      "step": 3,
+      "owner_scope": "hands_head_cloth",
+      "action": "Use separate per-hand posture controls: near fingers curled beside cheek; far fingers extended on/over support. Fit head roll from face/curl image evidence while preserving the same spherical head and surface-attached face. Give cloth a reclining contact/sag response from3D support/gravity, not a standing-shirt rotation.",
+      "verification": "Inspect close F6807 and mid F6857 for finger separation, cheek contact, neckline, shoulder/forearm overlap, volume and pad penetration."
+    },
+    {
+      "step": 4,
+      "owner_scope": "root rig/camera animation",
+      "action": "Hold the physical pose initially and animate the independently fitted camera trajectory through all86frames. Add body micro-motion only where additional source frames show it.",
+      "verification": "Render exact6807/6857/6892 onGitHub, then continuous6807–6892. Check camera motion, room parallax, stable anatomy, pad contact and face identity."
+    },
+    {
+      "step": 5,
+      "owner_scope": "diagnostic third-angle proof",
+      "action": "Render an explicitly labeled additional camera offset of about15degrees around the held native reclining actor after source-key fitting. Keep the mesh, rig and contacts unchanged.",
+      "verification": "This diagnostic is not a replacement source frame or final-shot footage. It demonstrates real volume/depth; compare source-key footage separately. If source matching needs hybrid view-dependent treatment, document it rather than claiming hidden3D recovery."
+    }
+  ],
+  "acceptance_gates": {
+    "source_key_images": "NOT_RENDERED",
+    "motion": "NOT_RENDERED",
+    "third_angle": "NOT_RENDERED",
+    "contacts": "UNVERIFIED",
+    "anatomy": "CANDIDATE_ONLY",
+    "numeric_target_precision": "Do not use the small F6892 actor to approve hands or joint anatomy. Use close/mid keys for those gates.",
+    "failure_rule": "If a fixed3D pose cannot fit all measured anchors within uncertainty after camera alignment, report the source/hybrid ambiguity and refit the model/camera method; do not add arbitrary per-frame contour patches."
+  },
+  "constraints": {
+    "v2_used": false,
+    "ai_images_used": false,
+    "reference_pixels_as_render_input": false,
+    "character_code_changed_in_this_task": false,
+    "new_local_render": false,
+    "render_approval": false
+  }
+}

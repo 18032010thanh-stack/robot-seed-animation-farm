@@ -1,0 +1,1632 @@
+{
+  "schema": "gravity_v1_cup_r04_stage_projection_1",
+  "date": "2026-12-13",
+  "status": "BOUNDED_FIXED_HATCH_CAMERA_CANDIDATE_STRUCTURAL_ONLY",
+  "source": {
+    "video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "frame_basis": "zero-based global"
+  },
+  "stage_version": "gravity_cup_stage_r04_fixed_hatch",
+  "stage_sha256": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+  "camera_sha256": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+  "source_hatch_nominal_rectangle_seed": {
+    "frame": 7994,
+    "corners": [
+      [
+        1257.0,
+        128.0
+      ],
+      [
+        1420.0,
+        73.0
+      ],
+      [
+        1379.0,
+        622.0
+      ],
+      [
+        1239.0,
+        479.0
+      ]
+    ],
+    "seed": {
+      "vanish_horizontal": [
+        985.16337192428,
+        219.72401560837176
+      ],
+      "vanish_vertical": [
+        908.7684630738523,
+        6918.51497005988
+      ],
+      "focal_px": 1429.746242943338,
+      "lens_mm_36sensor": 26.80774205518759,
+      "horizontal_fov_degrees": 67.7586000413153,
+      "plane_right_camera": [
+        -0.017171726311344927,
+        0.21855940311254424,
+        -0.9756725470805134
+      ],
+      "plane_down_camera": [
+        -0.007837174075864924,
+        0.9757570271204595,
+        0.218716260775342
+      ],
+      "plane_normal_camera": [
+        0.9998218393883946,
+        0.011402251362387417,
+        -0.015042544527973958
+      ],
+      "depth_ratios_corners": [
+        1.0,
+        0.6251465735043458,
+        0.6796537843163328,
+        1.054507210811987
+      ],
+      "width_over_height": 1.5416454766091592
+    },
+    "annotation_sensitivity_only": {
+      "sampling": "2000 independent uniform±3px perturbations, not statistical confidence interval",
+      "valid_positive_f2": 1999,
+      "lens_mm_p5_p50_p95": [
+        21.381848360407975,
+        26.937540978457555,
+        41.42785561048904
+      ],
+      "aspect_p5_p50_p95": [
+        1.2581905593981588,
+        1.5513981352103747,
+        2.3510405595210986
+      ]
+    }
+  },
+  "joint_fixed_plane_fit": {
+    "status": "CONDITIONAL_FIXED_RECTANGULAR_HATCH_TWO_KEY_FIT_NOT_APPROVAL",
+    "assumptions": [
+      "Centered principal point(960,540), pinhole camera, no lens distortion.",
+      "Hatch is one fixed flat physical rectangle; corners/edge points are manual, with3-8px uncertainty.",
+      "Focal length and rectangle aspect inferred from7994;7954 left corners are occluded, so that view is underconstrained.",
+      "Head is a sphere of outer radius.597m matching manually measured source silhouette.",
+      "Select one hatch height by imposing head-rise7994minus7954=.07m; this extra posture condition is inferred, not source-recovered metric evidence."
+    ],
+    "focal_px": 1429.746242943338,
+    "focal_mm_36sensor": 26.80774205518759,
+    "hatch_width_over_height": 1.5416454766091592,
+    "solved_height_if_head_rise_007": 1.1120521386011109,
+    "solved_width_if_head_rise_007": 1.7143901492279443,
+    "frames": {
+      "7954": {
+        "vp_horizontal": [
+          871.757085599771,
+          488.6457200114515
+        ],
+        "vp_vertical": [
+          1062.1950455599483,
+          40169.73156291815
+        ],
+        "right": [
+          0.061562517464927774,
+          0.03582722511129579,
+          -0.9974600074109262
+        ],
+        "down": [
+          0.00257706169098173,
+          0.9993465189540597,
+          0.03605404009877324
+        ],
+        "normal": [
+          0.9980999024127901,
+          -0.004790093446646984,
+          0.06142995855729557
+        ],
+        "R": [
+          [
+            0.061562517464927774,
+            0.9980999024127901,
+            -0.00257706169098173
+          ],
+          [
+            0.03582722511129579,
+            -0.004790093446646984,
+            -0.9993465189540597
+          ],
+          [
+            -0.9974600074109262,
+            0.06142995855729557,
+            -0.03605404009877324
+          ]
+        ],
+        "center_per_height": [
+          0.5144772566351358,
+          -0.17047729754805957,
+          3.038511335374643
+        ],
+        "corners_unit_height": [
+          [
+            0.46573493750040573,
+            -0.6977669967912329,
+            3.789349169587053
+          ],
+          [
+            0.560642514078884,
+            -0.6425341172589457,
+            2.2516194610634606
+          ],
+          [
+            0.5632195757698656,
+            0.35681240169511363,
+            2.287673501162233
+          ],
+          [
+            0.4683119991913875,
+            0.3015795221628268,
+            3.8254032096858266
+          ]
+        ],
+        "height_at_right_top_depth1": 0.44412478098216956,
+        "predicted_corners": [
+          [
+            1135.724840150115,
+            276.72794523159797
+          ],
+          [
+            1316.0,
+            132.0
+          ],
+          [
+            1312.0,
+            763.0
+          ],
+          [
+            1135.0318292392922,
+            652.7154877868053
+          ]
+        ],
+        "head_cam": [
+          -0.13259329403966216,
+          -0.12631668840464855,
+          2.392460095001879
+        ],
+        "camera_hatch_local_xyz": [
+          3.341971061225065,
+          -0.7795173307808608,
+          -0.06615536421419115
+        ],
+        "head_hatch_local_xyz": [
+          0.9428994437233098,
+          -0.7642848913951598,
+          -0.025837372472562875
+        ],
+        "head_to_plane_front_distance": 0.7642848913951598,
+        "camera_to_plane_front_distance": 0.7795173307808608,
+        "head_above_hatch_center": -0.025837372472562875,
+        "coordinate_contract": "Hatch-local X=physical right,Y=into wall,Z=up; center is origin, front normal=-Y."
+      },
+      "7969": {
+        "vp_horizontal": [
+          865.7787234042553,
+          468.73670212765956
+        ],
+        "vp_vertical": [
+          1016.832077832104,
+          29149.67130566928
+        ],
+        "right": [
+          0.06567688368388357,
+          0.049674038544103405,
+          -0.9966037511690856
+        ],
+        "down": [
+          0.0019839840619183726,
+          0.9987516566763165,
+          0.049911843219374356
+        ],
+        "normal": [
+          0.9978389703538422,
+          -0.005255300279934612,
+          0.06549634388385384
+        ],
+        "R": [
+          [
+            0.06567688368388357,
+            0.9978389703538422,
+            -0.0019839840619183726
+          ],
+          [
+            0.049674038544103405,
+            -0.005255300279934612,
+            -0.9987516566763165
+          ],
+          [
+            -0.9966037511690856,
+            0.06549634388385384,
+            -0.049911843219374356
+          ]
+        ],
+        "center_per_height": [
+          0.5639396677343659,
+          -0.17095096074039828,
+          2.8238403011135795
+        ],
+        "corners_unit_height": [
+          [
+            0.5123224403788841,
+            -0.7086166674917697,
+            3.567089211984663
+          ],
+          [
+            0.6135729110279291,
+            -0.6320369106653436,
+            2.030679547023122
+          ],
+          [
+            0.6155568950898477,
+            0.3667147460109731,
+            2.080591390242497
+          ],
+          [
+            0.5143064244408025,
+            0.2901349891845469,
+            3.617001055204037
+          ]
+        ],
+        "height_at_right_top_depth1": 0.4924459900460177,
+        "predicted_corners": [
+          [
+            1165.3470044556939,
+            255.9751388808993
+          ],
+          [
+            1392.0,
+            95.00000000000006
+          ],
+          [
+            1383.0,
+            792.0
+          ],
+          [
+            1163.2976122602704,
+            654.6860076626689
+          ]
+        ],
+        "head_cam": [
+          -0.0966501500874247,
+          -0.12958279382091759,
+          2.208563891199794
+        ],
+        "camera_hatch_local_xyz": [
+          3.097847936626711,
+          -0.8324495271274386,
+          -0.031888799616665506
+        ],
+        "head_hatch_local_xyz": [
+          0.88400029660017,
+          -0.7835569567750928,
+          -0.01250951193145851
+        ],
+        "head_to_plane_front_distance": 0.7835569567750928,
+        "camera_to_plane_front_distance": 0.8324495271274386,
+        "head_above_hatch_center": -0.01250951193145851,
+        "coordinate_contract": "Hatch-local X=physical right,Y=into wall,Z=up; center is origin, front normal=-Y."
+      },
+      "7994": {
+        "vp_horizontal": [
+          985.16337192428,
+          219.72401560837176
+        ],
+        "vp_vertical": [
+          908.7684630738522,
+          6918.514970059881
+        ],
+        "right": [
+          -0.017171726311344837,
+          0.2185594031125443,
+          -0.9756725470805134
+        ],
+        "down": [
+          -0.007837174075864983,
+          0.9757570271204595,
+          0.2187162607753417
+        ],
+        "normal": [
+          0.9998218393883946,
+          0.01140225136238745,
+          -0.015042544527973857
+        ],
+        "R": [
+          [
+            -0.017171726311344837,
+            0.9998218393883946,
+            0.007837174075864983
+          ],
+          [
+            0.2185594031125443,
+            0.01140225136238745,
+            -0.9757570271204595
+          ],
+          [
+            -0.9756725470805134,
+            -0.015042544527973857,
+            -0.2187162607753417
+          ]
+        ],
+        "center_per_height": [
+          0.8163815106737196,
+          -0.4999371893926082,
+          3.369899042990756
+        ],
+        "corners_unit_height": [
+          [
+            0.8335364548083795,
+            -1.156286260542264,
+            4.01261149703229
+          ],
+          [
+            0.8070637406149241,
+            -0.8193451453634122,
+            2.5084703281738796
+          ],
+          [
+            0.7992265665390594,
+            0.15641188175704743,
+            2.727186588949222
+          ],
+          [
+            0.8256992807325144,
+            -0.18052923342180424,
+            4.231327757807631
+          ]
+        ],
+        "height_at_right_top_depth1": 0.3986493237605811,
+        "predicted_corners": [
+          [
+            1257.0,
+            127.99999999999996
+          ],
+          [
+            1420.0,
+            72.99999999999994
+          ],
+          [
+            1379.0,
+            622.0
+          ],
+          [
+            1239.0,
+            479.0
+          ]
+        ],
+        "head_cam": [
+          -0.04668237911091609,
+          -0.3958665748605685,
+          2.797175697746898
+        ],
+        "camera_hatch_local_xyz": [
+          3.79343518684725,
+          -0.8449859202758312,
+          0.27004670257935665
+        ],
+        "head_hatch_local_xyz": [
+          0.9785889039187436,
+          -0.9382503926039852,
+          0.04416262752743707
+        ],
+        "head_to_plane_front_distance": 0.9382503926039852,
+        "camera_to_plane_front_distance": 0.8449859202758312,
+        "head_above_hatch_center": 0.04416262752743707,
+        "coordinate_contract": "Hatch-local X=physical right,Y=into wall,Z=up; center is origin, front normal=-Y."
+      }
+    }
+  },
+  "selected_candidate_reason": "26.8mm lens with smaller coherent physical hatch fits observed edges. Old58mm/portrait seed was arbitrary. Camera roll retained. Lens/metric reconstruction is not unique.",
+  "alternative_lens_evidence": {
+    "owner": "technical_research",
+    "58mm_free_aspect_rectangle_fit_7994": {
+      "width_over_height": 3.215706878,
+      "rms_xy_px": 1.3517,
+      "maximum_corner_residual_px": 2.2926
+    },
+    "interpretation": "58mm remains feasible inside annotation uncertainty with a much wider hatch; nominal VP algebra does not rule it out."
+  },
+  "analytic_checks": {
+    "frames": 41,
+    "head_center_mean_radius_max_error_px": 1.1368683772161603e-13,
+    "head_world_Z_range_m": [
+      2.8180241329088824,
+      3.009660039466304
+    ],
+    "maximum_camera_step_m_per_frame": 0.03996130581594314,
+    "minimum_contact_normal_dot_camera_hemisphere": 0.6480797921984316,
+    "meaning": "Numeric head fit and front-hemisphere direction only; not visual/contact/motion approval."
+  },
+  "corner_residuals": [
+    {
+      "frame": 7954,
+      "corners": {
+        "TR": {
+          "target_px": [
+            1316,
+            132
+          ],
+          "projected_px": [
+            1316.0000000074037,
+            131.9999993515579
+          ],
+          "residual_px": 6.484843620741332e-07
+        },
+        "BR": {
+          "target_px": [
+            1312,
+            763
+          ],
+          "projected_px": [
+            1311.9999999948798,
+            763.0000003433456
+          ],
+          "residual_px": 3.433837948223666e-07
+        }
+      },
+      "annotation_uncertainty_px": 8
+    },
+    {
+      "frame": 7969,
+      "corners": {
+        "TR": {
+          "target_px": [
+            1392,
+            95
+          ],
+          "projected_px": [
+            1392.0000000164591,
+            94.99999928714402
+          ],
+          "residual_px": 7.130459656790016e-07
+        },
+        "BR": {
+          "target_px": [
+            1383,
+            792
+          ],
+          "projected_px": [
+            1382.999999988272,
+            792.0000003845623
+          ],
+          "residual_px": 3.8474111775201694e-07
+        }
+      },
+      "annotation_uncertainty_px": 8
+    },
+    {
+      "frame": 7994,
+      "corners": {
+        "TL": {
+          "target_px": [
+            1257,
+            128
+          ],
+          "projected_px": [
+            1257.0000000450505,
+            127.99999933872738
+          ],
+          "residual_px": 6.628054199794459e-07
+        },
+        "TR": {
+          "target_px": [
+            1420,
+            73
+          ],
+          "projected_px": [
+            1420.0000000777623,
+            72.99999923819371
+          ],
+          "residual_px": 7.657648416523407e-07
+        },
+        "BR": {
+          "target_px": [
+            1379,
+            622
+          ],
+          "projected_px": [
+            1378.9999999514296,
+            622.0000001127684
+          ],
+          "residual_px": 1.2278350809028676e-07
+        },
+        "BL": {
+          "target_px": [
+            1239,
+            479
+          ],
+          "projected_px": [
+            1238.9999999888694,
+            478.9999999120771
+          ],
+          "residual_px": 8.86246409362616e-08
+        }
+      },
+      "annotation_uncertainty_px": 5
+    }
+  ],
+  "three_key_states": [
+    {
+      "version": "gravity_cup_stage_r04_fixed_hatch",
+      "source_frame": 7954,
+      "camera": {
+        "position": [
+          1.7733841694380394,
+          1.318974720159233,
+          2.799682008258372
+        ],
+        "target": [
+          -3.2146679547497383,
+          1.0242907180512821,
+          2.619411807483407
+        ],
+        "right": [
+          -0.05888213540082622,
+          0.9982616154514101,
+          -0.002577061694995211
+        ],
+        "up": [
+          -0.036143248139465324,
+          0.0004479647382236436,
+          0.9993465189520213
+        ],
+        "forward": [
+          -0.9976104248375556,
+          -0.058936800421590184,
+          -0.036054040154992945
+        ],
+        "head_camera_coordinates": [
+          -0.1325932940396622,
+          0.1263166884046486,
+          2.3924600950018795
+        ],
+        "lens_mm": 26.80774205518759,
+        "lens": 26.80774205518759,
+        "sensor_width_mm": 36.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "head_outline_projection": [
+          875.5,
+          459.5,
+          369.0278430517708,
+          368.9721569482292
+        ],
+        "calibration": "fixed_rectangular_hatch_three_manual_keys_nonunique_metric_gauge"
+      },
+      "actor_transform": {
+        "translation": [
+          -0.6101170814639636,
+          1.045664566539686,
+          0.0
+        ],
+        "yaw_z": 2.579805710599647
+      },
+      "actor_world_offset": [
+        -0.6101170814639636,
+        1.045664566539686,
+        0.0
+      ],
+      "actor_world_yaw": 2.579805710599647,
+      "actor_offset": [
+        -0.6101170814639636,
+        1.045664566539686,
+        0.0
+      ],
+      "actor_yaw": 2.579805710599647,
+      "body_targets_actor": {
+        "pelvis": [
+          0.0,
+          0.12,
+          1.38
+        ],
+        "chest": [
+          0.0,
+          0.08,
+          1.8999999999328858
+        ],
+        "shoulder_l": [
+          -0.42,
+          0.08,
+          1.979999999932886
+        ],
+        "shoulder_r": [
+          0.42,
+          0.08,
+          1.979999999932886
+        ]
+      },
+      "body_targets_status": "source_neck_and_one_shoulder_staging_candidate_joint_centres_inferred",
+      "head_position_actor": [
+        0.0,
+        0.0,
+        2.8399999998657717
+      ],
+      "head_world_center": [
+        -0.6101170814639636,
+        1.045664566539686,
+        2.8399999998657717
+      ],
+      "head_yaw": -0.30999999999999994,
+      "head_world_yaw": 2.269805710599647,
+      "head_pitch": 0.04,
+      "bowl_position": [
+        -0.765248070962586,
+        1.7427554829657828,
+        2.6645961935036735
+      ],
+      "bowl_euler": [
+        0.0,
+        0.0,
+        2.579805710599647
+      ],
+      "bowl_position_actor": [
+        0.502627938723463,
+        -0.5073130442647811,
+        2.6645961935036735
+      ],
+      "required_hatch": {
+        "center": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "right": [
+          0.99274648,
+          0.12022655,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 1.714390149227944,
+        "height": 1.112052138601111,
+        "depth": 0.16,
+        "upper_right_world": [
+          -0.7870871242036418,
+          1.7941017619978303,
+          3.4218634417731186
+        ],
+        "status": "FIXED_RECTANGLE_CANDIDATE_NOT_RECOVERED_TRUTH",
+        "fit": "three source keys; hidden left corners7954/7969 inferred; lens and physical dimensions nonunique",
+        "return_wall_candidate": {
+          "point": [
+            -2.6804483212,
+            1.564806278,
+            2.865837372472563
+          ],
+          "normal": [
+            0.99274648,
+            0.12022655,
+            0.0
+          ],
+          "status": "inferred_perpendicular_return_not_camera_verified"
+        }
+      },
+      "wrists_local": {
+        "l": [
+          0.20931796018211388,
+          -0.47182083203827724,
+          1.3389203353424846
+        ],
+        "r": [
+          0.08796784166761663,
+          -0.2970154032437499,
+          1.4213344238645222
+        ]
+      },
+      "wrists_world": {
+        "l": [
+          -0.5359251770466804,
+          1.5564722283058638,
+          1.3389203353424846
+        ],
+        "r": [
+          -0.5263447559984524,
+          1.3438904681944663,
+          1.4213344238645222
+        ]
+      },
+      "hand_side_contract": "l is actor-local -X/far grip; r is actor-local +X/near grip; anatomical names are model convention",
+      "bowl": {
+        "center_world": [
+          -0.765248070962586,
+          1.7427554829657828,
+          2.6645961935036735
+        ],
+        "center_actor": [
+          0.502627938723463,
+          -0.5073130442647811,
+          2.6645961935036735
+        ],
+        "rotation_euler_world": [
+          0.0,
+          0.0,
+          2.579805710599647
+        ],
+        "suggested_outer_width": 0.44,
+        "suggested_height": 0.28,
+        "camera_depth": 2.5124600950018796,
+        "grasp_weight": 0.0,
+        "attachment": "wall_reach_then_two_hand_grip_candidate"
+      },
+      "grips": {
+        "near": {
+          "palm_world": [
+            -0.5263447559984524,
+            1.3438904681944663,
+            1.5263344238645222
+          ],
+          "palm_actor": [
+            0.08796784166761663,
+            -0.2970154032437499,
+            1.5263344238645222
+          ],
+          "wrist_world": [
+            -0.5263447559984524,
+            1.3438904681944663,
+            1.4213344238645222
+          ],
+          "wrist_actor": [
+            0.08796784166761663,
+            -0.2970154032437499,
+            1.4213344238645222
+          ],
+          "dorsal_normal_actor": [
+            -0.9211969094347787,
+            -0.38555034116968806,
+            0.05241362868328363
+          ],
+          "contact_normal_actor": [
+            -0.8918595117119171,
+            0.45231251515846943,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            1060.0,
+            1330.0
+          ]
+        },
+        "far": {
+          "palm_world": [
+            -0.5359251770466804,
+            1.5564722283058638,
+            1.4439203353424845
+          ],
+          "palm_actor": [
+            0.20931796018211388,
+            -0.47182083203827724,
+            1.4439203353424845
+          ],
+          "wrist_world": [
+            -0.5359251770466804,
+            1.5564722283058638,
+            1.3389203353424846
+          ],
+          "wrist_actor": [
+            0.20931796018211388,
+            -0.47182083203827724,
+            1.3389203353424846
+          ],
+          "dorsal_normal_actor": [
+            -0.9211969094347787,
+            -0.38555034116968806,
+            0.05241362868328363
+          ],
+          "contact_normal_actor": [
+            -0.9927582280787272,
+            0.12012951586511038,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            1190.0,
+            1380.0
+          ]
+        },
+        "hand_curl": 0.12,
+        "wrist_uncertainty_px": 25,
+        "contact_status": "BOTH_DORSAL_SURFACES_FACE_CAMERA_FRONT_HEMISPHERE_CANDIDATE_UNVERIFIED"
+      },
+      "source_targets": {
+        "head_center_px": [
+          875.5,
+          459.5
+        ],
+        "head_radius_mean_px": 369.0,
+        "bowl_center_estimate_px": [
+          1286.0,
+          564.5
+        ],
+        "head_annotation_uncertainty_px": 8,
+        "bowl_uncertainty_px": 40
+      },
+      "architecture": {
+        "status": "FIXED_HATCH_WALL_AND_PERPENDICULAR_RETURN_CANDIDATE_REQUIRES_SOURCE_PARALLAX_REVIEW",
+        "candidate_wall_point": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "candidate_wall_inward_normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "hatch_height_estimate": 1.112052138601111,
+        "hatch_width_estimate": 1.714390149227944,
+        "note": "World location/orientation is a gauge preserving V1 room coordinates. The old11.12-degree room-plane relation is not source evidence. Reproject preserved authored pigment onto the chosen shared3D planes."
+      },
+      "visual_status": "CANDIDATE_NOT_REVIEWED",
+      "limitations": [
+        "Camera/lens, rectangle aspect and metric gauge are one bounded candidate, not uniquely solved.",
+        "Head silhouette fit is mathematical; facial pose, body occlusion and motion require GitHub renders.",
+        "Occluded palms and cup back surface are blocking estimates; no contact PASS.",
+        "Actor transform must be consumed with the camera; camera-only integration will misframe the shot."
+      ],
+      "hatch_upper_right_projected_px": [
+        1316.0000000074037,
+        131.9999993515579,
+        2.5039182330068694
+      ],
+      "hatch_lower_right_projected_px": [
+        1311.9999999948798,
+        763.0000003433456,
+        2.54401220546644
+      ],
+      "hatch_outer_corners_projected_px": {
+        "TL": [
+          1135.7248401512766,
+          276.72794481616376,
+          4.2139538412875535
+        ],
+        "TR": [
+          1316.0000000074037,
+          131.9999993515579,
+          2.5039182330068694
+        ],
+        "BR": [
+          1311.9999999948798,
+          763.0000003433456,
+          2.54401220546644
+        ],
+        "BL": [
+          1135.031829238286,
+          652.715487961332,
+          4.254047813747124
+        ]
+      }
+    },
+    {
+      "version": "gravity_cup_stage_r04_fixed_hatch",
+      "source_frame": 7969,
+      "camera": {
+        "position": [
+          1.537395652157094,
+          1.2370763875118185,
+          2.833948572855897
+        ],
+        "target": [
+          -3.4488506825621803,
+          0.9630915577023367,
+          2.5843893563703473
+        ],
+        "right": [
+          -0.05476624185185052,
+          0.9984972321246839,
+          -0.0019839840650002706
+        ],
+        "up": [
+          -0.049945553689683925,
+          -0.0007549574268313752,
+          0.9987516566724255
+        ],
+        "forward": [
+          -0.9972492669438549,
+          -0.05479696596189637,
+          -0.04991184329710989
+        ],
+        "head_camera_coordinates": [
+          -0.09665015008742467,
+          0.12958279382091753,
+          2.2085638911997933
+        ],
+        "lens_mm": 26.80774205518759,
+        "lens": 26.80774205518759,
+        "sensor_width_mm": 36.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "head_outline_projection": [
+          892.5,
+          449.5,
+          401.83486938209705,
+          402.16513061790323
+        ],
+        "calibration": "fixed_rectangular_hatch_three_manual_keys_nonunique_metric_gauge"
+      },
+      "actor_transform": {
+        "translation": [
+          -0.6662719882319037,
+          1.0194510503017566,
+          0.0
+        ],
+        "yaw_z": 2.275689238791684
+      },
+      "actor_world_offset": [
+        -0.6662719882319037,
+        1.0194510503017566,
+        0.0
+      ],
+      "actor_world_yaw": 2.275689238791684,
+      "actor_offset": [
+        -0.6662719882319037,
+        1.0194510503017566,
+        0.0
+      ],
+      "actor_yaw": 2.275689238791684,
+      "body_targets_actor": {
+        "pelvis": [
+          0.0,
+          0.12,
+          1.38
+        ],
+        "chest": [
+          0.0,
+          0.08,
+          1.9066639301846067
+        ],
+        "shoulder_l": [
+          -0.42,
+          0.08,
+          1.9866639301846067
+        ],
+        "shoulder_r": [
+          0.42,
+          0.08,
+          1.9866639301846067
+        ]
+      },
+      "body_targets_status": "source_neck_and_one_shoulder_staging_candidate_joint_centres_inferred",
+      "head_position_actor": [
+        0.0,
+        0.0,
+        2.8533278603692134
+      ],
+      "head_world_center": [
+        -0.6662719882319037,
+        1.0194510503017566,
+        2.8533278603692134
+      ],
+      "head_yaw": -0.13,
+      "head_world_yaw": 2.145689238791684,
+      "head_pitch": 0.04,
+      "bowl_position": [
+        -0.47205947003702575,
+        1.4315605937604783,
+        2.5275405731747234
+      ],
+      "bowl_euler": [
+        0.0,
+        0.0,
+        2.275689238791684
+      ],
+      "bowl_position_actor": [
+        0.1880555447912759,
+        -0.414955286876319,
+        2.5275405731747234
+      ],
+      "required_hatch": {
+        "center": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "right": [
+          0.99274648,
+          0.12022655,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 1.714390149227944,
+        "height": 1.112052138601111,
+        "depth": 0.16,
+        "upper_right_world": [
+          -0.7870871242036418,
+          1.7941017619978303,
+          3.4218634417731186
+        ],
+        "status": "FIXED_RECTANGLE_CANDIDATE_NOT_RECOVERED_TRUTH",
+        "fit": "three source keys; hidden left corners7954/7969 inferred; lens and physical dimensions nonunique",
+        "return_wall_candidate": {
+          "point": [
+            -2.6804483212,
+            1.564806278,
+            2.865837372472563
+          ],
+          "normal": [
+            0.99274648,
+            0.12022655,
+            0.0
+          ],
+          "status": "inferred_perpendicular_return_not_camera_verified"
+        }
+      },
+      "wrists_local": {
+        "l": [
+          -0.020680128229071698,
+          -0.4785630201011559,
+          2.3924921022606003
+        ],
+        "r": [
+          0.07636249901323489,
+          -0.5547693438448967,
+          2.3537172219900278
+        ]
+      },
+      "wrists_world": {
+        "l": [
+          -0.2883599193422015,
+          1.3137853841797724,
+          2.3924921022606003
+        ],
+        "r": [
+          -0.2931940049861179,
+          1.437078964290873,
+          2.3537172219900278
+        ]
+      },
+      "hand_side_contract": "l is actor-local -X/far grip; r is actor-local +X/near grip; anatomical names are model convention",
+      "bowl": {
+        "center_world": [
+          -0.47205947003702575,
+          1.4315605937604783,
+          2.5275405731747234
+        ],
+        "center_actor": [
+          0.1880555447912759,
+          -0.414955286876319,
+          2.5275405731747234
+        ],
+        "rotation_euler_world": [
+          0.0,
+          0.0,
+          2.275689238791684
+        ],
+        "suggested_outer_width": 0.44,
+        "suggested_height": 0.28,
+        "camera_depth": 2.008563891199793,
+        "grasp_weight": 1.0,
+        "attachment": "wall_reach_then_two_hand_grip_candidate"
+      },
+      "grips": {
+        "near": {
+          "palm_world": [
+            -0.2931940049861179,
+            1.437078964290873,
+            2.4587172219900277
+          ],
+          "palm_actor": [
+            0.07636249901323489,
+            -0.5547693438448967,
+            2.4587172219900277
+          ],
+          "wrist_world": [
+            -0.2931940049861179,
+            1.437078964290873,
+            2.3537172219900278
+          ],
+          "wrist_actor": [
+            0.07636249901323489,
+            -0.5547693438448967,
+            2.3537172219900278
+          ],
+          "dorsal_normal_actor": [
+            -0.7101816749188646,
+            -0.6878410722626913,
+            0.15005548279868594
+          ],
+          "contact_normal_actor": [
+            -0.6241558487899775,
+            -0.7812998633183438,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            1194.0,
+            842.0
+          ]
+        },
+        "far": {
+          "palm_world": [
+            -0.2883599193422015,
+            1.3137853841797724,
+            2.4974921022606003
+          ],
+          "palm_actor": [
+            -0.020680128229071698,
+            -0.4785630201011559,
+            2.4974921022606003
+          ],
+          "wrist_world": [
+            -0.2883599193422015,
+            1.3137853841797724,
+            2.3924921022606003
+          ],
+          "wrist_actor": [
+            -0.020680128229071698,
+            -0.4785630201011559,
+            2.3924921022606003
+          ],
+          "dorsal_normal_actor": [
+            -0.7101816749188646,
+            -0.6878410722626913,
+            0.15005548279868594
+          ],
+          "contact_normal_actor": [
+            -0.9565723602303229,
+            -0.29149497361599436,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            1098.0,
+            812.0
+          ]
+        },
+        "hand_curl": 0.9,
+        "wrist_uncertainty_px": 25,
+        "contact_status": "BOTH_DORSAL_SURFACES_FACE_CAMERA_FRONT_HEMISPHERE_CANDIDATE_UNVERIFIED"
+      },
+      "source_targets": {
+        "head_center_px": [
+          892.5,
+          449.5
+        ],
+        "head_radius_mean_px": 402.0,
+        "bowl_center_estimate_px": [
+          1177.0,
+          686.5
+        ],
+        "head_annotation_uncertainty_px": 8,
+        "bowl_uncertainty_px": 40
+      },
+      "architecture": {
+        "status": "FIXED_HATCH_WALL_AND_PERPENDICULAR_RETURN_CANDIDATE_REQUIRES_SOURCE_PARALLAX_REVIEW",
+        "candidate_wall_point": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "candidate_wall_inward_normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "hatch_height_estimate": 1.112052138601111,
+        "hatch_width_estimate": 1.714390149227944,
+        "note": "World location/orientation is a gauge preserving V1 room coordinates. The old11.12-degree room-plane relation is not source evidence. Reproject preserved authored pigment onto the chosen shared3D planes."
+      },
+      "visual_status": "CANDIDATE_NOT_REVIEWED",
+      "limitations": [
+        "Camera/lens, rectangle aspect and metric gauge are one bounded candidate, not uniquely solved.",
+        "Head silhouette fit is mathematical; facial pose, body occlusion and motion require GitHub renders.",
+        "Occluded palms and cup back surface are blocking estimates; no contact PASS.",
+        "Actor transform must be consumed with the camera; camera-only integration will misframe the shot."
+      ],
+      "hatch_upper_right_projected_px": [
+        1392.0000000164591,
+        94.99999928714402,
+        2.2582215294543007
+      ],
+      "hatch_lower_right_projected_px": [
+        1382.999999988272,
+        792.0000003845623,
+        2.313726101534375
+      ],
+      "hatch_outer_corners_projected_px": {
+        "TL": [
+          1165.34700445948,
+          255.97513843087728,
+          3.9667891804678748
+        ],
+        "TR": [
+          1392.0000000164591,
+          94.99999928714402,
+          2.2582215294543007
+        ],
+        "BR": [
+          1382.999999988272,
+          792.0000003845623,
+          2.313726101534375
+        ],
+        "BL": [
+          1163.297612257643,
+          654.6860078394049,
+          4.02229375254795
+        ]
+      }
+    },
+    {
+      "version": "gravity_cup_stage_r04_fixed_hatch",
+      "source_frame": 7994,
+      "camera": {
+        "position": [
+          2.2294446536440873,
+          1.3082589826598583,
+          3.13588407505192
+        ],
+        "target": [
+          -2.6044902211173184,
+          0.6470830946989514,
+          2.0423027695494222
+        ],
+        "right": [
+          -0.1372523014348931,
+          0.9905051158137229,
+          0.00783717408693012
+        ],
+        "up": [
+          -0.2156032254244887,
+          -0.037596188024956116,
+          0.9757570270474865
+        ],
+        "forward": [
+          -0.966786974952281,
+          -0.13223517759218137,
+          -0.21871626110049958
+        ],
+        "head_camera_coordinates": [
+          -0.0466823791109161,
+          0.39586657486056853,
+          2.7971756977468982
+        ],
+        "lens_mm": 26.80774205518759,
+        "lens": 26.80774205518759,
+        "sensor_width_mm": 36.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "head_outline_projection": [
+          935.0,
+          327.99999999999994,
+          312.3926535970643,
+          315.6073464029358
+        ],
+        "calibration": "fixed_rectangular_hatch_three_manual_keys_nonunique_metric_gauge"
+      },
+      "actor_transform": {
+        "translation": [
+          -0.5537712239989263,
+          0.877251748002792,
+          0.0
+        ],
+        "yaw_z": 1.70673080594074
+      },
+      "actor_world_offset": [
+        -0.5537712239989263,
+        0.877251748002792,
+        0.0
+      ],
+      "actor_world_yaw": 1.70673080594074,
+      "actor_offset": [
+        -0.5537712239989263,
+        0.877251748002792,
+        0.0
+      ],
+      "actor_yaw": 1.70673080594074,
+      "body_targets_actor": {
+        "pelvis": [
+          0.0,
+          0.12,
+          1.38
+        ],
+        "chest": [
+          0.0,
+          0.08,
+          1.9349999995305363
+        ],
+        "shoulder_l": [
+          -0.42,
+          0.08,
+          2.014999999530536
+        ],
+        "shoulder_r": [
+          0.42,
+          0.08,
+          2.014999999530536
+        ]
+      },
+      "body_targets_status": "source_neck_and_one_shoulder_staging_candidate_joint_centres_inferred",
+      "head_position_actor": [
+        0.0,
+        0.0,
+        2.9099999990610725
+      ],
+      "head_world_center": [
+        -0.5537712239989263,
+        0.877251748002792,
+        2.9099999990610725
+      ],
+      "head_yaw": 0.24,
+      "head_world_yaw": 1.94673080594074,
+      "head_pitch": -0.02,
+      "bowl_position": [
+        0.04909595942973244,
+        1.0824898115416273,
+        2.1785325190449605
+      ],
+      "bowl_euler": [
+        0.0,
+        0.0,
+        1.70673080594074
+      ],
+      "bowl_position_actor": [
+        0.12164648128542334,
+        -0.6251188984275312,
+        2.1785325190449605
+      ],
+      "required_hatch": {
+        "center": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "right": [
+          0.99274648,
+          0.12022655,
+          0.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "width": 1.714390149227944,
+        "height": 1.112052138601111,
+        "depth": 0.16,
+        "upper_right_world": [
+          -0.7870871242036418,
+          1.7941017619978303,
+          3.4218634417731186
+        ],
+        "status": "FIXED_RECTANGLE_CANDIDATE_NOT_RECOVERED_TRUTH",
+        "fit": "three source keys; hidden left corners7954/7969 inferred; lens and physical dimensions nonunique",
+        "return_wall_candidate": {
+          "point": [
+            -2.6804483212,
+            1.564806278,
+            2.865837372472563
+          ],
+          "normal": [
+            0.99274648,
+            0.12022655,
+            0.0
+          ],
+          "status": "inferred_perpendicular_return_not_camera_verified"
+        }
+      },
+      "wrists_local": {
+        "l": [
+          -0.00925076660904943,
+          -0.8234842923783726,
+          2.070800839026782
+        ],
+        "r": [
+          0.17049153289524047,
+          -0.8248338654433561,
+          2.0647798057923534
+        ]
+      },
+      "wrists_world": {
+        "l": [
+          0.26337015914709916,
+          0.9796818042702986,
+          2.070800839026782
+        ],
+        "r": [
+          0.24034928399832478,
+          1.1579488928927701,
+          2.0647798057923534
+        ]
+      },
+      "hand_side_contract": "l is actor-local -X/far grip; r is actor-local +X/near grip; anatomical names are model convention",
+      "bowl": {
+        "center_world": [
+          0.04909595942973244,
+          1.0824898115416273,
+          2.1785325190449605
+        ],
+        "center_actor": [
+          0.12164648128542334,
+          -0.6251188984275312,
+          2.1785325190449605
+        ],
+        "rotation_euler_world": [
+          0.0,
+          0.0,
+          1.70673080594074
+        ],
+        "suggested_outer_width": 0.44,
+        "suggested_height": 0.28,
+        "camera_depth": 2.347175697746898,
+        "grasp_weight": 1.0,
+        "attachment": "wall_reach_then_two_hand_grip_candidate"
+      },
+      "grips": {
+        "near": {
+          "palm_world": [
+            0.24034928399832478,
+            1.1579488928927701,
+            2.1697798057923534
+          ],
+          "palm_actor": [
+            0.17049153289524047,
+            -0.8248338654433561,
+            2.1697798057923534
+          ],
+          "wrist_world": [
+            0.24034928399832478,
+            1.1579488928927701,
+            2.0647798057923534
+          ],
+          "wrist_actor": [
+            0.17049153289524047,
+            -0.8248338654433561,
+            2.0647798057923534
+          ],
+          "dorsal_normal_actor": [
+            -0.03001158890434888,
+            -0.9159190953871634,
+            0.4002393224517009
+          ],
+          "contact_normal_actor": [
+            0.23757167078255664,
+            -0.9713700125295122,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            1036.0,
+            941.0
+          ]
+        },
+        "far": {
+          "palm_world": [
+            0.26337015914709916,
+            0.9796818042702986,
+            2.175800839026782
+          ],
+          "palm_actor": [
+            -0.00925076660904943,
+            -0.8234842923783726,
+            2.175800839026782
+          ],
+          "wrist_world": [
+            0.26337015914709916,
+            0.9796818042702986,
+            2.070800839026782
+          ],
+          "wrist_actor": [
+            -0.00925076660904943,
+            -0.8234842923783726,
+            2.070800839026782
+          ],
+          "dorsal_normal_actor": [
+            -0.03001158890434888,
+            -0.9159190953871634,
+            0.4002393224517009
+          ],
+          "contact_normal_actor": [
+            -0.550772121249469,
+            -0.8346556598108948,
+            0.0
+          ],
+          "source_wrist_inference_px": [
+            918.0,
+            936.0
+          ]
+        },
+        "hand_curl": 0.84,
+        "wrist_uncertainty_px": 25,
+        "contact_status": "BOTH_DORSAL_SURFACES_FACE_CAMERA_FRONT_HEMISPHERE_CANDIDATE_UNVERIFIED"
+      },
+      "source_targets": {
+        "head_center_px": [
+          935.0,
+          328.0
+        ],
+        "head_radius_mean_px": 314.0,
+        "bowl_center_estimate_px": [
+          1001.5,
+          817.5
+        ],
+        "head_annotation_uncertainty_px": 8,
+        "bowl_uncertainty_px": 40
+      },
+      "architecture": {
+        "status": "FIXED_HATCH_WALL_AND_PERPENDICULAR_RETURN_CANDIDATE_REQUIRES_SOURCE_PARALLAX_REVIEW",
+        "candidate_wall_point": [
+          -1.6380645172,
+          1.6910441555,
+          2.865837372472563
+        ],
+        "candidate_wall_inward_normal": [
+          0.12022655,
+          -0.99274648,
+          0.0
+        ],
+        "hatch_height_estimate": 1.112052138601111,
+        "hatch_width_estimate": 1.714390149227944,
+        "note": "World location/orientation is a gauge preserving V1 room coordinates. The old11.12-degree room-plane relation is not source evidence. Reproject preserved authored pigment onto the chosen shared3D planes."
+      },
+      "visual_status": "CANDIDATE_NOT_REVIEWED",
+      "limitations": [
+        "Camera/lens, rectangle aspect and metric gauge are one bounded candidate, not uniquely solved.",
+        "Head silhouette fit is mathematical; facial pose, body occlusion and motion require GitHub renders.",
+        "Occluded palms and cup back surface are blocking estimates; no contact PASS.",
+        "Actor transform must be consumed with the camera; camera-only integration will misframe the shot."
+      ],
+      "hatch_upper_right_projected_px": [
+        1420.0000000777623,
+        72.99999923819371,
+        2.7895497883040474
+      ],
+      "hatch_lower_right_projected_px": [
+        1378.9999999514296,
+        622.0000001127684,
+        3.032773674207697
+      ],
+      "hatch_outer_corners_projected_px": {
+        "TL": [
+          1257.0000000450505,
+          127.99999933872738,
+          4.462233189154433
+        ],
+        "TR": [
+          1420.0000000777623,
+          72.99999923819371,
+          2.7895497883040474
+        ],
+        "BR": [
+          1378.9999999514296,
+          622.0000001127684,
+          3.032773674207697
+        ],
+        "BL": [
+          1238.9999999888694,
+          478.9999999120771,
+          4.705457075058083
+        ]
+      }
+    }
+  ],
+  "scope_limits": [
+    "7954/7969 left corners inferred behind head.",
+    "Hatch world placement/orientation is a coordinate gauge; perpendicular return inferred.",
+    "Sparse-key camera interpolation and resulting neck/head motion need dense source comparison.",
+    "Wrist targets inferred with25px uncertainty; dorsal/contact normals do not prove final contact.",
+    "Actual R04 GitHub graphics/motion review pending."
+  ],
+  "rise_camera_route_changed": false
+}

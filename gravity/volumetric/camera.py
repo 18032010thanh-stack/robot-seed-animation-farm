@@ -5,7 +5,7 @@ Its first-view calibration is a candidate, not a recovered original camera.
 """
 from math import atan2
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 WIDTH, HEIGHT = 960.0, 540.0
 BASE_POSITION = Vector((0.0, -10.0, 2.6))
@@ -74,15 +74,18 @@ def set_camera(camera, frame, shot='rise'):
         stage = cup_state(frame)
         state = stage['camera']
         camera.location = state['position']
-        target = Vector(state['target'])
-        camera.rotation_euler = (target-camera.location).to_track_quat('-Z','Y').to_euler()
+        # Cup calibration includes the small source-constrained camera roll.
+        # Keep the exact right/up/forward frame; a look-at with world-up would
+        # silently change the measured vertical-edge vanishing point.
+        right, up, forward = (Vector(state[k]) for k in ('right', 'up', 'forward'))
+        camera.rotation_euler = Matrix((right, up, -forward)).transposed().to_euler()
         camera.data.lens = state['lens']
         camera.data.shift_x = state['shift_x']
         camera.data.shift_y = state['shift_y']
         camera['cup_stage_version'] = stage['version']
         camera['cup_required_actor_offset'] = stage['actor_offset']
         camera['cup_required_actor_yaw'] = stage['actor_yaw']
-        camera['cup_calibration_status'] = 'head_silhouette_fit_candidate; requires_actor_stage_and_hatch_geometry'
+        camera['cup_calibration_status'] = 'fixed_hatch_three_key_candidate_nonunique_lens_and_metric_gauge'
     else:
         raise ValueError('No verified camera implementation for '+shot)
     camera['source_frame'] = frame

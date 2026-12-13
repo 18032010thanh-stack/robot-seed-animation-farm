@@ -1,0 +1,1171 @@
+{
+  "version": "gravity_v1_volume_actor_candidate_4",
+  "status": "BOUNDED_NATIVE_GEOMETRY_CANDIDATE_NOT_VISUAL_PASS",
+  "blender": "4.3.2",
+  "elapsed_seconds": 7.268989168999724,
+  "file_sha256": {
+    "character.py": "cf46d9a1b18eb0d47ea0246a9a2e62a2a5f79e5ef6ebdd51ba3bc27251344cad",
+    "hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+    "cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46"
+  },
+  "structure_metrics": {
+    "version": "gravity_v1_volume_actor_candidate_4",
+    "bone_count": 58,
+    "mesh_objects": 34,
+    "vertices": 132352,
+    "faces": 131952,
+    "armature_deformed_meshes": 33,
+    "head_bone_parented": true,
+    "reference_image_inputs": 0,
+    "fixed_topology": true,
+    "thumb_bones_per_hand": 3,
+    "finger_bones_per_hand": 12,
+    "bilateral_limb_lengths": {
+      "upper_arm": 0.62,
+      "forearm": 0.49,
+      "thigh": 0.84,
+      "shin": 0.72
+    },
+    "garment_topology": "one_connected_curved_neck_shoulders_sleeves_open_hem",
+    "hand_skin_topology": "one_time_neutral_bind_voxel_union_arm_palm_webs_five_digits",
+    "hand_build_metrics": {
+      "GravityArmHand.L": {
+        "vertices": 63938,
+        "seconds": 1.8524292900001456,
+        "voxel_size": 0.0045,
+        "transfer_max_distance": 0.003939160145819187
+      },
+      "GravityArmHand.R": {
+        "vertices": 63824,
+        "seconds": 1.7679581720003625,
+        "voxel_size": 0.0045,
+        "transfer_max_distance": 0.004232618026435375
+      }
+    },
+    "garment_controls": "gravity_aligned_hem_to_shoulder_sections_plus_posture_sag_bone",
+    "status": "STRUCTURE_CANDIDATE_REQUIRES_GITHUB_BUILD_AND_VISUAL_QA"
+  },
+  "topology": [
+    {
+      "name": "GravityShirt",
+      "vertices": 452,
+      "faces": 408,
+      "components": [
+        452
+      ],
+      "boundary_loops": [
+        40,
+        28,
+        12,
+        12
+      ],
+      "multi_face_edges": 0,
+      "removed_voxel_speck_vertices": 0
+    },
+    {
+      "name": "GravityNeck",
+      "vertices": 72,
+      "faces": 56,
+      "components": [
+        72
+      ],
+      "boundary_loops": [],
+      "multi_face_edges": 0,
+      "removed_voxel_speck_vertices": 0
+    },
+    {
+      "name": "GravityArmHand.L",
+      "vertices": 63938,
+      "faces": 63938,
+      "components": [
+        63938
+      ],
+      "boundary_loops": [],
+      "multi_face_edges": 0,
+      "removed_voxel_speck_vertices": 0,
+      "neutral_distinct_distal_digit_branches_ge_10_vertices": [
+        601,
+        973,
+        1046,
+        1173
+      ]
+    },
+    {
+      "name": "GravityArmHand.R",
+      "vertices": 63824,
+      "faces": 63824,
+      "components": [
+        63824
+      ],
+      "boundary_loops": [],
+      "multi_face_edges": 0,
+      "removed_voxel_speck_vertices": 0,
+      "neutral_distinct_distal_digit_branches_ge_10_vertices": [
+        614,
+        922,
+        1069,
+        1144
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "shot": "cup",
+      "frame": 7954,
+      "stage_version": "gravity_cup_stage_r04_fixed_hatch",
+      "evaluated_bone_head_max": 9.655403417597587e-07,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 9.655403417597587e-07
+      },
+      "head_projected": [
+        880.7615661621094,
+        464.5129179954529,
+        2.3924601078033447
+      ],
+      "meshes": [
+        {
+          "name": "GravityShirt",
+          "min_area_ratio": 0.38631134641284776,
+          "min_expected_normal_dot": 0.03928745439295298,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0,
+          "projected_bbox": [
+            542.453498840332,
+            847.3755526542664,
+            1067.200927734375,
+            1465.548083782196
+          ]
+        },
+        {
+          "name": "GravityNeck",
+          "min_area_ratio": 0.8426296869776843,
+          "min_expected_normal_dot": 0.6408349673141044,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0
+        },
+        {
+          "name": "GravityArmHand.L",
+          "min_area_ratio": 0.026282390162353488,
+          "min_expected_normal_dot": -0.9994028222988575,
+          "strong_fold_face_count": 262,
+          "strong_fold_face_indices_first_24": [
+            741,
+            745,
+            762,
+            766,
+            2113,
+            2117,
+            2137,
+            2139,
+            8302,
+            8307,
+            8318,
+            8326,
+            8487,
+            8525,
+            8527,
+            8529,
+            8544,
+            8546,
+            8560,
+            8563,
+            8582,
+            8583,
+            8594,
+            8595
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "thumb.2.L": 7,
+            "thumb.1.L": 9,
+            "hand.L": 99,
+            "forearm_twist_end.L": 147
+          },
+          "fold_mean_rest_centroid": [
+            -0.7080222868737374,
+            0.1431340926703606,
+            0.06274105083802871
+          ]
+        },
+        {
+          "name": "GravityArmHand.R",
+          "min_area_ratio": 0.025952912979566332,
+          "min_expected_normal_dot": -0.9788186431208316,
+          "strong_fold_face_count": 281,
+          "strong_fold_face_indices_first_24": [
+            840,
+            1048,
+            3189,
+            3190,
+            3191,
+            3196,
+            3197,
+            3198,
+            3199,
+            3200,
+            3201,
+            3202,
+            3203,
+            3204,
+            3205,
+            3213,
+            3216,
+            3217,
+            3218,
+            3219,
+            3220,
+            3221,
+            3222,
+            3223
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.R": 110,
+            "forearm_twist_end.R": 154,
+            "finger2.1.R": 1,
+            "thumb.1.R": 12,
+            "thumb.2.R": 4
+          },
+          "fold_mean_rest_centroid": [
+            1.144070162467685,
+            0.35027380091439786,
+            -0.07913694862157
+          ]
+        }
+      ],
+      "nails": {
+        "L": [
+          [
+            789.0995979309082,
+            1406.147882938385,
+            2.0783610343933105
+          ],
+          [
+            760.0802421569824,
+            1384.4939267635345,
+            2.0887680053710938
+          ],
+          [
+            728.4801864624023,
+            1388.3191001415253,
+            2.0994374752044678
+          ],
+          [
+            700.8209609985352,
+            1408.0196249485016,
+            2.1109635829925537
+          ]
+        ],
+        "R": [
+          [
+            1068.1744766235352,
+            1191.0030269622803,
+            2.7124123573303223
+          ],
+          [
+            1044.8461532592773,
+            1175.213822722435,
+            2.7228193283081055
+          ],
+          [
+            1019.4648742675781,
+            1178.9687731862068,
+            2.7334890365600586
+          ],
+          [
+            996.9720840454102,
+            1194.9979117512703,
+            2.7450151443481445
+          ]
+        ]
+      }
+    },
+    {
+      "shot": "cup",
+      "frame": 7969,
+      "stage_version": "gravity_cup_stage_r04_fixed_hatch",
+      "evaluated_bone_head_max": 1.2063421884195438e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.2063421884195438e-06
+      },
+      "head_projected": [
+        897.4321174621582,
+        456.11262559890747,
+        2.2085635662078857
+      ],
+      "meshes": [
+        {
+          "name": "GravityShirt",
+          "min_area_ratio": 0.12018065801564565,
+          "min_expected_normal_dot": -0.9792033768471994,
+          "strong_fold_face_count": 6,
+          "strong_fold_face_indices_first_24": [
+            340,
+            345,
+            357,
+            360,
+            371,
+            373
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "clavicle.L": 2,
+            "upper_arm.L": 3,
+            "clavicle.R": 1
+          },
+          "fold_mean_rest_centroid": [
+            -0.13917029897371927,
+            0.17024310305714607,
+            0.9067238569259644
+          ],
+          "projected_bbox": [
+            537.6389694213867,
+            875.3417336940765,
+            1162.6970672607422,
+            1509.1860687732697
+          ]
+        },
+        {
+          "name": "GravityNeck",
+          "min_area_ratio": 0.9079665696788103,
+          "min_expected_normal_dot": 0.6192103927538198,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0
+        },
+        {
+          "name": "GravityArmHand.L",
+          "min_area_ratio": 0.0049615024114925636,
+          "min_expected_normal_dot": -0.9994022861016879,
+          "strong_fold_face_count": 466,
+          "strong_fold_face_indices_first_24": [
+            741,
+            745,
+            762,
+            766,
+            2113,
+            2117,
+            2137,
+            2139,
+            8302,
+            8307,
+            8318,
+            8326,
+            8487,
+            8525,
+            8527,
+            8529,
+            8544,
+            8546,
+            8560,
+            8563,
+            8582,
+            8583,
+            8594,
+            8595
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "thumb.2.L": 7,
+            "thumb.1.L": 9,
+            "hand.L": 25,
+            "forearm_twist_end.L": 1,
+            "forearm.L": 179,
+            "upper_arm.L": 245
+          },
+          "fold_mean_rest_centroid": [
+            -0.5816349987052541,
+            0.23133923250846086,
+            0.4733051944028879
+          ],
+          "finger_surface_gaps_candidate_only": {
+            "1": {
+              "sample_count": 281,
+              "signed_gap_min": -0.017523298505693674,
+              "signed_gap_max": 0.023123546037822962
+            },
+            "2": {
+              "sample_count": 282,
+              "signed_gap_min": -0.01370057137683034,
+              "signed_gap_max": 0.027841039933264256
+            },
+            "3": {
+              "sample_count": 273,
+              "signed_gap_min": 0.0034091707552761363,
+              "signed_gap_max": 0.04526240022096317
+            },
+            "4": {
+              "sample_count": 185,
+              "signed_gap_min": 0.06759663481352618,
+              "signed_gap_max": 0.09869484281080076
+            }
+          }
+        },
+        {
+          "name": "GravityArmHand.R",
+          "min_area_ratio": 0.015624347991752276,
+          "min_expected_normal_dot": -0.9948799011541243,
+          "strong_fold_face_count": 219,
+          "strong_fold_face_indices_first_24": [
+            3190,
+            3216,
+            3236,
+            3306,
+            3318,
+            4792,
+            5115,
+            5127,
+            5128,
+            5141,
+            10175,
+            10176,
+            10184,
+            10889,
+            10890,
+            10891,
+            10900,
+            10901,
+            10902,
+            10910,
+            10927,
+            10933,
+            10939,
+            10941
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.R": 26,
+            "finger2.1.R": 1,
+            "thumb.1.R": 12,
+            "thumb.2.R": 4,
+            "upper_arm.R": 63,
+            "forearm.R": 113
+          },
+          "fold_mean_rest_centroid": [
+            1.0264914604626834,
+            0.321080631317069,
+            0.2747125015275119
+          ],
+          "finger_surface_gaps_candidate_only": {
+            "1": {
+              "sample_count": 267,
+              "signed_gap_min": 0.0015380164695670828,
+              "signed_gap_max": 0.04340300243347883
+            },
+            "2": {
+              "sample_count": 282,
+              "signed_gap_min": -0.004352772259153426,
+              "signed_gap_max": 0.036657548509538174
+            },
+            "3": {
+              "sample_count": 274,
+              "signed_gap_min": -0.0006864515016786754,
+              "signed_gap_max": 0.03896919637918472
+            },
+            "4": {
+              "sample_count": 197,
+              "signed_gap_min": 0.004039707011543214,
+              "signed_gap_max": 0.03771868906915188
+            }
+          }
+        }
+      ],
+      "nails": {
+        "L": [
+          [
+            1136.7913055419922,
+            641.8811130523682,
+            1.7999393939971924
+          ],
+          [
+            1101.1289978027344,
+            621.4870011806488,
+            1.8089243173599243
+          ],
+          [
+            1064.384994506836,
+            632.0228040218353,
+            1.8488385677337646
+          ],
+          [
+            1027.517967224121,
+            658.667825460434,
+            1.8204495906829834
+          ]
+        ],
+        "R": [
+          [
+            1259.8958587646484,
+            645.4736745357513,
+            1.7706586122512817
+          ],
+          [
+            1223.335304260254,
+            624.8241305351257,
+            1.7676266431808472
+          ],
+          [
+            1183.1715774536133,
+            634.0600490570068,
+            1.7736790180206299
+          ],
+          [
+            1147.4060440063477,
+            662.5875627994537,
+            1.7899576425552368
+          ]
+        ]
+      }
+    },
+    {
+      "shot": "cup",
+      "frame": 7994,
+      "stage_version": "gravity_cup_stage_r04_fixed_hatch",
+      "evaluated_bone_head_max": 1.4547067818324582e-06,
+      "goal_clamps": {
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 1.4547067818324582e-06
+      },
+      "head_projected": [
+        936.1384963989258,
+        337.65700578689575,
+        2.797175645828247
+      ],
+      "meshes": [
+        {
+          "name": "GravityShirt",
+          "min_area_ratio": 0.07969153087280063,
+          "min_expected_normal_dot": -0.8682292921751332,
+          "strong_fold_face_count": 4,
+          "strong_fold_face_indices_first_24": [
+            340,
+            345,
+            360,
+            373
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "clavicle.L": 2,
+            "upper_arm.L": 1,
+            "clavicle.R": 1
+          },
+          "fold_mean_rest_centroid": [
+            -0.06705062091350555,
+            0.15927554108202457,
+            0.9136718064546585
+          ],
+          "projected_bbox": [
+            654.2481994628906,
+            688.667356967926,
+            1199.9409484863281,
+            1093.762393668294
+          ]
+        },
+        {
+          "name": "GravityNeck",
+          "min_area_ratio": 0.9256535153339042,
+          "min_expected_normal_dot": 0.647817481635186,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0
+        },
+        {
+          "name": "GravityArmHand.L",
+          "min_area_ratio": 0.014490849368952763,
+          "min_expected_normal_dot": -0.9993996137596632,
+          "strong_fold_face_count": 85,
+          "strong_fold_face_indices_first_24": [
+            741,
+            745,
+            762,
+            766,
+            2113,
+            2117,
+            2137,
+            2139,
+            8302,
+            8307,
+            8318,
+            8326,
+            8487,
+            8525,
+            8527,
+            8529,
+            8544,
+            8546,
+            8560,
+            8563,
+            8582,
+            8583,
+            8594,
+            8595
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "thumb.2.L": 7,
+            "thumb.1.L": 9,
+            "hand.L": 61,
+            "forearm_twist_end.L": 8
+          },
+          "fold_mean_rest_centroid": [
+            -0.7202868202153374,
+            0.20786155479795793,
+            0.037083207071084284
+          ],
+          "finger_surface_gaps_candidate_only": {
+            "1": {
+              "sample_count": 281,
+              "signed_gap_min": -0.03308060206472874,
+              "signed_gap_max": 0.008650578209199011
+            },
+            "2": {
+              "sample_count": 282,
+              "signed_gap_min": -0.01119432388804853,
+              "signed_gap_max": 0.029049724340438843
+            },
+            "3": {
+              "sample_count": 273,
+              "signed_gap_min": 0.0033708324190229177,
+              "signed_gap_max": 0.045231809839606285
+            },
+            "4": {
+              "sample_count": 185,
+              "signed_gap_min": 0.06854439899325371,
+              "signed_gap_max": 0.09946224465966225
+            }
+          }
+        },
+        {
+          "name": "GravityArmHand.R",
+          "min_area_ratio": 0.011234454439883359,
+          "min_expected_normal_dot": -0.9734530646514723,
+          "strong_fold_face_count": 72,
+          "strong_fold_face_indices_first_24": [
+            824,
+            840,
+            3189,
+            3190,
+            3196,
+            3200,
+            3213,
+            3216,
+            3217,
+            3235,
+            3236,
+            3250,
+            3256,
+            3257,
+            3271,
+            3272,
+            3284,
+            3289,
+            3290,
+            3291,
+            3305,
+            3306,
+            3307,
+            3318
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "forearm_twist_end.R": 1,
+            "hand.R": 53,
+            "finger2.1.R": 2,
+            "thumb.1.R": 12,
+            "thumb.2.R": 4
+          },
+          "fold_mean_rest_centroid": [
+            1.1686665167411168,
+            0.32540959161188865,
+            -0.10701865247554249
+          ],
+          "finger_surface_gaps_candidate_only": {
+            "1": {
+              "sample_count": 267,
+              "signed_gap_min": 0.0032749391393736005,
+              "signed_gap_max": 0.04651637189090252
+            },
+            "2": {
+              "sample_count": 282,
+              "signed_gap_min": -0.003284854901721701,
+              "signed_gap_max": 0.038728269282728434
+            },
+            "3": {
+              "sample_count": 274,
+              "signed_gap_min": -0.0006072304913686821,
+              "signed_gap_max": 0.039177290978841484
+            },
+            "4": {
+              "sample_count": 197,
+              "signed_gap_min": 0.0039183536789551,
+              "signed_gap_max": 0.03688158019940602
+            }
+          }
+        }
+      ],
+      "nails": {
+        "L": [
+          [
+            957.7508926391602,
+            816.6477853059769,
+            2.1330370903015137
+          ],
+          [
+            927.802906036377,
+            799.5722472667694,
+            2.1322922706604004
+          ],
+          [
+            896.791877746582,
+            801.1215126514435,
+            2.170656681060791
+          ],
+          [
+            865.5252456665039,
+            829.7037434577942,
+            2.1413612365722656
+          ]
+        ],
+        "R": [
+          [
+            1093.6182403564453,
+            820.6967997550964,
+            2.151015043258667
+          ],
+          [
+            1065.4641723632812,
+            810.6230986118317,
+            2.0963666439056396
+          ],
+          [
+            1031.8770217895508,
+            818.0779606103897,
+            2.0987534523010254
+          ],
+          [
+            1001.5629959106445,
+            838.9560288190842,
+            2.1152596473693848
+          ]
+        ]
+      }
+    },
+    {
+      "shot": "rise",
+      "frame": 8058,
+      "stage_version": null,
+      "evaluated_bone_head_max": 6.899736465686694e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.899736465686694e-07
+      },
+      "head_projected": [
+        1052.9999542236328,
+        363.00001859664917,
+        10.00670337677002
+      ],
+      "meshes": [
+        {
+          "name": "GravityShirt",
+          "min_area_ratio": 0.5655719926560613,
+          "min_expected_normal_dot": -0.8603551436907588,
+          "strong_fold_face_count": 2,
+          "strong_fold_face_indices_first_24": [
+            340,
+            371
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "clavicle.L": 1,
+            "upper_arm.L": 1
+          },
+          "fold_mean_rest_centroid": [
+            -0.21956849098205566,
+            0.10906559601426125,
+            0.9653578698635101
+          ],
+          "projected_bbox": [
+            844.0861129760742,
+            458.01703691482544,
+            1116.994743347168,
+            642.6982963085175
+          ]
+        },
+        {
+          "name": "GravityNeck",
+          "min_area_ratio": 0.8716967714288193,
+          "min_expected_normal_dot": 0.9860499481905987,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0
+        },
+        {
+          "name": "GravityArmHand.L",
+          "min_area_ratio": 0.014493285594169458,
+          "min_expected_normal_dot": -0.9931001788405429,
+          "strong_fold_face_count": 139,
+          "strong_fold_face_indices_first_24": [
+            2231,
+            3031,
+            3571,
+            3583,
+            3662,
+            3663,
+            3664,
+            3676,
+            3677,
+            3690,
+            3691,
+            3706,
+            3707,
+            3723,
+            6032,
+            6033,
+            6046,
+            6080,
+            6104,
+            7122,
+            7142,
+            7143,
+            7161,
+            7162
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.L": 91,
+            "finger2.1.L": 2,
+            "forearm_twist_end.L": 46
+          },
+          "fold_mean_rest_centroid": [
+            -0.7041703861394375,
+            0.14779031919918473,
+            0.04068871040781625
+          ]
+        },
+        {
+          "name": "GravityArmHand.R",
+          "min_area_ratio": 0.013285643556855525,
+          "min_expected_normal_dot": -0.9978428984005576,
+          "strong_fold_face_count": 507,
+          "strong_fold_face_indices_first_24": [
+            2879,
+            2888,
+            2889,
+            2899,
+            2900,
+            2914,
+            2915,
+            2916,
+            2936,
+            2960,
+            4672,
+            4792,
+            9025,
+            9026,
+            9030,
+            9085,
+            9104,
+            9105,
+            9116,
+            10751,
+            10752,
+            10753,
+            10766,
+            10767
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.R": 23,
+            "finger2.1.R": 2,
+            "upper_arm.R": 262,
+            "forearm.R": 220
+          },
+          "fold_mean_rest_centroid": [
+            1.0012474803059295,
+            0.38729975256459015,
+            0.35311913904706405
+          ]
+        }
+      ],
+      "nails": {
+        "L": [
+          [
+            783.7772369384766,
+            561.2538778781891,
+            9.354376792907715
+          ],
+          [
+            789.3943405151367,
+            554.5494282245636,
+            9.331143379211426
+          ],
+          [
+            796.6207695007324,
+            546.5933740139008,
+            9.334891319274902
+          ],
+          [
+            804.0438079833984,
+            539.2713618278503,
+            9.357917785644531
+          ]
+        ],
+        "R": [
+          [
+            1062.4646759033203,
+            548.1730234622955,
+            10.17304515838623
+          ],
+          [
+            1064.187240600586,
+            539.8194980621338,
+            10.151427268981934
+          ],
+          [
+            1067.3245239257812,
+            530.5320811271667,
+            10.15609359741211
+          ],
+          [
+            1071.2462997436523,
+            522.2063326835632,
+            10.179015159606934
+          ]
+        ]
+      }
+    },
+    {
+      "shot": "rise",
+      "frame": 8117,
+      "stage_version": null,
+      "evaluated_bone_head_max": 6.39188605234838e-07,
+      "goal_clamps": {
+        "knee_fit_l": 0.0,
+        "hip_fit_l": 0.0,
+        "knee_fit_r": 0.0,
+        "hip_fit_r": 0.0,
+        "elbow_fit_l": 0.0,
+        "wrist_fit_l": 0.0,
+        "elbow_fit_r": 0.0,
+        "wrist_fit_r": 0.0,
+        "spine_goal": 0.0,
+        "arm_l": 0.0,
+        "leg_l": 0.0,
+        "arm_r": 0.0,
+        "leg_r": 0.0,
+        "evaluated_bone_head_max": 6.39188605234838e-07
+      },
+      "head_projected": [
+        1087.0000076293945,
+        443.5000205039978,
+        10.06595516204834
+      ],
+      "meshes": [
+        {
+          "name": "GravityShirt",
+          "min_area_ratio": 0.24027022255119718,
+          "min_expected_normal_dot": -0.9900123268210768,
+          "strong_fold_face_count": 2,
+          "strong_fold_face_indices_first_24": [
+            340,
+            371
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "clavicle.L": 1,
+            "upper_arm.L": 1
+          },
+          "fold_mean_rest_centroid": [
+            -0.21956849098205566,
+            0.10906559601426125,
+            0.9653578698635101
+          ],
+          "projected_bbox": [
+            849.0411758422852,
+            523.2144141197205,
+            1134.430160522461,
+            675.9598982334137
+          ]
+        },
+        {
+          "name": "GravityNeck",
+          "min_area_ratio": 0.9392959638356027,
+          "min_expected_normal_dot": 0.9783748167567556,
+          "strong_fold_face_count": 0,
+          "strong_fold_face_indices_first_24": [],
+          "zero_area_face_count": 0
+        },
+        {
+          "name": "GravityArmHand.L",
+          "min_area_ratio": 0.014498096608111187,
+          "min_expected_normal_dot": -0.9862305766533214,
+          "strong_fold_face_count": 33,
+          "strong_fold_face_indices_first_24": [
+            2231,
+            3031,
+            3571,
+            3583,
+            3662,
+            3663,
+            3664,
+            3676,
+            3677,
+            3690,
+            3691,
+            3706,
+            3707,
+            3723,
+            6032,
+            6033,
+            6046,
+            6080,
+            6104,
+            7122,
+            7142,
+            7143,
+            7161,
+            7162
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.L": 31,
+            "finger2.1.L": 2
+          },
+          "fold_mean_rest_centroid": [
+            -0.721135878201687,
+            0.1917184821584008,
+            -0.04869272334106041
+          ]
+        },
+        {
+          "name": "GravityArmHand.R",
+          "min_area_ratio": 0.004355367312634073,
+          "min_expected_normal_dot": -0.9996988302452879,
+          "strong_fold_face_count": 537,
+          "strong_fold_face_indices_first_24": [
+            2879,
+            2888,
+            2889,
+            2899,
+            2900,
+            2914,
+            2915,
+            2916,
+            2936,
+            2960,
+            4672,
+            4792,
+            9025,
+            9026,
+            9030,
+            9085,
+            9104,
+            9105,
+            9116,
+            10751,
+            10752,
+            10753,
+            10766,
+            10767
+          ],
+          "zero_area_face_count": 0,
+          "fold_dominant_bones": {
+            "hand.R": 23,
+            "finger2.1.R": 2,
+            "upper_arm.R": 269,
+            "forearm.R": 243
+          },
+          "fold_mean_rest_centroid": [
+            1.0154621840855262,
+            0.40279046111710687,
+            0.361468675444024
+          ]
+        }
+      ],
+      "nails": {
+        "L": [
+          [
+            784.4583892822266,
+            556.5747964382172,
+            9.253227233886719
+          ],
+          [
+            790.2444076538086,
+            549.6061599254608,
+            9.22999382019043
+          ],
+          [
+            797.6986885070801,
+            541.4092218875885,
+            9.233741760253906
+          ],
+          [
+            805.3612518310547,
+            533.911600112915,
+            9.256768226623535
+          ]
+        ],
+        "R": [
+          [
+            1080.2960586547852,
+            617.0118856430054,
+            10.244064331054688
+          ],
+          [
+            1082.0593643188477,
+            608.6594867706299,
+            10.222447395324707
+          ],
+          [
+            1085.2338409423828,
+            599.2263615131378,
+            10.227112770080566
+          ],
+          [
+            1089.188003540039,
+            590.6739234924316,
+            10.250035285949707
+          ]
+        ]
+      }
+    }
+  ],
+  "method": "Fresh native Blender build, five actual source poses, evaluated deformed meshes and camera projections. No local render. Contact gaps do not certify source grasp or occlusion.",
+  "explicit_residuals": {
+    "visual_status": "NO_RENDERED_R04_IMAGE_REVIEW_YET",
+    "closed_skin_topology_warning": "Both union meshes are one closed manifold component, but native build records Euler characteristic 0; a tiny bind bridge/handle remains possible. This is not anatomical topology approval.",
+    "normal_proxy_warning": "Expected-normal reversal is a heuristic, not a visibility test. Individual source cells are about 0.0045 model units; compressed elbow/wrist and webbing flags are retained for actual-image review.",
+    "cup_contact": "No all-finger contact PASS. Left outer digit may stand 0.068 model units from bowl surface, and some left digit vertices enter the profile up to 0.033 units. Source grip semantics and occlusion take priority over forcing a generic opposite grip.",
+    "nail_projection": "At F7994 the inferred left cluster is roughly 15-20px low and right cluster roughly 20px right/30-35px low against source measurements. Nail point projections do not determine final visible pixels or occlusion.",
+    "head_projection": "Projected head mesh origin differs from the perspective silhouette conic center; do not translate the head to cancel this difference. Stage owns the analytic circle fit.",
+    "testing_scope": "Five source poses only: cup7954/7969/7994 and rise8058/8117. No local render, full timeline motion approval, or third-angle approval."
+  }
+}

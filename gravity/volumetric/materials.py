@@ -447,6 +447,11 @@ def add_outline(obj, thickness=.015):
     inflate.mid_level = 0.0
     inflate.strength = thickness
     inflate.texture = None
+    outline_group = obj.get("gravity_outline_vertex_group")
+    if outline_group:
+        if not isinstance(outline_group, str) or obj.vertex_groups.get(outline_group) is None:
+            raise ValueError("Declared outline weight group is absent on " + obj.name)
+        inflate.vertex_group = outline_group
 
     for property_name in ("visible_shadow", "visible_diffuse", "visible_glossy",
                           "visible_transmission", "visible_volume_scatter"):
@@ -456,6 +461,7 @@ def add_outline(obj, thickness=.015):
     outline["gravity_outline_source"] = obj.name
     outline["gravity_outline_mode"] = "outward_shell_backfaces_only"
     outline["gravity_outline_thickness"] = thickness
+    outline["gravity_outline_vertex_group"] = outline_group or ""
     outline["gravity_outline_thickness_space"] = "object_local_after_deformation"
     scale = tuple(abs(float(value)) for value in obj.matrix_world.to_scale())
     outline["gravity_outline_nonuniform_scale"] = max(scale) - min(scale) > 1.0e-6

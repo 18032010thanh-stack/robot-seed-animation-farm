@@ -1,10 +1,13 @@
 """Transfer authored V1 chamber geometry onto inferred room surfaces.
 
 This keeps original authored pigment, outlines and UVs, not source pixels.
-The perspective calibration is a reconstruction candidate. A surface transfer
-is not an automatic solution for vault thickness, hidden surfaces or a new
-camera: those remain separately gated. No cached image is accepted here.
+The perspective calibration is a reconstruction candidate. The optional cup
+corner adds a static, thick hatch wall, perpendicular return and floor behind
+that pigment. Its return position and hidden thickness remain inferred; it
+does not establish the rest of the room or change the default rise transfer.
+No cached image is accepted here.
 """
+import math
 import bpy
 from mathutils import Vector, Matrix
 from .camera import ray_plane, ray, basis
@@ -15,6 +18,7 @@ from .camera import ray_plane, ray, basis
 # and its source projection, while making draw order strictly monotone.
 # 3e-6 corresponds to V1's .003 layer /1000 camera-depth ratio.
 PAINT_LAYER_FRACTION=.000003
+ARCHITECTURE_VERSION='gravity_cup_corner_coverage_1'
 
 
 def _projective_uv(tree, visited):
@@ -85,14 +89,247 @@ def _floor_y(x):
     return 306.0+(x-527.0)*13.0/833.0
 
 
-def _planes(camera):
+def _planes(camera, architecture=None):
     up=Vector((0,0,1))
     corner=ray_plane(camera,527,306,(0,0,0),up)
     left=ray_plane(camera,-400,330,(0,0,0),up)
     right=ray_plane(camera,1360,319,(0,0,0),up)
-    return {'left':(corner,(left-corner).cross(up).normalized()),
+    result={'left':(corner,(left-corner).cross(up).normalized()),
             'right':(corner,(right-corner).cross(up).normalized()),
             'floor':(Vector((0,0,0)),up)}
+    if architecture is not None:
+        # The hatch plane is the shared coordinate contract. Re-project the
+        # existing left-wall pigment if that candidate plane changes later;
+        # never maintain an independent hard-coded wall normal here.
+        contract=_cup_contract(architecture)
+        result['left']=(contract['center'],contract['normal'])
+        result['cup_return']=(contract['return_point'],contract['right'])
+    return result
+
+
+def _cup_contract(architecture):
+    if architecture.get('kind')!='cup_corner':
+        raise ValueError('Only the explicitly scoped cup_corner architecture is implemented')
+    hatch=architecture['hatch']
+    center=Vector(hatch['center'])
+    right,normal,up=(Vector(hatch[k]) for k in ('right','normal','up'))
+    values=tuple(center)+tuple(right)+tuple(normal)+tuple(up)
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError('Cup architecture coordinates must be finite')
+    if min(right.length,normal.length,up.length)<1e-8:
+        raise ValueError('Cup architecture basis vectors must be nonzero')
+    right.normalize();normal.normalize();up.normalize()
+    if right.cross(up).dot(normal)<.9999 or up.dot(Vector((0,0,1)))<.9999:
+        raise ValueError('Cup corner requires an upright right x up = inward-normal frame')
+    if max(abs(right.dot(up)),abs(right.dot(normal)),abs(up.dot(normal)))>1e-4:
+        raise ValueError('Cup corner basis must be orthogonal')
+    returned=hatch['return_wall_candidate']
+    return_point=Vector(returned['point'])
+    return_normal=Vector(returned['normal']).normalized()
+    if return_normal.dot(right)<.9999:
+        raise ValueError('Cup return normal must be the hatch right direction')
+    if abs((return_point-center).dot(normal))>1e-4:
+        raise ValueError('Cup return must meet the contracted hatch-wall plane')
+    return_x=(return_point-center).dot(right)
+    if return_x>=-float(hatch['width'])/2:
+        raise ValueError('Cup return would intersect the hatch footprint')
+    cameras=list(architecture['cameras'])
+    frames=list(architecture.get('source_frames',[]))
+    if not cameras or (frames and len(frames)!=len(cameras)):
+        raise ValueError('Supply fixed camera scope and matching source_frames for cup coverage')
+    return dict(center=center,right=right,normal=normal,up=up,
+                return_point=return_point,return_x=return_x,hatch=hatch,
+                return_status=returned.get('status','inferred_not_verified'),
+                cameras=cameras,source_frames=frames)
+
+
+def _coverage_bounds(contract):
+    """Bound one static corner using all declared source-camera frusta.
+
+    Rays only measure how much of the already-declared planes is required.
+    They do not move a plane, create a camera-facing patch, or infer another
+    room. The 4% image overscan and .30 m surface margin are build allowances.
+    """
+    center,right,normal=(contract[k] for k in ('center','right','normal'))
+    return_x=contract['return_x']
+    points=[];counts={'hatch_wall':0,'return_wall':0,'floor':0}
+    greatest_distance=0.
+    for camera in contract['cameras']:
+        origin=Vector(camera['position'])
+        camera_right,camera_up,forward=(Vector(camera[k]) for k in ('right','up','forward'))
+        focal=1920.*float(camera.get('lens_mm',camera.get('lens')))/float(camera.get('sensor_width_mm',36.))
+        if not math.isfinite(focal) or focal<=0:
+            raise ValueError('Cup coverage requires a positive perspective focal length')
+        # Shift-free source staging is an explicit contract, not an ignored
+        # option. A future shifted camera must update this ray construction.
+        if abs(camera.get('shift_x',0.))>1e-9 or abs(camera.get('shift_y',0.))>1e-9:
+            raise ValueError('Cup coverage has not been calibrated for camera shift')
+        delta=origin-center
+        local_x,local_n=delta.dot(right),delta.dot(normal)
+        if local_x<=return_x or local_n<=0 or origin.z<=0:
+            raise ValueError('Cup source camera lies outside the declared corner interior')
+        points.append((local_x,local_n,origin.z))
+        for ix in range(7):
+            for iy in range(5):
+                x=-.04*1920.+ix*(1.08*1920.)/6
+                y=-.04*1080.+iy*(1.08*1080.)/4
+                direction=(forward+camera_right*((x-960.)/focal)+camera_up*((540.-y)/focal)).normalized()
+                dx,dn=direction.dot(right),direction.dot(normal)
+                hits=[]
+                if dn < -1e-9:
+                    distance=-local_n/dn
+                    p=origin+direction*distance
+                    u=(p-center).dot(right)
+                    if u>=return_x-1e-7 and p.z>=-1e-7:
+                        hits.append((distance,'hatch_wall',(u,0.,p.z)))
+                if dx < -1e-9:
+                    distance=(return_x-local_x)/dx
+                    p=origin+direction*distance
+                    v=(p-center).dot(normal)
+                    if v>=-1e-7 and p.z>=-1e-7:
+                        hits.append((distance,'return_wall',(return_x,v,p.z)))
+                if direction.z < -1e-9:
+                    distance=-origin.z/direction.z
+                    p=origin+direction*distance
+                    u,v=(p-center).dot(right),(p-center).dot(normal)
+                    if u>=return_x-1e-7 and v>=-1e-7:
+                        hits.append((distance,'floor',(u,v,0.)))
+                if not hits:
+                    raise ValueError('Cup frustum leaves the declared walls/floor; add evidence before expanding architecture')
+                distance,side,local=min(hits,key=lambda hit:hit[0])
+                if distance>30.:
+                    raise ValueError('Cup coverage exceeds30 m; reject the candidate geometry instead of hiding the gap')
+                greatest_distance=max(greatest_distance,distance)
+                counts[side]+=1;points.append(local)
+    xmax=max(max(p[0] for p in points),float(contract['hatch']['width'])/2)+.30
+    nmax=max(p[1] for p in points)+.30
+    zmax=max(max(p[2] for p in points),center.z+float(contract['hatch']['height'])/2)+.30
+    if max(xmax-return_x,nmax,zmax)>20.:
+        raise ValueError('Cup slab dimensions exceed20 m; room calibration requires review')
+    return dict(xmin=return_x,xmax=xmax,nmax=nmax,zmax=zmax,
+                sampled_rays=sum(counts.values()),ray_surface_counts=counts,
+                maximum_sampled_ray_distance=greatest_distance,
+                overscan_fraction=.04,surface_margin=.30)
+
+
+def _architecture_material(source,name):
+    """Reuse native pigment for the camera, opaque diffuse for other rays.
+
+    The copied procedural graph is independent at the material level; shared
+    read-only groups retain the original authored field. No texture is loaded
+    and the new walls do not act as large emission lights in Cycles.
+    """
+    material=source.copy();material.name=name
+    nodes,links=material.node_tree.nodes,material.node_tree.links
+    output=next(n for n in nodes if n.bl_idname=='ShaderNodeOutputMaterial' and n.is_active_output)
+    old=output.inputs['Surface'].links[0]
+    camera_shader=old.from_socket;links.remove(old)
+    emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
+    diffuse=nodes.new('ShaderNodeBsdfDiffuse');diffuse.inputs['Roughness'].default_value=1.
+    if emission.inputs['Color'].is_linked:
+        links.new(emission.inputs['Color'].links[0].from_socket,diffuse.inputs['Color'])
+    else:
+        diffuse.inputs['Color'].default_value=emission.inputs['Color'].default_value
+    path=nodes.new('ShaderNodeLightPath')
+    mix=nodes.new('ShaderNodeMixShader')
+    links.new(path.outputs['Is Camera Ray'],mix.inputs[0])
+    links.new(diffuse.outputs[0],mix.inputs[1]);links.new(camera_shader,mix.inputs[2])
+    links.new(mix.outputs[0],output.inputs['Surface'])
+    material['gravity_architecture_version']=ARCHITECTURE_VERSION
+    material['gravity_source_material']=source.name
+    material['gravity_reference_images']=0
+    material['gravity_non_camera_surface']='opaque_diffuse_not_emission'
+    return material
+
+
+def _solid_slab(collection,name,origin,u,v,normal,umin,umax,vmin,vmax,front,thickness,material,design_camera):
+    if u.cross(v).dot(normal)<.9999:
+        raise ValueError('Architecture slab coordinates must be right-handed')
+    vertices=[]
+    for w in (front,front-thickness):
+        for a,b in ((umin,vmin),(umax,vmin),(umax,vmax),(umin,vmax)):
+            vertices.append(origin+u*a+v*b+normal*w)
+    faces=[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]
+    mesh=bpy.data.meshes.new(name+'Mesh')
+    mesh.from_pydata(vertices,[],faces);mesh.materials.append(material);mesh.update()
+    forward=basis(design_camera)[2]
+    camera_right,camera_up,_=basis(design_camera)
+    focal=960.*design_camera.data.lens/design_camera.data.sensor_width
+    depths=[];uvs=[]
+    for p in vertices:
+        delta=p-design_camera.location;depth=delta.dot(forward)
+        if depth<=1e-6:
+            raise ValueError('Architecture lies behind its fixed pigment design projection')
+        x=480.+focal*delta.dot(camera_right)/depth
+        y=270.-focal*delta.dot(camera_up)/depth
+        depths.append(depth);uvs.append((x*depth,y*depth))
+    attribute=mesh.attributes.new(name='ChamberDesignDepth',type='FLOAT',domain='POINT')
+    attribute.data.foreach_set('value',depths)
+    # Both are named in the retained base materials and nested illumination
+    # graph. Weighted UV values are linearly clipped by the hatch cutter.
+    for name in ('CanvasUV','RoomDesignUV'):
+        layer=mesh.uv_layers.new(name=name)
+        for loop in mesh.loops:layer.data[loop.index].uv=uvs[loop.vertex_index]
+    obj=bpy.data.objects.new(mesh.name[:-4],mesh);collection.objects.link(obj)
+    obj['gravity_architecture_version']=ARCHITECTURE_VERSION
+    obj['gravity_reference_image_inputs']=0
+    obj['gravity_no_outline']=True
+    obj['gravity_geometry_role']='static_closed_coverage_slab_before_hatch_cut'
+    obj['gravity_wall_thickness']=thickness
+    obj['gravity_visual_status']='CANDIDATE_NOT_APPROVED'
+    return obj
+
+
+def _build_cup_architecture(scene,design_camera,architecture,base_materials,paint_anchor):
+    contract=_cup_contract(architecture);bounds=_coverage_bounds(contract)
+    center,right,normal,up=(contract[k] for k in ('center','right','normal','up'))
+    # Lower authored orders are behind the physical plane. Keep the backing
+    # just behind the entire retained stack, within hatch.py's explicit cut
+    # tolerance. Failure is reported instead of moving the hatch toward camera.
+    wall_stack=abs((design_camera.location-center).dot(normal))*(paint_anchor-2)*PAINT_LAYER_FRACTION
+    wall_offset=wall_stack+.0008
+    if wall_offset>=float(contract['hatch'].get('aperture_plane_tolerance',.05))-.0002:
+        raise ValueError('Cup paint stack exceeds aperture cut tolerance; coordinate geometry before rendering')
+    floor_offset=abs(design_camera.location.z)*paint_anchor*PAINT_LAYER_FRACTION+.0008
+    thickness=.20
+    collection=bpy.data.collections.new('GravityCupArchitecture')
+    scene.collection.children.link(collection)
+    wall_material=_architecture_material(base_materials['left'],'GRAVITY_CUP_CoverageWallNativePigment')
+    floor_material=_architecture_material(base_materials['floor'],'GRAVITY_CUP_CoverageFloorNativePigment')
+    floor_origin=Vector((center.x,center.y,0.))
+    common=dict(collection=collection,design_camera=design_camera)
+    hatch_wall=_solid_slab(**common,name='GravityCupHatchWall',origin=floor_origin,
+        u=right,v=up,normal=normal,umin=bounds['xmin']-thickness,umax=bounds['xmax'],
+        vmin=-floor_offset-thickness,vmax=bounds['zmax'],front=-wall_offset,
+        thickness=thickness,material=wall_material)
+    # Return front is a real perpendicular plane, not a projection attached to
+    # the camera. Its location comes only from the explicit inferred contract.
+    return_origin=floor_origin+right*contract['return_x']
+    return_wall=_solid_slab(**common,name='GravityCupReturnWall',origin=return_origin,
+        u=up,v=normal,normal=right,umin=-floor_offset-thickness,umax=bounds['zmax'],
+        vmin=-wall_offset-thickness,vmax=bounds['nmax'],front=0.,
+        thickness=thickness,material=wall_material)
+    floor=_solid_slab(**common,name='GravityCupFloor',origin=floor_origin,
+        u=normal,v=right,normal=up,umin=-wall_offset-thickness,umax=bounds['nmax'],
+        vmin=bounds['xmin']-thickness,vmax=bounds['xmax'],front=-floor_offset,
+        thickness=thickness,material=floor_material)
+    hatch_wall['gravity_geometry_role']='thick_hatch_wall_front_requires_explicit_aperture_cut'
+    return_wall['gravity_plane_status']=contract['return_status']
+    stats=dict(version=ARCHITECTURE_VERSION,status='CANDIDATE_NOT_APPROVED',
+        kind='fixed_hatch_wall_perpendicular_return_floor',
+        frame_scope=contract['source_frames'],static_geometry=True,
+        source_evidence='cup7954/7994 left gray panel field and strongly receding hatch wall',
+        plane_basis_source='required_hatch_shared_contract_not_recovered_room_angle',
+        return_plane_status=contract['return_status'],
+        return_local_x=contract['return_x'],slab_thickness=thickness,
+        inferred_properties=['return_position','hidden_thickness','coverage_extents'],
+        bounds=bounds,wall_front_behind_paint=wall_offset,floor_front_behind_paint=floor_offset,
+        meshes=3,reference_image_inputs=0,
+        material_source='copied_V1_native_base_procedural_materials_fixed_design_UV',
+        hatch_aperture='driver_must_call_carve_aperture_before_build_hatch',
+        visible_panel_pier_layout='not_source_matched',
+        unobserved_rooms='not_built')
+    return [hatch_wall,return_wall,floor],stats
 
 
 def _clip(poly, signed_distance, keep_positive):
@@ -128,23 +365,37 @@ def _pieces(poly):
             yield 'floor',floor
 
 
-def build_chamber(scene, design_camera):
+def build_chamber(scene, design_camera, architecture=None):
+    """Build retained V1 paint and optionally one explicit cup corner.
+
+    ``architecture=None`` preserves the rise-shot transfer. For the cup shot:
+    ``{'kind':'cup_corner', 'hatch':cup_state(7954)['required_hatch'],
+       'cameras':[cup_state(f)['camera'] for f in range(7954,7995)],
+       'source_frames':list(range(7954,7995))}``.
+    Use the same full scope for every render chunk so static architecture is
+    identical. The caller must cut the hatch after this function returns.
+    """
     import native_canvas
     from room_native import draw_room
     canvas=native_canvas.Canvas((0,0,960,540),2,name='ChamberSurfaceArtwork',scene=scene,depth=1,layer_step=.003)
     draw_room(canvas)
     stats=canvas.finalize()
-    planes=_planes(design_camera)
+    planes=_planes(design_camera,architecture)
     transferred=[];counts={'left':0,'right':0,'floor':0}
     canvas_objects=list(canvas.collection.all_objects)
     paint_anchor=max(int(o.get('canvas_order',0)) for o in canvas_objects)
     design_forward=basis(design_camera)[2]
-    all_materials=set()
+    all_materials=set();base_materials={}
     for obj in canvas_objects:
         if obj.type!='MESH':
             continue
         mesh=obj.data
         order=int(obj.get('canvas_order',0))
+        if order in (2,3) and mesh.materials:
+            base_materials['left' if order==2 else 'right']=mesh.materials[0]
+        for material in mesh.materials:
+            if material.get('analytic_floor_field'):
+                base_materials.setdefault('floor',material)
         # First full-screen fill is only backing. It cannot become a giant
         # triangle across all room surfaces; actual room layers provide them.
         if order <= 1:
@@ -207,9 +458,17 @@ def build_chamber(scene, design_camera):
     for material in all_materials:
         _projective_uv(material.node_tree,visited)
         ao_materials+=int(_contact_occlusion(material))
+    architecture_stats=None
+    if architecture is not None:
+        missing={'left','floor'}-set(base_materials)
+        if missing:
+            raise ValueError('Native base pigments missing for cup architecture: '+','.join(sorted(missing)))
+        structural,architecture_stats=_build_cup_architecture(
+            scene,design_camera,architecture,base_materials,paint_anchor)
+        transferred.extend(structural)
     stats.update({'surface_triangles':counts,'transferred_meshes':len(transferred),
                   'camera_calibration':'candidate_not_original_camera',
-                  'hidden_architecture':'not_implemented',
+                  'hidden_architecture':'bounded_cup_corner_only' if architecture_stats else 'not_implemented',
                   'reference_images':0,'camera_cache':False,
                   'pigment_mapping':'rational_design_uv_restores_affine_original_fields',
                   'paint_layer_fraction':PAINT_LAYER_FRACTION,
@@ -218,6 +477,8 @@ def build_chamber(scene, design_camera):
                   'paint_layer_geometry':'uniform_camera_centred_homothety_preserves_planes',
                   'contact_ao_materials':ao_materials,
                   'directional_cast_shadow':'not_implemented'})
+    if architecture_stats is not None:
+        stats['architecture']=architecture_stats
     return {'objects':transferred,'stats':stats,'planes':planes}
 
 

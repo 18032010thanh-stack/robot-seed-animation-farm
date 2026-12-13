@@ -27,7 +27,7 @@ import json
 import math
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Quaternion
 
 try:
     from ..native_canvas import Canvas
@@ -37,7 +37,7 @@ except ImportError:  # Entry points add gravity/ directly to sys.path.
     import head_native as legacy
 
 
-FACE_VERSION = "gravity_v1_surface_face_2"
+FACE_VERSION = "gravity_v1_surface_face_4_cup_pose"
 DESIGN_RADIUS = 56.5
 FACE_CENTRE_X = 22.0
 INK = legacy.INK
@@ -61,6 +61,43 @@ SURFACE_ANCHORS = {
     "sweat_residual": ((-44.4, -26.9), (-1.355, .490), (1.20, 1.0)),
     "vein": ((-26.9, -33.6), (-.931715, .670447), (1.05, 1.0)),
 }
+
+# Cup has a drawn, view-dependent expression layout. Preserve the shared
+# head and rise anchors; cup-only glyphs are shaped once in the same surface
+# charts. The pose corrective below is an actual head-local angular rig,
+# never a camera-facing patch or a per-frame contour reconstruction.
+# Values come from source7954/7969/7994 and actual R03 geometry reprojected
+# through the bounded fixed-hatch R04 camera. Rim-occluded far brows have
+# higher uncertainty. These are candidates pending actual GitHub review.
+CUP_ARC_SCALES = {
+    'cup_neutral': {'eye_near': (.88, .78), 'eye_far': (.65, .85),
+                    'brow_near': (1., 1.20), 'brow_far': (.36, .60),
+                    'mouth': (.96, .78)},
+    'cup_worried': {'eye_near': (.84, .84), 'eye_far': (.78, .92),
+                    'brow_near': (.91, .93), 'brow_far': (.38, .46),
+                    'mouth': (.92, .80)},
+    'cup_half_smile': {'eye_near': (.94, .82), 'eye_far': (.94, .86),
+                       'brow_near': (.94, 1.27), 'brow_far': (1.01, 1.28),
+                       'mouth': (.94, .82)},
+    'cup_closed': {'eye_near': (1.02, .81), 'eye_far': (1.07, .84),
+                   'brow_near': (.94, 1.27), 'brow_far': (1.01, 1.28),
+                   'mouth': (.94, .82)},
+}
+
+# (camera-relative head yaw, feature longitude/latitude correction). These
+# continuous pose controls move eyes/brows independently from mouth; a
+# single rigid yaw/pitch previously displaced the correct mouth by20px.
+CUP_POSE_CONTROLS = (
+    (.24, {'eye_near': (.048309, .008356), 'eye_far': (-.024881, .032261),
+           'brow_near': (.067479, -.064992), 'brow_far': (-.063681, -.034191),
+           'mouth': (-.003458, .011978)}),
+    (.52, {'eye_near': (.046478, -.023491), 'eye_far': (-.050828, .012961),
+           'brow_near': (.055472, -.106421), 'brow_far': (-.141383, .010629),
+           'mouth': (-.040913, -.031008)}),
+    (.64, {'eye_near': (.054200, -.037684), 'eye_far': (-.053860, .000516),
+           'brow_near': (.068781, -.139938), 'brow_far': (-.152173, -.043282),
+           'mouth': (-.034682, -.041763)}),
+)
 
 
 class _FeatureCanvas(Canvas):
@@ -243,7 +280,7 @@ def _camera_only_material(material):
     material["gravity_face_camera_only"] = True
 
 
-def _surface_point(x_design, y_design, feature, radius):
+def _surface_point(x_design, y_design, feature, radius, group_name=None):
     """Exponential-map an authored contour around one fixed spherical anchor.
 
     Arc length, unlike orthographic X/Y projection, has a bounded derivative
@@ -259,6 +296,9 @@ def _surface_point(x_design, y_design, feature, radius):
     tangent_z = (-sl * sp, cl * sp, cp)
     u = (x_design - origin_x) * scale_x / DESIGN_RADIUS
     v = -(y_design - origin_y) * scale_y / DESIGN_RADIUS
+    cup_scale = CUP_ARC_SCALES.get(group_name, {}).get(feature, (1.0, 1.0))
+    u *= cup_scale[0]
+    v *= cup_scale[1]
     angle = math.hypot(u, v)
     cosine = math.cos(angle)
     sinc = math.sin(angle) / angle if angle > 1.e-10 else 1.0
@@ -292,7 +332,7 @@ def _project_object(obj, head, radius, group_name):
                 if index is None:
                     index = len(vertices)
                     vertex_ids[key] = index
-                    vertices.append(_surface_point(x_design, y_design, feature, radius + offset))
+                    vertices.append(_surface_point(x_design, y_design, feature, radius + offset, group_name))
                     uvs.append((u, v))
                 face.append(index)
             if len(set(face)) == 3:
@@ -325,6 +365,7 @@ def _project_object(obj, head, radius, group_name):
     obj["gravity_face_design_anchor"] = SURFACE_ANCHORS[feature][0]
     obj["gravity_face_anchor_radians"] = SURFACE_ANCHORS[feature][1]
     obj["gravity_face_arc_scale"] = SURFACE_ANCHORS[feature][2]
+    obj['gravity_face_cup_glyph_scale'] = CUP_ARC_SCALES.get(group_name, {}).get(feature, (1., 1.))
     obj["gravity_face_role"] = "surface_mark"
     obj["gravity_face_edge_fit_vertices"] = 0
     for property_name in ("visible_shadow", "visible_diffuse", "visible_glossy",
@@ -405,7 +446,7 @@ def build_face(head, materials, radius=.57):
         signature_to_group[_state_signature(state)] = name
         groups[name] = _build_group(head, radius, name,
                                    lambda pad, state=state: _draw_rise_state(pad, state))
-    for name in ("neutral", "cup_worried", "cup_half_smile", "cup_closed",
+    for name in ("neutral", "cup_neutral", "cup_worried", "cup_half_smile", "cup_closed",
                  "lying", "surprised"):
         groups[name] = _build_group(head, radius, name,
                                    lambda pad, name=name: _draw_simple_face(pad, name))
@@ -428,14 +469,15 @@ def build_face(head, materials, radius=.57):
         "head_meshes_created_by_face_module": 0,
         "always_visible_curves": 1,
         "per_frame_geometry_rebuilds": 0,
-        "projection": "fixed_semantic_surface_arc_charts",
-        "validation": "R02_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
+        "projection": "fixed_semantic_surface_arc_charts_plus_cup_head_local_pose_controls",
+        "cup_pose_controls": "continuous_camera_relative_head_yaw; immutable_surface_glyphs",
+        "validation": "R04_CUP_CANDIDATE_REQUIRES_GITHUB_KEYS_AND_MOTION",
     }
     head["gravity_face_version"] = FACE_VERSION
     head["gravity_face_local_front"] = "-Y"
     head["gravity_face_reuses_v1"] = "head_native authored feature paths and 8058-8117 timing"
     head["gravity_face_structure"] = json.dumps(face["stats"], sort_keys=True)
-    head["gravity_face_anchor_calibration"] = "fixed_R02_semantic_rig; source8058_and_actual_R01; multiview_QA_pending"
+    head["gravity_face_anchor_calibration"] = "rise_R02_preserved; cup_R04_pose_space_corrective_source7954_7969_7994; multiview_QA_pending"
     set_expression(face, 8058)
     face["keyframe_expressions"] = True
     return face
@@ -451,7 +493,7 @@ def _select_group(face, frame, shot):
             return "cup_half_smile", "source_keys_verified_transition_boundaries_candidate"
         if frame >= 7968:
             return "cup_worried", "source_keys_verified_transition_boundaries_candidate"
-        return "neutral", "source_keys_verified_transition_boundaries_candidate"
+        return "cup_neutral", "source_keys_verified_transition_boundaries_candidate"
     if shot in ("orbit", "chamber", "pullback", "chamber_pullback"):
         if not 6807 <= frame <= 6892:
             raise ValueError("Lying chamber face is authored only for frames 6807-6892")
@@ -479,6 +521,26 @@ def _select_group(face, frame, shot):
     return "rise_grit", "sparse_source_keys_transition_boundaries_candidate"
 
 
+def _cup_pose_rotation(feature, head_view_yaw):
+    """Continuous local angular control; rotations preserve radial binding."""
+    if feature not in CUP_POSE_CONTROLS[0][1]:
+        return Quaternion((1., 0., 0., 0.))
+    if head_view_yaw <= CUP_POSE_CONTROLS[0][0]:
+        delta = CUP_POSE_CONTROLS[0][1][feature]
+    elif head_view_yaw >= CUP_POSE_CONTROLS[-1][0]:
+        delta = CUP_POSE_CONTROLS[-1][1][feature]
+    else:
+        for (a, pa), (b, pb) in zip(CUP_POSE_CONTROLS, CUP_POSE_CONTROLS[1:]):
+            if a <= head_view_yaw <= b:
+                t = (head_view_yaw-a)/(b-a)
+                t = t*t*(3.-2.*t)
+                delta = tuple(x+(y-x)*t for x, y in zip(pa[feature], pb[feature]))
+                break
+    longitude = SURFACE_ANCHORS[feature][1][0]
+    tangent = (math.cos(longitude), math.sin(longitude), 0.)
+    return Quaternion((0, 0, 1), delta[0]) @ Quaternion(tangent, -delta[1])
+
+
 def set_expression(face, frame, shot="rise"):
     """Select a source-timed surface state without moving it in screen space.
 
@@ -490,6 +552,12 @@ def set_expression(face, frame, shot="rise"):
         raise ValueError("Facial timing requires a global integer source frame")
     frame = int(frame)
     group_name, timing_status = _select_group(face, frame, shot)
+    is_cup = shot in ('cup', 'cup_reference')
+    if is_cup:
+        from .cup_stage import cup_state
+        stage = cup_state(frame)
+        head_view_yaw = stage['head_world_yaw'] + math.atan2(
+            stage['camera']['forward'][0], stage['camera']['forward'][1])
     # Include any later child/shell copy carrying an expression-group tag.
     # In the present driver actor outline shells are built BEFORE build_face,
     # so face groups contain native fill/stroke meshes and no outline clones.
@@ -503,17 +571,23 @@ def set_expression(face, frame, shot="rise"):
         hidden = name != group_name
         obj.hide_render = hidden
         obj.hide_viewport = hidden
+        obj.rotation_mode = 'QUATERNION'
+        feature = obj.get('gravity_face_feature')
+        obj.rotation_quaternion = (_cup_pose_rotation(feature, head_view_yaw)
+                                   if is_cup else Quaternion((1., 0., 0., 0.)))
         if not hidden:
             visible_groups.add(name)
             visible_objects.append(obj)
         if face.get("keyframe_expressions"):
             obj.keyframe_insert(data_path="hide_render", frame=frame)
             obj.keyframe_insert(data_path="hide_viewport", frame=frame)
+            obj.keyframe_insert(data_path='rotation_quaternion', frame=frame)
             action = obj.animation_data.action if obj.animation_data else None
             if action is not None and hasattr(action, "fcurves"):
                 for fcurve in action.fcurves:
                     for key in fcurve.keyframe_points:
-                        key.interpolation = "CONSTANT"
+                        key.interpolation = ("CONSTANT" if fcurve.data_path in
+                                             ('hide_render', 'hide_viewport') else 'LINEAR')
     if visible_groups != {group_name} or not visible_objects:
         raise RuntimeError("Exactly one complete facial expression group must be visible")
     for obj in face["always"]:

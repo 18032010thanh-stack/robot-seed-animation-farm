@@ -1,0 +1,841 @@
+{
+  "schema": "gravity_v1_chamber_pullback_camera_targets_1",
+  "status": "SOURCE_MEASUREMENTS_AND_CONDITIONAL_CAMERA_INFERENCE_ONLY",
+  "date": "2026-12-13",
+  "timezone": "Asia/Bangkok",
+  "source": {
+    "title": "What If You Grew Up in 100x Gravity",
+    "video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "frame_basis": "zero-based global",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "review_scope": [
+      6807,
+      6857,
+      6892
+    ]
+  },
+  "coordinate_system": {
+    "origin": "image top-left",
+    "x": "right",
+    "y": "down",
+    "unit": "source 1920x1080 pixel",
+    "angles": "degrees clockwise from image +X; directed edge endpoints recorded",
+    "manual_point_precision": "integer points with explicit uncertainty; not automated exact annotations"
+  },
+  "geometry_naming": {
+    "gray_slab": "Long rectangular support/platform with gray top and warm side/base; gold pad covers one end, not entire length.",
+    "A_B_C_D": "Cyclic top corners: A near-left, B near-right, C far-right, D far-left as seen at6857. Physical correspondence is held for6857->6892;6807 partial corners remain provisional.",
+    "gold_pad": "Separate raised rectangular gold cushion/pad near actor head and near end of gray slab.",
+    "actor": "Reclining/lying actor with one arm extended and one folded near face. Existing standing/orbit placeholder is excluded from evidence."
+  },
+  "keys": [
+    {
+      "frame": 6807,
+      "seconds": 226.9,
+      "source_png": "private_qa/reference_keys/SOURCE_F006807.png",
+      "png_sha256": "f3056a912e7d79384a1d23cf3297bd41ada050e57b0edf6b14307f62442cf334",
+      "head_anchor_crosscheck": {
+        "center_px": [
+          524,
+          280
+        ],
+        "outer_radius_px": 351,
+        "uncertainty_px": 12,
+        "measurement_owner": "v1_audit",
+        "note": "Top of head is cropped; circle and radius are estimates, not a full visible bounding box."
+      },
+      "pad_top": {
+        "near_corner_visible": {
+          "xy_px": [
+            1156,
+            830
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual",
+          "note": "Clearly visible junction of gold top and two side faces. Correspondence to A in the later frame is provisional, because most of pad is cropped/occluded."
+        },
+        "far_corner_visible": {
+          "xy_px": [
+            1567,
+            326
+          ],
+          "uncertainty_px": 4,
+          "kind": "measured_manual",
+          "note": "Exposed corner behind ankle/foot region; correspondence to later C is provisional."
+        },
+        "near_long_edge_visible": {
+          "endpoints_px": [
+            [
+              1156,
+              830
+            ],
+            [
+              1919,
+              512
+            ]
+          ],
+          "uncertainty_px": 4,
+          "angle_image_degrees": -22.62519677191421,
+          "kind": "measured_manual",
+          "note": "Part continues beyond right crop. Do not treat crop intersection as a physical corner."
+        },
+        "rightward_edge_visible": {
+          "endpoints_px": [
+            [
+              1567,
+              326
+            ],
+            [
+              1919,
+              384
+            ]
+          ],
+          "uncertainty_px": 5,
+          "angle_image_degrees": 9.356707987528639,
+          "kind": "measured_manual",
+          "note": "Partial edge; outer corner is outside image."
+        },
+        "full_quad_status": "NOT_MEASURABLE_FROM_VISIBLE_PIXELS"
+      },
+      "gray_slab_top": {
+        "visible_rear_left_patch_corner": {
+          "xy_px": [
+            108,
+            257
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual",
+          "note": "Small exposed slab patch beside head; correspondence to later A-D is not established."
+        },
+        "full_quad_status": "CROPPED_AND_OCCLUDED"
+      },
+      "environment": {
+        "rear_floor_border_visible": {
+          "endpoints_px": [
+            [
+              893,
+              211
+            ],
+            [
+              1919,
+              139
+            ]
+          ],
+          "uncertainty_px": 6,
+          "angle_image_degrees": -4.014175695411026,
+          "kind": "measured_manual",
+          "note": "Long floor border below back wall. Endpoint at right is the image crop; left endpoint is a visible sample, not room corner."
+        },
+        "bench_front_lower_edge_visible": {
+          "endpoints_px": [
+            [
+              812,
+              17
+            ],
+            [
+              1135,
+              20
+            ]
+          ],
+          "uncertainty_px": 5,
+          "angle_image_degrees": 0.5321436413075533,
+          "kind": "measured_manual",
+          "note": "Bench itself is mostly cropped above image. Only a short lower edge is visible."
+        },
+        "room_corner_base": null,
+        "book_center": null,
+        "mug_center": null
+      },
+      "visibility_limit": "This close frame cannot independently calibrate the full rectangle, room origin or camera focal length."
+    },
+    {
+      "frame": 6857,
+      "seconds": 228.56666666666666,
+      "source_png": "private_qa/reference_keys/SOURCE_F006857.png",
+      "png_sha256": "401ac413331ba33111842a3a19c101e528d95af8f4ac1e345105779f63b08d88",
+      "head_anchor_crosscheck": {
+        "center_px": [
+          476,
+          463
+        ],
+        "outer_radius_px": 153,
+        "uncertainty_px": 5,
+        "measurement_owner": "v1_audit"
+      },
+      "pad_top": {
+        "A_near_left": {
+          "xy_px": [
+            166,
+            729
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "B_near_right": {
+          "xy_px": [
+            858,
+            808
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "C_far_right": {
+          "xy_px": [
+            932,
+            642
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "D_far_left": {
+          "xy_px": [
+            363,
+            590
+          ],
+          "uncertainty_px": 12,
+          "kind": "inferred_occluded",
+          "note": "Approximate intersection behind extended arm/head; do not use as hard camera-fit observation."
+        },
+        "near_edge": {
+          "endpoints_px": [
+            [
+              166,
+              729
+            ],
+            [
+              858,
+              808
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 6.512796235774907,
+          "kind": "measured_manual"
+        },
+        "thickness_edge_B": {
+          "endpoints_px": [
+            [
+              858,
+              808
+            ],
+            [
+              860,
+              874
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 88.26429541107161,
+          "kind": "measured_manual"
+        }
+      },
+      "gray_slab_top": {
+        "A_near_left": {
+          "xy_px": [
+            69,
+            817
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "B_near_right": {
+          "xy_px": [
+            891,
+            920
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "C_far_right": {
+          "xy_px": [
+            1104,
+            329
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "D_far_left": {
+          "xy_px": [
+            749,
+            314
+          ],
+          "uncertainty_px": 4,
+          "kind": "measured_manual"
+        },
+        "near_edge": {
+          "endpoints_px": [
+            [
+              69,
+              817
+            ],
+            [
+              891,
+              920
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 7.142173341805092,
+          "kind": "measured_manual"
+        },
+        "right_long_edge": {
+          "endpoints_px": [
+            [
+              891,
+              920
+            ],
+            [
+              1104,
+              329
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": -70.18052847040482,
+          "kind": "measured_manual"
+        },
+        "far_edge": {
+          "endpoints_px": [
+            [
+              749,
+              314
+            ],
+            [
+              1104,
+              329
+            ]
+          ],
+          "uncertainty_px": 4,
+          "angle_image_degrees": 2.4195092166563366,
+          "kind": "measured_manual"
+        },
+        "thickness_edge_B": {
+          "endpoints_px": [
+            [
+              891,
+              920
+            ],
+            [
+              892,
+              978
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 89.01223960036019,
+          "kind": "measured_manual"
+        },
+        "note": "A-B-C-D are visible top corners of gray slab, not bottom gold base or the gold pad."
+      },
+      "environment": {
+        "room_corner_base": {
+          "xy_px": [
+            817,
+            271
+          ],
+          "uncertainty_px": 6,
+          "kind": "measured_manual",
+          "note": "Base of vertical corner/pier between tally wall and bench wall; silhouette spans several pixels."
+        },
+        "rear_floor_border_visible": {
+          "endpoints_px": [
+            [
+              883,
+              305
+            ],
+            [
+              1919,
+              346
+            ]
+          ],
+          "uncertainty_px": 5,
+          "angle_image_degrees": 2.266314389546175,
+          "kind": "measured_manual"
+        },
+        "bench_front_lower_edge": {
+          "endpoints_px": [
+            [
+              1138,
+              132
+            ],
+            [
+              1826,
+              147
+            ]
+          ],
+          "uncertainty_px": 4,
+          "angle_image_degrees": 1.2489833666285555,
+          "kind": "measured_manual"
+        },
+        "bench_top_front_edge": {
+          "endpoints_px": [
+            [
+              1139,
+              116
+            ],
+            [
+              1828,
+              126
+            ]
+          ],
+          "uncertainty_px": 4,
+          "angle_image_degrees": 0.8315204194771785,
+          "kind": "measured_manual"
+        },
+        "book_center": {
+          "xy_px": [
+            1310,
+            94
+          ],
+          "uncertainty_px": 4,
+          "kind": "measured_manual"
+        },
+        "mug_center": {
+          "xy_px": [
+            1621,
+            71
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual"
+        },
+        "bench_left_support_bottom": {
+          "xy_px": [
+            1206,
+            241
+          ],
+          "uncertainty_px": 7,
+          "kind": "measured_manual"
+        }
+      },
+      "visibility_limit": "Full slab corners are useful for a conditional rectangular-plane solve; camera intrinsics and absolute dimensions are still unknown."
+    },
+    {
+      "frame": 6892,
+      "seconds": 229.73333333333332,
+      "source_png": "private_qa/reference_keys/SOURCE_F006892.png",
+      "png_sha256": "2f92e9446aefad6076570513979b3f7954dcb9eae77ce1c146c45f555bf3eb4f",
+      "head_anchor_crosscheck": {
+        "center_px": [
+          772,
+          558
+        ],
+        "outer_radius_px": 22.5,
+        "uncertainty_px": 2.5,
+        "measurement_owner": "v1_audit"
+      },
+      "pad_top": {
+        "A_near_left": {
+          "xy_px": [
+            726,
+            585
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "B_near_right": {
+          "xy_px": [
+            775,
+            605
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "C_far_right": {
+          "xy_px": [
+            802,
+            594
+          ],
+          "uncertainty_px": 4,
+          "kind": "measured_manual"
+        },
+        "D_far_left": {
+          "xy_px": [
+            751,
+            578
+          ],
+          "uncertainty_px": 6,
+          "kind": "inferred_occluded",
+          "note": "Hidden under actor/hand; estimate only."
+        },
+        "near_edge": {
+          "endpoints_px": [
+            [
+              726,
+              585
+            ],
+            [
+              775,
+              605
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 22.203478532057392,
+          "kind": "measured_manual"
+        },
+        "thickness_edge_B": {
+          "endpoints_px": [
+            [
+              775,
+              605
+            ],
+            [
+              775,
+              610
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 90.0,
+          "kind": "measured_manual"
+        }
+      },
+      "gray_slab_top": {
+        "A_near_left": {
+          "xy_px": [
+            713,
+            594
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "B_near_right": {
+          "xy_px": [
+            775,
+            615
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "C_far_right": {
+          "xy_px": [
+            934,
+            552
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "D_far_left": {
+          "xy_px": [
+            869,
+            533
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual"
+        },
+        "near_edge": {
+          "endpoints_px": [
+            [
+              713,
+              594
+            ],
+            [
+              775,
+              615
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 18.71173787509977,
+          "kind": "measured_manual"
+        },
+        "right_long_edge": {
+          "endpoints_px": [
+            [
+              775,
+              615
+            ],
+            [
+              934,
+              552
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": -21.61477894278625,
+          "kind": "measured_manual"
+        },
+        "far_edge": {
+          "endpoints_px": [
+            [
+              869,
+              533
+            ],
+            [
+              934,
+              552
+            ]
+          ],
+          "uncertainty_px": 5,
+          "angle_image_degrees": 16.29404745659891,
+          "kind": "measured_manual"
+        },
+        "thickness_edge_B": {
+          "endpoints_px": [
+            [
+              775,
+              615
+            ],
+            [
+              775,
+              621
+            ]
+          ],
+          "uncertainty_px": 3,
+          "angle_image_degrees": 90.0,
+          "kind": "measured_manual"
+        },
+        "note": "Small bed occupies about220x90px. Edge glow and antialiasing limit precision; do not infer subpixel camera accuracy."
+      },
+      "environment": {
+        "room_corner_base": {
+          "xy_px": [
+            915,
+            521
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual"
+        },
+        "rear_floor_border_visible": {
+          "endpoints_px": [
+            [
+              944,
+              546
+            ],
+            [
+              1807,
+              791
+            ]
+          ],
+          "uncertainty_px": 7,
+          "angle_image_degrees": 15.848894143354203,
+          "kind": "measured_manual"
+        },
+        "bench_top_front_edge": {
+          "endpoints_px": [
+            [
+              966,
+              500
+            ],
+            [
+              1106,
+              534
+            ]
+          ],
+          "uncertainty_px": 4,
+          "angle_image_degrees": 13.65041913475699,
+          "kind": "measured_manual"
+        },
+        "book_center": {
+          "xy_px": [
+            1023,
+            500
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "mug_center": {
+          "xy_px": [
+            1081,
+            508
+          ],
+          "uncertainty_px": 3,
+          "kind": "measured_manual"
+        },
+        "bench_left_support_bottom": {
+          "xy_px": [
+            999,
+            546
+          ],
+          "uncertainty_px": 6,
+          "kind": "measured_manual"
+        },
+        "window_outer_corners_px": {
+          "TL": [
+            683,
+            354
+          ],
+          "TR": [
+            808,
+            335
+          ],
+          "BR": [
+            816,
+            448
+          ],
+          "BL": [
+            693,
+            470
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual",
+          "note": "Small window in this wide source view. Its identity/dimensions are not automatically the cup hatch geometry."
+        },
+        "display_outer_corners_px": {
+          "TL": [
+            1159,
+            97
+          ],
+          "TR": [
+            1534,
+            69
+          ],
+          "BR": [
+            1497,
+            354
+          ],
+          "BL": [
+            1145,
+            320
+          ],
+          "uncertainty_px": 5,
+          "kind": "measured_manual"
+        },
+        "floor_crater_center": {
+          "xy_px": [
+            841,
+            821
+          ],
+          "uncertainty_px": 6,
+          "kind": "measured_manual"
+        },
+        "floor_crater_visible_ellipse_radii_px": {
+          "rx": 61,
+          "ry": 39,
+          "uncertainty_px": 6,
+          "kind": "measured_manual"
+        },
+        "round_door_visible_extrema": {
+          "top": {
+            "xy_px": [
+              228,
+              259
+            ],
+            "uncertainty_px": 9,
+            "kind": "measured_manual"
+          },
+          "right": {
+            "xy_px": [
+              554,
+              496
+            ],
+            "uncertainty_px": 9,
+            "kind": "measured_manual"
+          },
+          "bottom": {
+            "xy_px": [
+              250,
+              763
+            ],
+            "uncertainty_px": 10,
+            "kind": "measured_manual"
+          },
+          "left": null,
+          "note": "Left side is cropped. These are visible contour extrema, not a calibrated circle centre/radius."
+        }
+      },
+      "visibility_limit": "Wide room contains rich camera anchors but actor and pad are small; joint and contact judgments need the close source views."
+    }
+  ],
+  "derived_image_metrics": {
+    "method": "Computed only from the manual endpoints above; values inherit their uncertainty. No image registration score, calibrated camera solve or render test is claimed.",
+    "gray_slab": {
+      "6857": {
+        "near_edge_length_px": 828.4280294630306,
+        "far_edge_length_px": 355.31676008879737,
+        "near_over_far_edge_length": 2.3315197100637692,
+        "near_edge_angle_degrees": 7.142173341805092,
+        "right_long_edge_angle_degrees": -70.18052847040482
+      },
+      "6892": {
+        "near_edge_length_px": 65.45991139621256,
+        "far_edge_length_px": 67.72001181334805,
+        "near_over_far_edge_length": 0.9666258118299677,
+        "near_edge_angle_degrees": 18.71173787509977,
+        "right_long_edge_angle_degrees": -21.61477894278625
+      }
+    },
+    "head_radius_ratios": {
+      "6857_over_6807": 0.4358974358974359,
+      "6892_over_6857": 0.14705882352941177,
+      "6892_over_6807": 0.0641025641025641,
+      "source": "v1_audit manual outer head radii;6807 cropped,6892 small"
+    },
+    "head_and_slab_scale_difference": {
+      "head_6892_over_6857": 0.14705882352941177,
+      "slab_near_width_6892_over_6857": 0.07901701664855822,
+      "slab_far_width_6892_over_6857": 0.1905905361639122,
+      "interpretation": "Different foreground/background scale ratios plus changed edge angles rule out a uniform 2D scale/translation of the whole shot. Projective camera/scene change or an authored hybrid equivalent is required."
+    }
+  },
+  "observations_vs_inference": [
+    {
+      "claim": "Actor remains reclining across all three exact source keys; extended arm and folded near arm retain their arrangement.",
+      "type": "visual_observation",
+      "confidence": "high",
+      "limit": "Small limb animation is possible; these keys do not prove a fully frozen body."
+    },
+    {
+      "claim": "Apparent shot scale falls sharply while the full chamber enters view.",
+      "type": "visual_observation",
+      "confidence": "high",
+      "limit": "Distinguishing a physical dolly from animated focal length/scale requires a calibrated scene; a combined camera move is plausible."
+    },
+    {
+      "claim": "Slab near/far edge size ratio changes from about2.33 to about0.97, and its near/long edge directions change substantially.",
+      "type": "derived_from_manual_measurements",
+      "confidence": "high for substantial change; moderate for exact ratios",
+      "limit": "Small final bed corners have3-5px uncertainty. Do not use0.97 to infer an exact reversal of near/far depth."
+    },
+    {
+      "claim": "The change includes camera-relative azimuth/perspective and is not merely actor rotation or uniform image zoom.",
+      "type": "inference_from_static_environment_and_bed",
+      "confidence": "high",
+      "limit": "Does not identify the original software or rule out layered2D/3D animation."
+    },
+    {
+      "claim": "A camera pullback with changed aim/elevation and lateral/azimuth component is a viable reconstruction approach.",
+      "type": "implementation_inference",
+      "confidence": "medium",
+      "limit": "Exact camera position, lift, target, focal length, lens shift and world scale are underdetermined by these three frames."
+    },
+    {
+      "claim": "Large body roll/yaw should not be added to explain the entire shot.",
+      "type": "inference_shared_with_v1_audit",
+      "confidence": "high for avoiding the standing-rotation placeholder",
+      "limit": "Actor face/body may use view-dependent hybrid adjustments; stable normalized landmarks do not prove a rigid3D actor in the source."
+    }
+  ],
+  "conditional_perspective_seed": {
+    "status": "OPTIONAL_INFERRED_SEED_NOT_CALIBRATED",
+    "owner": "v1_audit analytic rectangle calculation, supplied during coordination",
+    "source_frame": 6857,
+    "assumptions": [
+      "A-B-C-D slab top is a physical rectangle.",
+      "Image principal point is(960,540).",
+      "No lens distortion or lens shift.",
+      "Manual corners approximately(69,819),(894,918),(1104,329),(748,315)."
+    ],
+    "reported_focal_length_px_approx": 1335,
+    "reported_horizontal_fov_degrees_approx": 71.4,
+    "reported_camera_elevation_degrees_approx": 23.7,
+    "reported_slab_width_over_length_approx": 0.412,
+    "absolute_dimensions": "NOT_ADOPTED; model head radius/height and pad thickness would impose extra scale assumptions.",
+    "restriction": "Use as an optimization seed at most. It is not original-camera recovery and must be fitted/validated jointly across the three keys and a continuous source-aligned shot."
+  },
+  "next_proof_requirements": [
+    "Build a real reclining pose from source body targets; do not render the standing actor with orbit rotation as this scene.",
+    "Use gray slab/pad as fixed world geometry and fit camera to their corners plus at least two independent wall/bench landmarks.",
+    "Reserve actor pose changes for residual body evidence after camera and slab alignment; do not use head/torso rotation to absorb room parallax.",
+    "Render the exact three keys on GitHub, then a continuous6807-6892 clip. Check camera path, apparent scale, bed support contact and facial identity.",
+    "Treat small final-actor pixels separately from close-key anatomy/contact validation."
+  ],
+  "not_tested": [
+    "No new Blender scene/camera implementation.",
+    "No local or GitHub render for this measurement task.",
+    "No continuous-motion judgment from only these three keys.",
+    "No audio or full-film QA."
+  ],
+  "constraints": {
+    "source_pixels_used_as_render": false,
+    "ai_generated_images_used": false,
+    "v2_used": false,
+    "existing_orbit_placeholder_used_as_evidence": false,
+    "source_code_modified": false
+  }
+}

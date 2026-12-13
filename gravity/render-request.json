@@ -1,20 +1,22 @@
 {
-  "request": "G_VOLUME_R03_RISE_AND_CUP_SIX_RISK_KEYS",
+  "request": "G_VOLUME_R04_CONNECTED_SKIN_CUP_CORNER_SIX_RISK_KEYS",
   "authorized": true,
-  "scope": "Six exact source frames: rise8058/8098/8117 and cup7954/7969/7994 at1920x1080; sparse keys are not continuous motion proof",
-  "purpose": "Root corrections for garment deformation, head projection, painter layer ordering and warm form lighting; new actual-scene camera/hand/bowl interaction proof",
+  "scope": "Six exact source keys: cup7954/7969/7974/7994 and rise8058/8117,1920x1080; not continuous motion",
+  "purpose": "Reconsider representation after R03 close-view failure: connected skin and garment, measured fixed hatch/camera, physical corner coverage, cup-scoped face and illumination controls",
   "visual_status": "NOT_REVIEWED_NOT_FINAL",
   "spec": "docs/FOUNDATION_SPEC.md",
   "preserved_v1_head": "66919c6b417b478e23499519acc365c55aa505f3",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "structural_check": "Blender4.3.2 integrated build-only rise+cup passed; saved animated .blend for both scopes;54 bones43 meshes; no external images. Actual visual review pending.",
+  "structural_check": "PASS_INTEGRATED_BUILD_AND_POSE_ONLY; qa/volume_r04_integrated_build.json; graphics and motion untested",
   "known_open": [
-    "source likeness until actual review",
-    "directional cast shadow",
-    "continuous motion and interaction",
-    "remaining full-film implementation"
+    "visible anatomy and deformation, including retained proxy fold flags",
+    "two-hand grip and nail-cluster source alignment",
+    "new wall layout/pattern likeness",
+    "lighting residual and missing steam/glow",
+    "continuous motion, audio and full-film implementation"
   ],
   "reuse_run_ids": [],
-  "native_source_sha256": "83f5cd759a744c67fe16ebd9008e54c97da7c5afd3046ed53924f2e80ef5176b",
-  "predecessor_review": "qa/volume_r02b_actual_review.json"
+  "native_source_sha256": "0899265de76aada838038c99e5dde3974b9dbdb3a02c0cada6e96c850e4f72be",
+  "predecessor_review": "qa/volume_r03_actual_review.json",
+  "implementation_review": "docs/VOLUME_R04_REPRESENTATION_REVIEW.md"
 }

@@ -4,6 +4,10 @@
 
 The current source, technical decisions, component contracts, full-video execution plan and quality gates are in [FOUNDATION_SPEC.md](FOUNDATION_SPEC.md). The screen-space production method described below is preserved as historical V1 context, not the default representation for new multi-view characters. Research is documented separately in STYLE_EVIDENCE.md, V1_FOUNDATION_AUDIT.md and TECHNICAL_METHOD_RESEARCH.md. Original modules and render evidence remain unchanged. No scene has final approval.
 
+## Current validation checkpoint — R04
+
+Six R03 GitHub keys failed source-likeness review. R04 changes connected arm/hand and garment surfaces, fixed hatch/camera/room staging, cup facial controls and position-aware NPR lighting. See [R04 representation review](VOLUME_R04_REPRESENTATION_REVIEW.md) and `qa/volume_r04_integrated_build.json`. Integrated build-only checks pass for the two candidate scopes, while graphics, continuous motion, audio and whole-film approval remain open. Final-approved frame count remains 0/34,015.
+
 ## Evidence and uncertainty
 
 The attachment is the only visual source of truth. `analysis/source.json` contains source fingerprint and tool metadata. Initial full-range analysis is sparse evidence, not an exhaustive shot list; transitions, hidden frames and motion must be inspected before implementing each scene. Original software/renderer cannot be inferred with certainty from pixels.

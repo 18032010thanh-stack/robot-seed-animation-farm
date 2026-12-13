@@ -1,0 +1,2153 @@
+{
+  "schema": "gravity_v1_cup_r03_staging_diagnosis_1",
+  "date": "2026-12-13",
+  "timezone": "Asia/Bangkok",
+  "status": "ACTUAL_R03_ALL_THREE_CUP_KEYS_GRAPHICS_FAIL",
+  "source": {
+    "video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "frame_basis": "zero-based global"
+  },
+  "keys": [
+    {
+      "frame": 7954,
+      "source_png_sha256": "9090de568b84a31afe1c6a768ab0a9b23e427d87809ffdc07549eebb1f515ccc",
+      "actual_r03_png_sha256": "57cb2daef08956a70fb22d12c7a764f39180a5b08725109b91fafa104e172e45",
+      "actual_run_id": "49069546521",
+      "actual_commit": "f249091fa6b71b5e48487bf31e3125a09a4f3e51",
+      "render_source_code_sha256": "83f5cd759a744c67fe16ebd9008e54c97da7c5afd3046ed53924f2e80ef5176b",
+      "graphics_status": "FAIL",
+      "source_png": "private_qa/reference_keys/SOURCE_F007954.png",
+      "actual_png": "private_qa/r03_keys/GRAVITY_VOLUME_R03_F007954.png"
+    },
+    {
+      "frame": 7969,
+      "source_png_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "actual_r03_png_sha256": "5dea9972d6d60bf689ddc297143c5a18b0279be2984cd9449fc9314aa421d436",
+      "actual_run_id": "49069546521",
+      "actual_commit": "f249091fa6b71b5e48487bf31e3125a09a4f3e51",
+      "render_source_code_sha256": "83f5cd759a744c67fe16ebd9008e54c97da7c5afd3046ed53924f2e80ef5176b",
+      "graphics_status": "FAIL",
+      "source_png": "private_qa/reference_keys/SOURCE_F007969.png",
+      "actual_png": "private_qa/r03_keys/GRAVITY_VOLUME_R03_F007969.png"
+    },
+    {
+      "frame": 7994,
+      "source_png_sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1",
+      "actual_r03_png_sha256": "9e1972f4ffb9aad44494b5a7b15b279544af4eb82e5a35e94f77fc86d7b89c80",
+      "actual_run_id": "49069546521",
+      "actual_commit": "f249091fa6b71b5e48487bf31e3125a09a4f3e51",
+      "render_source_code_sha256": "83f5cd759a744c67fe16ebd9008e54c97da7c5afd3046ed53924f2e80ef5176b",
+      "graphics_status": "FAIL",
+      "source_png": "private_qa/reference_keys/SOURCE_F007994.png",
+      "actual_png": "private_qa/r03_keys/GRAVITY_VOLUME_R03_F007994.png"
+    }
+  ],
+  "feature_measurements": {
+    "measurement_method": "Largest4-connected dark component maxRGB<60 in manually bounded feature ROI, except explicit manual estimates for rim-occluded brows/steam-softened mouth. Bbox precision~2px for clear features; stated higher uncertainty for soft features. This measures visible ink, not anatomical anchors.",
+    "frames": {
+      "7954": {
+        "source": {
+          "eye_near": {
+            "bbox_px": [
+              990,
+              404,
+              1088,
+              485
+            ],
+            "bbox_center_px": [
+              1039.0,
+              444.5
+            ],
+            "size_px": [
+              99,
+              82
+            ],
+            "ink_pixels": 5232,
+            "roi_px": [
+              970,
+              395,
+              1105,
+              500
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1179,
+              404,
+              1207,
+              486
+            ],
+            "bbox_center_px": [
+              1193,
+              445
+            ],
+            "size_px": [
+              29,
+              83
+            ],
+            "kind": "manual_visible_extent_estimate",
+            "uncertainty_px": 6,
+            "note": "Dark component softened by bright rim; visible extent more reliable than strict ink threshold."
+          },
+          "brow_near": {
+            "bbox_px": [
+              964,
+              311,
+              1093,
+              348
+            ],
+            "bbox_center_px": [
+              1028.5,
+              329.5
+            ],
+            "size_px": [
+              130,
+              38
+            ],
+            "ink_pixels": 2627,
+            "roi_px": [
+              950,
+              295,
+              1115,
+              360
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1162,
+              313,
+              1183,
+              336
+            ],
+            "bbox_center_px": [
+              1172.5,
+              324.5
+            ],
+            "size_px": [
+              22,
+              24
+            ],
+            "kind": "manual_visible_ink_estimate",
+            "uncertainty_px": 6,
+            "note": "Partially hidden/softened at the bright head rim; do not strongly weight exact width."
+          },
+          "mouth": {
+            "bbox_px": [
+              1075,
+              567,
+              1140,
+              583
+            ],
+            "bbox_center_px": [
+              1107.5,
+              575.0
+            ],
+            "size_px": [
+              66,
+              17
+            ],
+            "ink_pixels": 987,
+            "roi_px": [
+              1060,
+              550,
+              1150,
+              600
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          }
+        },
+        "r03": {
+          "eye_near": {
+            "bbox_px": [
+              954,
+              421,
+              1058,
+              515
+            ],
+            "bbox_center_px": [
+              1006.0,
+              468.0
+            ],
+            "size_px": [
+              105,
+              95
+            ],
+            "ink_pixels": 5891,
+            "roi_px": [
+              940,
+              402,
+              1080,
+              532
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1162,
+              417,
+              1209,
+              508
+            ],
+            "bbox_center_px": [
+              1185.5,
+              462.5
+            ],
+            "size_px": [
+              48,
+              92
+            ],
+            "ink_pixels": 2540,
+            "roi_px": [
+              1154,
+              403,
+              1216,
+              526
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_near": {
+            "bbox_px": [
+              930,
+              312,
+              1050,
+              345
+            ],
+            "bbox_center_px": [
+              990.0,
+              328.5
+            ],
+            "size_px": [
+              121,
+              34
+            ],
+            "ink_pixels": 2230,
+            "roi_px": [
+              918,
+              298,
+              1064,
+              360
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1148,
+              314,
+              1200,
+              336
+            ],
+            "bbox_center_px": [
+              1174.0,
+              325.0
+            ],
+            "size_px": [
+              53,
+              23
+            ],
+            "ink_pixels": 787,
+            "roi_px": [
+              1139,
+              299,
+              1210,
+              348
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "mouth": {
+            "bbox_px": [
+              1074,
+              565,
+              1137,
+              587
+            ],
+            "bbox_center_px": [
+              1105.5,
+              576.0
+            ],
+            "size_px": [
+              64,
+              23
+            ],
+            "ink_pixels": 1049,
+            "roi_px": [
+              1060,
+              550,
+              1150,
+              600
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          }
+        }
+      },
+      "7969": {
+        "source": {
+          "eye_near": {
+            "bbox_px": [
+              967,
+              381,
+              1079,
+              480
+            ],
+            "bbox_center_px": [
+              1023.0,
+              430.5
+            ],
+            "size_px": [
+              113,
+              100
+            ],
+            "ink_pixels": 6513,
+            "roi_px": [
+              952,
+              372,
+              1095,
+              497
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1193,
+              381,
+              1243,
+              480
+            ],
+            "bbox_center_px": [
+              1218.0,
+              430.5
+            ],
+            "size_px": [
+              51,
+              100
+            ],
+            "ink_pixels": 3338,
+            "roi_px": [
+              1182,
+              372,
+              1255,
+              496
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_near": {
+            "bbox_px": [
+              938,
+              263,
+              1085,
+              336
+            ],
+            "bbox_center_px": [
+              1011.5,
+              299.5
+            ],
+            "size_px": [
+              148,
+              74
+            ],
+            "ink_pixels": 3448,
+            "roi_px": [
+              922,
+              246,
+              1101,
+              350
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1172,
+              262,
+              1213,
+              301
+            ],
+            "bbox_center_px": [
+              1192.5,
+              281.5
+            ],
+            "size_px": [
+              42,
+              40
+            ],
+            "kind": "manual_visible_ink_estimate",
+            "uncertainty_px": 7,
+            "note": "Partially hidden at rim; exclude outer head contour from ROI fit."
+          },
+          "mouth": {
+            "bbox_px": [
+              1071,
+              569,
+              1149,
+              588
+            ],
+            "bbox_center_px": [
+              1110,
+              578.5
+            ],
+            "size_px": [
+              79,
+              20
+            ],
+            "kind": "manual_visible_ink_estimate",
+            "uncertainty_px": 3,
+            "note": "Steam softens/splits visible ink; darkest connected component alone is not entire mouth."
+          }
+        },
+        "r03": {
+          "eye_near": {
+            "bbox_px": [
+              930,
+              418,
+              1051,
+              522
+            ],
+            "bbox_center_px": [
+              990.5,
+              470.0
+            ],
+            "size_px": [
+              122,
+              105
+            ],
+            "ink_pixels": 7515,
+            "roi_px": [
+              919,
+              402,
+              1064,
+              536
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1177,
+              411,
+              1241,
+              513
+            ],
+            "bbox_center_px": [
+              1209.0,
+              462.0
+            ],
+            "size_px": [
+              65,
+              103
+            ],
+            "ink_pixels": 3848,
+            "roi_px": [
+              1165,
+              400,
+              1251,
+              529
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_near": {
+            "bbox_px": [
+              902,
+              277,
+              1050,
+              355
+            ],
+            "bbox_center_px": [
+              976.0,
+              316.0
+            ],
+            "size_px": [
+              149,
+              79
+            ],
+            "ink_pixels": 3387,
+            "roi_px": [
+              888,
+              265,
+              1065,
+              365
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1154,
+              280,
+              1246,
+              340
+            ],
+            "bbox_center_px": [
+              1200.0,
+              310.0
+            ],
+            "size_px": [
+              93,
+              61
+            ],
+            "ink_pixels": 1472,
+            "roi_px": [
+              1142,
+              266,
+              1256,
+              349
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "mouth": {
+            "bbox_px": [
+              1070,
+              576,
+              1147,
+              601
+            ],
+            "bbox_center_px": [
+              1108.5,
+              588.5
+            ],
+            "size_px": [
+              78,
+              26
+            ],
+            "ink_pixels": 1381,
+            "roi_px": [
+              1060,
+              560,
+              1160,
+              617
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          }
+        }
+      },
+      "7994": {
+        "source": {
+          "eye_near": {
+            "bbox_px": [
+              886,
+              300,
+              988,
+              326
+            ],
+            "bbox_center_px": [
+              937.0,
+              313.0
+            ],
+            "size_px": [
+              103,
+              27
+            ],
+            "ink_pixels": 1556,
+            "roi_px": [
+              872,
+              289,
+              1004,
+              341
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1090,
+              300,
+              1167,
+              326
+            ],
+            "bbox_center_px": [
+              1128.5,
+              313.0
+            ],
+            "size_px": [
+              78,
+              27
+            ],
+            "ink_pixels": 1153,
+            "roi_px": [
+              1078,
+              289,
+              1183,
+              340
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_near": {
+            "bbox_px": [
+              877,
+              182,
+              997,
+              228
+            ],
+            "bbox_center_px": [
+              937.0,
+              205.0
+            ],
+            "size_px": [
+              121,
+              47
+            ],
+            "ink_pixels": 2241,
+            "roi_px": [
+              866,
+              170,
+              1012,
+              243
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1081,
+              182,
+              1176,
+              228
+            ],
+            "bbox_center_px": [
+              1128.5,
+              205.0
+            ],
+            "size_px": [
+              96,
+              47
+            ],
+            "ink_pixels": 1773,
+            "roi_px": [
+              1070,
+              170,
+              1189,
+              243
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "mouth": {
+            "bbox_px": [
+              989,
+              417,
+              1072,
+              441
+            ],
+            "bbox_center_px": [
+              1030.5,
+              429
+            ],
+            "size_px": [
+              84,
+              25
+            ],
+            "kind": "connected_component_maxRGB95",
+            "uncertainty_px": 2,
+            "note": "Warm gray ink exceeds60 threshold; this boundedROI has no dark face shadow merging at95."
+          }
+        },
+        "r03": {
+          "eye_near": {
+            "bbox_px": [
+              879,
+              325,
+              968,
+              353
+            ],
+            "bbox_center_px": [
+              923.5,
+              339.0
+            ],
+            "size_px": [
+              90,
+              29
+            ],
+            "ink_pixels": 1340,
+            "roi_px": [
+              868,
+              312,
+              982,
+              366
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "eye_far": {
+            "bbox_px": [
+              1090,
+              325,
+              1156,
+              355
+            ],
+            "bbox_center_px": [
+              1123.0,
+              340.0
+            ],
+            "size_px": [
+              67,
+              31
+            ],
+            "ink_pixels": 978,
+            "roi_px": [
+              1081,
+              314,
+              1170,
+              366
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_near": {
+            "bbox_px": [
+              861,
+              207,
+              976,
+              239
+            ],
+            "bbox_center_px": [
+              918.5,
+              223.0
+            ],
+            "size_px": [
+              116,
+              33
+            ],
+            "ink_pixels": 1737,
+            "roi_px": [
+              850,
+              193,
+              988,
+              251
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "brow_far": {
+            "bbox_px": [
+              1087,
+              209,
+              1172,
+              234
+            ],
+            "bbox_center_px": [
+              1129.5,
+              221.5
+            ],
+            "size_px": [
+              86,
+              26
+            ],
+            "ink_pixels": 1194,
+            "roi_px": [
+              1077,
+              196,
+              1184,
+              247
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          },
+          "mouth": {
+            "bbox_px": [
+              984,
+              430,
+              1065,
+              456
+            ],
+            "bbox_center_px": [
+              1024.5,
+              443.0
+            ],
+            "size_px": [
+              82,
+              27
+            ],
+            "ink_pixels": 1203,
+            "roi_px": [
+              972,
+              418,
+              1080,
+              470
+            ],
+            "threshold_max_rgb_lt": 60,
+            "uncertainty_px": 2
+          }
+        }
+      }
+    }
+  },
+  "rigid_orientation_diagnostic": {
+    "method": "Actual GitHub blend, in-memory projection only; never rendered or saved. Fixed camera/head centre/radius/facial geometry. Search only rigid head yaw/pitch delta; visible vertices culled against sphere front. Bounding boxes have tessellation/occlusion approximation.",
+    "frames": {
+      "7954": {
+        "blend": "private_qa/volume_r03_b001/outputs/volume-83f5cd759a744c67/cup_7954_7954_animated.blend",
+        "head_center_world": [
+          -1.2999998331069946,
+          1.000000238418579,
+          2.8399999141693115
+        ],
+        "head_rotation_euler_xyz": [
+          0.040000300854444504,
+          1.0101784653215873e-07,
+          1.9399999380111694
+        ],
+        "baseline": {
+          "eye_near": {
+            "bbox_px": [
+              953.7059859382059,
+              420.4333869037889,
+              1059.8587029536568,
+              516.4162209966861
+            ],
+            "center_px": [
+              1006.7823444459314,
+              468.4248039502375
+            ],
+            "size_px": [
+              106.15271701545089,
+              95.98283409289718
+            ]
+          },
+          "eye_far": {
+            "bbox_px": [
+              1161.7534008484586,
+              416.02159048740486,
+              1210.5565283956214,
+              509.4518788328771
+            ],
+            "center_px": [
+              1186.15496462204,
+              462.736734660141
+            ],
+            "size_px": [
+              48.80312754716283,
+              93.43028834547226
+            ]
+          },
+          "brow_near": {
+            "bbox_px": [
+              929.9787331355874,
+              311.4053997054061,
+              1051.9827607726745,
+              346.60316725834
+            ],
+            "center_px": [
+              990.980746954131,
+              329.0042834818731
+            ],
+            "size_px": [
+              122.00402763708712,
+              35.1977675529339
+            ]
+          },
+          "brow_far": {
+            "bbox_px": [
+              1147.7372469391519,
+              313.74012933558356,
+              1201.5305505456972,
+              338.1619274443854
+            ],
+            "center_px": [
+              1174.6338987424247,
+              325.95102838998446
+            ],
+            "size_px": [
+              53.79330360654535,
+              24.421798108801852
+            ]
+          },
+          "mouth": {
+            "bbox_px": [
+              1073.8331859860818,
+              564.5212569749928,
+              1137.9252843585966,
+              588.0086750535171
+            ],
+            "center_px": [
+              1105.8792351723391,
+              576.2649660142549
+            ],
+            "size_px": [
+              64.09209837251478,
+              23.487418078524342
+            ]
+          }
+        },
+        "baseline_residual_px": {
+          "eye_near": [
+            -32.21765555406864,
+            23.924803950237504
+          ],
+          "eye_far": [
+            -6.845035377959903,
+            17.736734660140996
+          ],
+          "brow_near": [
+            -37.51925304586905,
+            -0.4957165181269261
+          ],
+          "brow_far": [
+            2.1338987424246625,
+            1.451028389984458
+          ],
+          "mouth": [
+            -1.620764827660878,
+            1.2649660142549237
+          ]
+        },
+        "baseline_weighted_squared_px_cost": 2959.6646723420927,
+        "rigid_yaw_pitch_best": {
+          "delta_yaw": 0.076,
+          "delta_pitch": -0.01700000000000001,
+          "weighted_squared_px_cost": 1121.9932080205058,
+          "projected": {
+            "eye_near": {
+              "bbox_px": [
+                981.5047934387236,
+                412.7507521280401,
+                1083.2781219606964,
+                508.7439863562285
+              ],
+              "center_px": [
+                1032.39145769971,
+                460.7473692421343
+              ],
+              "size_px": [
+                101.77332852197276,
+                95.99323422818838
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1176.685990444268,
+                408.61271859731386,
+                1217.371531105714,
+                501.05460925085333
+              ],
+              "center_px": [
+                1197.028760774991,
+                454.83366392408357
+              ],
+              "size_px": [
+                40.685540661445884,
+                92.44189065353947
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                954.9035993690203,
+                304.8821524107706,
+                1071.614165846838,
+                340.5104311820013
+              ],
+              "center_px": [
+                1013.2588826079291,
+                322.69629179638594
+              ],
+              "size_px": [
+                116.71056647781768,
+                35.628278771230725
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1158.542130463706,
+                307.2832229136318,
+                1203.4163834067278,
+                332.23512066394534
+              ],
+              "center_px": [
+                1180.9792569352169,
+                319.75917178878854
+              ],
+              "size_px": [
+                44.87425294302193,
+                24.95189775031355
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                1097.3979528064674,
+                555.8373684926127,
+                1156.1767254162114,
+                579.652767922006
+              ],
+              "center_px": [
+                1126.7873391113394,
+                567.7450682073093
+              ],
+              "size_px": [
+                58.77877260974401,
+                23.815399429393324
+              ]
+            }
+          },
+          "residual_px": {
+            "eye_near": [
+              -6.6085423002900825,
+              16.24736924213431
+            ],
+            "eye_far": [
+              4.028760774991042,
+              9.833663924083567
+            ],
+            "brow_near": [
+              -15.241117392070919,
+              -6.803708203614065
+            ],
+            "brow_far": [
+              8.479256935216881,
+              -4.740828211211465
+            ],
+            "mouth": [
+              19.287339111339406,
+              -7.254931792690741
+            ]
+          }
+        },
+        "caution": "Optimization is diagnostic, not image quality or camera recovery. Source expressive glyph shapes and partial rim occlusion are not modelled by centre-only error."
+      },
+      "7969": {
+        "blend": "private_qa/volume_r03_b001/outputs/volume-83f5cd759a744c67/cup_7969_7969_animated.blend",
+        "head_center_world": [
+          -1.287976861000061,
+          0.9007251858711243,
+          2.8600001335144043
+        ],
+        "head_rotation_euler_xyz": [
+          0.04000017046928406,
+          2.651203523384993e-08,
+          1.7199997901916504
+        ],
+        "baseline": {
+          "eye_near": {
+            "bbox_px": [
+              929.8495744638554,
+              417.3282518199567,
+              1052.225076954436,
+              523.1795067893257
+            ],
+            "center_px": [
+              991.0373257091458,
+              470.2538793046412
+            ],
+            "size_px": [
+              122.37550249058052,
+              105.85125496936905
+            ]
+          },
+          "eye_far": {
+            "bbox_px": [
+              1176.607234121519,
+              410.2108643980234,
+              1242.5080342484475,
+              514.2602896003849
+            ],
+            "center_px": [
+              1209.5576341849833,
+              462.2355769992041
+            ],
+            "size_px": [
+              65.90080012692852,
+              104.04942520236153
+            ]
+          },
+          "brow_near": {
+            "bbox_px": [
+              901.9035637975171,
+              276.3263657176211,
+              1051.6693932139592,
+              356.6810296451539
+            ],
+            "center_px": [
+              976.7864785057382,
+              316.5036976813875
+            ],
+            "size_px": [
+              149.7658294164421,
+              80.35466392753278
+            ]
+          },
+          "brow_far": {
+            "bbox_px": [
+              1153.3525070858554,
+              279.0715199856954,
+              1247.5577273780964,
+              342.0391273863613
+            ],
+            "center_px": [
+              1200.455117231976,
+              310.5553236860284
+            ],
+            "size_px": [
+              94.20522029224094,
+              62.96760740066594
+            ]
+          },
+          "mouth": {
+            "bbox_px": [
+              1069.6798791784036,
+              575.8565576944591,
+              1147.6324763742598,
+              601.8086527531858
+            ],
+            "center_px": [
+              1108.6561777763318,
+              588.8326052238224
+            ],
+            "size_px": [
+              77.95259719585624,
+              25.95209505872674
+            ]
+          }
+        },
+        "baseline_residual_px": {
+          "eye_near": [
+            -31.96267429085424,
+            39.7538793046412
+          ],
+          "eye_far": [
+            -8.442365815016728,
+            31.735576999204113
+          ],
+          "brow_near": [
+            -34.71352149426184,
+            17.003697681387507
+          ],
+          "brow_far": [
+            7.955117231975919,
+            29.055323686028373
+          ],
+          "mouth": [
+            -1.3438222236682122,
+            10.332605223822384
+          ]
+        },
+        "baseline_weighted_squared_px_cost": 4710.765813262859,
+        "rigid_yaw_pitch_best": {
+          "delta_yaw": 0.06200000000000001,
+          "delta_pitch": -0.052000000000000005,
+          "weighted_squared_px_cost": 1477.0708103283373,
+          "projected": {
+            "eye_near": {
+              "bbox_px": [
+                953.9688725414891,
+                394.2600463739463,
+                1073.4778803283732,
+                500.72430931663644
+              ],
+              "center_px": [
+                1013.7233764349312,
+                447.4921778452914
+              ],
+              "size_px": [
+                119.50900778688413,
+                106.46426294269014
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1191.3115378695522,
+                389.7524917471171,
+                1250.1974712973918,
+                492.1921104544305
+              ],
+              "center_px": [
+                1220.754504583472,
+                440.97230110077385
+              ],
+              "size_px": [
+                58.88593342783952,
+                102.4396187073134
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                922.4802603604429,
+                256.3710220638732,
+                1065.6447186460039,
+                336.89842482437587
+              ],
+              "center_px": [
+                994.0624895032233,
+                296.6347234441246
+              ],
+              "size_px": [
+                143.16445828556095,
+                80.52740276050264
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1161.1805046025288,
+                259.88481837178557,
+                1248.652013102715,
+                324.7184882746842
+              ],
+              "center_px": [
+                1204.916258852622,
+                292.30165332323486
+              ],
+              "size_px": [
+                87.47150850018625,
+                64.83366990289863
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                1094.6856578268892,
+                552.8996909495828,
+                1168.393476284723,
+                579.2852301688176
+              ],
+              "center_px": [
+                1131.539567055806,
+                566.0924605592002
+              ],
+              "size_px": [
+                73.70781845783381,
+                26.38553921923483
+              ]
+            }
+          },
+          "residual_px": {
+            "eye_near": [
+              -9.276623565068803,
+              16.992177845291394
+            ],
+            "eye_far": [
+              2.7545045834719986,
+              10.472301100773848
+            ],
+            "brow_near": [
+              -17.437510496776667,
+              -2.8652765558754254
+            ],
+            "brow_far": [
+              12.416258852621922,
+              10.80165332323486
+            ],
+            "mouth": [
+              21.539567055805946,
+              -12.407539440799837
+            ]
+          }
+        },
+        "caution": "Optimization is diagnostic, not image quality or camera recovery. Source expressive glyph shapes and partial rim occlusion are not modelled by centre-only error."
+      },
+      "7994": {
+        "blend": "private_qa/volume_r03_b002/outputs/volume-83f5cd759a744c67/cup_7994_7994_animated.blend",
+        "head_center_world": [
+          -1.2519091367721558,
+          0.6029011011123657,
+          2.9099998474121094
+        ],
+        "head_rotation_euler_xyz": [
+          0.03999999165534973,
+          -1.2249961400812026e-07,
+          1.2899998426437378
+        ],
+        "baseline": {
+          "eye_near": {
+            "bbox_px": [
+              878.8443952803734,
+              324.2454009644681,
+              969.8375230303129,
+              354.85117493462496
+            ],
+            "center_px": [
+              924.3409591553432,
+              339.54828794954653
+            ],
+            "size_px": [
+              90.9931277499395,
+              30.60577397015686
+            ]
+          },
+          "eye_far": {
+            "bbox_px": [
+              1089.1355360131931,
+              324.5769677425236,
+              1158.019338044237,
+              356.735233761498
+            ],
+            "center_px": [
+              1123.577437028715,
+              340.65610075201084
+            ],
+            "size_px": [
+              68.88380203104384,
+              32.158266018974416
+            ]
+          },
+          "brow_near": {
+            "bbox_px": [
+              860.5884726783246,
+              206.89895086370808,
+              977.992358815136,
+              240.08999479356953
+            ],
+            "center_px": [
+              919.2904157467303,
+              223.4944728286388
+            ],
+            "size_px": [
+              117.40388613681137,
+              33.19104392986145
+            ]
+          },
+          "brow_far": {
+            "bbox_px": [
+              1086.1348186003374,
+              208.20272952842112,
+              1173.9871563455426,
+              235.64222877637582
+            ],
+            "center_px": [
+              1130.06098747294,
+              221.92247915239847
+            ],
+            "size_px": [
+              87.8523377452052,
+              27.4394992479547
+            ]
+          },
+          "mouth": {
+            "bbox_px": [
+              983.8205541600934,
+              429.47023945946177,
+              1066.059269185265,
+              457.31627924333225
+            ],
+            "center_px": [
+              1024.9399116726793,
+              443.393259351397
+            ],
+            "size_px": [
+              82.2387150251717,
+              27.84603978387048
+            ]
+          }
+        },
+        "baseline_residual_px": {
+          "eye_near": [
+            -12.659040844656829,
+            26.548287949546534
+          ],
+          "eye_far": [
+            -4.9225629712850605,
+            27.656100752010843
+          ],
+          "brow_near": [
+            -17.709584253269668,
+            18.494472828638806
+          ],
+          "brow_far": [
+            1.5609874729400417,
+            16.922479152398466
+          ],
+          "mouth": [
+            -5.560088327320727,
+            14.393259351396978
+          ]
+        },
+        "baseline_weighted_squared_px_cost": 2192.0753926121724,
+        "rigid_yaw_pitch_best": {
+          "delta_yaw": 0.035,
+          "delta_pitch": -0.067,
+          "weighted_squared_px_cost": 255.800029343179,
+          "projected": {
+            "eye_near": {
+              "bbox_px": [
+                889.3556303550882,
+                303.32091871413036,
+                980.4413074470257,
+                333.4585983818208
+              ],
+              "center_px": [
+                934.898468901057,
+                318.3897585479756
+              ],
+              "size_px": [
+                91.08567709193744,
+                30.137679667690463
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1098.2454990371107,
+                304.9180480393424,
+                1164.856098935133,
+                335.91704297678
+              ],
+              "center_px": [
+                1131.550798986122,
+                320.4175455080612
+              ],
+              "size_px": [
+                66.61059989802243,
+                30.9989949374376
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                868.4687649604937,
+                187.38778518361067,
+                985.2555132238988,
+                221.42696815438302
+              ],
+              "center_px": [
+                926.8621390921962,
+                204.40737666899685
+              ],
+              "size_px": [
+                116.78674826340512,
+                34.039182970772345
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1091.5609653388656,
+                189.8448111895372,
+                1176.5635009530752,
+                219.2053691383323
+              ],
+              "center_px": [
+                1134.0622331459704,
+                204.52509016393475
+              ],
+              "size_px": [
+                85.00253561420959,
+                29.360557948795076
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                996.066165757632,
+                408.29282161227286,
+                1077.3211750327482,
+                436.72934027385963
+              ],
+              "center_px": [
+                1036.69367039519,
+                422.51108094306625
+              ],
+              "size_px": [
+                81.25500927511621,
+                28.436518661586774
+              ]
+            }
+          },
+          "residual_px": {
+            "eye_near": [
+              -2.101531098943042,
+              5.389758547975589
+            ],
+            "eye_far": [
+              3.0507989861218903,
+              7.41754550806121
+            ],
+            "brow_near": [
+              -10.13786090780377,
+              -0.5926233310031535
+            ],
+            "brow_far": [
+              5.562233145970367,
+              -0.47490983606525106
+            ],
+            "mouth": [
+              6.193670395190111,
+              -6.488919056933753
+            ]
+          }
+        },
+        "caution": "Optimization is diagnostic, not image quality or camera recovery. Source expressive glyph shapes and partial rim occlusion are not modelled by centre-only error."
+      }
+    }
+  },
+  "lens_only_diagnostic": {
+    "method": "Actual GitHub blend geometry, no render/save. Fixed head centre/radius, facial geometry, camera orientation. Fit perspective focal length/distance jointly with rigid head yaw/pitch, preserve source head silhouette centre/mean radius analytically. This is a diagnostic candidate, not a verified camera recovery.",
+    "frames": {
+      "7954": {
+        "baseline_cost": 2959.729935953942,
+        "lens_sweep": [
+          {
+            "lens_mm": 18.0,
+            "cost": 3323.158260042949,
+            "yaw_delta": 0.01999999999999999,
+            "pitch_delta": 0.004999999999999977
+          },
+          {
+            "lens_mm": 22.0,
+            "cost": 2496.340891189303,
+            "yaw_delta": 0.035,
+            "pitch_delta": 0.004999999999999977
+          },
+          {
+            "lens_mm": 26.0,
+            "cost": 2022.7012821455974,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 30.0,
+            "cost": 1698.5308030608085,
+            "yaw_delta": 0.04999999999999999,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 36.0,
+            "cost": 1448.2658544531128,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 44.0,
+            "cost": 1261.7231722478248,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 52.0,
+            "cost": 1193.8016211826402,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 58.0,
+            "cost": 1151.5109442157984,
+            "yaw_delta": 0.07999999999999999,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 68.0,
+            "cost": 1098.36751225766,
+            "yaw_delta": 0.07999999999999999,
+            "pitch_delta": -0.024999999999999994
+          },
+          {
+            "lens_mm": 80.0,
+            "cost": 1069.5756792603856,
+            "yaw_delta": 0.07999999999999999,
+            "pitch_delta": -0.024999999999999994
+          }
+        ],
+        "best": {
+          "lens_mm": 85.0,
+          "yaw_delta": 0.08499999999999999,
+          "pitch_delta": -0.01999999999999999,
+          "cost": 1052.6846198213977,
+          "camera_position": [
+            5.792103834548169,
+            -0.8274396041837666,
+            3.592166732405684
+          ],
+          "features": {
+            "eye_near": {
+              "bbox_px": [
+                983.5480347239113,
+                414.77505213495147,
+                1082.094362149438,
+                508.1291262240597
+              ],
+              "center_px": [
+                1032.8211984366746,
+                461.4520891795056
+              ],
+              "size_px": [
+                98.54632742552667,
+                93.35407408910822
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1174.1485181674745,
+                408.2380958414341,
+                1215.7677421515186,
+                499.8999104028779
+              ],
+              "center_px": [
+                1194.9581301594967,
+                454.069003122156
+              ],
+              "size_px": [
+                41.61922398404408,
+                91.6618145614438
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                957.4333202938543,
+                309.5082104233918,
+                1070.4977593193064,
+                345.51817189778103
+              ],
+              "center_px": [
+                1013.9655398065804,
+                327.5131911605864
+              ],
+              "size_px": [
+                113.06443902545209,
+                36.00996147438923
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1156.2985964658842,
+                309.08728063680377,
+                1202.3371766568068,
+                331.7107370129414
+              ],
+              "center_px": [
+                1179.3178865613454,
+                320.39900882487257
+              ],
+              "size_px": [
+                46.03858019092263,
+                22.623456376137653
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                1096.4473490332741,
+                553.877910743031,
+                1154.3894086996452,
+                577.1002178620564
+              ],
+              "center_px": [
+                1125.4183788664595,
+                565.4890643025437
+              ],
+              "size_px": [
+                57.94205966637105,
+                23.22230711902546
+              ]
+            }
+          },
+          "residuals": {
+            "eye_near": [
+              -6.178801563325351,
+              16.952089179505606
+            ],
+            "eye_far": [
+              1.9581301594967044,
+              9.069003122156005
+            ],
+            "brow_near": [
+              -14.53446019341959,
+              -1.9868088394135839
+            ],
+            "brow_far": [
+              6.817886561345404,
+              -4.100991175127433
+            ],
+            "mouth": [
+              17.918378866459534,
+              -9.510935697456262
+            ]
+          }
+        }
+      },
+      "7969": {
+        "baseline_cost": 4710.763073977743,
+        "lens_sweep": [
+          {
+            "lens_mm": 18.0,
+            "cost": 4764.145663760177,
+            "yaw_delta": 0.004999999999999977,
+            "pitch_delta": -0.024999999999999994
+          },
+          {
+            "lens_mm": 22.0,
+            "cost": 3423.8971533302356,
+            "yaw_delta": 0.01999999999999999,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 26.0,
+            "cost": 2665.168115719735,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 30.0,
+            "cost": 2216.2243886827523,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 36.0,
+            "cost": 1867.696463583894,
+            "yaw_delta": 0.04999999999999999,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 44.0,
+            "cost": 1656.2892270623583,
+            "yaw_delta": 0.04999999999999999,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 52.0,
+            "cost": 1546.5559598870223,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.05500000000000001
+          },
+          {
+            "lens_mm": 58.0,
+            "cost": 1486.3556887678799,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.05500000000000001
+          },
+          {
+            "lens_mm": 68.0,
+            "cost": 1449.286931724642,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.05500000000000001
+          },
+          {
+            "lens_mm": 80.0,
+            "cost": 1453.7663437247782,
+            "yaw_delta": 0.06499999999999997,
+            "pitch_delta": -0.05500000000000001
+          }
+        ],
+        "best": {
+          "lens_mm": 72.0,
+          "yaw_delta": 0.06499999999999997,
+          "pitch_delta": -0.05500000000000001,
+          "cost": 1446.932776777935,
+          "camera_position": [
+            4.0553716774570585,
+            -1.069668109602389,
+            3.556377669430372
+          ],
+          "features": {
+            "eye_near": {
+              "bbox_px": [
+                954.9827120434945,
+                395.69662233477914,
+                1071.9019065895134,
+                500.0293218879464
+              ],
+              "center_px": [
+                1013.442309316504,
+                447.86297211136275
+              ],
+              "size_px": [
+                116.91919454601884,
+                104.33269955316729
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1188.4255903412666,
+                389.61846884458373,
+                1248.004643038721,
+                491.19599150180824
+              ],
+              "center_px": [
+                1218.215116689994,
+                440.407230173196
+              ],
+              "size_px": [
+                59.57905269745447,
+                101.5775226572245
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                923.9975419399735,
+                260.0755511927238,
+                1064.088418459322,
+                340.06076869739496
+              ],
+              "center_px": [
+                994.0429801996477,
+                300.0681599450594
+              ],
+              "size_px": [
+                140.0908765193484,
+                79.98521750467114
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1158.7103740647754,
+                261.88445384163055,
+                1247.1494460108393,
+                324.51117638159
+              ],
+              "center_px": [
+                1202.9299100378073,
+                293.1978151116103
+              ],
+              "size_px": [
+                88.4390719460639,
+                62.626722539959474
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                1093.2266624407903,
+                551.1427605036355,
+                1166.1548299276778,
+                577.046322025407
+              ],
+              "center_px": [
+                1129.690746184234,
+                564.0945412645212
+              ],
+              "size_px": [
+                72.92816748688756,
+                25.903561521771508
+              ]
+            }
+          },
+          "residuals": {
+            "eye_near": [
+              -9.557690683496048,
+              17.36297211136275
+            ],
+            "eye_far": [
+              0.21511668999391986,
+              9.907230173196012
+            ],
+            "brow_near": [
+              -17.457019800352327,
+              0.5681599450593922
+            ],
+            "brow_far": [
+              10.429910037807304,
+              11.697815111610282
+            ],
+            "mouth": [
+              19.690746184234058,
+              -14.40545873547876
+            ]
+          }
+        }
+      },
+      "7994": {
+        "baseline_cost": 2191.9991332287227,
+        "lens_sweep": [
+          {
+            "lens_mm": 18.0,
+            "cost": 2010.4076778403246,
+            "yaw_delta": 0.01999999999999999,
+            "pitch_delta": 0.01999999999999999
+          },
+          {
+            "lens_mm": 22.0,
+            "cost": 1247.9537959127356,
+            "yaw_delta": 0.01999999999999999,
+            "pitch_delta": 0.004999999999999977
+          },
+          {
+            "lens_mm": 26.0,
+            "cost": 837.003214756012,
+            "yaw_delta": 0.01999999999999999,
+            "pitch_delta": -0.010000000000000009
+          },
+          {
+            "lens_mm": 30.0,
+            "cost": 608.3257843671499,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.024999999999999994
+          },
+          {
+            "lens_mm": 36.0,
+            "cost": 416.34669616075695,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.04000000000000001
+          },
+          {
+            "lens_mm": 44.0,
+            "cost": 309.19438598263594,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.05500000000000001
+          },
+          {
+            "lens_mm": 52.0,
+            "cost": 278.7180873067849,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.05500000000000001
+          },
+          {
+            "lens_mm": 58.0,
+            "cost": 258.6002880899001,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.07
+          },
+          {
+            "lens_mm": 68.0,
+            "cost": 266.37075162682015,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.07
+          },
+          {
+            "lens_mm": 80.0,
+            "cost": 276.87163283393625,
+            "yaw_delta": 0.035,
+            "pitch_delta": -0.085
+          }
+        ],
+        "best": {
+          "lens_mm": 61.0,
+          "yaw_delta": 0.035,
+          "pitch_delta": -0.07,
+          "cost": 254.9247690737588,
+          "camera_position": [
+            4.142898218417928,
+            -2.437065089287437,
+            3.6285548068226126
+          ],
+          "features": {
+            "eye_near": {
+              "bbox_px": [
+                889.6207339027334,
+                303.3328239694044,
+                980.2931907958098,
+                333.3591391642536
+              ],
+              "center_px": [
+                934.9569623492716,
+                318.345981566829
+              ],
+              "size_px": [
+                90.6724568930764,
+                30.02631519484919
+              ]
+            },
+            "eye_far": {
+              "bbox_px": [
+                1097.6733475077601,
+                304.6954238961649,
+                1164.2230712236997,
+                335.62304329899575
+              ],
+              "center_px": [
+                1130.9482093657298,
+                320.15923359758034
+              ],
+              "size_px": [
+                66.54972371593954,
+                30.927619402830828
+              ]
+            },
+            "brow_near": {
+              "bbox_px": [
+                868.733349272565,
+                187.91954719409966,
+                985.0031655686334,
+                221.88027929529852
+              ],
+              "center_px": [
+                926.8682574205992,
+                204.8999132446991
+              ],
+              "size_px": [
+                116.26981629606848,
+                33.96073210119886
+              ]
+            },
+            "brow_far": {
+              "bbox_px": [
+                1090.9545362645033,
+                190.05154344523663,
+                1175.9637013607996,
+                219.15481582300293
+              ],
+              "center_px": [
+                1133.4591188126515,
+                204.60317963411978
+              ],
+              "size_px": [
+                85.00916509629633,
+                29.103272377766302
+              ]
+            },
+            "mouth": {
+              "bbox_px": [
+                995.953305570244,
+                407.77733919865386,
+                1076.9339479016423,
+                436.12917921208566
+              ],
+              "center_px": [
+                1036.443626735943,
+                421.95325920536976
+              ],
+              "size_px": [
+                80.98064233139837,
+                28.351840013431797
+              ]
+            }
+          },
+          "residuals": {
+            "eye_near": [
+              -2.0430376507283654,
+              5.345981566828982
+            ],
+            "eye_far": [
+              2.448209365729781,
+              7.159233597580339
+            ],
+            "brow_near": [
+              -10.131742579400793,
+              -0.10008675530090727
+            ],
+            "brow_far": [
+              4.959118812651468,
+              -0.39682036588021674
+            ],
+            "mouth": [
+              5.9436267359430985,
+              -7.046740794630239
+            ]
+          }
+        }
+      }
+    }
+  },
+  "root_cause_groups": [
+    {
+      "group": "camera_and_hatch",
+      "evidence": "R03 hatch edges almost horizontal; source strongly converges and has unequal side heights. Old58mm/portraitW:H.736 seed fitted head circle and only right hatch edge.",
+      "method": "One fixed rectangular hatch with a bounded camera/lens/metric gauge; source7994fourcorners plus7954/7969visibleedgeconstraints. Lens alone is not uniquely recovered."
+    },
+    {
+      "group": "neck_body",
+      "evidence": "Source7954 near collar junction around(715,923) is below head bottom~826; R03 near upper garment around(658,780) overlaps head extent. Source7994 shoulder/collar outlines lie roughly80-120px lower than candidate. These are silhouette observations, not skeleton joints.",
+      "method": "Preserve fitted head; lower cup chest/shoulder targets~.20m and turn torso toward wall initially. Character owner repairs garment binding/interface.",
+      "source_landmark_uncertainty_px": 15
+    },
+    {
+      "group": "hand_semantics",
+      "evidence": "Nails face camera on both source finger clusters across bowl front. R03 opposing grip and camera-facing palm pads are wrong despite structural contact test.",
+      "method": "Separate dorsal normal from contact azimuth; retain observed lateral separation and use direct wrist-inference rays. Connected hand geometry belongs to character owner."
+    },
+    {
+      "group": "facial_layout",
+      "evidence": "Rigid head rotation improvements displaced correct mouth~20px right in first2keys. Source cup layout differs from inherited rise mapping; new camera moves eyes/brows/mouth differently.",
+      "method": "Cup-only glyph scales in fixed spherical charts plus continuous head-local angular semantic controls driven by relative-view head yaw. No camera-space contour rebuild. Rise glyph geometry/anchors preserved."
+    }
+  ],
+  "hand_source_observations": {
+    "7969": {
+      "screen_left_nails_px": [
+        [
+          1068,
+          668
+        ],
+        [
+          1101,
+          655
+        ],
+        [
+          1134,
+          669
+        ]
+      ],
+      "screen_right_nails_px": [
+        [
+          1134,
+          700
+        ],
+        [
+          1164,
+          663
+        ],
+        [
+          1197,
+          651
+        ],
+        [
+          1230,
+          669
+        ]
+      ],
+      "forearm_transition_left_estimate_px": [
+        1096,
+        790
+      ],
+      "forearm_transition_right_estimate_px": [
+        1194,
+        824
+      ],
+      "nail_uncertainty_px": 6,
+      "transition_uncertainty_px": 20
+    },
+    "7994": {
+      "screen_left_nails_px": [
+        [
+          875,
+          800
+        ],
+        [
+          901,
+          780
+        ],
+        [
+          930,
+          790
+        ],
+        [
+          952,
+          815
+        ]
+      ],
+      "screen_right_nails_px": [
+        [
+          990,
+          806
+        ],
+        [
+          1018,
+          785
+        ],
+        [
+          1040,
+          775
+        ],
+        [
+          1064,
+          788
+        ]
+      ],
+      "finger_base_left_estimate_px": [
+        918,
+        920
+      ],
+      "finger_base_right_estimate_px": [
+        1035,
+        916
+      ],
+      "nail_uncertainty_px": 7,
+      "base_uncertainty_px": 15
+    },
+    "note": "Manual visible clusters; palms/wrist joints inferred separately. Anatomical left/right not asserted."
+  },
+  "gate_summary": {
+    "graphics": "FAIL_THREE_KEYS",
+    "continuous_rendered_motion": "NOT_TESTED",
+    "audio": "NOT_TESTED",
+    "final_approval": false
+  },
+  "source_pixels_used_as_render": false,
+  "v2_used": false
+}
