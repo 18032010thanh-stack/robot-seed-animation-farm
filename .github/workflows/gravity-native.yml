@@ -34,6 +34,7 @@ jobs:
       parallel: ${{ steps.plan.outputs.parallel }}
       runtime_kind: ${{ steps.plan.outputs.runtime_kind }}
       runtime_sha: ${{ steps.plan.outputs.runtime_sha }}
+      native_room_cache: ${{ steps.plan.outputs.native_room_cache }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -49,6 +50,13 @@ jobs:
         run: |
           python control/renderctl.py freeze
           python control/renderctl.py plan --cache prior --github-output
+          python - <<'PY'
+          import json, os
+          manifest = json.load(open("render-project.json"))
+          uses_cache = any("--native-room-cache" in shot["command"] for shot in manifest["shots"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("native_room_cache=" + str(uses_cache).lower() + "\n")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: gravity-plan-${{ github.run_id }}-${{ github.run_attempt }}
@@ -85,6 +93,7 @@ jobs:
         timeout-minutes: 20
         run: bash control/runtime/setup_blender.sh
       - name: Reuse verified native room renders
+        if: needs.plan.outputs.native_room_cache == 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: gravity/outputs/native-room-cache

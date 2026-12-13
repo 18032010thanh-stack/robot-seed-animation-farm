@@ -134,3 +134,34 @@ Không dùng Weights để thay bài production test; không tự dựng turntab
 Đây là nghiên cứu bằng chứng thị giác và đề xuất kiểm chứng, chưa phải kết quả rig3D mới đã PASS. Nó không thay source audit, scene render hoặc QA toàn video. R11 đúng là render Blender có thực trong gói, nhưng không có cảnh final nào được chứng minh ở đây.
 
 Root nên kết hợp kết quả này với audit code thực tại HEAD mới nhất, nghiên cứu tài liệu Blender chính thức, cùng full Gravity đã xác minh. Chỉ commit báo cáo/metadata/đặc tả vào repo công khai; giữ frame/clip reference ngoài repo công khai theo quy tắc bàn giao. Các path scratch ở đây dùng để truy xuất bằng chứng trong phiên, không phải đường dẫn persistent.
+
+## 9. Bổ sung sau khi khôi phục đúng MP4 Gravity
+
+Trong lượt nghiên cứu tiếp theo cùng ngày, root đã khôi phục bản Gravity có SHA-256 `b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b` và trích ba clip riêng tư để kiểm phương pháp. Những hạn chế thiếu MP4 trong mục2/7 mô tả thời điểm ban đầu; hiện có thể dùng các đoạn thật dưới đây. Không công khai các clip tham chiếu trong Git.
+
+### Cup F7954–7994: kiểm chứng cùng đầu qua góc nhìn
+
+Video Tool trả 41 frame nguồn ở30fps, dài1,3666667s,1920×1080. Đã xem9 mẫu tại6fps bao gồm đầu/cuối (source F7954,7959,7964,7969,7974,7979,7984,7989,7994).
+
+- F7954: mặt hướng sang phải, mắt xa sát biên phải và bị co ngắn, mồm ngắn; đầu không thêm mũi/tai. Một lọn tóc đen ở crown. Mảng sáng và rim vàng gắn hướng ánh sáng cạnh cửa.
+- F7959–7964: hai bàn tay nâng/ôm một cốc/bát nâu vàng trước miệng; thấy ngón/nail/knuckle và che khuất giữa bàn tay, prop và mặt. Không được dựng prop thành cốc kim loại xám nếu mục tiêu là khớp cảnh này.
+- F7969–7974: đầu và thân đổi sang hướng gần chính diện trong cùng cảnh; hai mắt dần tách đều, hai mày nâng phía trong, tay và cốc hạ xuống. Đây là bằng chứng Gravity trực tiếp về mặt3D/quy tắc góc, không dựa vào việc đổi shot Weights.
+- F7979–7984: đầu gần frontal, miệng ngang nhỏ, mày buồn, cốc ở ngực; vài vệt sáng dọc đi qua vùng prop/torso.
+- F7989: mắt thấp/đang khép và miệng đổi thành cười nhẹ.
+- F7994: nhắm mắt hoàn toàn, mày cong nhẹ, miệng cười; cùng crown curl và silhouette đầu.
+
+Yêu cầu proof: một head volume và cùng hệ facial bám surface xuyên suốt; che khuất đúng mắt xa khi xoay, features không trôi theo screen, tay không xuyên cốc/mặt. Không thay một khuôn mặt vẽ sẵn khác cho mỗi góc. Các mốc trên là frame thực đã xem; onset chính xác giữa các mốc còn cần dense motion QA.
+
+### Chamber pullback F6807–6892: đúng nội dung là nhân vật nằm
+
+Clip dài2,8666667s,86frame,30fps,1920×1080. Đã xem mẫu2fps cùng frame cuối6892 ở720px.
+
+Ở đầu clip, nhân vật nằm nghiêng trên đệm chữ nhật màu nâu, một tay vươn ra, tay kia gập trước mặt; mặt hơi cau/buồn, đầu roll theo tư thế nằm. Cánh tay có vệt sáng ngắn. Sau đó camera lùi và nâng cao, nhân vật/đệm nhỏ lại và lộ toàn phòng: cửa tròn lớn bên trái, cửa sổ, tường gạch panel kim loại, các vạch đếm, bồn rửa/ống/thanh ngang/khăn và màn hình `REGEN 1.0 g` bên phải; mặt sàn có các vòng/vết nứt tỏa từ vùng lõm trung tâm. F6892 vẫn là nhân vật nằm trên đệm, không đứng ở giữa phòng.
+
+Đây là bài proof camera/parallax/cấu trúc phòng; không được dựng một vòng orbit tùy ý rồi gọi nó là khớp cảnh. V1 layout/màu/chi tiết có thể tái dùng, nhưng cache từ camera wide8058 không còn hợp lệ cho đường camera này.
+
+### Rise F8058–8265: mở rộng điều cần kiểm
+
+Clip dài6,9333333s,208frame,30fps,1920×1080. Đã xem mẫu1fps và frame cuối8265. Source key xác minh thêm: F8148 đang gồng/răng nghiến; F8178 đứng lên thêm, mắt nặng và miệng ngang; F8208 gồng; F8238 mắt nhỏ mở tròn ngạc nhiên; F8265 trở lại gồng và đổi chân/gối. Không được giữ duy nhất một mặt angry/pant cho toàn cảnh return.
+
+`volumetric/face.py` tái dùng chính xác bảng timing V1 đã kiểm cho8058–8117, tạo một lần các nhóm mắt/mày/miệng/sweat/vein/cheek, chuyển chúng thành geometry bám sphere thật và key visibility theo source frame. Các state cup/lying/return được thêm từ quan sát trên. **Ranh giới chuyển trạng thái ở cup/return hiện là candidate từ mẫu thưa**, được ghi vào custom property/receipt; chưa phải timing motion PASS. Không dùng shader/màu để che thiếu animation hoặc tự nhận đã hoàn thiện hệ facial.

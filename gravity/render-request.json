@@ -1,25 +1,19 @@
 {
-  "request": "G_RISE_WIDE_A_R11_INTEGRATED_MOTION_8058_8117",
+  "request": "G_RISE_VOLUME_R01_CANARY_8058",
   "authorized": true,
-  "scope": "Complete actual source cut8058-8117,60frames at30fps,1920x1080",
-  "purpose": "Verify integrated ankleF/contactD/HandF, FXK and roomW5 after source-aligned actual repairs; exact reference timeline, no demo",
-  "visual_status": "FOUR_INTEGRATED_ACTUAL_KEYS_REVIEWED_GRAPHICS_RESIDUALS_OPEN_NOT_FINAL",
-  "risk_qa": "qa/wide_r11_integration_gate.json",
-  "native_cache_qa": "qa/cache_room_w5_r11.json",
-  "source_sha256": "b1947dd45b1cce4630e62ef5575a32a6948f73d1a2fa1d57cbaa9d87cba0f4d3",
-  "critical_motion_checks": [
-    "Hand cap/crease return8082-8084 and all60 interpolated states",
-    "FX middle islands appearance8084-8087 and handback8090-8092 without new pop or misplaced body islands",
-    "Coupled body responses8099/8108; calf ridge and low-contact geometry across observed load",
-    "Room/camera projection and background scuffs through actual60frame path",
-    "Chalk/pressure timing and no new disconnected joint or exposed sole"
-  ],
-  "known_static_residuals": [
-    "Body/forearm/face proportions and shading details; cuff stitching and low ridge peak/taper",
-    "Chalk/label width and irregularity, discrete room abrasion and local contrast",
-    "Floor/contact scuffs, front crack morphology and smooth bank details"
+  "scope": "One exact source risk frame8058,1920x1080/30; animated asset saves60frames8058-8117",
+  "purpose": "Validate real53-bone actor, spherical face, trueperspective room surfaces and Cycles NPR before any motion batch",
+  "visual_status": "NOT_REVIEWED_NOT_FINAL",
+  "spec": "docs/FOUNDATION_SPEC.md",
+  "preserved_v1_head": "66919c6b417b478e23499519acc365c55aa505f3",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "structural_check": "Blender4.3.2 build-only success; no local image render",
+  "known_open": [
+    "geometry/proportions/depth fitting",
+    "contact shadow pass",
+    "chalk FX migration",
+    "multi-angle proof"
   ],
   "reuse_run_ids": [],
-  "prior_native_run_verified": 49026649120,
-  "guard": "No approved final frames are replaced. All60 require review after changed foreground and background dependencies. Workflow success is not visual PASS."
+  "native_source_sha256": "92e175779d477f51669fe2b43825d6533fd582609603b9adcc182ccc57d1e310"
 }

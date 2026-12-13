@@ -1,0 +1,341 @@
+"""Native, image-free NPR materials for the Gravity V1 volumetric proof.
+
+Target: Blender 4.3.2, Cycles CPU, Standard / None, exposure 0, gamma 1.
+Palette values are *display sRGB* and are converted to scene-linear exactly
+once. No Shader-to-RGB node, image input, or reference-frame texture is used.
+
+The normal/light palette controls form shading. It does NOT calculate cast
+shadows or self-shadowing: those need real geometry/lights/receivers or a
+separately verified shadow pass. Non-camera rays see a diffuse surface so a
+body can block light without behaving as an emissive lamp. Ink is camera-only
+and has no shadow or indirect-light contribution.
+
+The outer-line helper uses an inflated, outward-normal duplicate and renders
+only its backfaces. This is the material equivalent of an inverted hull:
+the near shell is transparent; the real body hides the far shell except at
+the silhouette. It never alters the source mesh or its modifiers.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections.abc import Sequence
+
+import bpy
+
+
+MATERIAL_VERSION = "gravity_volumetric_npr_1"
+INK_SRGB = "090817"
+
+# Reused authored V1 chamber-family colors. The cup/metal palettes are proof
+# candidates; their appearance still requires same-frame source comparison.
+PALETTES = {
+    "skin": ("41455e", "575d73", "8c8796", "b8adb4", "d0c3bf"),
+    "shirt": ("292d43", "42465e", "646173", "777584", "86818c"),
+    "pants": ("151321", "292a38", "3b3b49", "4a4857", "656379"),
+    "cup": ("5e402b", "927044", "b58a4f", "d0a76b", "edd095"),
+    "metal": ("242b42", "4c5772", "727e95", "a8aab2", "d2cfbb"),
+}
+
+
+def _srgb_channel(value):
+    """IEC sRGB transfer, input in [0, 1], output scene-linear."""
+    value = float(value)
+    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+        raise ValueError("sRGB channels must be finite values in [0, 1]")
+    return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+
+def linear_rgba(color):
+    """Return linear RGBA from hex RRGGBB[AA] or normalized sRGB RGB[A].
+
+    Alpha is linear coverage and is not passed through the sRGB transfer.
+    Exposed for facial/line modules that need identical color management.
+    """
+    if isinstance(color, str):
+        value = color.removeprefix("#")
+        if len(value) not in (6, 8):
+            raise ValueError("Hex colors require RRGGBB or RRGGBBAA")
+        try:
+            channels = tuple(int(value[i:i + 2], 16) / 255.0
+                             for i in range(0, len(value), 2))
+        except ValueError as exc:
+            raise ValueError("Invalid hexadecimal color") from exc
+    elif isinstance(color, Sequence):
+        channels = tuple(float(value) for value in color)
+    else:
+        raise TypeError("Color must be a hex string or an sRGB RGB[A] sequence")
+    if len(channels) not in (3, 4):
+        raise ValueError("Color requires three or four channels")
+    alpha = channels[3] if len(channels) == 4 else 1.0
+    if not math.isfinite(alpha) or not 0.0 <= alpha <= 1.0:
+        raise ValueError("Alpha must be finite and in [0, 1]")
+    return (*(_srgb_channel(value) for value in channels[:3]), alpha)
+
+
+def _unit_vector(values):
+    values = tuple(float(value) for value in values)
+    if len(values) != 3 or not all(math.isfinite(value) for value in values):
+        raise ValueError("Light direction requires three finite components")
+    length = math.sqrt(sum(value * value for value in values))
+    if length <= 1.0e-12:
+        raise ValueError("Light direction cannot be zero")
+    return tuple(value / length for value in values)
+
+
+def _material(name, signature):
+    """Reuse only this module's exact material; never mutate a predecessor."""
+    serialized = json.dumps(signature, sort_keys=True, separators=(",", ":"))
+    existing = bpy.data.materials.get(name)
+    if (existing is not None
+            and existing.get("gravity_material_version") == MATERIAL_VERSION
+            and existing.get("gravity_material_signature") == serialized):
+        return existing, False
+    material = bpy.data.materials.new(name)
+    material.use_nodes = True
+    material.node_tree.nodes.clear()
+    material["gravity_material_version"] = MATERIAL_VERSION
+    material["gravity_material_signature"] = serialized
+    material["gravity_color_input"] = "sRGB_converted_once_to_scene_linear"
+    material["gravity_image_inputs"] = 0
+    return material, True
+
+
+def _node(nodes, kind, name, location):
+    node = nodes.new(kind)
+    node.name = name
+    node.label = name
+    node.location = location
+    return node
+
+
+def _palette_ramp(nodes, colors, name, location, interpolation):
+    node = _node(nodes, "ShaderNodeValToRGB", name, location)
+    ramp = node.color_ramp
+    ramp.interpolation = interpolation
+    # A broad dark/mid region preserves the chamber family's muted appearance.
+    # These positions are editable proof parameters, not source measurements.
+    if len(colors) == 5:
+        positions = (0.0, 0.42, 0.72, 0.90, 1.0)
+    else:
+        positions = tuple(i / (len(colors) - 1) for i in range(len(colors)))
+    while len(ramp.elements) > 2:
+        ramp.elements.remove(ramp.elements[-1])
+    ramp.elements[0].position = positions[0]
+    ramp.elements[0].color = colors[0]
+    ramp.elements[1].position = positions[-1]
+    ramp.elements[1].color = colors[-1]
+    for position, color in zip(positions[1:-1], colors[1:-1]):
+        element = ramp.elements.new(position)
+        element.color = color
+    return node
+
+
+def make_toon(name, palette, light_direction=(-.45, -.65, .65),
+              rim_color=None, rim_strength=0.0):
+    """Build a Cycles-compatible normal/palette material.
+
+    ``palette`` is a dark-to-light sequence of at least two sRGB colors.
+    ``light_direction`` points from the surface towards a directional key in
+    world space. It is independent of the camera. ``rim_strength`` is [0, 1].
+    Camera color mixes a smooth palette with a smaller hard-band component;
+    the named ``Toon band amount`` node controls the latter (default 0.28).
+    Roughness belongs to the non-camera diffuse surface, not the drawn color.
+    """
+    colors = tuple(linear_rgba(color) for color in palette)
+    if len(colors) < 2:
+        raise ValueError("A toon palette needs at least two colors")
+    if any(abs(color[3] - 1.0) > 1.0e-8 for color in colors):
+        raise ValueError("Toon body palettes must be opaque; use separate FX materials")
+    direction = _unit_vector(light_direction)
+    rim_strength = float(rim_strength)
+    if not math.isfinite(rim_strength) or not 0.0 <= rim_strength <= 1.0:
+        raise ValueError("Rim strength must be in [0, 1]")
+    rim_linear = linear_rgba(rim_color) if rim_color is not None else None
+    signature = {
+        "kind": "normal_palette", "palette_linear": colors,
+        "key_world": direction, "rim_linear": rim_linear,
+        "rim_strength": rim_strength, "band_amount": 0.28,
+    }
+    material, created = _material(name, signature)
+    if not created:
+        return material
+    material.diffuse_color = colors[len(colors) // 2]
+    material["gravity_shading_limit"] = "form_shading_only_no_cast_or_self_shadow"
+    material["gravity_key_world"] = direction
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+
+    geometry = _node(nodes, "ShaderNodeNewGeometry", "World surface geometry", (-960, 200))
+    normal = _node(nodes, "ShaderNodeVectorMath", "Unit world normal", (-750, 200))
+    normal.operation = "NORMALIZE"
+    links.new(geometry.outputs["Normal"], normal.inputs[0])
+    light = _node(nodes, "ShaderNodeVectorMath", "Directional form shading", (-550, 200))
+    light.operation = "DOT_PRODUCT"
+    light.inputs[1].default_value = direction
+    links.new(normal.outputs["Vector"], light.inputs[0])
+    positive = _node(nodes, "ShaderNodeClamp", "Diffuse hemisphere", (-350, 200))
+    positive.inputs["Min"].default_value = 0.0
+    positive.inputs["Max"].default_value = 1.0
+    links.new(light.outputs["Value"], positive.inputs["Value"])
+    smooth = _palette_ramp(nodes, colors, "Continuous palette", (-120, 400), "LINEAR")
+    bands = _palette_ramp(nodes, colors, "Hard toon palette", (-120, 60), "CONSTANT")
+    links.new(positive.outputs["Result"], smooth.inputs["Fac"])
+    links.new(positive.outputs["Result"], bands.inputs["Fac"])
+    amount = _node(nodes, "ShaderNodeValue", "Toon band amount", (100, -220))
+    amount.outputs[0].default_value = 0.28
+    mix = _node(nodes, "ShaderNodeMixRGB", "Gradient and toon zones", (210, 270))
+    mix.blend_type = "MIX"
+    links.new(amount.outputs[0], mix.inputs[0])
+    links.new(smooth.outputs["Color"], mix.inputs[1])
+    links.new(bands.outputs["Color"], mix.inputs[2])
+    color_socket = mix.outputs["Color"]
+
+    if rim_linear is not None and rim_strength > 0.0:
+        facing = _node(nodes, "ShaderNodeVectorMath", "Surface view angle", (-720, -350))
+        facing.operation = "DOT_PRODUCT"
+        links.new(normal.outputs["Vector"], facing.inputs[0])
+        links.new(geometry.outputs["Incoming"], facing.inputs[1])
+        absolute = _node(nodes, "ShaderNodeMath", "Absolute facing", (-520, -350))
+        absolute.operation = "ABSOLUTE"
+        links.new(facing.outputs["Value"], absolute.inputs[0])
+        edge = _node(nodes, "ShaderNodeMath", "Grazing edge", (-320, -350))
+        edge.operation = "SUBTRACT"
+        edge.inputs[0].default_value = 1.0
+        edge.use_clamp = True
+        links.new(absolute.outputs[0], edge.inputs[1])
+        narrow = _node(nodes, "ShaderNodeMath", "Rim width", (-120, -350))
+        narrow.operation = "POWER"
+        narrow.inputs[1].default_value = 4.0
+        links.new(edge.outputs[0], narrow.inputs[0])
+        lit = _node(nodes, "ShaderNodeMath", "Key-side rim only", (80, -350))
+        lit.operation = "MULTIPLY"
+        links.new(narrow.outputs[0], lit.inputs[0])
+        links.new(positive.outputs["Result"], lit.inputs[1])
+        strength = _node(nodes, "ShaderNodeMath", "Rim strength", (280, -350))
+        strength.operation = "MULTIPLY"
+        strength.inputs[1].default_value = rim_strength
+        links.new(lit.outputs[0], strength.inputs[0])
+        rim_mix = _node(nodes, "ShaderNodeMixRGB", "Bounded rim color", (490, 270))
+        rim_mix.blend_type = "MIX"
+        rim_mix.inputs[2].default_value = rim_linear
+        links.new(strength.outputs[0], rim_mix.inputs[0])
+        links.new(color_socket, rim_mix.inputs[1])
+        color_socket = rim_mix.outputs["Color"]
+
+    emission = _node(nodes, "ShaderNodeEmission", "Camera drawn color", (760, 280))
+    emission.inputs["Strength"].default_value = 1.0
+    links.new(color_socket, emission.inputs["Color"])
+    diffuse = _node(nodes, "ShaderNodeBsdfDiffuse", "Non-emissive physical surface", (760, 20))
+    diffuse.inputs["Roughness"].default_value = 0.7
+    links.new(color_socket, diffuse.inputs["Color"])
+    path = _node(nodes, "ShaderNodeLightPath", "Camera contribution", (760, -230))
+    contribution = _node(nodes, "ShaderNodeMixShader", "Camera color with opaque body", (1020, 210))
+    links.new(path.outputs["Is Camera Ray"], contribution.inputs[0])
+    links.new(diffuse.outputs["BSDF"], contribution.inputs[1])
+    links.new(emission.outputs["Emission"], contribution.inputs[2])
+    output = _node(nodes, "ShaderNodeOutputMaterial", "Material output", (1260, 210))
+    links.new(contribution.outputs["Shader"], output.inputs["Surface"])
+    return material
+
+
+def _make_ink(name="GRAVITY_VOL_ink", backfaces_only=False):
+    """Camera-only ink; optional backface gate for outward-normal hulls."""
+    color = linear_rgba(INK_SRGB)
+    material, created = _material(name, {
+        "kind": "camera_ink", "color_linear": color,
+        "backfaces_only": bool(backfaces_only),
+    })
+    if not created:
+        return material
+    material.diffuse_color = color
+    material["gravity_ink_camera_only"] = True
+    material["gravity_hull_backfaces_only"] = bool(backfaces_only)
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    transparent = _node(nodes, "ShaderNodeBsdfTransparent", "No indirect ink", (0, 100))
+    transparent.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    emission = _node(nodes, "ShaderNodeEmission", "Ink camera color", (0, -100))
+    emission.inputs["Color"].default_value = color
+    emission.inputs["Strength"].default_value = 1.0
+    path = _node(nodes, "ShaderNodeLightPath", "Camera rays only", (-430, 240))
+    gate_socket = path.outputs["Is Camera Ray"]
+    if backfaces_only:
+        geometry = _node(nodes, "ShaderNodeNewGeometry", "Outward shell sidedness", (-430, -80))
+        gate = _node(nodes, "ShaderNodeMath", "Far shell only", (-190, 260))
+        gate.operation = "MULTIPLY"
+        links.new(path.outputs["Is Camera Ray"], gate.inputs[0])
+        links.new(geometry.outputs["Backfacing"], gate.inputs[1])
+        gate_socket = gate.outputs[0]
+    mix = _node(nodes, "ShaderNodeMixShader", "Transparent near shell", (250, 110))
+    links.new(gate_socket, mix.inputs[0])
+    links.new(transparent.outputs["BSDF"], mix.inputs[1])
+    links.new(emission.outputs["Emission"], mix.inputs[2])
+    output = _node(nodes, "ShaderNodeOutputMaterial", "Ink output", (480, 110))
+    links.new(mix.outputs["Shader"], output.inputs["Surface"])
+    return material
+
+
+def make_materials():
+    """Return the six shared proof materials without changing scene settings."""
+    materials = {
+        key: make_toon("GRAVITY_VOL_" + key, palette)
+        for key, palette in PALETTES.items()
+    }
+    materials["ink"] = _make_ink()
+    return materials
+
+
+def add_outline(obj, thickness=.015):
+    """Return an animated backface shell copy of a mesh, leaving it intact.
+
+    The displacement is appended after the copied deformation modifiers, so
+    the shell follows the same armature/shape keys before being inflated.
+    ``thickness`` is in object-local/model units. Apply non-uniform scale in
+    the authored asset for predictable width; this helper records any scale
+    difference instead of silently changing the source geometry or rig.
+    Curves already drawn with ink should not be passed to this function.
+    """
+    if obj.type != "MESH":
+        raise TypeError("add_outline expects a mesh, not a curve or armature")
+    thickness = float(thickness)
+    if not math.isfinite(thickness) or thickness <= 0.0:
+        raise ValueError("Outline thickness must be positive and finite")
+    if obj.get("gravity_outline_source"):
+        raise ValueError("Cannot add an outline to another outline")
+
+    outline = obj.copy()
+    outline.data = obj.data.copy()
+    outline.name = obj.name + "_outline"
+    outline.data.name = obj.data.name + "_outline_mesh"
+    collections = tuple(obj.users_collection) or (bpy.context.scene.collection,)
+    for collection in collections:
+        collection.objects.link(outline)
+
+    hull_material = _make_ink("GRAVITY_VOL_outline_backfaces", backfaces_only=True)
+    if len(outline.data.materials) == 0:
+        outline.data.materials.append(hull_material)
+    else:
+        for index in range(len(outline.data.materials)):
+            outline.data.materials[index] = hull_material
+    # A texture-free Displace has uniform value 1. With mid_level 0, strength
+    # equals the normal offset. Outward normals are retained, and the material
+    # explicitly renders the backfaces; no ambiguous double Solidify shell.
+    inflate = outline.modifiers.new("Gravity outline normal inflation", "DISPLACE")
+    inflate.direction = "NORMAL"
+    inflate.mid_level = 0.0
+    inflate.strength = thickness
+    inflate.texture = None
+
+    for property_name in ("visible_shadow", "visible_diffuse", "visible_glossy",
+                          "visible_transmission", "visible_volume_scatter"):
+        setattr(outline, property_name, False)
+    outline.visible_camera = obj.visible_camera
+    outline.hide_select = True
+    outline["gravity_outline_source"] = obj.name
+    outline["gravity_outline_mode"] = "outward_shell_backfaces_only"
+    outline["gravity_outline_thickness"] = thickness
+    outline["gravity_outline_thickness_space"] = "object_local_after_deformation"
+    scale = tuple(abs(float(value)) for value in obj.matrix_world.to_scale())
+    outline["gravity_outline_nonuniform_scale"] = max(scale) - min(scale) > 1.0e-6
+    outline["gravity_outline_note"] = "candidate_needs_occlusion_and_temporal_QA"
+    return outline

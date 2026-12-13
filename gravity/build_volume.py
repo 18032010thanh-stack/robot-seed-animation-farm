@@ -1,0 +1,175 @@
+"""Render the V1 volumetric candidate on GitHub, with exact source frame IDs.
+
+This driver is deliberately scope-gated. It does not output placeholders for
+unimplemented sections and never substitutes the reference image for a render.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode=True
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT/'legacy_contours'))
+import bpy
+from mathutils import Vector
+import native_canvas
+sys.modules['ink']=native_canvas
+from volumetric.materials import make_materials, add_outline
+from volumetric.camera import make_camera, set_camera, projected_pixel
+from volumetric.environment import build_chamber
+from volumetric.character import build_actor, set_pose
+from volumetric.face import build_face, set_expression
+
+
+def source_id():
+    paths=sorted((ROOT/'volumetric').glob('*.py'))
+    paths+=[ROOT/n for n in ('build_volume.py','native_canvas.py','room_native.py',
+                             'head_native.py','character_native.py','render_config.json')]
+    paths+=sorted((ROOT/'legacy_contours').glob('*.py'))
+    h=hashlib.sha256()
+    for path in sorted(set(paths)):
+        h.update(path.relative_to(ROOT).as_posix().encode());h.update(b'\0');h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def _light(scene,name,position,power,size,color):
+    data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=size;data.color=color
+    obj=bpy.data.objects.new(name,data);scene.collection.objects.link(obj);obj.location=position
+    obj.rotation_euler=(Vector((0,0,.75))-obj.location).to_track_quat('-Z','Y').to_euler()
+    return obj
+
+
+def build_scene(shot):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene=bpy.context.scene
+    cfg=json.loads((ROOT/'render_config.json').read_text())
+    scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=cfg['samples']
+    scene.cycles.use_denoising=False;scene.cycles.seed=cfg['seed'];scene.cycles.use_animated_seed=False
+    scene.cycles.transparent_max_bounces=128
+    scene.cycles.max_bounces=4;scene.cycles.diffuse_bounces=2;scene.cycles.glossy_bounces=2
+    scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
+    scene.render.fps=30;scene.render.fps_base=1.0;scene.render.film_transparent=False
+    scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.image_settings.color_depth='8'
+    scene.view_settings.view_transform='Standard';scene.view_settings.look='None'
+    scene.view_settings.exposure=0;scene.view_settings.gamma=1
+    scene.world=bpy.data.worlds.new('Gravity Candidate World');scene.world.use_nodes=True
+    scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.008,.010,.024,1)
+    scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.12
+    camera=make_camera(scene)
+    room=build_chamber(scene,camera)
+    mats=make_materials()
+    actor=build_actor(mats)
+    for obj in actor.get('outline_objects',actor.get('objects',[])):
+        if obj.type=='MESH' and not obj.get('gravity_no_outline',False):
+            add_outline(obj,.015 if obj!=actor['head'] else .018)
+    face=build_face(actor['head'],mats,radius=.57)
+    lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
+            _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
+    scene['candidate_status']='NOT_VISUALLY_APPROVED'
+    scene['source_reference_sha256']='b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b'
+    scene['pipeline']='native_volume_rig_plus_authored_surface_graphics'
+    scene['reference_pixels']=0
+    scene['cast_shadow_status']='dedicated_dynamic_shadow_pass_pending'
+    return scene,camera,room,actor,face
+
+
+def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
+    scene.frame_set(frame)
+    set_pose(actor,frame,shot=shot)
+    set_expression(face,frame,shot=shot)
+    set_camera(camera,frame,shot=shot)
+    bpy.context.view_layer.update()
+    if keyframe:
+        rig=actor['rig']
+        for bone in rig.pose.bones:
+            for path in ('location','rotation_quaternion','rotation_euler','scale'):
+                bone.keyframe_insert(data_path=path,frame=frame,group=bone.name)
+        for obj in (rig,camera,actor['head']):
+            for path in ('location','rotation_euler','rotation_quaternion','scale'):
+                obj.keyframe_insert(data_path=path,frame=frame)
+        for path in ('lens','shift_x','shift_y'):
+            camera.data.keyframe_insert(data_path=path,frame=frame)
+        for obj in scene.objects:
+            if obj.type=='MESH' and obj.name.startswith('Face'):
+                obj.keyframe_insert(data_path='hide_render',frame=frame)
+
+
+def _structure(scene,camera,actor,room):
+    rig=actor['rig']
+    all_meshes=[o for o in scene.objects if o.type=='MESH']
+    image_inputs=[{'name':im.name,'source':im.source} for im in bpy.data.images
+                  if im.source in {'FILE','MOVIE','SEQUENCE'}]
+    if image_inputs:
+        raise RuntimeError('External/reference image-backed inputs prohibited: '+str(image_inputs))
+    head=actor['head']
+    centre=head.matrix_world.translation
+    actor_objects=actor.get('objects',[])
+    return {'armature_objects':sum(o.type=='ARMATURE' for o in scene.objects),
+            'deform_bones':sum(b.use_deform for b in rig.data.bones),
+            'bone_count':len(rig.data.bones),
+            'actor_meshes':sum(o.type=='MESH' for o in actor_objects),
+            'mesh_objects':len(all_meshes),
+            'mesh_vertices':sum(len(o.data.vertices) for o in all_meshes),
+            'camera_type':camera.data.type,'camera_lens':camera.data.lens,
+            'head_projected_pixel':projected_pixel(scene,camera,centre),
+            'native_room':room['stats'],'external_reference_images':0,
+            'visual_status':'NOT_REVIEWED','motion_status':'NOT_REVIEWED',
+            'limitations':['candidate geometry and depth need source comparison',
+                           'dynamic cast shadow pass not yet implemented',
+                           'wide chalk FX not yet migrated to volume anchors',
+                           'new room camera calibration is inferred, not original']}
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--start',required=True,type=int);parser.add_argument('--end',required=True,type=int)
+    parser.add_argument('--shot',choices=['rise','cup'],default='rise')
+    parser.add_argument('--out',required=True,type=Path);parser.add_argument('--save-scene',action='store_true')
+    parser.add_argument('--build-only',action='store_true')
+    args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+    scope=(8058,8117) if args.shot=='rise' else (7954,7994)
+    if not scope[0]<=args.start<=args.end<=scope[1]:
+        raise ValueError('No candidate implementation outside its declared source interval')
+    if not args.build_only and os.environ.get('GITHUB_ACTIONS')!='true':
+        raise RuntimeError('User requires all Blender rendering on GitHub Actions')
+    args.out.mkdir(parents=True,exist_ok=True)
+    sid=source_id();durable=ROOT/'outputs'/('volume-'+sid[:16]);durable.mkdir(parents=True,exist_ok=True)
+    started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot)
+    build_seconds=time.perf_counter()-started
+    # Store the complete declared candidate shot as editable animation even
+    # when this request only renders selected risk frames.
+    scene.frame_start=scope[0];scene.frame_end=scope[1]
+    for frame in range(scope[0],scope[1]+1):
+        _frame_state(scene,camera,actor,face,frame,args.shot,keyframe=True)
+    for action in bpy.data.actions:
+        for fcurve in action.fcurves:
+            for point in fcurve.keyframe_points:point.interpolation=('CONSTANT' if fcurve.data_path in ('hide_render','hide_viewport') else 'LINEAR')
+    _frame_state(scene,camera,actor,face,args.start,args.shot)
+    structure=_structure(scene,camera,actor,room)
+    structure.update({'source_sha256':sid,'commit':os.environ.get('GITHUB_SHA','local-build-only'),
+                      'run_id':os.environ.get('GITHUB_RUN_ID'),'runtime':bpy.app.version_string,
+                      'renderer':'CYCLES','device':'CPU','samples':scene.cycles.samples,
+                      'build_seconds':build_seconds,'animation_scope':list(scope),
+                      'picture_fps':30,'size':[1920,1080]})
+    if args.save_scene:
+        bpy.ops.wm.save_as_mainfile(filepath=str(durable/(args.shot+'_animated.blend')),compress=True)
+    for frame in range(args.start,args.end+1):
+        _frame_state(scene,camera,actor,face,frame,args.shot)
+        receipt=dict(structure,frame=frame,source_seconds=frame/30)
+        receipt['head_projected_pixel']=projected_pixel(scene,camera,actor['head'].matrix_world.translation)
+        if not args.build_only:
+            scene.render.filepath=str(args.out.resolve()/f'frame_{frame:06d}.png')
+            t=time.perf_counter();bpy.ops.render.render(write_still=True)
+            path=Path(scene.render.filepath)
+            if not path.is_file():raise RuntimeError('No actual native output')
+            receipt.update({'render_seconds':time.perf_counter()-t,'png_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'bytes':path.stat().st_size})
+        (durable/f'F{frame:06d}.json').write_text(json.dumps(receipt,indent=2)+'\n')
+        print('VOLUME_RECEIPT '+json.dumps(receipt),flush=True)
+
+
+if __name__=='__main__':main()
