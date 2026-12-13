@@ -1,29 +1,94 @@
 {
   "schema": "gravity-office-source-contract/1",
-  "version": "office_native_r10_1",
+  "version": "office_native_r11_1",
   "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
   "source_identity": "What If You Grew Up in 100x Gravity; 1920x1080; 30/1; 34015 picture frames",
   "source_frame_numbering": "zero_based_inclusive",
-  "scope": [309, 354],
-  "review_status": "UNRENDERED_ENVIRONMENT_CANDIDATE_ACTOR_PAIR_REQUIRED",
+  "scope": [
+    309,
+    354
+  ],
+  "review_status": "R10_ACTUAL_ENV_REVIEW_FAIL_R11_REPAIR_CANDIDATE",
   "reference_pixels_in_scene": 0,
   "observed_cuts": [
-    {"frame": 309, "event": "cut from exterior flight to oblique office interior"},
-    {"frame": 313, "event": "flat two-tone radial collision insert"},
-    {"frame": 315, "event": "insert palette inverts; this is not a new 3D location"},
-    {"frame": 316, "event": "return to office/window collision"},
-    {"frame": 355, "event": "cut to exterior descent; outside this implementation"}
+    {
+      "frame": 309,
+      "event": "cut from exterior flight to oblique office interior"
+    },
+    {
+      "frame": 313,
+      "event": "flat two-tone radial collision insert"
+    },
+    {
+      "frame": 315,
+      "event": "insert palette inverts; this is not a new 3D location"
+    },
+    {
+      "frame": 316,
+      "event": "return to office/window collision"
+    },
+    {
+      "frame": 355,
+      "event": "cut to exterior descent; outside this implementation"
+    }
   ],
   "observed_internal_transitions": [
-    {"frames": [322, 325], "event": "first dark horizontal floor-slab wipe reveals corridor office with 40 sign"},
-    {"frames": [337, 339], "event": "second floor-slab wipe reveals next oblique office; no hard scene cut at337/340"}
+    {
+      "frames": [
+        322,
+        325
+      ],
+      "event": "first dark horizontal floor-slab wipe reveals corridor office with 40 sign"
+    },
+    {
+      "frames": [
+        337,
+        339
+      ],
+      "event": "second floor-slab wipe reveals next oblique office; no hard scene cut at337/340"
+    }
   ],
   "shot_blocks": [
-    {"frames": [309, 312], "kind": "oblique_office", "floor": 0},
-    {"frames": [313, 315], "kind": "illustrated_impact", "floor": 0},
-    {"frames": [316, 324], "kind": "oblique_office_descent", "floor": 0},
-    {"frames": [325, 338], "kind": "corridor_office_40", "floor": 1},
-    {"frames": [339, 354], "kind": "oblique_office_lower", "floor": 2}
+    {
+      "frames": [
+        309,
+        312
+      ],
+      "kind": "oblique_office",
+      "floor": 0
+    },
+    {
+      "frames": [
+        313,
+        315
+      ],
+      "kind": "illustrated_impact",
+      "floor": 0
+    },
+    {
+      "frames": [
+        316,
+        324
+      ],
+      "kind": "oblique_office_descent",
+      "floor": 0
+    },
+    {
+      "frames": [
+        325,
+        338
+      ],
+      "kind": "corridor_office_40",
+      "floor": 1
+    },
+    {
+      "frames": [
+        339,
+        354
+      ],
+      "kind": "oblique_office_lower",
+      "floor": 2
+    }
   ],
   "office_layers": [
     "near chairs, cubicle partitions, desk edges and angle lamps",
@@ -31,56 +96,439 @@
     "repeating office furniture and dark blue far rooms",
     "native night skyline, gridded building lights and cloud silhouettes"
   ],
-  "world": {"floor_pitch": 4.5, "ceiling_height": 3.7, "window_pitch": 2.4, "office_width": 21.5, "office_depth": 78.0},
+  "world": {
+    "floor_pitch": 4.5,
+    "ceiling_height": 3.7,
+    "window_pitch": 2.4,
+    "office_width": 21.5,
+    "office_depth": 78.0
+  },
   "palette_srgb": {
-    "outline": "3d354f", "ceiling": "726a6f", "ceiling_seam": "7d735e",
-    "column": "776c6b", "window_sky_high": "283a54", "window_sky_low": "45576c",
-    "desk_cool": "d9d3da", "partition": "93838d", "chair": "a499a3",
-    "warm_illumination": "ead1a3", "deep_office": "151b40", "floor_40": "756b5b"
+    "outline": "3d354f",
+    "ceiling": "726a6f",
+    "ceiling_seam": "7d735e",
+    "column": "776c6b",
+    "window_sky_high": "283a54",
+    "window_sky_low": "45576c",
+    "desk_cool": "d9d3da",
+    "partition": "93838d",
+    "chair": "a499a3",
+    "warm_illumination": "ead1a3",
+    "deep_office": "151b40",
+    "floor_40": "756b5b"
   },
   "camera_keys": [
-    {"frame": 309, "position": [6.49706612,-4.26870265,1.62960632], "yaw": 0.534833, "pitch": 0.08766715, "roll": 0.02239241, "lens_mm":26.60685115},
-    {"frame": 312, "position": [6.35,-3.91,1.60], "yaw":0.512, "pitch":0.079, "roll":0.018, "lens_mm":26.60685115},
-    {"frame": 316, "position": [6.23,-3.66,1.45], "yaw":0.501, "pitch":0.072, "roll":0.016, "lens_mm":26.60685115},
-    {"frame": 320, "position": [6.12,-3.55,1.02], "yaw":0.485, "pitch":0.065, "roll":0.012, "lens_mm":26.60685115},
-    {"frame": 321, "position": [6.05,-3.55,0.65], "yaw":0.475, "pitch":0.060, "roll":0.010, "lens_mm":26.60685115},
-    {"frame": 322, "position": [5.7,-4.25,-0.05], "yaw":0.35, "pitch":0.040, "roll":0.007, "lens_mm":26.60685115},
-    {"frame": 323, "position": [4.8,-4.70,-0.85], "yaw":0.12, "pitch":0.015, "roll":0.002, "lens_mm":26.60685115},
-    {"frame": 324, "position": [4.12,-5.05,-1.80], "yaw":0.03, "pitch":0.007, "roll":0.001, "lens_mm":26.60685115},
-    {"frame": 325, "position": [4.10,-5.18,-2.45], "yaw":0.029, "pitch":0.004, "roll":0.000, "lens_mm":26.60685115},
-    {"frame": 330, "position": [4.10,-4.60,-2.45], "yaw":0.029, "pitch":0.004, "roll":0.000, "lens_mm":26.60685115},
-    {"frame": 334, "position": [4.10,-3.95,-2.55], "yaw":0.027, "pitch":0.003, "roll":0.000, "lens_mm":26.60685115},
-    {"frame": 336, "position": [4.10,-3.75,-3.10], "yaw":0.026, "pitch":0.000, "roll":0.000, "lens_mm":26.60685115},
-    {"frame": 337, "position": [4.25,-4.20,-4.02], "yaw":0.026, "pitch":0.000, "roll":0.000, "lens_mm":26.60685115},
-    {"frame": 338, "position": [5.8,-4.45,-5.10], "yaw":0.18, "pitch":0.020, "roll":0.000, "lens_mm":27.20},
-    {"frame": 339, "position": [7.85,-3.65,-6.80], "yaw":0.64, "pitch":0.110, "roll":0.003, "lens_mm":27.53259496},
-    {"frame": 340, "position": [7.90768477,-3.2387764,-7.92727865], "yaw":0.66739412, "pitch":0.12471526, "roll":0.0032158, "lens_mm":27.53259496},
-    {"frame": 346, "position": [7.45,-2.85,-7.55], "yaw":0.61, "pitch":0.096, "roll":0.001, "lens_mm":27.53259496},
-    {"frame": 350, "position": [7.1,-2.60,-7.50], "yaw":0.56, "pitch":0.080, "roll":0.000, "lens_mm":27.53259496},
-    {"frame": 354, "position": [6.8,-2.45,-7.85], "yaw":0.51, "pitch":0.066, "roll":0.000, "lens_mm":27.53259496}
+    {
+      "frame": 309,
+      "position": [
+        6.49706612,
+        -4.26870265,
+        1.62960632
+      ],
+      "yaw": 0.534833,
+      "pitch": 0.08766715,
+      "roll": 0.02239241,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 312,
+      "position": [
+        6.35,
+        -3.91,
+        1.6
+      ],
+      "yaw": 0.512,
+      "pitch": 0.079,
+      "roll": 0.018,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 316,
+      "position": [
+        6.23,
+        -3.66,
+        1.45
+      ],
+      "yaw": 0.501,
+      "pitch": 0.072,
+      "roll": 0.016,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 320,
+      "position": [
+        6.12,
+        -3.55,
+        1.02
+      ],
+      "yaw": 0.485,
+      "pitch": 0.065,
+      "roll": 0.012,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 321,
+      "position": [
+        6.05,
+        -3.55,
+        0.65
+      ],
+      "yaw": 0.475,
+      "pitch": 0.06,
+      "roll": 0.01,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 322,
+      "position": [
+        5.7,
+        -4.25,
+        -0.05
+      ],
+      "yaw": 0.35,
+      "pitch": 0.04,
+      "roll": 0.007,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 323,
+      "position": [
+        4.8,
+        -4.7,
+        -0.85
+      ],
+      "yaw": 0.12,
+      "pitch": 0.015,
+      "roll": 0.002,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 324,
+      "position": [
+        4.12,
+        -5.05,
+        -1.8
+      ],
+      "yaw": 0.03,
+      "pitch": 0.007,
+      "roll": 0.001,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 325,
+      "position": [
+        4.1,
+        -5.18,
+        -2.45
+      ],
+      "yaw": 0.029,
+      "pitch": 0.004,
+      "roll": 0.0,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 330,
+      "position": [
+        4.1,
+        -4.6,
+        -2.45
+      ],
+      "yaw": 0.029,
+      "pitch": 0.004,
+      "roll": 0.0,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 334,
+      "position": [
+        4.1,
+        -3.95,
+        -2.55
+      ],
+      "yaw": 0.027,
+      "pitch": 0.003,
+      "roll": 0.0,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 336,
+      "position": [
+        4.1,
+        -3.75,
+        -3.1
+      ],
+      "yaw": 0.026,
+      "pitch": 0.0,
+      "roll": 0.0,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 337,
+      "position": [
+        4.25,
+        -4.2,
+        -4.02
+      ],
+      "yaw": 0.026,
+      "pitch": 0.0,
+      "roll": 0.0,
+      "lens_mm": 26.60685115
+    },
+    {
+      "frame": 338,
+      "position": [
+        5.8,
+        -4.45,
+        -5.1
+      ],
+      "yaw": 0.18,
+      "pitch": 0.02,
+      "roll": 0.0,
+      "lens_mm": 27.2
+    },
+    {
+      "frame": 339,
+      "position": [
+        7.85,
+        -3.65,
+        -6.8
+      ],
+      "yaw": 0.64,
+      "pitch": 0.11,
+      "roll": 0.003,
+      "lens_mm": 27.53259496
+    },
+    {
+      "frame": 340,
+      "position": [
+        7.90768477,
+        -3.2387764,
+        -7.92727865
+      ],
+      "yaw": 0.66739412,
+      "pitch": 0.12471526,
+      "roll": 0.0032158,
+      "lens_mm": 27.53259496
+    },
+    {
+      "frame": 346,
+      "position": [
+        7.45,
+        -2.85,
+        -7.55
+      ],
+      "yaw": 0.61,
+      "pitch": 0.096,
+      "roll": 0.001,
+      "lens_mm": 27.53259496
+    },
+    {
+      "frame": 350,
+      "position": [
+        7.1,
+        -2.6,
+        -7.5
+      ],
+      "yaw": 0.56,
+      "pitch": 0.08,
+      "roll": 0.0,
+      "lens_mm": 27.53259496
+    },
+    {
+      "frame": 354,
+      "position": [
+        6.8,
+        -2.45,
+        -7.85
+      ],
+      "yaw": 0.51,
+      "pitch": 0.066,
+      "roll": 0.0,
+      "lens_mm": 27.53259496
+    }
   ],
   "camera_calibration": {
     "method": "F309 camera fit to manually inspected native-resolution window mullion/ceiling/sill landmarks; ceiling light row cross-check. F330 corridor and F340 oblique are candidate independent floor calibrations.",
     "unique_original_camera_recovered": false,
-    "f309_window_landmarks_px": {"top": [[302,238],[627,332],[838,395],[988,443],[1096,478],[1180,504],[1246,525]], "sill": [[249,806],[603,774],[831,751],[986,743],[1095,735],[1180,729],[1249,725]]},
-    "f309_candidate_window_error_px": {"median":4.47, "maximum":14.11, "limitation":"manual source picks, calibration only, not rendered visual error"},
+    "f309_window_landmarks_px": {
+      "top": [
+        [
+          302,
+          238
+        ],
+        [
+          627,
+          332
+        ],
+        [
+          838,
+          395
+        ],
+        [
+          988,
+          443
+        ],
+        [
+          1096,
+          478
+        ],
+        [
+          1180,
+          504
+        ],
+        [
+          1246,
+          525
+        ]
+      ],
+      "sill": [
+        [
+          249,
+          806
+        ],
+        [
+          603,
+          774
+        ],
+        [
+          831,
+          751
+        ],
+        [
+          986,
+          743
+        ],
+        [
+          1095,
+          735
+        ],
+        [
+          1180,
+          729
+        ],
+        [
+          1249,
+          725
+        ]
+      ]
+    },
+    "f309_candidate_window_error_px": {
+      "median": 4.47,
+      "maximum": 14.11,
+      "limitation": "manual source picks, calibration only, not rendered visual error"
+    },
     "f340_status": "candidate; manual window measurement fit weaker than309; requires actual render review",
     "traversal_status": "source timing recovered; world-space slab/camera solution not yet visually reviewed"
   },
   "actor_contract": {
-    "required": ["hero", "protagonist"],
+    "required": [
+      "hero",
+      "protagonist"
+    ],
     "supplied_renderable_actors": false,
     "pair_placement": "window-wall contact; hero left, protagonist right; descending together across three office floors",
     "integration": "world-space Empty anchors named OFFICE_HERO_CONTACT and OFFICE_PROTAGONIST_CONTACT; collision point is ray/window-plane intersection of source pair center; do not count anchors as rendered actors",
-    "sparse_pair_center_px": [[309,276,197],[312,549,119],[316,929,703],[319,1038,1016],[321,1025,1145],[328,591,419],[330,598,460],[333,568,595],[335,618,778],[346,626,-10],[350,820,479],[354,849,699]],
+    "sparse_pair_center_px": [
+      [
+        309,
+        276,
+        197
+      ],
+      [
+        312,
+        549,
+        119
+      ],
+      [
+        316,
+        929,
+        703
+      ],
+      [
+        319,
+        1038,
+        1016
+      ],
+      [
+        321,
+        1025,
+        1145
+      ],
+      [
+        328,
+        591,
+        419
+      ],
+      [
+        330,
+        598,
+        460
+      ],
+      [
+        333,
+        568,
+        595
+      ],
+      [
+        335,
+        618,
+        778
+      ],
+      [
+        346,
+        626,
+        -10
+      ],
+      [
+        350,
+        820,
+        479
+      ],
+      [
+        354,
+        849,
+        699
+      ]
+    ],
     "confidence": "manual sparse observations for staging only; individual anatomy/pose and all-frame trajectory not yet certified"
   },
   "fx_events": [
-    {"floor":0,"start":316,"peak":319,"end":324,"window_y":4.4,"window_z":2.0},
-    {"floor":1,"start":331,"peak":334,"end":338,"window_y":7.8,"window_z":1.9},
-    {"floor":2,"start":350,"peak":354,"end":354,"window_y":5.2,"window_z":2.1}
+    {
+      "floor": 0,
+      "start": 316,
+      "peak": 319,
+      "end": 324,
+      "window_y": 4.4,
+      "window_z": 2.0
+    },
+    {
+      "floor": 1,
+      "start": 331,
+      "peak": 334,
+      "end": 338,
+      "window_y": 7.8,
+      "window_z": 1.9
+    },
+    {
+      "floor": 2,
+      "start": 350,
+      "peak": 354,
+      "end": 354,
+      "window_y": 5.2,
+      "window_z": 2.1
+    }
   ],
-  "required_github_keys": [309,316,323,325,330,337,340,350,354],
+  "required_github_keys": [
+    309,
+    316,
+    323,
+    325,
+    330,
+    337,
+    340,
+    350,
+    354
+  ],
   "quality_gates": [
     "same-source-frame architecture/camera/color comparison",
     "continuous309-354 trajectory, wipes, crack timing and no popping",
@@ -91,10 +539,32 @@
     "three review rounds before any final status"
   ],
   "known_open": [
-    "Office hero/protagonist renderable actors are not supplied by this environment module.",
-    "Camera and geometry are candidates inferred from reference, not recovered originals.",
-    "Slab traversal, third-floor projection, city/cloud positions and impact shape need actual GitHub render comparison.",
-    "The313-315 impact insert includes native radial graphics but requires the source actor silhouettes from actor integration.",
-    "No visual pass, temporal pass, or final-frame approval is implied by a successful native build."
+    "R11 image and motion review has not been performed.",
+    "F340 camera/furniture relationship still needs a new joint calibration; a window-only fit is insufficient.",
+    "Office actors are supplied independently through office_actors.py; environment-only builds remain actor-incomplete.",
+    "Source winding cloud mass placement, city scale/horizon and light pattern require same-frame actual-render review.",
+    "Slab traversal, impacts and all46frames need continuous GitHub clip review.",
+    "No visual pass or final-frame approval is implied by a successful native build."
+  ],
+  "recovered_v1_provenance": {
+    "cloud_shape_vocabulary": "staging/art/boards.py: clouds; native sampled Bezier geometry, no Cairo/PIL renderer",
+    "actor_design_review": "staging/art/actors.py: goldface/grip/pocket/helio reviewed by separate native office_actors module"
+  },
+  "r10_observed_system_errors": [
+    "City too sparse and too low in the glazing; dense city horizon absent.",
+    "Clouds angular and missing broad curved masses/tonal washes.",
+    "All ceiling fixtures lit and square; source has rectangular fixtures, selected dark rows and broad halos.",
+    "No common diagonal window-light field over architecture/furniture.",
+    "All bank worktops tan; source separates cool left and warm right surfaces.",
+    "Floor40 wall/sign too wide/right, missing cropped foreground furniture.",
+    "F340 camera/window fit does not establish furniture eye height: partition projects with wrong slope and dominates the foreground."
+  ],
+  "r11_candidate_repairs": [
+    "29x96 native building volumes, continuous city base and mixed warm/cool procedural windows.",
+    "Bezier contour masses from recovered V1 drawing vocabulary on fixed world sky planes, native tonal patches.",
+    "Per-floor source-landmark ceiling fixture calibration with rectangular dimensions and source-like lit/unlit row pattern.",
+    "Shared world-space diagonal illumination field on columns/walls/desks/carpet and floor40 ceiling.",
+    "Subdued larger carpet tiles, faster blue depth recession, two worktop pigments.",
+    "Narrowed floor40 room/sign and inserted cropped foreground bank."
   ]
 }

@@ -1,0 +1,201 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; native three-floor OFFICE with source-specific 38/46-bone adults, corrected city/cloud/light fields",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "v1-approved-specV2-OFFICE-R11-native3D-source-adult-pair-art-integration-CyclesCPU16-1080p",
+  "shared_dependencies": [
+    "build_office.py",
+    "data/office_309_354.json",
+    "data/office_actors_309_354.json",
+    "illustrated_office.py",
+    "office_actors.py",
+    "render_config.json",
+    "volumetric/character.py",
+    "volumetric/materials.py"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 240,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_OFFICE_PAIR_R11_F000309",
+      "frames": [
+        309,
+        309
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "office_actors.py",
+        "data/office_actors_309_354.json"
+      ],
+      "seconds_per_frame": 60,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_office.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--with-actors"
+      ]
+    },
+    {
+      "id": "G_OFFICE_PAIR_R11_F000316",
+      "frames": [
+        316,
+        316
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "office_actors.py",
+        "data/office_actors_309_354.json"
+      ],
+      "seconds_per_frame": 60,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_office.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--with-actors"
+      ]
+    },
+    {
+      "id": "G_OFFICE_PAIR_R11_F000330",
+      "frames": [
+        330,
+        330
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "office_actors.py",
+        "data/office_actors_309_354.json"
+      ],
+      "seconds_per_frame": 60,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_office.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--with-actors"
+      ]
+    },
+    {
+      "id": "G_OFFICE_PAIR_R11_F000340",
+      "frames": [
+        340,
+        340
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "office_actors.py",
+        "data/office_actors_309_354.json"
+      ],
+      "seconds_per_frame": 60,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_office.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--with-actors"
+      ]
+    },
+    {
+      "id": "G_OFFICE_PAIR_R11_F000350",
+      "frames": [
+        350,
+        350
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "office_actors.py",
+        "data/office_actors_309_354.json"
+      ],
+      "seconds_per_frame": 60,
+      "startup_seconds": 25,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_office.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene",
+        "--with-actors"
+      ]
+    }
+  ]
+}

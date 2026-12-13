@@ -30,7 +30,7 @@ from volumetric.materials import linear_rgba
 
 ROOT = Path(__file__).resolve().parent
 CONTRACT_PATH = ROOT / "data" / "office_309_354.json"
-VERSION = "office_native_r10_1"
+VERSION = "office_native_r11_1"
 FRAME_SCOPE = (309, 354)
 REFERENCE_SHA256 = "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b"
 INK = "3d354f"
@@ -86,9 +86,9 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
     t.links.new(geometry.outputs["Position"], sep.inputs[0])
     if checker:
         tex = _node(t, "ShaderNodeTexChecker", "Native carpet tiles")
-        tex.inputs["Color1"].default_value = linear_rgba("8c929f")
-        tex.inputs["Color2"].default_value = linear_rgba("6e727f")
-        tex.inputs["Scale"].default_value = 1.35
+        tex.inputs["Color1"].default_value = linear_rgba("858392")
+        tex.inputs["Color2"].default_value = linear_rgba("777785")
+        tex.inputs["Scale"].default_value = .85
         t.links.new(geometry.outputs["Position"], tex.inputs["Vector"])
         pigment = tex.outputs["Color"]
     if ceiling:
@@ -112,8 +112,38 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
         mix = _node(t, "ShaderNodeMixRGB", "Subordinate ceiling grid")
         t.links.new(maximum.outputs[0], mix.inputs[0])
         t.links.new(pigment, mix.inputs[1])
-        mix.inputs[2].default_value = linear_rgba("7d735e")
+        mix.inputs[2].default_value = linear_rgba("726d6b")
         pigment = mix.outputs[0]
+    if name in {'neutral architecture','chair cool','chair ochre','desk cool','desk warm',
+                'partition cool','partition warm','floor40 wall','column cool return',
+                'column warm face','carpet','ceiling'}:
+        # A common world-space illustration field casts the SAME diagonal
+        # window-light shape over wall, column, desk and floor pigment. This
+        # replaces disconnected yellow boxes and preserves parallax.
+        direction=_node(t,'ShaderNodeVectorMath','Window light projection direction')
+        direction.operation='DOT_PRODUCT';direction.inputs[1].default_value=(-.48,1.,.50)
+        t.links.new(geometry.outputs['Position'],direction.inputs[0])
+        phase=_node(t,'ShaderNodeMath','Shared window light pitch');phase.operation='MULTIPLY';phase.inputs[1].default_value=1/4.8
+        t.links.new(direction.outputs['Value'],phase.inputs[0])
+        fract=_node(t,'ShaderNodeMath','Shared light fraction');fract.operation='FRACT';t.links.new(phase.outputs[0],fract.inputs[0])
+        band=_node(t,'ShaderNodeMath','Window light opening');band.operation='LESS_THAN';band.inputs[1].default_value=.37;t.links.new(fract.outputs[0],band.inputs[0])
+        falloff=_node(t,'ShaderNodeMapRange','Light enters from actual window wall');falloff.clamp=True
+        falloff.inputs['From Min'].default_value=4;falloff.inputs['From Max'].default_value=12
+        falloff.inputs['To Min'].default_value=.86;falloff.inputs['To Max'].default_value=.12
+        t.links.new(sep.outputs['X'],falloff.inputs['Value'])
+        mask=_node(t,'ShaderNodeMath','Source diagonal surface light');mask.operation='MULTIPLY'
+        t.links.new(band.outputs[0],mask.inputs[0]);t.links.new(falloff.outputs['Result'],mask.inputs[1])
+        if ceiling:
+            lower=_node(t,'ShaderNodeMath','Floor40 ceiling lower bound');lower.operation='GREATER_THAN';lower.inputs[1].default_value=-2
+            upper=_node(t,'ShaderNodeMath','Floor40 ceiling upper bound');upper.operation='LESS_THAN';upper.inputs[1].default_value=0
+            t.links.new(sep.outputs['Z'],lower.inputs[0]);t.links.new(sep.outputs['Z'],upper.inputs[0])
+            both=_node(t,'ShaderNodeMath','Only corridor ceiling beams');both.operation='MULTIPLY';t.links.new(lower.outputs[0],both.inputs[0]);t.links.new(upper.outputs[0],both.inputs[1])
+            factor=_node(t,'ShaderNodeMath','Corridor ceiling beam strength');factor.operation='MULTIPLY';t.links.new(mask.outputs[0],factor.inputs[0]);t.links.new(both.outputs[0],factor.inputs[1]);light_mask=factor.outputs[0]
+        else:light_mask=mask.outputs[0]
+        wash=_node(t,'ShaderNodeMixRGB','Broad painted window illumination')
+        t.links.new(light_mask,wash.inputs[0]);t.links.new(pigment,wash.inputs[1])
+        wash.inputs[2].default_value=linear_rgba('b3a899' if ceiling else 'f0dbab')
+        pigment=wash.outputs[0]
     if ao:
         occ = _node(t, "ShaderNodeAmbientOcclusion", "Geometry contact occlusion")
         occ.inputs["Distance"].default_value = .35
@@ -132,9 +162,9 @@ def _paint(name, color, *, far=True, ao=0.0, checker=False, ceiling=False):
         distance = _node(t, "ShaderNodeMapRange", "World depth blue recession")
         distance.clamp = True
         distance.inputs["From Min"].default_value = 8
-        distance.inputs["From Max"].default_value = 75
+        distance.inputs["From Max"].default_value = 42
         distance.inputs["To Min"].default_value = 0
-        distance.inputs["To Max"].default_value = .83
+        distance.inputs["To Max"].default_value = .91
         t.links.new(sep.outputs["Y"], distance.inputs["Value"])
         haze = _node(t, "ShaderNodeMixRGB", "Distant office pigment")
         t.links.new(distance.outputs["Result"], haze.inputs[0]); t.links.new(pigment, haze.inputs[1])
@@ -286,22 +316,25 @@ def _lamp_mesh(mats):
     return b
 
 
-def _fixture(collection, mats, name, center, halo_material):
-    x,y,z = center
+def _fixture(collection, mats, name, center, halo_material, *, lit=True, size=(.71,1.66), angle=0.):
     b = _Mesh(mats)
-    b.box((x,y,z), (1.42,1.42,.035), 9, edge=0, width=.007)
+    b.box((0,0,0), (*size,.035), 9 if lit else 25, edge=0, width=.007)
     obj = b.object(collection,name)
+    obj.location=center;obj.rotation_euler.z=angle
+    if not lit:return [obj]
     halo = _Mesh([halo_material])
-    halo.face([(x-1.65,y-1.65,z+.012),(x+1.65,y-1.65,z+.012),
-               (x+1.65,y+1.65,z+.012),(x-1.65,y+1.65,z+.012)])
+    halo.face([(-1.15,-1.9,.012),(1.15,-1.9,.012),
+               (1.15,1.9,.012),(-1.15,1.9,.012)])
     h = halo.object(collection,name+" ceiling glow")
-    _quad_uv(h)
+    _quad_uv(h);h.location=center;h.rotation_euler.z=angle
     return [obj,h]
 
 
 def _table_bank(b, x, y, z, *, length=6.5, warmth=False):
-    top = 5 if warmth else 4
-    b.box((x,y+length/2,z+.76),(2.75,length,.075),top,edge=0)
+    # The two sides have distinct source pigments; a whole tan table erased
+    # the source's cool left worktop and warm right worktop separation.
+    b.box((x-.6875,y+length/2,z+.76),(1.375,length,.075),4,edge=0)
+    b.box((x+.6875,y+length/2,z+.76),(1.375,length,.075),5 if warmth else 4,edge=0)
     # Opposing under-desk panels and metal runners are actual depth geometry.
     for side in (-1,1):
         b.box((x+side*1.18,y+length/2,z+.38),(.055,length-.12,.69),6,edge=0)
@@ -324,29 +357,29 @@ def _table_bank(b, x, y, z, *, length=6.5, warmth=False):
 def _floor40_room(b, z):
     # The block defines the source's right-side corridor; its front face is
     # not an image plane and remains occluding from changed camera angles.
-    b.box((8.35,12.0,z+1.70),(5.25,8.0,3.40),10,edge=0,width=.009,
+    b.box((7.575,12.0,z+1.70),(3.70,8.0,3.40),10,edge=0,width=.009,
           face_mats=[10,10,6,10,10,10])
     # Front-wall sign: native shape strokes, including a genuinely open zero.
-    b.box((8.24,7.962,z+2.08),(2.68,.045,1.52),11,edge=0,width=.012)
+    b.box((7.46,7.962,z+2.08),(2.30,.045,1.52),11,edge=0,width=.012)
     front_y=7.931
     # Number4 consists of broad trapezoid strokes; coordinates are local XZ.
     def digit_poly(points):
-        b.face([(7.22+x,front_y,z+1.56+v) for x,v in points],12)
+        b.face([(6.58+x*.88,front_y,z+1.56+v) for x,v in points],12)
     digit_poly([(0,.42),(.51,1.04),(.78,1.04),(.30,.43)])
     digit_poly([(0,.42),(.88,.42),(.88,.22),(0,.22)])
     digit_poly([(.54,.72),(.77,.72),(.77,0),(.54,0)])
     outer=[];inner=[]
     for i in range(48):
         a=2*math.pi*i/48
-        outer.append((8.93+.44*math.cos(a),front_y,z+2.10+.55*math.sin(a)))
-        inner.append((8.93+.22*math.cos(a),front_y-.001,z+2.10+.32*math.sin(a)))
+        outer.append((8.05+.39*math.cos(a),front_y,z+2.10+.55*math.sin(a)))
+        inner.append((8.05+.20*math.cos(a),front_y-.001,z+2.10+.32*math.sin(a)))
     for i in range(48):
         j=(i+1)%48;b.face([outer[i],outer[j],inner[j],inner[i]],12)
     # Side-wall circular wayfinding plaque, seen at the near right edge.
-    b.box((10.982,1.5,z+2.15),(.035,1.05,1.37),11,edge=0)
+    b.box((9.432,1.5,z+2.15),(.035,1.05,1.37),11,edge=0)
     ring=[]
     for i in range(65):
-        a=2*math.pi*i/64;ring.append((11.005,1.5+.31*math.cos(a),z+2.15+.47*math.sin(a)))
+        a=2*math.pi*i/64;ring.append((9.455,1.5+.31*math.cos(a),z+2.15+.47*math.sin(a)))
     b.polyline(ring,.013,13)
 
 
@@ -416,6 +449,18 @@ def _build_floor(state, level):
                         f'OFFICE Floor{level} angle lamp {row}-{bank}-{step}-{side}',
                         (x+side*.85,yy+step,z+.802),0 if side<0 else math.pi))
     if corridor:
+        # Source has a cropped foreground bank in front of the first complete
+        # work station. Omitting it exposed a full empty table front at F330.
+        _table_bank(b,4.20,-5.0,z,length=4.70,warmth=True)
+        for step in (-3.2,-1.25):
+            for side in (-1,1):
+                objects.append(_instance(collection,state['chair_mesh'],
+                    f'OFFICE Floor1 foreground chair {step}-{side}',
+                    (4.20+side*2.12,step,z),0 if side<0 else math.pi))
+        for side in (-1,1):
+            objects.append(_instance(collection,state['lamp_mesh'],
+                f'OFFICE Floor1 foreground lamp {side}',
+                (4.20+side*.85,-2.0,z+.802),0 if side<0 else math.pi))
         _floor40_room(b,z);_plant(b,z)
     # Native diagonal amber pigment on physical surfaces. The stencil pattern
     # represents illustrated light entering repeated windows, not reference RGB.
@@ -425,12 +470,16 @@ def _build_floor(state, level):
         if i>=1:
             b.face([(.101,yy+.02,z+1.04),(.101,yy+.28,z+1.04),(.101,yy+.28,z+3.50),(.101,yy+.02,z+3.50)],23)
     objects.append(b.object(collection,f'OFFICE Floor{level} architecture and desks'))
-    light_x=(2.80,9.0,15.5) if corridor else (3.95,11.25,18.5)
-    light_y=.25 if corridor else -.50
+    light_x=((3.96,11.25,18.5),(2.559,9.0,15.5),(4.086,11.25,18.5))[level]
+    light_y=(-1.120,-.940,.854)[level]
+    sizes=((.7073,1.6564),(.6746,1.4660),(.7398,1.7247))[level]
+    angle=(-.0162,.03825,.06565)[level]
+    lit_rows={0,1,2,3,8,9,10} if corridor else {0,1,6,7,8,9,10}
     for row in range(11):
         for x in light_x:
             objects.extend(_fixture(collection,mats,f'OFFICE Floor{level} ceiling panel {x}-{row}',
-                                    (x,light_y+row*6.4,z+3.681),state['halo_material']))
+                                    (x,light_y+row*6.4,z+3.681),state['halo_material'],
+                                    lit=row in lit_rows,size=sizes,angle=angle))
     return objects
 
 
@@ -442,7 +491,7 @@ def _sky_material():
     geom=t.nodes['World surface geometry'];sep=_node(t,'ShaderNodeSeparateXYZ','Sky height')
     t.links.new(geom.outputs['Position'],sep.inputs[0])
     remap=_node(t,'ShaderNodeMapRange','Horizon to high sky');remap.clamp=True
-    remap.inputs['From Min'].default_value=-35;remap.inputs['From Max'].default_value=70
+    remap.inputs['From Min'].default_value=-165;remap.inputs['From Max'].default_value=330
     t.links.new(sep.outputs['Z'],remap.inputs['Value'])
     mix=_node(t,'ShaderNodeMixRGB','Blue dusk gradient')
     mix.inputs[1].default_value=linear_rgba('546874');mix.inputs[2].default_value=linear_rgba('1d2b46')
@@ -470,32 +519,66 @@ def _city_material():
     gate=_node(t,'ShaderNodeMath','Selected windows');gate.operation='GREATER_THAN';gate.inputs[1].default_value=.54;t.links.new(noise.outputs['Fac'],gate.inputs[0])
     occupancy=_node(t,'ShaderNodeMath','Window grid and occupancy');occupancy.operation='MULTIPLY';t.links.new(both.outputs[0],occupancy.inputs[0]);t.links.new(gate.outputs[0],occupancy.inputs[1])
     mix=_node(t,'ShaderNodeMixRGB','Cold light dots in city')
-    mix.inputs[1].default_value=linear_rgba('10152b');mix.inputs[2].default_value=linear_rgba('9aacc0')
+    mix.inputs[1].default_value=linear_rgba('17172f')
+    tint=_node(t,'ShaderNodeValToRGB','Sparse warm and cool city windows')
+    tint.color_ramp.elements[0].position=.38;tint.color_ramp.elements[0].color=linear_rgba('91a3b4')
+    tint.color_ramp.elements[1].position=.62;tint.color_ramp.elements[1].color=linear_rgba('cbb69b')
+    t.links.new(noise.outputs['Fac'],tint.inputs[0]);t.links.new(tint.outputs['Color'],mix.inputs[2])
     t.links.new(occupancy.outputs[0],mix.inputs[0]);t.links.new(mix.outputs[0],emit.inputs['Color'])
     return mat
 
 
 def _build_city(state):
     collection=state['collection'];mats=[_sky_material(),_city_material(),
-        _paint('cloud ink','1c2d48',far=False),_paint('cloud blue','35485c',far=False)]
+        _paint('cloud ink','1c2d44',far=False),_paint('cloud blue','35485b',far=False),
+        _paint('cloud muted light','41546a',far=False),_paint('cloud lower wash','304359',far=False)]
     b=_Mesh(mats)
-    b.face([(-260,-450,-140),(-260,650,-140),(-260,650,300),(-260,-450,300)],0)
+    b.face([(-1200,-1800,-700),(-1200,2600,-700),(-1200,2600,1500),(-1200,-1800,1500)],0)
     rng=random.Random(100309)
-    for ix in range(13):
-        x=-10-ix*11.5
-        for iy in range(34):
-            y=-100+iy*9+rng.uniform(-1.4,1.4)
-            h=rng.uniform(10,31)-ix*.50
-            b.box((x,y,-48+h/2),(rng.uniform(4,7),rng.uniform(4,7),h),1)
-    # Native cloud silhouettes are shallow world-space polygons outside all
-    # three floors, not camera-attached drawing planes.
-    outline=[(-1.0,0),(-.85,.12),(-.68,.14),(-.70,.30),(-.56,.40),(-.39,.39),
-             (-.31,.60),(-.10,.66),(.03,.55),(.17,.64),(.34,.57),(.38,.42),
-             (.55,.42),(.65,.30),(.64,.18),(.86,.17),(1.0,.02),(.80,-.01),
-             (.61,.02),(.48,-.09),(.28,-.05),(.13,-.16),(-.06,-.12),(-.27,-.05),(-.52,-.09),(-.72,-.04)]
-    for y,z,scale in ((-60,12,44),(55,17,38),(139,24,46),(230,32,42)):
-        b.face([(-245,y+u*scale,z+v*scale*.78) for u,v in outline],2)
-        b.face([(-244.8,y+u*scale*.8,z-2+v*scale*.44) for u,v in outline],3)
+    # The office is high above a continuous dense city, not above a sparse
+    # row of miniature blocks. Actual roof/side geometry fills the lower
+    # glazing with several depth layers and native surface window pigment.
+    b.box((-170,180,-60),(340,1050,.6),1)
+    for ix in range(29):
+        x=-8-ix*11.5
+        for iy in range(96):
+            y=-180+iy*8.2+rng.uniform(-1.0,1.0)
+            h=rng.uniform(37,53)-min(ix,14)*.12
+            b.box((x,y,-60+h/2),(rng.uniform(6.5,9.7),rng.uniform(5.5,7.5),h),1)
+    # Reuse the curved massing vocabulary recovered from V1 boards.clouds.
+    # These are native sampled Bezier contours on fixed distant world sky
+    # planes. Camera-space landmark authoring places the asset once; it is
+    # never attached to the camera or read from a source image.
+    segments=[(-362,77,-336,25,-300,45),(-262,19,-248,48,-225,23),
+        (-212,-39,-173,-22,-143,-32),(-132,-72,-102,-68,-78,-52),
+        (-42,-146,36,-118,48,-73),(70,-95,104,-75,117,-62),
+        (151,-73,178,-60,194,-25),(236,-46,265,-29,277,10),
+        (312,-13,366,36,371,113)]
+    curve=[(-364.,113.)];last=Vector(curve[0])
+    for seg in segments:
+        a=last.copy();c=Vector(seg[:2]);d=Vector(seg[2:4]);end=Vector(seg[4:])
+        for step in range(1,13):
+            t=step/12;curve.append(tuple((1-t)**3*a+3*(1-t)**2*t*c+3*(1-t)*t*t*d+t**3*end))
+        last=end
+    values=_camera_values(state['contract'],309);right,up,forward=_camera_basis(values)
+    origin=Vector(values['position']);focal=1920*values['lens_mm']/36
+    def sky_point(px,py,x=-245):
+        ray=forward+right*((px-960)/focal)+up*((540-py)/focal)
+        return origin+ray*((x-origin.x)/ray.x)
+    for cx,cy,width,height in ((-62,433,620,410),(1015,504,550,245),(1430,470,300,180)):
+        def cloud_point(u,v,layer=0):
+            return sky_point(cx+u*width/735,cy+v*height/260,-245+layer*.10)
+        b.face([cloud_point(u,v) for u,v in curve],2)
+        for patch in range(22):
+            u=rng.uniform(-285,275);v=rng.uniform(45,100)
+            rx=rng.uniform(30,62);ry=rng.uniform(8,22)
+            points=[cloud_point(u+rx*math.cos(i*2*math.pi/40),v+ry*math.sin(i*2*math.pi/40),1+patch*.01) for i in range(40)]
+            b.face(points,3 if patch%4 else 4)
+        # The bottom wash is a smooth shallow crescent, with no hard angular
+        # mountain-shaped points or self-crossing zigzag cloud polygon.
+        points=[cloud_point(-350+i*700/48,104+10*math.sin(i*math.pi/48),2) for i in range(49)]
+        points.extend(cloud_point(350-i*700/48,119+6*math.sin(i*math.pi/48),2) for i in range(49))
+        b.face(points,5)
     return b.object(collection,'OFFICE native night skyline and clouds')
 
 
@@ -618,7 +701,7 @@ def _make_materials():
             ('plant shadow','456963'),('carpet','8c929f'),('ceiling','726a6f'),
             ('structural slab','12121f'),('slab fine joints','1c1b29'),('slab light ticks','bbb9a8'),
             ('column cool return','565466'),('column warm face','a79378'),
-            ('warm light shape','ead1a3'),('luminous crack','fff0a7')]
+            ('warm light shape','ead1a3'),('luminous crack','fff0a7'),('unlit ceiling panel','8b8aa6')]
     return [_paint(name,color,far=(i not in (18,19,20,24)),ao=.22 if i in (4,5,16) else 0,
                    checker=i==16,ceiling=i==17) for i,(name,color) in enumerate(colors)]
 
@@ -639,7 +722,7 @@ def build(scene,frame=309):
     root=bpy.data.objects.new('OFFICE native candidate root',None);collection.objects.link(root)
     data=bpy.data.cameras.new('OFFICE source-calibrated perspective')
     camera=bpy.data.objects.new('OFFICE source-calibrated perspective',data);collection.objects.link(camera)
-    data.type='PERSP';data.sensor_width=36;data.sensor_fit='HORIZONTAL';data.clip_start=.025;data.clip_end=1500
+    data.type='PERSP';data.sensor_width=36;data.sensor_fit='HORIZONTAL';data.clip_start=.025;data.clip_end=5000
     scene.camera=camera
     scene.render.resolution_x=1920;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
     scene.render.fps=30;scene.render.fps_base=1

@@ -1,0 +1,53 @@
+{
+  "schema": "gravity-office-environment-review/1",
+  "round": "R10 actual GitHub environment",
+  "status": "FAIL_REQUIRES_R11_REPAIR_AND_REVIEW",
+  "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "reference_frame_numbering": "zero_based",
+  "render_evidence": [
+    {
+      "frame": 309,
+      "actual_github_artifact_name": "OFFICE_R10_ENV_F000309.png",
+      "sha256": "12d50940af7ab541b1fa678662d85270490d83254641f5159d2ef229285b4f02",
+      "source_compared": "Exact original video frame via ffmpeg, no display offset"
+    },
+    {
+      "frame": 330,
+      "actual_github_artifact_name": "OFFICE_R10_ENV_F000330.png",
+      "sha256": "a92d005ada3e73321996ec030115303d21b782cdba8778aa9b780e6df16ac7d4",
+      "source_compared": "Exact original video frame via ffmpeg, no display offset"
+    },
+    {
+      "frame": 340,
+      "actual_github_artifact_name": "OFFICE_R10_ENV_F000340.png",
+      "sha256": "23bdc09f8764b2889be8b8a0bd6f6dc81d3b1e728539b096cbfa40193cc1da72",
+      "source_compared": "Exact original video frame via ffmpeg, no display offset"
+    }
+  ],
+  "observed_errors": [
+    "City too sparse and too low in the glazing; dense city horizon absent.",
+    "Clouds angular and missing broad curved masses/tonal washes.",
+    "All ceiling fixtures lit and square; source has rectangular fixtures, selected dark rows and broad halos.",
+    "No common diagonal window-light field over architecture/furniture.",
+    "All bank worktops tan; source separates cool left and warm right surfaces.",
+    "Floor40 wall/sign too wide/right, missing cropped foreground furniture.",
+    "F340 camera/window fit does not establish furniture eye height: partition projects with wrong slope and dominates the foreground."
+  ],
+  "candidate_repairs": [
+    "29x96 native building volumes, continuous city base and mixed warm/cool procedural windows.",
+    "Bezier contour masses from recovered V1 drawing vocabulary on fixed world sky planes, native tonal patches.",
+    "Per-floor source-landmark ceiling fixture calibration with rectangular dimensions and source-like lit/unlit row pattern.",
+    "Shared world-space diagonal illumination field on columns/walls/desks/carpet and floor40 ceiling.",
+    "Subdued larger carpet tiles, faster blue depth recession, two worktop pigments.",
+    "Narrowed floor40 room/sign and inserted cropped foreground bank."
+  ],
+  "still_open": [
+    "R11 image and motion review has not been performed.",
+    "F340 camera/furniture relationship still needs a new joint calibration; a window-only fit is insufficient.",
+    "Office actors are supplied independently through office_actors.py; environment-only builds remain actor-incomplete.",
+    "Source winding cloud mass placement, city scale/horizon and light pattern require same-frame actual-render review.",
+    "Slab traversal, impacts and all46frames need continuous GitHub clip review.",
+    "No visual pass or final-frame approval is implied by a successful native build."
+  ],
+  "local_render_invoked": false
+}
