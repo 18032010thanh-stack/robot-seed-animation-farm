@@ -45,7 +45,7 @@ def _light(scene,name,position,power,size,color):
     return obj
 
 
-def build_scene(shot,fx_scope):
+def build_scene(shot,fx_scope,garment_profile='kinematic'):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     cfg=json.loads((ROOT/'render_config.json').read_text())
@@ -81,15 +81,22 @@ def build_scene(shot,fx_scope):
         cup_lighting=configure(scene,mats)
     actor=build_actor(mats)
     if cup_lighting is not None:actor['cup_lighting']=cup_lighting
-    # One source-bound full-shot cache is prepared before any frame job.
-    # Never fall back to chunk-local cloth simulation or an old live garment.
-    cache_root=os.environ.get('GRAVITY_GARMENT_CACHE')
-    if not cache_root:
-        raise RuntimeError('A verified full-shot garment cache is required for this revision')
-    from volumetric.garment_cache import attach_cached_garment
-    room['stats']['garment_cache']=attach_cached_garment(
-        actor,shot,cache_root,expected_source_sha256=source_id(),
-        expected_commit=os.environ.get('GITHUB_SHA','local-build-only'))
+    # Approved V2.0: authored silhouette and pose correctives drive clothing.
+    # The rejected R09 full-cloth default is retained only as an explicit route.
+    if garment_profile=='cloth_cache':
+        cache_root=os.environ.get('GRAVITY_GARMENT_CACHE')
+        if not cache_root:
+            raise RuntimeError('cloth_cache explicitly selected without a verified full-shot cache')
+        from volumetric.garment_cache import attach_cached_garment
+        room['stats']['garment_cache']=attach_cached_garment(
+            actor,shot,cache_root,expected_source_sha256=source_id(),
+            expected_commit=os.environ.get('GITHUB_SHA','local-build-only'))
+    elif garment_profile=='kinematic':
+        from volumetric.garment_cage import replace_garment
+        garment=replace_garment(actor,profile='kinematic')
+        room['stats']['garment_kinematic']=garment['receipt']
+    else:
+        raise ValueError('Unknown garment profile: '+garment_profile)
     if shot=='rise':
         from volumetric.rise_head_style import install as install_rise_head_style
         room['stats']['rise_head_style']=install_rise_head_style(actor['head'])
@@ -152,7 +159,7 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
             actor['cup_lighting'],staging,frame,keyframe=keyframe)
         from volumetric.cup_fx import set_frame as set_cup_fx
         actor['cup_fx_state']=set_cup_fx(actor['cup_fx'],staging,frame,keyframe=False)
-    set_pose(actor,frame,shot=shot)
+    set_pose(actor,frame,shot=shot,keyframe=keyframe)
     set_expression(face,frame,shot=shot)
     set_camera(camera,frame,shot=shot)
     bpy.context.view_layer.update()
@@ -209,6 +216,7 @@ def main():
     parser.add_argument('--shot',choices=['rise','cup'],default='rise')
     parser.add_argument('--out',required=True,type=Path);parser.add_argument('--save-scene',action='store_true')
     parser.add_argument('--build-only',action='store_true')
+    parser.add_argument('--garment-profile',choices=['kinematic','cloth_cache'],default='kinematic')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     scope=(8058,8117) if args.shot=='rise' else (7954,7994)
     if not scope[0]<=args.start<=args.end<=scope[1]:
@@ -217,7 +225,7 @@ def main():
         raise RuntimeError('User requires all Blender rendering on GitHub Actions')
     args.out.mkdir(parents=True,exist_ok=True)
     sid=source_id();durable=ROOT/'outputs'/('volume-'+sid[:16]);durable.mkdir(parents=True,exist_ok=True)
-    started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot,(args.start,args.end))
+    started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot,(args.start,args.end),args.garment_profile)
     build_seconds=time.perf_counter()-started
     # Store the complete declared candidate shot as editable animation even
     # when this request only renders selected risk frames.

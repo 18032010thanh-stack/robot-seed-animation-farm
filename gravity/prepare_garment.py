@@ -72,7 +72,7 @@ def prepare(output_root,expected_source_sha256,expected_commit):
             manifest['rig_rest_sha256']=rest_sha;manifest['actor_build_targets']=targets
         elif manifest['rig_rest_sha256']!=rest_sha:raise RuntimeError('Actor rest skeleton differs between shots')
         unchanged={o.name:mesh_hash(o) for o in actor['objects'] if o.name not in ('GravityShirt','GravityNeckBinding') and not o.name.startswith('GravityCuffBinding.')}
-        state=replace_garment(actor);shirt=state['shirt']
+        state=replace_garment(actor,profile='cloth_cache');shirt=state['shirt']
         if state['neutral_clearance']['status']!='REVIEWED_LOCAL_CLEARANCE_EXCEPTION_NOT_VISUAL_PASS':
             raise RuntimeError('Reviewed45mm canonical clearance gate failed')
         baked=bake_shot(actor,state,shot,first,last,set_pose,cup_state,output_root/shot)

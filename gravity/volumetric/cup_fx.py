@@ -1,6 +1,6 @@
 """Bounded native steam/rim candidate for Gravity source F7954--7994.
 
-Four thin 3D curve wisps are rendered in a native foreground layer; the
+Four thin 3D curve wisps and a bowl-local analytic haze volume are rendered in a native foreground layer; the
 bowl-surface rim remains depth-tested in the base scene. This reconstructs
 the source's graphic wisps across the face, not physical steam or the
 original authoring software. No image input, actor mask or local render.
@@ -15,24 +15,24 @@ import math
 import bpy
 from mathutils import Euler,Vector
 
-VERSION='gravity_cup_native_fx_candidate_2'
+VERSION='gravity_cup_native_fx_spill_candidate_3'
 FRAME_START,FRAME_END=7954,7994
 CONFIG={
-    'steam_color':'f7ecd8','steam_opacity':.27,'steam_radius':.0016,
+    'steam_color':'f7ecd8','steam_opacity':.23,'steam_radius':.0020,
     'rim_color':'fff1cd','rim_opacity':.78,'rim_radius':.0028,
     'rim_inset':.004,'rim_lift':.0015,
-    'haze_enabled':False,'haze_color':'e4bb83','haze_strength':.060,
-    'haze_radii':(.40,.36,.62),
+    'haze_enabled':True,'haze_color':'e4bb83','haze_strength':.35,
+    'haze_radii':(.40,.36,.47),
     'source_onset':'7954 absent;7958 emerging;between-key onset uncertain',
-    'status':'R06_NATIVE_FOREGROUND_CANDIDATE_NOT_VISUALLY_APPROVED',
+    'status':'R10_NATIVE_STEAM_AND_BOWL_LOCAL_SOFT_HAZE_UNREVIEWED',
 }
 # Local mouth offsets, approximate peak length, period, phase. These are
 # compact stream identities, not independently traced screen coordinates.
 STREAMS=(
-    (-.085,-.015,.290,17.,.05),
-    (-.028, .012,.360,19.,.38),
-    ( .026,-.020,.260,16.,.67),
-    ( .078, .018,.320,21.,.86),
+    (-.085,-.015,.230,17.,.05),
+    (-.028, .012,.285,19.,.38),
+    ( .026,-.020,.210,16.,.67),
+    ( .078, .018,.250,21.,.86),
 )
 
 
@@ -118,11 +118,11 @@ def _mouth_rim(bowl,config):
 
 
 def _optional_haze(collection,parent,config):
-    """One soft, camera-only emission volume; disabled for the first proof.
+    """One soft, camera-only emission volume anchored to the real bowl.
 
     No scattering/absorption or physical heat simulation is claimed. Its
     radial field vanishes at the closed boundary. Actual CPU cost/appearance
-    must be measured before enabling it in production.
+    must be measured by the GitHub risk gate before production acceptance.
     """
     # A closed UV sphere defines a compact volume, never a full-screen fog.
     segments,rings=20,12
@@ -141,7 +141,7 @@ def _optional_haze(collection,parent,config):
     last=1+(rings-2)*segments
     for i in range(segments):faces.append((last+i,bottom,last+(i+1)%segments))
     mesh=bpy.data.meshes.new('CupLocalHazeClosedBoundary');mesh.from_pydata(vertices,[],faces);mesh.update()
-    obj=bpy.data.objects.new('CupLocalHaze_DISABLED_BY_DEFAULT',mesh);collection.objects.link(obj);obj.parent=parent
+    obj=bpy.data.objects.new('CupLocalHaze_NativeVolumeCandidate',mesh);collection.objects.link(obj);obj.parent=parent
     obj.scale=config['haze_radii'];_camera_only(obj)
     mat=bpy.data.materials.new('CupOptionalAnalyticHaze');mat.use_nodes=True
     nodes,links=mat.node_tree.nodes,mat.node_tree.links;nodes.clear()
@@ -165,7 +165,7 @@ def _optional_haze(collection,parent,config):
     links.new(camera.outputs[0],emission.inputs['Strength'])
     output=nodes.new('ShaderNodeOutputMaterial');links.new(emission.outputs[0],output.inputs['Volume'])
     mesh.materials.append(mat);mat['gravity_reference_images']=0;mat['gravity_fx_version']=VERSION
-    mat['gravity_haze_status']='OPTIONAL_UNRENDERED_DISABLED_BY_DEFAULT'
+    mat['gravity_haze_status']='PROP_LOCAL_ANALYTIC_VOLUME_REQUIRES_GITHUB_QA'
     if hasattr(mat.cycles,'volume_step_rate'):mat.cycles.volume_step_rate=2.
     return obj,gain
 
@@ -176,11 +176,9 @@ def build_cup_fx(scene,bowl,config=None):
     Does not alter the bowl, shader foundation, camera, scene compositor or
     render settings. All new geometry is parented through one FX root to the
     real bowl. Call configure_overlay only after all base objects exist.
-    The R06 proof explicitly excludes volumetric haze.
+    R10 adds a bounded native haze volume after R09 exposed the missing spill.
     """
     c=dict(CONFIG);c.update(config or {})
-    if c['haze_enabled']:
-        raise ValueError('R06 native foreground proof does not enable volumetric haze')
     if 'root' not in bowl or 'body' not in bowl or 'steam_origin' not in bowl.get('landmarks_local',{}):
         raise ValueError('Cup FX requires the real bowl root/body/steam_origin contract')
     collection=bpy.data.collections.new('GravityCupNativeFXCandidate');scene.collection.children.link(collection)
@@ -219,7 +217,7 @@ def build_cup_fx(scene,bowl,config=None):
 
 
 def configure_overlay(scene,fx):
-    """Render only the four native steam curves over the existing base image.
+    """Render the native steam curves and local haze over the base image.
 
     The secondary scene shares the actual animated camera, steam objects
     and their empty transform ancestors. It never links the room, actor,
@@ -236,8 +234,6 @@ def configure_overlay(scene,fx):
     """
     if fx.get('overlay'):
         return fx['overlay']['stats']
-    if fx.get('haze') or fx['config']['haze_enabled']:
-        raise ValueError('The native foreground steam proof requires haze disabled')
     if scene.camera is None:
         raise ValueError('Configure native steam after the base camera exists')
     if scene.use_nodes and len([n for n in scene.node_tree.nodes if n.bl_idname=='CompositorNodeComposite'])>1:
@@ -245,9 +241,12 @@ def configure_overlay(scene,fx):
     steam=[stream['object'] for stream in fx['streams']]
     if len(steam)!=4 or any(obj.type!='CURVE' for obj in steam):
         raise ValueError('Foreground steam requires exactly four native curves')
+    # All haze is native geometry at the bowl, never an image mask. Like the
+    # source's illustrated steam, its transparent layer is composited in front.
+    renderables=steam+([fx['haze'][0]] if fx.get('haze') else [])
     # Validate transform dependencies before changing scene membership.
     controls={scene.camera}
-    for obj in steam+[scene.camera]:
+    for obj in renderables+[scene.camera]:
         parent=obj.parent
         while parent is not None:
             if parent.type not in {'EMPTY','ARMATURE','CAMERA'}:
@@ -257,10 +256,10 @@ def configure_overlay(scene,fx):
     original_film=scene.render.film_transparent
     original_freestyle=scene.render.use_freestyle
     original_layer_freestyle={layer.name:layer.use_freestyle for layer in scene.view_layers}
-    base_objects={obj.as_pointer() for obj in scene.objects}- {obj.as_pointer() for obj in steam}
+    base_objects={obj.as_pointer() for obj in scene.objects}- {obj.as_pointer() for obj in renderables}
     foreground=bpy.data.collections.new('GravityCupForegroundSteam')
     scene.collection.children.link(foreground)
-    for obj in steam:
+    for obj in renderables:
         # Exclusive membership prevents duplicate rendering from a second
         # collection path when the base layer excludes this collection.
         for owner in tuple(obj.users_collection):owner.objects.unlink(obj)
@@ -314,7 +313,7 @@ def configure_overlay(scene,fx):
     overlay_layer.name='CupSteamForeground'
     overlay_layer.use_freestyle=False
     overlay_layer.use_pass_combined=True
-    overlay['gravity_fx_role']='only_four_native_steam_curves_no_base_geometry'
+    overlay['gravity_fx_role']='native_steam_curves_and_bowl_local_haze_no_actor_or_room'
     overlay['gravity_reference_images']=0
     # Enable, but never clear, the base compositor. Existing grading,
     # Freestyle mixing and other authored base work remain upstream.
@@ -344,7 +343,7 @@ def configure_overlay(scene,fx):
     assert scene.render.use_freestyle==original_freestyle
     assert all(layer.use_freestyle==original_layer_freestyle[layer.name] for layer in scene.view_layers)
     assert base_objects.issubset({obj.as_pointer() for obj in scene.objects})
-    assert set(overlay.objects)==set(steam)|controls
+    assert set(overlay.objects)==set(renderables)|controls
     assert fx['rim'] not in overlay.objects.values()
     stats={'version':VERSION,'status':'NATIVE_FOREGROUND_CANDIDATE_NOT_RENDER_APPROVAL',
            'base_scene':scene.name,'overlay_scene':overlay.name,
@@ -354,7 +353,7 @@ def configure_overlay(scene,fx):
            'base_camera_shared':True,'base_film_transparent_preserved':original_film,
            'overlay_film_transparent':True,'base_freestyle_preserved':original_freestyle,
            'overlay_freestyle':False,'premultiplied_alpha':True,
-           'reference_image_inputs':0,'haze_enabled':False,
+           'reference_image_inputs':0,'haze_enabled':bool(fx.get('haze')),
            'overlap_status':'BOWL_HEAD_VOLUME_OVERLAP_UNAPPROVED_FOREGROUND_FX_IS_NOT_CLEARANCE_PROOF'}
     fx['overlay']={'scene':overlay,'collection':foreground,'controls':controls,
                    'render_node':rendered,'alpha_over':over,'stats':stats}

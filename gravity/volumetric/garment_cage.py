@@ -35,7 +35,19 @@ def tube(name,path,radius,material,collection):
  o['gravity_no_outline']=True;o['gravity_boundary_tube_radius']=radius
  return o
 
-def replace_garment(actor):
+def replace_garment(actor, profile='kinematic'):
+ """Install the approved kinematic profile, or explicitly retain R09 research.
+
+ ``cloth_cache`` constructs the preserved neutral research cage for callers
+ that deliberately prepare its optional cloth cache. It is not the default.
+ """
+ if profile=='kinematic':
+  from .garment_kinematic import install
+  return install(actor)
+ if profile!='cloth_cache':raise ValueError('Unknown V1 garment profile '+str(profile))
+ return _replace_cloth_research_garment(actor)
+
+def _replace_cloth_research_garment(actor):
  """Replace only R07 shirt/binders in private actor; preserve every bone/pose."""
  rig=actor['rig'];collection=actor['collection'];mats=actor['materials'];old=[o for o in actor['objects'] if o.name=='GravityShirt' or o.name.startswith(('GravityNeckBinding','GravityCuffBinding.'))]
  for o in old:

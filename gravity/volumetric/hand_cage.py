@@ -16,7 +16,7 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 
-VERSION = 'R06_EXPLICIT_HAND_PORT_CAGE_1'
+VERSION = 'R10_COMPACT_HAND_ON_PRESERVED_EXPLICIT_PORT_CAGE_1'
 
 
 def _ease(t):
@@ -244,7 +244,9 @@ def build_connected_hand(arm, rig, collection, material, suffix,
             for t in fractions:
                 center = a.lerp(b, t)
                 progress = (segment+t)/3.
-                r = radius*(1.-.35*progress)
+                # Retain a soft fingertip rather than a long conical point.
+                # Finger lengths are the one shared character design gauge.
+                r = radius*(1.-.28*progress)
                 if segment == 2 and t > .60:
                     r *= 1.-.48*((t-.60)/.34)
                 weight = {bone_names[segment]: 1.}

@@ -18,7 +18,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 
-VERSION = "gravity_v1_volume_actor_candidate_4"
+VERSION = "gravity_v1_approved_foundation_actor_r10_1"
 HEAD_RADIUS = .57
 _EPS = 1.e-8
 _ARM_UPPER, _ARM_FORE = .62, .49
@@ -226,7 +226,7 @@ def _cup_targets(frame):
         wrist=relaxed.lerp(observed,reach)
         contact=wrist.copy()
         if grasp>0.:
-            contact.z=max(cup.z-.30,min(cup.z-.18,contact.z))
+            contact.z=max(cup.z-.235,min(cup.z-.165,contact.z))
             # Both source hands cover the near bowl hemisphere. Their
             # visible fingernails establish dorsal-facing-camera palms;
             # the earlier opposing radial grip was a semantic mistake.
@@ -238,7 +238,7 @@ def _cup_targets(frame):
             # Match the physical bowl profile at the upper finger pads.
             # The allowance is pad radius plus the authored small inward
             # flexion of a cup grip, not an arbitrary prop intersection.
-            pad_height=max(-.10,min(.115,contact.z+.285-cup.z))
+            pad_height=max(-.10,min(.115,contact.z+.235-cup.z))
             angle=math.atan2(outward.y,outward.x)
             surface,normal=_outer_at(pad_height+profile_center_z,angle)
             radius=math.hypot(surface.x,surface.y)+.047
@@ -395,15 +395,17 @@ def _hand_bones(bones,markers,side,curl,shot,grip=None,neutral_bind=False):
     add('hand.'+suffix,(0,0,0),(0,palm_length,0),'forearm.'+suffix)
     markers['palm_'+side]=world((0,palm_length*.62,0))
     specs=[]
-    finger_lengths=tuple(tuple(v*1.20 for v in lengths) for lengths in
+    # R09's 1.20 length boost made the digits read as four long comb teeth.
+    # A single compact proportion profile is shared by bind, fist and grip.
+    finger_lengths=tuple(tuple(v*.92 for v in lengths) for lengths in
                          ((.071,.048,.033),(.080,.054,.036),
                           (.074,.051,.034),(.060,.042,.029)))
     for index,(x,lengths) in enumerate(zip((-.069,-.024,.025,.069),finger_lengths)):
         start=Vector((x,palm_length-.010+(.005 if index in (1,2) else 0),0))
         # The loaded fist presents its knuckles to the camera and returns
         # the fingertips toward the palm. R01 curled them behind the hand.
-        angles=((1.18*curl,2.12*curl,2.90*curl) if shot!='cup'
-                else (.08*curl,.18*curl,.30*curl))
+        angles=((1.22*curl,2.18*curl,2.95*curl) if shot!='cup'
+                else (.16*curl,.36*curl,.55*curl))
         if neutral_bind:angles=(0.,0.,0.)
         spread=(-.14,-.045,.045,.14)[index] if neutral_bind else 0.
         def finger_points(extra=0.):
@@ -450,7 +452,7 @@ def _hand_bones(bones,markers,side,curl,shot,grip=None,neutral_bind=False):
             name=f'finger{index+1}.{joint}.{suffix}';names.append(name)
             add(name,a,b,'hand.'+suffix if joint==1 else names[-2])
         if shot=='cup':markers[f'finger{index+1}_tip_{side}']=world(local_points[-1])
-        specs.append((names,[world(q) for q in local_points],.021 if index!=3 else .0175))
+        specs.append((names,[world(q) for q in local_points],.0225 if index!=3 else .019))
     sign=-1. if side=='l' else 1.
     thumb=[Vector((sign*.071,.036,-.012))]
     # Opposed thumb retains a metacarpal plus two phalanges, separately
@@ -1107,6 +1109,9 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     rig['gravity_pose_candidate']=True
     rig['gravity_pose_conversion']='explicit_parent_target_to_local_basis'
     actor['head_world_center']=tuple(actor['head'].matrix_world.translation)
+    if actor.get('garment_kinematic'):
+        from .garment_kinematic import update_pose as update_garment_pose
+        update_garment_pose(actor,int(frame),shot,keyframe=keyframe)
     # This checks rig targets only. Geometric contact/cloth collisions need
     # evaluated meshes and actual image/motion evidence in the QA driver.
     return dict(frame=int(frame),shot=shot,landmarks=actor['landmarks'],

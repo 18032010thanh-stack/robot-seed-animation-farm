@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import math
 
-VERSION='gravity_cup_authored_npr_candidate_5'
+VERSION='gravity_cup_authored_npr_spill_candidate_6'
 # R04's scalar field is retained as a starting point, not re-fitted. Actual
 # images require an explicit head shadow zone and independent rim gates.
 # All directions remain in the fixed hatch/world frame, never image axes.
@@ -38,7 +38,8 @@ CONFIG={
     'head_shadow_early':'66637f','head_shadow_late':'51516a',
     'head_shadow_threshold_early':-.31,'head_shadow_threshold_late':.04,
     'head_shadow_transition':.006,'head_bowl_form_gain':1.6,
-    'status':'R06_OBSERVED_EARLY_SHADOW_HOLD_AND_WITHDRAWAL_TRANSITION',
+    'spill_range':.63,'spill_gain':.34,'spill_color':'edd1ad',
+    'status':'R10_BOWL_LOCAL_BROAD_SPILL_WITH_RETAINED_EARLY_SHADOW',
 }
 
 def _add(a,b):return tuple(x+y for x,y in zip(a,b))
@@ -240,6 +241,23 @@ def configure(scene,materials,config=None):
             links.new(band.outputs[0],nodes['Bounded rim color'].inputs[1])
             low,high=c['rim_facing'];nodes['Rim facing falloff offset'].inputs[1].default_value=low
             nodes['Rim facing falloff range'].inputs[1].default_value=high-low
+        # The source's late bowl light covers cheeks, neck, hands and shirt,
+        # not only the grazing rim. Keep this field in the moving bowl frame:
+        # every receiving surface evaluates its own distance and orientation.
+        # This is an authored NPR reflected-light layer, not pixel projection.
+        distance=nodes['Cup bowl distance'].outputs['Value']
+        radius=math_node('Bowl spill normalized distance','DIVIDE',distance,c['spill_range'])
+        radius2=math_node('Bowl spill squared distance','MULTIPLY',radius.outputs[0],radius.outputs[0])
+        denominator=math_node('Bowl spill soft denominator','ADD',radius2.outputs[0],1.)
+        falloff=math_node('Bowl spill local falloff','DIVIDE',c['spill_gain'],denominator.outputs[0])
+        action=math_node('Bowl spill follows withdrawal','MULTIPLY',falloff.outputs[0],transfer.outputs[0])
+        facing=math_node('Bowl spill receives facing','MULTIPLY',action.outputs[0],nodes['Cup bowl wrapped hemisphere'].outputs[0])
+        rim=nodes['Bounded rim color']
+        existing=rim.inputs[1].links[0].from_socket
+        spill=node('ShaderNodeMixRGB','Bowl local warm diffuse spill');spill.blend_type='MIX'
+        links.new(facing.outputs[0],spill.inputs[0]);links.new(existing,spill.inputs[1])
+        spill.inputs[2].default_value=linear_rgba(c['spill_color'])
+        links.new(spill.outputs[0],rim.inputs[1])
         mat['gravity_visual_status']='CANDIDATE_REQUIRES_GITHUB_SOURCE_COMPARISON'
     return lighting
 

@@ -16,7 +16,8 @@ R08 tests one fixed inverse projection metric for the eye, brow and mouth
 charts in the rise family. V1 glyphs already contain the authored source-view
 foreshortening; this calibration avoids applying that compression twice.
 Matrices are baked into head-local geometry at build, never recomputed from
-the current camera. Cup controls and expression chronology are unchanged.
+the current camera. R10 changes only the cup closing-lid state construction
+and verified source timing; fixed cup pose controls remain unchanged.
 Actual source likeness and other views remain unapproved.
 
 Feature states remain deliberately graphic. Do not add a nose, ears or
@@ -45,7 +46,7 @@ except ImportError:  # Entry points add gravity/ directly to sys.path.
     import head_native as legacy
 
 
-FACE_VERSION = "gravity_v1_r08_metric_calibrated_rise_charts"
+FACE_VERSION = "gravity_v1_r10_source_blink_timing_candidate"
 DESIGN_RADIUS = 56.5
 FACE_CENTRE_X = 22.0
 INK = legacy.INK
@@ -95,6 +96,8 @@ CUP_ARC_SCALES = {
                    'brow_near': (.94, 1.27), 'brow_far': (1.01, 1.28),
                    'mouth': (.94, .82)},
 }
+
+CUP_ARC_SCALES["cup_low_lid"] = dict(CUP_ARC_SCALES["cup_half_smile"])
 
 # (camera-relative head yaw, feature longitude/latitude correction). These
 # continuous pose controls move eyes/brows independently from mouth; a
@@ -191,7 +194,7 @@ def _draw_rise_state(pad, state):
         _draw_feature(pad, "sweat_residual", legacy._sweat_marks, False)
 
 
-def _draw_heavy_eyes(pad, blink=0.0):
+def _draw_heavy_eyes(pad, blink=0.0, close_from_top=False):
     """Cup/lying source: heavy graphic upper lids and compact pupils."""
     blink = min(1.0, max(0.0, float(blink)))
     for x in (-18.0, 18.0):
@@ -201,14 +204,16 @@ def _draw_heavy_eyes(pad, blink=0.0):
                      INK, 2.6)
             continue
         height = 11.6 * (1.0 - blink)
-        pad.path([x - 5.5, -4.6, (x + 5.6, -4.6),
-                  (x + 5.3, -4.6 + height * .73,
-                   x + 2.7, -4.6 + height,
-                   x, -4.6 + height),
-                  (x - 3.1, -4.6 + height,
-                   x - 5.1, -4.6 + height * .66,
-                   x - 5.5, -4.6), "Z"], INK, None)
-        pad.line([x - 7.0, -5.3, (x + 6.8, -5.3)], INK, 2.8)
+        # A closing upper lid descends; the pupil bottom remains anchored.
+        top = -4.6 + (11.6 * blink if close_from_top else 0.0)
+        pad.path([x - 5.5, top, (x + 5.6, top),
+                  (x + 5.3, top + height * .73,
+                   x + 2.7, top + height,
+                   x, top + height),
+                  (x - 3.1, top + height,
+                   x - 5.1, top + height * .66,
+                   x - 5.5, top), "Z"], INK, None)
+        pad.line([x - 7.0, top - .7, (x + 6.8, top - .7)], INK, 2.8)
         if blink < .4:
             # Tiny cool highlight, not a large white eyeball.
             pad.el(x + 1.3, -3.2, 1.0, .46, "b1abbc", None)
@@ -241,14 +246,14 @@ def _draw_simple_face(pad, kind):
     elif kind == "cup_closed":
         _draw_heavy_eyes(pad, 1.0)
         _draw_brows(pad, "calm")
-    elif kind == "cup_half_smile":
-        _draw_heavy_eyes(pad, .58)
+    elif kind in ("cup_half_smile", "cup_low_lid"):
+        _draw_heavy_eyes(pad, .40 if kind == "cup_half_smile" else .78, close_from_top=True)
         _draw_brows(pad, "calm")
     else:
         _draw_heavy_eyes(pad)
         _draw_brows(pad, "worried" if kind in ("cup_worried", "lying") else "neutral")
     pad._semantic_family = "mouth"
-    if kind in ("cup_closed", "cup_half_smile"):
+    if kind in ("cup_closed", "cup_half_smile", "cup_low_lid"):
         pad.line([-6.0, 16.8, (-2.2, 19.3, 2.7, 19.4, 6.1, 16.8)], INK, 2.9)
     elif kind == "lying":
         pad.line([-5.5, 19.6, (-4.5, 14.0, 2.8, 13.5, 6.3, 17.8)], INK, 2.7)
@@ -434,7 +439,7 @@ def _build_round_cup_brows(head, radius, name, collection, ink):
     angular controls; the head itself performs occlusion. This candidate does
     not establish the original renderer or its exact pen construction.
     """
-    mood = ("calm" if name in ("cup_closed", "cup_half_smile") else
+    mood = ("calm" if name in ("cup_closed", "cup_half_smile", "cup_low_lid") else
             "worried" if name == "cup_worried" else "neutral")
     objects = []
     for feature, (path, pen) in zip(("brow_near", "brow_far"), _brow_paths(mood)):
@@ -599,7 +604,7 @@ def build_face(head, materials, radius=.57):
         signature_to_group[_state_signature(state)] = name
         groups[name] = _build_group(head, radius, name,
                                    lambda pad, state=state: _draw_rise_state(pad, state))
-    for name in ("neutral", "cup_neutral", "cup_worried", "cup_half_smile", "cup_closed",
+    for name in ("neutral", "cup_neutral", "cup_worried", "cup_half_smile", "cup_low_lid", "cup_closed",
                  "lying", "surprised"):
         groups[name] = _build_group(head, radius, name,
                                    lambda pad, name=name: _draw_simple_face(pad, name), cup_ink)
@@ -644,10 +649,12 @@ def _select_group(face, frame, shot):
     if shot in ("cup", "cup_reference"):
         if not 7954 <= frame <= 7994:
             raise ValueError("Cup face is authored only for global frames 7954-7994")
-        if frame >= 7992:
-            return "cup_closed", "source_keys_verified_transition_boundaries_candidate"
-        if frame >= 7988:
-            return "cup_half_smile", "source_keys_verified_transition_boundaries_candidate"
+        if frame >= 7991:
+            return "cup_closed", "dense_source_boundary_7987_7994_geometry_pending"
+        if frame >= 7990:
+            return "cup_low_lid", "dense_source_boundary_7987_7994_geometry_pending"
+        if frame >= 7989:
+            return "cup_half_smile", "dense_source_boundary_7987_7994_geometry_pending"
         if frame >= 7968:
             return "cup_worried", "source_keys_verified_transition_boundaries_candidate"
         return "cup_neutral", "source_keys_verified_transition_boundaries_candidate"

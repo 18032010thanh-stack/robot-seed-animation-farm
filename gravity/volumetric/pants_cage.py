@@ -12,7 +12,7 @@ import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
-VERSION = 'gravity_connected_pants_r07_constant_thickness_1'
+VERSION = 'gravity_connected_pants_r10_compact_anatomical_profile_1'
 SIDES = 16
 
 
@@ -90,10 +90,10 @@ def build_pants(material, rig, collection, rest_targets, markers, shirt=None):
         suffix=side.upper();hip=canonical_hips[side]
         thigh,shin=lengths[side]
         section=[]
-        for t,rx,ry,owner in ((.17,half_hip*.78,.118,.35),
-                              (.29,.120,.128,.70),(.46,.133,.137,1.),
-                              (.68,.139,.145,1.),(.84,.143,.148,1.),
-                              (.95,.145,.150,1.),(1.,.145,.150,1.)):
+        for t,rx,ry,owner in ((.17,half_hip*.78,.106,.35),
+                              (.29,.111,.113,.70),(.46,.116,.117,1.),
+                              (.68,.120,.121,1.),(.84,.122,.123,1.),
+                              (.95,.123,.125,1.),(1.,.123,.125,1.)):
             wm=_blend({'pelvis':1.},{'thigh.'+suffix:1.},owner)
             if t>.76:
                 blend=.5*(t-.76)/.24
@@ -106,9 +106,9 @@ def build_pants(material, rig, collection, rest_targets, markers, shirt=None):
             center=hip+Vector((0.,0.,-thigh-shin*t))+cuff_delta*_ease((t-.48)/.52)
             # Retain the distal cuff radius/centre gauge. The foot mesh and
             # planted joint targets are not modified to hide cloth defects.
-            rx=.145+(.125-.145)*t
-            ry=.150+(.130-.150)*t
-            fullness=1.+.10*math.sin(math.pi*t)
+            rx=.123+(.108-.123)*t
+            ry=.125+(.111-.125)*t
+            fullness=1.+.045*math.sin(math.pi*t)
             rx*=fullness;ry*=fullness
             blend=max(0.,.5*(1.-t/.24))
             wm={'shin.'+suffix:1.-blend,'thigh.'+suffix:blend}
@@ -195,7 +195,9 @@ def build_pants(material, rig, collection, rest_targets, markers, shirt=None):
              'intended_boundary_loops':{k:len(v) for k,v in boundaries.items()},
              'boundary_vertices':boundaries,'bone_count':len(rig.data.bones),
              'inferred_gauge':{'hip_half_spacing_m':half_hip,'waist_radii_m':[.286,.142],
-                               'top_thigh_radius_m':[half_hip*.78,.118],
+                               'top_thigh_radius_m':[half_hip*.78,.106],
+                               'knee_radii_m':[.123,.125],
+                               'distal_cuff_radii_m':[.108,.111],
                                'cloth_thickness_m':.008},
              'shirt_modified':False,'shirt_clearance':'REQUIRES_SAME_POSE_VISIBILITY_CHECK',
              'removed_source_objects':['GravityPelvisTrousers','GravityTrouserLeg.L','GravityTrouserLeg.R','GravityTrouserCuff.L','GravityTrouserCuff.R'],
