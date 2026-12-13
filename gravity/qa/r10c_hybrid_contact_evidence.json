@@ -1,0 +1,271 @@
+{
+  "source_frame": 8058,
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "actual_run": 49089847382,
+  "comparison": "17x17 medians at selected floor points; not an image similarity pass",
+  "samples": [
+    {
+      "xy": [
+        450,
+        660
+      ],
+      "source_median_rgb": [
+        47,
+        58,
+        87
+      ],
+      "native_median_rgb": [
+        58,
+        63,
+        92
+      ],
+      "delta_rgb": [
+        11,
+        5,
+        5
+      ]
+    },
+    {
+      "xy": [
+        600,
+        660
+      ],
+      "source_median_rgb": [
+        99,
+        104,
+        126
+      ],
+      "native_median_rgb": [
+        100,
+        102,
+        124
+      ],
+      "delta_rgb": [
+        1,
+        -2,
+        -2
+      ]
+    },
+    {
+      "xy": [
+        700,
+        660
+      ],
+      "source_median_rgb": [
+        123,
+        124,
+        142
+      ],
+      "native_median_rgb": [
+        120,
+        121,
+        140
+      ],
+      "delta_rgb": [
+        -3,
+        -3,
+        -2
+      ]
+    },
+    {
+      "xy": [
+        720,
+        700
+      ],
+      "source_median_rgb": [
+        122,
+        125,
+        140
+      ],
+      "native_median_rgb": [
+        124,
+        125,
+        144
+      ],
+      "delta_rgb": [
+        2,
+        0,
+        4
+      ]
+    },
+    {
+      "xy": [
+        750,
+        735
+      ],
+      "source_median_rgb": [
+        82,
+        90,
+        118
+      ],
+      "native_median_rgb": [
+        63,
+        74,
+        110
+      ],
+      "delta_rgb": [
+        -19,
+        -16,
+        -8
+      ]
+    },
+    {
+      "xy": [
+        900,
+        735
+      ],
+      "source_median_rgb": [
+        63,
+        69,
+        94
+      ],
+      "native_median_rgb": [
+        34,
+        39,
+        59
+      ],
+      "delta_rgb": [
+        -29,
+        -30,
+        -35
+      ]
+    },
+    {
+      "xy": [
+        1040,
+        735
+      ],
+      "source_median_rgb": [
+        78,
+        85,
+        117
+      ],
+      "native_median_rgb": [
+        63,
+        73,
+        107
+      ],
+      "delta_rgb": [
+        -15,
+        -12,
+        -10
+      ]
+    },
+    {
+      "xy": [
+        1200,
+        690
+      ],
+      "source_median_rgb": [
+        98,
+        98,
+        116
+      ],
+      "native_median_rgb": [
+        109,
+        111,
+        129
+      ],
+      "delta_rgb": [
+        11,
+        13,
+        13
+      ]
+    },
+    {
+      "xy": [
+        1320,
+        690
+      ],
+      "source_median_rgb": [
+        78,
+        78,
+        105
+      ],
+      "native_median_rgb": [
+        78,
+        82,
+        105
+      ],
+      "delta_rgb": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "xy": [
+        1490,
+        700
+      ],
+      "source_median_rgb": [
+        37,
+        44,
+        77
+      ],
+      "native_median_rgb": [
+        43,
+        50,
+        81
+      ],
+      "delta_rgb": [
+        6,
+        6,
+        4
+      ]
+    },
+    {
+      "xy": [
+        900,
+        805
+      ],
+      "source_median_rgb": [
+        60,
+        72,
+        107
+      ],
+      "native_median_rgb": [
+        59,
+        71,
+        109
+      ],
+      "delta_rgb": [
+        -1,
+        -1,
+        2
+      ]
+    },
+    {
+      "xy": [
+        1080,
+        845
+      ],
+      "source_median_rgb": [
+        51,
+        63,
+        99
+      ],
+      "native_median_rgb": [
+        52,
+        63,
+        99
+      ],
+      "delta_rgb": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "finding": "Fitted floor illumination is close at unoccluded points; central contact is much darker after the additional body-scale geometry AO. Preserve the original floor fields.",
+  "candidate": {
+    "scope": "hybrid RISE only",
+    "ao_distance_m": 0.12,
+    "min_linear_multiplier": 0.84,
+    "previous_distance_m": 0.65,
+    "previous_min_linear_multiplier": 0.42
+  },
+  "hypothesis": "Authored floor contact shadow and broad proxy-body AO double-count darkening. Limit additional AO to foot-scale geometry.",
+  "status": "NATIVE_SHADER_CANDIDATE_REQUIRES_ACTUAL_GITHUB_RENDER",
+  "reference_pixels_in_render": 0
+}

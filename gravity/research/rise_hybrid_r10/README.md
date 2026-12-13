@@ -9,9 +9,12 @@ Importing the module does not activate it. `--art-frames` accepts a comma-
 separated list of native illustration states and defaults to the requested
 render range. The driver rejects render frames without a corresponding art
 state and rejects using `hybrid_rise` for CUP.
-The source art remains the existing V1 `character_native.py`, `head_native.py`
-and `native_canvas.py`. No source contour is redrawn, and no reference frame
-is sampled as a texture or output.
+The source lineage is **V1 R11 + R10C authored art corrections** in
+`character_native.py` and `head_native.py`, using the retained V1
+`native_canvas.py`. R10C repairs the shared neck/sleeve closing contour,
+cloth force marks and lower-left head shadow boundary. Baseline source and
+the scoped correction receipt are retained in `../rise_art_r10c/`.
+No reference frame is sampled as a texture or output.
 
 ## What the 3D construction actually does
 
@@ -71,7 +74,9 @@ blender -b --python gravity/build_volume.py -- \
 
 Remove `--build-only` only on GitHub Actions. A three-key native art artifact
 does not constitute complete 60-frame illustration or full-scene animation.
-The original V1 drawing source files remain unchanged.
+The retained R11 source is the baseline; the two drawing files now include
+the recorded R10C corrections. The lifting/binding system retains those
+authored contours instead of changing them during projection.
 
 Geometry, area/UV preservation, genuine forearm-edit and camera-parallax
 proof at three source poses, with **no image rendering**:
@@ -115,7 +120,7 @@ actor, its face meshes and owned outline shells from camera rays. Room,
 foreground bank and chalk FX remain visible. Freestyle is disabled to avoid
 drawing the hidden construction hands over the retained R11 illustration.
 
-The three risk art states contain **290 objects, 263,742 vertices and 87,914
+The initial R11-baseline three risk art states contained **290 objects, 263,742 vertices and 87,914
 triangles**. A native API run measured **11.18 s** for those states and a
 **305 MiB process peak** without the room. Baking all 60 rig frames, building
 the three art states, saving and reopening the native scene took **13.58 s**.
@@ -132,8 +137,14 @@ For a risk request the receipt says `RISK_KEYS_ONLY`,
 `full_art_animation_complete=false`, and
 `full_scene_animation_complete=false`. All 60 illustration states should be
 built only after the actual source-image gate. Approximately 5.3 million
-vertices are expected for 60 art states from the measured risk frames;
+vertices were expected for 60 baseline art states from the measured risk frames;
 actual full-shot memory and time have not yet been measured.
+
+R10C geometry counts, final source identities and zero-render checks are
+recorded in `../rise_art_r10c/native_geometry_receipt.json`. Its main lineage
+and art-fit limitations are in `../rise_art_r10c/candidate_receipt.json`.
+These supersede the baseline counts for the corrected candidate and do not
+constitute an image or motion-quality PASS.
 
 ## Required visual gate
 

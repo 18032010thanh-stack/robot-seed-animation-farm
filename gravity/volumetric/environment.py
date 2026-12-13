@@ -63,11 +63,13 @@ def _contact_occlusion(material):
     nodes,links=material.node_tree.nodes,material.node_tree.links
     emission=next(n for n in nodes if n.bl_idname=='ShaderNodeEmission')
     ao=nodes.new('ShaderNodeAmbientOcclusion');ao.samples=8
+    ao.name='GravityGeometryContactAO'
     ao.only_local=False;ao.inside=False
     ao.inputs['Distance'].default_value=.65
     normal=nodes.new('ShaderNodeCombineXYZ');normal.inputs['Z'].default_value=1
     links.new(normal.outputs['Vector'],ao.inputs['Normal'])
     factor=nodes.new('ShaderNodeMapRange')
+    factor.name='GravityGeometryContactFactor'
     factor.inputs['From Min'].default_value=0;factor.inputs['From Max'].default_value=1
     factor.inputs['To Min'].default_value=.42;factor.inputs['To Max'].default_value=1
     links.new(ao.outputs['AO'],factor.inputs['Value'])
@@ -81,6 +83,37 @@ def _contact_occlusion(material):
     links.new(multiply.outputs[0],emission.inputs['Color'])
     material['volume_contact_ao']=True
     return True
+
+
+def configure_hybrid_contact(room):
+    """Keep geometric foot contact below the authored floor-shadow drawing.
+
+    The retained V1 floor already includes the illustrated basin/contact
+    field. R10's .65 m body-wide AO multiplied another broad shadow over
+    that drawing. For the hybrid representation only, constrain additional
+    geometric darkening to a short foot-scale neighbourhood. The native
+    drawing and its low-order illumination field remain unchanged.
+    """
+    materials={material for obj in room['objects'] if obj.type=='MESH'
+               for material in obj.data.materials if material}
+    changed=[]
+    for material in materials:
+        if not material.get('volume_contact_ao'):
+            continue
+        ao=material.node_tree.nodes.get('GravityGeometryContactAO')
+        factor=material.node_tree.nodes.get('GravityGeometryContactFactor')
+        if ao is None or factor is None:
+            raise RuntimeError('Missing explicit native contact shader controls')
+        ao.inputs['Distance'].default_value=.12
+        factor.inputs['To Min'].default_value=.84
+        material['gravity_contact_policy']='authored_floor_shadow_plus_local_geometry_contact'
+        changed.append({'material':material.name,'ao_distance_m':.12,
+                        'minimum_linear_multiplier':.84,'maximum_extra_darkening':.16})
+    if not changed:
+        raise RuntimeError('Hybrid contact policy did not reach the native floor')
+    return {'version':'V1_hybrid_local_contact_candidate_1','materials':changed,
+            'authored_floor_light_field_changed':False,'image_inputs':0,
+            'status':'ACTUAL_GITHUB_CONTACT_COMPARISON_REQUIRED'}
 
 
 def _floor_y(x):

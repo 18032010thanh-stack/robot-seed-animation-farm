@@ -1,0 +1,227 @@
+{
+  "schema": "gravity.rise.r10c.authored_correction.v1",
+  "date": "2026-12-13",
+  "status": "NATIVE_BUILD_GEOMETRY_ONLY_AWAITING_GITHUB_G1_G2",
+  "lineage": "V1 R11 + R10C authored art corrections",
+  "baseline_receipt": "baseline_receipt.json",
+  "baseline_sources": [
+    "baseline_character_native.py",
+    "baseline_head_native.py"
+  ],
+  "runtime_files": [
+    "gravity/character_native.py",
+    "gravity/head_native.py"
+  ],
+  "scope": [
+    "Replace the existing neck fill upper closing contour with a shared boundary from the posed near sleeve to an interior intersection with its posed head. No independent overlay patch or camera offset.",
+    "Retain the same near sleeve contour for its own native draw and for the neck join.",
+    "Add a shallow sleeve-to-front crease and three short source-observed cloth tension marks; preserve existing garment pose warp and clip the marks to the same shirt.",
+    "Replace the symmetric lower head strip with one head-local left/bottom circular shadow boundary fitted to preexisting 8058/8087 annotations. Retain the broad form-light field, facial feature paths and timing; use an authored cool shadow value and weak right return.",
+    "Update illustration metadata/docstring/receipt lineage and research README. Preserve root-owned semantic visibility and assertions."
+  ],
+  "candidate_source_sha256": {
+    "character_native.py": "fa7f2918482b63cb90eef5ab47a6a1910fb80428be449ed644a369760a3c98cc",
+    "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+    "volumetric/illustration.py": "e73932846e6ec1080baea8c636bee160e00d556b655d9f43a08030a6bd5d4a21",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40"
+  },
+  "head_boundary": {
+    "circle_head_local_xy_radius": [
+      7.573225454945034,
+      -11.97325938761935,
+      55.64899754924596
+    ],
+    "canonical_outer_head_radius": 56.5,
+    "fit": "Least squares circle in the retained head-local chart, using 22 original source landmarks from the earlier independent boundary investigation. Cubic arc geometry is clipped by the original head outline.",
+    "metrics": [
+      {
+        "frame": 8058,
+        "role": "train",
+        "sample_count": 11,
+        "mean_absolute_boundary_distance_source_pixels": 0.7118870968104966,
+        "maximum_absolute_boundary_distance_source_pixels": 1.4847371313960076,
+        "source_pixel_landmarks": [
+          [
+            957,
+            350
+          ],
+          [
+            961,
+            370
+          ],
+          [
+            970,
+            390
+          ],
+          [
+            982,
+            410
+          ],
+          [
+            1003,
+            430
+          ],
+          [
+            1021,
+            440
+          ],
+          [
+            1030,
+            443
+          ],
+          [
+            1050,
+            449
+          ],
+          [
+            1070,
+            450
+          ],
+          [
+            1090,
+            448
+          ],
+          [
+            1110,
+            443
+          ]
+        ]
+      },
+      {
+        "frame": 8087,
+        "role": "train",
+        "sample_count": 11,
+        "mean_absolute_boundary_distance_source_pixels": 0.7045881603829398,
+        "maximum_absolute_boundary_distance_source_pixels": 1.3068509340940015,
+        "source_pixel_landmarks": [
+          [
+            978,
+            410
+          ],
+          [
+            982,
+            430
+          ],
+          [
+            990,
+            450
+          ],
+          [
+            1004,
+            470
+          ],
+          [
+            1024,
+            490
+          ],
+          [
+            1040,
+            500
+          ],
+          [
+            1052,
+            504
+          ],
+          [
+            1072,
+            510
+          ],
+          [
+            1092,
+            511
+          ],
+          [
+            1112,
+            509
+          ],
+          [
+            1132,
+            503
+          ]
+        ]
+      },
+      {
+        "frame": 8117,
+        "role": "holdout_unobscured_bottom_arc_only",
+        "sample_count": 5,
+        "mean_absolute_boundary_distance_source_pixels": 0.36566614306657963,
+        "maximum_absolute_boundary_distance_source_pixels": 0.6209358546375151,
+        "source_pixel_landmarks": [
+          [
+            1064,
+            526
+          ],
+          [
+            1084,
+            532
+          ],
+          [
+            1104,
+            533
+          ],
+          [
+            1124,
+            531
+          ],
+          [
+            1144,
+            526
+          ]
+        ]
+      }
+    ],
+    "base_head_outline_unchanged": true,
+    "face_expression_and_timing_unchanged": true
+  },
+  "native_proof": {
+    "receipt": "native_geometry_receipt.json",
+    "blender": "4.3.2",
+    "frames": [
+      8058,
+      8087,
+      8117
+    ],
+    "renders_performed": 0,
+    "total_objects": 311,
+    "total_vertices": 279858,
+    "total_triangles": 93286,
+    "maximum_reprojection_design_pixels": 6.823937919616058e-05,
+    "maximum_relative_area_error": 1.580511971351533e-12,
+    "rig_bones": 58,
+    "image_inputs": 0,
+    "source_identity_checked_after_provenance_update": true
+  },
+  "limits": [
+    "Numeric circle fit is not a rendered-image likeness score. Only five unobscured lower-arc holdout points are available at8117.",
+    "Cool shadow palette and new neck/cloth edges are authored candidates; no actual corrected render has yet been reviewed.",
+    "Three native corrected art poses have passed geometry, actual rig-edit response and parallax checks; this is not a full60-frame motion or G1/G2 approval.",
+    "Existing broader silhouette, cloth proportions, room lighting and source similarity remain subject to the actual-image gate.",
+    "No local image rendering or AI image generation was used."
+  ],
+  "next_actual_gate": {
+    "frames": [
+      8058,
+      8087,
+      8117
+    ],
+    "requirements": [
+      "Check continuous near shoulder–neck silhouette and sleeve/skin occlusion with no new dark seam or floating rim.",
+      "Check the new left/bottom head crescent without duplicate construction facial features.",
+      "Check source force folds, full actor silhouette, foreground bank, foot contact and shadow integration.",
+      "If key images pass, inspect all60 actual motion frames; do not widen production based on geometry checks alone."
+    ]
+  },
+  "neck_support": {
+    "status": "NATIVE_CONTOUR_SUPPORT_ONLY_NOT_VISUAL_OR_MOTION_PASS",
+    "render_calls": 0,
+    "frame_count": 60,
+    "frames": [
+      8058,
+      8117
+    ],
+    "minimum_head_overlap_design_pixels": 1.4219999999999828,
+    "maximum_head_overlap_design_pixels": 1.4375000000000213,
+    "all_sleeve_starts_identical_to_posed_boundary": true,
+    "receipt": "neck_support_receipt.json"
+  }
+}

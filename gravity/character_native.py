@@ -239,6 +239,31 @@ def _contour_keys(frame, keys):
     return keys[-1][1]
 
 
+def _connected_neck_bridge(shoulder, head):
+    """Join the actual sleeve edge to the same posed head in design space.
+
+    The source upper contour rises gently from the loaded shoulder into the
+    head silhouette. One intersection rule is used through every load pose;
+    an independently warped neck tip must not leave a background opening.
+    The endpoint is slightly inside the head so its existing outline owns
+    that occlusion. This changes the authored surface, never the camera.
+    """
+    sx,sy=shoulder;hx,hy,r=head
+    vx,vy=1.,-.22
+    dx,dy=sx-hx,sy-hy
+    a=vx*vx+vy*vy;b=2.*(dx*vx+dy*vy)
+    c=dx*dx+dy*dy-(.975*r)**2
+    discriminant=b*b-4.*a*c
+    if discriminant<=0:
+        raise ValueError('Loaded shoulder contour does not meet its posed head')
+    distance=(-b-discriminant**.5)/(2.*a)
+    if not 0.<distance<2.*r:
+        raise ValueError('Neck bridge would invert or exceed the head support')
+    ex,ey=sx+distance*vx,sy+distance*vy
+    return [sx,sy,(sx+.32*distance,sy+.32*distance*vy+.25,
+                   sx+.72*distance,sy+.72*distance*vy-.10,ex,ey)]
+
+
 def draw_character(p,frame,controls):
     if not 8058<=frame<=8117:
         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
@@ -334,6 +359,15 @@ def draw_character(p,frame,controls):
                       +load['near_shoulder_y']*t)
     def arm_shape(keys):
         return _deform(_contour_keys(frame,keys),arm_world)
+
+    # Shared sleeve contour: the neck fill and the eventual covering sleeve
+    # take their joining point from this identical posed boundary.
+    near_sleeve_outline=[440,257,(448,258,450,254,457,255),
+        (463,256,469,255,475,261),(474,268,473,275,467,279),
+        (459,281,450,283,444,282),(446,276,445,264,440,257),'Z']
+    near_sleeve_early=[439,232,(448,231,451,230,458,228),
+        (464,228,467,234,471,233),(471,238,472,245,465,249),
+        (459,252,452,254,448,254),(450,246,447,237,439,232),'Z']
 
     # The far foot is observed between the trouser cuff and foreground bank.
     # Preserve its planted toe anchor (472,350); the wide dark left edge is
@@ -567,25 +601,56 @@ def draw_character(p,frame,controls):
         return_width=at(frame,(8058,3.8),(8070,4),(8077,2.7),(8079,2))[0]
         _surface_reflection(p,front_current,return_ridge,return_width,'ffd8a3',
                             strength=return_gain,surface_profile=False,start_gain=True)
-    line([474,308,(481,308,490,304,497,301)],'313548',1.2,True,
-         early=[474,287,(480,285,484,284,488,283)])
+    # Source-visible force folds flow down from the loaded sleeve and turn
+    # towards the raised knee. They share the existing cloth deformation,
+    # including late-load offsets; clip them to this same shirt surface.
+    # The long shallow crease and three short tension marks are distinct
+    # from the neck's U contour and its two existing chest folds below.
+    near_clip(front_current)
+    line([469,287,(469.8,294,472.5,300,476,304)],
+         grad((469,287,476,304),[(0,'292e4400'),(.38,'292e445e'),
+              (.72,'292e448a'),(1,'292e4400')],early=(462,269,470,286)),
+         1.15,True,early=[462,269,(463,275,466,282.5,470,286)])
+    for contour,early,width in (
+        ([474,307,(478.5,305,483,303,489,302)],
+         [474,289,(477.5,287,481,285.2,485,285)],1.0),
+        ([475,310,(481,307,486,305,492,304)],
+         [476,291,(480,289,484,286.5,488.5,286)],1.0),
+        ([482,310,(485.5,308.5,489,307,494,306.5)],
+         [481,291,(484,289.5,487,288,490.5,287.5)],.85)):
+        line(contour,'2b304794',width,True,early=early)
+    p.c.restore()
 
     # Observed U-shaped front below the head. Its exact anatomical label is
     # uncertain; the source outline, contact and occlusion are the evidence.
     # R06's small isolated neck oval ended too high. The source front reaches
     # y278 at 8058 and about y306 at 8098, then joins a shaded shoulder fold.
+    warp_group='left'
+    near_sleeve_current=posed(near_sleeve_outline,near_sleeve_early)
+    bridge=_connected_neck_bridge(near_sleeve_current[3][-2:],(hx,hy,r))
     warp_group='junction'
-    path([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
+    neck_front=posed([478,261,(484,262,486,267,483,274),(480,281,481,291,486,298),
           (491,305,497,309,505,306),(519,304,532,296,538,287),
           (540,282,544,277,547,273),(543,277,538,278,535,276),
           (536,270,539,265,542,259),(523,257,500,251,488,251),
           (484,254,480,258,478,261),'Z'],
-         grad((492,270,527,302),['44475e','55596f','777384'],early=(489,242,519,274)),None,warp=True,
-         early=[475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
+         [475,233,(481,234,483,240,479,248),(477,255,478,265,484,272),
           (490,277,498,281,506,277),(514,275,522,272,526,267),
           (531,263,534,255,535,250),(532,253,524,253,521,251),
           (518,249,521,239,524,234),(511,235,491,227,484,224),
           (481,228,478,231,475,233),'Z'])
+    # Replace the upper closing edge of the existing fill, rather than put
+    # an unrelated patch across the opening. Its reverse cubic is exactly
+    # the visible bridge contour, and the sleeve covers the shared start.
+    c1x,c1y,c2x,c2y,ex,ey=bridge[2]
+    neck_front[-3]=(*neck_front[-3][:4],ex,ey)
+    neck_front[-2]=(c2x,c2y,c1x,c1y,*bridge[:2])
+    p.path(neck_front,grad((492,270,527,302),['44475e','55596f','777384'],
+           early=(489,242,519,274)),None)
+    p.path(bridge,None,INK,2.4)
+    bridge_rim=_deform(bridge,lambda x,y:(x,y+1.75))
+    p.path(bridge_rim,None,'e7cdab50',3.6)
+    p.path(bridge_rim,None,'e7cdab',1.9)
     # Only the visible U contour is inked. The upper-right surface reaches
     # the shared shoulder point without an invented closing capsule edge.
     # Start the visible ink below the sleeve; preserve the covering fill.
@@ -1004,13 +1069,8 @@ def draw_character(p,frame,controls):
         line(turn,(30/255,24/255,39/255,.98*cap_mix),1.4*wrist_scale)
 
     # Near short sleeve, deliberately layered over the arm at its correct seam.
-    path([440,257,(448,258,450,254,457,255),(463,256,469,255,475,261),
-          (474,268,473,275,467,279),(459,281,450,283,444,282),
-          (446,276,445,264,440,257),'Z'],
-         grad((448,256,467,279),['8a8388','706d78','565a6e'],early=(447,231,462,254)),INK,2.2,True,
-         early=[439,232,(448,231,451,230,458,228),(464,228,467,234,471,233),
-          (471,238,472,245,465,249),(459,252,452,254,448,254),
-          (450,246,447,237,439,232),'Z'])
+    p.path(near_sleeve_current,
+         grad((448,256,467,279),['8a8388','706d78','565a6e'],early=(447,231,462,254)),INK,2.2)
     # Keep the cuff silhouette/arm seam, but inset the warm ridge. In the
     # source it follows a dark rolled edge; it does not paint over that edge.
     cuff_rim=[443,263,(448,261,454,260,460,259),(465,256.5,467,260,472,260.5)]

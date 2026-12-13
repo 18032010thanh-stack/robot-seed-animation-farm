@@ -17,6 +17,26 @@ _HEAD=[0,-54.75,(-28.2,-55.2,-53.8,-32.3,-54.75,-2),
        (29.9,54.75,54.9,30.3,54.75,.2),
        (54.75,-29.7,29.1,-54.4,0,-54.75),'Z']
 
+# One head-local boundary shared by all poses. Its left/lower arc was fitted
+# to the already inspected 8058/8087 source landmarks; 8117 is a holdout.
+# The former nearly symmetric lower strip omitted the visible left cheek
+# crescent. This is native authored geometry, not a sampled image mask.
+_SHADOW_CIRCLE=(7.573225454945034,-11.97325938761935,55.64899754924596)
+
+
+def _head_shadow_contour():
+    cx,cy,radius=_SHADOW_CIRCLE
+    angles=[math.radians(v) for v in (205,150,95,40,0)]
+    def point(t):return cx+radius*math.cos(t),cy+radius*math.sin(t)
+    result=list(point(angles[0]))
+    for a,b in zip(angles,angles[1:]):
+        k=4./3.*math.tan((b-a)/4.)
+        x0,y0=point(a);x1,y1=point(b)
+        result.append((x0-k*radius*math.sin(a),y0+k*radius*math.cos(a),
+                       x1+k*radius*math.sin(b),y1-k*radius*math.cos(b),x1,y1))
+    # These closing edges are outside the existing _HEAD clip.
+    return result+[(75,75),(-75,75),(-75,-75),'Z']
+
 
 @contextmanager
 def _tx(p,x=0,y=0,sx=1,sy=None):
@@ -273,9 +293,14 @@ def draw_head(p,cx,cy,r,expression='grit',sweat=False,effort=False,source_frame=
                 (0,'c9bbc4c0'),(.25,'d0c3bfcd'),(.40,'c0b3b5c4'),
                 (.55,'b9acb29a'),(.70,'b9acb24a'),
                 (.85,'b7aab224'),(.95,'b7aab20d'),(1,'b7aab200')]))
-        # The source has a quiet, clearly bounded cool crescent below the jaw.
-        p.path([-58,3,(-49,28,-28,44.3,-1.5,44.8),
-                (25,46,46,29,58,8),(65,65),(-65,65),'Z'],'3d415c',None)
+        # The crescent continues up the left cheek. Its cooler lower value
+        # and the weak right-side return are independent of the broad form
+        # light above, so changing the boundary cannot flatten the face.
+        shadow=_head_shadow_contour()
+        p.path(shadow,p.grad((-46,-10,-30,43),[
+            (0,'4a4961'),(.35,'3a3c57'),(.75,'353752'),(1,'363853')]),None)
+        p.path(shadow,p.grad((-6,0,48,0),[
+            (0,'7c718b00'),(.35,'7c718b26'),(1,'7c718b72')]),None)
         # Narrow warm edge, concentrated on the upper and right-facing arc.
         p.line([-42.3,-32.4,(-31.8,-46.2,-15,-51.7,0,-52.1),
                 (23,-51.0,41.7,-33,49.5,-13.0),

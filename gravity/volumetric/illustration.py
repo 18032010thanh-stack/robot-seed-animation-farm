@@ -1,8 +1,9 @@
-"""V1 R11 clean-up art on a genuinely skinned, nonplanar 3D support surface.
+"""V1 R11 + R10C authored art on a skinned, nonplanar 3D support surface.
 
 This candidate is confined to the authored RISE shot. It does not replace
-the volumetric runtime. It imports the unmodified V1 drawing and Canvas,
-retains every authored colour/UV/contour, and binds its native triangles to
+the volumetric runtime. It imports the retained V1 Canvas and R11 drawing
+with the recorded R10C neck, cloth-mark and head-boundary corrections. It
+preserves those authored colours/UVs/contours and binds native triangles to
 the existing 58-bone actor. No image, texture, or external asset is accepted.
 
 The support is a shared piecewise-planar surface, sampled from the actual
@@ -30,7 +31,7 @@ from character_native import draw_character, wide_layout
 from volumetric.camera import BASE_LENS, BASE_POSITION, BASE_TARGET, basis, ray_plane
 from volumetric.character import _rise_targets, _skeleton, _hand_bones
 
-VERSION = 'gravity_v1_r11_art_on_skinned_depth_support_candidate_1'
+VERSION = 'gravity_v1_r11_r10c_art_on_skinned_depth_support_candidate_2'
 GRID = 16.
 LAYER_SEPARATION = .000012
 BOUNDS = (352., 72., 640., 368.)
@@ -60,7 +61,7 @@ _LOWER_ART_END = _drawing_start+next(i for i, line in enumerate(_drawing_lines)
 
 
 class _AuthoredCanvas(native_canvas.Canvas):
-    """Read the unmodified V1 drawing's existing semantic warp domains."""
+    """Read the V1 drawing's retained semantic warp domains."""
     def _emit(self, triangles, color, matrix, clips, name):
         obj = super()._emit(triangles, color, matrix, clips, name)
         if obj is None:
@@ -340,6 +341,7 @@ def _lift_object(obj, actor, camera, cells, frame, definitions):
     obj['gravity_raster_inputs'] = 0
     obj['gravity_reference_pixels'] = 0
     obj['gravity_source_art_module'] = 'gravity/character_native.py'
+    obj['gravity_source_art_lineage'] = 'V1 R11 + R10C authored art corrections'
     obj['gravity_native_uv_layers_preserved'] = uv_names
     for name in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'):
         if hasattr(obj, name):
@@ -393,9 +395,12 @@ def build_frame(scene, actor, frame, design_camera=None):
                'guarded_skin_vertices': sum(row['guarded_skin_vertices'] for row in details),
                'maximum_absolute_bind_coordinate_m': max(row['maximum_absolute_bind_coordinate_m'] for row in details),
                'semantic_art_domains': {name: sum(row['anatomical_domain'] == name for row in details) for name in DOMAINS},
-               'source_art_modified': False, 'reference_pixels': 0, 'raster_inputs': 0,
+               'source_art_modified': True,
+               'source_art_lineage': 'V1 R11 + R10C authored art corrections',
+               'source_art_correction_receipt': 'research/rise_art_r10c/candidate_receipt.json',
+               'reference_pixels': 0, 'raster_inputs': 0,
                'status': 'NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL',
-               'limits': ['Authored R11 clean-up is confined to this shot and its modest camera motion.',
+               'limits': ['V1 R11 + R10C authored art is confined to this shot and its modest camera motion.',
                           'Support depth is inferred; a large novel camera rotation needs a new drawing/view.',
                           'Rig-edit response, actual room occlusion and source-frame clips require verification.']}
     return {'objects': objects, 'collection': canvas.collection, 'receipt': receipt,
@@ -416,14 +421,24 @@ def visibility_keys(objects, frame, first, last):
 def hide_support_from_camera(scene, actor):
     """The skinned construction remains available for room/shadow support."""
     owned = set(actor['objects'])
-    owned |= {obj for obj in scene.objects if obj.name.startswith('Face')
+    # Ownership is semantic, not a name prefix. The retained face module
+    # names its surfaces GravityFace_* and its crown GravityHeadCurl.
+    # Testing only Face* left a second expression visible over the art.
+    owned |= {child for obj in tuple(owned) for child in obj.children_recursive
+              if not child.get('gravity_hybrid_version')}
+    owned |= {obj for obj in scene.objects if obj.get('gravity_face_version')
               or obj.get('gravity_outline_source') in {q.name for q in actor['objects']}}
     for obj in owned:
         obj.visible_camera = False
         obj['gravity_role_in_hybrid'] = 'hidden_camera_3D_pose_shadow_contact_support'
     # Freestyle must not draw the camera-hidden construction hands over art.
     scene.render.use_freestyle = False
+    visible_features = [obj.name for obj in scene.objects
+                        if obj.get('gravity_face_version') and obj.visible_camera]
+    if visible_features:
+        raise RuntimeError('Construction facial features remain camera-visible: '+','.join(visible_features))
     return {'camera_hidden_objects': len(owned), 'rig_retained': actor['rig'].name,
+            'camera_hidden_facial_objects': sum(bool(obj.get('gravity_face_version')) for obj in owned),
             'shadow_support_retained': True, 'head_and_limbs_bound_to_art': True}
 
 
@@ -500,6 +515,8 @@ def verify_native_animation(state, scene):
         if any(not obj.hide_render for other_frame, other in state['states'].items()
                if other_frame != frame for obj in other['objects']):
             raise RuntimeError(f'Native art states mixed at F{frame}')
+        if any(obj.visible_camera for obj in scene.objects if obj.get('gravity_face_version')):
+            raise RuntimeError(f'Construction facial features are visible over hybrid art at F{frame}')
         result.append({'frame': frame, 'root_matrix_max_error': root_error,
                        'world_head_error_m': head_error, 'visible_art_objects': len(row['objects'])})
     state['receipt']['native_animation_checks'] = result

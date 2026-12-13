@@ -1,0 +1,454 @@
+{
+  "schema": "gravity.v1.extended_recovery.v1",
+  "date": "2026-12-13",
+  "status": "RECOVERY_INVENTORY_NOT_RENDER_QUALITY_APPROVAL",
+  "original_v1_commit": "66919c6b417b478e23499519acc365c55aa505f3",
+  "confirmed_v1_staging_ancestor": "5476a23a159a685a83b78c3fbafa16f09a6e36bb",
+  "additional_available_source": {
+    "roof_edge": "staging/art/boards.py: cues, clouds, roof, edge; staging/art/actors.py: goldface, grip, cuff, pocket, helio",
+    "child_and_later_rise": "staging/art/weight.py: child_layout, palm, chalk, crawl, weight, rise_layout, press",
+    "room_and_helpers": "staging/art/room.py; staging/art/tools2.py; staging/art/ink.py",
+    "render_driver": "staging/build.py; staging/render/job.py"
+  },
+  "reuse_limits": [
+    "Original V1 ancestry confirmed, but legacy INK_STAGE custom Cairo/PIL renderer is not native Blender geometry rendering. Port useful V1 authored art and controls; do not reuse its final raster as native final output.",
+    "Recovered .blend files preserve camera, empties and 67 tower meshes, zero armature bones. They do not contain the complete visible actor as a native rigged mesh.",
+    "No G1/G2 PASS or coverage approval follows from archive recovery."
+  ],
+  "first60_bundle": {
+    "file": "Gravity_All_Videos_RECOVERED.zip",
+    "library_file_id": "libfile_c6d07ada92208191b61f6dd9499c7da7",
+    "sha256": "63d8959bd19fd90353df3510f78413f91e11d7d317701034bd326dfc26f2d041",
+    "bytes": 206529946,
+    "contents": "Exactly four MP4 files; no source, blend, rig or asset files",
+    "clips": [
+      {
+        "file": "01_Gravity_60s_Reference.mp4",
+        "bytes": 26261833,
+        "sha256": "05cf1724e78e2f5f305162fec325aba98ebb2c4d8b994ddc5ea4d5a2ad4720f5",
+        "frames": 1800,
+        "fps": 30,
+        "duration_picture_seconds": 60
+      },
+      {
+        "file": "02_Gravity_60s_Before_Corrections_Silent.mp4",
+        "bytes": 74664608,
+        "sha256": "e69e6ee8a15c0899c24eae339593a423078e7935e4eda81af01fe359713cfc73",
+        "frames": 1800,
+        "fps": 30,
+        "duration_picture_seconds": 60
+      },
+      {
+        "file": "03_Gravity_60s_Corrected_Recovered_With_Audio.mp4",
+        "bytes": 60676217,
+        "sha256": "f06e477c07039a2b61b6ca4730afe4df920219105bfda98c98b96906bbbeb6f9",
+        "frames": 1800,
+        "fps": 30,
+        "duration_picture_seconds": 60
+      },
+      {
+        "file": "04_Gravity_60s_Comparison_Recovered.mp4",
+        "bytes": 44926642,
+        "sha256": "9d5eead21cc82f2bc5c02388d928a808ab41442b5bad8715a178178a99411e18",
+        "frames": 1800,
+        "fps": 30,
+        "duration_picture_seconds": 60
+      }
+    ],
+    "reference_alignment": [
+      {
+        "frame": 0,
+        "shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rgb_max": 0.0,
+        "equal_pixels_fraction": 1.0
+      },
+      {
+        "frame": 300,
+        "shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rgb_max": 0.0,
+        "equal_pixels_fraction": 1.0
+      },
+      {
+        "frame": 1799,
+        "shape": [
+          1080,
+          1920,
+          3
+        ],
+        "rgb_mae": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rgb_max": 0.0,
+        "equal_pixels_fraction": 1.0
+      }
+    ],
+    "authored_video_source_provenance": "Before/Corrected MP4 authorship and executable source binding not established; retained as recovered evidence only."
+  },
+  "recovered_github_artifacts": [
+    {
+      "run": 48988850496,
+      "artifact_id": 16623300281,
+      "archive": "recovered_first60/staging/staging-48988850496.zip",
+      "sha256": "1c9b4138a109a8b92aef76a32e09717a1d8e37bb18676d29a738fcbff76a4f41",
+      "members": [
+        "08098.png",
+        "08058.png",
+        "08118.png",
+        "08138.png",
+        "08144.png",
+        "08184.png",
+        "08200.png",
+        "08238.png",
+        "08252.png",
+        "08264.png",
+        "host.txt",
+        "receipt.json",
+        "rise.blend",
+        "time.csv"
+      ],
+      "receipt": {
+        "request": {
+          "shot": "rise",
+          "kind": "test",
+          "frames": [
+            8058,
+            8098,
+            8118,
+            8138,
+            8144,
+            8184,
+            8200,
+            8238,
+            8252,
+            8264
+          ]
+        },
+        "sha": "5476a23a159a685a83b78c3fbafa16f09a6e36bb",
+        "run": "48988850496",
+        "elapsed": 5.753114223480225,
+        "n": 10,
+        "p95": 0.6314,
+        "mean": 0.4736,
+        "files": {
+          "08252.png": "59f76b771d2c6b844cf95f3670a30f806b9d8fa7b6efa2df37a01e38f09c59d9",
+          "08184.png": "3e1a2c9ac89e09870e6a15c3be4d082d4b64b94a618022e05c1e49cc2e9b2647",
+          "08118.png": "51f4bd6d0f3a6a8350cf908ae3422242cffc613bb2bd5137c5ae19eb0b5ab652",
+          "08238.png": "e9ca044aee3a718c35b88f4e059870c130e0311645a9b412e22afad1814cef15",
+          "08200.png": "6e99fcb465f5b6be920bf0cc19a61bd7acd167aaf77d9cd3f25120e200dc8f24",
+          "08058.png": "8866c21a323952b552e17a88e9fa80ce050a82ce1b09e2f638cbdc0b2b88ecfe",
+          "rise.blend": "f44caa66d491b34c2b8e1c206c909596c5d258918a3ffa995585bd395930281c",
+          "08144.png": "1d25ba3dc68fe20ef0f955a6e06fe0a9d942805582f858dbf731da82277e04a9",
+          "08264.png": "8289417a02df52aa3251bc8c18362c67c5395fe6178635fb31a1a6e95b2066c6",
+          "08138.png": "7c52101aaf93e1f48e4f8ecfc9d5fce80d77771a6413c3bd567d9f8e072c4b99",
+          "time.csv": "6cb97617c91acae79ca0856c19d06d9b7aaf4359b84c1a78b23a1751ae313831",
+          "08098.png": "bd248032e5591f001e71f09ef2f29d88a2c5dd84eeb342813974c727d3310218",
+          "host.txt": "1d343409901d75848df477b529a3f4a257516a3eadadf33dcb551351228333e1"
+        }
+      }
+    },
+    {
+      "run": 48988807493,
+      "artifact_id": 16622772870,
+      "archive": "recovered_first60/staging/staging-48988807493.zip",
+      "sha256": "602dac12ca328eb848554c97a70a27066a534e50b726b44e761f276506c4882d",
+      "members": [
+        "child.blend",
+        "child.mp4",
+        "host.txt",
+        "receipt.json",
+        "time.csv"
+      ],
+      "receipt": {
+        "request": {
+          "shot": "child",
+          "kind": "take",
+          "proof": 48988564627,
+          "p95": 0.574
+        },
+        "sha": "bc5bb16a571ca8e49f0615a5cbef2d6f9e8bc952",
+        "run": "48988807493",
+        "elapsed": 101.93860793113708,
+        "n": 215,
+        "p95": 0.4554,
+        "mean": 0.4282427906976744,
+        "files": {
+          "child.mp4": "7938f81c1c959a229bbbd7fb6e1a738477edcc4aa8378c896399cf6711c26e5e",
+          "child.blend": "e6623917a0d2b0b43aa39c8aa1faa29521f65e20d244f6f82d6b086e1ade9dc5",
+          "time.csv": "932175a58d5b6c6d253eb4707df327c8810c40afa411920096d6ac8873a12d0d",
+          "host.txt": "444a952db04e8124fda0c7d6ec7c7c924171347dc348b81d9d6a98a48a51ee9c"
+        }
+      }
+    },
+    {
+      "run": 48988564627,
+      "artifact_id": 16622413280,
+      "archive": "recovered_first60/staging/staging-48988564627.zip",
+      "sha256": "917c0ac8dac0b978feded4caa9ba0b2a18b8df10936e330b145a8a48672925ad",
+      "members": [
+        "04396.png",
+        "04440.png",
+        "04488.png",
+        "04513.png",
+        "04542.png",
+        "04559.png",
+        "04541.png",
+        "04567.png",
+        "04596.png",
+        "child.blend",
+        "host.txt",
+        "receipt.json",
+        "time.csv"
+      ],
+      "receipt": {
+        "request": {
+          "shot": "child",
+          "kind": "test",
+          "frames": [
+            4396,
+            4440,
+            4488,
+            4513,
+            4541,
+            4542,
+            4559,
+            4567,
+            4596
+          ]
+        },
+        "sha": "649e1ef2c1ba52c2a29436eb1feee49ba95d03ed",
+        "run": "48988564627",
+        "elapsed": 4.453736305236816,
+        "n": 9,
+        "p95": 0.574,
+        "mean": 0.3958,
+        "files": {
+          "04488.png": "a4b3171a3dff03db9a8b1d5c43127abe6a7949195b72db9d836a251ecded2c60",
+          "04440.png": "e46198e4997e525885ed5b03d87ac6029fa7397969b50935b5911c17870faa9b",
+          "time.csv": "19ddf0d0f28e2cc95719adc66c5a0763d6a6aa84727c89c2da239363f98f8d7e",
+          "child.blend": "196721a06e3964b36e731e7b3f61ea6689bc4e9fdf68081592509440da35a0b0",
+          "04567.png": "34ac6feb0a0c558226bfb44fee9d5f99f1a8a2e9e0aea534efa01ed0c3c8fc7a",
+          "04541.png": "4c3fa1ebbd7674df79690a1c4538d4bc2e96fb5e5187440ab986fa5d2feb1004",
+          "04396.png": "a08a221fba94b8dca5e04ebde046656526e222e41ab19acf9c5c91b736505476",
+          "host.txt": "63ced9d8ae80f0f6e6d48c5713985cb05365b903e36ab9df7fb59b811943e188",
+          "04559.png": "80341ba27c34eb581f5515e8e3e8bbaa1ead23fa62b7afdfd2ae9701f2a96775",
+          "04596.png": "41a7386b920e951898637dba30914c981c951cc1508c38c7394680a36d1b872c",
+          "04513.png": "3fae0b55d6145581dd87959797751150cf0716549a708910367787368f48d244",
+          "04542.png": "086115718abe4507fd57c3ff2a8cc5df6028ca26ffe59dbd3014e2a6edc43c50"
+        }
+      }
+    },
+    {
+      "run": 48988407939,
+      "artifact_id": 16622368340,
+      "archive": "recovered_first60/staging/staging-48988407939.zip",
+      "sha256": "cab84ab4ea9f73faad44de54cde6105e9c3ab28a0fbae2e8998418faddd7af4a",
+      "members": [
+        "edge.blend",
+        "edge.mp4",
+        "host.txt",
+        "receipt.json",
+        "time.csv"
+      ],
+      "receipt": {
+        "request": {
+          "shot": "edge",
+          "kind": "take",
+          "proof": 48988208260,
+          "p95": 0.3845
+        },
+        "sha": "ccb437af4e16c3eb8bd9395d6fc14698e6ba91b7",
+        "run": "48988407939",
+        "elapsed": 112.43064832687378,
+        "n": 200,
+        "p95": 0.5564,
+        "mean": 0.505421,
+        "files": {
+          "edge.mp4": "8db09a88cf5147b07e13f8af1793e726e68f0a252219712f3c545d8ce36b7d73",
+          "time.csv": "c5a05a0ee65b23a1b49c5bc5cd778a24fff4328eece0eeb1d453faa4009b6680",
+          "host.txt": "4d9bd9acd241172f0114190f63559f96c8572689b09e29eadef98efd40636b64",
+          "edge.blend": "13933e633555c7565e3ade65d8b694763dc15771ca916a6ade1d8d131ed41f57"
+        }
+      }
+    },
+    {
+      "run": 48988208260,
+      "artifact_id": 16622068550,
+      "archive": "recovered_first60/staging/staging-48988208260.zip",
+      "sha256": "5fb63feaf9287c5c866e4e0ec2b09e55889ef613cc72f6b0dfd93ebdb9e7a44c",
+      "members": [
+        "00114.png",
+        "00166.png",
+        "00180.png",
+        "00155.png",
+        "00191.png",
+        "00225.png",
+        "00248.png",
+        "00208.png",
+        "00261.png",
+        "00297.png",
+        "edge.blend",
+        "host.txt",
+        "receipt.json",
+        "time.csv"
+      ],
+      "receipt": {
+        "request": {
+          "shot": "edge",
+          "kind": "test",
+          "frames": [
+            114,
+            155,
+            166,
+            180,
+            191,
+            208,
+            225,
+            248,
+            261,
+            297
+          ]
+        },
+        "sha": "0be5bb6cbbb0440a9d6aa776278a5b14974ea943",
+        "run": "48988208260",
+        "elapsed": 4.393517732620239,
+        "n": 10,
+        "p95": 0.3845,
+        "mean": 0.35058,
+        "files": {
+          "00208.png": "4b12519f97b2350b7a92988f79fe4b23faa48058eda670d77499c409161dc268",
+          "00248.png": "50c87872ce342ed2616348e6190d177d98f2becc5fb8ad6c276ed59729ec694a",
+          "00191.png": "1594cc1ba04094877dd266b78f601e1a82d3615cb18efe46db8b85387b5f939c",
+          "time.csv": "77d68afa4d5853ee25ebb777db7a6fbb8e81a79aa538ad497e4e991b5a5d3c8c",
+          "edge.blend": "0ec2f593f933d36ff6b04ff74c18059f521cfdec80b38ff3a8213ba163fdf1d8",
+          "00261.png": "5965d4bb202796c3fa019577690e8c1aab83f040bc738714e74e1cb008b39daf",
+          "00155.png": "be62565435e86d3719c6871ab78a1648e98faa7b14d1e57e7f91db8f034be8ae",
+          "00297.png": "1846aff71b94fbfe4626f4b174c8814e9b183277726762b1d2891e2fc491f866",
+          "00225.png": "182fa583b80421443525b3fc4c94f045a08a04967861be34fa642d19a4a277b4",
+          "host.txt": "68476a6bc3b174cdcf71c733787112ee4899840d4bb26bce196c2d32cf998996",
+          "00166.png": "7954f64ba7e9c0117029e0c0abb2812f359d0c328d82494844f8190eb8004aad",
+          "00114.png": "7479306e539be4b19e59c9640228f91795dd8b8fab6e8ace00fa702b69b1a5d3",
+          "00180.png": "533f7308129bcfe9f6ec5a2a75bebb3cdf581e5c18b9f25d8752338e15882330"
+        }
+      }
+    }
+  ],
+  "all_member_hashes_verified": true,
+  "native_scene_inventory": [
+    {
+      "run": 48988407939,
+      "file": "recovered_first60/staging/48988407939/edge.blend",
+      "scene_frames": [
+        113,
+        312
+      ],
+      "fps": 30,
+      "objects": {
+        "EMPTY": 3,
+        "CAMERA": 1,
+        "MESH": 67
+      },
+      "mesh_vertices": 536,
+      "armature_bones": 0,
+      "image_inputs": [],
+      "text_blocks": [],
+      "controls": [
+        "Flier",
+        "Grip",
+        "Student"
+      ],
+      "actions": 4,
+      "fcurves": 24
+    },
+    {
+      "run": 48988807493,
+      "file": "recovered_first60/staging/48988807493/child.blend",
+      "scene_frames": [
+        4396,
+        4610
+      ],
+      "fps": 30,
+      "objects": {
+        "EMPTY": 5,
+        "CAMERA": 1,
+        "MESH": 67
+      },
+      "mesh_vertices": 536,
+      "armature_bones": 0,
+      "image_inputs": [],
+      "text_blocks": [],
+      "controls": [
+        "FarPalm",
+        "Heel",
+        "Knee",
+        "Palm",
+        "Skull"
+      ],
+      "actions": 6,
+      "fcurves": 36
+    },
+    {
+      "run": 48988850496,
+      "file": "recovered_first60/staging/48988850496/rise.blend",
+      "scene_frames": [
+        8058,
+        8264
+      ],
+      "fps": 30,
+      "objects": {
+        "EMPTY": 6,
+        "CAMERA": 1,
+        "MESH": 67
+      },
+      "mesh_vertices": 536,
+      "armature_bones": 0,
+      "image_inputs": [],
+      "text_blocks": [],
+      "controls": [
+        "FootL",
+        "FootR",
+        "Hip",
+        "KneeL",
+        "KneeR",
+        "Skull"
+      ],
+      "actions": 7,
+      "fcurves": 42
+    }
+  ],
+  "missing": [
+    "Complete opening F0–1799 executable V1 source is not present in recovered ZIP. Only roof/edge F113–312 source identified in existing V1 ancestry.",
+    "staging/build.py imports reserve.py and ascent.py, absent from current source and searched ancestor history. SKY F27543–27889 is only an admitted dispatcher range; no implementation module recovered.",
+    "staging/render/voice.sh referenced by old workflow but absent."
+  ],
+  "excluded": [
+    "cel/ and gravity-cel-lab branch are One Drop/IrisNova material, unrelated to Gravity.",
+    "codex-gravity-08538da0 tip ada084b92016829b11562bde20c72146d91229ac is outside verified V1 ancestry. Only branch and commit/file-path metadata inspected; implementation not read or imported, because AI V2 provenance is unresolved."
+  ],
+  "search_scope": [
+    "Complete local Git history including preserved 66919c; files outside gravity; no shallow checkout.",
+    "All 42 GitHub branch metadata; all seven native checkpoint releases; original staging Actions artifacts.",
+    "Approved handoff and source checkpoint references.",
+    "Exact first60/recovered Library filenames and up to100 Gravity-titled Library entries; identified existing R11/native repair bundles but did not redownload already recovered resources."
+  ],
+  "next_step": "Keep staging art/control modules as candidate asset reuse for roof and child after current foundation gates. Do not label unimplemented segments complete. Preserve first60 media; ask for source only if it is needed and cannot be traced through V1 provenance."
+}

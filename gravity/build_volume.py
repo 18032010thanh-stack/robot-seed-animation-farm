@@ -267,6 +267,8 @@ def main():
             pose_callback=lambda frame:_frame_state(scene,camera,actor,face,frame,args.shot))
         verify_native_animation(hybrid,scene)
         room['stats']['hybrid_illustration']=hybrid['receipt']
+        from volumetric.environment import configure_hybrid_contact
+        room['stats']['hybrid_contact_support']=configure_hybrid_contact(room)
         scene['pipeline']='V1_authored_native_illustration_skinned_to_3D_rig_in_shared_room_depth'
     for action in bpy.data.actions:
         for fcurve in action.fcurves:
