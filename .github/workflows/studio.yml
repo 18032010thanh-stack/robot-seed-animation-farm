@@ -5,9 +5,10 @@ on:
     paths: [queue]
 permissions:
   contents: read
+  actions: read
 jobs:
   studio:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +16,13 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49100270893
+          name: rushes
+          path: plates
       - run: |
           pip install -q -r requirements.txt
           python -c 'import bpy, cairocffi, imageio_ffmpeg; print(bpy.app.version_string, imageio_ffmpeg.get_ffmpeg_exe())'
