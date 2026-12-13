@@ -1,0 +1,71 @@
+{
+  "status": "LITERAL_RUNTIME_MATH_EXTRACTION_NO_FORMULA_OR_POLICY_CHANGE",
+  "files": [
+    {
+      "target": "construction.py",
+      "source": "research/cup_construction_r10d/sweep.py",
+      "source_sha256": "1d5a293a47f4cf3054e83c347ebd82051ad5350c14f3a9a6de7881ae1e0b50ec",
+      "target_sha256": "069ba737b870bbb5f959f98c6b5464b97e62822f16537f09c6d822dd0ccfc01a",
+      "unchanged_function_AST": {
+        "frame": true,
+        "tangents": true,
+        "transport": true
+      }
+    },
+    {
+      "target": "geometry.py",
+      "source": "research/office_arm_transport_r15_full/native_geometry.py",
+      "source_sha256": "2a4ef77d694f40c0657ee368000438a687214054b986e8ef96989d3e34ecfa77",
+      "target_sha256": "1205aab89f5ea37cc0f52487c6fcf6d8b6e8a2d0bd4137e0c963715d2d1a6ba9",
+      "unchanged_function_AST": {
+        "frame_from_ring": true,
+        "skin_weights": true,
+        "inverse_skin": true
+      }
+    },
+    {
+      "target": "bindings.py",
+      "source_files": {
+        "research/office_arm_transport_r15_full/attachment_binding.py": "cc50d4c54d4fbdaec30f5a33d55a9a9804ddcf8a3abb397241806b4e2f77052d",
+        "research/cup_contact_reassessment_r10d/inspect_native.py": "4642cdd23f60f33ccbb72520f5ce5f44716ea407f33c34a3ae9e26c160466892"
+      },
+      "target_sha256": "aff4c609e7218abd97c85b3d399baa3c909ed6af109d2ff5dc7d596cc3072c9e",
+      "unchanged_function_AST": {
+        "sub": true,
+        "dot": true,
+        "barycentric": true,
+        "_frame": true,
+        "bind": true,
+        "evaluate": true
+      }
+    },
+    {
+      "target": "field.py",
+      "source": "research/office_arm_transport_r15/swept_arm.py",
+      "source_sha256": "c0655fb71eae70427e50a47cfb80fd51a35c83e6c19bba402a27a14e1028610a",
+      "target_sha256": "d4b3a14ee9afdc0ed014059b214e786659f80036e0c2f7283e8894d7a42a87d4",
+      "unchanged_function_AST": {
+        "_profile": true,
+        "_raw": true,
+        "field": true
+      },
+      "only_change": "Import runtime-only local transport functions"
+    },
+    {
+      "target": "surface.py",
+      "previous_same_folder_sha256": "c8e34bbc68d757c17de72fabf98be249bcbb94cbe04bcefb0232db37ba52758d",
+      "target_sha256": "0180177126efbc23814f9758fc5a2675e9ae564aba9a0a11f68046db1edac743",
+      "unchanged_function_AST": {
+        "_rest_geometry": true,
+        "bind_sections": true,
+        "evaluate_sections": true,
+        "bake": true
+      },
+      "only_change": "Three import paths now refer to the local runtime-only bundle"
+    }
+  ],
+  "all_function_AST_checks_identical": true,
+  "image_inputs": 0,
+  "render_calls": 0,
+  "runtime_file_count": 5
+}
