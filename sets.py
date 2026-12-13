@@ -179,6 +179,9 @@ def panel():
     cam((.36,-1.14,1.488),(0,-.262,1.443),28)
     print('Switch',project((0,-.32,1.198)))
 def build(key):
+    if key=='keyring':
+        from vault import keyring
+        return keyring()
     start(7 if key in ['panel','lawn','shed'] else 5)
     if key in ('triple','double','shed','lawn'):exterior(key)
     elif key[:4]=='work':Garage(int(key[-1]))
