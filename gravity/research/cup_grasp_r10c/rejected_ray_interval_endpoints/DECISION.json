@@ -1,0 +1,17 @@
+{
+  "status": "FAILED_NATIVE_CONTACT_NO_CANARY_APPROVAL",
+  "saved_native_replay_pass": true,
+  "frames": 41,
+  "extrema_m": {
+    "hand_hand": 0.06510254740715027,
+    "risk_7969_hand_hand": 0.04599190503358841,
+    "hand_bowl": 0.027631957083940506
+  },
+  "observed_failure_pattern": "Worst signed-distance vertices are isolated thumb/wrist samples; adjacent mesh vertices are outside. A ray through an exact vertex can return no own-surface hits and the former code skipped the corrective.",
+  "one_final_repair": "Include the known current mesh vertex depth in its own ray interval, rather than trusting triangle ray hits to rediscover a known endpoint. Keep every correction bound unchanged.",
+  "source_sha256": "4495cdee4e5bd46f132bec4c71dc9fde888de517d8410ab042cc611c23ce1b18",
+  "native_scene": "cup_grasp_r10c_check/final_native_41/cup_grasp_r10c_native.blend",
+  "native_scene_sha256": "ed20a428f6e99ee6de5c3e9fd26bceee5eb6b182f75a65bcbea5742a863cd337",
+  "G1": false,
+  "G2": false
+}

@@ -1,0 +1,72 @@
+--- a/gravity/volumetric/cup_fx.py
++++ b/gravity/volumetric/cup_fx.py
+@@ -15,7 +15,7 @@
+ import bpy
+ from mathutils import Euler,Vector
+ 
+-VERSION='gravity_cup_native_fx_spill_candidate_3'
++VERSION='gravity_cup_native_fx_spill_full_parent_candidate_r10c'
+ FRAME_START,FRAME_END=7954,7994
+ CONFIG={
+     'steam_color':'f7ecd8','steam_opacity':.23,'steam_radius':.0020,
+@@ -141,7 +141,10 @@
+     last=1+(rings-2)*segments
+     for i in range(segments):faces.append((last+i,bottom,last+(i+1)%segments))
+     mesh=bpy.data.meshes.new('CupLocalHazeClosedBoundary');mesh.from_pydata(vertices,[],faces);mesh.update()
+-    obj=bpy.data.objects.new('CupLocalHaze_NativeVolumeCandidate',mesh);collection.objects.link(obj);obj.parent=parent
++    counter=bpy.data.objects.new('CupHazeParentScaleCompensation',None)
++    collection.objects.link(counter);counter.parent=parent
++    counter['gravity_fx_role']='native_haze_parent_scale_compensation'
++    obj=bpy.data.objects.new('CupLocalHaze_NativeVolumeCandidate',mesh);collection.objects.link(obj);obj.parent=counter
+     obj.scale=config['haze_radii'];_camera_only(obj)
+     mat=bpy.data.materials.new('CupOptionalAnalyticHaze');mat.use_nodes=True
+     nodes,links=mat.node_tree.nodes,mat.node_tree.links;nodes.clear()
+@@ -365,11 +368,16 @@
+     if isinstance(frame,bool) or frame!=int(frame) or not FRAME_START<=frame<=FRAME_END:
+         raise ValueError('Cup FX source scope is7954--7994 only')
+     frame=int(frame);c=fx['config'];onset=_onset(frame)
+-    rotation=Euler(stage['bowl_euler'],'XYZ').to_quaternion()
+-    scale=tuple(float(v) for v in fx['bowl_root'].scale)
+-    if min(scale)<=0 or max(scale)-min(scale)>1e-5:
+-        raise ValueError('Cup FX currently requires a positive uniform bowl scale')
+-    up=rotation.inverted() @ Vector((0,0,1));up/=scale[0]
++    bpy.context.view_layer.update()
++    parent_matrix=fx['root'].matrix_world.copy()
++    basis=parent_matrix.to_3x3()
++    if abs(basis.determinant())<1e-9:
++        raise ValueError('Cup FX needs an invertible native parent transform')
++    # The complete actual parent transform owns the steam rise. A rotation
++    # inverse alone cannot compensate a shallow elliptical vessel scale.
++    up=basis.inverted() @ Vector((0,0,1))
++    rotation=parent_matrix.to_quaternion()
++    scale=parent_matrix.to_scale()
+     for stream in fx['streams']:
+         x,y,height,period,offset=stream['identity']
+         phase=((frame-FRAME_START)/period+offset)%1.
+@@ -390,7 +398,17 @@
+     fx['rim_gain'].outputs[0].default_value=c['rim_opacity']*onset
+     if keyframe:_key(fx['rim_gain'].outputs[0],'default_value',frame)
+     if fx['haze']:
+-        obj,gain=fx['haze'];obj.location=fx['steam_origin']+up*.10
++        obj,gain=fx['haze']
++        counter=obj.parent
++        # Current FX root is identity beneath the native bowl's R*S. This
++        # separate scale compensator gives R*S*S^-1*R^-1*D = D, preserving
++        # the world-upright haze ellipsoid without a sheared object matrix.
++        columns=[basis.col[i].normalized() for i in range(3)]
++        if any(abs(columns[i].dot(columns[j]))>1e-5 for i in range(3) for j in range(i+1,3)):
++            raise ValueError('Haze parent contains unsupported affine shear')
++        counter.location=fx['steam_origin']
++        counter.scale=tuple(1./q for q in scale)
++        obj.location=rotation.inverted() @ Vector((0.,0.,.10))
+         obj.rotation_mode='QUATERNION';obj.rotation_quaternion=rotation.inverted()
+         h=stage['required_hatch'];delta=Vector(stage['bowl_position'])-Vector(h['center'])
+         transfer=_smooth(.40,.62,delta.dot(Vector(h['normal'])))
+@@ -398,6 +416,7 @@
+         if keyframe:
+             _key(gain.outputs[0],'default_value',frame)
+             for path in ('location','rotation_quaternion'):_key(obj,path,frame)
++            for path in ('location','scale'):_key(counter,path,frame)
+     if keyframe:fx['keyed_frames'].add(frame)
+     return {'frame':frame,'onset':onset,'steam_opacities':[s['gain'].outputs[0].default_value for s in fx['streams']],
+             'rim_opacity':fx['rim_gain'].outputs[0].default_value,

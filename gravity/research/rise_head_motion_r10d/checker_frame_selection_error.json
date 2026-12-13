@@ -1,0 +1,38 @@
+{
+  "schema": "gravity.rise.r10d-head-checker-error.v1",
+  "status": "CHECKER_FRAME_SELECTION_ERROR_NOT_SCENE_REGRESSION",
+  "original_checker_sha256": "7e39e8cfa5b68e23cab3a8036cf73d3dd38b6ec8692475863ed28bfd4a09a509",
+  "corrected_checker_sha256": "d7eca0bbd1c832e9b29e287517548af3ce1dd5328e4ea1270e789680938378d9",
+  "failed_assertion": "AssertionError: (8074, 'art visibility')",
+  "cause": "pose_after replay returned rows but left the live scene at8058; the visibility comparison loop did not reset the scene to each row frame.",
+  "prior_completed_assertions": {
+    "native_rig_pose_frames": 60,
+    "native_art_states": 17,
+    "first_last_art_frames": [
+      8058,
+      8074
+    ],
+    "finite_vertices": true,
+    "reprojection_design_px_less_than": 0.01,
+    "relative_area_error_less_than": 1e-05,
+    "inverse_skin_determinant_at_least": 0.08,
+    "bind_coordinate_m_less_than": 8.0,
+    "neck_overlap_design_px_range": [
+      1.4220000000000184,
+      1.4249999999999972
+    ]
+  },
+  "preserved_stdout_ending": [
+    "HEAD_NATIVE_GEOMETRY frame8073 vertices93765 neck_overlap1.4220336914062557",
+    "HEAD_NATIVE_GEOMETRY frame8074 vertices94818 neck_overlap1.4220000000000184",
+    "Info: Saved native_head_phase_check.blend",
+    "Read blend: native_head_phase_check.blend",
+    "AssertionError: (8074, 'art visibility')"
+  ],
+  "candidate_modified_for_correction": false,
+  "runtime_modified_for_correction": false,
+  "scene_rebaked": false,
+  "cancelled_rebuild": "A redundant rebuild was started after fixing the checker, then interrupted before any save or completed art bake; the already saved scene was reused instead.",
+  "replacement_check": "reload_saved_candidate.py uses exact saved native keys, sets each inspected frame, and verifies60 forward/reverse poses plus17 art states without rebuilding or rendering.",
+  "no_visual_or_gate_claim": true
+}

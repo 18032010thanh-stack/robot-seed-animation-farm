@@ -1,0 +1,59 @@
+--- a/gravity/character_native.py
++++ b/gravity/character_native.py
+@@ -7,6 +7,7 @@
+ from math import sin, cos, pi, hypot
+ from tools2 import tx, ease, at
+ from head_native import draw_head
++from rise_head_track import source_head_xy
+ from native_canvas import _triangles, _area
+ 
+ INK='090817'
+@@ -190,11 +191,17 @@
+     """Measured screen landmarks converted to the shared chamber camera."""
+     h=at(frame,(8058,526.5,181.5,57),(8074,534.75,198,56.88),(8087,537.5,211.25,56.88),
+          (8098,539.5,217.5,57.5),(8117,543.5,221.75,58.12))
++    # Shared source-space head phase also drives the volumetric Skull target.
++    original_head_xy=h[:2]
++    h=(*source_head_xy(frame,original_head_xy),h[2])
++    head_motion_delta=(h[0]-original_head_xy[0],h[1]-original_head_xy[1])
+     load=late_load_offsets(frame)
+     h=(h[0],h[1]+load['head_y'],h[2])
+     camera=wide_camera(frame)
+     h=(*_world(frame,*h[:2]),h[2]*camera[2]/960)
+-    return camera,{'Skull':h,'Hip':(449,313,1),
++    # Retain the preexisting torso warp while the whole head/neck advances.
++    body_reference_delta=tuple(v*camera[2]/960 for v in head_motion_delta)
++    return camera,{'Skull':h,'HeadMotionDelta':body_reference_delta,'Hip':(449,313,1),
+         'KneeL':(399,288,1),'KneeR':(531,294,1),
+         'FootL':(409,349,1),'FootR':(482,349,1)}
+ 
+@@ -267,7 +274,9 @@
+ def draw_character(p,frame,controls):
+     if not 8058<=frame<=8117:
+         raise ValueError('This repaired crouch drawing is scoped to source 8058–8117')
+-    hx,hy,r=controls['Skull'];dx=hx-539.5;dy=hy-217.5
++    hx,hy,r=controls['Skull']
++    head_motion_delta=controls.get('HeadMotionDelta',(0.,0.))
++    dx=hx-539.5-head_motion_delta[0];dy=hy-217.5-head_motion_delta[1]
+     load=late_load_offsets(frame)
+     # Observed silhouette anchors: the loaded fist moves differently from the
+     # descending shoulder. Hidden anatomical joint positions are not assumed.
+--- a/gravity/volumetric/character.py
++++ b/gravity/volumetric/character.py
+@@ -13,6 +13,7 @@
+ 
+ import math
+ from collections import OrderedDict
++from rise_head_track import source_head_xy
+ 
+ import bpy
+ from mathutils import Matrix, Quaternion, Vector
+@@ -156,6 +157,8 @@
+     head_xy = _at(frame,((8058,526.5,181.5),(8074,534.75,198),
+                         (8087,537.5,211.25),(8098,539.5,217.5),
+                         (8117,543.5,221.75)))
++    # Same pure source-space control as the authored V1 head and neck.
++    head_xy = source_head_xy(frame,head_xy)
+     load = (0.,)*5 if frame < 8098 else _at(frame,_LOAD)
+     # The old near/far controls were outer clothing silhouettes, not joint
+     # centers.  R02 places shoulder joints inside the observed sleeve ends.

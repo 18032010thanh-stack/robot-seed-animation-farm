@@ -1,0 +1,30 @@
+{
+  "status": "REJECTED_FULL41_REACH_BAKE",
+  "frame": 7956,
+  "observed_near_hand_section_correction_m": 0.316749,
+  "existing_bound_m": 0.22,
+  "cause": "One fixed palm-dorsal sweep can hit far forearm at a different production-camera ray during reach. Final mesh correction already uses camera rays; section support must use the same geometric visibility convention.",
+  "next_method": "Same native surface support along the production construction ray, preserving section centre projection; do not raise reach bound.",
+  "original_active_path": "research/cup_grasp_r10c/grasp_family.py",
+  "sha256": "a8c6e0f13d548eb55488925a941df4e234dcc49f29cb6434fe916572bff97fc7",
+  "G1": false,
+  "G2": false,
+  "local_render_calls": 0,
+  "subsequent_diagnostic": {
+    "frame": 7956,
+    "kind": "UNNECESSARY_FORCED_FRONT_ORDER_ON_SEPARATED_SOLIDS",
+    "vertex": 837,
+    "semantic": "thumb.1.R weight 0.976819; hand.R weight 0.023181",
+    "obstacle_ray_depth_interval_m": [
+      2.3614470958709717,
+      2.3701944303107263
+    ],
+    "own_ray_depth_interval_m": [
+      2.706561803817749,
+      2.710840716340095
+    ],
+    "requested_unnecessary_correction_m": 0.365394,
+    "bound_unchanged_m": 0.2,
+    "resolution": "Preserve already disjoint back ordering during reach; contact corrective still operates on intersecting intervals."
+  }
+}

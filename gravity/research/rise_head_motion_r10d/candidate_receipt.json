@@ -1,0 +1,200 @@
+{
+  "schema": "gravity.rise.r10d-shared-head-motion-candidate.v1",
+  "status": "FROZEN_ISOLATED_NATIVE_CANDIDATE_REQUIRES_COMBINED_GITHUB_CANARY",
+  "lineage": "AI V1 R11 + R10C authored art and native support; one shared early RISE head-phase correction",
+  "baseline_git_head": "d7938d74de861c0087e78a716741f8c3048afb87",
+  "baseline_actual_run": 49092440361,
+  "baseline_actual_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+  "baseline_source_sha256": {
+    "character_native.py": "fa7f2918482b63cb90eef5ab47a6a1910fb80428be449ed644a369760a3c98cc",
+    "volumetric/character.py": "4848935035e81f946007ab95b4a99297bf6df45f34505228b303d8821ffbab7c",
+    "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+    "volumetric/illustration.py": "e73932846e6ec1080baea8c636bee160e00d556b655d9f43a08030a6bd5d4a21",
+    "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+    "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f",
+    "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+    "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f"
+  },
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "authoritative_prior_diagnostic": "qa/r10m_early_head_motion_diagnostic.json",
+  "actual_motion_review": "qa/r10m_rise_independent_motion_review.json",
+  "candidate_scope": {
+    "first_last_changed_interval": [
+      8058,
+      8074
+    ],
+    "functions_changed": {
+      "character_native.py": [
+        "wide_layout",
+        "draw_character"
+      ],
+      "volumetric/character.py": [
+        "_rise_targets"
+      ]
+    },
+    "shared_helper": "rise_head_track.py",
+    "helper_imports": [
+      "math"
+    ],
+    "phase_family": "Original smoothstep plus one bounded monotonic Gaussian/sine-squared phase pulse centered8066",
+    "whole_head_not_face_only": true,
+    "torso_warp_decoupling": "HeadMotionDelta is subtracted from the body reference; head/curl/face and existing neck bridge use corrected Skull."
+  },
+  "preservation": {
+    "runtime_modified": false,
+    "camera_root_torso_targets_arms_feet_expressions_radius_preserved": true,
+    "protected_source_frames": [
+      8058,
+      8074
+    ],
+    "later_source_range_unchanged": [
+      8074,
+      8117
+    ],
+    "nonhead_non-neck_bone_targets_unchanged_all60": true,
+    "body_warp_reference_restored_all60": true
+  },
+  "fit": {
+    "parameter_fit_frames": [
+      8064,
+      8066
+    ],
+    "model_selection_validation_frames": [
+      8062,
+      8068,
+      8070
+    ],
+    "new_numeric_validation_frames": [
+      8067,
+      8069
+    ],
+    "disclosure": "8068/8070 were excluded from parameter fitting but used to reject a shorter easing family.8067/8069 numerical coordinates were inspected after parameter freeze; their source video images had already been reviewed. No blind-holdout claim.",
+    "errors_2d_design_pixels": [
+      {
+        "frame": 8058,
+        "role": "protected_endpoint",
+        "baseline": 2.470481305957395e-05,
+        "candidate_prediction": 2.470481305957395e-05
+      },
+      {
+        "frame": 8062,
+        "role": "model_selection_validation",
+        "baseline": 0.46008364357708065,
+        "candidate_prediction": 0.4306797325996495
+      },
+      {
+        "frame": 8064,
+        "role": "parameter_fit",
+        "baseline": 2.061794878447069,
+        "candidate_prediction": 0.5833080134391234
+      },
+      {
+        "frame": 8066,
+        "role": "parameter_fit",
+        "baseline": 4.790725397799974,
+        "candidate_prediction": 0.2780644060970437
+      },
+      {
+        "frame": 8067,
+        "role": "new_numeric_validation",
+        "baseline": 4.2018760683881275,
+        "candidate_prediction": 0.4245194542831611
+      },
+      {
+        "frame": 8068,
+        "role": "model_selection_validation",
+        "baseline": 2.7627424092267203,
+        "candidate_prediction": 0.5629564651738896
+      },
+      {
+        "frame": 8069,
+        "role": "new_numeric_validation",
+        "baseline": 1.4876362309110531,
+        "candidate_prediction": 0.6052860185139114
+      },
+      {
+        "frame": 8070,
+        "role": "model_selection_validation",
+        "baseline": 0.14280947721817555,
+        "candidate_prediction": 0.17691396049044272
+      },
+      {
+        "frame": 8074,
+        "role": "protected_endpoint",
+        "baseline": 0.8312409385908129,
+        "candidate_prediction": 0.8312409385908129
+      }
+    ],
+    "min_phase_derivative_per_frame": 8.919526921224996e-08,
+    "source_landmark_uncertainty_design_pixels_approx": 2,
+    "predictions_are_not_new_render_results": true
+  },
+  "native_proof": {
+    "receipt": "native_motion_receipt.json",
+    "receipt_sha256": "a089ab0cef7c10eb4d6ab37806660303a67b049119a99b085c6794bfdc14dd99",
+    "saved_scene_name": "native_head_phase_check.blend",
+    "saved_scene_sha256": "e244caec2a8d90b3db064fc7b34c68415d7c69ec9074fe41e1fb23c770501066",
+    "saved_scene_bytes": 25923147,
+    "pose_frame_count": 60,
+    "art_state_count": 17,
+    "finite_evaluated_art_vertices": 1578753,
+    "maximum_saved_bone_head_error_m": 7.434171249429239e-07,
+    "minimum_control_neck_overlap_design_pixels": 1.4219999999999686,
+    "reloaded_with_scripts_disabled": true,
+    "native_forward_reverse_pose_replay": true,
+    "exact_art_visibility_checked_at_each_live_frame": true,
+    "saved_scene_unchanged": true,
+    "checker_error_receipt": "checker_frame_selection_error.json"
+  },
+  "integration": {
+    "small_diff": "integration.patch",
+    "install_shared_helper_as": "gravity/rise_head_track.py",
+    "root_add_to_driver_source_closures": [
+      "gravity/build_volume.py",
+      "gravity/build_office.py"
+    ],
+    "garment_candidate": "research/rise_art_r10d",
+    "garment_candidate_combined_here": false,
+    "floor_candidate": "research/rise_floor_r10d",
+    "floor_candidate_combined_here": false,
+    "earlier_garment_receipt_preserved_old_head_and_is_not_a_combined_proof": true,
+    "next_required": "Combine authorized R10D garment/floor/head, check source closures and native neckline/cloth interactions, then actual GitHub source-key canary including8066."
+  },
+  "raster_inputs_in_native_scene": 0,
+  "reference_pixels_in_native_scene": 0,
+  "local_render_calls": 0,
+  "gate_decision": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "production_expansion_allowed": false,
+    "final_approved_frames": 0
+  },
+  "limits": [
+    "Numerical validation predicts source motion; only actual render can validate apparent arc/radius/contour.",
+    "Only early17 native art states were baked; all60 rig/camera poses and geometric neck controls were checked.",
+    "No combined R10D art/floor scene is certified by this isolated proof.",
+    "No audio or final-video claim."
+  ],
+  "files_sha256": {
+    "README.md": "3b89c5be2a45021b5061fe48a17ea926de56d24eab89ef90e8e1323dde7144da",
+    "baseline_character_native.py": "fa7f2918482b63cb90eef5ab47a6a1910fb80428be449ed644a369760a3c98cc",
+    "baseline_receipt.json": "26c070e220bb43a324044a379fd0a3034d1e7d03abcd12f3a1fec5deb4fa5c87",
+    "baseline_volumetric_character.py": "4848935035e81f946007ab95b4a99297bf6df45f34505228b303d8821ffbab7c",
+    "character_native.py": "d2fcc0d7fda2acd1fd8364cd219e30fb65e9dfc429eb25f25afa6694d25f98a3",
+    "check_candidate.py": "d7eca0bbd1c832e9b29e287517548af3ce1dd5328e4ea1270e789680938378d9",
+    "checker_frame_selection_error.json": "7faa14c0c153ce79b5b1ab21e32b50a7769c842b8fde1c1f09ed1c0b28008cf8",
+    "fit_receipt.json": "cc79a03ff874fc9c8ad2f1b43c4a82a2dd895c5058fe8ff848f40ba07a40430b",
+    "integration.patch": "9db3cb59b1a61be0db5105cbb614170e1d7564c524b2d715c410cce2ae04cc27",
+    "measure_source.py": "f7b815295b00d09b019931b1ace46497fa0f8094495cb688a2a17797cc0c19f7",
+    "native_motion_receipt.json": "a089ab0cef7c10eb4d6ab37806660303a67b049119a99b085c6794bfdc14dd99",
+    "phase_parameters.json": "ad107cbe4df67cfbdeedd45ced0543e649a9a7b6be8378d47ea464dad54b2ae3",
+    "reload_saved_candidate.py": "f88847e28807db9ab230bb35a6dc87f278ab7cdd9385789292d6d72ca9f6fb0c",
+    "reproduce_phase_fit.py": "ef16fc46e50e29e70405359e7f95f8c542bebe98a8657ccb72b205f07c51f895",
+    "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+    "source_measurements.json": "609fbb7ac69c30838419e294a6e2f90eea6add446a2ed007a76ea2d0dc866c47",
+    "volumetric_character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d"
+  }
+}

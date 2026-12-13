@@ -1,0 +1,982 @@
+{
+  "status": "NATIVE_CANDIDATE_NOT_RENDERED",
+  "family": {
+    "version": "gravity_v1_cup_intrinsic_grasp_r10c_1",
+    "authored_source_frames": [
+      7954,
+      7969,
+      7994
+    ],
+    "native_objects": 10,
+    "vertices": 7836,
+    "faces": 7672,
+    "skin_vertices_per_hand": {
+      "l": 3766,
+      "r": 3766
+    },
+    "retained_v1_support_objects": [
+      "GravityArmHand.L_V1_RETAINED_SUPPORT",
+      "GravityNail1.L_V1_RETAINED_SUPPORT",
+      "GravityNail2.L_V1_RETAINED_SUPPORT",
+      "GravityNail3.L_V1_RETAINED_SUPPORT",
+      "GravityNail4.L_V1_RETAINED_SUPPORT",
+      "GravityArmHand.R_V1_RETAINED_SUPPORT",
+      "GravityNail1.R_V1_RETAINED_SUPPORT",
+      "GravityNail2.R_V1_RETAINED_SUPPORT",
+      "GravityNail3.R_V1_RETAINED_SUPPORT",
+      "GravityNail4.R_V1_RETAINED_SUPPORT"
+    ],
+    "minimum_inverse_skin_determinant": 0.06666026264429092,
+    "build_bake_seconds": 0.8872635839998111,
+    "camera_changed": false,
+    "actor_root_changed": false,
+    "source_image_inputs": 0,
+    "bowl_metric_scale": [
+      0.85,
+      0.85,
+      0.96
+    ],
+    "bowl_projection_centre_preserved": true,
+    "pose_frames": [
+      {
+        "frame": 7954,
+        "tilt_degrees": 0.0,
+        "bowl_camera_depth_offset_m": -0.25,
+        "phase": "wall_presented",
+        "pose_errors": {
+          "bone_head_max_m": 8.153536331835063e-07,
+          "bone_tail_max_m": 8.024520884654677e-07,
+          "arm_reach_m": {
+            "l": 0.0,
+            "r": 0.0
+          }
+        },
+        "surface_support": {
+          "max_ring_correction_m": 0.0,
+          "supported_rings": 0
+        },
+        "over_hand_contact": {
+          "supported_sections": 0,
+          "maximum_contact_layer_m": 0.0
+        },
+        "line_width_px": 2.471644912151664
+      },
+      {
+        "frame": 7969,
+        "tilt_degrees": 0.0,
+        "bowl_camera_depth_offset_m": -0.14,
+        "phase": "front_hold",
+        "pose_errors": {
+          "bone_head_max_m": 1.2909085017778602e-06,
+          "bone_tail_max_m": 1.2982195740829895e-06,
+          "arm_reach_m": {
+            "l": 0.0,
+            "r": 0.0
+          }
+        },
+        "surface_support": {
+          "max_ring_correction_m": 0.044681279544740826,
+          "supported_rings": 51
+        },
+        "over_hand_contact": {
+          "supported_sections": 76,
+          "maximum_contact_layer_m": 0.08686862069771159
+        },
+        "line_width_px": 3.0
+      },
+      {
+        "frame": 7994,
+        "tilt_degrees": 18.0,
+        "bowl_camera_depth_offset_m": 0.0,
+        "phase": "front_hold",
+        "pose_errors": {
+          "bone_head_max_m": 9.076568709722289e-07,
+          "bone_tail_max_m": 9.122626701005677e-07,
+          "arm_reach_m": {
+            "l": 0.0,
+            "r": 0.0
+          }
+        },
+        "surface_support": {
+          "max_ring_correction_m": 0.023616683445087605,
+          "supported_rings": 50
+        },
+        "over_hand_contact": {
+          "supported_sections": 12,
+          "maximum_contact_layer_m": 0.0529817765491287
+        },
+        "line_width_px": 2.553308073845087
+      }
+    ],
+    "status": "CANDIDATE_REQUIRES_NATIVE_SURFACE_AND_GITHUB_IMAGE_GATES"
+  },
+  "measurements": [
+    {
+      "frame": 7954,
+      "baseline": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": null,
+            "visible_finger_vertex_count_in_image": 0,
+            "visible_finger_bbox_center_px": null,
+            "source_manual_cluster_center_px": null,
+            "source_cluster_proxy_error_px": null,
+            "source_absent_hand_in_frame": true,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 1.5062048435211182,
+                  "maximum_signed_gap_m": 1.611918568611145
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.3809239864349365,
+                  "maximum_signed_gap_m": 1.510646104812622
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.384329915046692,
+                  "maximum_signed_gap_m": 1.5268301963806152
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.4160056114196777,
+                  "maximum_signed_gap_m": 1.5516784191131592
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.46259605884552,
+                  "maximum_signed_gap_m": 1.5747871398925781
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.461830973625183,
+                  "maximum_signed_gap_m": 1.5613033771514893
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 1.3809239864349365,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": null,
+            "visible_finger_vertex_count_in_image": 0,
+            "visible_finger_bbox_center_px": null,
+            "source_manual_cluster_center_px": null,
+            "source_cluster_proxy_error_px": null,
+            "source_absent_hand_in_frame": true,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 1.290842056274414,
+                  "maximum_signed_gap_m": 1.3763712644577026
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.139513373374939,
+                  "maximum_signed_gap_m": 1.2841510772705078
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.131993055343628,
+                  "maximum_signed_gap_m": 1.292007565498352
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.1572562456130981,
+                  "maximum_signed_gap_m": 1.309762954711914
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.2014000415802002,
+                  "maximum_signed_gap_m": 1.3271201848983765
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.2966824769973755,
+                  "maximum_signed_gap_m": 1.3877218961715698
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 1.1318453550338745,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            1197.2418594360352,
+            487.2765040397644,
+            1422.1466445922852,
+            646.8657732009888
+          ],
+          "source_visible_bbox_px": [
+            1208,
+            479,
+            1412,
+            650
+          ],
+          "bbox_edge_error_px": [
+            -10.758140563964844,
+            8.276504039764404,
+            10.146644592285156,
+            -3.1342267990112305
+          ],
+          "surface_vertices_visible_before_hands": 117,
+          "surface_vertices_visible_after_hands": 117,
+          "hand_occluded_bowl_vertex_fraction": 0.0
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "candidate": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": null,
+            "visible_finger_vertex_count_in_image": 0,
+            "visible_finger_bbox_center_px": null,
+            "source_manual_cluster_center_px": null,
+            "source_cluster_proxy_error_px": null,
+            "source_absent_hand_in_frame": true,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 1.5870987176895142,
+                  "maximum_signed_gap_m": 1.673470139503479
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.4122827053070068,
+                  "maximum_signed_gap_m": 1.5894955396652222
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.407185673713684,
+                  "maximum_signed_gap_m": 1.614830732345581
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.4222255945205688,
+                  "maximum_signed_gap_m": 1.6373716592788696
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.4604467153549194,
+                  "maximum_signed_gap_m": 1.6532665491104126
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.5245784521102905,
+                  "maximum_signed_gap_m": 1.6282789707183838
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 1.407185673713684,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": null,
+            "visible_finger_vertex_count_in_image": 0,
+            "visible_finger_bbox_center_px": null,
+            "source_manual_cluster_center_px": null,
+            "source_cluster_proxy_error_px": null,
+            "source_absent_hand_in_frame": true,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 1.3779211044311523,
+                  "maximum_signed_gap_m": 1.4391510486602783
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.1509877443313599,
+                  "maximum_signed_gap_m": 1.3746659755706787
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.1429306268692017,
+                  "maximum_signed_gap_m": 1.3875195980072021
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.167083740234375,
+                  "maximum_signed_gap_m": 1.394658088684082
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.2097362279891968,
+                  "maximum_signed_gap_m": 1.3984850645065308
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 1.3592379093170166,
+                  "maximum_signed_gap_m": 1.4457731246948242
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 1.1429306268692017,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            1201.5704727172852,
+            481.89472675323486,
+            1414.4325256347656,
+            651.7589271068573
+          ],
+          "source_visible_bbox_px": [
+            1208,
+            479,
+            1412,
+            650
+          ],
+          "bbox_edge_error_px": [
+            -6.429527282714844,
+            2.8947267532348633,
+            2.432525634765625,
+            1.7589271068572998
+          ],
+          "surface_vertices_visible_before_hands": 111,
+          "surface_vertices_visible_after_hands": 111,
+          "hand_occluded_bowl_vertex_fraction": 0.0
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "head_clearance": {
+        "l": {
+          "minimum_signed_head_gap_m": 0.9411832094192505,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        },
+        "r": {
+          "minimum_signed_head_gap_m": 0.8231269121170044,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        }
+      },
+      "root_matrix_error": 0.0,
+      "bowl_projection_center_error_px": 0.0001220703125
+    },
+    {
+      "frame": 7969,
+      "baseline": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": [
+              1016.2172698974609,
+              664.4055211544037,
+              1152.6801681518555,
+              756.0396409034729
+            ],
+            "visible_finger_vertex_count_in_image": 362,
+            "visible_finger_bbox_center_px": [
+              1084.4487190246582,
+              710.2225810289383
+            ],
+            "source_manual_cluster_center_px": [
+              1089,
+              729
+            ],
+            "source_cluster_proxy_error_px": 19.32111854244718,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.05664583295583725,
+                  "maximum_signed_gap_m": 0.13892707228660583
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.010631325654685497,
+                  "maximum_signed_gap_m": 0.0676344707608223
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.010941545478999615,
+                  "maximum_signed_gap_m": 0.08045210689306259
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.006586789153516293,
+                  "maximum_signed_gap_m": 0.10726398974657059
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.06214457377791405,
+                  "maximum_signed_gap_m": 0.1338488757610321
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.012682451866567135,
+                  "maximum_signed_gap_m": 0.11304739117622375
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": -0.012741008773446083,
+              "vertices_penetrating_more_than_1mm": 353,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": [
+              1132.0987701416016,
+              652.5513589382172,
+              1275.4230880737305,
+              770.3495049476624
+            ],
+            "visible_finger_vertex_count_in_image": 935,
+            "visible_finger_bbox_center_px": [
+              1203.760929107666,
+              711.4504319429398
+            ],
+            "source_manual_cluster_center_px": [
+              1184,
+              730
+            ],
+            "source_cluster_proxy_error_px": 27.10315100318986,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.06612292677164078,
+                  "maximum_signed_gap_m": 0.12206797301769257
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004740478005260229,
+                  "maximum_signed_gap_m": 0.10421164333820343
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.010752811096608639,
+                  "maximum_signed_gap_m": 0.08629992604255676
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.007328449748456478,
+                  "maximum_signed_gap_m": 0.0779842957854271
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.006669140886515379,
+                  "maximum_signed_gap_m": 0.08551568537950516
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.008204066194593906,
+                  "maximum_signed_gap_m": 0.1320396512746811
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": -0.010752811096608639,
+              "vertices_penetrating_more_than_1mm": 153,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            1124.194450378418,
+            581.4594733715057,
+            1339.4583892822266,
+            757.3887705802917
+          ],
+          "source_visible_bbox_px": [
+            1242,
+            589,
+            1312,
+            765
+          ],
+          "bbox_edge_error_px": [
+            -117.80554962158203,
+            -7.540526628494263,
+            27.458389282226562,
+            -7.611229419708252
+          ],
+          "surface_vertices_visible_before_hands": 105,
+          "surface_vertices_visible_after_hands": 50,
+          "hand_occluded_bowl_vertex_fraction": 0.5238095238095238
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "candidate": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": [
+              1034.4011306762695,
+              636.5892648696899,
+              1177.9307556152344,
+              824.7279185056686
+            ],
+            "visible_finger_vertex_count_in_image": 633,
+            "visible_finger_bbox_center_px": [
+              1106.165943145752,
+              730.6585916876793
+            ],
+            "source_manual_cluster_center_px": [
+              1089,
+              729
+            ],
+            "source_cluster_proxy_error_px": 17.245884450199338,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.11085537821054459,
+                  "maximum_signed_gap_m": 0.17214113473892212
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.00468597374856472,
+                  "maximum_signed_gap_m": 0.11578761041164398
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.0028447345830500126,
+                  "maximum_signed_gap_m": 0.13637802004814148
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004175922367721796,
+                  "maximum_signed_gap_m": 0.14706920087337494
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.03670287877321243,
+                  "maximum_signed_gap_m": 0.16520516574382782
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.0045224991627037525,
+                  "maximum_signed_gap_m": 0.1430874764919281
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 0.0028447345830500126,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": [
+              1109.289207458496,
+              628.4294056892395,
+              1251.7627716064453,
+              818.643541932106
+            ],
+            "visible_finger_vertex_count_in_image": 996,
+            "visible_finger_bbox_center_px": [
+              1180.5259895324707,
+              723.5364738106728
+            ],
+            "source_manual_cluster_center_px": [
+              1184,
+              730
+            ],
+            "source_cluster_proxy_error_px": 7.33797789098756,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.1259421855211258,
+                  "maximum_signed_gap_m": 0.18709763884544373
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004467986058443785,
+                  "maximum_signed_gap_m": 0.13914966583251953
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004659220110625029,
+                  "maximum_signed_gap_m": 0.13106517493724823
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004914811812341213,
+                  "maximum_signed_gap_m": 0.13863827288150787
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.01557204034179449,
+                  "maximum_signed_gap_m": 0.14908024668693542
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.04713663458824158,
+                  "maximum_signed_gap_m": 0.19167786836624146
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 0.004467986058443785,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            1094.802360534668,
+            579.3410861492157,
+            1324.7473526000977,
+            794.8210680484772
+          ],
+          "source_visible_bbox_px": [
+            1242,
+            589,
+            1312,
+            765
+          ],
+          "bbox_edge_error_px": [
+            -147.19763946533203,
+            -9.658913850784302,
+            12.747352600097656,
+            29.821068048477173
+          ],
+          "surface_vertices_visible_before_hands": 123,
+          "surface_vertices_visible_after_hands": 66,
+          "hand_occluded_bowl_vertex_fraction": 0.46341463414634143
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "head_clearance": {
+        "l": {
+          "minimum_signed_head_gap_m": 0.009396628476679325,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        },
+        "r": {
+          "minimum_signed_head_gap_m": 0.08369999378919601,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        }
+      },
+      "root_matrix_error": 1.7881393432617188e-07,
+      "bowl_projection_center_error_px": 0.00018310546875
+    },
+    {
+      "frame": 7994,
+      "baseline": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": [
+              856.8771171569824,
+              810.8818781375885,
+              972.5811767578125,
+              910.4023844003677
+            ],
+            "visible_finger_vertex_count_in_image": 869,
+            "visible_finger_bbox_center_px": [
+              914.7291469573975,
+              860.6421312689781
+            ],
+            "source_manual_cluster_center_px": [
+              916,
+              855
+            ],
+            "source_cluster_proxy_error_px": 5.783486207493952,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.04792923107743263,
+                  "maximum_signed_gap_m": 0.1432615965604782
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.011504122987389565,
+                  "maximum_signed_gap_m": 0.05920367315411568
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.010856629349291325,
+                  "maximum_signed_gap_m": 0.07734397053718567
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.006622470915317535,
+                  "maximum_signed_gap_m": 0.10618428140878677
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.0630558431148529,
+                  "maximum_signed_gap_m": 0.1346621811389923
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.013086323626339436,
+                  "maximum_signed_gap_m": 0.10161633044481277
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": -0.013086323626339436,
+              "vertices_penetrating_more_than_1mm": 375,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": [
+              987.6879501342773,
+              820.3539329767227,
+              1105.462989807129,
+              921.6240495443344
+            ],
+            "visible_finger_vertex_count_in_image": 999,
+            "visible_finger_bbox_center_px": [
+              1046.5754699707031,
+              870.9889912605286
+            ],
+            "source_manual_cluster_center_px": [
+              1032,
+              843
+            ],
+            "source_cluster_proxy_error_px": 31.556741857308605,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.06517434120178223,
+                  "maximum_signed_gap_m": 0.13304045796394348
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.007911048829555511,
+                  "maximum_signed_gap_m": 0.11801502853631973
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.0077664111740887165,
+                  "maximum_signed_gap_m": 0.09299839287996292
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.006762228440493345,
+                  "maximum_signed_gap_m": 0.077896349132061
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.005749378353357315,
+                  "maximum_signed_gap_m": 0.07627380639314651
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": -0.012677904218435287,
+                  "maximum_signed_gap_m": 0.12240269780158997
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": -0.012677904218435287,
+              "vertices_penetrating_more_than_1mm": 151,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            869.7377014160156,
+            697.1175062656403,
+            1138.674545288086,
+            919.9656236171722
+          ],
+          "source_visible_bbox_px": [
+            888,
+            738,
+            1115,
+            854
+          ],
+          "bbox_edge_error_px": [
+            -18.262298583984375,
+            -40.88249373435974,
+            23.674545288085938,
+            65.96562361717224
+          ],
+          "surface_vertices_visible_before_hands": 168,
+          "surface_vertices_visible_after_hands": 125,
+          "hand_occluded_bowl_vertex_fraction": 0.25595238095238093
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "candidate": {
+        "hands": {
+          "l": {
+            "visible_finger_bbox_px": [
+              862.0797729492188,
+              777.9975664615631,
+              979.1575241088867,
+              927.3209971189499
+            ],
+            "visible_finger_vertex_count_in_image": 935,
+            "visible_finger_bbox_center_px": [
+              920.6186485290527,
+              852.6592817902565
+            ],
+            "source_manual_cluster_center_px": [
+              916,
+              855
+            ],
+            "source_cluster_proxy_error_px": 5.1779219743393,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.11670854687690735,
+                  "maximum_signed_gap_m": 0.19185884296894073
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004843480885028839,
+                  "maximum_signed_gap_m": 0.12377240508794785
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.0037687502335757017,
+                  "maximum_signed_gap_m": 0.14958100020885468
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.020599454641342163,
+                  "maximum_signed_gap_m": 0.16463196277618408
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.05600099638104439,
+                  "maximum_signed_gap_m": 0.18571843206882477
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.005069687496870756,
+                  "maximum_signed_gap_m": 0.1557530015707016
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 0.0037687502335757017,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          },
+          "r": {
+            "visible_finger_bbox_px": [
+              971.7470169067383,
+              764.8972070217133,
+              1089.0769958496094,
+              913.9270162582397
+            ],
+            "visible_finger_vertex_count_in_image": 993,
+            "visible_finger_bbox_center_px": [
+              1030.4120063781738,
+              839.4121116399765
+            ],
+            "source_manual_cluster_center_px": [
+              1032,
+              843
+            ],
+            "source_cluster_proxy_error_px": 3.92360378057631,
+            "source_absent_hand_in_frame": false,
+            "actual_surface_contact": {
+              "semantic_pads": {
+                "GravityPadPalm": {
+                  "evaluated_surface_vertices": 97,
+                  "minimum_signed_gap_m": 0.1098954975605011,
+                  "maximum_signed_gap_m": 0.16442370414733887
+                },
+                "GravityPadFinger1": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004707639105618,
+                  "maximum_signed_gap_m": 0.15993839502334595
+                },
+                "GravityPadFinger2": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004207691643387079,
+                  "maximum_signed_gap_m": 0.13902544975280762
+                },
+                "GravityPadFinger3": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004676452372223139,
+                  "maximum_signed_gap_m": 0.12011288851499557
+                },
+                "GravityPadFinger4": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004607680253684521,
+                  "maximum_signed_gap_m": 0.11124182492494583
+                },
+                "GravityPadThumb": {
+                  "evaluated_surface_vertices": 219,
+                  "minimum_signed_gap_m": 0.004032287746667862,
+                  "maximum_signed_gap_m": 0.1521681547164917
+                }
+              },
+              "all_hand_surface_vertices_checked": 2765,
+              "minimum_signed_gap_m": 0.003397891530767083,
+              "vertices_penetrating_more_than_1mm": 0,
+              "status": "MEASURED_EXISTING_AND_CANDIDATE_SURFACES_NOT_CONTACT_APPROVAL"
+            }
+          }
+        },
+        "bowl": {
+          "visible_bbox_px": [
+            899.8923110961914,
+            725.2821493148804,
+            1122.5049591064453,
+            907.0434004068375
+          ],
+          "source_visible_bbox_px": [
+            888,
+            738,
+            1115,
+            854
+          ],
+          "bbox_edge_error_px": [
+            11.892311096191406,
+            -12.717850685119629,
+            7.5049591064453125,
+            53.04340040683746
+          ],
+          "surface_vertices_visible_before_hands": 164,
+          "surface_vertices_visible_after_hands": 91,
+          "hand_occluded_bowl_vertex_fraction": 0.44512195121951215
+        },
+        "comparison_limit": "Visible mesh bbox centre is a proxy for the manually annotated nail/finger cluster, with 15px source uncertainty; no visual PASS."
+      },
+      "head_clearance": {
+        "l": {
+          "minimum_signed_head_gap_m": 0.3927973508834839,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        },
+        "r": {
+          "minimum_signed_head_gap_m": 0.4103013873100281,
+          "vertices_inside_head_over_1mm": 0,
+          "checked_hand_vertices": 2765
+        }
+      },
+      "root_matrix_error": 2.2351741790771484e-07,
+      "bowl_projection_center_error_px": 0.00013647875839232116
+    }
+  ],
+  "local_render_calls": 0,
+  "scene_scope": "ACTOR_PROP_ONLY_NO_FINAL_SCENE_CLAIM",
+  "saved_scene_sha256": "7bf0ab9f482bd4622650223153fed86873b5534bf376edf365095b2795359d30",
+  "source_modules": {
+    "grasp_family.py": "5d01cfc5bf813271fdce89942f8cfec2c70ba8206b9526f2b88ec8a0b6b367b3",
+    "profile_cage.py": "9d4e949db6b0456b75efed4255cdb40ba0a36224cecee09bb39a534fdb379f6d",
+    "check_native.py": "9267e85654ee3bf619f85ee48ac0bf65e9a843ca94cf22952baa82852563b0e0"
+  }
+}
