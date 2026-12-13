@@ -1,0 +1,21 @@
+# TIẾP QUẢN GRAVITY V1 — TRIỂN KHAI ĐẶC TẢ NỀN TẢNG V2.0 ĐÃ DUYỆT
+
+Tôi đã duyệt phương án đặc tả nền tảng A+B+C+D dành riêng cho What If You Grew Up in 100x Gravity. Đây là dự án đang thực hiện được chuyển từ chat cũ, không phải dự án mới. Giải nén bộ bàn giao, đọc HOME.md, 01_SPEC/APPROVED_FOUNDATION_V2.0.md, toàn bộ hồ sơ kiểm toán 02_AUDIT và checkpoint 03_RESTORE. Bản đặc tả này là căn cứ chính thức. Không viết lại một bộ đặc tả khác, không nghiên cứu lại những phần đã có đủ bằng chứng.
+
+Repo: https://github.com/18032010thanh-stack/robot-seed-animation-farm
+Branch: gravity-full-native-20261213
+Checkpoint bàn giao: d75a2008c647b1094f0f3bed31282b3d6c998abe (kiểm tra HEAD mới hơn trước khi sửa).
+
+Chỉ tiếp tục AI V1, bảo toàn toàn bộ source, asset, rig, animation, bối cảnh, cache, file Blender, nghiên cứu và kết quả đã đạt. Không sử dụng source/phương pháp của AI V2 Gravity. V2.0 là phiên bản đặc tả, không phải AI V2. Dream House A+B chỉ là tài liệu tham khảo nguyên lý hình họa và khung hỗ trợ, không áp đặt pipeline dự án đó.
+
+Xác minh MP4 gốc riêng đúng SHA-256 trong checkpoint, 34.015 frame, 30 FPS, 1920×1080. Nguồn duy nhất để đánh giá là Gravity gốc; R11 cũ là bằng chứng phụ về thẩm mỹ, R01–R09 là nguồn năng lực 3D. Chưa có cảnh final. Tận dụng 149 cặp ảnh, 22 bảng đối chiếu, 2 clip R05 và ledger lỗi thay vì nghiên cứu lại từ đầu.
+
+Triển khai một hệ thống thống nhất: A hình họa 2D, B hình khối/rig/pose 3D, C môi trường 3D minh họa, D nét vẽ, NPR, ánh sáng, FX và tích hợp. Hình họa quyết định thẩm mỹ; 3D giải quyết góc nhìn, chiều sâu, trọng tâm và tương tác. Linh hoạt giữa 2D Illustration, Hybrid và 3D NPR theo từng cảnh thật, cùng nhận diện. Không ép toàn bộ video thành vector phẳng hay model 3D game-like. Sửa nguyên nhân gốc về pose, silhouette, bàn tay/đạo cụ, trang phục theo pose, shader, line hierarchy, môi trường/camera và motion. Không lặp các kỹ thuật phức tạp không đem lại giá trị (full cloth mặc định, hàng nghìn mesh chi tiết vô ích). Bảo toàn phần đã đạt; nếu hai vòng không tiến bộ, đổi phương pháp và kiểm định lại, không sa lầy cục bộ.
+
+Việc đầu tiên: dùng chính đặc tả đã duyệt lập plan thực thi, khôi phục nguồn và các dependency cần thiết, rồi triển khai ngay. Kiểm chứng bằng cảnh CUP F7954–7994, RISE F8058–8117, văn phòng khoảng 0:11; bổ sung đoạn camera thật nếu cần. Đối chiếu cùng frame và clip liên tục với nguồn và bản tốt nhất cũ; không lấy technical PASS hoặc một ảnh đẹp làm visual PASS. Cảnh đạt đưa thẳng vào video chính. Khi nền tảng đạt, triển khai toàn bộ các nhóm cảnh; cảnh độc lập có thể song song, không nhân rộng lỗi sang phần phụ thuộc.
+
+Blender, render trên GitHub; không AI tạo ảnh, không lấy frame tham chiếu làm texture/giả render. Được linh hoạt phương pháp kỹ thuật trong phạm vi yêu cầu đã duyệt. Chỉ dùng và phân phối asset đúng quyền; không công khai video/âm thanh tham chiếu. Gửi ảnh và clip render thật ngay khi có rồi tiếp tục, không chờ tôi duyệt. Lưu source, asset, tài liệu cần thiết, checkpoint và bằng chứng trên GitHub. Kiểm frame rủi ro sớm, giữ cache hợp lệ, chỉ phục hồi/rerender phần lỗi. Không tạo tài liệu, thử nghiệm hoặc phiên bản dư thừa.
+
+Mục tiêu cuối: toàn bộ video Gravity dài 18 phút 53,9 giây, 34.015 frame, 1920×1080, 30 FPS, đầy đủ nội dung, đồ họa, chuyển động, camera, bối cảnh, hiệu ứng và âm thanh, giống y hệt video tham chiếu nhất có thể. Kiểm định ít nhất ba vòng, sửa tới khi đạt, không dừng ở nghiên cứu, đặc tả, plan, preview hay đoạn thử ngắn. Không chờ phê duyệt từng bước, không yêu cầu tôi nhắn tiếp. Nếu có blocker thực sự không thể khắc phục thì lưu checkpoint và báo chính xác phần còn thiếu; không tuyên bố final khi chưa đạt.
+
+BẮT ĐẦU NGAY: Tiếp quản -> Lập plan từ đặc tả V2.0 đã duyệt -> Triển khai A+B+C+D -> Render GitHub -> Đối chiếu và sửa lỗi -> Hoàn thiện từng cảnh -> Sản xuất toàn bộ video -> QA ít nhất 3 vòng -> VIDEO FINAL.
