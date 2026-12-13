@@ -22,6 +22,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libsm6 libxi6 libxrender1 libgl1 libegl1 libxkbcommon0 libcairo2 fonts-dejavu-core libxxf86vm1
           PY=$(ls -d /opt/hostedtoolcache/Python/3.11.*/x64/bin/python3 | tail -1)
           "$PY" -m venv .env
           .env/bin/pip install --disable-pip-version-check -q 'numpy<2' bpy==4.3.0 cairocffi pillow opencv-python-headless==4.11.0.86

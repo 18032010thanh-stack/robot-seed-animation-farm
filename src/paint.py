@@ -26,7 +26,8 @@ def draw(f,width,part):
    c.save();city(c,f);c.restore()
  c.save();plate(f,part)(c,f,part);c.restore()
  s.flush()
- return np.frombuffer(s.get_data(),np.uint8).reshape((height,width,4))
+ from optics import optics
+ return optics(np.frombuffer(s.get_data(),np.uint8).reshape((height,width,4)),f,part,width)
 
 def check(f,w,filename):
  from PIL import Image
