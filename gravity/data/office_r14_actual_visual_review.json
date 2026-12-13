@@ -1,0 +1,491 @@
+{
+  "schema": "gravity.office.actual-visual-review.v1",
+  "version": "OFFICE_R14_11KEY_ACTUAL_REVIEW",
+  "source_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_commit": "543df703a8667ed26575f330b48471fc4667aa26",
+  "github_run": 49098244508,
+  "native_driver_source_id": "98332a1192cb0378653494f4ce99be4ab06d278e9ca9e0e79c1dffcd05e4a6ed",
+  "actual_render_backend": "Blender Cycles CPU on GitHub Actions",
+  "local_render_invoked": false,
+  "frames": [
+    309,
+    311,
+    316,
+    319,
+    321,
+    330,
+    335,
+    340,
+    346,
+    350,
+    354
+  ],
+  "artifact_integrity": {
+    "receipt": "gravity/qa/office_r14_native_outputs_verified.json",
+    "all11_png_and_native_receipt_hashes_verified": true,
+    "all6_batch_zip_api_digest_verified": true,
+    "saved_native_scenes": 11,
+    "native_source_commit_and_id_match": true,
+    "reference_images_in_git": false
+  },
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "full46_actual_authorized": false
+  },
+  "overall": "R14 has clear structural, pose/view and FX-spread gains over R13. Important furniture/layout, temporal light, fragment and art-direction errors remain; a separate native FX occlusion defect is proven. Eleven sparse actual stills do not establish continuous motion or final scene quality.",
+  "rejected_shortcuts": [
+    "Do not mark semantic contact passed solely because numerical grip residual is small.",
+    "Do not mark all FX visible because actor head/limb ray probes pass.",
+    "Do not add a face to the source-consistent rear protagonist head at316.",
+    "Do not repair incorrect furniture correspondence with extra painted shadows.",
+    "Do not replace event-specific light response with repeated static yellow strips.",
+    "Do not infer a physical sole emitter or nonprojective source camera from sparse appearance/fit evidence."
+  ],
+  "systemic_priorities": [
+    {
+      "priority": "P0",
+      "code": "D_ENTRY_TRAIL_STRUCTURAL_OCCLUSION",
+      "evidence_frames": [
+        309
+      ],
+      "cause": "Entry-trail depth remained 5.6 while the revised actor stage at F309 is 3.80638766; upper curve rays intersect the native window/architecture first. Actor-only visibility probes did not cover FX extent.",
+      "repair": "Solve event/trail staging with the actual camera and architectural depth, preserving source curve and intended near/far ordering. Add representative curve samples to the saved-scene visibility audit.",
+      "modules": [
+        "gravity/illustrated_office.py",
+        "gravity/data/office_309_354.json"
+      ],
+      "pass_criteria": "Both source incoming curves appear with correct extent/line hierarchy in the exact actual F309 image, with native saved-scene rays reporting no unintended architecture blocker.",
+      "regressions": [
+        309,
+        310,
+        311,
+        312
+      ]
+    },
+    {
+      "priority": "P0",
+      "code": "AB_SEMANTIC_JAW_GRIP_AND_FACE_OCCLUSION",
+      "evidence_frames": [
+        330,
+        335
+      ],
+      "cause": "Root peer review identifies a low/inside-neck grip target and arm plane that put the hero forearm across the protagonist face. A small distance to that authored target is not a semantic contact proof.",
+      "repair": "Root-owned isolated study of one anatomical jaw-side grip target and shared arm plane across the three observed pose families; retain bone lengths and real depth, with no hand hiding or view-facing face patch.",
+      "modules": [
+        "gravity/office_actors.py",
+        "gravity/data/office_actors_309_354.json"
+      ],
+      "pass_criteria": "Exact actual source comparisons show the observed hand-to-jaw side, forearm contour and visible facial features across F316/F330/F350 families, alongside saved replay reach/contact checks.",
+      "regressions": [
+        316,
+        321,
+        330,
+        335,
+        350,
+        354
+      ]
+    },
+    {
+      "priority": "P1",
+      "code": "C_FURNITURE_IDENTITY_AND_BANK_LAYOUT",
+      "evidence_frames": [
+        321,
+        330,
+        335,
+        354
+      ],
+      "cause": "A fit to selected structural and prop anchors did not establish complete bank topology or the identity of the large near foreground elements. Existing repeated bank layout produces the wrong partition orientation and foreground occlusion.",
+      "repair": "Track neutral chair/partition/table features through adjacent source frames, preserve verified identities, and reconstruct only supported real furniture groups. Keep actor depth proof and avoid masking a wrong structure with painted shadows.",
+      "modules": [
+        "gravity/illustrated_office.py",
+        "gravity/data/office_309_354.json"
+      ],
+      "pass_criteria": "Shared geometry has the observed bank/divider orientation and near/mid/far overlap in source321,330,335 and354 without per-key visibility patches.",
+      "regressions": [
+        309,
+        316,
+        319,
+        321,
+        326,
+        330,
+        335,
+        340,
+        350,
+        354
+      ]
+    },
+    {
+      "priority": "P1",
+      "code": "D_TIMED_LIGHT_RECEIVER_STATE",
+      "evidence_frames": [
+        309,
+        316,
+        319,
+        321,
+        330,
+        335,
+        346,
+        350,
+        354
+      ],
+      "cause": "One common soft field, fixed lit-row fixture state and sparse beam phase cannot reproduce the distinct baseline illumination, angular event beams, local receiver contrast and changing fixture appearance.",
+      "repair": "Use the existing native material family to separate baseline window/desk light from the source-timed event. Control receiver response, angular boundaries, soft wash and fixture appearance coherently; retain real surface/depth anchoring and do not restore periodic yellow strips.",
+      "modules": [
+        "gravity/illustrated_office.py",
+        "gravity/data/office_309_354.json"
+      ],
+      "pass_criteria": "Exact actuals reproduce the shape and contrast of warm/cool light regions and fixture states at baseline, onset, peak and late phases. Add F331 or F332 to actual canary because R14 misses the peak contrast interval.",
+      "regressions": [
+        309,
+        316,
+        318,
+        321,
+        330,
+        332,
+        335,
+        340,
+        346,
+        350,
+        354
+      ]
+    },
+    {
+      "priority": "P1",
+      "code": "D_FRACTURE_GRAPH_AND_FRAGMENT_HIERARCHY",
+      "evidence_frames": [
+        316,
+        319,
+        321,
+        350,
+        354
+      ],
+      "cause": "The authored graph and six rough large-pane contours are too sparse and uniform; wire expansion alone does not supply the observed late branching, visible filled triangles and stroke/face hierarchy.",
+      "repair": "Distinguish wall-bound fracture, released native panes and wire particles with a common event timeline; solve shape/depth/motion/material hierarchy together from source semantics.",
+      "modules": [
+        "gravity/illustrated_office.py",
+        "gravity/data/office_309_354.json"
+      ],
+      "pass_criteria": "Native actual onset and late frames show the observed branch/large-face arrangement, wire dispersion and depth relationships without reference textures or reference-frame output.",
+      "regressions": [
+        316,
+        318,
+        319,
+        321,
+        350,
+        352,
+        354
+      ]
+    },
+    {
+      "priority": "P1",
+      "code": "CD_CITY_CLOUD_AND_ENVIRONMENT_LINE_HIERARCHY",
+      "evidence_frames": [
+        309,
+        340,
+        346,
+        350,
+        354
+      ],
+      "cause": "Native skyline height distribution is too even and window dots too regular; broad smooth cloud patches do not reproduce source massing/tonal variation. Some close environment borders have character-like weight.",
+      "repair": "Retain the true exterior depth but author the observed city tower cluster hierarchy and cloud contours/pigment using native geometry/curves/materials. Use source L4 edge weights on near furniture, distinct from L1 character contours.",
+      "modules": [
+        "gravity/illustrated_office.py",
+        "gravity/data/office_309_354.json"
+      ],
+      "pass_criteria": "Exact source/actual comparison agrees in primary cloud/tower masses, visual near/far hierarchy and furniture edge weight across the shared camera families.",
+      "regressions": [
+        309,
+        316,
+        330,
+        340,
+        350,
+        354
+      ]
+    }
+  ],
+  "supporting_evidence": {
+    "source_temporal_light": "gravity/research/office_r15/source_light_event_observations.json",
+    "native_entry_trail": "gravity/research/office_r15/r14_entry_trail_saved_visibility.json",
+    "baseline_review": "gravity/data/office_r13_actual_visual_review.json"
+  },
+  "evidence": [
+    {
+      "frame": 309,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000309.png",
+      "source_sha256": "0e58ca8b22c4f27a65d0628e3558a459e396f8f5a65563227db9af2fc60fe3ca",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000309.png",
+      "actual_sha256": "bd4605b5f9653cfb38a644397be6955e8c5b166809b3a594b07d52f676e691a0",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The tiny actor pair remains present; several full and clipped fixture corners and major window anchors are closer to the source.",
+          "The lower native curved incoming trail is visible over much of its length."
+        ],
+        "remaining": [
+          "The upper incoming curve is missing. The saved GitHub scene ray probe confirms structural blockers 1.80–2.62 m before the authored trail; this is not simply a weak-alpha effect.",
+          "Selective warm light on pane/pillar edges, desks and floors is too weak. Cloud shapes remain broad cutouts and the city has a uniform dotted rooftop band.",
+          "Near furniture proportions, arms and pigment remain different despite some improved anchors."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 311,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000311.png",
+      "source_sha256": "95009030b68b58538566a4384140d21df5c5ecc8ee4b9ecec493529616965501",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000311.png",
+      "actual_sha256": "f42173f9ece24b12b6460533e58fdf87f0910b88ee5c46abdf9b55e4bae95756",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The source partial-entry phase contains visible native feet at the top border; the camera and fixture geometry remain continuous."
+        ],
+        "remaining": [
+          "Native foot overlap and boot silhouette are still different from the compact mixed protagonist/hero source silhouette.",
+          "The baseline selective warm illumination and near/far material hierarchy remain weak."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 316,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000316.png",
+      "source_sha256": "4ba19ca94f1016a64a135b6524643dad4c2f412bed0aa22a0acb8bdd88607981",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000316.png",
+      "actual_sha256": "7093a221e07d3e49ac121726271083fa1541e73fa34796714b5b2cc42fa6b642",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "Both complete actors remain in front of the glazing and chairs without the former structural head/torso cutoffs.",
+          "Short hero hair and compact leg staging improve the pair. The protagonist's blank rear head is source-consistent and must not be given an invented face.",
+          "The connected wall-bound pane fracture and open fragments begin on the source phase."
+        ],
+        "remaining": [
+          "The native fracture graph remains uniformly thin and sparse relative to the source branch hierarchy.",
+          "The source ceiling fan and stronger selected warm surfaces are not reproduced by the current soft field.",
+          "Lamp/chair/table detail and broader floor0 arrangement remain different; numeric actor visibility alone does not establish source silhouette or semantic grip."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 319,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000319.png",
+      "source_sha256": "c564a5c21502ce5e299e9de0c8c86012a83959ac4dcbc151383f15e6d9447d73",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000319.png",
+      "actual_sha256": "6fdedba8ac317b3a44587967c8791db7c82aeccb29e86f3d1e18b3b992e97ee5",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "Native released pane outlines and some colored faces now exist; the actor descent and fragment onset remain present."
+        ],
+        "remaining": [
+          "The two near source ceiling fixtures are lavender/dark from F318, but their native surfaces remain white under the static lit-row pattern.",
+          "Released glass has too few edges and the wrong face choices/placement; the dense source branching and line hierarchy are not reproduced.",
+          "Source light boundaries and frame-dependent warm/cool contrast remain much stronger and differently shaped."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 321,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000321.png",
+      "source_sha256": "3ac790c916e8b645af7352479b68e59b8a8b2d433d61a2b84e56377d96f17fb4",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000321.png",
+      "actual_sha256": "d10e46a41e1c09536f08acfa1b45b5ee7e09b9a4c1bc6a47e192654b3d9a6f63",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The pair continues down through the lower border, and actual native glass pieces include filled faces rather than wire-only output."
+        ],
+        "remaining": [
+          "The source large opaque foreground partition/block entering from the left is absent. A shared identity/layout solve is needed rather than extra decorative marks.",
+          "The native late fracture/pane configuration has fewer, thinner edges and different large triangular faces than the source.",
+          "The near fixtures remain incorrectly white, and the angular ceiling/light response and city depth hierarchy differ."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 330,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000330.png",
+      "source_sha256": "a986f55f9d7c6671c9dfc9ec1acb0281e9f2a459a98c1a691e921226f4cd93b6",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000330.png",
+      "actual_sha256": "e25c8dcaf9285afd4105bde967a9f48bd8d8f3a3831e71dd664bdfac79ec76cb",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The corridor return wall and its plaque are now present, replacing the false open-office/exterior region.",
+          "The hero reads from the rear with short hair, improved toe direction and a more compact leg pose; complete heads remain visible."
+        ],
+        "remaining": [
+          "The source broad angular ceiling fan already exists here, while R14 is comparatively flat. F335 has a native fan, so this defect includes timing/anchoring rather than total absence of the feature.",
+          "The very large near chair, plant scale/placement, desk groups and partitions differ from the source.",
+          "Root's actor crop review finds the hero forearm across too much of the protagonist face and the hand target low/inside the neck; near-zero numerical grip residual does not prove the observed jaw-side contact."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 335,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000335.png",
+      "source_sha256": "e0ec206af3cc7f8267ad61c62bc5d5e7c67c093d34b4fbb3f9abe50dc12e3770",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000335.png",
+      "actual_sha256": "2a76e3165aceb64992ea373ce269419986794b3eb875cd5cfa3eaa0e87e0259f",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The corridor wall/40-sign context remains present and the native ceiling fan is visible on this later phase.",
+          "Actor identity and compact hero pose gains continue across the corridor family."
+        ],
+        "remaining": [
+          "The source foreground divider is nearly aligned along the view; the native bank/divider crosses diagonally with different surrounding furniture. This is a layout/correspondence issue.",
+          "The fan shape/receiver palette remain different, and the sparse key set has skipped the strongest source blue/warm phase at F331–333.",
+          "The protagonist face/hero forearm occlusion still requires the shared semantic grip correction being studied by root."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 340,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000340.png",
+      "source_sha256": "d23c7fb61a789f849aaaa31aa459db118647552e67f21e4c2bd8874bf6c29a27",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000340.png",
+      "actual_sha256": "bee236a13f17a0e5ceb34079b35d67477d36e819690c8c14f64cf52ab2bd41c9",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The empty lower-room phase stays empty.",
+          "The false middle lower column from R13 is removed, leaving the observed glazing open; several near fixture corners and main right structural anchors are closer."
+        ],
+        "remaining": [
+          "Source clouds have finer irregular silhouette/tonal hierarchy; native clouds remain large smooth patches.",
+          "City massing remains too even with a regular dotted facade field.",
+          "Lamp/table/partition details, pigment and the baseline warm light on selected surfaces are still different."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 346,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000346.png",
+      "source_sha256": "d0deb5a380fe8e2526da672ab522f07fab0aaed16fbd5448b0e64ffce09d920e",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000346.png",
+      "actual_sha256": "ae5ab4aa3f38d982365ace4e2909839ba51f968fd8acf5e8f529e627b44c3355",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The partial legs enter at the correct phase, and the false middle column does not return.",
+          "Major right column and first fixture positions remain close to the measured source landmarks."
+        ],
+        "remaining": [
+          "Partial foot overlap and heel/boot contours still differ despite the corrected toe direction.",
+          "The source narrow diagonal warm wedge on the right column is absent or ineffective; native baseline illumination is too flat.",
+          "Some near prop silhouettes and table relationships differ, and the city/cloud art remains visibly generic."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 350,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000350.png",
+      "source_sha256": "d1962e64d37685f88d0f510e11c2ef673626ba3fa41cc250d129b9c9358cd1cb",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000350.png",
+      "actual_sha256": "8a3121e2de75802f69244d6b1d2559455ffb7c410862d8280c342f163332d8b8",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "Both heads and halo remain visible; the previous ceiling blocker does not return.",
+          "Hero hair/boot direction and compact leg pose improve; wider open fragments now surround the pair.",
+          "The false column behind the pair is absent and glazing remains open."
+        ],
+        "remaining": [
+          "The source angular warm/shadow fan converges around the collision/hero region, while native combines an oversized regular soft glow and differently anchored bands.",
+          "The source right column is brightly warm on its visible face; the native column remains comparatively gray.",
+          "The near divider/table assembly and edge weight differ; some native foreground borders are much heavier than source L4 edges.",
+          "Wire topology, material hierarchy and actor cape/overlap still differ even though spread and visibility improved."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    },
+    {
+      "frame": 354,
+      "pending": false,
+      "source": "/workspace/scratch/0caf86e1af75/private_qa/office_r14_pairs/REFERENCE_F000354.png",
+      "source_sha256": "597dcce49bd58fcd3e8be26d643e1ce3c587bb45ec2448f6e563ea9d865147bf",
+      "actual": "/workspace/scratch/0caf86e1af75/artifacts/office_r14/OFFICE_R14_FRAME_000354.png",
+      "actual_sha256": "6cf8146ca3931b009287ce2a6ae005a5ef8fb9d1aedf82fe1e245e47e563d926",
+      "size": [
+        1920,
+        1080
+      ],
+      "reviewed": true,
+      "findings": {
+        "gains": [
+          "The new opaque near architectural face at the left now follows the source edge/clipping closely and does not create the old false middle column.",
+          "Wire fragments spread substantially beyond the pair instead of collapsing around the body.",
+          "A broad soft ceiling wash is present, and the foreground desk front now reads deep blue."
+        ],
+        "remaining": [
+          "The wire arrangement still has fewer, more uniform thin edges and different topology/dispersion from the source.",
+          "Native ceiling wash and retained angular bands have different position/extent/contrast, and the strong source warm floor pool is weak or absent.",
+          "The foreground desk bank, lamp positions and divider shape/material details still differ despite closer broad parallax.",
+          "Source city/tower hierarchy and cloud pigment are not reproduced."
+        ]
+      },
+      "review_method": "Exact zero-based source frame and GitHub native actual, full frame at common scale; additional actor crop/root peer review where explicitly attributed."
+    }
+  ]
+}
