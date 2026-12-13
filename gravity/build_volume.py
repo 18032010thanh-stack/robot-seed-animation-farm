@@ -74,6 +74,22 @@ def build_scene(shot,fx_scope):
             default_thickness=.027 if obj==actor['head'] else .022
             add_outline(obj,obj.get('gravity_outline_thickness_hint',default_thickness))
     face=build_face(actor['head'],mats,radius=.57)
+    if shot=='cup':
+        from volumetric.cup_stage import cup_state
+        from volumetric.props import build_bowl
+        from volumetric.hatch import build_hatch,carve_aperture
+        staging=cup_state(fx_scope[0])
+        aperture=carve_aperture(room['objects'],staging['required_hatch'])
+        hatch=build_hatch(scene,staging['required_hatch'],mats)
+        if not aperture.get('changed_objects'):
+            raise RuntimeError('Cup hatch requires an actual opening in the chamber wall')
+        hatch['stats']['wall_aperture_carved']=True
+        bowl=build_bowl(mats)
+        actor['bowl']=bowl
+        room['stats']['cup_aperture']=aperture
+        room['stats']['cup_hatch']=hatch.get('stats',{'status':'CANDIDATE_NOT_REVIEWED'})
+        room['stats']['cup_bowl']={'nominal_dimensions':list(bowl['nominal_dimensions']),
+                                  'status':bowl['status'],'limitations':bowl['limitations']}
     lights=[_light(scene,'Warm chamber key',(-3,-4,7),650,3,(1,.83,.61)),
             _light(scene,'Cool chamber fill',(4,-1,4),160,4,(.48,.60,1))]
     scene['candidate_status']='NOT_VISUALLY_APPROVED'
@@ -86,6 +102,15 @@ def build_scene(shot,fx_scope):
 
 def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
     scene.frame_set(frame)
+    if shot=='cup':
+        from volumetric.cup_stage import cup_state
+        from volumetric.props import set_bowl_pose
+        staging=cup_state(frame)
+        actor['rig'].location=staging['actor_offset']
+        actor['rig'].rotation_mode='XYZ'
+        actor['rig'].rotation_euler=(0,0,staging['actor_yaw'])
+        set_bowl_pose(actor['bowl']['root'],staging['bowl_position'],staging['bowl_euler'])
+        actor['cup_staging']=staging
     set_pose(actor,frame,shot=shot)
     set_expression(face,frame,shot=shot)
     set_camera(camera,frame,shot=shot)
@@ -95,7 +120,9 @@ def _frame_state(scene,camera,actor,face,frame,shot,keyframe=False):
         for bone in rig.pose.bones:
             for path in ('location','rotation_quaternion','rotation_euler','scale'):
                 bone.keyframe_insert(data_path=path,frame=frame,group=bone.name)
-        for obj in (rig,camera,actor['head']):
+        keyed_objects=[rig,camera,actor['head']]
+        if shot=='cup':keyed_objects.append(actor['bowl']['root'])
+        for obj in keyed_objects:
             for path in ('location','rotation_euler','rotation_quaternion','scale'):
                 obj.keyframe_insert(data_path=path,frame=frame)
         for path in ('lens','shift_x','shift_y'):
@@ -124,6 +151,7 @@ def _structure(scene,camera,actor,room):
             'camera_type':camera.data.type,'camera_lens':camera.data.lens,
             'head_projected_pixel':projected_pixel(scene,camera,centre),
             'native_room':room['stats'],'external_reference_images':0,
+            'pose_evaluated_max_head_error':actor.get('pose_residuals',{}).get('evaluated_bone_head_max'),
             'visual_status':'NOT_REVIEWED','motion_status':'NOT_REVIEWED',
             'limitations':['candidate geometry and depth need source comparison',
                            'floor contact AO implemented; directional cast shadow pass still pending',
@@ -170,6 +198,10 @@ def main():
         _frame_state(scene,camera,actor,face,frame,args.shot)
         receipt=dict(structure,frame=frame,source_seconds=frame/30)
         receipt['head_projected_pixel']=projected_pixel(scene,camera,actor['head'].matrix_world.translation)
+        receipt['pose_goal_residuals']=dict(actor.get('pose_residuals',{}))
+        if args.shot=='cup':
+            receipt['cup_stage']=actor['cup_staging']
+            receipt['hand_bowl_contact_status']='NOT_VISUALLY_APPROVED'
         if not args.build_only:
             scene.render.filepath=str(args.out.resolve()/f'frame_{frame:06d}.png')
             t=time.perf_counter();bpy.ops.render.render(write_still=True)

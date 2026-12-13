@@ -1,0 +1,1044 @@
+{
+  "schema": "gravity-foundation-qa/2",
+  "round": "R02b",
+  "review_date": "2026-12-13",
+  "review_timezone": "Asia/Bangkok",
+  "reviewer_role": "style_evidence",
+  "status": "GRAPHICS_FAIL_ALL_10_KEYS",
+  "final_approval": false,
+  "source_reference": {
+    "title": "What If You Grew Up in 100x Gravity",
+    "sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "frame_basis": "zero-based global source frame",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "recovery_receipt": "gravity/qa/source_recovery_20261213.json",
+    "reference_pixels_used_as_render": false
+  },
+  "render_provenance": {
+    "run_id": 49068192228,
+    "run_url": "https://github.com/18032010thanh-stack/robot-seed-animation-farm/actions/runs/49068192228",
+    "commit": "27ed7b06f75dd87b1415e84e5b4da5eb4751f7fe",
+    "render_source_code_sha256": "4934eec02b6ba78686d83831056cf4a68b3d298579daf16d0311a7f14bb1a21d",
+    "runtime": "Blender4.3.2",
+    "renderer": "CYCLES",
+    "device": "CPU",
+    "samples": 16,
+    "size": [
+      1920,
+      1080
+    ],
+    "picture_fps": 30,
+    "actual_png_byte_hashes_matched_frame_receipts": true,
+    "render_scope": "10 selected keys within8058-8117; not a continuous clip or completed scene"
+  },
+  "review_scope": {
+    "keys_reviewed": 10,
+    "comparison_boards": [
+      {
+        "path": "private_qa/R02B_SOURCE_COMPARE_1.jpg",
+        "sha256": "359de444beecde748cca2ed5861133208d029a0e90a09285c7800a73b34978af",
+        "size": [
+          1920,
+          2870
+        ],
+        "rows": [
+          8058,
+          8066,
+          8074,
+          8083,
+          8087
+        ],
+        "reviewed_all_rows": true
+      },
+      {
+        "path": "private_qa/R02B_SOURCE_COMPARE_2.jpg",
+        "sha256": "1421086d207084ec5a9a71c8741d6a82a59b6bd265051c4b1f7113c51f7ac5df",
+        "size": [
+          1920,
+          2870
+        ],
+        "rows": [
+          8093,
+          8098,
+          8103,
+          8110,
+          8117
+        ],
+        "reviewed_all_rows": true
+      }
+    ],
+    "full_resolution_images_inspected": [
+      8058,
+      8117
+    ],
+    "source_and_render_compared_same_frame": true,
+    "numeric_similarity_scores": "NOT_COMPUTED",
+    "temporal_claim_limit": "The broad expression/FX phase is visible at individual sampled keys only. No continuous animation, audio or full-video pass follows."
+  },
+  "keys": [
+    {
+      "source_frame": 8058,
+      "source_seconds": 268.6,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 1,
+      "board_row": 1,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008058.png",
+      "png_sha256": "b0a1565c5c03405d3392c8f5f93e0cc8772cdfcec385a57debb5e56b8ef2fb4a",
+      "png_bytes": 2476318,
+      "receipt": "private_qa/volume_r02b_b001/outputs/volume-4934eec02b6ba786/F008058.json",
+      "receipt_head_center_px": [
+        1052.9634475708008,
+        359.86788511276245
+      ],
+      "render_seconds": 41.83517065199999,
+      "reviewed_at": "comparison board; additional full-resolution inspection for8058/8117",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "Early pant mouth, heavy eyes, cheek marks and temple drops are present. The R02 semantic mapping makes the large drop smaller and closer to the silhouette than R01.",
+        "Torso/collar and hand placement do not reproduce the source lean and garment silhouette; the centre hem forms an angular downward shape.",
+        "Floor circles and long cracks are missing; warm rim is weaker than source."
+      ]
+    },
+    {
+      "source_frame": 8066,
+      "source_seconds": 268.8666666666667,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 1,
+      "board_row": 2,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008066.png",
+      "png_sha256": "c06b488ba23a5a6ccc28cb055c0ac995812f3a6a57e06aa5c87dcf6507b27b17",
+      "png_bytes": 2477009,
+      "receipt": "private_qa/volume_r02b_b001/outputs/volume-4934eec02b6ba786/F008066.json",
+      "receipt_head_center_px": [
+        1061.0626602172852,
+        377.33099699020386
+      ],
+      "render_seconds": 42.00477793899995,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "Early pant phase is still present at this sampled key.",
+        "Candidate torso and neckline remain more upright/angular than the source, with a different hand/forearm overlap and garment drape.",
+        "The common floor and rim failures persist; a still key does not establish motion timing."
+      ]
+    },
+    {
+      "source_frame": 8074,
+      "source_seconds": 269.1333333333333,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 1,
+      "board_row": 3,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008074.png",
+      "png_sha256": "691d7f0f1785639b55eed0ada912c6a1fa99de027fda3ed74998c90f703604aa",
+      "png_bytes": 2485106,
+      "receipt": "private_qa/volume_r02b_b001/outputs/volume-4934eec02b6ba786/F008074.json",
+      "receipt_head_center_px": [
+        1069.13818359375,
+        394.74602222442627
+      ],
+      "render_seconds": 43.202153906000035,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "Grit teeth, inward brows, red vein and sparse body particles are present at this key.",
+        "The source shirt spans and hangs between the limbs differently; candidate lap/hem and exposed neck are visibly different.",
+        "Facial foreshortening, source warm edge light and floor/contact remain unapproved."
+      ]
+    },
+    {
+      "source_frame": 8083,
+      "source_seconds": 269.43333333333334,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 1,
+      "board_row": 4,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008083.png",
+      "png_sha256": "184bb4c5460390f6363b756bebb76da7dafda15c2bf6243a2b8b19949c5b178b",
+      "png_bytes": 2501439,
+      "receipt": "private_qa/volume_r02b_b002/outputs/volume-4934eec02b6ba786/F008083.json",
+      "receipt_head_center_px": [
+        1073.177375793457,
+        415.8653926849365
+      ],
+      "render_seconds": 47.150260321000005,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "Dense body particles are visible in both source and candidate at this key.",
+        "The underlying candidate torso/thigh/hem silhouette differs, so matching the broad particle phase does not establish correct overlap or interaction.",
+        "Floor divisions and long cracks remain lost, while the raised contact patch has an overly dark outline in places."
+      ]
+    },
+    {
+      "source_frame": 8087,
+      "source_seconds": 269.56666666666666,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 1,
+      "board_row": 5,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008087.png",
+      "png_sha256": "e9245a3e6a9a8aa9b205f8df672647f82e9ee591dba6fb2fb5600ba5a8386592",
+      "png_bytes": 2505505,
+      "receipt": "private_qa/volume_r02b_b002/outputs/volume-4934eec02b6ba786/F008087.json",
+      "receipt_head_center_px": [
+        1074.3524551391602,
+        422.0097327232361
+      ],
+      "render_seconds": 46.71967841000003,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "A partial chalk-bone drawing appears with particles in both images.",
+        "The retained 2D drawing overlaps a differently shaped body; its anatomical relationship and depth role still require review after pose/garment correction.",
+        "Head/torso balance, warm rim and floor detail do not meet source match."
+      ]
+    },
+    {
+      "source_frame": 8093,
+      "source_seconds": 269.76666666666665,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 2,
+      "board_row": 1,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008093.png",
+      "png_sha256": "83f9a056d39879edb0ac33cd01d04f3ca9caf70ca153771dfe14e965bfebe28c",
+      "png_bytes": 2508363,
+      "receipt": "private_qa/volume_r02b_b002/outputs/volume-4934eec02b6ba786/F008093.json",
+      "receipt_head_center_px": [
+        1076.5387344360352,
+        430.7295083999634
+      ],
+      "render_seconds": 47.19242639800001,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "Chalk bones and the beginning annotation are present at the sampled source event.",
+        "Candidate hands/forearms, torso hem and knee coverage do not match the source silhouette; white graphic placement alone is not a pose pass.",
+        "The same floor-layer and lighting failures remain blocking."
+      ]
+    },
+    {
+      "source_frame": 8098,
+      "source_seconds": 269.93333333333334,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 2,
+      "board_row": 2,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008098.png",
+      "png_sha256": "3433fa0e5f7691da7045bb443041a98354f047b48b469110a4be6f738f18e45f",
+      "png_bytes": 2511538,
+      "receipt": "private_qa/volume_r02b_b003/outputs/volume-4934eec02b6ba786/F008098.json",
+      "receipt_head_center_px": [
+        1078.1997299194336,
+        437.3557448387146
+      ],
+      "render_seconds": 46.23773201699987,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "The x50 label, downward arrows, chalk bones and grit face are present.",
+        "The candidate anatomy/garment silhouette remains different beneath those retained graphics, including lap/hem shape and forearm overlap.",
+        "Source floor circles and branching cracks are absent from the converted floor; rim and right-side facial light are too weak."
+      ]
+    },
+    {
+      "source_frame": 8103,
+      "source_seconds": 270.1,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 2,
+      "board_row": 3,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008103.png",
+      "png_sha256": "63a7e40e0ade5ef6ecdd948ee780029076e2ad9cb6cb0bacf9c5db358f723f0e",
+      "png_bytes": 2515455,
+      "receipt": "private_qa/volume_r02b_b003/outputs/volume-4934eec02b6ba786/F008103.json",
+      "receipt_head_center_px": [
+        1081.0819244384766,
+        447.09036111831665
+      ],
+      "render_seconds": 45.92847913700007,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "The sampled load pose retains the x50/bone/arrow graphic phase.",
+        "The hem and body silhouette remain low/angular relative to the source and the head/face do not align exactly.",
+        "This key cannot prove the frequency, amplitude or timing of load/shake motion."
+      ]
+    },
+    {
+      "source_frame": 8110,
+      "source_seconds": 270.3333333333333,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 2,
+      "board_row": 4,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008110.png",
+      "png_sha256": "f49ef6bff02116bfd140fd9f009c72e2ec632a696c11528b608c66653c3c0a45",
+      "png_bytes": 2527876,
+      "receipt": "private_qa/volume_r02b_b003/outputs/volume-4934eec02b6ba786/F008110.json",
+      "receipt_head_center_px": [
+        1090.2493286132812,
+        451.338529586792
+      ],
+      "render_seconds": 45.75065549300007,
+      "reviewed_at": "comparison board",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "The x50/bone graphic phase and vertical load streaks near the ground are present in both images.",
+        "Candidate foot-bank contact, garment silhouette and relative graphic/body overlap remain unapproved.",
+        "Floor-layer loss and weaker warm rim persist."
+      ]
+    },
+    {
+      "source_frame": 8117,
+      "source_seconds": 270.56666666666666,
+      "graphics_status": "FAIL",
+      "final_approval": false,
+      "board": 2,
+      "board_row": 5,
+      "actual_png": "private_qa/r02b_keys/GRAVITY_VOLUME_R02B_F008117.png",
+      "png_sha256": "48cffc38586c3cadb3fdcd3626452dc18bbf71f40a10176d25bda849719539d1",
+      "png_bytes": 2517501,
+      "receipt": "private_qa/volume_r02b_b004/outputs/volume-4934eec02b6ba786/F008117.json",
+      "receipt_head_center_px": [
+        1095.7382583618164,
+        454.0340852737427
+      ],
+      "render_seconds": 42.558808166999995,
+      "reviewed_at": "comparison board; additional full-resolution inspection for8058/8117",
+      "blocking_groups": [
+        "floor_layer_order",
+        "body_garment_contact",
+        "source_rim_and_shading"
+      ],
+      "observations": [
+        "The return to weary heavy eyes and open pant mouth is present.",
+        "Quantified whole-head offset is (+8.738,+10.534)px against the provided source centre; separate semantic-feature residuals remain after the proposed 3D target correction.",
+        "Near-eye height, far-brow width, rim strength and right-face shading still differ; the same garment/floor/contact failures remain."
+      ]
+    }
+  ],
+  "graphics_groups": [
+    {
+      "id": "floor_layer_order",
+      "severity": "blocking",
+      "status": "FAIL",
+      "observed": "Broad faint source floor circles/grid and long branching cracks disappear after volume conversion. Raised contact-bank zigzag and later scratches can remain.",
+      "confirmed_root_cause": "Normalized camera-ray offsets at each vertex bend wide polygon layers relative to small stroke triangles. At the inspected pixels the opaque floor order1105 lies in front of later strokes, causing real layer inversion. This is distinct from the earlier rational-UV correction.",
+      "confidence": "high at the four inspected rays",
+      "repair": "Front-anchored camera-centred homothety plus actual post-transform depth for homogeneous UVs.",
+      "repair_validation": "In-memory plane/order proof and ray tests; actual GitHub canary still required."
+    },
+    {
+      "id": "head_pose_target",
+      "severity": "major",
+      "status": "FAIL_AT_MEASURED_FINAL_KEY",
+      "observed": "At8117 the projected head centre is1095.738,454.034 versus source target1087,443.5; much facial displacement follows the head as a group.",
+      "confirmed_root_cause": "Head still used linear image-Y to world-Z while other joint fitting removes camera drift and respects perspective.",
+      "repair": "Fit head centre as one3D control using _fit_depth(*_source_point(frame,hx,hy+load),0), retaining the same spherical head and facial rig.",
+      "repair_validation": "Proposed world target projects to1087.000008,443.500021 in the actual R02b camera. Not rendered yet."
+    },
+    {
+      "id": "body_garment_contact",
+      "severity": "blocking",
+      "status": "FAIL",
+      "observed": "Torso lean, neckline/collar, sleeve/forearm overlap, lap/hem and knee coverage differ across the ten boards. Candidate hem is angular/low; some contact-bank outlines are excessively black.",
+      "cause_status": "Geometry/garment construction and rig silhouette fitting remain incomplete; the pose-history bug was fixed separately and does not explain away these visible mismatches.",
+      "repair": "Root/character owner to correct garment root, hem, collar and limb coverage in the shared volumetric mesh; maintain evaluated pose/bake invariants.",
+      "repair_validation": "Pending R03 actual renders; no silhouette pass recorded."
+    },
+    {
+      "id": "face_surface_identity",
+      "severity": "major",
+      "status": "PARTIAL_PROGRESS_NOT_APPROVED",
+      "observed": "R02 semantic anchors improve the temple drop and early face relative to R01, but8117 retains vertical residuals after group correction, an over-tall near eye and narrow far brow.",
+      "repair": "Hold shared face.py unchanged through head-target correction; inspect R03 and camera-relative head pitch before adjusting semantic feature dimensions. Preserve one head across rise/cup.",
+      "repair_validation": "Measurements and in-memory projections included below; no new face render pass."
+    },
+    {
+      "id": "source_rim_and_shading",
+      "severity": "major",
+      "status": "FAIL",
+      "observed": "Warm rim is too thin/weak and the lit/right part of the face too dark. Cloth edge light and surface treatment also differ.",
+      "repair": "Material/light calibration separate from facial geometry or joint-position compensation.",
+      "repair_validation": "Measured8117 colour samples below; future shader changes not approved here."
+    },
+    {
+      "id": "retained_2d_fx",
+      "severity": "major",
+      "status": "PRESENT_AT_KEYS_NOT_APPROVED",
+      "observed": "Particles, chalk bones, x50/arrows and load streaks occur in the broad expected sampled phases, but the body underneath differs and some overlap/depth relationships remain wrong.",
+      "repair": "Preserve V1 authored event timing/design; reassess anchors and occlusion after body correction, then verify a continuous source-aligned clip.",
+      "repair_validation": "Key presence only; continuous timing not tested."
+    }
+  ],
+  "pose_history_structural_gate": {
+    "status": "PASS_POSE_HISTORY_AND_BAKE",
+    "receipt": "gravity/qa/volume_r02b_pose_history.json",
+    "baseline_frames": 60,
+    "checks": [
+      "reverse_raw",
+      "repeated_raw",
+      "baked_reverse",
+      "baked_forward",
+      "baked_repeated"
+    ],
+    "maximum_actual_error": 1.1246181883879427e-06,
+    "tolerance": 0.0001,
+    "scope": "Explicit pose conversion, evaluated meshes and actual baked action scrubbing on60frames.",
+    "not_equivalent_to": "Source-matching pose, motion quality, anatomy, graphics, or final-video approval."
+  },
+  "floor_diagnosis": {
+    "method": "Loaded actual invalid-R02 F8117 blend for geometry inspection, no render/save; raycast source-authored grid/crack locations. Then undo old normalized offsets in memory and apply camera-centred homothety3e-6, updating UV*w and actual depth. The floor transfer algorithm is the same failed algorithm visible in R02b.",
+    "diagnostic_input_code_sid": "be2802e34f0c6eff (invalid R02 pose; floor-only geometry diagnosis, not a pose/motion acceptance)",
+    "rays": [
+      {
+        "label": "front_arc",
+        "pixel": [
+          711.5834426879883,
+          870.5419367551804
+        ],
+        "ray_layer_count": 8,
+        "old_front_to_back_orders": [
+          1266,
+          1265,
+          1105,
+          1116,
+          1114,
+          1112,
+          1110,
+          1108
+        ],
+        "new_front_to_back_orders": [
+          1266,
+          1265,
+          1116,
+          1114,
+          1112,
+          1110,
+          1108,
+          1105
+        ],
+        "strokes": [
+          {
+            "object": "stroke_01116",
+            "order": 1116,
+            "old_distance_minus_opaque_floor_m": 0.00011613027794865616,
+            "new_distance_minus_opaque_floor_m": -0.00026303677720651564
+          },
+          {
+            "object": "stroke_01114",
+            "order": 1114,
+            "old_distance_minus_opaque_floor_m": 0.0001186018304384362,
+            "new_distance_minus_opaque_floor_m": -0.00021561584229701225
+          },
+          {
+            "object": "stroke_01112",
+            "order": 1112,
+            "old_distance_minus_opaque_floor_m": 0.00012102492037247004,
+            "new_distance_minus_opaque_floor_m": -0.00016716300815833307
+          },
+          {
+            "object": "stroke_01110",
+            "order": 1110,
+            "old_distance_minus_opaque_floor_m": 0.00012320942851484773,
+            "new_distance_minus_opaque_floor_m": -0.00011896103286179738
+          },
+          {
+            "object": "stroke_01108",
+            "order": 1108,
+            "old_distance_minus_opaque_floor_m": 0.00012481239486117346,
+            "new_distance_minus_opaque_floor_m": -7.221410899216352e-05
+          }
+        ]
+      },
+      {
+        "label": "floor_ellipse",
+        "pixel": [
+          1285.7487487792969,
+          815.3573316335678
+        ],
+        "ray_layer_count": 7,
+        "old_front_to_back_orders": [
+          1266,
+          1265,
+          1105,
+          1123,
+          1122,
+          1120,
+          1121
+        ],
+        "new_front_to_back_orders": [
+          1266,
+          1265,
+          1123,
+          1122,
+          1121,
+          1120,
+          1105
+        ],
+        "strokes": [
+          {
+            "object": "stroke_01123",
+            "order": 1123,
+            "old_distance_minus_opaque_floor_m": 0.00011427322228030334,
+            "new_distance_minus_opaque_floor_m": -0.0004688571107323014
+          },
+          {
+            "object": "stroke_01122",
+            "order": 1122,
+            "old_distance_minus_opaque_floor_m": 0.00011624036453028452,
+            "new_distance_minus_opaque_floor_m": -0.0004424928950612639
+          },
+          {
+            "object": "stroke_01120",
+            "order": 1120,
+            "old_distance_minus_opaque_floor_m": 0.00011822806879102643,
+            "new_distance_minus_opaque_floor_m": -0.0003899709954851005
+          },
+          {
+            "object": "stroke_01121",
+            "order": 1121,
+            "old_distance_minus_opaque_floor_m": 0.00011822806879102643,
+            "new_distance_minus_opaque_floor_m": -0.00041530359231245484
+          }
+        ]
+      },
+      {
+        "label": "long_crack_left",
+        "pixel": [
+          518.2571983337402,
+          801.1688590049744
+        ],
+        "ray_layer_count": 4,
+        "old_front_to_back_orders": [
+          1266,
+          1265,
+          1105,
+          1130
+        ],
+        "new_front_to_back_orders": [
+          1266,
+          1265,
+          1130,
+          1105
+        ],
+        "strokes": [
+          {
+            "object": "stroke_01130",
+            "order": 1130,
+            "old_distance_minus_opaque_floor_m": 9.602759900673163e-05,
+            "new_distance_minus_opaque_floor_m": -0.0006746319898578435
+          }
+        ]
+      },
+      {
+        "label": "long_crack_right",
+        "pixel": [
+          1259.9362564086914,
+          772.6035583019257
+        ],
+        "ray_layer_count": 4,
+        "old_front_to_back_orders": [
+          1266,
+          1265,
+          1105,
+          1130
+        ],
+        "new_front_to_back_orders": [
+          1266,
+          1265,
+          1130,
+          1105
+        ],
+        "strokes": [
+          {
+            "object": "stroke_01130",
+            "order": 1130,
+            "old_distance_minus_opaque_floor_m": 9.832298988143862e-05,
+            "new_distance_minus_opaque_floor_m": -0.000699167845796822
+          }
+        ]
+      }
+    ],
+    "max_plane_deviation_after_homothety_m": 4.128980636390611e-07,
+    "transparent_max_bounces": 128,
+    "rational_design_uv_error_px_approx": 0.00014,
+    "front_anchored_variant": {
+      "status": "analytical_extension_of_in_memory_ray_test; no new full build or render",
+      "definition": "s(order)=1+(M-order)*k; M=max current Canvas canvas_order; k=3e-6",
+      "previous_definition": "s_old(order)=1-order*k",
+      "difference": "s=s_old+M*k: each original plane remains planar and parallel, projection from the design camera unchanged, and relative ray-layer distance gaps/order unchanged in exact arithmetic.",
+      "physical_placement": "Highest-order paint plane is at the original physical surface; all lower paint layers lie behind it relative to design camera. Floor z=-camera_z*(M-order)*k. This removes the old positive paint stack that occluded a real hatch mounted at the physical wall plane.",
+      "uv_requirement": "Compute actual new design_depth after the anchored transform and store UV times that depth.",
+      "remaining_gate": "Cycles alpha accumulation/contact and oblique hatch frame rays require actual GitHub render or dedicated structural ray checks; no visual PASS asserted."
+    },
+    "private_receipts": [
+      "floor_layer_diagnosis.json",
+      "floor_layer_homothety_diagnosis.json"
+    ],
+    "gate": "STRUCTURAL_LAYER_ORDER_CONFIRMED; VISUAL_CANARY_PENDING"
+  },
+  "face_head_measurement": {
+    "frame": 8117,
+    "in_memory_projection_only": true,
+    "old_head_world": [
+      0.6350001692771912,
+      5.587935447692871e-08,
+      1.2824997901916504
+    ],
+    "new_head_world": [
+      0.5913068056106567,
+      0.0,
+      1.3348593711853027
+    ],
+    "head_delta_world": [
+      -0.043693363666534424,
+      -5.587935447692871e-08,
+      0.052359580993652344
+    ],
+    "head_before_pixel": [
+      1095.7382583618164,
+      454.0340852737427
+    ],
+    "head_after_pixel": [
+      1087.0000076293945,
+      443.5000205039978
+    ],
+    "features": {
+      "eye_near": {
+        "before_bbox": [
+          1091.5307235717773,
+          447.22657442092896,
+          1125.8381652832031,
+          471.6710042953491
+        ],
+        "after_bbox": [
+          1082.2649002075195,
+          436.0590147972107,
+          1116.6115951538086,
+          460.53112506866455
+        ],
+        "center_delta_px": [
+          -9.246196746826172,
+          -11.153719425201416
+        ]
+      },
+      "vein": {
+        "before_bbox": [
+          1035.8581924438477,
+          383.00708770751953,
+          1055.0824356079102,
+          399.6920585632324
+        ],
+        "after_bbox": [
+          1026.6993713378906,
+          371.9709777832031,
+          1045.9002685546875,
+          388.61326932907104
+        ],
+        "center_delta_px": [
+          -9.170494079589844,
+          -11.057449579238892
+        ]
+      },
+      "sweat_residual": {
+        "before_bbox": [
+          1005.1357269287109,
+          401.76280975341797,
+          1009.9570083618164,
+          410.43604373931885
+        ],
+        "after_bbox": [
+          996.0528945922852,
+          390.86020946502686,
+          1000.8709716796875,
+          399.5348596572876
+        ],
+        "center_delta_px": [
+          -9.084434509277344,
+          -10.901892185211182
+        ]
+      },
+      "eye_far": {
+        "before_bbox": [
+          1162.4145126342773,
+          449.0126037597656,
+          1186.7532348632812,
+          470.73160886764526
+        ],
+        "after_bbox": [
+          1153.2854461669922,
+          437.9319477081299,
+          1177.738380432129,
+          459.73283529281616
+        ],
+        "center_delta_px": [
+          -9.07196044921875,
+          -11.039714813232422
+        ]
+      },
+      "brow_near": {
+        "before_bbox": [
+          1084.5196151733398,
+          422.10545539855957,
+          1132.796974182129,
+          430.5941319465637
+        ],
+        "after_bbox": [
+          1075.2585983276367,
+          410.9208369255066,
+          1123.5924911499023,
+          419.4249629974365
+        ],
+        "center_delta_px": [
+          -9.232749938964844,
+          -11.176893711090088
+        ]
+      },
+      "brow_far": {
+        "before_bbox": [
+          1165.2068710327148,
+          419.39496517181396,
+          1191.4898300170898,
+          428.65553855895996
+        ],
+        "after_bbox": [
+          1156.1013793945312,
+          408.3881449699402,
+          1182.5253295898438,
+          417.5788736343384
+        ],
+        "center_delta_px": [
+          -9.034996032714844,
+          -11.04174256324768
+        ]
+      },
+      "mouth": {
+        "before_bbox": [
+          1124.7003936767578,
+          487.0419931411743,
+          1157.1504592895508,
+          515.6506490707397
+        ],
+        "after_bbox": [
+          1115.5355072021484,
+          475.9838032722473,
+          1148.0557250976562,
+          504.68515634536743
+        ],
+        "center_delta_px": [
+          -9.129810333251953,
+          -11.011841297149658
+        ]
+      }
+    },
+    "pixel_measurement": {
+      "source_image": "private_qa/reference_keys/SOURCE_F008117.png",
+      "render_image": "private_qa/volume_r02b_b004/render_frames/b1acb07794410fda6063d514ba81dea3005197ffda004f6b2e275df2f0ede8d6.png",
+      "method": "Largest connected dark component maxRGB<60 in tight manually chosen feature ROIs. Centres are component bbox centres, not eyeball anatomical centres. Approximate uncertainty1-2px from edge threshold/antialiasing.",
+      "source_head_anchor_px": [
+        1087,
+        443.5
+      ],
+      "rows": [
+        {
+          "feature": "brow_near",
+          "source_center_px": [
+            1097.5,
+            406.5
+          ],
+          "render_center_px": [
+            1108.5,
+            426.5
+          ],
+          "source_size_px": [
+            45,
+            9
+          ],
+          "render_size_px": [
+            47,
+            7
+          ],
+          "predicted_center_after_head_fit": [
+            1099.2672500610352,
+            415.3231062889099
+          ],
+          "remaining_residual_after_head_fit": [
+            1.7672500610351562,
+            8.823106288909912
+          ]
+        },
+        {
+          "feature": "brow_far",
+          "source_center_px": [
+            1166,
+            406.5
+          ],
+          "render_center_px": [
+            1178.5,
+            424
+          ],
+          "source_size_px": [
+            32,
+            9
+          ],
+          "render_size_px": [
+            25,
+            8
+          ],
+          "predicted_center_after_head_fit": [
+            1169.4650039672852,
+            412.9582574367523
+          ],
+          "remaining_residual_after_head_fit": [
+            3.4650039672851562,
+            6.458257436752319
+          ]
+        },
+        {
+          "feature": "eye_near",
+          "source_center_px": [
+            1099,
+            444.5
+          ],
+          "render_center_px": [
+            1108.5,
+            459.5
+          ],
+          "source_size_px": [
+            34,
+            19
+          ],
+          "render_size_px": [
+            33,
+            23
+          ],
+          "predicted_center_after_head_fit": [
+            1099.2538032531738,
+            448.3462805747986
+          ],
+          "remaining_residual_after_head_fit": [
+            0.2538032531738281,
+            3.846280574798584
+          ]
+        },
+        {
+          "feature": "eye_far",
+          "source_center_px": [
+            1168,
+            444.5
+          ],
+          "render_center_px": [
+            1174.5,
+            460
+          ],
+          "source_size_px": [
+            24,
+            19
+          ],
+          "render_size_px": [
+            23,
+            20
+          ],
+          "predicted_center_after_head_fit": [
+            1165.4280395507812,
+            448.9602851867676
+          ],
+          "remaining_residual_after_head_fit": [
+            -2.57196044921875,
+            4.460285186767578
+          ]
+        },
+        {
+          "feature": "mouth",
+          "source_center_px": [
+            1132,
+            483
+          ],
+          "render_center_px": [
+            1141,
+            501
+          ],
+          "source_size_px": [
+            32,
+            30
+          ],
+          "render_size_px": [
+            32,
+            28
+          ],
+          "predicted_center_after_head_fit": [
+            1131.870189666748,
+            489.98815870285034
+          ],
+          "remaining_residual_after_head_fit": [
+            -0.12981033325195312,
+            6.988158702850342
+          ]
+        }
+      ]
+    },
+    "interpretation": [
+      "Correct whole-head 3D target before changing facial anchors; exact new head target projects to1087,443.5.",
+      "After head fit, eye X residual is within~3px; shared vertical residual remains about4-7px, with near brow~9px. Investigate head pitch with the changing head-to-camera elevation before translating every feature.",
+      "Near-eye dark component is23px high vs19px source; far brow25px wide vs32px source. These are shape/foreshortening differences, separate from group offset; wait for R03 images before altering shared identity.",
+      "No face.py change made. F8058 actual R02b inspected as well: the smaller temple drop and early feature placements are substantially closer than R01, so a blanket face translation risks breaking the early frame."
+    ],
+    "rim_and_material": {
+      "method": "5x5 median RGB in normalized head-relative patches; samples are photometric observations, not shader parameters.",
+      "source_vs_render": {
+        "forehead_near": [
+          [
+            172,
+            164,
+            169
+          ],
+          [
+            168,
+            158,
+            166
+          ]
+        ],
+        "forehead_far": [
+          [
+            210,
+            199,
+            197
+          ],
+          [
+            197,
+            184,
+            184
+          ]
+        ],
+        "shadow_cheek": [
+          [
+            65,
+            69,
+            94
+          ],
+          [
+            60,
+            62,
+            87
+          ]
+        ],
+        "chin": [
+          [
+            65,
+            69,
+            94
+          ],
+          [
+            59,
+            61,
+            86
+          ]
+        ],
+        "right_rim_inside": [
+          [
+            180,
+            168,
+            174
+          ],
+          [
+            136,
+            130,
+            146
+          ]
+        ]
+      },
+      "top_rim": "Source top peak approximately240,210,179 with about5-6 warm bright pixels; R02b peak206,190,173 with about2 warm bright pixels. Render rim is thinner/weaker and right face remains darker. Treat as material/lighting issue, not facial anchor placement."
+    }
+  },
+  "cup_and_hatch_next_proof": {
+    "source_scope": [
+      7954,
+      7994
+    ],
+    "status": "STAGING_AND_GEOMETRY_CANDIDATE; NO_CUP_VISUAL_PASS_IN_THIS_REVIEW",
+    "source_targets": "gravity/qa/cup_projection_targets.json",
+    "method": "Use the same head/rig, a true perspective camera, actor turn/retreat, staged hand reach/grasp and a real flared bowl. Initial bowl is at the wall aperture before hands enter; it is then lowered to the chest.",
+    "architecture": "Real warm hatch frame/reveal/pane/bolts and an aperture through transferred room pigment are required. Old wide-view P-window/surface transfer does not certify this close view.",
+    "known_limits": [
+      "Camera/actor/prop depth is inferred; head-circle numeric fit alone is not a visual pass.",
+      "Occluded palm centres and grip contact require actual mesh and render checks.",
+      "Later hatch-edge perspective residual of roughly42px was documented; no camera-fit approval.",
+      "Front-anchored paint layers address wall-front occlusion, but actual oblique hatch rays/render still need verification."
+    ],
+    "required_evidence": [
+      "Same-frame GitHub PNGs at turn/grasp/lower keys.",
+      "Continuous source-aligned cup clip with stable facial identity and finger/bowl contact.",
+      "Camera/room parallax comparison; no arbitrary turntable substitute."
+    ]
+  },
+  "gate_summary": {
+    "graphics": "FAIL_ALL_10",
+    "pose_history_and_bake": "PASS_STRUCTURAL_ONLY",
+    "continuous_motion": "NOT_TESTED_FOR_R02B",
+    "audio": "NOT_TESTED",
+    "full_video": "NOT_TESTED",
+    "final_frame_count_approved": 0,
+    "full_video_target_frames": 34015,
+    "full_video_target_fps": 30,
+    "full_video_target_size": [
+      1920,
+      1080
+    ],
+    "three_required_final_reviews_complete": false
+  },
+  "r03_method_rationale": "gravity/docs/VOLUME_R03_REPAIR.md",
+  "no_source_code_modified_by_this_review": true,
+  "not_equivalent_to_final_approval": [
+    "Successful GitHub jobs and saved .blend files.",
+    "Ten PNGs with correct dimensions and byte hashes.",
+    "Rig pose-history/bake invariance.",
+    "A fitted head centre or mathematical camera projection.",
+    "Visible FX at sparse keys.",
+    "In-memory structural diagnosis without actual comparison render."
+  ]
+}

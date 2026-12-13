@@ -1,21 +1,20 @@
 {
-  "request": "G_RISE_VOLUME_R02B_TEN_KEYS_EXPLICIT_POSE_PARENT",
+  "request": "G_VOLUME_R03_RISE_AND_CUP_SIX_RISK_KEYS",
   "authorized": true,
-  "scope": "Ten exact source risk frames8058,8066,8074,8083,8087,8093,8098,8103,8110,8117 at1920x1080; not a motion proof",
-  "purpose": "Grouped root corrections after actual R01 failure: true proportions/rig, continuous NPR/rim, semantic face, rational room UV/contact and retained chalk FX",
+  "scope": "Six exact source frames: rise8058/8098/8117 and cup7954/7969/7994 at1920x1080; sparse keys are not continuous motion proof",
+  "purpose": "Root corrections for garment deformation, head projection, painter layer ordering and warm form lighting; new actual-scene camera/hand/bowl interaction proof",
   "visual_status": "NOT_REVIEWED_NOT_FINAL",
   "spec": "docs/FOUNDATION_SPEC.md",
   "preserved_v1_head": "66919c6b417b478e23499519acc365c55aa505f3",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
-  "structural_check": "Blender4.3.2 direct/reverse/repeated/baked pose equivalence: evaluated matrices and mesh vertices equal; max target joint residual1.1246e-6",
+  "structural_check": "Blender4.3.2 integrated build-only rise+cup passed; saved animated .blend for both scopes;54 bones43 meshes; no external images. Actual visual review pending.",
   "known_open": [
-    "remaining anatomy/pose/source likeness until actual comparison",
+    "source likeness until actual review",
     "directional cast shadow",
-    "multi-angle room architecture",
-    "continuous motion proof"
+    "continuous motion and interaction",
+    "remaining full-film implementation"
   ],
   "reuse_run_ids": [],
-  "native_source_sha256": "4934eec02b6ba78686d83831056cf4a68b3d298579daf16d0311a7f14bb1a21d",
-  "invalidated_run": 49067915628,
-  "fix": "Explicit parent target matrices converted through Bone.convert_local_to_pose; actual bone-head assertion1e-4; path/bake equivalence passed. No geometry or source-pose changes fromR02."
+  "native_source_sha256": "83f5cd759a744c67fe16ebd9008e54c97da7c5afd3046ed53924f2e80ef5176b",
+  "predecessor_review": "qa/volume_r02b_actual_review.json"
 }

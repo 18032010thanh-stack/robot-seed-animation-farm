@@ -1,0 +1,576 @@
+{
+  "status": "NUMERICAL_MATERIAL_RESPONSE_ONLY_NOT_RENDER_APPROVAL",
+  "revision": "R03",
+  "frame_evidence": 8117,
+  "evidence": {
+    "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+    "candidate_png_sha256": "48cffc38586c3cadb3fdcd3626452dc18bbf71f40a10176d25bda849719539d1",
+    "measurement_receipt": "face_head_target_diagnosis.json / rim_and_material",
+    "observations": {
+      "method": "5x5 median RGB in normalized head-relative patches; samples are photometric observations, not shader parameters.",
+      "source_vs_render": {
+        "forehead_near": [
+          [
+            172,
+            164,
+            169
+          ],
+          [
+            168,
+            158,
+            166
+          ]
+        ],
+        "forehead_far": [
+          [
+            210,
+            199,
+            197
+          ],
+          [
+            197,
+            184,
+            184
+          ]
+        ],
+        "shadow_cheek": [
+          [
+            65,
+            69,
+            94
+          ],
+          [
+            60,
+            62,
+            87
+          ]
+        ],
+        "chin": [
+          [
+            65,
+            69,
+            94
+          ],
+          [
+            59,
+            61,
+            86
+          ]
+        ],
+        "right_rim_inside": [
+          [
+            180,
+            168,
+            174
+          ],
+          [
+            136,
+            130,
+            146
+          ]
+        ]
+      },
+      "top_rim": "Source top peak approximately240,210,179 with about5-6 warm bright pixels; R02b peak206,190,173 with about2 warm bright pixels. Render rim is thinner/weaker and right face remains darker. Treat as material/lighting issue, not facial anchor placement."
+    }
+  },
+  "source_file_sha256": "ac83a2fd106c274f87d1337bfe66f6dd4e5ac65821126122a181625cfe4b1bd8",
+  "changes": {
+    "scope": "shared_skin_only; head, exposed arms and hands use one material",
+    "before": {
+      "palette_srgb": [
+        "3b3d56",
+        "55566d",
+        "817d8e",
+        "b5a9ae",
+        "c8bbba"
+      ],
+      "palette_linear": [
+        [
+          0.043735029256973465,
+          0.046665086336880095,
+          0.09305896284668745
+        ],
+        [
+          0.09084171118340768,
+          0.09305896284668745,
+          0.15292615199615017
+        ],
+        [
+          0.2195261997292692,
+          0.20507873639031693,
+          0.2704977910130658
+        ],
+        [
+          0.4620769996544071,
+          0.39675523072562685,
+          0.4232676699860717
+        ],
+        [
+          0.5775804404296506,
+          0.4969329950608704,
+          0.4910208498478356
+        ]
+      ],
+      "rim_facing": [
+        0.06,
+        0.34
+      ],
+      "right_fill_strength": 0.0,
+      "rim_srgb": "f1dcb5",
+      "rim_linear": [
+        0.8796223968878317,
+        0.7156935005064807,
+        0.4620769996544071
+      ],
+      "rim_strength": 0.98
+    },
+    "after": {
+      "palette_srgb": [
+        "3b3d56",
+        "55566d",
+        "817d8e",
+        "b9afb4",
+        "d5c9c7"
+      ],
+      "palette_linear": [
+        [
+          0.043735029256973465,
+          0.046665086336880095,
+          0.09305896284668745
+        ],
+        [
+          0.09084171118340768,
+          0.09305896284668745,
+          0.15292615199615017
+        ],
+        [
+          0.2195261997292692,
+          0.20507873639031693,
+          0.2704977910130658
+        ],
+        [
+          0.4851499400560704,
+          0.4286904966139066,
+          0.45641102318040466
+        ],
+        [
+          0.665387298282272,
+          0.5840784178911641,
+          0.5711248294648731
+        ]
+      ],
+      "rim_facing": [
+        0.24,
+        0.48
+      ],
+      "right_fill_strength": 0.45,
+      "rim_srgb": "f2d3b4",
+      "rim_linear": [
+        0.8879231178819663,
+        0.6514056374198242,
+        0.45641102318040466
+      ],
+      "rim_strength": 1.0
+    },
+    "form_key_world": [
+      0.41816410804010173,
+      -0.39825153146676356,
+      0.8164156395068652
+    ],
+    "rim_key_world": [
+      0.43873951430687164,
+      0.27160065171377773,
+      0.8565866707896065
+    ],
+    "right_fill_formula": "t_new=t+.45*smoothstep(Nx,.15,.85)*smoothstep(t,.10,.40)*(1-t)",
+    "unchanged": [
+      "first three skin palette stops",
+      "world primary key and rim directional gate",
+      "shirt/pants/cup/metal palettes and angular response",
+      "hatch local material defaults",
+      "ink/outline behavior",
+      "geometry, camera, facial anchors"
+    ]
+  },
+  "analytic_probes": {
+    "coordinate_model": "illustrative unit sphere; front view normalize(0,-1,.13); screen up normalize(0,.13,1); x=world+X",
+    "source_pixel_correspondence": false,
+    "rows": [
+      {
+        "name": "left_shadow",
+        "illustrative_sphere_screen_uv": [
+          -0.65,
+          -0.45
+        ],
+        "R02b": {
+          "normal_world": [
+            -0.6500000000000001,
+            -0.6652744193784748,
+            -0.36730089425515067
+          ],
+          "main_lighting": 0.0,
+          "filled_lighting": 0.0,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.043735029256973465,
+            0.046665086336880095,
+            0.09305896284668745
+          ],
+          "display_rgb_8bit": [
+            59,
+            61,
+            86
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            -0.6500000000000001,
+            -0.6652744193784748,
+            -0.36730089425515067
+          ],
+          "main_lighting": 0.0,
+          "filled_lighting": 0.0,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.043735029256973465,
+            0.046665086336880095,
+            0.09305896284668745
+          ],
+          "display_rgb_8bit": [
+            59,
+            61,
+            86
+          ]
+        }
+      },
+      {
+        "name": "chin",
+        "illustrative_sphere_screen_uv": [
+          0,
+          -0.85
+        ],
+        "R02b": {
+          "normal_world": [
+            0.0,
+            -0.631964957036417,
+            -0.7749969632701534
+          ],
+          "main_lighting": 0.0,
+          "filled_lighting": 0.0,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.043735029256973465,
+            0.046665086336880095,
+            0.09305896284668745
+          ],
+          "display_rgb_8bit": [
+            59,
+            61,
+            86
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            0.0,
+            -0.631964957036417,
+            -0.7749969632701534
+          ],
+          "main_lighting": 0.0,
+          "filled_lighting": 0.0,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.043735029256973465,
+            0.046665086336880095,
+            0.09305896284668745
+          ],
+          "display_rgb_8bit": [
+            59,
+            61,
+            86
+          ]
+        }
+      },
+      {
+        "name": "forehead_near",
+        "illustrative_sphere_screen_uv": [
+          -0.25,
+          0.55
+        ],
+        "R02b": {
+          "normal_world": [
+            -0.25,
+            -0.7193161170858047,
+            0.6481391237231409
+          ],
+          "main_lighting": 0.7110786354119694,
+          "filled_lighting": 0.7110786354119694,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.3578437326268499,
+            0.3143845800284333,
+            0.357616665768911
+          ],
+          "display_rgb_8bit": [
+            161,
+            152,
+            161
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            -0.25,
+            -0.7193161170858047,
+            0.6481391237231409
+          ],
+          "main_lighting": 0.7110786354119694,
+          "filled_lighting": 0.7110786354119694,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.37100135648971067,
+            0.332596052394051,
+            0.37651706456045575
+          ],
+          "display_rgb_8bit": [
+            164,
+            156,
+            165
+          ]
+        }
+      },
+      {
+        "name": "forehead_far",
+        "illustrative_sphere_screen_uv": [
+          0.5,
+          0.65
+        ],
+        "R02b": {
+          "normal_world": [
+            0.5,
+            -0.4837059662071842,
+            0.718351263836554
+          ],
+          "main_lighting": 0.9881919022973576,
+          "filled_lighting": 0.9881919022973576,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.5690562159692416,
+            0.4895398148802277,
+            0.4860206238011331
+          ],
+          "display_rgb_8bit": [
+            199,
+            186,
+            185
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            0.5,
+            -0.4837059662071842,
+            0.718351263836554
+          ],
+          "main_lighting": 0.9881919022973576,
+          "filled_lighting": 0.9908487242804522,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.6550785372817041,
+            0.5751909321968168,
+            0.5645637190264483
+          ],
+          "display_rgb_8bit": [
+            212,
+            200,
+            198
+          ]
+        }
+      },
+      {
+        "name": "right_inside",
+        "illustrative_sphere_screen_uv": [
+          0.9,
+          0
+        ],
+        "R02b": {
+          "normal_world": [
+            0.9,
+            -0.4322526622793613,
+            0.05619284609631697
+          ],
+          "main_lighting": 0.5943697003508684,
+          "filled_lighting": 0.5943697003508684,
+          "rim_factor": 0.0,
+          "linear_rgb": [
+            0.2634842474352465,
+            0.23981671492803602,
+            0.2981846328210684
+          ],
+          "display_rgb_8bit": [
+            140,
+            134,
+            148
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            0.9,
+            -0.4322526622793613,
+            0.05619284609631697
+          ],
+          "main_lighting": 0.5943697003508684,
+          "filled_lighting": 0.7769033351929777,
+          "rim_factor": 0.08892179051482574,
+          "linear_rgb": [
+            0.4700664342685317,
+            0.4056462429007617,
+            0.4207863318653989
+          ],
+          "display_rgb_8bit": [
+            182,
+            171,
+            174
+          ]
+        }
+      },
+      {
+        "name": "upper_rim",
+        "illustrative_sphere_screen_uv": [
+          0,
+          0.975
+        ],
+        "R02b": {
+          "normal_world": [
+            0.0,
+            -0.09465834855098998,
+            0.9955098176560588
+          ],
+          "main_lighting": 0.8504476166935805,
+          "filled_lighting": 0.8504476166935805,
+          "rim_factor": 0.3744020037827476,
+          "linear_rgb": [
+            0.6231251544293357,
+            0.520258624739609,
+            0.44056568159348636
+          ],
+          "display_rgb_8bit": [
+            207,
+            191,
+            177
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            0.0,
+            -0.09465834855098998,
+            0.9955098176560588
+          ],
+          "main_lighting": 0.8504476166935805,
+          "filled_lighting": 0.8504476166935805,
+          "rim_factor": 1.0,
+          "linear_rgb": [
+            0.8879231178819663,
+            0.6514056374198242,
+            0.45641102318040466
+          ],
+          "display_rgb_8bit": [
+            242,
+            211,
+            180
+          ]
+        }
+      },
+      {
+        "name": "rim_inner",
+        "illustrative_sphere_screen_uv": [
+          0,
+          0.95
+        ],
+        "R02b": {
+          "normal_world": [
+            0.0,
+            -0.1871748985285626,
+            0.9823266042212347
+          ],
+          "main_lighting": 0.8765294927810228,
+          "filled_lighting": 0.8765294927810228,
+          "rim_factor": 0.026969564043864906,
+          "linear_rgb": [
+            0.49899732890510323,
+            0.42761154018684394,
+            0.4393658401403217
+          ],
+          "display_rgb_8bit": [
+            187,
+            175,
+            177
+          ]
+        },
+        "R03": {
+          "normal_world": [
+            0.0,
+            -0.1871748985285626,
+            0.9823266042212347
+          ],
+          "main_lighting": 0.8765294927810228,
+          "filled_lighting": 0.8765294927810228,
+          "rim_factor": 0.7826867266372262,
+          "linear_rgb": [
+            0.8093375732375351,
+            0.6107161981328375,
+            0.46210250827881694
+          ],
+          "display_rgb_8bit": [
+            232,
+            205,
+            181
+          ]
+        }
+      }
+    ]
+  },
+  "rim_width_estimate": {
+    "R02b": {
+      "facing_at_80pct": 0.13662,
+      "width_px_at_radius_115": 1.0782942003149243,
+      "condition": "rim directional gate=1; threshold absolute rim mix>=.8; before antialiasing and silhouette ink"
+    },
+    "R03": {
+      "facing_at_80pct": 0.30891,
+      "width_px_at_radius_115": 5.624503464544216,
+      "condition": "rim directional gate=1; threshold absolute rim mix>=.8; before antialiasing and silhouette ink"
+    }
+  },
+  "bounded_grid": {
+    "hemisphere_samples": 31417,
+    "linear_rgb_bounds": [
+      0.043735029256973465,
+      0.8879231178819664
+    ],
+    "tested_unlit_nonrim_samples": 9646,
+    "maximum_shadow_linear_rgb_change": 0.0,
+    "all_finite_and_within_0_1": true
+  },
+  "blender_build": {
+    "runtime": "4.3.2",
+    "materials": [
+      "cup",
+      "ink",
+      "metal",
+      "pants",
+      "shirt",
+      "skin"
+    ],
+    "skin_nodes": 56,
+    "material_reuse": true,
+    "no_image_nodes": true,
+    "no_shader_to_rgb": true,
+    "render_called": false,
+    "full_scene_test_called": false
+  },
+  "limitations": [
+    "Analytical sphere probes are angular checks, not predictions for exact source pixels.",
+    "Rim width is an ideal radius115px estimate before AA/ink, not an actual rendered measurement.",
+    "Shadow preservation is verified for unlit nonrim normals; no cast/self-shadow computation is introduced.",
+    "Cup-shot position-dependent warm light remains unimplemented until actual integrated R03 comparison.",
+    "No visual or motion approval follows from this receipt."
+  ]
+}

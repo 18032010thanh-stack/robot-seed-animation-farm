@@ -1,0 +1,67 @@
+{
+  "status": "PASS_POSE_HISTORY_AND_BAKE",
+  "visual_status": "NOT_REVIEWED",
+  "blender": "4.3.2",
+  "version": "gravity_v1_volume_actor_candidate_2b",
+  "source_blend": "/workspace/scratch/21938aeb3c20/gravity_r02_snapshot/gravity/outputs/volume-be2802e34f0c6eff/rise_8098_8098_animated.blend",
+  "source_blend_sha256": "a291282b1c6ed6b9fb33f20c96a1bb073fb049e16fc63a4bccb3b5dd6d5f7167",
+  "character_sha256": "3141be32f611918fa906b708488057a1f2267455a23029632a4a99d5a7a18173",
+  "baseline_frames": 60,
+  "head_target_residual_max": 1.1246181883879427e-06,
+  "evaluated_meshes": [
+    "GravityShirt",
+    "GravityArm.L",
+    "GravityArm.R"
+  ],
+  "checks": {
+    "reverse_raw": {
+      "frames": 60,
+      "max_errors": {
+        "bone_matrix_max": 0.0,
+        "mesh_vertex_max": 0.0,
+        "head_center_max": 0.0
+      },
+      "worst_frames": {}
+    },
+    "repeated_raw": {
+      "frames": 8,
+      "max_errors": {
+        "bone_matrix_max": 0.0,
+        "mesh_vertex_max": 0.0,
+        "head_center_max": 0.0
+      },
+      "worst_frames": {}
+    },
+    "baked_reverse": {
+      "frames": 60,
+      "max_errors": {
+        "bone_matrix_max": 0.0,
+        "mesh_vertex_max": 0.0,
+        "head_center_max": 0.0
+      },
+      "worst_frames": {}
+    },
+    "baked_forward": {
+      "frames": 60,
+      "max_errors": {
+        "bone_matrix_max": 0.0,
+        "mesh_vertex_max": 0.0,
+        "head_center_max": 0.0
+      },
+      "worst_frames": {}
+    },
+    "baked_repeated": {
+      "frames": 6,
+      "max_errors": {
+        "bone_matrix_max": 0.0,
+        "mesh_vertex_max": 0.0,
+        "head_center_max": 0.0
+      },
+      "worst_frames": {}
+    }
+  },
+  "all_actual_error_max": 1.1246181883879427e-06,
+  "tolerance": 0.0001,
+  "seconds": 7.386931141999412,
+  "method": "Loaded original R02 geometry, used corrected R02b pose conversion, evaluated raw forward/reverse/repeated poses and actual baked action scrubbing. No render, no save."
+}

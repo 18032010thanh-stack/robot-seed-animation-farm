@@ -1,0 +1,40 @@
+{
+  "schema": "gravity-component-check/1",
+  "status": "STRUCTURAL_PASS_VISUAL_UNREVIEWED",
+  "component": "front_anchored_room_paint_plus_physical_hatch",
+  "runtime": "Blender4.3.2",
+  "local_render_performed": false,
+  "reference_pixels_in_render": 0,
+  "source_module_sha256": "47de5c3aa777be5ac3cbee42eaac358d3b0395120e0189adc26f43658f3a3bb6",
+  "paint_layer_fraction": 3e-06,
+  "paint_anchor": 1273,
+  "paint_stack_side": "behind_physical_surface",
+  "method": "Fresh process builds chamber, carves aperture, builds hatch; cast source-camera rays toward physical frame borders and recessed pane at each source key.",
+  "frames": [
+    7954,
+    7994
+  ],
+  "rays_per_frame": [
+    "right border",
+    "left border",
+    "top border",
+    "bottom border",
+    "pane center"
+  ],
+  "results": {
+    "total_rays": 10,
+    "correct_hits": 10,
+    "room_blockers": 0,
+    "wrong_pane_hits": 0,
+    "carved_room_objects": 55,
+    "build_and_check_seconds": 17.55
+  },
+  "border_hit": "GravityCupHatchClosedFrame_outline",
+  "pane_hit": "GravityCupHatchRecessedPane",
+  "prior_defect": "Room pigment in front of physical surface occluded the right frame border.",
+  "limits": [
+    "ray visibility is not image style approval",
+    "source hatch perspective residual remains open",
+    "motion and physical hand contact require actual rendering"
+  ]
+}

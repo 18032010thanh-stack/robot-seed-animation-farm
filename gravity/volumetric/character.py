@@ -18,7 +18,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 
-VERSION = "gravity_v1_volume_actor_candidate_2b"
+VERSION = "gravity_v1_volume_actor_candidate_3"
 HEAD_RADIUS = .57
 _EPS = 1.e-8
 _ARM_UPPER, _ARM_FORE = .62, .49
@@ -167,7 +167,10 @@ def _rise_targets(frame):
                      (8087,396.75,272.25),(8098,398,271),(8117,397,276.5)))
     # Pose targets use unscaled source design units. The driver separately
     # applies the source camera move; no screen transform is applied to mesh.
-    head = Vector(((head_xy[0]-480)/100.,0.,(350-head_xy[1]-load[0])/100.))
+    # Positive load is an observed downward image displacement. Undo the
+    # measured camera move before intersecting its ray with the head-depth
+    # plane; R01/R02's linear image-Y/world-Z shortcut drifted at F8117.
+    head = _fit_depth(*_source_point(frame,head_xy[0],head_xy[1]+load[0]),0.)
     elbow_l=_at(frame,((8058,410,255),(8074,418,264),(8087,426,275),
                        (8098,429,280),(8117,432,285)))
     elbow_r=_at(frame,((8058,584,278),(8074,582,289),(8087,581,297),
@@ -190,25 +193,65 @@ def _rise_targets(frame):
     return dict(head=head,pelvis=pelvis,chest=chest,
                 **{k:v for k,v in joints.items() if not k.startswith(('hip_','knee_','elbow_'))},
                 fitted_joints=joints,fitting_residuals=errors,
+                garment_impact=load[4]/100.,
                 head_yaw=.29,head_pitch=.035,hand_curl=.95,
                 cup_center=None,transform=None)
 
 
 def _cup_targets(frame):
-    lift = _at(frame,((7954,2.13),(7960,2.37),(7968,2.44),
-                     (7975,2.22),(7985,2.11),(7994,2.11)))[0]
-    yaw = _at(frame,((7954,.64),(7964,.61),(7969,.40),
-                    (7974,.10),(7984,.02),(7994,0.)))[0]
-    cup = Vector((.04,-.52,lift))
-    return dict(head=Vector((0.,0.,2.84)),pelvis=Vector((0.,.14,1.48)),
-                chest=Vector((0.,.12,2.12)),
-                shoulder_l=Vector((-.34,.10,2.20)),
-                shoulder_r=Vector((.34,.10,2.20)),
-                wrist_l=cup+Vector((-.22,.02,-.06)),
-                wrist_r=cup+Vector((.22,.02,-.06)),
+    from .cup_stage import cup_state
+    from .props import PROFILE,_outer_at
+    stage=cup_state(frame)
+    cup=_v(stage['bowl_position_actor']);head=_v(stage['head_position_actor'])
+    grasp=stage['bowl']['grasp_weight'];rise=head.z-2.84
+    wrists={};hand_grips={};fitting={}
+    profile_center_z=(min(q[1] for q in PROFILE[:11])+max(q[1] for q in PROFILE[:11]))*.5
+    for side in ('l','r'):
+        observed=_v(stage['wrists_local'][side])
+        # At7954 the annotated wrists are below the crop and explicitly
+        # inferred. The far dummy point would require a 1.4-unit reach
+        # from a 1.11-unit arm. Use a physical relaxed arm while grasp=0;
+        # bring it into the observed reach before contact is established.
+        relaxed=Vector((-.39 if side=='l' else .39,-.05,1.20))
+        reach=_ease(grasp/.60)
+        wrist=relaxed.lerp(observed,reach)
+        contact=wrist.copy()
+        if grasp>0.:
+            contact.z=max(cup.z-.30,min(cup.z-.18,contact.z))
+            outward=Vector((contact.x-cup.x,contact.y-cup.y,0.))
+            if outward.length<1.e-5:outward=Vector((-1.,0.,0.) if side=='l' else (0.,-1.,0.))
+            outward.normalize()
+            # Match the physical bowl profile at the upper finger pads.
+            # The allowance is pad radius plus the authored small inward
+            # flexion of a cup grip, not an arbitrary prop intersection.
+            pad_height=max(-.10,min(.115,contact.z+.285-cup.z))
+            angle=math.atan2(outward.y,outward.x)
+            surface,normal=_outer_at(pad_height+profile_center_z,angle)
+            radius=math.hypot(surface.x,surface.y)+.047
+            contact.x=cup.x+outward.x*radius;contact.y=cup.y+outward.y*radius
+            wrist=wrist.lerp(contact,_ease(grasp))
+        wrists[side]=wrist
+        hand_grips[side]={'center':cup.copy(),'grasp':grasp}
+        fitting[side]={'stage_wrist':tuple(observed),'wrist_target':tuple(wrist),
+                       'correction_distance':(wrist-observed).length,
+                       'stage_point_observed':False,
+                       'wrist_evidence':'inferred_from_palm_cluster_not_a_measured_joint',
+                       'palm_visibility':('below_crop' if frame<7959 else
+                                          'occluded_far_grip' if side=='l' and frame<7969 else
+                                          'visible_cluster_approximate'),
+                       'reason':'below_crop_relaxed_reach_then_bowl_profile_contact',
+                       'grasp_weight':grasp}
+    return dict(head=head,pelvis=Vector((0.,.12,1.38)),
+                chest=Vector((0.,.08,2.10+rise*.5)),
+                shoulder_l=Vector((-.42,.08,2.18+rise*.5)),
+                shoulder_r=Vector((.42,.08,2.18+rise*.5)),
+                wrist_l=wrists['l'],wrist_r=wrists['r'],
                 ankle_l=Vector((-.23,-.02,.13)),
-                ankle_r=Vector((.23,.05,.13)),head_yaw=yaw,
-                head_pitch=.04,hand_curl=.54,cup_center=cup,transform=None)
+                ankle_r=Vector((.23,.05,.13)),head_yaw=stage['head_yaw'],
+                head_pitch=stage['head_pitch'],hand_curl=stage['grips']['hand_curl'],
+                hand_grips=hand_grips,grip_fitting=fitting,
+                actor_transform_expected=stage['actor_transform'],
+                cup_center=cup,transform=None)
 
 
 def _targets(frame, shot):
@@ -247,6 +290,12 @@ def _skeleton(targets):
     root=Vector((p['pelvis'].x,p['pelvis'].y,0.))
     bone('root',root,root+Vector((0,0,.20)))
     bone('pelvis',p['pelvis'],p['pelvis']+Vector((0,0,.18)),'root')
+    # One cloth control moves the loose hem along gravity as the trunk
+    # compresses. It is a 3D posture response, not a keyed screen contour.
+    compression=_ease((.556-(p['chest'].z-p['pelvis'].z))/.27)
+    hem=p['pelvis']+Vector((0.,0.,-.10-.075*compression-p.get('garment_impact',0.)))
+    bone('garment.hem',hem,hem+Vector((0,0,.10)),'pelvis')
+    markers['garment_hem']=hem
     midpoint, chest, error=_solve_two(p['pelvis'],p['chest'],.45,.47,
                                      p['pelvis']+Vector((-.12,.6,.3)))
     residuals['spine_goal']=error
@@ -302,13 +351,20 @@ def _skeleton(targets):
     return bones,markers,residuals
 
 
-def _hand_bones(bones,markers,side,curl,shot):
+def _hand_bones(bones,markers,side,curl,shot,grip=None):
     suffix='L' if side=='l' else 'R';wrist=markers['wrist_'+side]
     direction=(Vector((-.72,-.06,.68)) if side=='l'
                else Vector((-.80,.10,.25)))
     if shot=='cup':
         direction=Vector((.48 if side=='l' else -.48,-.05,.88))
-    basis=_frame_basis(direction,(.68,0,.72) if shot!='cup' else (1,0,0))
+    preferred=Vector((.68,0,.72) if shot!='cup' else (1,0,0))
+    if shot=='cup' and grip:
+        inward=grip['center']-wrist;inward.z=0.
+        if inward.length<1.e-5:inward=Vector((1.,0.,0.) if side=='l' else (0.,1.,0.))
+        inward.normalize();up=Vector((0.,0.,1.))
+        direction=(up+inward*.04).normalized()
+        preferred=up.cross(inward)
+    basis=_frame_basis(direction,preferred)
     palm_length=.130
     def world(local):return wrist+basis@Vector(local)
     def add(name,a,b,parent):bones[name]=(world(a),world(b),parent)
@@ -319,18 +375,52 @@ def _hand_bones(bones,markers,side,curl,shot):
                     (.074,.051,.034),(.060,.042,.029))
     for index,(x,lengths) in enumerate(zip((-.069,-.024,.025,.069),finger_lengths)):
         start=Vector((x,palm_length-.010+(.005 if index in (1,2) else 0),0))
-        local_points=[start.copy()]
         # The loaded fist presents its knuckles to the camera and returns
         # the fingertips toward the palm. R01 curled them behind the hand.
         angles=((1.18*curl,2.12*curl,2.90*curl) if shot!='cup'
-                else (.45*curl,1.25*curl,2.12*curl))
-        for length,angle in zip(lengths,angles):
-            start=start+Vector((0.,math.cos(angle),math.sin(angle)))*length
-            local_points.append(start.copy())
+                else (.08*curl,.18*curl,.30*curl))
+        def finger_points(extra=0.):
+            point=start.copy();points=[point.copy()]
+            for length,angle,gain in zip(lengths,angles,(.65,1.0,1.3)):
+                bent=angle+extra*gain
+                point=point+Vector((0.,math.cos(bent),math.sin(bent)))*length
+                points.append(point.copy())
+            return points
+        extra=0.
+        if shot=='cup' and grip and grip['grasp']>.0:
+            from .props import PROFILE,_outer_at
+            center_z=(min(q[1] for q in PROFILE[:11])+max(q[1] for q in PROFILE[:11]))*.5
+            pad_radius=.011 if index!=3 else .009
+            def pad_gap(value):
+                point=world(finger_points(value)[-1])-grip['center']
+                z=max(-.1319,min(.1379,point.z+center_z))
+                surface,normal=_outer_at(z,math.atan2(point.y,point.x));surface.z-=center_z
+                return (point-surface).dot(normal)-pad_radius
+            low,high=0.,None
+            # Fit each digit to the same actual bowl surface using joint
+            # flexion. Shorter outside fingers need more wrap than the
+            # middle finger; moving one whole flat hand left them floating.
+            # On a flared bowl, large flexion can lower the fingertip into
+            # a narrower section and make the gap positive again. Search
+            # the first crossing, rather than assuming a monotone gap.
+            if pad_gap(low)>0.:
+                for step in range(1,33):
+                    candidate=.85*step/32.
+                    if pad_gap(candidate)<=0.:
+                        high=candidate;break
+                    low=candidate
+            if high is not None:
+                for _ in range(18):
+                    middle=(low+high)*.5
+                    if pad_gap(middle)>0.:low=middle
+                    else:high=middle
+                extra=(low+high)*.5*_ease(grip['grasp'])
+        local_points=finger_points(extra)
         names=[]
         for joint,(a,b) in enumerate(zip(local_points,local_points[1:]),1):
             name=f'finger{index+1}.{joint}.{suffix}';names.append(name)
             add(name,a,b,'hand.'+suffix if joint==1 else names[-2])
+        if shot=='cup':markers[f'finger{index+1}_tip_{side}']=world(local_points[-1])
         specs.append((names,[world(q) for q in local_points],.022 if index!=3 else .018))
     sign=-1. if side=='l' else 1.
     thumb=[Vector((sign*.071,.036,-.012))]
@@ -344,6 +434,7 @@ def _hand_bones(bones,markers,side,curl,shot):
     for i,(a,b) in enumerate(zip(thumb,thumb[1:]),1):
         name=f'thumb.{i}.{suffix}';names.append(name)
         add(name,a,b,'hand.'+suffix if i==1 else names[-2])
+    if shot=='cup':markers['thumb_tip_'+side]=world(thumb[-1])
     specs.append((names,[world(q) for q in thumb],.026))
     return basis,specs
 
@@ -351,6 +442,10 @@ def _hand_bones(bones,markers,side,curl,shot):
 def _mesh(name,vertices,faces,weights,material,rig,collection,kind):
     mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(vertices,[],faces);mesh.update()
     obj=bpy.data.objects.new(name,mesh);collection.objects.link(obj)
+    # The armature modifier deforms relative to object space. Parenting is
+    # separately required for a whole-actor rig-object turn/translation.
+    # At the identity bind used here this preserves the exact rise mesh.
+    obj.parent=rig;obj.matrix_parent_inverse=Matrix.Identity(4)
     mesh.materials.append(material)
     for poly in mesh.polygons:poly.use_smooth=True
     groups={}
@@ -374,11 +469,11 @@ def _mesh(name,vertices,faces,weights,material,rig,collection,kind):
 
 
 def _loft(name,centers,radii,ring_weights,material,rig,collection,
-          sides=16,caps=True,kind='anatomical_loft',preferred=(1,0,0)):
+          sides=16,caps=True,kind='anatomical_loft',preferred=(1,0,0),section_frames=None):
     centers=[_v(c) for c in centers];vertices=[];weights=[];faces=[]
     for i,(center,radius,weight_map) in enumerate(zip(centers,radii,ring_weights)):
         before=centers[max(0,i-1)];after=centers[min(len(centers)-1,i+1)]
-        basis=_frame_basis(after-before,preferred)
+        basis=section_frames[i] if section_frames is not None else _frame_basis(after-before,preferred)
         if isinstance(radius,(int,float)):rx,rz=radius,radius
         else:rx,rz=radius
         for j in range(sides):
@@ -426,14 +521,32 @@ def _chain_loft(name,points,bone_names,radius_keys,material,rig,collection,
     return _loft(name,centers,radii,weights,material,rig,collection,sides,caps,kind)
 
 
-def _torso_weights(t):
+def _torso_weights(t,cloth=False):
     """Smooth deformation ownership along the actual trunk, not screen Y."""
-    controls=((0.,'pelvis'),(.30,'spine.lower'),(.68,'spine.upper'),(1.,'chest'))
+    controls=((0.,'garment.hem' if cloth else 'pelvis'),
+              (.30,'spine.lower'),(.68,'spine.upper'),(1.,'chest'))
     for (a,na),(b,nb) in zip(controls,controls[1:]):
         if t<=b:
             blend=max(0.,min(1.,(t-a)/(b-a)))
             return {na:1.-blend,nb:blend}
     return {'chest':1.}
+
+
+def _torso_section(pelvis,chest,shoulder_axis,t):
+    """Gravity-aligned hip sections blend into the actual shoulder axis.
+
+    A crouching torso's centerline is oblique. Making every cross-section
+    perpendicular to that line tilted the entire hem down toward the knee
+    and created R02's pointed triangular skirt. Cross-section orientation
+    now follows pelvis/shoulder anatomy independently of the centerline.
+    """
+    right=Vector((1.,0.,0.)).lerp(shoulder_axis.normalized(),_ease(t)).normalized()
+    front=Vector((right.y,-right.x,0.)).normalized()
+    up=front.cross(right).normalized()
+    basis=Matrix(((right.x,up.x,front.x),(right.y,up.y,front.y),(right.z,up.z,front.z)))
+    start=pelvis+Vector((0.,0.,-.10));end=chest+Vector((0.,0.,.14))
+    center=start.lerp(end,t)+Vector((0.,.05*math.sin(math.pi*t),0.))
+    return center,basis
 
 
 def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection):
@@ -444,42 +557,60 @@ def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection):
     garment surface viewed in 3D; R01's capped circular shirt had none of
     these openings and produced a rounded tube regardless of the pose.
     """
-    axis=(chest-pelvis).normalized()
-    basis=_frame_basis(axis,shoulder_axis);right=basis.col[0];front=basis.col[2]
-    start=pelvis-axis*.17;length=(chest-pelvis).length+.35
+    axis=Vector((0.,0.,1.))
     us=(-1.,-.85,-.68,-.52,-.30,0.,.30,.52,.68,.85,1.)
     rows=(0.,.15,.30,.45,.60,.80,1.)
-    vertices=[];weights=[];faces=[];indices={};positions={};row_t={}
+    vertices=[];weights=[];faces=[];indices={};positions={};row_t={};panel_weights={}
     def cross_width(t):
         return .335+.055*math.sin(math.pi*min(1.,t))+.015*t
     for panel,sign in (('front',1.),('back',-1.)):
-        grid=[];coords=[];ts=[]
+        grid=[];coords=[];ts=[];all_weights=[]
         for ri,row in enumerate(rows):
-            ids=[];points=[];heights=[]
+            ids=[];points=[];heights=[];row_weights=[]
             for ci,u in enumerate(us):
                 if panel=='front':
-                    top=.56+.44*min(1.,(abs(u)/.68)**1.7)
+                    # Locate the U cut toward the chest/neck axis on the
+                    # oblique trunk. Change the boundary's longitudinal
+                    # height, not the interior panel's lateral coordinates:
+                    # the latter folded back on itself under compression.
+                    neck_center=.52
+                    distance=((neck_center-u)/(neck_center+.68) if u<neck_center
+                              else (u-neck_center)/(.68-neck_center))
+                    top=.56+.44*min(1.,max(0.,distance)**1.4)
                 else:top=.90+.10*abs(u)
                 t=row if row<=.45 else .45+(row-.45)/.55*(top-.45)
                 width=cross_width(t)
                 side_open=max(0.,(t-.45)/.55)*.095*abs(u)**6
                 depth=(.165*math.sqrt(max(0.,1.-u*u))+side_open)*sign
-                center=start+axis*(length*t)+Vector((0.,.065*math.sin(math.pi*t),0.))
+                center,basis=_torso_section(pelvis,chest,shoulder_axis,t)
+                right=basis.col[0];front=basis.col[2]
                 point=center+right*(width*u)+front*depth
+                upper=max(0.,(row-.45)/.55)
+                # The loose garment follows a hem-to-chest cage. Its
+                # weights depend on actual rig-space height, shared across
+                # every panel column. Column-relative weights sheared the
+                # rows beside the deep U cut into one another. The common
+                # height field gives an injective vertical compression;
+                # collar/straps above the neckline move with the chest.
+                hem_height=pelvis.z-.10
+                neck_bind_height=chest.z-.23
+                chest_weight=max(0.,min(1.,(point.z-hem_height)/
+                                           max(.25,neck_bind_height-hem_height)))
+                weight_map={'garment.hem':1.-chest_weight,'chest':chest_weight}
                 if panel=='back' and abs(u)==1. and row<=.45:
                     # Weld the actual side seam. Duplicate coincident
                     # rows would create zero-area side quads and bad ink.
                     ids.append(indices['front'][ri][ci])
                 else:
                     ids.append(len(vertices));vertices.append(tuple(point))
-                    weights.append(_torso_weights(t))
-                points.append(point);heights.append(t)
-            grid.append(ids);coords.append(points);ts.append(heights)
+                    weights.append(weight_map)
+                points.append(point);heights.append(t);row_weights.append(weight_map)
+            grid.append(ids);coords.append(points);ts.append(heights);all_weights.append(row_weights)
         for r in range(len(rows)-1):
             for c in range(len(us)-1):
                 q=(grid[r][c],grid[r][c+1],grid[r+1][c+1],grid[r+1][c])
                 faces.append(q if panel=='front' else tuple(reversed(q)))
-        indices[panel]=grid;positions[panel]=coords;row_t[panel]=ts
+        indices[panel]=grid;positions[panel]=coords;row_t[panel]=ts;panel_weights[panel]=all_weights
     # The lower front/back panel indices share welded side seams. Their
     # separate upper boundary curves form the two true armhole openings.
     # Curved shoulder bridges leave the central neck opening intact.
@@ -500,7 +631,7 @@ def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection):
     trims=[]
     for panel in ('front','back'):
         pts=positions[panel][-1][2:9]
-        ws=[_torso_weights(t) for t in row_t[panel][-1][2:9]]
+        ws=panel_weights[panel][-1][2:9]
         trims.append(_loft('GravityNeckBinding.'+panel,pts,[.011]*len(pts),ws,
                            materials['ink'],rig,collection,sides=8,
                            kind='garment_neck_edge_binding'))
@@ -508,12 +639,12 @@ def _tank_garment(pelvis,chest,shoulder_axis,materials,rig,collection):
         pts=[positions['front'][r][c] for r in range(3,len(rows))]
         pts.append(_v(vertices[bridge[c]]))
         pts.extend(positions['back'][r][c] for r in reversed(range(3,len(rows))))
-        ts=[row_t['front'][r][c] for r in range(3,len(rows))]+[1.]
-        ts.extend(row_t['back'][r][c] for r in reversed(range(3,len(rows))))
+        ws=[panel_weights['front'][r][c] for r in range(3,len(rows))]+[{'chest':1.}]
+        ws.extend(panel_weights['back'][r][c] for r in reversed(range(3,len(rows))))
         trims.append(_loft('GravityArmholeBinding.'+side,pts,[.009]*len(pts),
-                          [_torso_weights(t) for t in ts],materials['ink'],rig,
+                          ws,materials['ink'],rig,
                           collection,sides=8,kind='garment_armhole_edge_binding'))
-    return garment,trims,basis,start,length
+    return garment,trims
 
 
 def _sphere_head(material,rig,collection,center):
@@ -621,18 +752,18 @@ def build_actor(materials: dict) -> dict:
         return obj
     pelvis=rest_targets['pelvis'];chest=markers['chest']
     shoulder_axis=markers['shoulder_r']-markers['shoulder_l']
-    shirt,trims,torso_basis,torso_start,torso_length=_tank_garment(
+    shirt,trims=_tank_garment(
         pelvis,chest,shoulder_axis,materials,rig,collection)
     keep(shirt)
     for obj in trims:keep(obj,False)
-    torso_axis=(chest-pelvis).normalized()
     torso_ts=(0.,.20,.42,.66,.84,1.)
-    torso_centers=[torso_start+torso_axis*(torso_length*t)
-                   +Vector((0.,.065*math.sin(math.pi*t),0.)) for t in torso_ts]
+    torso_sections=[_torso_section(pelvis,chest,shoulder_axis,t) for t in torso_ts]
+    torso_centers=[s[0] for s in torso_sections]
     keep(_loft('GravityTorsoSkin',torso_centers,
                [(.28,.12),(.31,.14),(.33,.145),(.35,.145),(.33,.13),(.27,.115)],
                [_torso_weights(t) for t in torso_ts],materials['skin'],rig,
-               collection,preferred=shoulder_axis),False)
+               collection,preferred=shoulder_axis,
+               section_frames=[s[1] for s in torso_sections]),False)
     keep(_loft('GravityPelvisTrousers',
                [pelvis+Vector((0,0,-.10)),pelvis,pelvis+Vector((0,0,.09))],
                [(.24,.15),(.27,.175),(.24,.15)],
@@ -692,6 +823,7 @@ def build_actor(materials: dict) -> dict:
     head=keep(_sphere_head(materials['skin'],rig,collection,rest_targets['head']))
     actor=dict(rig=rig,head=head,objects=objects,outline_objects=outline,
                collection=collection,rest_bones=bones,landmarks={},controls=list(bones),
+               hand_rest_bases={side:value[0] for side,value in hands.items()},
                head_radius=HEAD_RADIUS,materials=materials,current_shot=None,
                mesh_topology={obj.name:(len(obj.data.vertices),len(obj.data.polygons))
                               for obj in objects},
@@ -713,6 +845,7 @@ def build_actor(materials: dict) -> dict:
         'bilateral_limb_lengths':{'upper_arm':_ARM_UPPER,'forearm':_ARM_FORE,
                                   'thigh':_LEG_THIGH,'shin':_LEG_SHIN},
         'garment_topology':'U_neck_two_armholes_two_straps_open_hem',
+        'garment_controls':'gravity_aligned_hem_to_shoulder_sections_plus_posture_sag_bone',
         'status':'STRUCTURE_CANDIDATE_REQUIRES_GITHUB_BUILD_AND_VISUAL_QA'}
     set_pose(actor,8058,'rise')
     return actor
@@ -726,9 +859,11 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     face expression animation remain the driver's responsibility.
     """
     targets=_targets(frame,shot);bones,markers,residuals=_skeleton(targets)
-    hand_shot='cup' if shot=='cup' else 'rise'
+    hand_shot='cup' if shot=='cup' else 'rise';hand_bases={}
     for side in ('l','r'):
-        _hand_bones(bones,markers,side,targets['hand_curl'],hand_shot)
+        hand_bases[side]=_hand_bones(
+            bones,markers,side,targets['hand_curl'],hand_shot,
+            targets.get('hand_grips',{}).get(side))[0]
     transform=targets['transform']
     if transform is not None:
         bones=OrderedDict((name,(transform@a,transform@b,parent))
@@ -744,6 +879,19 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
         direction=(b-a).normalized()
         delta=rest_direction.rotation_difference(direction)
         rotation=delta@rest.matrix_local.to_quaternion()
+        if shot=='cup' and name.startswith(('hand.','finger','thumb.')):
+            # Joint positions alone do not determine palm facing. Preserve
+            # the full local hand frame while pronating around the bowl;
+            # otherwise a minimal bone-direction rotation leaves the
+            # fingers sideways or curling away from the contact surface.
+            side='l' if name.endswith('.L') else 'r'
+            rest_hand=rig.data.bones['hand.'+('L' if side=='l' else 'R')]
+            rest_basis=actor.get('hand_rest_bases',{}).get(side)
+            if rest_basis is None:
+                rest_basis=_frame_basis(rest_hand.tail_local-rest_hand.head_local,(.68,0,.72))
+            old_frame=_frame_basis(rest_direction,rest_basis.col[0])
+            new_frame=_frame_basis(direction,hand_bases[side].col[0])
+            rotation=(new_frame@old_frame.transposed()).to_quaternion()@rest.matrix_local.to_quaternion()
         if name=='head':
             yaw=Quaternion((0,0,1),targets['head_yaw'])
             pitch=Quaternion((1,0,0),targets['head_pitch'])
@@ -782,6 +930,9 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     if current!=actor['mesh_topology']:
         raise RuntimeError('Actor mesh topology changed while posing')
     actor['landmarks']={name:tuple(point) for name,point in markers.items()}
+    actor['landmarks_space']='ARMATURE_LOCAL'
+    actor['landmarks_world']={name:tuple(rig.matrix_world@point) for name,point in markers.items()}
+    actor['grip_fitting']=targets.get('grip_fitting',{})
     actor['pose_residuals']=residuals;actor['current_shot']=shot
     actor['current_frame']=int(frame)
     rig['source_frame']=int(frame);rig['source_shot']=shot
@@ -791,6 +942,9 @@ def set_pose(actor: dict, frame: int, shot: str='rise', keyframe: bool=False):
     # This checks rig targets only. Geometric contact/cloth collisions need
     # evaluated meshes and actual image/motion evidence in the QA driver.
     return dict(frame=int(frame),shot=shot,landmarks=actor['landmarks'],
+                landmarks_space=actor['landmarks_space'],
+                landmarks_world=actor['landmarks_world'],
+                grip_fitting=actor['grip_fitting'],
                 head_world_center=actor['head_world_center'],
                 goal_clamp_residuals=residuals,topology_unchanged=True,
                 evaluated_bone_head_max=worst_error,

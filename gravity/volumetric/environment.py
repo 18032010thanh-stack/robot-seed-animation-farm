@@ -9,6 +9,13 @@ import bpy
 from mathutils import Vector, Matrix
 from .camera import ray_plane, ray, basis
 
+# Scale each paint plane uniformly about the design camera. Offsetting each
+# vertex by a constant length along its normalized ray bends broad triangles;
+# that put later thin strokes behind the floor. Homothety preserves a plane
+# and its source projection, while making draw order strictly monotone.
+# 3e-6 corresponds to V1's .003 layer /1000 camera-depth ratio.
+PAINT_LAYER_FRACTION=.000003
+
 
 def _projective_uv(tree, visited):
     """Restore the design projection after moving triangles into 3D.
@@ -129,9 +136,11 @@ def build_chamber(scene, design_camera):
     stats=canvas.finalize()
     planes=_planes(design_camera)
     transferred=[];counts={'left':0,'right':0,'floor':0}
+    canvas_objects=list(canvas.collection.all_objects)
+    paint_anchor=max(int(o.get('canvas_order',0)) for o in canvas_objects)
     design_forward=basis(design_camera)[2]
     all_materials=set()
-    for obj in list(canvas.collection.all_objects):
+    for obj in canvas_objects:
         if obj.type!='MESH':
             continue
         mesh=obj.data
@@ -153,16 +162,17 @@ def build_chamber(scene, design_camera):
                 poly.append(tuple(values))
             for side,part in _pieces(poly):
                 point,normal=planes[side]
-                # Absolute layer depth is submillimetre and measured from the
-                # original plane along each ray; it does not reshape anatomy.
+                # Anchor the nearest paint layer on the physical surface and
+                # place lower orders behind it. This prevents wall paint from
+                # covering a real hatch mounted on that surface in other views.
                 for k in range(1,len(part)-1):
                     triangle=[part[0],part[k],part[k+1]]
                     ids=[]
                     for row in triangle:
                         x,y=row[:2]
                         p=ray_plane(design_camera,x,y,point,normal)
-                        origin,direction=ray(design_camera,x,y)
-                        p-=direction.normalized()*(order*0.000001)
+                        origin=design_camera.location
+                        p=origin+(p-origin)*(1+(paint_anchor-order)*PAINT_LAYER_FRACTION)
                         design_depth=(p-design_camera.location).dot(design_forward)
                         ids.append(len(vertices));vertices.append(tuple(p));loop_uv.append(row[2:])
                         design_depths.append(design_depth)
@@ -202,6 +212,10 @@ def build_chamber(scene, design_camera):
                   'hidden_architecture':'not_implemented',
                   'reference_images':0,'camera_cache':False,
                   'pigment_mapping':'rational_design_uv_restores_affine_original_fields',
+                  'paint_layer_fraction':PAINT_LAYER_FRACTION,
+                  'paint_layer_anchor':paint_anchor,
+                  'paint_stack_side':'behind_physical_surface',
+                  'paint_layer_geometry':'uniform_camera_centred_homothety_preserves_planes',
                   'contact_ao_materials':ao_materials,
                   'directional_cast_shadow':'not_implemented'})
     return {'objects':transferred,'stats':stats,'planes':planes}
@@ -218,14 +232,16 @@ def build_contact(scene, design_camera):
     canvas=native_canvas.Canvas((0,0,960,540),2,name='VolumeContactBank',scene=scene)
     draw_contact_foreground(canvas);stats=canvas.finalize()
     forward=basis(design_camera)[2];materials=set();objects=[]
-    for obj in list(canvas.collection.all_objects):
+    canvas_objects=list(canvas.collection.all_objects)
+    paint_anchor=max(int(o.get('canvas_order',0)) for o in canvas_objects)
+    for obj in canvas_objects:
         if obj.type!='MESH':continue
         mesh=obj.data;depths=[];order=obj.get('canvas_order',0)
         for vertex in mesh.vertices:
             x,y=vertex.co.x,-vertex.co.y
             p=ray_plane(design_camera,x,y,(0,0,.065),(0,0,1))
-            _,direction=ray(design_camera,x,y)
-            p-=direction.normalized()*(order*.000001)
+            origin=design_camera.location
+            p=origin+(p-origin)*(1+(paint_anchor-order)*PAINT_LAYER_FRACTION)
             depths.append((p-design_camera.location).dot(forward))
             vertex.co=p
         attr=mesh.attributes.new(name='ChamberDesignDepth',type='FLOAT',domain='POINT')

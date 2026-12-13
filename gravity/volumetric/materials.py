@@ -25,15 +25,17 @@ from collections.abc import Sequence
 import bpy
 
 
-MATERIAL_VERSION = "gravity_volumetric_npr_2"
+MATERIAL_VERSION = "gravity_volumetric_npr_3"
 INK_SRGB = "090817"
 
-# R02: same-frame F8058 inspection found a warm upper/right rim and a broad
-# cool form gradient, not the five concentric hard bands of the first proof.
+# R02 established continuous form shading. R03 F8117 source/render inspection
+# found a 5--6 px warm skin rim against only ~2 px in R02b, and a dark right
+# cheek despite matching left shadows. Change the angular response of shared
+# skin only; the first three skin colors and other material palettes stay put.
 # Values are candidate material parameters, not recovered source shaders.
 # The gold cup is kept from the source-specific cup correction.
 PALETTES = {
-    "skin": ("3b3d56", "55566d", "817d8e", "b5a9ae", "c8bbba"),
+    "skin": ("3b3d56", "55566d", "817d8e", "b9afb4", "d5c9c7"),
     "shirt": ("292d43", "363b51", "474a5e", "5b5d70", "737281"),
     "pants": ("252637", "2e3144", "3b3e50", "4b4c5d", "626171"),
     "cup": ("5e402b", "927044", "b58a4f", "d0a76b", "edd095"),
@@ -42,7 +44,7 @@ PALETTES = {
 
 CHAMBER_KEY_WORLD = (.42, -.40, .82)
 RIM_PALETTES = {
-    "skin": ("f1dcb5", .98),
+    "skin": ("f2d3b4", 1.0),
     "shirt": ("dac7a8", .78),
     "pants": ("e4cea8", .86),
     "cup": ("ffe3a7", .88),
@@ -180,7 +182,8 @@ def _smooth_gate(nodes, links, input_socket, low, high, name, location):
 
 
 def make_toon(name, palette, light_direction=(-.45, -.65, .65),
-              rim_color=None, rim_strength=0.0):
+              rim_color=None, rim_strength=0.0, *,
+              rim_facing=(.06, .34), right_fill_strength=0.0):
     """Build a Cycles-compatible normal/palette material.
 
     ``palette`` is a dark-to-light sequence of at least two sRGB colors.
@@ -191,6 +194,10 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     narrow grazing-angle mask gated by a world-space upper/back key; it does
     not light the lower/unlit silhouette. It is an authored NPR approximation,
     not a claim of physically recovered source lighting.
+    ``rim_facing`` gives the full-rim/falloff thresholds in abs(N dot V).
+    ``right_fill_strength`` is a bounded soft +world-X fill, gated to already
+    lit normals so left/unlit shadows do not receive a global exposure lift.
+    Its default is zero; the R03 correction is requested only for shared skin.
     Roughness belongs to the non-camera diffuse surface, not the drawn color.
     """
     colors = tuple(linear_rgba(color) for color in palette)
@@ -202,6 +209,13 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     rim_strength = float(rim_strength)
     if not math.isfinite(rim_strength) or not 0.0 <= rim_strength <= 1.0:
         raise ValueError("Rim strength must be in [0, 1]")
+    rim_facing = tuple(float(value) for value in rim_facing)
+    if (len(rim_facing) != 2 or not all(math.isfinite(value) for value in rim_facing)
+            or not 0.0 <= rim_facing[0] < rim_facing[1] <= 1.0):
+        raise ValueError("Rim facing interval must satisfy 0 <= low < high <= 1")
+    right_fill_strength = float(right_fill_strength)
+    if not math.isfinite(right_fill_strength) or not 0.0 <= right_fill_strength <= 1.0:
+        raise ValueError("Right fill strength must be in [0, 1]")
     rim_linear = linear_rgba(rim_color) if rim_color is not None else None
     # A key behind the actor separates the edge without putting a bright
     # front-facing specular patch on the forehead. Keep it in world space so
@@ -213,8 +227,11 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
         "key_world": direction, "rim_linear": rim_linear,
         "rim_strength": rim_strength, "rim_key_world": rim_direction,
         "shadow_shoulder_strength": .10,
-        "rim_facing_interval": (.06, .34),
+        "rim_facing_interval": rim_facing,
         "rim_direction_interval": (.02, .26),
+        "right_fill_strength": right_fill_strength,
+        "right_fill_normal_interval": (.15, .85),
+        "right_fill_lit_interval": (.10, .40),
     }
     material, created = _material(name, signature)
     if not created:
@@ -223,7 +240,9 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     material["gravity_shading_limit"] = "form_shading_only_no_cast_or_self_shadow"
     material["gravity_key_world"] = direction
     material["gravity_rim_key_world"] = rim_direction
-    material["gravity_style_revision"] = "R02_continuous_form_directional_warm_rim"
+    material["gravity_style_revision"] = (
+        "R03_skin_angular_rim_and_lit_side_fill" if right_fill_strength > 0.0
+        else "R02_continuous_form_directional_warm_rim")
     material["gravity_visual_status"] = "CANDIDATE_REQUIRES_GITHUB_COMPARISON"
     nodes, links = material.node_tree.nodes, material.node_tree.links
 
@@ -239,8 +258,34 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
     positive.inputs["Min"].default_value = 0.0
     positive.inputs["Max"].default_value = 1.0
     links.new(light.outputs["Value"], positive.inputs["Value"])
+    form_socket = positive.outputs["Result"]
+    if right_fill_strength > 0.0:
+        components = _node(nodes, "ShaderNodeSeparateXYZ", "World normal components", (-1720, 1040))
+        links.new(normal.outputs["Vector"], components.inputs[0])
+        right_gate = _smooth_gate(nodes, links, components.outputs["X"], .15, .85,
+                                 "Right-side illumination", (-1500, 1040))
+        lit_gate = _smooth_gate(nodes, links, positive.outputs["Result"], .10, .40,
+                               "Fill only existing lit hemisphere", (-1500, 760))
+        gate = _node(nodes, "ShaderNodeMath", "Right fill angular gate", (-650, 1050))
+        gate.operation = "MULTIPLY"
+        links.new(right_gate, gate.inputs[0]); links.new(lit_gate, gate.inputs[1])
+        weight = _node(nodes, "ShaderNodeMath", "Right fill strength", (-450, 1050))
+        weight.operation = "MULTIPLY"
+        weight.inputs[1].default_value = right_fill_strength
+        links.new(gate.outputs[0], weight.inputs[0])
+        headroom = _node(nodes, "ShaderNodeMath", "Bounded form headroom", (-650, 820))
+        headroom.operation = "SUBTRACT"; headroom.inputs[0].default_value = 1.0
+        links.new(positive.outputs["Result"], headroom.inputs[1])
+        lift = _node(nodes, "ShaderNodeMath", "Directional form lift", (-230, 1050))
+        lift.operation = "MULTIPLY"
+        links.new(weight.outputs[0], lift.inputs[0]); links.new(headroom.outputs[0], lift.inputs[1])
+        filled = _node(nodes, "ShaderNodeMath", "Bounded lit-side form", (-30, 1050))
+        filled.operation = "ADD"; filled.use_clamp = True
+        links.new(positive.outputs["Result"], filled.inputs[0])
+        links.new(lift.outputs[0], filled.inputs[1])
+        form_socket = filled.outputs[0]
     smooth = _palette_ramp(nodes, colors, "Continuous palette", (-120, 400), "LINEAR")
-    links.new(positive.outputs["Result"], smooth.inputs["Fac"])
+    links.new(form_socket, smooth.inputs["Fac"])
     # One broad painted shadow shoulder, rather than five complete rings.
     shadow_gate = _smooth_gate(nodes, links, positive.outputs["Result"],
                                .04, .28, "Soft shadow shoulder", (-950, -140))
@@ -267,7 +312,7 @@ def make_toon(name, palette, light_direction=(-.45, -.65, .65),
         absolute = _node(nodes, "ShaderNodeMath", "Absolute facing", (-760, -500))
         absolute.operation = "ABSOLUTE"
         links.new(facing.outputs["Value"], absolute.inputs[0])
-        facing_gate = _smooth_gate(nodes, links, absolute.outputs[0], .06, .34,
+        facing_gate = _smooth_gate(nodes, links, absolute.outputs[0], *rim_facing,
                                   "Rim facing falloff", (-950, -730))
         edge = _node(nodes, "ShaderNodeMath", "Grazing edge", (-110, -650))
         edge.operation = "SUBTRACT"
@@ -353,7 +398,9 @@ def make_materials():
         key: make_toon("GRAVITY_VOL_" + key, palette,
                        light_direction=CHAMBER_KEY_WORLD,
                        rim_color=RIM_PALETTES[key][0],
-                       rim_strength=RIM_PALETTES[key][1])
+                       rim_strength=RIM_PALETTES[key][1],
+                       rim_facing=(.24, .48) if key == "skin" else (.06, .34),
+                       right_fill_strength=.45 if key == "skin" else 0.0)
         for key, palette in PALETTES.items()
     }
     materials["ink"] = _make_ink()

@@ -66,7 +66,7 @@ jobs:
             gravity/render-lock.json
             gravity/render-plan.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
   render:
     needs: plan
     if: needs.plan.outputs.count != '0'
@@ -118,7 +118,7 @@ jobs:
             gravity/outputs
           if-no-files-found: warn
           compression-level: 0
-          retention-days: 14
+          retention-days: 90
   assemble:
     needs: [plan,render]
     if: always() && needs.plan.result == 'success' && !cancelled()
@@ -163,4 +163,4 @@ jobs:
           path: gravity/delivery
           if-no-files-found: warn
           compression-level: 0
-          retention-days: 30
+          retention-days: 90

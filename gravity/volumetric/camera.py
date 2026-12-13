@@ -70,13 +70,19 @@ def set_camera(camera, frame, shot='rise'):
         camera.data.shift_x = (cx-480.0)/width
         camera.data.shift_y = (270.0-cy)/width
     elif shot == 'cup':
-        # Same spherical head/rig, a real closer camera. Exact framing is gated.
-        camera.location = (0.24, -5.0, 3.3)
-        target = Vector((0.20, 0.0, 2.70))
+        from .cup_stage import cup_state
+        stage = cup_state(frame)
+        state = stage['camera']
+        camera.location = state['position']
+        target = Vector(state['target'])
         camera.rotation_euler = (target-camera.location).to_track_quat('-Z','Y').to_euler()
-        camera.data.lens = 58.0
-        camera.data.shift_x = 0.0
-        camera.data.shift_y = 0.0
+        camera.data.lens = state['lens']
+        camera.data.shift_x = state['shift_x']
+        camera.data.shift_y = state['shift_y']
+        camera['cup_stage_version'] = stage['version']
+        camera['cup_required_actor_offset'] = stage['actor_offset']
+        camera['cup_required_actor_yaw'] = stage['actor_yaw']
+        camera['cup_calibration_status'] = 'head_silhouette_fit_candidate; requires_actor_stage_and_hatch_geometry'
     else:
         raise ValueError('No verified camera implementation for '+shot)
     camera['source_frame'] = frame

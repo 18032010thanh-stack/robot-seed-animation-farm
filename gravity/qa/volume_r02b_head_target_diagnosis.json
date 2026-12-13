@@ -1,0 +1,373 @@
+{
+  "frame": 8117,
+  "in_memory_projection_only": true,
+  "old_head_world": [
+    0.6350001692771912,
+    5.587935447692871e-08,
+    1.2824997901916504
+  ],
+  "new_head_world": [
+    0.5913068056106567,
+    0.0,
+    1.3348593711853027
+  ],
+  "head_delta_world": [
+    -0.043693363666534424,
+    -5.587935447692871e-08,
+    0.052359580993652344
+  ],
+  "head_before_pixel": [
+    1095.7382583618164,
+    454.0340852737427
+  ],
+  "head_after_pixel": [
+    1087.0000076293945,
+    443.5000205039978
+  ],
+  "features": {
+    "eye_near": {
+      "before_bbox": [
+        1091.5307235717773,
+        447.22657442092896,
+        1125.8381652832031,
+        471.6710042953491
+      ],
+      "after_bbox": [
+        1082.2649002075195,
+        436.0590147972107,
+        1116.6115951538086,
+        460.53112506866455
+      ],
+      "center_delta_px": [
+        -9.246196746826172,
+        -11.153719425201416
+      ]
+    },
+    "vein": {
+      "before_bbox": [
+        1035.8581924438477,
+        383.00708770751953,
+        1055.0824356079102,
+        399.6920585632324
+      ],
+      "after_bbox": [
+        1026.6993713378906,
+        371.9709777832031,
+        1045.9002685546875,
+        388.61326932907104
+      ],
+      "center_delta_px": [
+        -9.170494079589844,
+        -11.057449579238892
+      ]
+    },
+    "sweat_residual": {
+      "before_bbox": [
+        1005.1357269287109,
+        401.76280975341797,
+        1009.9570083618164,
+        410.43604373931885
+      ],
+      "after_bbox": [
+        996.0528945922852,
+        390.86020946502686,
+        1000.8709716796875,
+        399.5348596572876
+      ],
+      "center_delta_px": [
+        -9.084434509277344,
+        -10.901892185211182
+      ]
+    },
+    "eye_far": {
+      "before_bbox": [
+        1162.4145126342773,
+        449.0126037597656,
+        1186.7532348632812,
+        470.73160886764526
+      ],
+      "after_bbox": [
+        1153.2854461669922,
+        437.9319477081299,
+        1177.738380432129,
+        459.73283529281616
+      ],
+      "center_delta_px": [
+        -9.07196044921875,
+        -11.039714813232422
+      ]
+    },
+    "brow_near": {
+      "before_bbox": [
+        1084.5196151733398,
+        422.10545539855957,
+        1132.796974182129,
+        430.5941319465637
+      ],
+      "after_bbox": [
+        1075.2585983276367,
+        410.9208369255066,
+        1123.5924911499023,
+        419.4249629974365
+      ],
+      "center_delta_px": [
+        -9.232749938964844,
+        -11.176893711090088
+      ]
+    },
+    "brow_far": {
+      "before_bbox": [
+        1165.2068710327148,
+        419.39496517181396,
+        1191.4898300170898,
+        428.65553855895996
+      ],
+      "after_bbox": [
+        1156.1013793945312,
+        408.3881449699402,
+        1182.5253295898438,
+        417.5788736343384
+      ],
+      "center_delta_px": [
+        -9.034996032714844,
+        -11.04174256324768
+      ]
+    },
+    "mouth": {
+      "before_bbox": [
+        1124.7003936767578,
+        487.0419931411743,
+        1157.1504592895508,
+        515.6506490707397
+      ],
+      "after_bbox": [
+        1115.5355072021484,
+        475.9838032722473,
+        1148.0557250976562,
+        504.68515634536743
+      ],
+      "center_delta_px": [
+        -9.129810333251953,
+        -11.011841297149658
+      ]
+    }
+  },
+  "pixel_measurement": {
+    "source_image": "private_qa/reference_keys/SOURCE_F008117.png",
+    "render_image": "private_qa/volume_r02b_b004/render_frames/b1acb07794410fda6063d514ba81dea3005197ffda004f6b2e275df2f0ede8d6.png",
+    "method": "Largest connected dark component maxRGB<60 in tight manually chosen feature ROIs. Centres are component bbox centres, not eyeball anatomical centres. Approximate uncertainty1-2px from edge threshold/antialiasing.",
+    "source_head_anchor_px": [
+      1087,
+      443.5
+    ],
+    "rows": [
+      {
+        "feature": "brow_near",
+        "source_center_px": [
+          1097.5,
+          406.5
+        ],
+        "render_center_px": [
+          1108.5,
+          426.5
+        ],
+        "source_size_px": [
+          45,
+          9
+        ],
+        "render_size_px": [
+          47,
+          7
+        ],
+        "predicted_center_after_head_fit": [
+          1099.2672500610352,
+          415.3231062889099
+        ],
+        "remaining_residual_after_head_fit": [
+          1.7672500610351562,
+          8.823106288909912
+        ]
+      },
+      {
+        "feature": "brow_far",
+        "source_center_px": [
+          1166,
+          406.5
+        ],
+        "render_center_px": [
+          1178.5,
+          424
+        ],
+        "source_size_px": [
+          32,
+          9
+        ],
+        "render_size_px": [
+          25,
+          8
+        ],
+        "predicted_center_after_head_fit": [
+          1169.4650039672852,
+          412.9582574367523
+        ],
+        "remaining_residual_after_head_fit": [
+          3.4650039672851562,
+          6.458257436752319
+        ]
+      },
+      {
+        "feature": "eye_near",
+        "source_center_px": [
+          1099,
+          444.5
+        ],
+        "render_center_px": [
+          1108.5,
+          459.5
+        ],
+        "source_size_px": [
+          34,
+          19
+        ],
+        "render_size_px": [
+          33,
+          23
+        ],
+        "predicted_center_after_head_fit": [
+          1099.2538032531738,
+          448.3462805747986
+        ],
+        "remaining_residual_after_head_fit": [
+          0.2538032531738281,
+          3.846280574798584
+        ]
+      },
+      {
+        "feature": "eye_far",
+        "source_center_px": [
+          1168,
+          444.5
+        ],
+        "render_center_px": [
+          1174.5,
+          460
+        ],
+        "source_size_px": [
+          24,
+          19
+        ],
+        "render_size_px": [
+          23,
+          20
+        ],
+        "predicted_center_after_head_fit": [
+          1165.4280395507812,
+          448.9602851867676
+        ],
+        "remaining_residual_after_head_fit": [
+          -2.57196044921875,
+          4.460285186767578
+        ]
+      },
+      {
+        "feature": "mouth",
+        "source_center_px": [
+          1132,
+          483
+        ],
+        "render_center_px": [
+          1141,
+          501
+        ],
+        "source_size_px": [
+          32,
+          30
+        ],
+        "render_size_px": [
+          32,
+          28
+        ],
+        "predicted_center_after_head_fit": [
+          1131.870189666748,
+          489.98815870285034
+        ],
+        "remaining_residual_after_head_fit": [
+          -0.12981033325195312,
+          6.988158702850342
+        ]
+      }
+    ]
+  },
+  "interpretation": [
+    "Correct whole-head 3D target before changing facial anchors; exact new head target projects to1087,443.5.",
+    "After head fit, eye X residual is within~3px; shared vertical residual remains about4-7px, with near brow~9px. Investigate head pitch with the changing head-to-camera elevation before translating every feature.",
+    "Near-eye dark component is23px high vs19px source; far brow25px wide vs32px source. These are shape/foreshortening differences, separate from group offset; wait for R03 images before altering shared identity.",
+    "No face.py change made. F8058 actual R02b inspected as well: the smaller temple drop and early feature placements are substantially closer than R01, so a blanket face translation risks breaking the early frame."
+  ],
+  "rim_and_material": {
+    "method": "5x5 median RGB in normalized head-relative patches; samples are photometric observations, not shader parameters.",
+    "source_vs_render": {
+      "forehead_near": [
+        [
+          172,
+          164,
+          169
+        ],
+        [
+          168,
+          158,
+          166
+        ]
+      ],
+      "forehead_far": [
+        [
+          210,
+          199,
+          197
+        ],
+        [
+          197,
+          184,
+          184
+        ]
+      ],
+      "shadow_cheek": [
+        [
+          65,
+          69,
+          94
+        ],
+        [
+          60,
+          62,
+          87
+        ]
+      ],
+      "chin": [
+        [
+          65,
+          69,
+          94
+        ],
+        [
+          59,
+          61,
+          86
+        ]
+      ],
+      "right_rim_inside": [
+        [
+          180,
+          168,
+          174
+        ],
+        [
+          136,
+          130,
+          146
+        ]
+      ]
+    },
+    "top_rim": "Source top peak approximately240,210,179 with about5-6 warm bright pixels; R02b peak206,190,173 with about2 warm bright pixels. Render rim is thinner/weaker and right face remains darker. Treat as material/lighting issue, not facial anchor placement."
+  }
+}
