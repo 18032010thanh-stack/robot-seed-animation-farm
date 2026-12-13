@@ -1,0 +1,42 @@
+{
+  "status": "RETAINED_CHECKER_SETUP_FAILURE_NOT_ART_RUNTIME_FAILURE",
+  "failed_phase": "pilot checker pose keying before first art state",
+  "frame": 8059,
+  "message": "Evaluated pose target mismatch: finger4.2.L residual0.00206491",
+  "cause": "Checker calledset_pose(keyframe=True) without advancing scene.frame_set; key insertion reevaluated the previous scene frame. Production driver already sets each frame first.",
+  "correction": "Use scene.frame_set(f) before each keying call, preserving the runtime guard.",
+  "candidate_art_changed_for_correction": false,
+  "runtime_modified": false,
+  "render_calls": 0,
+  "candidate_topology_pilot_failure": {
+    "frame": 8058,
+    "failure": "Pulled old far-sleeve hem connector crossed the retained upper front boundary.",
+    "correction": "Replace obsolete detour by exact lower-neck boundary subdivisions and transfer shared outline ownership to existing neck contour.",
+    "runtime_modified": false,
+    "local_render_calls": 0
+  },
+  "coarse_near_tangent_check": {
+    "frame": 8064,
+    "coarse_poly_samples_per_cubic": 24,
+    "analytical_curve_separation_design_px_at_t_0_02": 0.026109382024287697,
+    "analytical_curve_crossing": false,
+    "decision": "Use0.75-design-pixel hidden fill overlap inside opaque neck to remove tessellation slivers. Keep exact visible join and owner outline; no pose/frame-specific patch."
+  },
+  "generalized_occlusion_section": {
+    "reason": "At late8117 the main hem exits through the previous lower-neck cubic, not just the final cubic.",
+    "method": "Intersect against both monotone lower-neck cubics, then split the actual visible join and keep the hidden top cap inside the neck."
+  },
+  "return_fill_boundary_correction": "Use complete actual hem as return upper boundary; the former .72-only closing edge becomes exposed after the corrected front moves up.",
+  "compression_return_failure": {
+    "frame": 8096,
+    "native_frames_verified_before_failure": [
+      8058,
+      8095
+    ],
+    "cause": "Fixed tip entered the front/neck during compression and the untrimmed return boundary crossed its owning hem.",
+    "correction": "Use first actual return-to-hem crossing to trim the visible return and lip. A shared hidden overlap lies under the owning front ink, without new frame keys.",
+    "all60_contour_preflight": "contour_receipt.json",
+    "runtime_modified": false,
+    "local_render_calls": 0
+  }
+}

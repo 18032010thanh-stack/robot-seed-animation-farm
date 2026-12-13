@@ -1,0 +1,65 @@
+{
+  "schema": "gravity.rise.r10e.art-design-parameters.v1",
+  "status": "SOURCE_CONSTRAINED_DESIGN_NOT_VISUAL_APPROVAL",
+  "baseline_native_run": 49096600989,
+  "hem_section_fraction": 0.72,
+  "hem_control_normal_depth_design_px": [
+    -0.4,
+    16.5
+  ],
+  "curve_parameter_fit_frames": [
+    8058,
+    8070
+  ],
+  "check_only_clean_frame": 8066,
+  "late_occlusion_design_checks": [
+    8087,
+    8098,
+    8117
+  ],
+  "parameter_method": "Two shared normal curvature depths fitted to manually bounded clean source upper-edge strips, rounded to0.1 design px; shared lower-neck section fixed before fit.",
+  "hem_edge_strip_uncertainty_fullres_px": 3.0,
+  "source_edge_to_center_offset_fullres_px": 2.5,
+  "upper_trouser_entry": [
+    488,
+    305
+  ],
+  "return_tip_relative_to_upper_trouser_entry": [
+    10.5,
+    -2.0
+  ],
+  "return_tip_basis": "Existing source-visible lip nearF8058/F8070 upper-trouser support; late visibility is governed by actual front occlusion, not an added timing branch.",
+  "return_fill_srgb": "303247",
+  "return_fill_basis": "Preserve R10D grey return plane; exact sourceF8058/F8070 has a grey interior above a dark lower lip, so a solid dark triangle would be unsupported.",
+  "neck_glint_boundary": {
+    "existing_neck_segment": 8,
+    "upper_fraction": 0.85,
+    "then_reverse_segment": 7,
+    "surface_clip": "neck_front",
+    "stroke_width_before_clip_design_px": 4.2,
+    "color_unchanged": "e5c895"
+  },
+  "shoulder_glint_boundary": {
+    "existing_overlap_segment": 3,
+    "start_fraction": 0.25,
+    "end_segment": 4,
+    "end_fraction": 0.35,
+    "surface_clip": "far_overlap",
+    "stroke_width_before_clip_design_px": 4.0,
+    "color_unchanged": "d8bd94"
+  },
+  "limitations": [
+    "No per-frame image patches or new pose/timing controls.",
+    "8066 was inspected previously; check-only does not mean blind validation.",
+    "8117 FX obscure some edges; no hidden contour measurement is claimed.",
+    "Parameters are design constraints; actual GitHub renders are required."
+  ],
+  "return_lip_srgb": "111223",
+  "return_lip_control_depth_design_px": 2.6,
+  "front_neck_boundary": "Exact subdivision of existing lower-neck curve, drawn by neck contour only; front visible ink starts at shared hem anchor.",
+  "hidden_front_cap_inset_design_px": 0.75,
+  "visible_hem_join": "Last actual intersection of authored hem against both lower-neck cubics; hidden continuation is trimmed, no frame-specific branch.",
+  "return_upper_boundary": "Complete actual visible hem; the retained.72 subdivision is a diagnostic attachment only.",
+  "return_occlusion": "Trim the lower return at the first actual crossing into its owning hem. The fixed target is retained; only its source-hidden continuation is removed.",
+  "hidden_return_cap_control_inset_design_px": 0.75
+}

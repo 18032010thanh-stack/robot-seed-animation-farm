@@ -1,0 +1,287 @@
+{
+  "schema": "gravity.rise.r10e.art-frozen-candidate.v1",
+  "status": "FROZEN_ISOLATED_V1_NATIVE_VERIFIED_ACTUAL_GITHUB_CANARY_REQUIRED",
+  "created_utc": "2026-12-13T10:56:43.685693+00:00",
+  "lineage": "V1 R11 + R10C corrections + exact integrated R10D + R10E common garment section",
+  "approved_spec": {
+    "path": "gravity/docs/approved/APPROVED_FOUNDATION_V2.0.md",
+    "sha256": "56506df991beb1cd3f9e0c9f41ec37b7daacab92f2f351a22ada45db3b3d7a18",
+    "changed": false
+  },
+  "baseline": {
+    "schema": "gravity.rise.r10e.authored-baseline.v1",
+    "baseline_native_run": 49096600989,
+    "baseline_native_commit": "a3146b1b3c0919194d7973cae56f0b0848892e9d",
+    "baseline_native_SID": "eeb40db4a0f48b9a5d525aa5d8352f66c518a1655ef3711c9839bc75639658c6",
+    "source_sha256": {
+      "character_native.py": "77dced45413be58457644128c259eace5e96a8a96006e7014f6aa1056dff3f27",
+      "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+      "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+      "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+      "volumetric/illustration.py": "a9457252dc9cf013b2d8f71d51f67896278d7bb37058e3e660cc92a8d701156c",
+      "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+      "room_native.py": "e7a39c2db74f016ad84cd14f5e91f369f5215efa63d8aaeaa487bc83abfb687e"
+    },
+    "baseline_art_sha256": "77dced45413be58457644128c259eace5e96a8a96006e7014f6aa1056dff3f27",
+    "canonical_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "actual_review_receipt_sha256": "9f838442f75e37eb7a872fa580a41d108c7c74acccc69677605f022395c2129a",
+    "lineage": "V1 R11 + R10C authored corrections + exact integrated R10D baseline",
+    "runtime_modified": false,
+    "local_render_calls": 0
+  },
+  "candidate_sha256": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+  "runtime_target": "gravity/character_native.py",
+  "runtime_modified": false,
+  "integration_patch": {
+    "path": "gravity/research/rise_art_r10e/integration.patch",
+    "sha256": "04780f8222af2fc168b1f319e8f06a8edfce7253b670c34c7b747f0a424e379d",
+    "git_apply_check_passed": true,
+    "base_sha256": "77dced45413be58457644128c259eace5e96a8a96006e7014f6aa1056dff3f27"
+  },
+  "scope": [
+    "Join the owning front hem to a shared lower-neck section, remove the old far-sleeve detour, and use a common source-constrained curve family.",
+    "Keep a grey returned plane and finite dark lip; trim their visible portion at the actual hem intersection during compression, without frame-specific keys.",
+    "Retain both shoulder/neck glints, deriving each from and clipping it to its actual owning surface.",
+    "Use small hidden fill overlaps to protect the shared visible edge from near-tangent independent tessellation."
+  ],
+  "protected": {
+    "all60_camera_layout_load_controls_equal_baseline": true,
+    "head_track_head_module_unchanged": true,
+    "rig_root_body_timing_unchanged": true,
+    "cuffs_feet_lower_drawing_unchanged": true,
+    "protected_source": {
+      "functions": [
+        "wide_camera",
+        "_world",
+        "wide_layout",
+        "late_load_offsets",
+        "_connected_neck_bridge",
+        "_owned_cuff_neck_contours",
+        "_surface_reflection"
+      ],
+      "lower_art_normalized_sha256": "c36de969b92ff1cd4e9340e06a6212b979e5ab10f8425ca5636ea9e8f7197b45",
+      "only_lower_refactor": "Name unchanged upper-trouser outline; path argument literal parity",
+      "far_sleeve_near_hand_cuffs_head_tail_sha256": "b873b2c8ebb427f73ebe882cfb887b40fa594ea7ba070ebd795e3f9c0a2b23c4",
+      "head_module_sha256": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+      "head_track_sha256": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a"
+    },
+    "qualifier": "The owning front/return and shoulder glint artwork intentionally change; preserved body controls do not imply preserved torso pixels."
+  },
+  "source_design": {
+    "canonical_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "input_manifest_sha256": "520a48f4e7f6995c3953faacb0084ff658466af9176d927e3cc2277f650229d1",
+    "source_and_actual_frames": [
+      {
+        "frame": 8058,
+        "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+        "R10D_actual_png_sha256": "c8283fdbb71537d9a48c3fd46d97115de4dacff2bffe476fcdfbdeb2aaf11fde"
+      },
+      {
+        "frame": 8066,
+        "source_png_sha256": "bb854a535a6539464360d46679eb9c8ea0785f8ec85a16b120b08a909c391f7a",
+        "R10D_actual_png_sha256": "8cb8388887d20c1be19406c690ae4e26aebd6e3e65cf5ddf91d5b6dbda0288df"
+      },
+      {
+        "frame": 8070,
+        "source_png_sha256": "83e8c308595062e5f9c46a60c95394113a0fd3bc297dbc7e9c11b6f4f0d15be3",
+        "R10D_actual_png_sha256": "d8ae6c0a2320a76137e1be893f750b9759b1ca95d87f0d78a6a38ea4c6d00c42"
+      },
+      {
+        "frame": 8087,
+        "source_png_sha256": "ead749840452130861ce01ef5fc30cac5caa35e7f802e993fd575348f3ceb8fa",
+        "R10D_actual_png_sha256": "94d3859179de130337ef062387e02106ae2878643a038453d9e0bc535d18e794"
+      },
+      {
+        "frame": 8098,
+        "source_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+        "R10D_actual_png_sha256": "35a5c9720122d656b13a643b03e1c4d89546a4392f9b269cb79469d4042fb850"
+      },
+      {
+        "frame": 8117,
+        "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+        "R10D_actual_png_sha256": "357ac56b215b1ef2dc0f77fd14b2ca448aea26eb2f080656b77b950c27339db5"
+      }
+    ],
+    "receipt_sha256": "5a7b34165611f554f908ebdcfd4d3cb02275e0ed92210b610993cbf8fd739683",
+    "curve_fit_frames": [
+      8058,
+      8070
+    ],
+    "check_only_frame": 8066,
+    "check_only_is_blind": false,
+    "strip_uncertainty_fullres_px": 3.0,
+    "curve_rows": [
+      {
+        "frame": 8058,
+        "role": "parameter_fit",
+        "R10D_RMS_px": 25.74995800517036,
+        "R10E_native_curve_RMS_px": 1.803142761170904,
+        "native_vs_design_max_fullres_px": 0.0
+      },
+      {
+        "frame": 8070,
+        "role": "parameter_fit",
+        "R10D_RMS_px": 24.10351597929853,
+        "R10E_native_curve_RMS_px": 1.5088550467204185,
+        "native_vs_design_max_fullres_px": 1.0122105322807329e-06
+      },
+      {
+        "frame": 8066,
+        "role": "check_only_not_blind",
+        "R10D_RMS_px": 20.493721514644953,
+        "R10E_native_curve_RMS_px": 4.41024699152671,
+        "native_vs_design_max_fullres_px": 5.614216433968977e-07
+      }
+    ],
+    "parameters_refit_during_native_verification": false,
+    "limits": "Source strips constrain geometry only. F8066 residual exceeds the approximate strip uncertainty and is retained. Hidden late FX edges are not measured holdouts."
+  },
+  "native_proof": {
+    "receipt_sha256": "84ce5c9897b2e9074f76cc9afffc04897a0c14023733f861a5a2eae771d9bed7",
+    "contour_receipt_sha256": "2756180242aabbf106956fdbb4a7100d70caf2023acd7b4d00ccaa9396017672",
+    "frame_start": 8058,
+    "frame_end": 8117,
+    "frames": 60,
+    "bone_count": 58,
+    "art_objects": 6556,
+    "evaluated_art_vertices": 5768571,
+    "maximum_reprojection_design_px": 8.631674575031098e-05,
+    "maximum_relative_art_area_error": 2.356481648092589e-11,
+    "minimum_inverse_skin_determinant": 0.08000510185956955,
+    "maximum_absolute_bind_coordinate_m": 2.4690873622894287,
+    "minimum_head_neck_overlap_design_px": 1.4219999999999828,
+    "all60_root_bone_replay_max": 0.0,
+    "art_replay_max_m": 0.0,
+    "exact_state_visibility_all60_and_hidden_outside_shot": true,
+    "saved_blend": "/workspace/scratch/0caf86e1af75/private_qa/r10e_art/RISE_R10E_ART_NATIVE_ALL60.blend",
+    "saved_blend_sha256": "4e1e80554124beef02f43646034324976ba2c2dea1b3bf8fcc4cbe224dd4d7ba",
+    "saved_blend_bytes": 93478892,
+    "blender_version": "4.3.2",
+    "elapsed_seconds": 628.8190584650001,
+    "peak_memory_mib": 3870.703125,
+    "checker_staging": "Checked art collections temporarily unlinked during construction; all relinked before visibility/save/reload",
+    "limits": "This isolated saved scene has actor and art, without integrated room/FX/contact. Structural checks do not establish image likeness, motion quality or render performance."
+  },
+  "integration_notes": {
+    "public_entry_points_unchanged": [
+      "draw_character",
+      "wide_layout"
+    ],
+    "internal_helper_signature": "_shared_garment_guides(sleeve, front, section, upper_trouser)",
+    "update_required": "Update illustration/controller art provenance and exact source closure, then verify combined native scene before GitHub rendering.",
+    "proposed_canary_frames": [
+      8058,
+      8066,
+      8070,
+      8087,
+      8098,
+      8099,
+      8107,
+      8108,
+      8117
+    ],
+    "motion_risk_pairs": [
+      [
+        8098,
+        8099
+      ],
+      [
+        8107,
+        8108
+      ]
+    ],
+    "motion_risk_receipt_sha256": "1c5d7a49d735d6f48e200394de3640043ebcc143dd58545ec04492fffbc441c6",
+    "actual_review_focus": [
+      "Grey return bandwidth and dark lower lip",
+      "Real shoulder glint clipping and depth ownership",
+      "Neck/head continuity and protected pose/feet",
+      "Return endpoint continuity across both risk pairs"
+    ],
+    "full60_motion_review_required_after_useful_keys": true
+  },
+  "artifact_files": [
+    {
+      "path": "gravity/research/rise_art_r10e/README.md",
+      "bytes": 8269,
+      "sha256": "dcd69089d294871417821bd13a95723876b961b631100e0ff816dc33fcca4769"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/baseline_character_native.py",
+      "bytes": 65950,
+      "sha256": "77dced45413be58457644128c259eace5e96a8a96006e7014f6aa1056dff3f27"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/baseline_receipt.json",
+      "bytes": 1570,
+      "sha256": "92d7372039d46eb8631ab77cb7d435494d6338db43e560f75ae3834c7657399c"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/character_native.py",
+      "bytes": 76120,
+      "sha256": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/check_candidate.py",
+      "bytes": 14944,
+      "sha256": "36fdc11346f214b4a03e5287439ed0b8added9f9665d56a51ad3229297655fb1"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/check_contours.py",
+      "bytes": 3546,
+      "sha256": "35de68674ff8f74bd25a1b43398b64eedb1c38d97d655a2c1f232e5f4f77819b"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/checker_setup_correction.json",
+      "bytes": 2422,
+      "sha256": "7b2d795e540827a11b1830c7ac96190dab3ae3cc578244a4da928dd75433fefb"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/contour_displacement_diagnostic.json",
+      "bytes": 5161,
+      "sha256": "1c5d7a49d735d6f48e200394de3640043ebcc143dd58545ec04492fffbc441c6"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/contour_receipt.json",
+      "bytes": 807723,
+      "sha256": "2756180242aabbf106956fdbb4a7100d70caf2023acd7b4d00ccaa9396017672"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/design_parameters.json",
+      "bytes": 2804,
+      "sha256": "652ca8e9f3d70e2468cbc5c3d4c1255200528cd47e329484e9e772d1895dfc75"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/integration.patch",
+      "bytes": 22570,
+      "sha256": "04780f8222af2fc168b1f319e8f06a8edfce7253b670c34c7b747f0a424e379d"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/measure_source_constraints.py",
+      "bytes": 7823,
+      "sha256": "46d1389bba470659de2a2b37a1d1b8a60cd422faefd14ddd62f6c7a8dcd5387b"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/native_geometry_receipt.json",
+      "bytes": 777923,
+      "sha256": "84ce5c9897b2e9074f76cc9afffc04897a0c14023733f861a5a2eae771d9bed7"
+    },
+    {
+      "path": "gravity/research/rise_art_r10e/source_design_constraints.json",
+      "bytes": 19856,
+      "sha256": "5a7b34165611f554f908ebdcfd4d3cb02275e0ed92210b610993cbf8fd739683"
+    }
+  ],
+  "local_render_calls": 0,
+  "source_images_used_as_runtime_inputs": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "final_approved_frames_added": 0,
+  "limits": [
+    "No local rendered preview is supplied or claimed.",
+    "Private source/vector overlays are analytical evidence and must not be published as render artwork.",
+    "Room/seam and floor pigment are separate frozen candidates owned by the parent; this receipt does not approve their combined result."
+  ]
+}
