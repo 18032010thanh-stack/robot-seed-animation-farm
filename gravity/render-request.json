@@ -1,24 +1,20 @@
 {
-  "request": "G_VOLUME_R05_NATIVE_CONTOUR_SAME_FRAME_7969",
+  "request": "G_VOLUME_R05_CONTIGUOUS_CUP_RISE_DIAGNOSTIC",
   "authorized": true,
-  "scope": "One source frame7969,1920x1080; native contour method and integrated cup shader/face/wall/steam candidate; no continuous motion claim",
-  "purpose": "Resolve exposed inflated-hull wrist bands from actual ray evidence, and test explicit cel field/surface-owned wall detail without another sparse-point fit",
-  "visual_status": "NOT_REVIEWED_NOT_FINAL",
-  "preserved_v1_head": "66919c6b417b478e23499519acc365c55aa505f3",
+  "scope": "41 contiguous cup frames7954\u20137994 plus60 contiguous rise8058\u20138117; two separate source intervals,101nativeframes,1920x1080,30fps",
+  "purpose": "Inspect full temporal behavior of real rig, camera, native contours, expressions and FX before expanding implementation. Known graphics failures remain; this is diagnostic motion, not final production.",
+  "visual_status": "FAIL_SOURCE_LIKENESS_NOT_FINAL",
+  "predecessor_review": "qa/volume_r05_probe_actual_review.json",
   "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
   "native_source_sha256": "e679e999e91b171e7ef2f9db3fb1a6bace70b0e6d805e3286a47043a3b46fcc2",
-  "spec": "docs/FOUNDATION_SPEC.md",
-  "predecessor_review": "qa/volume_r04_actual_review.json",
-  "structural_check": "PASS_INTEGRATED_BUILD_ONLY; qa/volume_r05_integrated_build.json",
-  "known_open": [
-    "Neck tube, palm shelf and garment anatomical silhouette remain genuine modelling failures",
-    "Native contour runtime and visibility need first actual frame",
-    "Return-wall panel layout and source surface likeness",
-    "Cel band/rim and cup brow thickness/occlusion",
-    "Native steam count/opacity/phase and missing broad haze",
-    "Continuous motion, third-angle body deformation, audio and full-film implementation"
-  ],
+  "frozen_source_commit": "1211b03b1ee63bcd0204b8203ae2a6e6163c33eb",
   "reuse_run_ids": [],
-  "archive_native_checkpoint": false,
-  "implementation_review": "docs/VOLUME_R05_CONTOUR_AND_SURFACE_METHOD.md"
+  "archive_native_checkpoint": true,
+  "known_open": [
+    "Anatomical neck/palm cage and cup articulation remain unapproved",
+    "Toon contrast/boundary differs; field is active, not an Attribute failure",
+    "Cup steam in this frozen source is occluded inside head; foreground native FX candidate is separate future work",
+    "Source-specific wall art and garments differ",
+    "This does not certify full film, audio or third-angle body proof"
+  ]
 }

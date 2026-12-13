@@ -1,7 +1,7 @@
 {
   "schema": "renderctl/1",
   "authorized": true,
-  "stage": "preview",
+  "stage": "motion",
   "fps": "30/1",
   "size": [
     1920,
@@ -28,24 +28,24 @@
     "rise_fx.py"
   ],
   "limits": {
-    "runners": 4,
-    "batch_seconds": 360,
+    "runners": 8,
+    "batch_seconds": 720,
     "runner_setup_seconds": 60,
     "chunk_timeout_seconds": 1500
   },
   "shots": [
     {
-      "id": "G_CUP_VOLUME_R05_KEY_7969",
+      "id": "G_CUP_VOLUME_R05_MOTION",
       "frames": [
-        7969,
-        7969
+        7954,
+        7994
       ],
-      "range_mode": "whole",
+      "range_mode": "independent",
       "dependencies": [
         "volumetric/character.py",
         "volumetric/face.py"
       ],
-      "seconds_per_frame": 180,
+      "seconds_per_frame": 35,
       "startup_seconds": 50,
       "command": [
         "blender",
@@ -59,6 +59,40 @@
         "--",
         "--shot",
         "cup",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_RISE_VOLUME_R05_MOTION",
+      "frames": [
+        8058,
+        8117
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "volumetric/character.py",
+        "volumetric/face.py"
+      ],
+      "seconds_per_frame": 55,
+      "startup_seconds": 50,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "build_volume.py",
+        "--",
+        "--shot",
+        "rise",
         "--start",
         "{start}",
         "--end",
