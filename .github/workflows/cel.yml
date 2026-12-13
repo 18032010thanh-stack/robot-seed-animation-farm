@@ -22,7 +22,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3.11 -m venv .env
+          PY=$(ls -d /opt/hostedtoolcache/Python/3.11.*/x64/bin/python3 | tail -1)
+          "$PY" -m venv .env
           .env/bin/pip install --disable-pip-version-check -q 'numpy<2' bpy==4.3.0 cairocffi pillow opencv-python-headless==4.11.0.86
           .env/bin/python src/blend.py --batch ${{ matrix.block }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
