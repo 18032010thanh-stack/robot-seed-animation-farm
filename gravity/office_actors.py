@@ -24,7 +24,7 @@ from volumetric.materials import linear_rgba, add_outline, _make_ink
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'/'office_actors_309_354.json'
-VERSION='office_adult_pair_r13_1'
+VERSION='office_adult_pair_r14_1'
 RADIUS=.30
 # Source-visible hand wraps the rear/near surface of the narrow neck. The
 # old torso-center point was inside the body and overextended the arm on the
@@ -182,7 +182,7 @@ def _rest(hero):
         for s,sign in (('L',-1),('R',1)):
             j['shoulder.'+s]=Vector((sign*.32,.06,1.96))
             j['hip.'+s]=Vector((sign*.16,0,1.20));j['knee.'+s]=Vector((sign*.19,-.34,.84))
-            j['ankle.'+s]=Vector((sign*.18,-.02,.40));j['toe.'+s]=Vector((sign*.18,.14,.27))
+            j['ankle.'+s]=Vector((sign*.18,-.02,.40));j['toe.'+s]=Vector((sign*.18,-.18,.27))
         j['elbow.L']=Vector((-.59,-.47,1.75));j['wrist.L']=Vector((-.23,-.85,1.48))
         j['elbow.R']=Vector((.40,.16,1.52));j['wrist.R']=Vector((.20,-.03,1.29))
     else:
@@ -308,7 +308,7 @@ def _limbs(actor):
             band=_loft(actor['name']+' boot gold ring '+s,[point-axis*.021,point+axis*.021],[(.103,.090)]*2,[{'shin.'+s:1}]*2,m['gold'],rig,col,sides=24)
             actor['objects'].append(band)
             # Dropped toes in hovering pose, with distinct heel/instep/sole.
-            path=[ankle+Vector((0,-.07,-.02)),ankle+Vector((0,-.025,-.02)),ankle+Vector((0,.055,-.08)),j['toe.'+s],j['toe.'+s]+Vector((0,.018,-.01))]
+            path=[ankle+Vector((0,.07,-.02)),ankle+Vector((0,.025,-.02)),ankle+Vector((0,-.055,-.08)),j['toe.'+s],j['toe.'+s]+Vector((0,-.018,-.01))]
             radii=[(.070,.060),(.082,.105),(.095,.064),(.088,.047),(.038,.022)]
             foot=_loft(actor['name']+' sculpted hovering boot '+s,path,radii,[{'foot.'+s:1}]*5,m['suit'],rig,col,sides=24,preferred=(1,0,0),kind='heel_instep_boot_toe')
             actor['objects'].append(foot);actor['outer'].append((foot,.007))
@@ -550,7 +550,7 @@ def _cape(actor):
         actor['objects'].append(_stroke_skin(actor,'cape fold'+str(sign),pts,'cape.1',actor['materials']['hairline'],.0025))
 
 
-def _v1_goldface_cleanup(actor, original_head_objects):
+def _v1_goldface_cleanup(actor, original_head_objects, mode):
     """Port the proven V1 goldface contour chart onto the real head bone.
 
     Provenance: staging/art/actors.py::goldface(mode='side'), confirmed V1
@@ -562,37 +562,43 @@ def _v1_goldface_cleanup(actor, original_head_objects):
     """
     import native_canvas
     p=native_canvas.Canvas((-60,-60,60,60),scale=1,scene=bpy.context.scene,
-                          name='OFFICE HERO V1 goldface native cleanup',
+                          name='OFFICE HERO V1 goldface native '+mode,
                           tolerance=.12,depth=0.,layer_step=.00002)
     K='302838'
     # Retained V1 side portrait: jaw/nose, painted cheek, swept crown, ear,
     # eye, brow, smile and lower-lip contours. Palette is matched to the
     # observed indoor warm/cool values rather than the old outdoor orange.
-    p.path([-32,16,(-28,-20),(-12,-40,29,-38,32,-22),(33,-5),(42,10),(35,12),(32,26),(24,37),(13,38),(-15,25),(-25,38),(-39,30),'Z'],'c9ad91',K,2.5)
-    p.path([-29,-7,(-15,3),(7,21),(27,32),(22,38),(-13,26),(-25,38),(-38,30)],'80666a',None)
-    p.path([-36,14,(-42,-9,-32,-48,2,-48),(36,-52,56,-24,31,-14),(18,-22,3,-13,-13,-20),(-20,4),(-26,-6),(-32,16)],'c6b78e',K,2.3)
-    p.path([-31,-5,(-21,-35,5,-48,16,-21),(1,-15),(-18,-16),(-29,10)],'8c7c62',None)
-    for i in range(4):p.line([i*9,-40,(13+i*5,-36,17+i*6,-30,18+i*5,-21)],'79654d',1.6)
-    p.el(-14,-4,6,9,'b69a81','70554f',1.2,.38)
-    p.line([-16,-1,(-18,-13,-8,-8,-13,-2)],'6b4f54',1.4)
-    p.path([13,-6,(29,-3),(30,6),(22,4),'Z'],'e8decb','4b3940',1.3)
-    p.el(26,0,2.7,4.8,'2b2533')
-    p.line([11,-11,(30,-6)],'584338',3)
-    p.line([21,1,(25,9),(37,11)],'806655',1.3)
-    p.line([7,14,(21,21,25,18,34,18)],'4b303c',2.3)
-    p.line([23,26,(30,26)],'6f5155',1.6)
+    if mode=='rear':
+        # Confirmed V1 rear chart, on the back surface of the same head.
+        p.path([-25,25,(-47,-14,-21,-55,6,-45),(40,-46,44,-22,30,11),(20,36),(-13,39),'Z'],'72604f',K,3)
+        p.path([-25,25,(-47,-15,-19,-51,6,-44),(33,-42,39,-28,30,-10),(16,-28,-6,-13,-25,25)],'c3af83',None)
+    elif mode=='side':
+        p.path([-32,16,(-28,-20),(-12,-40,29,-38,32,-22),(33,-5),(42,10),(35,12),(32,26),(24,37),(13,38),(-15,25),(-25,38),(-39,30),'Z'],'c9ad91',K,2.5)
+        p.path([-29,-7,(-15,3),(7,21),(27,32),(22,38),(-13,26),(-25,38),(-38,30)],'80666a',None)
+        p.path([-36,14,(-40,-8,-32,-34,-9,-37),(9,-43,30,-39,31,-28),(33,-20,30,-17,29,-15),(20,-19,7,-17,-8,-18),(-15,-7),(-20,4),(-26,-6),(-32,16)],'c6b78e',K,2.3)
+        p.path([-31,-5,(-31,-21,-22,-32,-8,-34),(-19,-24,-24,-10,-27,5),(-31,12)],'8c7c62',None)
+        for i in range(3):p.line([-6+i*10,-34,(-1+i*9,-31,3+i*8,-28,5+i*8,-24)],'79654d',1.35)
+        p.el(-14,-4,6,9,'b69a81','70554f',1.2,.38)
+        p.line([-16,-1,(-18,-13,-8,-8,-13,-2)],'6b4f54',1.4)
+        p.path([13,-6,(29,-3),(30,6),(22,4),'Z'],'e8decb','4b3940',1.3)
+        p.el(26,0,2.7,4.8,'2b2533')
+        p.line([11,-11,(30,-6)],'584338',3)
+        p.line([21,1,(25,9),(37,11)],'806655',1.3)
+        p.line([7,14,(21,21,25,18,34,18)],'4b303c',2.3)
+        p.line([23,26,(30,26)],'6f5155',1.6)
+    else:raise ValueError('Unsupported V1 office head view '+mode)
     p.finalize()
     # Retain the exact source impact insert palette through the same keyed
     # native material control used by the adult support. Ink stays dark.
     for i,mat in enumerate(p._materials.values()):
-        actor['materials']['v1_portrait_'+str(i)]=mat
+        actor['materials']['v1_portrait_'+mode+'_'+str(i)]=mat
         if sum(mat.diffuse_color[:3])/3<.065:continue
         tree=mat.node_tree
         emit=next(n for n in tree.nodes if n.bl_idname=='ShaderNodeEmission')
-        mode=tree.nodes.new('ShaderNodeMixRGB');mode.name='Source graphic impact mode'
-        mode.inputs[0].default_value=0;mode.inputs[1].default_value=emit.inputs['Color'].default_value
-        mode.inputs[2].default_value=linear_rgba('f3e3be')
-        tree.links.new(mode.outputs[0],emit.inputs['Color'])
+        impact=tree.nodes.new('ShaderNodeMixRGB');impact.name='Source graphic impact mode'
+        impact.inputs[0].default_value=0;impact.inputs[1].default_value=emit.inputs['Color'].default_value
+        impact.inputs[2].default_value=linear_rgba('f3e3be')
+        tree.links.new(impact.outputs[0],emit.inputs['Color'])
     # Suppress only the superseded primitive portrait's camera appearance.
     # Keep the native support volume and its shadows; all room occlusion and
     # body geometry remain active. The replaced halo stays genuinely 3D.
@@ -606,7 +612,7 @@ def _v1_goldface_cleanup(actor, original_head_objects):
     def support_vertex(u,v):
         sx=u*scale;sz=v*scale
         relief=.018*max(0.,1.-(sx/.21)**2-(sz/.25)**2)
-        return Vector((-.147-relief,-sx,sz+.012))
+        return Vector((sx,.147+relief,sz+.012)) if mode=='rear' else Vector((-.147-relief,-sx,sz+.012))
     def weights(point,tri):
         a,b,c=tri;x,y=point
         den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
@@ -630,7 +636,8 @@ def _v1_goldface_cleanup(actor, original_head_objects):
                         for point in clipped:
                             w=weights(point,support)
                             v=sum((q*t for q,t in zip(world,w)),Vector())
-                            v.x-=order*.000008
+                            if mode=='rear':v.y+=order*.000008
+                            else:v.x-=order*.000008
                             vertices.append(tuple(v))
                         for i in range(1,len(clipped)-1):faces.append((base,base+i,base+i+1))
         mesh=bpy.data.meshes.new(old.name+' shared curved support')
@@ -640,15 +647,51 @@ def _v1_goldface_cleanup(actor, original_head_objects):
         if old.users==0:bpy.data.meshes.remove(old)
         obj.parent=actor['head'];obj.matrix_parent_inverse=Matrix.Identity(4)
         obj.location=(0,0,0);obj.rotation_euler=(0,0,0);obj.scale=(1,1,1)
-        obj.name='OFFICE HERO V1 goldface '+obj.name
+        obj.name='OFFICE HERO V1 goldface '+mode+' '+obj.name
         obj['gravity_reference_pixels']=0
         obj['gravity_native_geometry']=True
-        obj['gravity_art_provenance']='V1 5476a23 staging/art/actors.py goldface side'
+        obj['gravity_art_provenance']='V1 5476a23 staging/art/actors.py goldface '+mode
+        obj['gravity_head_view']=mode
         obj['gravity_art_support']='curved anatomical head surface, head bone'
         obj['gravity_art_nonplanar_depth_m']=.018
         obj['gravity_art_shared_support_grid_units']=step
         actor['objects'].append(obj)
-    actor['native_v1_portrait_objects']=len(objects)
+    actor['native_v1_portrait_objects']=actor.get('native_v1_portrait_objects',0)+len(objects)
+
+
+def _shape_hero_bind(actor):
+    """One source-specific rest design, shared by every pose and view.
+
+    Move the upper body slightly forward over the hips. The same continuous
+    field modifies all skinned cloth, skin, trim and rest bones before any
+    animation is authored. Head detail remains on its own unscaled volume.
+    This is not an image-space warp, camera modifier or per-frame anatomy.
+    """
+    design=json.loads(DATA.read_text())['r14_pose_design']
+    pelvis_raise=design['pelvis_raise_m'];forward=design['upper_body_forward_offset_m']
+    def point(p):
+        p=Vector(p);z=p.z
+        p.z+=pelvis_raise*max(0.,min(1.,(z-.4)/.8,(2.08-z)/.88))
+        p.y+=forward*max(0.,min(1.,(z-1.2)/.88))
+        return p
+    rig=actor['rig']
+    for obj in actor['objects']:
+        if obj.type=='MESH' and any(m.type=='ARMATURE' and m.object==rig for m in obj.modifiers):
+            for v in obj.data.vertices:v.co=point(v.co)
+            obj.data.update()
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.context.view_layer.objects.active=rig;rig.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    for bone in rig.data.edit_bones:
+        bone.head=point(bone.head);bone.tail=point(bone.tail)
+        bone.align_roll(Vector((0,-1,0)))
+    bpy.ops.object.mode_set(mode='OBJECT');rig.select_set(False)
+    actor['joints']={k:point(v) for k,v in actor['joints'].items()}
+    actor['grip_center_rest']=point(actor['grip_center_rest'])
+    _bone_parent(actor['head'],rig,'head',actor['joints']['head'])
+    rig['gravity_rest_design']='R14 one continuous anatomical bind field; unchanged across all frames'
+    rig['gravity_rest_pelvis_raise_m']=pelvis_raise
+    rig['gravity_rest_upper_body_forward_offset_m']=forward
 
 
 def _actor(scene,collection,materials,hero):
@@ -659,8 +702,11 @@ def _actor(scene,collection,materials,hero):
     _torso(actor);_limbs(actor);_hands(actor)
     head_start=len(actor['objects']);_head(actor)
     if hero:
-        _v1_goldface_cleanup(actor,actor['objects'][head_start:])
+        original_head=list(actor['objects'][head_start:])
+        _v1_goldface_cleanup(actor,original_head,'side')
+        _v1_goldface_cleanup(actor,original_head,'rear')
         _cape(actor)
+        _shape_hero_bind(actor)
     for obj,width in actor['outer']:
         actor['objects'].append(add_outline(obj,width*(1.55 if hero else 1.12)))
     actor['rest_matrices']={b.name:b.matrix_local.copy() for b in rig.data.bones}
@@ -692,6 +738,32 @@ def _set_bone(actor,name,a,b):
     actor['pose_targets'][name]=Matrix.Translation(Vector(a))@orientation.to_4x4()
 
 
+def _reachable_shoulder(chest,shoulder,target,arm_reach):
+    """Minimal native clavicle protraction when the forearm cannot reach.
+
+    Keep the collarbone, upper-arm and forearm lengths fixed. The closest
+    rotation toward the wrist ray replaces an overextended two-bone solve;
+    the ordinary rest shoulder is returned exactly when already reachable.
+    The limit is anatomical, shared by every frame, not a per-frame patch.
+    """
+    chest,shoulder,target=Vector(chest),Vector(shoulder),Vector(target)
+    if (target-shoulder).length<=arm_reach:return shoulder,0.
+    clavicle=shoulder-chest;length=clavicle.length;delta=target-chest
+    distance=delta.length
+    if length<1e-6 or distance<1e-6:return shoulder,0.
+    ray=delta.normalized();rest=clavicle.normalized()
+    current=math.acos(max(-1.,min(1.,rest.dot(ray))))
+    required=(distance*distance+length*length-arm_reach*arm_reach)/(2*distance*length)
+    target_angle=math.acos(max(-1.,min(1.,required)))
+    angle=min(math.radians(12),max(0.,current-target_angle))
+    if angle<=0:return shoulder,0.
+    side=rest-ray*rest.dot(ray)
+    if side.length<1e-6:return shoulder,0.
+    side.normalize();new_angle=current-angle
+    direction=ray*math.cos(new_angle)+side*math.sin(new_angle)
+    return chest+direction*length,angle
+
+
 def _pose(actor,grip_world,frame,*,keyframe=False):
     rig=actor['rig'];j={k:v.copy() for k,v in actor['joints'].items()};residuals={}
     # Restore all rest-basis transforms first, in parent order; the arms/legs
@@ -700,8 +772,13 @@ def _pose(actor,grip_world,frame,*,keyframe=False):
     if actor['hero']:
         to_local=rig.matrix_world.inverted()
         local_grip=to_local@grip_world
-        wrist_goal=local_grip-Vector((0,-.080,0))
-        shoulder=j['shoulder.L'];elbow,solved,error=_solve_two(shoulder,wrist_goal,
+        wrist_goal=local_grip-(actor['grip_center_rest']-j['wrist.L'])
+        shoulder,protraction=_reachable_shoulder(j['chest'],j['shoulder.L'],wrist_goal,
+            actor['bone_lengths']['upper_arm.L']+actor['bone_lengths']['forearm.L']-2e-5)
+        _set_bone(actor,'clavicle.L',j['chest'],shoulder)
+        residuals['clavicle_protraction_rad']=protraction
+        residuals['clavicle_fixed_length_error_m']=abs((shoulder-j['chest']).length-actor['bone_lengths']['clavicle.L'])
+        elbow,solved,error=_solve_two(shoulder,wrist_goal,
             actor['bone_lengths']['upper_arm.L'],actor['bone_lengths']['forearm.L'],shoulder+Vector((-.25,-.55,-.25)))
         _set_bone(actor,'upper_arm.L',shoulder,elbow);_set_bone(actor,'forearm.L',elbow,solved)
         hand_rest=actor['rest_matrices']['hand.L'];hand_pose=hand_rest.copy();hand_pose.translation=solved
@@ -709,14 +786,23 @@ def _pose(actor,grip_world,frame,*,keyframe=False):
         residuals['neck_grip_wrist_goal_error_m']=error
         # Entry/insert carries the hero closer behind the main character. A
         # deeper knee fold is observed; the upper/lower legs never stretch.
-        entry=frame<=315
-        ankle_lift=.22 if entry else (.23 if frame>=346 else .075)
+        controls=actor['pose_controls']
         for suffix in ('L','R'):
-            hip=j['hip.'+suffix];goal=j['ankle.'+suffix]+Vector((0,.035,ankle_lift))
-            knee,ankle,error=_solve_two(hip,goal,actor['bone_lengths']['thigh.'+suffix],actor['bone_lengths']['shin.'+suffix],hip+Vector((0,-1,0)))
+            sign=-1 if suffix=='L' else 1
+            hip=j['hip.'+suffix];goal=j['ankle.'+suffix].copy()
+            goal.y=controls['ankle_y'];goal.z=controls['ankle_z']+sign*controls['leg_height_stagger_m']
+            if frame<=315:goal.z+=.12
+            pole=controls['knee_pole_angle_rad']+sign*controls['knee_pole_stagger_rad']
+            knee,ankle,error=_solve_two(hip,goal,actor['bone_lengths']['thigh.'+suffix],actor['bone_lengths']['shin.'+suffix],hip+Vector((math.sin(pole),-math.cos(pole),0)))
             _set_bone(actor,'thigh.'+suffix,hip,knee);_set_bone(actor,'shin.'+suffix,knee,ankle)
             _set_bone(actor,'foot.'+suffix,ankle,ankle+(j['toe.'+suffix]-j['ankle.'+suffix]))
             residuals['hero_leg_'+suffix+'_goal_error_m']=error
+        if 326<=frame<=335:
+            # Turn the actual head to expose its rear surface. The V1 rear
+            # chart is fixed to that surface; the halo turns with the head.
+            rest=actor['rest_matrices']['head']
+            actor['pose_targets']['head']=(Matrix.Translation(rest.translation)
+                @Matrix.Rotation(math.pi/2,4,'Z')@rest.to_3x3().to_4x4())
         # Source-sized deterministic cape flutter is a native articulated
         # deformation, not a cloth-cache success claim or independent redraw.
         for i in range(3):
@@ -807,13 +893,21 @@ def set_frame(pair,frame,*,keyframe=False):
     # anatomy, actual geometry, rig and grip, and real scene occlusion.
     scale=depth*r/(focal*RADIUS)
     protagonist=pair['protagonist'];hero=pair['hero']
+    family='corridor' if 326<=frame<=335 else ('lower' if frame>=346 else 'first')
+    hero_controls=pair['contract']['r14_pose_design']['pose_families'][family]
+    hero['pose_controls']=hero_controls
     head_world=_camera_point(camera,x,y,depth)
     hero_world=_camera_point(camera,hx,hy,depth)
     for actor,target in ((protagonist,head_world),(hero,hero_world)):
-        rotation=Matrix.Rotation(actor['yaw'],3,'Z')
-        actor['rig'].scale=(scale,)*3
-        actor['rig'].rotation_euler=(0,0,actor['yaw'])
-        actor['rig'].location=target-rotation@(actor['joints']['head']*scale)
+        if actor['hero']:
+            yaw=math.pi/2+camera.rotation_euler.z+hero_controls['relative_yaw_rad']
+            rotation=Matrix.Rotation(yaw,3,'Z')@Matrix.Rotation(hero_controls['forward_lean_rad'],3,'X')
+            actor_scale=scale*hero_controls['illustration_scale']
+        else:
+            rotation=Matrix.Rotation(actor['yaw'],3,'Z');actor_scale=scale
+        actor['rig'].scale=(actor_scale,)*3
+        actor['rig'].rotation_euler=rotation.to_euler()
+        actor['rig'].location=target-rotation@(actor['joints']['head']*actor_scale)
         if keyframe:
             for path in ('location','rotation_euler','scale'):
                 actor['rig'].keyframe_insert(data_path=path,frame=frame)
@@ -823,7 +917,9 @@ def set_frame(pair,frame,*,keyframe=False):
                    'hero':_pose(hero,grip,frame,keyframe=keyframe)}
     hidden=frame in pair['contract']['hide_pair_frames']
     for actor in (protagonist,hero):
-        for obj in actor['objects']:obj.hide_render=hidden
+        for obj in actor['objects']:
+            view=obj.get('gravity_head_view')
+            obj.hide_render=hidden or bool(view and view!=('rear' if 326<=frame<=335 else 'side'))
         if keyframe:
             for obj in actor['objects']:obj.keyframe_insert(data_path='hide_render',frame=frame)
     for mat in pair['materials'].values():
@@ -857,6 +953,8 @@ def set_frame(pair,frame,*,keyframe=False):
              'native_grip_neck_gap_m':(actual_grip-grip).length,'pose_residuals':pose_receipts,
              'neck_grip_local_surface_target':list(NECK_GRIP_LOCAL),
              'native_stage_depth_m':depth,'native_uniform_illustration_scale':scale,
+             'hero_pose_family':family,'hero_pose_controls':dict(hero_controls),
+             'hero_head_view':'rear' if 326<=frame<=335 else 'side',
              'nominal_fixed_radius_depth_m':nominal_depth,
              'graphic_insert':insert,'source_occlusion_hidden':hidden,'actors_renderable':True,
              'actor_design':'INDEPENDENT_ADULT_PAIR_NOT_CUP_CHILD','visual_status':'UNRENDERED_NOT_APPROVED',

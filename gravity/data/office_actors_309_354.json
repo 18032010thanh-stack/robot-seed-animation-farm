@@ -1,6 +1,6 @@
 {
   "schema": "gravity-office-actors/1",
-  "version": "office_adult_pair_r13_1",
+  "version": "office_adult_pair_r14_1",
   "source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
   "frames": [
     309,
@@ -35,7 +35,7 @@
       "y": -114,
       "radius": 22,
       "edge_score": null,
-      "observation": "R13 partial-entry control constrained by source feet at x427–469,y0–27; head is outside frame, so these are inferred staging controls, not a measured visible head."
+      "observation": "R13 partial-entry control constrained by source feet at x427\u2013469,y0\u201327; head is outside frame, so these are inferred staging controls, not a measured visible head."
     },
     {
       "frame": 312,
@@ -632,7 +632,7 @@
     "hero": "Muscular blond adult man with detailed face, white fitted suit, high split collar, gold piping/sun badge/belt/cuffs/boot rings, short gold cape and luminous vertical circular halo; near hand grips protagonist neck."
   },
   "implementation": "Independent adult rigs/volumes; V1 loft, IK and silhouette helpers reused. Posed body and native surface line features; no child CUP/RISE body proportions.",
-  "status": "UNRENDERED_CANDIDATE_NOT_APPROVED",
+  "status": "R14_UNRENDERED_CANDIDATE_NOT_APPROVED",
   "required_validation": [
     "Exact projected head size and centers for every visible source frame",
     "Adult anatomy, actual grip/neck contact, finger silhouette and occlusion",
@@ -649,29 +649,29 @@
     "reference_pixels": 0
   },
   "stage_depth_track": {
-    "309": 5.62923336,
-    "310": 5.749493083,
-    "311": 4.2,
-    "312": 4.51015608,
-    "316": 2.503681167,
-    "317": 2.357362452,
-    "318": 2.12554223,
-    "319": 2.04958692,
-    "320": 1.988952784,
-    "321": 1.92778244,
+    "309": 3.806387381,
+    "310": 3.507136852,
+    "311": 2.858985454,
+    "312": 2.873363199,
+    "316": 2.233838639,
+    "317": 1.944142242,
+    "318": 1.466077892,
+    "319": 1.574159109,
+    "320": 1.716645593,
+    "321": 1.805155599,
     "322": 15.83639780448,
     "323": 16.27027171693151,
     "324": 16.72858923008451,
     "325": 17.213475874434785,
     "326": 6.41701409,
-    "327": 6.538194886,
-    "328": 6.640906852,
-    "329": 6.707103452,
-    "330": 6.708721514,
-    "331": 6.586503602,
-    "332": 6.24054502,
-    "333": 5.566446557,
-    "334": 4.537714021,
+    "327": 6.519248495,
+    "328": 6.600051348,
+    "329": 6.628864142,
+    "330": 6.546345488,
+    "331": 6.253727624,
+    "332": 5.672377741,
+    "333": 4.864926328,
+    "334": 4.09795151,
     "335": 3.27234169,
     "336": 16.496247713,
     "337": 16.496247713,
@@ -695,9 +695,11 @@
   },
   "staging_method": "Measured image size determines scale after native scene visibility constrains depth; same adult rigs and real occlusion. R11 fixed-radius depth was invalid.",
   "stage_depth_evidence": {
-    "environment_source_sha256": "8696d1286d66a0762361503850e2486801dc3eb09755575e21b020225abe1769",
-    "method": "Native evaluated ray constraints on head extents, halo, chest, pelvis, arms and feet; retain environment occlusion; set depth and uniform illustration scale together; smooth inward within visible blocks",
+    "environment_source_sha256": "bdb2116d897ed01e43f8ce5facb01f4351d7e99bf64e4c52e8e85b72b560dcdc",
+    "method": "Native evaluated ray constraints on head extents, halo, chest, pelvis, arms and feet; retain environment occlusion; solve depth and uniform illustration scale jointly; inward smoothing only in camera families containing a new structural obstruction",
     "numeric_external_obstructions": 0,
+    "previous_candidate": "R13 depth cap invalidated by R14 shared camera/furniture calibration at309,311,312,318,319,320,333",
+    "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
     "status": "REQUIRES_SAVED_REPLAY_AND_ACTUAL_GITHUB_RENDER"
   },
   "r13_candidate_repairs": [
@@ -707,5 +709,51 @@
     "Partial entry311/346 controls explicitly remeasured from visible feet rather than extrapolating unseen head tracks.",
     "All world-depth stage tracks retained from R12. No architecture/chair/ceiling visibility disabled."
   ],
-  "r13_partial_entry_depth_note": "F311 source feet now project in-frame; native saved-scene rays found ceiling before feet at4.60m. Joint illustration depth reduced to4.20m while preserving projected head/body scale, without disabling room occlusion."
+  "r13_partial_entry_depth_note": "F311 source feet now project in-frame; native saved-scene rays found ceiling before feet at4.60m. Joint illustration depth reduced to4.20m while preserving projected head/body scale, without disabling room occlusion.",
+  "r14_pose_design": {
+    "pelvis_raise_m": 0.01798119139369442,
+    "upper_body_forward_offset_m": -0.1320855138703925,
+    "pose_families": {
+      "first": {
+        "ankle_y": -0.12954030990848153,
+        "ankle_z": 0.5008095715488087,
+        "knee_pole_angle_rad": -0.8888884995975835,
+        "forward_lean_rad": -0.02630203069537054,
+        "leg_height_stagger_m": 0.0036074286550850138,
+        "knee_pole_stagger_rad": 0.07871069649838998,
+        "illustration_scale": 1.0026833518446088,
+        "relative_yaw_rad": -0.1953941952063124
+      },
+      "corridor": {
+        "ankle_y": -0.2751128758143911,
+        "ankle_z": 0.5257652428982224,
+        "knee_pole_angle_rad": 1.0039696637471442,
+        "forward_lean_rad": -0.03429908418469929,
+        "leg_height_stagger_m": 0.016856022476647494,
+        "knee_pole_stagger_rad": 0.07505361781279679,
+        "illustration_scale": 1.1561806700535118,
+        "relative_yaw_rad": -0.06249208961756092
+      },
+      "lower": {
+        "ankle_y": -0.15508546253909122,
+        "ankle_z": 0.5137337817208624,
+        "knee_pole_angle_rad": -0.7998021609840512,
+        "forward_lean_rad": 0.045401419595396696,
+        "leg_height_stagger_m": 0.040584296791697,
+        "knee_pole_stagger_rad": -0.0033643118869979105,
+        "illustration_scale": 0.9400000000000001,
+        "relative_yaw_rad": -0.1953941952063124
+      }
+    },
+    "provenance": "Native R13 geometry + manually estimated original316/330/350 skeletal landmarks. These are design-fit frames, not held-out validation. Head artwork inherits confirmed V1 side/rear charts.",
+    "anatomy_method": "One continuous rest-bind remap; fixed resulting bone lengths in every animated frame. Native IK pole and ankle controls, real whole-body orientation.",
+    "illustration_scale_method": "One constant hero illustration scale per visible shot family, jointly applied to the whole rig; not per-bone stretching or a frame-by-frame correction. Actual silhouette/head/contact review required."
+  },
+  "r14_candidate_repairs": [
+    "Short side crown follows source skull rather than a tall quiff.",
+    "Confirmed V1 rear portrait is attached to the actual back head surface; native head turns90deg only in observed corridor326\u2013335.",
+    "Boot bind toe direction corrected to anatomical front\u2212Y, with existing closed geometry/rig.",
+    "One rest design + source pose families correct pelvis/hover-leg projection while preserving real fixed-length IK.",
+    "Source-hidden head controls311/346 are inferred; native feet visibility must be checked again after pose changes."
+  ]
 }

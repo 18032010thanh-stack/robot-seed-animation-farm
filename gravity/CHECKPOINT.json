@@ -19,25 +19,28 @@
   "full_video_rendered": false,
   "full_video_qa_passes_completed": 0,
   "latest_completed_actual": {
-    "revision": "R10C_RISE_FULL60_NATIVE_MOTION_DIAGNOSTIC",
-    "run": 49092440361,
-    "commit": "8a49c6c91e4670b91e4be710ae614389db9ff7b5",
-    "source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
+    "revision": "RISE_R10D_SIX_EXACT_CANARY_KEYS",
+    "run": 49096600989,
+    "commit": "a3146b1b3c0919194d7973cae56f0b0848892e9d",
+    "source_sha256": "eeb40db4a0f48b9a5d525aa5d8352f66c518a1655ef3711c9839bc75639658c6",
     "frames": [
       8058,
+      8066,
+      8070,
+      8087,
+      8098,
       8117
     ],
-    "frame_count": 60,
-    "technical_render": "ALL60_AND_GITHUB_ASSEMBLY_SUCCESS",
-    "visual_status": "ALL60_REVIEWED_NO_NEW_P0_OBSERVED_P1_ART_CONTACT_ROOM_AND_EARLY_HEAD_TIMING_OPEN",
-    "qa": "qa/r10m_rise_independent_motion_review.json",
-    "native_output_hashes": "qa/r10m_native_outputs_verified.json",
-    "delivery": "qa/r10m_github_delivery_verified.json",
-    "native_archive": "qa/r10m_native_archive_verified.json"
+    "frame_count": 6,
+    "technical_render": "SIX_PNG_AND_SIX_NATIVE_SCENES_VERIFIED_ASSEMBLY_SUCCESS_ARCHIVE_PENDING",
+    "visual_status": "KEEP_HEAD_AND_FOOTPRINT_GAIN; P1_HEM_SHOULDER_ROOM_FLOOR_OPEN; NO_ACTUAL_MOTION_PASS",
+    "qa": "qa/r10d_rise_independent_actual_review.json",
+    "native_output_hashes": "qa/r10d_native_outputs_verified.json",
+    "head_diagnostic": "qa/r10d_actual_head_motion_diagnostic.json"
   },
   "current_implementation": {
     "revision": "RISE_R10D_GROUPED_ART_CONTACT_AND_EARLY_HEAD_TIMING_CANDIDATE",
-    "status": "R10D_COMBINED_NATIVE_CHECK_PASS_ACTUAL6KEY_CANARY_IN_PROGRESS",
+    "status": "R10D_ACTUAL6KEY_REVIEW_COMPLETE_G1_G2_OPEN_R10E_ART_REPAIR_ISOLATED",
     "graphics_gate": false,
     "production_expansion": false,
     "scope": [
@@ -51,7 +54,8 @@
     ],
     "previous_actual_source_sha256": "73809edbecdfdd8f32bb681ddb838301bde02669968c4c3eb6e6692550a50bf4",
     "source_sha256": "eeb40db4a0f48b9a5d525aa5d8352f66c518a1655ef3711c9839bc75639658c6",
-    "native_evidence": "qa/r10d_integrated_native.json"
+    "native_evidence": "qa/r10d_integrated_native.json",
+    "actual_evidence": "qa/r10d_rise_independent_actual_review.json"
   },
   "verified_milestones": {
     "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
@@ -70,7 +74,8 @@
     "actual_r10b": "Nine actual GitHub frames and draft native checkpoint preserved. CUP root orientation restored at7969/7994; RISE hybrid recovered V1 illustration but exposed legacy neck opening and doubled construction face, addressed by R10C.",
     "actual_r10c": "All3 exact native images SHA verified against receipts. Single face, continuous neck/shoulder and head crescent visibly improved. Residual P1 cloth/contact/room prevents G1 pass; bounded full60 diagnostic is next.",
     "extended_v1_recovery": "Five original V1 staging artifact ZIPs,46 payload members+5receipts archived in verified draft release480282683; reference media excluded. Legacy Cairo/PIL outputs remain evidence only, not native final renders.",
-    "actual_r10m": "All60 native frames and4 native animated chunk scenes hash verified; GitHub clip60frames2.0s1080p30 verified. All3 earlier R10C keys decode identically. All60 source/native frames reviewed; boundaries/events stable, no new P0 observed. P1 art/contact/room and head timing at8066 remain open."
+    "actual_r10m": "All60 native frames and4 native animated chunk scenes hash verified; GitHub clip60frames2.0s1080p30 verified. All3 earlier R10C keys decode identically. All60 source/native frames reviewed; boundaries/events stable, no new P0 observed. P1 art/contact/room and head timing at8066 remain open.",
+    "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627→0.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open."
   },
   "production_manifest": "production_manifest.json",
   "production_state": {
@@ -82,8 +87,8 @@
     "new_volumetric_diagnostics_are_not_final_routes": true
   },
   "next": [
-    "Verify/show/review six exact R10D GitHub renders, then affected motion proof; no premature G1/G2 pass.",
-    "Complete OFFICE R14 combined native46-pose/visibility proof, then11 exact canaries including319/321 window rupture.",
+    "Verify/show/review eleven exact OFFICE R14 native canaries, then actual affected continuous motion only when visual conditions justify it.",
+    "Preserve R10D actual/native checkpoint, integrate separately verified R10E shared art/room candidates, then exact source/native review and full60 affected motion.",
     "Validate revised CUP cage construction before dense contact or actual canaries.",
     "After actual R10D review, evaluate isolated R10E room seam-distribution candidate with same-frame source/native comparison.",
     "Only after scene graphics/motion gates extend approved families to full34015-frame film; minimum3 comprehensive full-film QA rounds remain required."
@@ -150,7 +155,7 @@
       8117
     ],
     "frames_requested": 6,
-    "status": "GITHUB_IN_PROGRESS",
+    "status": "ALL6_VERIFIED_ASSEMBLY_SUCCESS_NATIVE_ARCHIVE_PENDING",
     "visual_status": "WAIT_ACTUAL_G1_G2_G3_FALSE",
     "native_evidence": "qa/r10d_integrated_native.json",
     "archive_native_checkpoint": true
@@ -190,7 +195,7 @@
       350,
       354
     ],
-    "next_revision": "R14_ACTOR_ISOLATION_PASS_C_D_ENVIRONMENT_AND_WINDOW_RUPTURE_JOINT_PROOF_PENDING",
+    "next_revision": "R14_NATIVE46_FINAL_JOINT_PROOF_COMPLETE_11KEY_CANARY_FROZEN",
     "native_output_hashes": "qa/office_r13_native_outputs_verified.json",
     "next_risk_frames": [
       309,
@@ -204,7 +209,10 @@
       346,
       350,
       354
-    ]
+    ],
+    "candidate_source_sha256": "98332a1192cb0378653494f4ce99be4ab06d278e9ca9e0e79c1dffcd05e4a6ed",
+    "candidate_native_evidence": "data/office_actor_native_build_r14.json",
+    "candidate_preservation": "research/office_r14/native_checkpoint_manifest.json"
   },
   "root_bake_fix": {
     "status": "NATIVE_SAVE_REPLAY_PASS_AND_ACTUAL_GITHUB_ROOT_ORIENTATION_RESTORED",
@@ -212,7 +220,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-13T17:18:02+07:00",
+  "updated_at": "2026-12-13T17:26:20+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -246,23 +254,29 @@
     "gates_passed": false
   },
   "queued_render": {
-    "revision": "R10D_GROUPED_ART_HEAD_CONTACT_CANARY",
+    "revision": "OFFICE_R14_SYSTEM_REPAIR_11KEY_CANARY",
     "frames": [
-      8058,
-      8066,
-      8070,
-      8087,
-      8098,
-      8117
+      309,
+      311,
+      316,
+      319,
+      321,
+      330,
+      335,
+      340,
+      346,
+      350,
+      354
     ],
-    "source_sha256": "eeb40db4a0f48b9a5d525aa5d8352f66c518a1655ef3711c9839bc75639658c6",
-    "status": "GITHUB_IN_PROGRESS",
-    "graphics_gate": false,
-    "motion_gate": false,
-    "native_evidence": "qa/r10d_integrated_native.json",
-    "freeze": "qa/r10d_freeze.json",
-    "run": 49096600989,
-    "commit": "a3146b1b3c0919194d7973cae56f0b0848892e9d"
+    "source_sha256": "98332a1192cb0378653494f4ce99be4ab06d278e9ca9e0e79c1dffcd05e4a6ed",
+    "status": "FROZEN_WAITING_AUTHORIZED_PUSH_TRIGGER",
+    "run": null,
+    "freeze_receipt": "research/office_r14/native_checkpoint_manifest.json",
+    "native_evidence": "data/office_actor_native_build_r14.json",
+    "lock_id": "81fc62cef87215c501bc0344f53f438e3ffc3c035cfa888e7eda5c7f446f76f2",
+    "plan_id": "e7943d424bf738765018d4239902b813be1ffff60ddec24f7cd938c9439cf62c",
+    "estimated_wall_seconds": 460,
+    "estimate_is_not_a_completion_promise": true
   },
   "isolated_office_r14": {
     "snapshot": "research/office_r14/snapshot_manifest.json",
@@ -284,7 +298,8 @@
     "candidate_source_sha256": "1a014e2a153cbb2c3538ba74c4e5f0f1f3309e31e8c708b687667178d9f5a4d6",
     "render_calls": 0,
     "runtime_changed": false,
-    "integration_waits_for": "R10D actual footprint review",
-    "scope": "Seam pale-pigment occupancy only; geometry/UV/depth/order exactly retained. Panel paint/floor/overall likeness remain OPEN."
+    "integration_waits_for": "Isolated R10E shared hem/shoulder native candidate, then combined bounded canary",
+    "scope": "Seam pale-pigment occupancy only; geometry/UV/depth/order exactly retained. Panel paint/floor/overall likeness remain OPEN.",
+    "preserved_commit": "0a41ba092c854d1bc8be8810e6590d17ad33f0c3"
   }
 }
