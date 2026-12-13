@@ -1,0 +1,415 @@
+{
+  "schema": "gravity-source-family-reassessment/1",
+  "status": "SOURCE_OBSERVATION_PLUS_EXPLICIT_NATIVE_AUTHORING_PLAN_NOT_VISUAL_PASS",
+  "frames_inspected": [
+    8090,
+    8091,
+    8092,
+    8093,
+    8094,
+    8095,
+    8096,
+    8097
+  ],
+  "source_frame_shift": 0,
+  "source_evidence": {
+    "source_images_QA_only": true,
+    "no_render_input": true,
+    "crop_original_xyxy": [
+      790,
+      415,
+      1045,
+      590
+    ],
+    "scale": 3,
+    "source_frame_shift": 0,
+    "rows": [
+      {
+        "frame": 8090,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008090.png",
+        "sha256": "dc39f0e2834dfa53d63b46454ab129fde4251beda73348f96cbd9bef86d65d27"
+      },
+      {
+        "frame": 8091,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008091.png",
+        "sha256": "745ad080f14ac0dbc5d188ee2741027ae3bf50d538c277d49cdfa8e0a0e6390e"
+      },
+      {
+        "frame": 8092,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008092.png",
+        "sha256": "ba3b90c900a3fe1147ad63d465053c86fe98ae6221c46087940abdb1bfe219b1"
+      },
+      {
+        "frame": 8093,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008093.png",
+        "sha256": "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1"
+      },
+      {
+        "frame": 8094,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008094.png",
+        "sha256": "e98cb651e784b7c5b33b52b4caa8cb62fd61bed9d6980f2c2c63ee0796569755"
+      },
+      {
+        "frame": 8095,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008095.png",
+        "sha256": "ef12cd4edc25a8050a7d83c4065b68e1b534e554b773d8d4fafcea3c9a9671ed"
+      },
+      {
+        "frame": 8096,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008096.png",
+        "sha256": "708308f89bff26b1be88ba4bb28784f769a6addc24d5421b0322adca83236882"
+      },
+      {
+        "frame": 8097,
+        "path": "private_reference/qa/r08_motion/SOURCE_F008097.png",
+        "sha256": "ddc3cd5e0683b0c68bd36bd5b598e39113d39f324d9494e15f120c0913af6c80"
+      }
+    ],
+    "boards": [
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r11-tail-family/SOURCE_TAIL_01.png",
+        "sha256": "3ca738fad16b67baae26c6bf7c8e3808f5e61d922d307c18cd44a2498774deae"
+      },
+      {
+        "path": "/workspace/scratch/44fca4c34926/private-qa-r11-tail-family/SOURCE_TAIL_02.png",
+        "sha256": "ebbfb419cb300791605fd537f9618040c02f04c2f3934ea785464a8fe97be4c5"
+      }
+    ]
+  },
+  "source_only_observations": {
+    "connected_shaft": "8090/91 separated upper marks;8092 short top joined mark;8093 top third joined;8094 long joined segment with lower gaps;8095 nearly full stem;8096/97 arrowhead appears. This is already native geometry, not a missing-shaft renderer problem.",
+    "detached_chain": "Left has a crooked sequence of bright compact fragments below the joined front, distinct from the endpoint cloud. At8093 at least several separately visible lower-middle beads remain. By8094 only a short lower fragment remains; by8095 no distinct left middle-chain support is evident. Right has a sparser chain and brighter whiter joined stem.",
+    "shoulder_edge_scatter": "Left sparse cloud is mainly around/above the wrist-side concave arm edge; forearm marks seen8090/91 reduce by8092/93. Right cloud spreads around the sleeve/shoulder seam and stays stronger8092-94. Endpoint debris persists while the stem extends;8096/97 only a few loose flecks remain as arrowhead joins. It is not a ring centered on the later arrowtip."
+  },
+  "coarse_regions_screen960": {
+    "left_middle_chain": [
+      407.5,
+      235,
+      426,
+      260
+    ],
+    "right_middle_chain": [
+      489,
+      235,
+      507.5,
+      260
+    ],
+    "left_scatter": [
+      401.5,
+      257,
+      427,
+      274
+    ],
+    "right_scatter": [
+      484.5,
+      257,
+      514,
+      280
+    ]
+  },
+  "threshold_diagnostic": {
+    "source_QA_only": true,
+    "path": "/workspace/scratch/44fca4c34926/private-qa-r11-tail-family/COARSE_SUPPORT.json",
+    "sha256": "d46c20a74aef9bd6db8a939bd651e62d9775eabcf33465411b38382e9722da90",
+    "threshold": "allRGB>150,8connect,min2px,max100px",
+    "regions_xyxy": {
+      "left_column": [
+        815,
+        430,
+        851,
+        520
+      ],
+      "right_column": [
+        978,
+        428,
+        1015,
+        520
+      ],
+      "left_endpoint": [
+        803,
+        519,
+        853,
+        547
+      ],
+      "right_endpoint": [
+        969,
+        519,
+        1028,
+        560
+      ]
+    },
+    "selected_counts": [
+      {
+        "frame": 8090,
+        "regions": {
+          "left_column": {
+            "bright_component_count_area2_100": 15,
+            "visible_pixels_in_components2_100": 162,
+            "large_components_over100": 0,
+            "area_sorted": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              7,
+              8,
+              8,
+              8,
+              9,
+              14,
+              15,
+              19,
+              25,
+              28
+            ]
+          },
+          "right_column": {
+            "bright_component_count_area2_100": 12,
+            "visible_pixels_in_components2_100": 133,
+            "large_components_over100": 0,
+            "area_sorted": [
+              2,
+              3,
+              4,
+              4,
+              4,
+              6,
+              7,
+              9,
+              9,
+              11,
+              25,
+              49
+            ]
+          },
+          "left_endpoint": {
+            "bright_component_count_area2_100": 7,
+            "visible_pixels_in_components2_100": 59,
+            "large_components_over100": 1,
+            "area_sorted": [
+              2,
+              3,
+              4,
+              5,
+              7,
+              9,
+              29
+            ]
+          },
+          "right_endpoint": {
+            "bright_component_count_area2_100": 12,
+            "visible_pixels_in_components2_100": 60,
+            "large_components_over100": 0,
+            "area_sorted": [
+              2,
+              2,
+              2,
+              2,
+              3,
+              4,
+              4,
+              4,
+              7,
+              7,
+              10,
+              13
+            ]
+          }
+        }
+      },
+      {
+        "frame": 8093,
+        "regions": {
+          "left_column": {
+            "bright_component_count_area2_100": 6,
+            "visible_pixels_in_components2_100": 73,
+            "large_components_over100": 1,
+            "area_sorted": [
+              2,
+              3,
+              9,
+              18,
+              19,
+              22
+            ]
+          },
+          "right_column": {
+            "bright_component_count_area2_100": 6,
+            "visible_pixels_in_components2_100": 89,
+            "large_components_over100": 1,
+            "area_sorted": [
+              2,
+              3,
+              6,
+              6,
+              15,
+              57
+            ]
+          },
+          "left_endpoint": {
+            "bright_component_count_area2_100": 10,
+            "visible_pixels_in_components2_100": 58,
+            "large_components_over100": 1,
+            "area_sorted": [
+              2,
+              2,
+              4,
+              5,
+              6,
+              6,
+              6,
+              6,
+              8,
+              13
+            ]
+          },
+          "right_endpoint": {
+            "bright_component_count_area2_100": 14,
+            "visible_pixels_in_components2_100": 101,
+            "large_components_over100": 0,
+            "area_sorted": [
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8,
+              9,
+              11,
+              12,
+              15
+            ]
+          }
+        }
+      },
+      {
+        "frame": 8094,
+        "regions": {
+          "left_column": {
+            "bright_component_count_area2_100": 1,
+            "visible_pixels_in_components2_100": 21,
+            "large_components_over100": 1,
+            "area_sorted": [
+              21
+            ]
+          },
+          "right_column": {
+            "bright_component_count_area2_100": 2,
+            "visible_pixels_in_components2_100": 51,
+            "large_components_over100": 1,
+            "area_sorted": [
+              3,
+              48
+            ]
+          },
+          "left_endpoint": {
+            "bright_component_count_area2_100": 9,
+            "visible_pixels_in_components2_100": 67,
+            "large_components_over100": 1,
+            "area_sorted": [
+              3,
+              4,
+              4,
+              4,
+              8,
+              9,
+              9,
+              13,
+              13
+            ]
+          },
+          "right_endpoint": {
+            "bright_component_count_area2_100": 11,
+            "visible_pixels_in_components2_100": 108,
+            "large_components_over100": 0,
+            "area_sorted": [
+              3,
+              4,
+              5,
+              6,
+              6,
+              8,
+              9,
+              13,
+              14,
+              18,
+              22
+            ]
+          }
+        }
+      },
+      {
+        "frame": 8095,
+        "regions": {
+          "left_column": {
+            "bright_component_count_area2_100": 0,
+            "visible_pixels_in_components2_100": 0,
+            "large_components_over100": 1,
+            "area_sorted": []
+          },
+          "right_column": {
+            "bright_component_count_area2_100": 2,
+            "visible_pixels_in_components2_100": 27,
+            "large_components_over100": 1,
+            "area_sorted": [
+              2,
+              25
+            ]
+          },
+          "left_endpoint": {
+            "bright_component_count_area2_100": 6,
+            "visible_pixels_in_components2_100": 54,
+            "large_components_over100": 1,
+            "area_sorted": [
+              4,
+              4,
+              6,
+              13,
+              13,
+              14
+            ]
+          },
+          "right_endpoint": {
+            "bright_component_count_area2_100": 6,
+            "visible_pixels_in_components2_100": 138,
+            "large_components_over100": 0,
+            "area_sorted": [
+              4,
+              6,
+              12,
+              14,
+              45,
+              57
+            ]
+          }
+        }
+      }
+    ],
+    "interpretation": "Connected components support coarse visible coverage, not true particle counts. White cloth/skin edges contaminate left endpoint ROI and some parts merge with the shaft. No component position or mask is used as render input."
+  },
+  "rejected_constraints": [
+    "Do not preserve M707coordinates or O9tailparents when their allocation causes the missing chain.",
+    "Do not retarget lower-chain grains to a single final shaft endpoint fan.",
+    "Do not repair the mismatch by increasing all radii/opacity/density."
+  ],
+  "new_native_method": {
+    "shaft": "Retain O2 path placement, narrow partial-alpha core, chalk edge and measured reveal.",
+    "chain": "A stable sparse family of compact native grains follows a coarse curved guide into shaft arclength. Its support retires with the exposed front rather than migrating down to endpoint cloud. Count and shapes are authored from aggregate source coverage, not per-component copying.",
+    "scatter": "Independent stable IDs in two coarse source-observed envelopes. Left and right have unequal counts and lifetimes; forearm marks diminish earlier. Positions are deterministic spaced choices, with small coherent drift/contraction and staggered monotonic death8094-98.",
+    "handoff": "Keep accepted early field through8089. A documented two-frame phase handoff8090-91 replaces original plume with these assembly families; window/body originalRNG and all nonparticle components remain unchanged.",
+    "risk": "Handoff itself must receive subsequent actual temporal check; proof cannot establish normal-speed quality."
+  },
+  "next_actual_gate": [
+    8093
+  ],
+  "conditional_after_gain": [
+    8095,
+    8098
+  ],
+  "no_audio_or_original_technology_claim": true
+}

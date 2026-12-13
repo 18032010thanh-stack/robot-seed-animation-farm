@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "FROZEN_SOURCE_AND_PREFLIGHT_FIRST_ACTUAL8058_AUTHORIZED_NOT_RENDERED_YET",
+  "candidate": "qa/reproposals/character_r12b.py",
+  "candidate_sha256": "71ac6c052ccf32b310f9bc944ec36b62cd142f7502d39601cf22db3c32cec4db",
+  "parent_R12a_sha256": "0c13cabe19022101ba32b6d986ca4792081036391e3092f159dc6916cf521f13",
+  "native_source_sha256": "935226eec3bcd081286c942f8d081229746a2851cf1b215449185c3bfeef686b",
+  "snapshot": "outputs/source-snapshots/wide-r12b-knee",
+  "snapshot_manifest_sha256": "051f825ac2cdb19a192ec3eb5688fe073741cdc4f7864b061d9857fa9c70526f",
+  "source_support": "qa/near_knee_r12b_source_support.json",
+  "source_support_sha256": "10f3a58621fde77dab6b4f162e83a981c71b7bc976bff5f37960967fa3336eb6",
+  "preflight": "qa/reproposals/character_r12b_preflight.json",
+  "preflight_sha256": "bccdaef8f1212165e13d8cdb08983831d4a47966b6f194749155c2ceb20797bb",
+  "observed_source_frames": [
+    8058,
+    8070,
+    8098,
+    8117
+  ],
+  "root_cause": {
+    "observed": "Source8058/8070 show a continuous gray near-knee/center cloth region with a V crease. A dark low fold begins below it; the native center receiver was incorrectly stroked as a fully closed visible boundary.",
+    "native_dependency": "At world414,292 in8058 both existing filled receivers overlap. The first crease paint is then covered by the opaque center base fill. SourceRGB25/25/37 versus isolatedG2RGB50/54/73.",
+    "ownership_interpretation": "The visible feature belongs to continuous cloth under the hand. Exact shirt/trouser anatomical ownership is uncertain; no hidden garment topology is asserted."
+  },
+  "changes": [
+    "Retain all existing closed fill geometry and G2 material paths. Separate visible ink from the internal paint closure.",
+    "Keep the original upper return/arm-opening ink; early two cubics are identical, late upper2/3 is exact de Casteljau geometry. Remove only the low unobserved rising divider.",
+    "Keep original I3 V shapes, colors and lower receiver paint. Apply the identical4 paint records on the center receiver after its opaque base; each visible pixel receives one contribution, without extending the line or adding a colored cover.",
+    "Author the observed low fold stem/taper from4 source anchor poses, attached to the existing lower cloth anchor so load/settle controls remain unchanged."
+  ],
+  "pre_freeze_scope_correction": "The unrendered draft97522 removed upper return ink too broadly. It was narrowed before this freeze; no actual used that draft.",
+  "preserved": [
+    "HandF",
+    "ankleF and I3 hem recovery",
+    "ContactD",
+    "H4 sleeve",
+    "G2 unaffected paint",
+    "source camera",
+    "body load controls",
+    "head call",
+    "native guard helper",
+    "room/cache producer"
+  ],
+  "preflight_scope": "All60 states preserve pre-front records, remaining body/H4/HandF records, original closed fills and G2 paint. Added crease records equal I3 exactly; clip scopes balance and sampled paths do not self-cross.",
+  "risks": [
+    "The newly exposed receiver join can still show a color discontinuity; actual8058 must assess it against source.",
+    "Source notch is less regular than an authored tapered shape. Do not approve its shape/material from coordinates alone.",
+    "Some8117 new fold centerline points lie up to1.152475designpx outside the union of previous gray/dark fill boundaries. The native black fold is itself new visible geometry; actual8117 must establish that it matches the observed ink border and does not expose a gap or become a masking patch.",
+    "Opaque-ink separation and extra crease draws shift canvas depths. Inspect protected ankle/sleeve pixels despite unchanged source records.",
+    "Late chalk obscures the upper V; its hidden continuation is retained, not claimed to be source-observed."
+  ],
+  "gate_plan": {
+    "first": 8058,
+    "if_visible_gain_without_critical_regression": [
+      8070,
+      8098,
+      8117
+    ],
+    "inspect": [
+      "source/actual knee join",
+      "visible V continuity",
+      "low fold/notch",
+      "upper warm return ink",
+      "near/far ankle/contact",
+      "H4 sleeve"
+    ],
+    "stop_later_keys_on_critical_first_defect": true
+  },
+  "common_native_dependencies": {
+    "head": "R11",
+    "FX": "R11",
+    "room": "W5",
+    "contact": "D",
+    "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+    "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f"
+  },
+  "active_source_modified": false,
+  "source_images_in_scene": 0,
+  "rendered_at_freeze": false,
+  "quality_pass": false,
+  "scene_final": false
+}

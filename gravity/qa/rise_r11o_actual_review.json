@@ -1,0 +1,382 @@
+{
+  "schema": "gravity-native-actual-review/1",
+  "status": "REJECTED_FIRST_ACTUAL8093_GATE_NO8095_8098_RENDER",
+  "proposal": "qa/reproposals/rise_r11o.py",
+  "proposal_sha256": "7631fa53e614d839afcbabb56ad3c0fd347936a9bc424295432f33e38eaacd1d",
+  "source_sha256": "d8b132808fdeb3bcb304316cc2eb59435b47979c2a6172e5ee63be85690021d8",
+  "artifact_manifest": {
+    "path": "outputs/compare-r11o-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "5c65e09bd788b3a85a742a4fa3d44485ef613d32c237f5dbf040f5fde79b6221"
+  },
+  "actual_frames_reviewed": [
+    8093
+  ],
+  "source_frame_shift": 0,
+  "inspection": {
+    "boards_viewed": [
+      {
+        "path": "outputs/compare-r11o-fx/UPPER_F008093.png",
+        "sha256": "25d3590a6029c690efba5bbfb22d440952d7d7c19761451a932d3f6ba64b37fb",
+        "kind": "UPPER",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11o-fx/PLUME_LEFT_F008093.png",
+        "sha256": "65d42eb6ae7cad84e7d831726d66ecfda0be4e3372cc2ca0e6aade9a8f45170d",
+        "kind": "PLUME_LEFT",
+        "crop_original_xyxy": [
+          805,
+          425,
+          862,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11o-fx/PLUME_RIGHT_F008093.png",
+        "sha256": "dbace51dbdd93ee8af436da1848a9624e2cba89cf4c0c8e69d5f6c9954fc675a",
+        "kind": "PLUME_RIGHT",
+        "crop_original_xyxy": [
+          970,
+          420,
+          1020,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11o-fx/TAIL_F008093.png",
+        "sha256": "5a3bdd4bb148632780d4d3d5991ae80c9ae25f0fe840a5eb6c925ad96367b386",
+        "kind": "TAIL",
+        "crop_original_xyxy": [
+          800,
+          500,
+          1030,
+          580
+        ],
+        "scale": 3,
+        "interpolation": "NEAREST"
+      }
+    ],
+    "not_reopened": [
+      "COMPARE_F008093.png",
+      "WINDOW_F008093.png"
+    ],
+    "reason": "All changedpixels are inside fully viewed UPPER/TAIL/crops; wholeframe and WINDOW outside are exactM. Reuse prior directly viewed Mfullframe and window instead of duplicateinspection.",
+    "normal_speed_playback": false,
+    "whole_scene_final_approval": false
+  },
+  "observations": {
+    "limited_gain": "Shaft upper placement and rightwhite core move toward source; the previous gray/cyan rightpuffs are reduced.",
+    "reject_reasons": [
+      "Left upper shaft becomes a thick filled white-blue lozenge with insufficient source chalk variation; opaque core/plume packing has a plastic appearance.",
+      "Below-shaft bead chain is greatly depleted despite many semantic parents remaining; source has clearly visible narrow separated beads.",
+      "Endpointfan adds some distinct points, but they are too fine/dim versus source coarse bright cluster and do not yet match its coverage."
+    ],
+    "scope": "Reject propagation. SourceM/O remain immutable; no8095or8098followup was rendered."
+  },
+  "concrete_diagnosis": {
+    "record": "outputs/compare-r11o-fx/GEOMETRY_CAUSE8093.json",
+    "sha256": "69846c9033888d58a57fe7bf686bfc8fbc6aff611b10ea734b9604e162d14f97",
+    "projection": "O uses a linear-y assignedtargetfraction as a Bezierparameter. The nonlinear curve projection and original target assignments do not match where the current Mgrain actually sits. Several retained grains move10-29nativepixels up.",
+    "selected_rows": [
+      {
+        "id": 149,
+        "tail": false,
+        "M_center_world": [
+          414.7498518872137,
+          242.22508998634504
+        ],
+        "O_retired": true
+      },
+      {
+        "id": 146,
+        "tail": false,
+        "M_center_world": [
+          415.81910953423966,
+          248.794008414236
+        ],
+        "O_center_world": [
+          414.4985821417631,
+          234.3355768977287
+        ],
+        "delta_native_px": [
+          -2.6410547849530985,
+          -28.91686303301458
+        ],
+        "O_peak_alpha": 0.8015931372549019,
+        "O_area_native_px2": 6.129115509498756
+      },
+      {
+        "id": 154,
+        "tail": false,
+        "M_center_world": [
+          495.758247189108,
+          248.68198388298896
+        ],
+        "O_center_world": [
+          495.6728290133439,
+          237.16243156671896
+        ],
+        "delta_native_px": [
+          -0.1708363515281235,
+          -23.03910463253999
+        ],
+        "O_peak_alpha": 0.8274509803921568,
+        "O_area_native_px2": 4.215998909334794
+      },
+      {
+        "id": 155,
+        "tail": false,
+        "M_center_world": [
+          414.98619262364093,
+          243.7724765164847
+        ],
+        "O_center_world": [
+          414.2064154151644,
+          232.8235101393124
+        ],
+        "delta_native_px": [
+          -1.5595544169531195,
+          -21.897932754344595
+        ],
+        "O_peak_alpha": 0.8860294117647058,
+        "O_area_native_px2": 0.6810079845793136
+      },
+      {
+        "id": 184,
+        "tail": true,
+        "M_center_world": [
+          490.9608175745757,
+          254.69502697776767
+        ],
+        "O_center_world": [
+          489.9368172788484,
+          275.62447700027275
+        ],
+        "delta_native_px": [
+          -2.0480005914545245,
+          41.85890004501016
+        ],
+        "O_peak_alpha": 0.770845588235294,
+        "O_area_native_px2": 5.393335194331911
+      },
+      {
+        "id": 171,
+        "tail": false,
+        "M_center_world": [
+          413.93389799347534,
+          237.6154561729002
+        ],
+        "O_center_world": [
+          413.0568601988861,
+          228.01452506554526
+        ],
+        "delta_native_px": [
+          -1.7540755891784556,
+          -19.201862214709877
+        ],
+        "O_peak_alpha": 0.4725490196078431,
+        "O_area_native_px2": 4.417794678780654
+      },
+      {
+        "id": 179,
+        "tail": true,
+        "M_center_world": [
+          414.5014717255445,
+          251.08278872742957
+        ],
+        "O_center_world": [
+          409.69610113862404,
+          274.10219822137714
+        ],
+        "delta_native_px": [
+          -9.610741173840893,
+          46.03881898789513
+        ],
+        "O_peak_alpha": 0.9573529411764706,
+        "O_area_native_px2": 2.009827634827007
+      },
+      {
+        "id": 180,
+        "tail": true,
+        "M_center_world": [
+          416.26525117986034,
+          253.84095988113083
+        ],
+        "O_center_world": [
+          421.3933564208932,
+          271.0911448485899
+        ],
+        "delta_native_px": [
+          10.25621048206574,
+          34.50036993491818
+        ],
+        "O_peak_alpha": 0.9573529411764706,
+        "O_area_native_px2": 5.45807114550914
+      }
+    ],
+    "retirement": "Fixed-target retirement can remove a grain while its actual current centre is still below the exposedshaft. Preserving monotonic IDdeath alone did not prove a correct coalescence.",
+    "footprint": "Contraction plus relocation and retirement compounded. Material changes alone cannot correct this.",
+    "core": "The new full opaque ribbon fills too much of the visible stroke; actual pores/edge/taper must govern whether any core support is retained."
+  },
+  "next_scoped_repair": {
+    "ordinary_centres": "Keep Mordinarycentres; retarget only the9explicit endpointparents. Do not force all ordinarygrains onto a Bezierparameter.",
+    "coalescence": "Project the actual baseline trajectory onto shaft arclength and evaluate its normaldistance. Retire only where exposedshaft covers it; accumulate firstcapture monotonically over actualframehistory so retirement cannot reverse.",
+    "core": "Narrow/limit inner support rather than covering every pore; preserve chalk outeredge. Re-evaluate actual8093before handoff/mature.",
+    "tail": "Retain bounded identities/envelope; give only endpointparticles a compact brighter chalk-phase core. No globalcount/radiusincrease.",
+    "protected": "Body/window/bones/circle/label/arrowhead/pressure and L2depthrepair remain unchanged; root ownsN2."
+  },
+  "samecache_actual_difference": {
+    "declared_changed_region_original_xyxy": [
+      [
+        796,
+        418,
+        1036,
+        580
+      ]
+    ],
+    "changed_RGB_pixels": 1343,
+    "changed_RGB_pixels_inside_regions": 1343,
+    "changed_RGB_pixels_outside_regions": 0,
+    "outside_max_RGB_delta": 0,
+    "outside_pixels_delta_gt8": 0,
+    "outside_changed_bbox_xyxy": null,
+    "changed_alpha_pixels": 0,
+    "window_848_340_1010_424_changed_RGB_pixels": 0,
+    "limit": "M/O samecache/runtime/config enables scoped difference inspection; any unexplained outside changes require diagnosis. Metrics do not establish visual approval."
+  },
+  "actual_artifacts": [
+    {
+      "frame": 8093,
+      "input_paths": [
+        "private_reference/qa/r08_motion/SOURCE_F008093.png",
+        "outputs/local-r11m-fx/frame_008093.png",
+        "outputs/local-r11o-fx/frame_008093.png"
+      ],
+      "input_sha256": [
+        "a42460e1ee7b8af46beaf3250b0e1ad9793bb0025ede20268fae3fc52945d5c1",
+        "a8bf02f78c186f7ec9d3fd262c4a1956277a53598ff8dacc67c784ee7547f07c",
+        "e243062cec61020d4fc9509e423743b02aa4af16a0ad5d4767a72211232c01ad"
+      ],
+      "receipt": "outputs/source-snapshots/wide-r11o-fx/outputs/native-d8b132808fdeb3bc/F008093.json",
+      "receipt_sha256": "d86ec12d255db7117320f2a5746d22cdd6bc852c31a1a5bcf3596408804ed8cb",
+      "blend": "outputs/source-snapshots/wide-r11o-fx/outputs/native-d8b132808fdeb3bc/F008093.blend",
+      "blend_sha256": "19155e0769034e7ec8727858f033b39253434eef240b803c96d1138338ba27af",
+      "build_seconds": 9.654754285998933,
+      "render_seconds": 4.244387630998972,
+      "mesh_objects": 220,
+      "triangles": 78156,
+      "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+      "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+      "boards": [
+        {
+          "path": "outputs/compare-r11o-fx/COMPARE_F008093.png",
+          "sha256": "b6593e989d714dad7a5b70ca279dc814a1ba97a07a6afa2a1e7d686f388885e4",
+          "kind": "COMPARE",
+          "crop_original_xyxy": null,
+          "scale": 1,
+          "interpolation": "none"
+        },
+        {
+          "path": "outputs/compare-r11o-fx/UPPER_F008093.png",
+          "sha256": "25d3590a6029c690efba5bbfb22d440952d7d7c19761451a932d3f6ba64b37fb",
+          "kind": "UPPER",
+          "crop_original_xyxy": [
+            760,
+            320,
+            1040,
+            580
+          ],
+          "scale": 2,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11o-fx/WINDOW_F008093.png",
+          "sha256": "553c3440de45bb079bda941210848aaf2d97a8bbbcbf062520f5d3d3df2067bb",
+          "kind": "WINDOW",
+          "crop_original_xyxy": [
+            848,
+            340,
+            1010,
+            455
+          ],
+          "scale": 4,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11o-fx/PLUME_LEFT_F008093.png",
+          "sha256": "65d42eb6ae7cad84e7d831726d66ecfda0be4e3372cc2ca0e6aade9a8f45170d",
+          "kind": "PLUME_LEFT",
+          "crop_original_xyxy": [
+            805,
+            425,
+            862,
+            555
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11o-fx/PLUME_RIGHT_F008093.png",
+          "sha256": "dbace51dbdd93ee8af436da1848a9624e2cba89cf4c0c8e69d5f6c9954fc675a",
+          "kind": "PLUME_RIGHT",
+          "crop_original_xyxy": [
+            970,
+            420,
+            1020,
+            555
+          ],
+          "scale": 5,
+          "interpolation": "NEAREST"
+        },
+        {
+          "path": "outputs/compare-r11o-fx/TAIL_F008093.png",
+          "sha256": "5a3bdd4bb148632780d4d3d5991ae80c9ae25f0fe840a5eb6c925ad96367b386",
+          "kind": "TAIL",
+          "crop_original_xyxy": [
+            800,
+            500,
+            1030,
+            580
+          ],
+          "scale": 3,
+          "interpolation": "NEAREST"
+        }
+      ],
+      "actual_difference": {
+        "declared_changed_region_original_xyxy": [
+          [
+            796,
+            418,
+            1036,
+            580
+          ]
+        ],
+        "changed_RGB_pixels": 1343,
+        "changed_RGB_pixels_inside_regions": 1343,
+        "changed_RGB_pixels_outside_regions": 0,
+        "outside_max_RGB_delta": 0,
+        "outside_pixels_delta_gt8": 0,
+        "outside_changed_bbox_xyxy": null,
+        "changed_alpha_pixels": 0,
+        "window_848_340_1010_424_changed_RGB_pixels": 0,
+        "limit": "M/O samecache/runtime/config enables scoped difference inspection; any unexplained outside changes require diagnosis. Metrics do not establish visual approval."
+      }
+    }
+  ],
+  "limits": [
+    "One stillgate rejected; no normal-speed/all60/finalpass.",
+    "Geometryscopeproof was necessary but did not establish visualquality. Its observed failure is retained.",
+    "No activefile/sharedcanvas/head/cache change; sourceimages onlyQA."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "gravity-native-actual-review/2",
+  "status": "FAMILY_REPRESENTATION_GAIN_CLUSTERING_AND_LIFETIME_REMAIN_OPEN",
+  "proposal": "qa/reproposals/rise_r11p.py",
+  "proposal_sha256": "fbb4a530efdd9881277b80b74868d1bc07c9eb1a8fd3c79132b0bf27edcaa62e",
+  "source_sha256": "c088bec7c9ee68f49eb929dac334c3e1f4c3888f2368444c34e362ddc8f39301",
+  "artifact_manifest": {
+    "path": "outputs/compare-r11p-fx/ARTIFACT_MANIFEST.json",
+    "sha256": "85d2f04149b962bb769195f3f56d913dcd70c9ae95701688fae658a8e7171b07"
+  },
+  "frames_reviewed": [
+    8093,
+    8095
+  ],
+  "source_frame_shift": 0,
+  "inspection": {
+    "viewed": [
+      {
+        "path": "outputs/compare-r11p-fx/UPPER_F008093.png",
+        "sha256": "9cce69c4f223f4a9cf03da0f1f3444e61920e12a5e13f25543e624da906d3cd2",
+        "kind": "UPPER",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/PLUME_LEFT_F008093.png",
+        "sha256": "3aa0f0594ed7927835a58ccce0e6b8852dfa12e0e0b88ae06bc2820cf9889bba",
+        "kind": "PLUME_LEFT",
+        "crop_original_xyxy": [
+          805,
+          425,
+          862,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/PLUME_RIGHT_F008093.png",
+        "sha256": "b7e7ab17007bc115a61ba1d95ba5242bba960a8ced3e5c2e917cf50cedab0931",
+        "kind": "PLUME_RIGHT",
+        "crop_original_xyxy": [
+          970,
+          420,
+          1020,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/TAIL_F008093.png",
+        "sha256": "d4c021a27b9f7de6c234a1e86b17523d2cf0727e9a443a3a2f3bd0429a67bf42",
+        "kind": "TAIL",
+        "crop_original_xyxy": [
+          800,
+          500,
+          1030,
+          580
+        ],
+        "scale": 3,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/UPPER_F008095.png",
+        "sha256": "68843a0f230f6c50137c3bade857e6d389f449ea83d73435949961e00dbcfb52",
+        "kind": "UPPER",
+        "crop_original_xyxy": [
+          760,
+          320,
+          1040,
+          580
+        ],
+        "scale": 2,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/PLUME_LEFT_F008095.png",
+        "sha256": "12b49d74cc40b5298ba51ac6907c617c1641ac10a6754ef0ef3259bc153f1bb4",
+        "kind": "PLUME_LEFT",
+        "crop_original_xyxy": [
+          805,
+          425,
+          862,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/PLUME_RIGHT_F008095.png",
+        "sha256": "b74971b68f692c19cc32a48ff7cd88b642dba65d3b51763d9041ba889460b3a8",
+        "kind": "PLUME_RIGHT",
+        "crop_original_xyxy": [
+          970,
+          420,
+          1020,
+          555
+        ],
+        "scale": 5,
+        "interpolation": "NEAREST"
+      },
+      {
+        "path": "outputs/compare-r11p-fx/TAIL_F008095.png",
+        "sha256": "fcd31d28087214db2278db0c4979058f549329730555e5a608e959c67d14cbd6",
+        "kind": "TAIL",
+        "crop_original_xyxy": [
+          800,
+          500,
+          1030,
+          580
+        ],
+        "scale": 3,
+        "interpolation": "NEAREST"
+      }
+    ],
+    "not_reopened": [
+      "COMPARE/WINDOW8093",
+      "COMPARE/WINDOW8095"
+    ],
+    "reason": "All changedpixels inside directly viewed UPPER/TAIL/shaftcrops; outsideROI and window exactly frozen M with samecache/runtime. Prior Mwholeframe/window reused.",
+    "normal_speed_playback": false
+  },
+  "findings": [
+    {
+      "frame": 8093,
+      "gain": "Detached middle-chain and shoulder-edge scatter are present again. New source-observed families avoid the O/O2 failure of pulling needed chain grains into one low fan. Ordinary lower-chain support no longer collapses into shaft.",
+      "fail": "Chain beads are too evenly spaced/small; source alternates compound bright fragments and gaps. Maximin scatter is too evenly spread, particularly rightside, with less variation in size/brightness and less grouping than source."
+    },
+    {
+      "frame": 8095,
+      "gain": "Detached chain retires while joined stems reach the endpoint. Distinct scatter persists separately as observed. Shaft placement and brighter core improve on M.",
+      "fail": "Too many bright scatter dots remain across the full region. Source rightscatter has already contracted to a smaller clump; left has only a few distinct edge points. Death distribution starts too late. Shaft pores remain regularly banded; retain this explicit style residual."
+    }
+  ],
+  "samecache_differences": [
+    {
+      "frame": 8093,
+      "declared_changed_region_original_xyxy": [
+        [
+          796,
+          418,
+          1036,
+          580
+        ]
+      ],
+      "changed_RGB_pixels": 1808,
+      "changed_RGB_pixels_inside_regions": 1808,
+      "changed_RGB_pixels_outside_regions": 0,
+      "outside_max_RGB_delta": 0,
+      "outside_pixels_delta_gt8": 0,
+      "outside_changed_bbox_xyxy": null,
+      "changed_alpha_pixels": 0,
+      "window_848_340_1010_424_changed_RGB_pixels": 0,
+      "limit": "M/P samecache/runtime/config enables scoped difference inspection; any unexplained outside changes require diagnosis. Metrics do not establish visual approval."
+    },
+    {
+      "frame": 8095,
+      "declared_changed_region_original_xyxy": [
+        [
+          796,
+          418,
+          1036,
+          580
+        ]
+      ],
+      "changed_RGB_pixels": 1924,
+      "changed_RGB_pixels_inside_regions": 1924,
+      "changed_RGB_pixels_outside_regions": 0,
+      "outside_max_RGB_delta": 0,
+      "outside_pixels_delta_gt8": 0,
+      "outside_changed_bbox_xyxy": null,
+      "changed_alpha_pixels": 0,
+      "window_848_340_1010_424_changed_RGB_pixels": 0,
+      "limit": "M/P samecache/runtime/config enables scoped difference inspection; any unexplained outside changes require diagnosis. Metrics do not establish visual approval."
+    }
+  ],
+  "disposition": "FreezeP. Keep three-family representation and O2shaft gain; revise bounded chaingroup spacing/compound footprint and coarse scattercluster/lifetime. No8098render yet because particle families remain open; eventual8098tests unchanged shaftmature state.",
+  "next_scoped_method": {
+    "chain": "Unequal coarse arclength bands and selectively compound brighter fragments, shorter detached span below joinedfront. No blanketradiusincrease.",
+    "scatter": "Small native groups inside observed coarse edgeenvelopes, with a few isolated fine points. Retire earliest peripheral/forearm groups before central/lateheadpoints; do not increase totalfieldcount.",
+    "protected": "O2shaft, body/window/bone/circle/label/pressure/head and L2overlap repair fixed."
+  },
+  "limits": [
+    "Two actual still gates; no full60/normal-speed/finalPASS.",
+    "Source PNGs are QAonly. Actuals use one verified nativeW5cache image,0externalreferenceimages.",
+    "The8090-91phase handoff is still visually unverified."
+  ]
+}

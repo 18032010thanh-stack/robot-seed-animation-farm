@@ -1,0 +1,75 @@
+{
+  "status": "N9_FROZEN_READY_FIRST_ACTUAL8126",
+  "candidate": "qa/reproposals/closeup_r06n9.py",
+  "candidate_sha256": "34ca014d719250f7ad7691bd88a28cc412121cf8e73400613f066b4917e11287",
+  "source_sha256": "86e0f2e0bc2e8b76b6fdf823d28196cd493f0cb1ebcac501d3063c24e52d669e",
+  "snapshot": "outputs/source-snapshots/insert-r06n9",
+  "baseline": "qa/reproposals/closeup_r06n7.py",
+  "method_basis": "qa/insert_hand_domain_reassessment.json",
+  "implementation": [
+    "Three gray strips continue behind the existing near forearm; source8126 lower fragment belongs to the lowest strip, not an early palm extension. The early palm is exactN7.",
+    "Near lower wrist has independent closed gray and dark native contours. The original near-joint producer is omitted through a real drawing partition; no opaque overlay conceals its old stroke. Shared partition boundary points match the baseline domain.",
+    "Far/upper original arm surface, cuff, creases and outline retain their exact original producer. The whole unchanged C reflection field is generated once outside clip masks, before the preserved old outline. Actual field vertices are verified not to intersect the new joint.",
+    "Original lower-plane upper boundary/pigment is retained; its domain extends within the new gray surface. The far angular fold/cuff residual is explicit, not a PASS.",
+    "Late middle-finger lobe removed; adjacent gray return has a separate palm boundary and recess, with original N5/N6 material anchor and lower/right contours preserved. This late geometry is not claimed passed before actual8137."
+  ],
+  "motion_model_limits": [
+    "New near-joint correction is attached to existing wrist anchors and fades through the existing source pose keys. The neighboring source8125/8127 observed differences motivate full gray strips but interpolation is not yet motion-verified.",
+    "Source upper/far arm and phase-zero endpoint producer are retained. Source-only continuity evidence does not replace actual neighboring-frame QA.",
+    "Only8126 and conditionally8137 authorized for current render gates; no26framebatch."
+  ],
+  "preflight": {
+    "path": "qa/reproposals/closeup_r06n9_geometry.json",
+    "unchanged_function_count": 96,
+    "changed_existing_functions": [
+      "_n_hand_paths",
+      "_left_hand_n",
+      "_left_cluster_n"
+    ],
+    "self_crossing_paths": [],
+    "builds": [
+      {
+        "frame": 8126,
+        "objects": 200,
+        "triangles": 42634,
+        "opacity_groups": 0,
+        "render_layers": 0,
+        "image_inputs": 0,
+        "image_nodes": 0,
+        "whole_forearm_field_vertices": 35580,
+        "field_vertices_inside_new_joint": 0
+      },
+      {
+        "frame": 8137,
+        "objects": 198,
+        "triangles": 49212,
+        "opacity_groups": 0,
+        "render_layers": 0,
+        "image_inputs": 0,
+        "image_nodes": 0,
+        "whole_forearm_field_vertices": 0,
+        "field_vertices_inside_new_joint": 0
+      }
+    ]
+  },
+  "dependencies": {
+    "build_closeup.py": "b998bffccb8149aee653779b6c3b632f89dbfa921a7fd1fd31dd7d8641cadc14",
+    "closeup_native.py": "34ca014d719250f7ad7691bd88a28cc412121cf8e73400613f066b4917e11287",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "head_native.py": "7ef5d7fcdd130e85e4672b138671f5390ddd1cefda03a1ec552d889447724dec",
+    "room_native.py": "658b04fe5dc5fa74a75c43ba737f9d6e22b9ab9e02bd02c5ea35d93f4750456c",
+    "render_config.json": "51ffcbbfd051fa5b65672d3f257ef1f8d7322d9f0a501c011e96a65422ac1f00"
+  },
+  "specific_actual_risks": [
+    "Lowest strip fragment must be limited to observedy141..146/x158.5..164.5; no long palm stripe or unsupported extra gray patch.",
+    "New joint must retain continuous gray above the repaired lower corner and must not create a visible clipping seam.",
+    "Far arm/cuff/upper field preservation is checked against actualN7 pixels, not assumed from code alone.",
+    "Late8137 adjoining patch must retain its narrow source dark break; no middle-face lobe or loss of gray135132."
+  ],
+  "gates": [
+    8126,
+    8137
+  ],
+  "gate_order": "Render8126 first; inspect source/N7/N9 and failedN8 region. Only after gain without critical regression render8137 from same frozen source.",
+  "free_bytes_before_snapshot": 1156198400
+}

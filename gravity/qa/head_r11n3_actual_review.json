@@ -1,0 +1,66 @@
+{
+  "status": "ACTUAL2_KEYS_LABEL_ASSEMBLY_SPACING_TONE_GAIN_READY_FOR_COMBINED_QA_NOT_FINAL",
+  "source_sha256": "2453093a5a4892e0e68cecd4fc2d3d43ec3c2cbbd674ac5b8513d8a7c6c47d8b",
+  "actuals": [
+    {
+      "frame": 8096,
+      "png_sha256": "1372cf6e013db35c1de3dadeaa9eaad9f141c155613020494e6ab718ea03909f",
+      "receipt": "outputs/source-snapshots/head-r11n3/outputs/native-2453093a5a4892e0/F008096.json",
+      "receipt_sha256": "e3666fe33fc5af701eba2ff8a1e0440606f4b5a80a834b9eb8909f7716d969e3",
+      "blend_sha256": "a6dfa68a107b1592732db977493ae47416aa33bcf6fed25d76b882f7c1c138ae",
+      "build_seconds": 22.707109155999206,
+      "render_seconds": 27.603704041997844,
+      "mesh_objects": 1459,
+      "image_backed_inputs": 0,
+      "baseline": "N2 / PRIOR LABEL"
+    },
+    {
+      "frame": 8117,
+      "png_sha256": "1ac0d96a06d0f50464c28299d19b541398eee8cdaf425107f103a23547982728",
+      "receipt": "outputs/source-snapshots/head-r11n3/outputs/native-2453093a5a4892e0/F008117.json",
+      "receipt_sha256": "93d98ebb443c9bbdfb25eceb91ba5556e178152461c2febc8ee7df8ceb0af6d6",
+      "blend_sha256": "bcd53f8953b7840f7314eca56b2d267a05f4aab8cedc104fe46f635d0ac1ecde",
+      "build_seconds": 21.409625852997124,
+      "render_seconds": 27.127591249001853,
+      "mesh_objects": 1430,
+      "image_backed_inputs": 0,
+      "baseline": "N2 / PRIOR LABEL"
+    }
+  ],
+  "temporal_shift_frames": 0,
+  "crop_rescale": "Uniform nearest-neighbor for inspection; no spatial realignment.",
+  "limit": "N2 baseline and N3 differ only in source-timed label functions. Pixel support still requires actual verification.",
+  "candidate": "qa/reproposals/head_r11n3.py",
+  "candidate_sha256": "f4d35a63b35cdfd985569f2887e020dad47677d0dfa93e9e68f536e35ff62bcf",
+  "root_viewed": [
+    "outputs/compare-head-r11n3/LABEL_F008096.png",
+    "outputs/compare-head-r11n3/LABEL_F008117.png"
+  ],
+  "observed_gains": [
+    "At8096 the existing left zero stroke extends into the missing lower-left turn; no new continuous bottom loop is introduced.",
+    "The brighter chalk is closer to source; transverse tone bands are less pronounced while existing pores remain.",
+    "At8117 canceling inherited camera scale keeps the label spacing more compact, closer to the source.",
+    "The5 middle bar extends farther before its lower return without a new outside protrusion."
+  ],
+  "residuals": [
+    "Source glyph corners, asymmetric turns and pores remain more irregular; native chalk still shows segment structure.",
+    "The scattered zero fragments do not exactly match every source fragment.",
+    "No full60-frame continuity or normal-speed playback approval;8098 and intervening states will be covered by the combined motion gate."
+  ],
+  "pixel_support": [
+    {
+      "frame": 8096,
+      "outside_label_changed_pixels": 0,
+      "within_label_changed_pixels": 2144
+    },
+    {
+      "frame": 8117,
+      "outside_label_changed_pixels": 0,
+      "within_label_changed_pixels": 2579
+    }
+  ],
+  "graphics_final_pass": false,
+  "motion_final_pass": false,
+  "scene_final_pass": false,
+  "next": "Retain N3/D head for combined actual scene gates. Generate one correctly bound native background cache for this producer; do not override the existing W5 producer guard."
+}

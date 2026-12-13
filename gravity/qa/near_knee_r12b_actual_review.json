@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "status": "FOUR_ACTUAL_KEYS_OWNERSHIP_GAIN_BUT_JOINT_SPUR_FILL_GAP_BLOCKS_INTEGRATION",
+  "candidate_sha256": "71ac6c052ccf32b310f9bc944ec36b62cd142f7502d39601cf22db3c32cec4db",
+  "native_source_sha256": "935226eec3bcd081286c942f8d081229746a2851cf1b215449185c3bfeef686b",
+  "frames": [
+    {
+      "frame": 8058,
+      "artifact": {
+        "frame": 8058,
+        "source_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+        "native_png_sha256": "6d687d4beaa252c9367e89842d39f821025cc76f31ed25b42b761cd9ff095485",
+        "receipt": "outputs/source-snapshots/wide-r12b-knee/outputs/native-935226eec3bcd081/F008058.json",
+        "receipt_sha256": "8fd18adf80c43f33118609b14e2da4359745ba0f6d36751af5c5505142ed90f3",
+        "blend_sha256": "0fa0bc0011d6d517626460e801495648bbf9cb3a37b3c00f8fd18030003e05ba",
+        "build_seconds": 10.086047589997179,
+        "render_seconds": 4.494871659000637,
+        "mesh_objects": 137,
+        "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+        "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+        "external_reference_images": 0,
+        "comparisons": [
+          {
+            "name": "KNEE",
+            "path": "outputs/compare-r12b-knee/KNEE_F008058.png",
+            "sha256": "fb6f47caa462438878b3e51fdb737b1a177ac74cd99326e388ce626f3fc777f3",
+            "native_crop": [
+              765,
+              520,
+              890,
+              650
+            ],
+            "scale": 4,
+            "baseline": "outputs/local-r11-trouser-i3/frame_008058.png",
+            "baseline_sha256": "f93a466490fb331a61618655b9e8030c2d80aaf4675786d658082d7002364558",
+            "baseline_label": "I3 isolated"
+          },
+          {
+            "name": "BODY",
+            "path": "outputs/compare-r12b-knee/BODY_F008058.png",
+            "sha256": "88e73394bd4ae5d0798ba1b3e22116ade6a2f169d73996c63f9f183caca9dbb2",
+            "native_crop": [
+              748,
+              430,
+              1218,
+              735
+            ],
+            "scale": 1,
+            "baseline": "outputs/github-r11/frames/frame_008058.png",
+            "baseline_sha256": "bc41bbd58e3e299b7082fac0b044129d8ab8304fdcbeb82e8aea50d04810c43a",
+            "baseline_label": "R11 before combined cloth"
+          },
+          {
+            "name": "ANKLES",
+            "path": "outputs/compare-r12b-knee/ANKLES_F008058.png",
+            "sha256": "be98264805171f8a0ee13acf08284b027c8f5969915cb750b3a7f8f4b9e4a900",
+            "native_crop": [
+              820,
+              646,
+              1054,
+              729
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-trouser-i3/frame_008058.png",
+            "baseline_sha256": "f93a466490fb331a61618655b9e8030c2d80aaf4675786d658082d7002364558",
+            "baseline_label": "I3 isolated"
+          },
+          {
+            "name": "SLEEVE",
+            "path": "outputs/compare-r12b-knee/SLEEVE_F008058.png",
+            "sha256": "7408302e9890cdbb9462e191566667961bd407a789424a77b5751aa90e7bb3fe",
+            "native_crop": [
+              1040,
+              470,
+              1230,
+              620
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-sleeve-h4/frame_008058.png",
+            "baseline_sha256": "67bc79ede089d1512c20185f468c6622d61dfeca103f000809322bcf5044bdd7",
+            "baseline_label": "H4 isolated"
+          }
+        ],
+        "foot_protection": {
+          "near_bare": {
+            "I3_to_R12b_pixels_changed": 0,
+            "max_RGB_delta": 0,
+            "bbox_native": null
+          },
+          "far_bare": {
+            "I3_to_R12b_pixels_changed": 0,
+            "max_RGB_delta": 0,
+            "bbox_native": null
+          }
+        },
+        "visual_reviewed": true,
+        "reviewed_crops": [
+          "KNEE",
+          "BODY",
+          "ANKLES",
+          "SLEEVE"
+        ]
+      },
+      "visually_reviewed": [
+        "KNEE",
+        "BODY",
+        "ANKLES",
+        "SLEEVE"
+      ],
+      "observed_gains": [
+        "The unsupported rising black divider is removed, exposing continuous cloth and the formerly covered V tip.",
+        "The low fold now starts below the V instead of continuing as a long curved seam up to the hand.",
+        "Combined G2/H4/I3 gains remain visible without a new gap, detached edge or floating foot in this key."
+      ],
+      "residuals": [
+        "V upper branch is still shorter/thinner than source; its exact geometry was deliberately preserved from I3.",
+        "The lower notch is cleaner/sharper than the source softened fold.",
+        "Small ink termination below the hand corner remains different; no new background gap is seen."
+      ],
+      "revealed_tip_probe": {
+        "world_xy": [
+          414,
+          292
+        ],
+        "native_xy": [
+          828,
+          578
+        ],
+        "source_rgb": [
+          25,
+          25,
+          37
+        ],
+        "R12b_rgb": [
+          33,
+          38,
+          55
+        ]
+      },
+      "protected_sleeve_numeric": {
+        "h4_sleeve_fill_mask_changed_pixels": 0,
+        "max_RGB_delta": 0,
+        "bbox": null
+      },
+      "decision": "Proceed to8070 real-action key; later8098/8117 still required.",
+      "final_component_protection": {
+        "near_bare": {
+          "baseline": "I3",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        },
+        "far_bare": {
+          "baseline": "I3",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        },
+        "H4_sleeve": {
+          "baseline": "H4",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        }
+      }
+    },
+    {
+      "frame": 8070,
+      "artifact": {
+        "frame": 8070,
+        "source_png_sha256": "83e8c308595062e5f9c46a60c95394113a0fd3bc297dbc7e9c11b6f4f0d15be3",
+        "native_png_sha256": "351edc0fe4d20fcd8ebec259dcd319ac68962af0452b43bf647b03bd5689c58b",
+        "receipt": "outputs/source-snapshots/wide-r12b-knee/outputs/native-935226eec3bcd081/F008070.json",
+        "receipt_sha256": "3a3982d5abeb1516332771d756c1dfa745d29460561975e7d54f711e62a01002",
+        "blend_sha256": "30a5dad88fb3f8cc47b63838affc053266d05e4be6713f7cad95c69ea2d12a3e",
+        "build_seconds": 9.695357420001528,
+        "render_seconds": 4.169664218999969,
+        "mesh_objects": 144,
+        "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+        "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+        "external_reference_images": 0,
+        "comparisons": [
+          {
+            "name": "KNEE",
+            "path": "outputs/compare-r12b-knee/KNEE_F008070.png",
+            "sha256": "b47a505bc86af1d85e93145ff2fd99a4981f5588b3635d08d01b27d34c15d588",
+            "native_crop": [
+              765,
+              520,
+              890,
+              650
+            ],
+            "scale": 4,
+            "baseline": "outputs/github-r11/frames/frame_008070.png",
+            "baseline_sha256": "3e240b6b2127d224ca2f6748848e6ca6f30bd418886a0c6c3e3af3031fb5a2fc",
+            "baseline_label": "R11 before G2/H4/I3"
+          },
+          {
+            "name": "BODY",
+            "path": "outputs/compare-r12b-knee/BODY_F008070.png",
+            "sha256": "88dbdc34de305cbbb9dc2a8efbc461c9c95d44daa5f6b2f9a233c0ded0492139",
+            "native_crop": [
+              748,
+              430,
+              1218,
+              735
+            ],
+            "scale": 1,
+            "baseline": "outputs/github-r11/frames/frame_008070.png",
+            "baseline_sha256": "3e240b6b2127d224ca2f6748848e6ca6f30bd418886a0c6c3e3af3031fb5a2fc",
+            "baseline_label": "R11 before combined cloth"
+          },
+          {
+            "name": "ANKLES",
+            "path": "outputs/compare-r12b-knee/ANKLES_F008070.png",
+            "sha256": "40cb2b4bb56616a260f6d33ba867fd900d89279998a08d167b97eed95fbfd648",
+            "native_crop": [
+              820,
+              646,
+              1054,
+              729
+            ],
+            "scale": 3,
+            "baseline": "outputs/github-r11/frames/frame_008070.png",
+            "baseline_sha256": "3e240b6b2127d224ca2f6748848e6ca6f30bd418886a0c6c3e3af3031fb5a2fc",
+            "baseline_label": "R11 before G2/H4/I3"
+          },
+          {
+            "name": "SLEEVE",
+            "path": "outputs/compare-r12b-knee/SLEEVE_F008070.png",
+            "sha256": "d17f59e639a1dac316a6d49ff3d596d86db8f3430da3487eb0885d01d3636974",
+            "native_crop": [
+              1040,
+              520,
+              1230,
+              680
+            ],
+            "scale": 3,
+            "baseline": "outputs/github-r11/frames/frame_008070.png",
+            "baseline_sha256": "3e240b6b2127d224ca2f6748848e6ca6f30bd418886a0c6c3e3af3031fb5a2fc",
+            "baseline_label": "R11 before H4"
+          }
+        ],
+        "foot_protection": {},
+        "visual_reviewed": true,
+        "reviewed_crops": [
+          "KNEE",
+          "BODY",
+          "ANKLES",
+          "SLEEVE"
+        ]
+      },
+      "visually_reviewed": [
+        "KNEE",
+        "BODY",
+        "ANKLES",
+        "SLEEVE"
+      ],
+      "observed_gains": [
+        "The continuous gray cloth and V visibility persist through the changed hand/forearm pose; no rising divider or new blue opening is visible.",
+        "The low fold remains connected to the lower hem. Contact and cuff/ankle surfaces remain planted in this still."
+      ],
+      "residuals": [
+        "Source V is longer/thicker than the retained I3 feature, especially the upper branch.",
+        "Source notch has a less regular/softer flared shape; native taper remains cleaner.",
+        "Overall cloth color/softness/hatches and H4 sleeve contours still differ from source; this is not body-final approval."
+      ],
+      "protection_limit": "No isolated I3/H4 actual8070 exists, so these columns use correctly labelled R11 before those changes; no pixel-equivalence claim.",
+      "decision": "No new critical gap/intersection seen; proceed to8098 chalk/occlusion risk key.",
+      "final_component_protection": {}
+    },
+    {
+      "frame": 8098,
+      "artifact": {
+        "frame": 8098,
+        "source_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+        "native_png_sha256": "13bd63d1511a09735259d02202f4bf76085ae8f3dc0fa04be9e5416221c9ab2c",
+        "receipt": "outputs/source-snapshots/wide-r12b-knee/outputs/native-935226eec3bcd081/F008098.json",
+        "receipt_sha256": "618fceb814cb878c78cabb372361d51c9d78e031c2f3bc3dbfd351d055dc6653",
+        "blend_sha256": "f77fc79f01b2db8d6e59a261c01650abcfa213bbcd1ba890a9164cb27e896596",
+        "build_seconds": 9.842277035000734,
+        "render_seconds": 4.229684867998003,
+        "mesh_objects": 187,
+        "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+        "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+        "external_reference_images": 0,
+        "comparisons": [
+          {
+            "name": "KNEE",
+            "path": "outputs/compare-r12b-knee/KNEE_F008098.png",
+            "sha256": "de6d996d21a3a09bdeb235c37effdef245a07e69e12325ae6533680a63eddae7",
+            "native_crop": [
+              765,
+              520,
+              890,
+              650
+            ],
+            "scale": 4,
+            "baseline": "outputs/local-r11-trouser-i2/frame_008098.png",
+            "baseline_sha256": "d903b22d68f95403f0d29bec51b7d3d98497619239ddef1d2719a1f3148c0013",
+            "baseline_label": "I2 isolated (hem differs)"
+          },
+          {
+            "name": "BODY",
+            "path": "outputs/compare-r12b-knee/BODY_F008098.png",
+            "sha256": "26708f2599da965d0a9ce623519b239157d04c335996fc7c3e1ab5b856e741a2",
+            "native_crop": [
+              748,
+              430,
+              1218,
+              735
+            ],
+            "scale": 1,
+            "baseline": "outputs/github-r11/frames/frame_008098.png",
+            "baseline_sha256": "5b7bdc499d5b731737d8e6623df05710e9643d2cdffdf4d2344b64558becfec2",
+            "baseline_label": "R11 before combined cloth"
+          },
+          {
+            "name": "ANKLES",
+            "path": "outputs/compare-r12b-knee/ANKLES_F008098.png",
+            "sha256": "cbab4992ada5eb6e95b615ce037a33d21891205cb7954be90ef791f7ba8aa70e",
+            "native_crop": [
+              820,
+              646,
+              1054,
+              729
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-trouser-i2/frame_008098.png",
+            "baseline_sha256": "d903b22d68f95403f0d29bec51b7d3d98497619239ddef1d2719a1f3148c0013",
+            "baseline_label": "I2 isolated (hem differs)"
+          },
+          {
+            "name": "SLEEVE",
+            "path": "outputs/compare-r12b-knee/SLEEVE_F008098.png",
+            "sha256": "8781866fea5e13952f7376b76da89ed17739b34f11285025302474278ff5a626",
+            "native_crop": [
+              1040,
+              520,
+              1230,
+              680
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-sleeve-h4/frame_008098.png",
+            "baseline_sha256": "196f2ac2d122a6a92cdf12b64553d49a93b1b1b11258841e109f10cfec8a1814",
+            "baseline_label": "H4 isolated"
+          }
+        ],
+        "foot_protection": {},
+        "visual_reviewed": true,
+        "reviewed_crops": [
+          "KNEE",
+          "BODY",
+          "ANKLES",
+          "SLEEVE"
+        ]
+      },
+      "visually_reviewed": [
+        "KNEE",
+        "BODY",
+        "ANKLES",
+        "SLEEVE"
+      ],
+      "observed_gains": [
+        "The former rising seam is absent below the forearm/bone overlay, and the visible lower V branch reads as cloth rather than an interrupted line.",
+        "The low fold connects to the hem without a new background gap. Existing hand/arm silhouettes, foot contacts and H4 sleeve remain coherent in this still."
+      ],
+      "residuals": [
+        "Chalk hides the upper branch; no matching claim is made for that hidden section.",
+        "The visible crease remains thin/regular, and the notch is sharper than source.",
+        "Remaining source differences in cuff/ankle brightness, sleeve shape/material and other body shading remain open."
+      ],
+      "protection_limit": "Ankle comparison uses I2 because isolatedI3 8098 was not rendered; its old terminal hem width is explicitly labelled. H4 has a matching isolated8098 actual.",
+      "decision": "No new critical gap/intersection seen; proceed to8117 extension/low-glint risk key.",
+      "final_component_protection": {
+        "H4_sleeve": {
+          "baseline": "H4",
+          "changed_pixels": 1,
+          "max_RGB_delta": 1,
+          "bbox_native_xyxy": [
+            1134,
+            601,
+            1135,
+            602
+          ]
+        }
+      }
+    },
+    {
+      "frame": 8117,
+      "artifact": {
+        "frame": 8117,
+        "source_png_sha256": "bd03ed8c0f9e8cf8b5d819b9e26e4b20e18cc74f6f4ce42eaa10295fb58441f2",
+        "native_png_sha256": "534594b5c038fd7f37bd53fd55aa8de371bbbe3a119e04866f152307db629f33",
+        "receipt": "outputs/source-snapshots/wide-r12b-knee/outputs/native-935226eec3bcd081/F008117.json",
+        "receipt_sha256": "f6f956d9934f4be95a32346eb11d32b587fbd5e96dac98ab4654061065776c41",
+        "blend_sha256": "da246ad14df23d2b9988917bf83f4b3b8d4b5005142a97c3cafc81da77452164",
+        "build_seconds": 10.350516944999981,
+        "render_seconds": 4.583393829998386,
+        "mesh_objects": 179,
+        "cache_identity": "e87923b7fe8da54bbad17082e767a58edba4cd6cc99aa9baa027e5f048be47db",
+        "cache_sha256": "a727911e2f5efe339a57b782ba3a66cdaa1b3a3466de3224a169bfa69dfc5b1f",
+        "external_reference_images": 0,
+        "comparisons": [
+          {
+            "name": "KNEE",
+            "path": "outputs/compare-r12b-knee/KNEE_F008117.png",
+            "sha256": "a13242bb9f13d9a11b37f68b8ddbed929941f43d264d4acc313f8ef4c7d208d8",
+            "native_crop": [
+              765,
+              520,
+              890,
+              650
+            ],
+            "scale": 4,
+            "baseline": "outputs/local-r11-trouser-i3/frame_008117.png",
+            "baseline_sha256": "db504ff2a89970360e350524fca3a322dcd191d1c686237153018bc61f8e83e0",
+            "baseline_label": "I3 isolated"
+          },
+          {
+            "name": "BODY",
+            "path": "outputs/compare-r12b-knee/BODY_F008117.png",
+            "sha256": "a9d4683bb34e51587a8ae22ba8b4f1f82421c7a4df49bca5740adf7dea9a2a46",
+            "native_crop": [
+              748,
+              430,
+              1218,
+              735
+            ],
+            "scale": 1,
+            "baseline": "outputs/github-r11/frames/frame_008117.png",
+            "baseline_sha256": "bfe24627a86f956cc670519079e7f5ffb58d8fa21c6f8014b8868bae60c53440",
+            "baseline_label": "R11 before combined cloth"
+          },
+          {
+            "name": "ANKLES",
+            "path": "outputs/compare-r12b-knee/ANKLES_F008117.png",
+            "sha256": "5ca3d61ec1da21d10d055e58e418a2d6255625b43ee6ed19f1aeb784e1bdeaeb",
+            "native_crop": [
+              820,
+              646,
+              1054,
+              729
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-trouser-i3/frame_008117.png",
+            "baseline_sha256": "db504ff2a89970360e350524fca3a322dcd191d1c686237153018bc61f8e83e0",
+            "baseline_label": "I3 isolated"
+          },
+          {
+            "name": "SLEEVE",
+            "path": "outputs/compare-r12b-knee/SLEEVE_F008117.png",
+            "sha256": "eb0460ae0d2aca66796fb5032ea6f80a04f27a04e082337939d00dde0819a7cf",
+            "native_crop": [
+              1040,
+              520,
+              1230,
+              680
+            ],
+            "scale": 3,
+            "baseline": "outputs/local-r11-sleeve-h4/frame_008117.png",
+            "baseline_sha256": "7256386a756a798f66bdda470994a4f8044444a82a790c2a4c88cf3bdfd437a5",
+            "baseline_label": "H4 isolated"
+          }
+        ],
+        "foot_protection": {
+          "near_bare": {
+            "I3_to_R12b_pixels_changed": 0,
+            "max_RGB_delta": 0,
+            "bbox_native": null
+          },
+          "far_bare": {
+            "I3_to_R12b_pixels_changed": 0,
+            "max_RGB_delta": 0,
+            "bbox_native": null
+          }
+        },
+        "visual_reviewed": true,
+        "reviewed_crops": [
+          "KNEE",
+          "BODY",
+          "ANKLES",
+          "SLEEVE"
+        ],
+        "additional_detail": {
+          "path": "outputs/compare-r12b-knee/NOTCH_DETAIL_F008117.png",
+          "sha256": "83c48a702b8e4db6cf102c74957450c4815f780bf7d78c55a046bf31f239f573"
+        }
+      },
+      "visually_reviewed": [
+        "KNEE",
+        "BODY",
+        "ANKLES",
+        "SLEEVE",
+        "NOTCH_DETAIL"
+      ],
+      "observed_gains": [
+        "The false rising divider remains removed; the lower V remains part of continuous cloth.",
+        "I3 bare-foot pixels and H4 sleeve pixels are preserved in their measured masks."
+      ],
+      "critical_findings": [
+        {
+          "id": "REVEALED_SECOND_INK_SPUR",
+          "world_xy": [
+            417.5,
+            315.5
+          ],
+          "source_rgb": [
+            36,
+            36,
+            52
+          ],
+          "R12b_rgb": [
+            10,
+            9,
+            24
+          ],
+          "observed": "A second pointed dark spur is visible beside the new low fold. It is already ink-colored in prior I3/G2 but was merged with the old false divider; after ownership correction it reads as a separate unsupported tooth.",
+          "cause": "The retained near-leg upper/right outline intersects this point at1.3595designpx from its centerline (stroke halfwidth1.4). The point lies inside the near fill and outside the center fill. This remains a joint ink/occlusion error."
+        },
+        {
+          "id": "UPPER_CUFF_CENTER_FILL_OPENING",
+          "world_xy": [
+            425,
+            326
+          ],
+          "source_rgb": [
+            12,
+            8,
+            23
+          ],
+          "R12b_rgb": [
+            113,
+            116,
+            138
+          ],
+          "observed": "Background shows through the adjacent upper-cuff/center-cloth joint where source has a dark cloth boundary. Both closed fill receivers exclude this point.",
+          "prior_state": "Identical bright pixel in I3/G2/H4. This is a pre-existing fill gap, not a new bare-foot displacement. World424,325 gives source13/7/18 versus native107/109/132.",
+          "required": "Correct the real filled boundary/overlap and its ink; do not cover it with a separate black patch."
+        }
+      ],
+      "residuals": [
+        "V remains shorter/thinner and fabric shading/softness/folds differ from source.",
+        "The correctly retained barefoot masks do not validate the adjacent upper-cuff joint."
+      ],
+      "decision": "BLOCK R12b integration. Preserve all4 actuals, then repair the joint as a separate C candidate before V width refinement.",
+      "final_component_protection": {
+        "near_bare": {
+          "baseline": "I3",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        },
+        "far_bare": {
+          "baseline": "I3",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        },
+        "H4_sleeve": {
+          "baseline": "H4",
+          "changed_pixels": 0,
+          "max_RGB_delta": 0,
+          "bbox_native_xyxy": null
+        }
+      }
+    }
+  ],
+  "normal_speed_motion_reviewed": false,
+  "audio_reviewed": false,
+  "quality_pass": false,
+  "scene_final": false,
+  "limits": [
+    "4 still keys only, not60-frame motion approval or normal-speed/audio review.",
+    "R12a was not rendered; isolated priors are labelled explicitly.",
+    "Source appearance still differs in body shape, tone, softness, hatches, hands, sleeve and ankle highlights. No body-final claim.",
+    "H4 actual8098 differs by1RGB in1 mask pixel; this small delta is recorded rather than described as exact equivalence."
+  ],
+  "reviewed_frames": [
+    8058,
+    8070,
+    8098,
+    8117
+  ],
+  "cross_key_followup": "The8117 enlarged inspection identified pre-existing joint coverage defects that were not resolved by source-record preservation. Sparse probes of the other3 keys are retained in the numeric support; earlier no-new-gap observations are not a claim that this joint was source-matched.",
+  "actual_support": "qa/near_knee_r12b_actual_support.json",
+  "actual_support_sha256": "a8c3cb2a89e470e14e65a921458c6e5321b227c1ff93b9ae55162df25e2ba257",
+  "artifact_manifest": "outputs/compare-r12b-knee/ARTIFACT_MANIFEST.json",
+  "artifact_manifest_sha256": "dacc24004132e03a7842efe65726f538cedba268cada60131ad6c2a96e259589",
+  "frozen_source_review": "qa/reproposals/character_r12b_review.json",
+  "frozen_source_review_sha256": "18613aab9e69c1bd489b4004df3ce366fdee705d6c011a8460f3f4c7fb6dfbfe",
+  "decision": {
+    "integrate": false,
+    "scene_final": false,
+    "no_more_B_renders": true,
+    "next": "Isolated character_r12c from B: repair near-leg upper/right ink and actual upper-cuff/center receiver overlap using source; preserve bare-foot masks, HandF/H4/load/camera and unaffected G2. V width is lower priority."
+  }
+}
