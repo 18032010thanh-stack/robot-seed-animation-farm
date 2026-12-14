@@ -13,10 +13,11 @@
         326,
         335
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
     },
     {
       "family": "cleaner_reverse_v1",
@@ -28,10 +29,11 @@
         8416,
         8436
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "WITHHELD_SHARED_CHARACTER_VISUAL_FAILURE_OBSERVED_IN_CORRIDOR_ACTUALS",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "reason": "Three actual forward frames show inherited skull/nose/neck/coat construction failures. Shared canonical repair proceeds before reverse rendering; frozen reverse source is preserved."
     },
     {
       "family": "insert_floor_r09",
@@ -44,10 +46,11 @@
         8137,
         8143
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
     },
     {
       "family": "cup_r17_diagnostic",
@@ -58,10 +61,11 @@
         7975,
         7969
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
     },
     {
       "family": "chamber_window_r2",
@@ -72,10 +76,11 @@
         8376,
         8397
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
     },
     {
       "family": "mountain_post_r02",
@@ -86,18 +91,15 @@
         21720,
         21735
       ],
-      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
       "G1": false,
       "G2": false,
-      "G3": false
+      "G3": false,
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
     }
   ],
   "runner_budget": 4,
   "existing_allocations": [
-    {
-      "run_id": 49239952227,
-      "remaining_render_max_parallel": 1
-    },
     {
       "run_id": 49245535131,
       "max_parallel": 1
@@ -105,6 +107,10 @@
     {
       "run_id": 49247796282,
       "max_parallel": 2
+    },
+    {
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "max_parallel": 1
     }
   ],
   "policy": "Pending render matrices may start at any time; do not over-allocate. Continue independent source and QA while queued. Publish a new render request only after a completed batch wave releases capacity.",
