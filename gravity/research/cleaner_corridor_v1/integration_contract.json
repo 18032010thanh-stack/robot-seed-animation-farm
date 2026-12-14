@@ -1,0 +1,124 @@
+{
+  "version": "GRAVITY_V1_CLEANER_CORRIDOR_INTEGRATION_1",
+  "role": "PRIMARY_NATIVE_SCENE_CANDIDATE_REVERSE_ENVIRONMENT_DIAGNOSTIC",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_shotmap": "analysis/shotmap_08266_10499.json",
+  "primary_shot": {
+    "id": "PART05_002",
+    "range": [
+      8316,
+      8375
+    ],
+    "count": 60,
+    "character": "frozen reusable elderly cleaner"
+  },
+  "reverse_shot": {
+    "id": "PART05_004",
+    "range": [
+      8398,
+      8436
+    ],
+    "count": 39,
+    "role": "ENVIRONMENT_ONLY_DIAGNOSTIC",
+    "cleaner_staged": false,
+    "foreground_child_staged": false
+  },
+  "excluded_source_range": [
+    8376,
+    8397
+  ],
+  "source_inspected_keys": [
+    8316,
+    8341,
+    8356,
+    8371,
+    8398,
+    8416,
+    8436
+  ],
+  "first_actual_canaries": [
+    8316,
+    8356,
+    8371
+  ],
+  "native_world_convention": {
+    "unit": "metre; first camera height and focal length are construction gauges",
+    "up": "+Z",
+    "floor": 0.0,
+    "corridor_left_wall_x": 0.0,
+    "corridor_forward": "+Y",
+    "window_glass_plane_x": -0.248,
+    "camera_sensor_width_mm": 36.0,
+    "render_size": [
+      1920,
+      1080
+    ],
+    "fps": "30/1"
+  },
+  "camera_fit_frozen": true,
+  "primary_camera_fit_1080p": {
+    "8316": {
+      "scalar_constraint_count": 22,
+      "rms_1080p_px": 9.525563334053814,
+      "maximum_absolute_1080p_px": 29.337514558101248
+    },
+    "8341": {
+      "scalar_constraint_count": 13,
+      "rms_1080p_px": 8.329072664995675,
+      "maximum_absolute_1080p_px": 24.939190017163128
+    },
+    "8356": {
+      "scalar_constraint_count": 12,
+      "rms_1080p_px": 5.196821299246827,
+      "maximum_absolute_1080p_px": 14.401279472752776
+    },
+    "8371": {
+      "scalar_constraint_count": 12,
+      "rms_1080p_px": 5.226189171515778,
+      "maximum_absolute_1080p_px": 16.60757301198055
+    }
+  },
+  "reverse_camera_fit_1080p": {
+    "8398": {
+      "scalar_constraint_count": 8,
+      "rms_1080p_px": 19.579907942751507,
+      "maximum_absolute_1080p_px": 42.36809855535603
+    },
+    "8416": {
+      "scalar_constraint_count": 8,
+      "rms_1080p_px": 16.610580077021897,
+      "maximum_absolute_1080p_px": 36.708901553195915
+    },
+    "8436": {
+      "scalar_constraint_count": 7,
+      "rms_1080p_px": 20.062039843367824,
+      "maximum_absolute_1080p_px": 43.13688419757119
+    }
+  },
+  "cleaner_asset_source_sha256": "edd8bd1db9d57ddb7a9d1d4a8c13d33fdacf748c0a7aaca1f8716c80ec678c4e",
+  "native_ownership": {
+    "shell": "one connected static corridor, observation aperture and visible chamber; camera moves through the same world",
+    "vault": "one actual circular disc and concentric three-dimensional rings, fixed wall center; no per-frame ellipse distortion",
+    "glass": "one pane at X=-0.248 with native reflection geometry on that plane",
+    "wear": "native wall/floor/vault curves and polygons plus procedural material variation; no source sampling",
+    "lighting": "actual area/point emitters and fixture-owned floor pools; common world-position warm color field",
+    "actor": "45-bone frozen cleaner asset, source-specific root/head/pose staging adapter, real handheld mop",
+    "contact_accent": "native curves on the actual glass plane, Y/Z follow the actual upper mop endpoint; observed attention/tap cue does not prove physical contact"
+  },
+  "runtime_reference_images": 0,
+  "local_render_allowed": false,
+  "known_open": [
+    "No native image or continuous motion from this integrated scene has been viewed. G1, G2 and G3 remain false.",
+    "Primary common-world fit has maximum 29.34 px observed anchor error at 1080p, concentrated at the first vault contour. The vault is not a source-shape pass.",
+    "Reverse sparse fit has maximum 43.14 px observed anchor error at 1080p; reverse cleaner and foreground child are unstaged and hidden. No reverse production render is permitted without an explicit environment-diagnostic flag.",
+    "The independent frontal child cut 8376-8397 uses another existing world gauge. Shared window dimensions and continuity across that cut are not yet verified.",
+    "Actual cleaner silhouette, facial expression, head turn, coat overlap, palm/pole contact and window clearance require direct native image and motion comparison. Fixed link lengths alone do not certify these.",
+    "The glass attention/tap cue at 8367-8375 is source observed, but its action timing and sound meaning are not confirmed. Endpoint-to-glass distance is reported without a contact pass.",
+    "World-position color fields, worn surfaces, reflection opacity and local lamp pools need visual comparison; source lighting is not fully recovered.",
+    "The private source and its decoded frames are analysis evidence only and are never read by runtime source. No audio integration or final-video claim is made."
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "full_scene_animation_complete": false
+}

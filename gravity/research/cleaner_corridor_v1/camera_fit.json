@@ -1,0 +1,1055 @@
+{
+  "method": "joint_common_world_geometry_and_perspective_cameras_no_image_warp",
+  "source_resolution": [
+    1920,
+    1080
+  ],
+  "design_coordinate_resolution": [
+    960,
+    540
+  ],
+  "manual_observations": {
+    "8316": {
+      "floor_left": [
+        548,
+        285
+      ],
+      "floor_right": [
+        643,
+        285
+      ],
+      "ceiling_left": [
+        551.5,
+        179
+      ],
+      "ceiling_right": [
+        645,
+        179
+      ],
+      "rail_left": [
+        548,
+        248.5
+      ],
+      "rail_right": [
+        644,
+        249
+      ],
+      "vault_bbox": [
+        398,
+        484,
+        61.5,
+        462.5
+      ],
+      "window_far_top": [
+        301.5,
+        60
+      ],
+      "floor_edge_left_x_at_540": 375,
+      "floor_edge_right_x_at_540": 1006,
+      "ceiling_edge_left_x_at_0": 450,
+      "ceiling_edge_right_x_at_0": 862
+    },
+    "8341": {
+      "floor_left": [
+        714,
+        303
+      ],
+      "ceiling_left": [
+        718.5,
+        174.5
+      ],
+      "rail_left": [
+        715.5,
+        256.5
+      ],
+      "vault_bbox": [
+        542.5,
+        638.5,
+        47,
+        507
+      ],
+      "window_far_top": [
+        435,
+        54
+      ],
+      "window_near_x_at_270": 20
+    },
+    "8356": {
+      "floor_left": [
+        914,
+        319
+      ],
+      "ceiling_left": [
+        914,
+        172.5
+      ],
+      "rail_left": [
+        913,
+        267
+      ],
+      "vault_bbox": [
+        691,
+        806,
+        29.5,
+        null
+      ],
+      "window_far_top": [
+        567.5,
+        47.5
+      ],
+      "window_near_x_at_270": 123
+    },
+    "8371": {
+      "floor_left": [
+        926,
+        319
+      ],
+      "ceiling_left": [
+        926,
+        172.5
+      ],
+      "rail_left": [
+        925,
+        267
+      ],
+      "vault_bbox": [
+        703,
+        818,
+        27.5,
+        null
+      ],
+      "window_far_top": [
+        577,
+        47.5
+      ],
+      "window_near_x_at_270": 132
+    }
+  },
+  "gauge": "first camera Z=1.6; first lens=28.125 mm; monocular scale is not recovered source truth",
+  "world": {
+    "width": 3.2270169393826476,
+    "ceiling": 3.489565815037822,
+    "end_y": 24.93626298775093,
+    "vault_y": 5.429467535065485,
+    "vault_z": 1.4278979974013575,
+    "vault_radius": 1.4128979974013576,
+    "window_y_far": 2.582491730078974,
+    "window_y_near": 0.9965990487541038,
+    "window_z_top": 2.228391324480092,
+    "window_z_bottom": 1.02,
+    "rail_z": 1.238315162615662,
+    "window_reveal_depth": 0.26,
+    "room_depth": 2.0,
+    "camera_height_gauge": 1.6
+  },
+  "cameras": {
+    "8316": {
+      "location": [
+        0.9678104887727438,
+        0,
+        1.6
+      ],
+      "yaw": -0.12690988831228409,
+      "pitch": -0.043633038435911736,
+      "focal_design_px": 750.0,
+      "lens_mm": 28.125
+    },
+    "8356": {
+      "location": [
+        0.9794569599033837,
+        0.10719998871127849,
+        1.6662745246506057
+      ],
+      "yaw": -0.4701090675859376,
+      "pitch": -0.02194533490152159,
+      "focal_design_px": 944.3917595908841,
+      "lens_mm": 35.41469098465815
+    },
+    "8371": {
+      "location": [
+        0.9794569599033837,
+        0.10719998871127849,
+        1.6662745246506057
+      ],
+      "yaw": -0.48043410493932404,
+      "pitch": -0.02194533490152159,
+      "focal_design_px": 944.3917595908841,
+      "lens_mm": 35.41469098465815
+    },
+    "8341": {
+      "location": [
+        0.9740870421045392,
+        0.05777255949607495,
+        1.635716878000458
+      ],
+      "yaw": -0.31186788356909884,
+      "pitch": -0.03194503214191512,
+      "focal_design_px": 854.7622264845397,
+      "lens_mm": 32.05358349317024
+    }
+  },
+  "fit_summary": {
+    "8316": {
+      "scalar_constraint_count": 22,
+      "rms_1080p_px": 9.525563334053814,
+      "maximum_absolute_1080p_px": 29.337514558101248
+    },
+    "8341": {
+      "scalar_constraint_count": 13,
+      "rms_1080p_px": 8.329072664995675,
+      "maximum_absolute_1080p_px": 24.939190017163128
+    },
+    "8356": {
+      "scalar_constraint_count": 12,
+      "rms_1080p_px": 5.196821299246827,
+      "maximum_absolute_1080p_px": 14.401279472752776
+    },
+    "8371": {
+      "scalar_constraint_count": 12,
+      "rms_1080p_px": 5.226189171515778,
+      "maximum_absolute_1080p_px": 16.60757301198055
+    }
+  },
+  "scalar_residuals": [
+    {
+      "frame": 8316,
+      "landmark": "floor_left",
+      "component": 0,
+      "source_design": 548,
+      "native_design": 546.1373430797329,
+      "error_design_px": -1.8626569202671135,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "floor_left",
+      "component": 1,
+      "source_design": 285,
+      "native_design": 285.48470324478666,
+      "error_design_px": 0.48470324478665816,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "floor_right",
+      "component": 0,
+      "source_design": 643,
+      "native_design": 645.2456412875455,
+      "error_design_px": 2.2456412875454816,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "floor_right",
+      "component": 1,
+      "source_design": 285,
+      "native_design": 286.2881110110214,
+      "error_design_px": 1.2881110110213854,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_left",
+      "component": 0,
+      "source_design": 551.5,
+      "native_design": 546.5440514750605,
+      "error_design_px": -4.955948524939458,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_left",
+      "component": 1,
+      "source_design": 179,
+      "native_design": 179.94525856888788,
+      "error_design_px": 0.9452585688878798,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_right",
+      "component": 0,
+      "source_design": 645,
+      "native_design": 646.2788443192716,
+      "error_design_px": 1.2788443192715704,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_right",
+      "component": 1,
+      "source_design": 179,
+      "native_design": 178.98464759060806,
+      "error_design_px": -0.015352409391937272,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "rail_left",
+      "component": 0,
+      "source_design": 548,
+      "native_design": 546.2810982227089,
+      "error_design_px": -1.7189017772910802,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "rail_left",
+      "component": 1,
+      "source_design": 248.5,
+      "native_design": 248.1807327998906,
+      "error_design_px": -0.3192672001094081,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "rail_right",
+      "component": 0,
+      "source_design": 644,
+      "native_design": 645.6108130273525,
+      "error_design_px": 1.610813027352492,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "rail_right",
+      "component": 1,
+      "source_design": 249,
+      "native_design": 248.3631425185352,
+      "error_design_px": -0.6368574814648014,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "vault_bbox",
+      "component": 0,
+      "source_design": 398,
+      "native_design": 397.57695183457696,
+      "error_design_px": -0.42304816542304025,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "vault_bbox",
+      "component": 1,
+      "source_design": 484,
+      "native_design": 469.79934853192003,
+      "error_design_px": -14.200651468079968,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "vault_bbox",
+      "component": 2,
+      "source_design": 61.5,
+      "native_design": 61.1708691207979,
+      "error_design_px": -0.32913087920209705,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "vault_bbox",
+      "component": 3,
+      "source_design": 462.5,
+      "native_design": 458.86821758137637,
+      "error_design_px": -3.6317824186236294,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "window_far_top",
+      "component": 0,
+      "source_design": 301.5,
+      "native_design": 301.090233597527,
+      "error_design_px": -0.40976640247299656,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "window_far_top",
+      "component": 1,
+      "source_design": 60,
+      "native_design": 59.52366522615071,
+      "error_design_px": -0.47633477384928824,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "floor_edge_left_x_at_540",
+      "component": 0,
+      "source_design": 375,
+      "native_design": 389.6687572790506,
+      "error_design_px": 14.668757279050624,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "floor_edge_right_x_at_540",
+      "component": 0,
+      "source_design": 1006,
+      "native_design": 1004.6364931937841,
+      "error_design_px": -1.3635068062159235,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_edge_left_x_at_0",
+      "component": 0,
+      "source_design": 450,
+      "native_design": 454.7211922404789,
+      "error_design_px": 4.721192240478899,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8316,
+      "landmark": "ceiling_edge_right_x_at_0",
+      "component": 0,
+      "source_design": 862,
+      "native_design": 862.8026380562443,
+      "error_design_px": 0.802638056244291,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "floor_left",
+      "component": 0,
+      "source_design": 714,
+      "native_design": 718.6820211326665,
+      "error_design_px": 4.682021132666478,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "floor_left",
+      "component": 1,
+      "source_design": 303,
+      "native_design": 300.92926030276294,
+      "error_design_px": -2.070739697237059,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "ceiling_left",
+      "component": 0,
+      "source_design": 718.5,
+      "native_design": 719.794819425142,
+      "error_design_px": 1.294819425142009,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "ceiling_left",
+      "component": 1,
+      "source_design": 174.5,
+      "native_design": 176.3664208081721,
+      "error_design_px": 1.8664208081721085,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "rail_left",
+      "component": 0,
+      "source_design": 715.5,
+      "native_design": 719.0757270447407,
+      "error_design_px": 3.575727044740688,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "rail_left",
+      "component": 1,
+      "source_design": 256.5,
+      "native_design": 256.85916542090223,
+      "error_design_px": 0.35916542090222947,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "vault_bbox",
+      "component": 0,
+      "source_design": 542.5,
+      "native_design": 540.3826583063033,
+      "error_design_px": -2.117341693696744,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "vault_bbox",
+      "component": 1,
+      "source_design": 638.5,
+      "native_design": 626.0304049914184,
+      "error_design_px": -12.469595008581564,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "vault_bbox",
+      "component": 2,
+      "source_design": 47,
+      "native_design": 45.47089948683703,
+      "error_design_px": -1.5291005131629731,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "vault_bbox",
+      "component": 3,
+      "source_design": 507,
+      "native_design": 505.88769014215154,
+      "error_design_px": -1.1123098578484587,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "window_far_top",
+      "component": 0,
+      "source_design": 435,
+      "native_design": 431.4137271879464,
+      "error_design_px": -3.5862728120536076,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "window_far_top",
+      "component": 1,
+      "source_design": 54,
+      "native_design": 53.66702743114766,
+      "error_design_px": -0.33297256885234106,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8341,
+      "landmark": "window_near_x_at_270",
+      "component": 0,
+      "source_design": 20,
+      "native_design": 22.15823637407985,
+      "error_design_px": 2.1582363740798485,
+      "fit_weight": 0.75
+    },
+    {
+      "frame": 8356,
+      "landmark": "floor_left",
+      "component": 0,
+      "source_design": 914,
+      "native_design": 913.2998057627344,
+      "error_design_px": -0.7001942372655776,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "floor_left",
+      "component": 1,
+      "source_design": 319,
+      "native_design": 318.88548793086824,
+      "error_design_px": -0.11451206913176293,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "ceiling_left",
+      "component": 0,
+      "source_design": 914,
+      "native_design": 914.7722288236448,
+      "error_design_px": 0.7722288236448094,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "ceiling_left",
+      "component": 1,
+      "source_design": 172.5,
+      "native_design": 172.83915479607555,
+      "error_design_px": 0.33915479607554744,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "rail_left",
+      "component": 0,
+      "source_design": 913,
+      "native_design": 913.8211701390115,
+      "error_design_px": 0.8211701390115422,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "rail_left",
+      "component": 1,
+      "source_design": 267,
+      "native_design": 267.172527570613,
+      "error_design_px": 0.17252757061299917,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "vault_bbox",
+      "component": 0,
+      "source_design": 691,
+      "native_design": 695.5205095410754,
+      "error_design_px": 4.520509541075398,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "vault_bbox",
+      "component": 1,
+      "source_design": 806,
+      "native_design": 798.7993602636236,
+      "error_design_px": -7.200639736376388,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "vault_bbox",
+      "component": 2,
+      "source_design": 29.5,
+      "native_design": 28.822806916718974,
+      "error_design_px": -0.6771930832810256,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "window_far_top",
+      "component": 0,
+      "source_design": 567.5,
+      "native_design": 568.8227490992856,
+      "error_design_px": 1.322749099285602,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "window_far_top",
+      "component": 1,
+      "source_design": 47.5,
+      "native_design": 47.94787500627106,
+      "error_design_px": 0.4478750062710617,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8356,
+      "landmark": "window_near_x_at_270",
+      "component": 0,
+      "source_design": 123,
+      "native_design": 120.90024916324299,
+      "error_design_px": -2.0997508367570106,
+      "fit_weight": 0.75
+    },
+    {
+      "frame": 8371,
+      "landmark": "floor_left",
+      "component": 0,
+      "source_design": 926,
+      "native_design": 925.145912370698,
+      "error_design_px": -0.8540876293019437,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "floor_left",
+      "component": 1,
+      "source_design": 319,
+      "native_design": 319.2204909436339,
+      "error_design_px": 0.22049094363387667,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "ceiling_left",
+      "component": 0,
+      "source_design": 926,
+      "native_design": 926.6658947516742,
+      "error_design_px": 0.6658947516741591,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "ceiling_left",
+      "component": 1,
+      "source_design": 172.5,
+      "native_design": 172.4700820974956,
+      "error_design_px": -0.02991790250439408,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "rail_left",
+      "component": 0,
+      "source_design": 925,
+      "native_design": 925.6841111509854,
+      "error_design_px": 0.684111150985359,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "rail_left",
+      "component": 1,
+      "source_design": 267,
+      "native_design": 267.2587760999746,
+      "error_design_px": 0.25877609997462514,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "vault_bbox",
+      "component": 0,
+      "source_design": 703,
+      "native_design": 705.7911319846622,
+      "error_design_px": 2.791131984662229,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "vault_bbox",
+      "component": 1,
+      "source_design": 818,
+      "native_design": 809.6962134940097,
+      "error_design_px": -8.303786505990274,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "vault_bbox",
+      "component": 2,
+      "source_design": 27.5,
+      "native_design": 28.15505962438681,
+      "error_design_px": 0.6550596243868085,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "window_far_top",
+      "component": 0,
+      "source_design": 577,
+      "native_design": 578.717809292727,
+      "error_design_px": 1.7178092927269972,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "window_far_top",
+      "component": 1,
+      "source_design": 47.5,
+      "native_design": 47.74142736503657,
+      "error_design_px": 0.24142736503657147,
+      "fit_weight": 1.0
+    },
+    {
+      "frame": 8371,
+      "landmark": "window_near_x_at_270",
+      "component": 0,
+      "source_design": 132,
+      "native_design": 132.0157052060452,
+      "error_design_px": 0.01570520604519743,
+      "fit_weight": 0.75
+    }
+  ],
+  "reverse_world": {
+    "warm_window_y_near": -0.35,
+    "warm_window_y_far": 1.52,
+    "warm_window_z_bottom": 1.2583151626156621,
+    "warm_window_z_top": 2.78,
+    "panel_joint_y": 3.5
+  },
+  "reverse_cameras": {
+    "8398": {
+      "location": [
+        -1.2151816564434104,
+        1.8041860337813114,
+        1.6286550360531036
+      ],
+      "yaw": 1.5608400083043603,
+      "pitch": -0.19445824309553175,
+      "focal_design_px": 585.4883613038446,
+      "lens_mm": 21.955813548894174
+    },
+    "8416": {
+      "location": [
+        -1.2189254734982156,
+        1.8086185704776536,
+        1.666287520621948
+      ],
+      "yaw": 1.552643370571101,
+      "pitch": -0.1901277153281267,
+      "focal_design_px": 676.3284379859185,
+      "lens_mm": 25.362316424471945
+    },
+    "8436": {
+      "location": [
+        -0.765435698820292,
+        2.1236920392952587,
+        1.36922500069876
+      ],
+      "yaw": 1.6164442159880765,
+      "pitch": -0.13107140933140296,
+      "focal_design_px": 626.5490147984863,
+      "lens_mm": 23.495588054943237
+    }
+  },
+  "reverse_manual_observations": {
+    "8398": {
+      "warm_left_bottom": [
+        540,
+        204
+      ],
+      "warm_right_bottom": [
+        770,
+        226
+      ],
+      "panel_rail_joint": [
+        261,
+        201
+      ],
+      "aperture_far_x": 120,
+      "aperture_near_x": 870
+    },
+    "8416": {
+      "warm_left_bottom": [
+        546,
+        203
+      ],
+      "warm_right_bottom": [
+        822,
+        222
+      ],
+      "panel_rail_joint": [
+        235,
+        195
+      ],
+      "aperture_far_x": 75,
+      "aperture_near_x": 940
+    },
+    "8436": {
+      "warm_left_bottom": [
+        547,
+        205
+      ],
+      "warm_right_bottom": [
+        831,
+        220
+      ],
+      "panel_rail_joint": [
+        230,
+        187
+      ],
+      "aperture_far_x": 68
+    }
+  },
+  "reverse_fit_summary": {
+    "8398": {
+      "scalar_constraint_count": 8,
+      "rms_1080p_px": 19.579907942751507,
+      "maximum_absolute_1080p_px": 42.36809855535603
+    },
+    "8416": {
+      "scalar_constraint_count": 8,
+      "rms_1080p_px": 16.610580077021897,
+      "maximum_absolute_1080p_px": 36.708901553195915
+    },
+    "8436": {
+      "scalar_constraint_count": 7,
+      "rms_1080p_px": 20.062039843367824,
+      "maximum_absolute_1080p_px": 43.13688419757119
+    }
+  },
+  "reverse_scalar_residuals": [
+    {
+      "frame": 8398,
+      "landmark": "warm_left_bottom",
+      "component": 0,
+      "source_design": 540,
+      "native_design": 523.4316561086314,
+      "error_design_px": -16.568343891368613
+    },
+    {
+      "frame": 8398,
+      "landmark": "warm_left_bottom",
+      "component": 1,
+      "source_design": 204,
+      "native_design": 204.6091177202157,
+      "error_design_px": 0.6091177202156928
+    },
+    {
+      "frame": 8398,
+      "landmark": "warm_right_bottom",
+      "component": 0,
+      "source_design": 770,
+      "native_design": 771.9364386116551,
+      "error_design_px": 1.9364386116551486
+    },
+    {
+      "frame": 8398,
+      "landmark": "warm_right_bottom",
+      "component": 1,
+      "source_design": 226,
+      "native_design": 204.815950722322,
+      "error_design_px": -21.184049277678014
+    },
+    {
+      "frame": 8398,
+      "landmark": "panel_rail_joint",
+      "component": 0,
+      "source_design": 261,
+      "native_design": 262.72336070200845,
+      "error_design_px": 1.7233607020084492
+    },
+    {
+      "frame": 8398,
+      "landmark": "panel_rail_joint",
+      "component": 1,
+      "source_design": 201,
+      "native_design": 207.03061314989984,
+      "error_design_px": 6.030613149899835
+    },
+    {
+      "frame": 8398,
+      "landmark": "aperture_far_x",
+      "component": 0,
+      "source_design": 120,
+      "native_design": 120.08603047389231,
+      "error_design_px": 0.08603047389230767
+    },
+    {
+      "frame": 8398,
+      "landmark": "aperture_near_x",
+      "component": 0,
+      "source_design": 870,
+      "native_design": 870.0716922750753,
+      "error_design_px": 0.07169227507529286
+    },
+    {
+      "frame": 8416,
+      "landmark": "warm_left_bottom",
+      "component": 0,
+      "source_design": 546,
+      "native_design": 536.2872780196737,
+      "error_design_px": -9.71272198032625
+    },
+    {
+      "frame": 8416,
+      "landmark": "warm_left_bottom",
+      "component": 1,
+      "source_design": 203,
+      "native_design": 203.16621649971364,
+      "error_design_px": 0.1662164997136415
+    },
+    {
+      "frame": 8416,
+      "landmark": "warm_right_bottom",
+      "component": 0,
+      "source_design": 822,
+      "native_design": 823.8620641450982,
+      "error_design_px": 1.862064145098202
+    },
+    {
+      "frame": 8416,
+      "landmark": "warm_right_bottom",
+      "component": 1,
+      "source_design": 222,
+      "native_design": 203.64554922340204,
+      "error_design_px": -18.354450776597957
+    },
+    {
+      "frame": 8416,
+      "landmark": "panel_rail_joint",
+      "component": 0,
+      "source_design": 235,
+      "native_design": 236.67420512800518,
+      "error_design_px": 1.674205128005184
+    },
+    {
+      "frame": 8416,
+      "landmark": "panel_rail_joint",
+      "component": 1,
+      "source_design": 195,
+      "native_design": 205.6908071330118,
+      "error_design_px": 10.690807133011788
+    },
+    {
+      "frame": 8416,
+      "landmark": "aperture_far_x",
+      "component": 0,
+      "source_design": 75,
+      "native_design": 75.07388437779429,
+      "error_design_px": 0.07388437779428614
+    },
+    {
+      "frame": 8416,
+      "landmark": "aperture_near_x",
+      "component": 0,
+      "source_design": 940,
+      "native_design": 940.0567427548646,
+      "error_design_px": 0.056742754864558265
+    },
+    {
+      "frame": 8436,
+      "landmark": "warm_left_bottom",
+      "component": 0,
+      "source_design": 547,
+      "native_design": 545.9931927486255,
+      "error_design_px": -1.0068072513745392
+    },
+    {
+      "frame": 8436,
+      "landmark": "warm_left_bottom",
+      "component": 1,
+      "source_design": 205,
+      "native_design": 204.94473804986995,
+      "error_design_px": -0.055261950130045534
+    },
+    {
+      "frame": 8436,
+      "landmark": "warm_right_bottom",
+      "component": 0,
+      "source_design": 831,
+      "native_design": 831.4596244479128,
+      "error_design_px": 0.45962444791280177
+    },
+    {
+      "frame": 8436,
+      "landmark": "warm_right_bottom",
+      "component": 1,
+      "source_design": 220,
+      "native_design": 204.58106545552698,
+      "error_design_px": -15.418934544473018
+    },
+    {
+      "frame": 8436,
+      "landmark": "panel_rail_joint",
+      "component": 0,
+      "source_design": 230,
+      "native_design": 230.4243886286689,
+      "error_design_px": 0.4243886286689076
+    },
+    {
+      "frame": 8436,
+      "landmark": "panel_rail_joint",
+      "component": 1,
+      "source_design": 187,
+      "native_design": 208.5684420987856,
+      "error_design_px": 21.568442098785596
+    },
+    {
+      "frame": 8436,
+      "landmark": "aperture_far_x",
+      "component": 0,
+      "source_design": 68,
+      "native_design": 68.01457955113493,
+      "error_design_px": 0.014579551134929147
+    }
+  ],
+  "optimizer": {
+    "success": true,
+    "cost": 275.0487870539769,
+    "evaluations": 30
+  },
+  "source_images_read": 0,
+  "actual_native_render_viewed": false,
+  "visual_pass": false,
+  "limits": [
+    "Manual sparse anchors have observation uncertainty.",
+    "The vault bbox is sampled from one actual common circle, not independently fitted screen ellipses.",
+    "The first camera focal length and world height are scale gauges.",
+    "Reverse camera has sparse approximate constraints and no actor/contact fit.",
+    "Later reverse right aperture edge is clipped and was not assigned an invented target."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "gravity.v1.chamber_window.actual8397.review.v1",
+  "frame": 8397,
+  "status": "NOT_PROMOTED_WAITING_8376",
+  "source_sha256": "489c7d1c0ab089e94f00ecd38a409f4bcabfaeb42249b130e71b2eedbf64ac24",
+  "artifact": {
+    "run_id": 49237047838,
+    "commit": "8da4175a18efa79fa912720bf4b4ac64819158a6",
+    "artifact_id": 16730468638,
+    "sha256": "4ddb781fe6aabf7352ab8680bc0fc35feb5b7ce1b5b1fd72be9bfbd9b288d86f",
+    "native_png_sha256": "a6ec4f33e25592dce7f429c50962cfaece32dd068ea3e95ab5760309a8243676",
+    "root_verified_bindings": true
+  },
+  "source_png_sha256": "db7595a58b5a295d005e937feb49f0c0dfde7d8bfe11f1890b5910d7bb7bd195",
+  "viewed": "exact source/native F8397 full comparison board; inspected frozen art.py for contour/face ownership",
+  "what_is_present": [
+    "True frontal child/window scene and crop; retained round head, late open mouth, tired eyes, clavicle marks and100G shirt.",
+    "Actual glass diagonal reflections, native deep window and partial mop-handle foreground occlusion.",
+    "No prior window actual baseline is available; these are implemented content, not claimed revision quality gains."
+  ],
+  "failures": [
+    {
+      "severity": "P0",
+      "area": "character shoulder/neck/collar ownership and sleeve shape",
+      "observed": "Native near shoulder reads as a long flat cap with a hard stepped join; far shoulder/collar forms a dark pinched junction. Source shoulders flow with a continuous curved neck/shoulder/cuff contour. Native long arms and sleeves remain broad planar strips with stronger white edge streaks.",
+      "common_cause": "Separate closed neck, shirt and sleeve silhouettes overlap at slightly different anchors; source-specific shoulder/sleeve profiles still under-modelled. Do not solve by exposure or ink-opacity tuning."
+    },
+    {
+      "severity": "P1",
+      "area": "eyes and brow expression",
+      "observed": "Source late brows are flatter and highlights are small crescents partly hidden under the lids. Native brows arch more strongly and bright circular highlights are fully visible, making the same tired/open-mouth event read differently.",
+      "code_evidence": "_head paints pupil highlight ellipses after the upper-lid stroke and outside a lid clip; current brow_relax bends both cubic handles upward."
+    },
+    {
+      "severity": "P1",
+      "area": "100G textile art",
+      "observed": "Source stencil is solid/heavy with broad stems; native stencil is noticeably thin and low-contrast.",
+      "code_evidence": "_print_100g uses .065/.07 half-width bars and alpha b8 rather than the observed heavier stencil shapes."
+    },
+    {
+      "severity": "P1",
+      "area": "window/room/material likeness",
+      "observed": "Native reflection ribbons are cleaner/harder/brighter and have a different lower sweep; source glass and frame have softer mottled tint. Source wall wear, pipe detail and floor cracks differ from the simpler native background. The source mop cap reads as a flat worn top; native cap reads as a glossy rounded purple dome."
+    }
+  ],
+  "next_common_cause": "After8376 is viewed, preserve head/camera/mop anchors and repair the shared frontal neck/shoulder/cuff silhouette ownership and shirt stencil; confirm eye-lid/highlight/brow states across both endpoints. No frozen runtime changes yet.",
+  "visual_gates": {
+    "G1_graphics": false,
+    "G2_motion": false,
+    "G3_complete_video": false
+  },
+  "approved_frames": 0
+}

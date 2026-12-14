@@ -1,0 +1,179 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official; V1 OFFICE R17 torso/foot candidate",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-OFFICE-R17-fixed-body-proportions-CyclesCPU16-1080p-NOT-FINAL",
+  "shared_dependencies": [
+    "build_office.py",
+    "data/office_actors_309_354.json",
+    "native_canvas.py",
+    "render_config.json",
+    "research/office_actor_r15_staging/office_actors.py",
+    "research/office_actor_r15_staging/office_grip_constraints_r15.py",
+    "research/office_actor_r16_art/office_actors.py",
+    "research/office_actor_r16_art/portrait.py",
+    "research/office_actor_r17_staging/entry.py",
+    "research/office_actor_r17_staging/office_actors.py",
+    "research/office_actor_r17_staging/source_closure.json",
+    "research/office_r15/runtime_candidate/illustrated_office_candidate.py",
+    "research/office_r15/runtime_candidate/office_contract.json",
+    "research/office_r15_joint_surface/bindings.py",
+    "research/office_r15_joint_surface/construction.py",
+    "research/office_r15_joint_surface/field.py",
+    "research/office_r15_joint_surface/geometry.py",
+    "research/office_r15_joint_surface/surface.py",
+    "research/office_r16/illustrated_office.py",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 400,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_OFFICE_ACTOR_R17_BODY_F000315",
+      "frames": [
+        315,
+        315
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_actor_r17_staging/entry.py"
+      ],
+      "seconds_per_frame": 95,
+      "startup_seconds": 45,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_actor_r17_staging/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8c01d32c812fd079f33ee7672c89bbb8765f3df6f0c0d985adeee118c3cfd7c6"
+    },
+    {
+      "id": "G_OFFICE_ACTOR_R17_BODY_F000332",
+      "frames": [
+        332,
+        332
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_actor_r17_staging/entry.py"
+      ],
+      "seconds_per_frame": 95,
+      "startup_seconds": 45,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_actor_r17_staging/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8c01d32c812fd079f33ee7672c89bbb8765f3df6f0c0d985adeee118c3cfd7c6"
+    },
+    {
+      "id": "G_OFFICE_ACTOR_R17_BODY_F000350",
+      "frames": [
+        350,
+        350
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_actor_r17_staging/entry.py"
+      ],
+      "seconds_per_frame": 95,
+      "startup_seconds": 45,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_actor_r17_staging/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8c01d32c812fd079f33ee7672c89bbb8765f3df6f0c0d985adeee118c3cfd7c6"
+    },
+    {
+      "id": "G_OFFICE_ACTOR_R17_BODY_F000354",
+      "frames": [
+        354,
+        354
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_actor_r17_staging/entry.py"
+      ],
+      "seconds_per_frame": 95,
+      "startup_seconds": 45,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_actor_r17_staging/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8c01d32c812fd079f33ee7672c89bbb8765f3df6f0c0d985adeee118c3cfd7c6"
+    }
+  ]
+}

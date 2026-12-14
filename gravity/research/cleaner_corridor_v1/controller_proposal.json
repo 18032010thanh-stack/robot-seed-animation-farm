@@ -1,0 +1,158 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; V1 native connected cleaner corridor and frozen 45-bone cleaner staging",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-CLEANER-CORRIDOR-native1-CyclesCPU16-1080p-FIRST-CANARY-NOT-FINAL",
+  "source_sha256": "9bc589a84dfc098443411c4bfaf42f1159d522ac6b9bd8c6a525b4970318c104",
+  "shared_dependencies": [
+    "native_canvas.py",
+    "render_config.json",
+    "research/cleaner_character_v1/__init__.py",
+    "research/cleaner_character_v1/character.py",
+    "research/cleaner_character_v1/head.py",
+    "research/cleaner_character_v1/source_closure.json",
+    "research/cleaner_character_v1/source_identity.py",
+    "research/cleaner_character_v1/verify_native.py",
+    "research/cleaner_corridor_v1/actor_staging.py",
+    "research/cleaner_corridor_v1/camera_fit.json",
+    "research/cleaner_corridor_v1/entry.py",
+    "research/cleaner_corridor_v1/environment.py",
+    "research/cleaner_corridor_v1/integration_contract.json",
+    "research/mountain_landscape_v1/geometry.py",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py",
+    "research/cleaner_corridor_v1/source_closure.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 480,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "G_CLEANER_CORRIDOR_V1_F008316",
+      "frames": [
+        8316,
+        8316
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_v1/entry.py"
+      ],
+      "seconds_per_frame": 240,
+      "startup_seconds": 110,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_v1/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CLEANER_CORRIDOR_V1_F008356",
+      "frames": [
+        8356,
+        8356
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_v1/entry.py"
+      ],
+      "seconds_per_frame": 240,
+      "startup_seconds": 110,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_v1/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CLEANER_CORRIDOR_V1_F008371",
+      "frames": [
+        8371,
+        8371
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_v1/entry.py"
+      ],
+      "seconds_per_frame": 240,
+      "startup_seconds": 110,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_v1/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ],
+  "full_primary_native_scope": [
+    8316,
+    8375
+  ],
+  "reverse_environment_diagnostic_scope": [
+    8398,
+    8436
+  ],
+  "excluded_source_range": [
+    8376,
+    8397
+  ],
+  "render_cost_estimate_status": "UNBENCHMARKED_CONSERVATIVE_FIRST_CANARY_BUDGET",
+  "visual_status": "BUILD_ONLY_PENDING_ACTUAL_IMAGES",
+  "G1": false,
+  "G2": false,
+  "G3": false
+}
