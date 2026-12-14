@@ -1,0 +1,39 @@
+{
+  "source_sha256": "f975a02fa06f56dab1750ad8df5c68c14442593a7302ed5acefd17569b7ed611",
+  "shots": [
+    {
+      "id": "G_MOUNTAIN_IMPACT_NATIVE_V1",
+      "frames": [
+        21714,
+        21715
+      ],
+      "expected_seconds_per_frame": 8,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/mountain_impact_v1/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "native_canvas.py",
+        "render_config.json",
+        "research/mountain_impact_v1/art.py",
+        "research/mountain_impact_v1/entry.py"
+      ]
+    }
+  ],
+  "visual_status": "BUILD_ONLY_NOT_REVIEWED",
+  "native_entry_builds_full_discrete_scope": true
+}
