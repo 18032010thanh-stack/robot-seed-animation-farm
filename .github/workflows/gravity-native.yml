@@ -28,7 +28,7 @@ concurrency:
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -75,7 +75,7 @@ jobs:
   prepare_garment:
     needs: plan
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.garment_cache == 'true'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -103,7 +103,7 @@ jobs:
   render:
     needs: [plan,prepare_garment]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0' && (needs.prepare_garment.result == 'success' || needs.prepare_garment.result == 'skipped') && !cancelled()
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -162,7 +162,7 @@ jobs:
   archive:
     needs: [plan,render,assemble]
     if: always() && needs.render.result == 'success' && needs.assemble.result == 'success' && !cancelled()
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write
@@ -192,7 +192,7 @@ jobs:
   assemble:
     needs: [plan,render]
     if: always() && needs.plan.result == 'success' && !cancelled()
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

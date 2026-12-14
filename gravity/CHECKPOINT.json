@@ -142,8 +142,8 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "PLAN_VERIFIED_RENDER_BATCHES_QUEUED",
-    "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS",
+    "status": "READY_TO_REQUEUE_ON_VERIFIED_UBUNTU24",
+    "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS_UBUNTU24",
     "exact_frame_count": 17,
     "native_sources": {
       "G_OFFICE_R16_F000315": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
@@ -164,16 +164,11 @@
       "G_RISE_R11_F008108": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
       "G_CUP_R11_ART_F7975": "7591b49ab4242382b1d839af85a4260a586a91be8299db400a0ecd6e04a8ed8f"
     },
-    "run": 49225425777,
-    "commit": "7eaf806180fcc3ae5b0ba486d85a104d4b01147d",
-    "job": 151436562520,
-    "last_observed_at": "2026-12-14T13:38:57.613495+07:00",
-    "plan_artifact_id": 16722534957,
-    "plan_lock_id": "a01334fd474288f6ee8a712d6a8761fcb7b3d844cb318a67dbfa65ca4404a0df",
-    "plan_matches_local": true,
-    "plan_completed_at": "2026-12-14T06:31:39Z",
-    "planned_batches": 15,
-    "max_parallel": 4
+    "supersedes_run": 49225425777,
+    "native_source_changes": 0,
+    "max_parallel": 4,
+    "planned_batches": 4,
+    "batch_seconds": 600
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -210,7 +205,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-14T13:38:57.613495+07:00",
+  "updated_at": "2026-12-14T13:45:55.578332+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -475,5 +470,48 @@
     "run": 49226990347,
     "job": 151441646186,
     "completed_at": "2026-12-14T06:34:50Z"
+  },
+  "phase2_prior_scheduler_attempt": {
+    "status": "PLAN_VERIFIED_RENDER_BATCHES_QUEUED",
+    "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS",
+    "exact_frame_count": 17,
+    "native_sources": {
+      "G_OFFICE_R16_F000315": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000316": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000326": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000330": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000332": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000350": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_OFFICE_R16_F000354": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+      "G_INSERT_R07_F008126": "a69b5b214cbedad4062c629a1d6f8f68c47d1d9e57443d19a53bb964b6281ad7",
+      "G_INSERT_R07_F008137": "a69b5b214cbedad4062c629a1d6f8f68c47d1d9e57443d19a53bb964b6281ad7",
+      "G_RISE_R11_F008058": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008066": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008070": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008098": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008099": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008107": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_RISE_R11_F008108": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+      "G_CUP_R11_ART_F7975": "7591b49ab4242382b1d839af85a4260a586a91be8299db400a0ecd6e04a8ed8f"
+    },
+    "run": 49225425777,
+    "commit": "7eaf806180fcc3ae5b0ba486d85a104d4b01147d",
+    "job": 151436562520,
+    "last_observed_at": "2026-12-14T13:38:57.613495+07:00",
+    "plan_artifact_id": 16722534957,
+    "plan_lock_id": "a01334fd474288f6ee8a712d6a8761fcb7b3d844cb318a67dbfa65ca4404a0df",
+    "plan_matches_local": true,
+    "plan_completed_at": "2026-12-14T06:31:39Z",
+    "planned_batches": 15,
+    "max_parallel": 4
+  },
+  "independent_cup41_canary": {
+    "run": 49229227503,
+    "commit": "cddfb224bb267519d2b0996040e02d45a57f024f",
+    "source_sha256": "5bda8a4e99e7adee3c7fafc7ca0dc72e90ec125dc5b9809e0f10da0057e9e126",
+    "frame": 7975,
+    "status": "NATIVE_RENDER_STEP_IN_PROGRESS",
+    "runner": "ubuntu-24.04",
+    "actual_images_reviewed": 0
   }
 }
