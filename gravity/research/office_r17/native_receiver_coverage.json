@@ -1,0 +1,46 @@
+{
+  "status": "READ_ONLY_NATIVE_SCENE_INSPECTION_NOT_RENDER",
+  "source_sha256": "5d0ea99bf6fc63679f2816b23afa43e7486303201758b623d83aa099c51ac2a8",
+  "scene_sha256": "1a7489b5fdb0747f87ebd34df0d80c5df044de39df04119cd7d58a236414db71",
+  "source_blend": "outputs/volume-5d0ea99bf6fc6367/office_326_326_animated.blend",
+  "receivers": [
+    {
+      "owner": "station 14.400 worktop -1",
+      "quads": 187
+    },
+    {
+      "owner": "station 14.400 window apron",
+      "quads": 93
+    },
+    {
+      "owner": "console 3.1 top",
+      "quads": 14
+    },
+    {
+      "owner": "room floor",
+      "quads": 2585
+    },
+    {
+      "owner": "room ceiling",
+      "quads": 3765
+    },
+    {
+      "owner": "right return wall",
+      "quads": 687
+    }
+  ],
+  "known_unreached_receivers": [
+    "foreground worktop window illumination",
+    "front console aprons"
+  ],
+  "reason": "Current exterior-light/aperture geometry and native occlusion produce no receiving quads there. Owned lamp pools remain separate. This limitation was identified after the one bounded build; no source changes or additional build were made.",
+  "next_actual_keys": [
+    326,
+    330,
+    332,
+    354
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false
+}

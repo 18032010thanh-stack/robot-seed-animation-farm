@@ -1,0 +1,55 @@
+{
+  "schema": "gravity-native-actual-review/1",
+  "status": "ACTUAL_F8137_G1_FAIL_G2_NOT_REVIEWED",
+  "revision": "INSERT_R07",
+  "source_sha256": "a69b5b214cbedad4062c629a1d6f8f68c47d1d9e57443d19a53bb964b6281ad7",
+  "git_commit": "e8b557e92ddd8cf9f492cca1a764bec72ff5b7aa",
+  "run_id": 49229697652,
+  "artifact_id": 16725921889,
+  "artifact_sha256": "9755eaf2f98d17a3ce431fc30b19f7fa02d2e78be63c517ffd3acbf4d2f52577",
+  "frame": 8137,
+  "native_png_sha256": "11728c8ba4e8409fc48dd0a9e1d5b23f00509335441a48bc1ff8f68e2ad7c50e",
+  "reference_png_sha256": "b4cb52247c41e132d6c9c781e26e1c1c8cc34d97157f7e51b739b35088e12bc7",
+  "reference_source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "inspection": [
+    "Full1920x1080 source/native side by side",
+    "Unscaled crops:body,floor,nearhand"
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "owner": "shirt_art",
+      "finding": "The dark slanted 100G chest/cloth label visible below the right chalk shaft in source8137 is absent in native."
+    },
+    {
+      "severity": "P1",
+      "owner": "cloth_form",
+      "finding": "Native has an unsupported pointed triangular shadow on the left seat and a long detached horizontal dark crease above the right knee/crotch. Source uses a curved lower garment shadow and diagonal fold ending near the right leg."
+    },
+    {
+      "severity": "P1",
+      "owner": "floor_environment",
+      "finding": "Basin depth and side darkening are present, but the source near bank is more broken and irregular. Cracks are too uniformly bright and thin. Two interior scuffs are hard edged; right-side worn mass lacks source waviness and blurred banks."
+    },
+    {
+      "severity": "P2",
+      "owner": "hand_forearm",
+      "finding": "Late hand fingers are cleaner and rounder than source; cloth/skin material planes and some reflection boundaries remain different."
+    },
+    {
+      "severity": "P2",
+      "owner": "chalk",
+      "finding": "Circle positions are broadly retained; long shaft and distal silhouettes still differ. One isolated frame cannot establish motion timing."
+    }
+  ],
+  "preserved_or_observed": [
+    "Distinct lower-body perspective retained",
+    "Actual lower pose, bare feet, impact ring, chalk and native material gradients present",
+    "R07 early8126 wrist change has zero phase at8137; this image cannot validate that change"
+  ],
+  "next": "Keep frozen R07; independently repair label and cloth semantic forms from multiple exact source keys. Judge8126 when queued artifact completes. Preserve hands/head/camera/feet while editing cloth. Floor needs authored surface/mark improvements, not another global light-gain fit.",
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "final_approved_frames": 0
+}

@@ -1,0 +1,151 @@
+{
+  "status": "R11_ACTUALS_REVIEWED_NOT_PROMOTED",
+  "source_sha256": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
+  "private_reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "frames_reviewed": [
+    8058,
+    8066,
+    8070,
+    8098,
+    8099,
+    8107,
+    8108
+  ],
+  "artifacts": [
+    {
+      "frame": 8058,
+      "github_native_png_sha256": "5b346cab1bad4d52ab59f4fa87266e9452ddf5f4f490ced80ce702e67af4aeec",
+      "private_reference_png_sha256": "01230b4565acc0c09aeadb1f64d14778eabfd602bdac82a2690edd34c6ed5317",
+      "retained_R10E_png_sha256": "a668c322c5df035ddd3b5f70feeec4be2fa33b4eb5c4af76af0c57e1e5a672c5"
+    },
+    {
+      "frame": 8066,
+      "github_native_png_sha256": "e2d8744da3a2d64aba445a4672e6fa2489f331bb7f90780b749948e5115ba84b",
+      "private_reference_png_sha256": "bb854a535a6539464360d46679eb9c8ea0785f8ec85a16b120b08a909c391f7a",
+      "retained_R10E_png_sha256": "cbdf88dbbbf316a9ba3cf61c4bd145fbc62ad57f4ba832599ec4b32e4c2fd685"
+    },
+    {
+      "frame": 8070,
+      "github_native_png_sha256": "3ac8b1efcb6de911bc28305f9e83df60a34673a796c9254c1e61140d0d354f25",
+      "private_reference_png_sha256": "83e8c308595062e5f9c46a60c95394113a0fd3bc297dbc7e9c11b6f4f0d15be3",
+      "retained_R10E_png_sha256": "f499202ed9625cbec2ef19b46897d00548d1dc1dc64809bd4861b3041c580dcd"
+    },
+    {
+      "frame": 8098,
+      "github_native_png_sha256": "adb32624b5e88d3c2502c476f3f33882a9ff1a8a099a6992260bbfa0e508a6fd",
+      "private_reference_png_sha256": "9ed6b655aab1895109584c2152440c63be9388299789b4185cbb1bdede0693bb",
+      "retained_R10E_png_sha256": "95cd938dc504df70c17980caf73302d005503ffb5becf33df2597c6e08cee51c"
+    },
+    {
+      "frame": 8099,
+      "github_native_png_sha256": "02b27a79c7a281b889a002a9b3c3bca8ce327074167854a61b29b690da98bc5d",
+      "private_reference_png_sha256": "2aee01021077841f814d9885efa63ba0225b81a985fe0f002fc7ebf9c683b186",
+      "retained_R10E_png_sha256": "1ef1eb5811bff0744e71c0ada1190c371bdf59b726ffc4d63d83fb58dc3375e8"
+    },
+    {
+      "frame": 8107,
+      "github_native_png_sha256": "6dddb3b24c792371cae283a04a4befbef8e3ff5a6230ecb2fe93ee50275c9628",
+      "private_reference_png_sha256": "07c822e1feae327ab74d7de88bfa0f989f6ed24bece320031a4d560b4e483645",
+      "retained_R10E_png_sha256": "5833d5124abef699009525ad828b9952719aea0720560547d573d2532d971810"
+    },
+    {
+      "frame": 8108,
+      "github_native_png_sha256": "071854421eb22b73f5cdcbf5bc7c3801f132da6d8a990998e6e99197f76b32e4",
+      "private_reference_png_sha256": "6187af9859ec0df1fd8917d0c319c061940cad9d7e4318c44373a35897b1f48f",
+      "retained_R10E_png_sha256": "b36da6180f912d5f08412e10ffc15a26387ab1760799b7c66d74342cdde3075f"
+    }
+  ],
+  "findings": [
+    {
+      "scope": "8098,8099,8107,8108 upper neck",
+      "result": "R11 has a continuous gold under-chin U where the exact source has a dark closed neck junction. R10E already had two wrong gold chips. R11 reduces measured warm area/intensity but does not fix semantic visibility."
+    },
+    {
+      "scope": "8098 squared notch",
+      "result": "Actual saved R11 rays at1081,565 and1090,564 hit no actor mesh, only room. Corresponding source pixels are dark neck/junction. Tested existing overlaps preserve painter order, so this is missing contour coverage, not demonstrated fill/stroke depth inversion."
+    },
+    {
+      "scope": "8058,8066,8070 open neck",
+      "result": "R11 retains the visible upper return and adds its missing dark border; it reduces the excess lower gold loop. Upper U proportions/material softness and lower seam shape still differ. These keys are not visually approved."
+    },
+    {
+      "scope": "retained whole-frame issues",
+      "result": "Pose, face, FX and contact inherit the V1 baseline. The room/floor has a large retained color/pool/patina mismatch; no new light-gain search is attempted. Far sleeve, near cloth folds and lower contact still require synchronized review."
+    }
+  ],
+  "fixed_roi_warm_pixel_test": {
+    "interpretation": "Diagnostic threshold only, not perceptual approval; pure chalk pixels excluded by warm chroma.",
+    "threshold": "R-B>20; G-B>8; meanRGB>110",
+    "rows": [
+      {
+        "frame": 8098,
+        "roi": [
+          1064,
+          548,
+          1110,
+          589
+        ],
+        "source": 0,
+        "R10E": 104,
+        "R11": 92
+      },
+      {
+        "frame": 8099,
+        "roi": [
+          1064,
+          548,
+          1110,
+          589
+        ],
+        "source": 0,
+        "R10E": 123,
+        "R11": 66
+      },
+      {
+        "frame": 8107,
+        "roi": [
+          1064,
+          556,
+          1110,
+          599
+        ],
+        "source": 0,
+        "R10E": 101,
+        "R11": 88
+      },
+      {
+        "frame": 8108,
+        "roi": [
+          1064,
+          556,
+          1110,
+          599
+        ],
+        "source": 0,
+        "R10E": 105,
+        "R11": 74
+      }
+    ]
+  },
+  "additional_private_source_transition_frames": [
+    8077,
+    8080,
+    8087,
+    8092,
+    8111,
+    8114,
+    8117
+  ],
+  "transition_observation": "Warm inner return remains at8077/8080/8087 and weakly8092. It is absent in reviewed8098..8108,8111,8114,8117. The bright outer far-sleeve rim is separate and remains visible.",
+  "repair": "rise_r12_neck_contact, constant pigment strength, geometry tucks closed upper fold under actual head and restores dark return coverage at contact.",
+  "remaining_limits": [
+    "No rendered R12 result yet.",
+    "R12 deliberately preserves open R11 poses; early shape/material discrepancies remain.",
+    "At8098 lower diagnostic pixel1087,589 still has no actor hit in the bounded candidate; no claim that every lower seam discrepancy is repaired.",
+    "Full motion and room/floor quality remain unapproved."
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "final_approved_frames_added": 0
+}

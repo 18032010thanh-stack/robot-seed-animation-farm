@@ -74,7 +74,7 @@
     "actual_r10c": "All3 exact native images SHA verified against receipts. Single face, continuous neck/shoulder and head crescent visibly improved. Residual P1 cloth/contact/room prevents G1 pass; bounded full60 diagnostic is next.",
     "extended_v1_recovery": "Five original V1 staging artifact ZIPs,46 payload members+5receipts archived in verified draft release480282683; reference media excluded. Legacy Cairo/PIL outputs remain evidence only, not native final renders.",
     "actual_r10m": "All60 native frames and4 native animated chunk scenes hash verified; GitHub clip60frames2.0s1080p30 verified. All3 earlier R10C keys decode identically. All60 source/native frames reviewed; boundaries/events stable, no new P0 observed. P1 art/contact/room and head timing at8066 remain open.",
-    "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627→0.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open.",
+    "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627\u21920.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open.",
     "actual_r10e": "Completed9 exact keys, run49101821377; POST_R09 audit finds warm-seam/shoulder/room defects. Full60 unchanged R10E remains on hold.",
     "phase2_audio_preservation": "Copied AAC source bitstream privately; decoded PCM SHA256 agrees exactly. qa/phase2_audio_preservation.json. Subjective listening and final mux remain open."
   },
@@ -88,7 +88,7 @@
     "new_volumetric_diagnostics_are_not_final_routes": true
   },
   "next": [
-    "Inspect actual17 GitHub risk keys at their exact source frames, repair common causes and regressions.",
+    "Review current14 exact native keys, then render bounded corrections for actual shared failures. Preserve all17 verified actual outputs.",
     "Evaluate source-ready CUP41,RISE return122,OFFICE actor and final-plaza environment with bounded exact risk keys; no sparse proof is scene acceptance.",
     "Render continuous60RISE/41CUP/46OFFICE/26INSERT only after major graphics defects improve; then verify actual movement.",
     "Use passed families to implement every remaining real scene in the production index.",
@@ -142,7 +142,7 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "READY_TO_QUEUE_WITHOUT_CANCELLING_CURRENT",
+    "status": "PENDING_GITHUB_BRANCH_CONCURRENCY",
     "request": "G_V1_PHASE2_SECOND14_LAYER_REPAIR_AND_REAL_SCENE_KEYS",
     "exact_frame_count": 14,
     "native_source_sha256": "3823563453b43741183b8585df6a8c6d9ca4de913e2b44046b472bc78a4f5a1c",
@@ -164,7 +164,9 @@
     "planned_batches": 3,
     "max_parallel": 4,
     "lock_id": "00bd1654e59897e7119ca71c1c1045c69127d8a140188f5c0f4603dc06a220cc",
-    "plan_id": "f41eac5b0e93153a577d55ad2624ab47cdd45cf4a157e6441a6b66dec7bfa0d5"
+    "plan_id": "f41eac5b0e93153a577d55ad2624ab47cdd45cf4a157e6441a6b66dec7bfa0d5",
+    "run_id": 49232599805,
+    "commit": "35df9100bd61793ad468e539ed245a6084db1cd8"
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -201,7 +203,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-14T14:07:18.641302+07:00",
+  "updated_at": "2026-12-14T14:22:26+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -332,7 +334,7 @@
   "phase2": {
     "authorization": "User explicitly confirmed Phase2 on2026-12-14; no per-step confirmation required",
     "baseline_commit": "57649abc8ce4c46cadb0dc9007fc11c17db03812",
-    "status": "FIRST_NATIVE_IMAGE_REVIEWS_FOUND_COMMON_CAUSES_SECOND14_READY",
+    "status": "ALL17_NATIVE_IMAGES_RECEIVED_ACTUAL_G1_FAILURES_DRIVE_ISOLATED_REPAIRS",
     "owners": {
       "rise": "rise",
       "cup": "cup",
@@ -343,19 +345,32 @@
     "plan": "docs/EXECUTION_APPROVED_V2.md",
     "latest_completed_groups": {
       "rise": {
-        "run": 49101821377,
-        "frame_count": 9,
-        "revision": "R10E"
+        "run": 49229697652,
+        "frame_count": 7,
+        "revision": "R11",
+        "review": "research/rise_r12_neck_contact/actual_r11_review.json",
+        "G1": false
       },
       "cup": {
-        "run": 49102886827,
+        "run": 49229227503,
         "frame_count": 1,
-        "revision": "F7975_FROZEN_CANARY"
+        "revision": "R11_SEQUENCE",
+        "review": "research/cup_r11_review/F7975_ACTUAL_REVIEW.md",
+        "G1": false
       },
       "office": {
-        "run": 49104693415,
-        "frame_count": 12,
-        "revision": "R15"
+        "run": 49229697652,
+        "frame_count": 7,
+        "revision": "R16",
+        "review": "research/office_r17/actual_r16_review.json",
+        "G1": false
+      },
+      "insert": {
+        "run": 49229697652,
+        "frame_count": 2,
+        "revision": "R07",
+        "review": "qa/phase2_insert_r07_actual_review.json",
+        "G1": false
       }
     },
     "source_access_reverified": true,
@@ -370,24 +385,36 @@
     },
     "first_request_actual_received": {
       "run": 49229697652,
+      "commit": "e8b557e92ddd8cf9f492cca1a764bec72ff5b7aa",
       "frames": [
+        315,
+        316,
         326,
         330,
         332,
+        350,
+        354,
+        7975,
         8058,
+        8066,
+        8070,
         8098,
         8099,
         8107,
-        8108
+        8108,
+        8126,
+        8137
       ],
       "verified_artifacts": [
+        16726188227,
         16724488803,
+        16725921889,
         16724879132
       ],
-      "remaining_batches_in_progress_or_queued": [
-        "b001",
-        "b003"
-      ],
+      "remaining_render_batches": [],
+      "assembly": "GITHUB_JOB_COMPLETED_SUCCESS",
+      "archive": "LEGACY_OPT_IN_RELEASE_STEP_IN_PROGRESS_WITH_KNOWN_PERMISSION_LIMIT",
+      "inventory": "qa/phase2_first17_actual_inventory.json",
       "G1": false,
       "G2": false,
       "G3": false
@@ -552,6 +579,41 @@
       ],
       "source_shot": "PART11_014",
       "native_saved_replay_exact": true,
+      "actual_images_reviewed": 0
+    },
+    "rise_neck_r12": {
+      "entry": "research/rise_r12_neck_contact/entry.py",
+      "source_sha256": "067c68c1438982c1c1e38a643cb68d4b89c5a6014d3ec4fd02196a7855c9ed42",
+      "first_actual_key": 8098,
+      "actual_images_reviewed": 0
+    },
+    "cup_hands_r13": {
+      "entry": "research/cup_r13_hands/entry.py",
+      "source_sha256": "e992e108297c5997820d2a554e88d76bfa7746bb09306e1440e0b85936a366b7",
+      "actual_images_reviewed": 0,
+      "known_new_risk": "Opaque hand art sheets cross at7969; read-only diagnosis retained. Do not promote cap-coordinate or wrist-ray scores to visual acceptance.",
+      "risk_review": "research/cup_construction_r13_review/REVIEW.md"
+    },
+    "office_environment_r17": {
+      "entry": "research/office_r17/entry.py",
+      "source_sha256": "5d0ea99bf6fc63679f2816b23afa43e7486303201758b623d83aa099c51ac2a8",
+      "native_replay_frames": 46,
+      "actual_images_reviewed": 0,
+      "open_light_receivers": "Foreground worktop and front console aprons lack aperture transport; inspect actual scene."
+    },
+    "insert_cloth_r08": {
+      "entry": "research/insert_r08_cloth/entry.py",
+      "source_sha256": "83c16dcb5b9a7bb27af910de5731b076183fd4078bfc8f0980937844a09e083d",
+      "built_keys": [
+        8118,
+        8126,
+        8130,
+        8137,
+        8143
+      ],
+      "protected_projected_meshes": 196,
+      "changed_meshes": 2,
+      "added_glyph_meshes": 4,
       "actual_images_reviewed": 0
     }
   },

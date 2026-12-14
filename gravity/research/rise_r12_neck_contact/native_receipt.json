@@ -1,0 +1,3617 @@
+{
+  "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+  "source_sha256": "067c68c1438982c1c1e38a643cb68d4b89c5a6014d3ec4fd02196a7855c9ed42",
+  "source_closure": {
+    "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+    "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+    "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+    "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+    "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+    "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+    "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+    "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+    "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+    "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+    "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+    "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+    "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+    "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+    "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+    "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+    "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+    "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+    "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+    "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+    "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+    "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+    "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+    "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+    "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+    "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+    "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+    "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+    "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+    "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+    "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+    "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+    "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+    "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+    "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+    "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+    "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+    "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+    "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+    "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+  },
+  "runtime": "4.3.2",
+  "status": "NATIVE_CONSTRUCTION_CHECK_ONLY_NOT_VISUAL_APPROVAL",
+  "protected": {
+    "functions_unchanged": [
+      "_surface_reflection",
+      "wide_camera",
+      "_world",
+      "wide_layout",
+      "late_load_offsets",
+      "_connected_neck_bridge",
+      "_shared_garment_guides",
+      "_visible_return_region",
+      "_visible_hem_join",
+      "_owned_cuff_neck_contours"
+    ],
+    "lower_legs_unchanged": true,
+    "far_sleeve_near_hand_head_drawings_unchanged": true
+  },
+  "all60_contours": [
+    {
+      "frame": 8058,
+      "fold": {
+        "head_bottom_design_y": 241.49998474121094,
+        "return_compression_design_px": 0.0,
+        "exposed_fold_height_design_px": 15.800000000000011,
+        "key_facing_normal": 1.0,
+        "neck_head_clearance_design_px": 14.700015258789051,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 51.0,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 1961.9113098060334,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 83.45660023621167,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8059,
+      "fold": {
+        "head_bottom_design_y": 241.67286193847656,
+        "return_compression_design_px": 0.007162938443619371,
+        "exposed_fold_height_design_px": 15.777260931823093,
+        "key_facing_normal": 0.9999867196644823,
+        "neck_head_clearance_design_px": 14.61775785297607,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.99865234375,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 1965.6164280237863,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 83.57666329544736,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8060,
+      "fold": {
+        "head_bottom_design_y": 242.16462829589844,
+        "return_compression_design_px": 0.1041746984132228,
+        "exposed_fold_height_design_px": 15.633909977594158,
+        "key_facing_normal": 0.9992977604948049,
+        "neck_head_clearance_design_px": 14.385264504036712,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.99484375,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 1976.0524771676646,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 83.46881903105532,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8061,
+      "fold": {
+        "head_bottom_design_y": 242.95663818359375,
+        "return_compression_design_px": 0.46939256351884273,
+        "exposed_fold_height_design_px": 15.171126797688032,
+        "key_facing_normal": 0.99022301501605,
+        "neck_head_clearance_design_px": 14.024032527651087,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.98892578125,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 1991.8903362385608,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 82.05200371977116,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8062,
+      "fold": {
+        "head_bottom_design_y": 244.1169464111328,
+        "return_compression_design_px": 1.2901885219245997,
+        "exposed_fold_height_design_px": 14.094459707040869,
+        "key_facing_normal": 0.9330601509885335,
+        "neck_head_clearance_design_px": 13.555474031807421,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.98125,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2010.541826391811,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 78.19331228840747,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8063,
+      "fold": {
+        "head_bottom_design_y": 245.85699462890625,
+        "return_compression_design_px": 2.5896226187669193,
+        "exposed_fold_height_design_px": 12.128386420675838,
+        "key_facing_normal": 0.7318561725485172,
+        "neck_head_clearance_design_px": 13.001093589833772,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.97216796875,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2027.3892757440553,
+          "proper_boundary_crossings": 1,
+          "baseline_boundary_crossings": 1
+        },
+        "shoulder_surface": {
+          "area_design_px2": 71.71738689097401,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8064,
+      "fold": {
+        "head_bottom_design_y": 248.333857421875,
+        "return_compression_design_px": 3.9079966861716815,
+        "exposed_fold_height_design_px": 9.529401234840805,
+        "key_facing_normal": 0.38013114676350107,
+        "neck_head_clearance_design_px": 12.382334377916948,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.96203125,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2038.7817851775617,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.25367343213293,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8065,
+      "fold": {
+        "head_bottom_design_y": 251.13425109863283,
+        "return_compression_design_px": 4.726858469581197,
+        "exposed_fold_height_design_px": 7.182768657099587,
+        "key_facing_normal": 0.10603186207228153,
+        "neck_head_clearance_design_px": 11.720657421571502,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.951191406250004,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2049.3672107662424,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.76769761057221,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8066,
+      "fold": {
+        "head_bottom_design_y": 253.23164123535156,
+        "return_compression_design_px": 5.077668922503048,
+        "exposed_fold_height_design_px": 6.0431246847472835,
+        "key_facing_normal": 0.02618429304201678,
+        "neck_head_clearance_design_px": 11.037518113766225,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.93999999999999,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2072.125046515939,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.030045578823774,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8067,
+      "fold": {
+        "head_bottom_design_y": 254.00298156738282,
+        "return_compression_design_px": 5.1727540391358175,
+        "exposed_fold_height_design_px": 6.482580104212502,
+        "key_facing_normal": 0.051360204625833565,
+        "neck_head_clearance_design_px": 10.354373241883962,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.92880859375,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2113.695102513171,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.76408882062242,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8068,
+      "fold": {
+        "head_bottom_design_y": 253.981201171875,
+        "return_compression_design_px": 5.170263953612249,
+        "exposed_fold_height_design_px": 7.77076141473367,
+        "key_facing_normal": 0.1636848108869209,
+        "neck_head_clearance_design_px": 9.692685940416936,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.91796875,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2164.4956689372702,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 63.0114535765606,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8069,
+      "fold": {
+        "head_bottom_design_y": 254.10270202636718,
+        "return_compression_design_px": 5.18402028126385,
+        "exposed_fold_height_design_px": 8.817596961585252,
+        "key_facing_normal": 0.28651266070375436,
+        "neck_head_clearance_design_px": 9.073935997060346,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.90783203125,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2209.810729035351,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 64.07550531641755,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8070,
+      "fold": {
+        "head_bottom_design_y": 254.69069641113282,
+        "return_compression_design_px": 5.246210215614867,
+        "exposed_fold_height_design_px": 9.227044897850533,
+        "key_facing_normal": 0.33965170937372097,
+        "neck_head_clearance_design_px": 8.519536531807375,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.89875,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2243.741638194959,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 64.734422939262,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8071,
+      "fold": {
+        "head_bottom_design_y": 255.49794677734374,
+        "return_compression_design_px": 5.321090371893465,
+        "exposed_fold_height_design_px": 9.240663034752174,
+        "key_facing_normal": 0.3414549091713052,
+        "neck_head_clearance_design_px": 8.051010066713587,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.89107421875,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2268.2056520959377,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.1581643945392,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8072,
+      "fold": {
+        "head_bottom_design_y": 256.2228942871094,
+        "return_compression_design_px": 5.379559247316646,
+        "exposed_fold_height_design_px": 9.147875515941223,
+        "key_facing_normal": 0.3292105665239743,
+        "neck_head_clearance_design_px": 7.689771950325735,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88515625,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2285.7156554026733,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.47771251721133,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8073,
+      "fold": {
+        "head_bottom_design_y": 256.7074279785156,
+        "return_compression_design_px": 5.41467038703128,
+        "exposed_fold_height_design_px": 9.072692951968406,
+        "key_facing_normal": 0.3193643541792053,
+        "neck_head_clearance_design_px": 7.457268961374496,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88134765625,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2296.762755240299,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.69642832511454,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8074,
+      "fold": {
+        "head_bottom_design_y": 256.88,
+        "return_compression_design_px": 5.426483610430963,
+        "exposed_fold_height_design_px": 9.045571711440914,
+        "key_facing_normal": 0.31582977615650365,
+        "neck_head_clearance_design_px": 7.375,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2300.660496691722,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.77705706877168,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8075,
+      "fold": {
+        "head_bottom_design_y": 257.0947216796875,
+        "return_compression_design_px": 5.440706174784616,
+        "exposed_fold_height_design_px": 8.973885886012624,
+        "key_facing_normal": 0.3065335096978638,
+        "neck_head_clearance_design_px": 7.328967669424969,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2301.8430939219033,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.66195212307503,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8076,
+      "fold": {
+        "head_bottom_design_y": 257.6924542236328,
+        "return_compression_design_px": 5.477707828071949,
+        "exposed_fold_height_design_px": 8.776891781666336,
+        "key_facing_normal": 0.28135723033097615,
+        "neck_head_clearance_design_px": 7.2008298000358195,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2305.122273481793,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.35590161116852,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8077,
+      "fold": {
+        "head_bottom_design_y": 258.60357177734375,
+        "return_compression_design_px": 5.527606915668456,
+        "exposed_fold_height_design_px": 8.483052838713036,
+        "key_facing_normal": 0.24494113262468986,
+        "neck_head_clearance_design_px": 7.005502187153297,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2310.083961751079,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 64.92521842643328,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8078,
+      "fold": {
+        "head_bottom_design_y": 259.7584484863281,
+        "return_compression_design_px": 5.581439277615796,
+        "exposed_fold_height_design_px": 8.11992520589456,
+        "key_facing_normal": 0.20214235552087098,
+        "neck_head_clearance_design_px": 6.757900626097921,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2316.30920806183,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 64.43055032027769,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8079,
+      "fold": {
+        "head_bottom_design_y": 261.0874279785156,
+        "return_compression_design_px": 5.632953291780854,
+        "exposed_fold_height_design_px": 7.712381339706269,
+        "key_facing_normal": 0.1575416912920408,
+        "neck_head_clearance_design_px": 6.4729714297684495,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2323.384563936197,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 63.9170037326694,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8080,
+      "fold": {
+        "head_bottom_design_y": 262.52085388183593,
+        "return_compression_design_px": 5.67871575261415,
+        "exposed_fold_height_design_px": 7.28250473044244,
+        "key_facing_normal": 0.11511798630310464,
+        "neck_head_clearance_design_px": 6.165660911063526,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2330.909792897706,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 63.413999221578706,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8081,
+      "fold": {
+        "head_bottom_design_y": 263.98911560058593,
+        "return_compression_design_px": 5.717386559983087,
+        "exposed_fold_height_design_px": 6.850307117141597,
+        "key_facing_normal": 0.07799898910339027,
+        "neck_head_clearance_design_px": 5.850869606514607,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2338.503089569749,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 62.93983460389427,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8082,
+      "fold": {
+        "head_bottom_design_y": 265.4225567626953,
+        "return_compression_design_px": 5.748865172806942,
+        "exposed_fold_height_design_px": 6.434572799130592,
+        "key_facing_normal": 0.04824473550594272,
+        "neck_head_clearance_design_px": 5.5435438290206775,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2345.8039787545567,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 62.50684124043619,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8083,
+      "fold": {
+        "head_bottom_design_y": 266.7515362548828,
+        "return_compression_design_px": 5.773632770193348,
+        "exposed_fold_height_design_px": 6.053509507435081,
+        "key_facing_normal": 0.026689944107952238,
+        "neck_head_clearance_design_px": 5.258614632691092,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2352.473418289701,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 62.12523976060038,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8084,
+      "fold": {
+        "head_bottom_design_y": 267.9063977050781,
+        "return_compression_design_px": 5.792329435665903,
+        "exposed_fold_height_design_px": 5.725166897126883,
+        "key_facing_normal": 0.012919944405166183,
+        "neck_head_clearance_design_px": 5.011028330424779,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2358.191284007131,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.805462164091296,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8085,
+      "fold": {
+        "head_bottom_design_y": 268.8175305175781,
+        "return_compression_design_px": 5.8055098977453286,
+        "exposed_fold_height_design_px": 5.467678483016812,
+        "key_facing_normal": 0.005463190207016149,
+        "neck_head_clearance_design_px": 4.815685458753251,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2362.6511086333776,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.559268932483974,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8086,
+      "fold": {
+        "head_bottom_design_y": 269.41524780273437,
+        "return_compression_design_px": 5.813493394768017,
+        "exposed_fold_height_design_px": 5.299410548070398,
+        "key_facing_normal": 0.0022631125138282402,
+        "neck_head_clearance_design_px": 4.68756284815322,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2365.552481268707,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.40015110283275,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8087,
+      "fold": {
+        "head_bottom_design_y": 269.62998474121093,
+        "return_compression_design_px": 5.816243136844233,
+        "exposed_fold_height_design_px": 5.239081852664242,
+        "key_facing_normal": 0.0014484710672059717,
+        "neck_head_clearance_design_px": 4.64151525878907,
+        "native_head_contact_closure": 0.0,
+        "hidden_fold_control_radius_design_px": 50.88,
+        "restored_dark_return_at_contact": 0.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2366.589900377934,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.343395911346306,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8088,
+      "fold": {
+        "head_bottom_design_y": 269.7550664911765,
+        "return_compression_design_px": 5.8178171836740065,
+        "exposed_fold_height_design_px": 5.209367960210386,
+        "key_facing_normal": 0.0011128709422517215,
+        "neck_head_clearance_design_px": 4.607931254879134,
+        "native_head_contact_closure": 5.471191942036054e-06,
+        "hidden_fold_control_radius_design_px": 50.89444027047333,
+        "restored_dark_return_at_contact": 5.471191942036054e-06,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2368.865340442542,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.27368680667132,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8089,
+      "fold": {
+        "head_bottom_design_y": 270.09800550774645,
+        "return_compression_design_px": 5.8220315284029445,
+        "exposed_fold_height_design_px": 5.127995426746907,
+        "key_facing_normal": 0.00041803984866396927,
+        "neck_head_clearance_design_px": 4.515873154913152,
+        "native_head_contact_closure": 0.024237904400533385,
+        "hidden_fold_control_radius_design_px": 50.934034560480846,
+        "restored_dark_return_at_contact": 0.024237904400533385,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2377.872389272845,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 61.85455021113739,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8090,
+      "fold": {
+        "head_bottom_design_y": 270.6103958466929,
+        "return_compression_design_px": 5.82806350780661,
+        "exposed_fold_height_design_px": 5.006678667710901,
+        "key_facing_normal": 1.1467647516937544e-06,
+        "neck_head_clearance_design_px": 4.378328420775233,
+        "native_head_contact_closure": 0.13377027751573833,
+        "hidden_fold_control_radius_design_px": 50.99319308790383,
+        "restored_dark_return_at_contact": 0.13377027751573833,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2399.1438215884336,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 65.03237292180711,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8091,
+      "fold": {
+        "head_bottom_design_y": 271.2438163049986,
+        "return_compression_design_px": 5.835109498707246,
+        "exposed_fold_height_design_px": 4.857113284585068,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 4.208299773138151,
+        "native_head_contact_closure": 0.3496271015787168,
+        "hidden_fold_control_radius_design_px": 51.066326070623596,
+        "restored_dark_return_at_contact": 0.3496271015787168,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2432.384472457212,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 71.42399248798029,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8092,
+      "fold": {
+        "head_bottom_design_y": 271.9498456796464,
+        "return_compression_design_px": 5.8424689281003594,
+        "exposed_fold_height_design_px": 4.690892481289438,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 4.0187899326751335,
+        "native_head_contact_closure": 0.6286381996398673,
+        "hidden_fold_control_radius_design_px": 51.147843726521415,
+        "restored_dark_return_at_contact": 0.6286381996398673,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2470.231618332109,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 79.60720353697252,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8093,
+      "fold": {
+        "head_bottom_design_y": 272.6801238027755,
+        "return_compression_design_px": 5.849578838852938,
+        "exposed_fold_height_design_px": 4.519472565580372,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.822740584902931,
+        "native_head_contact_closure": 0.8774996497875579,
+        "hidden_fold_control_radius_design_px": 51.23215627347859,
+        "restored_dark_return_at_contact": 0.8774996497875579,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2502.6734915577254,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 86.66700120927999,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8094,
+      "fold": {
+        "head_bottom_design_y": 273.38616843621236,
+        "return_compression_design_px": 5.856008441942941,
+        "exposed_fold_height_design_px": 4.354178208265637,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.633215485650851,
+        "native_head_contact_closure": 0.9972916469215312,
+        "hidden_fold_control_radius_design_px": 51.31367392937641,
+        "restored_dark_return_at_contact": 0.9972916469215312,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2522.2858017311737,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 89.65095562375791,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8095,
+      "fold": {
+        "head_bottom_design_y": 274.0196041533071,
+        "return_compression_design_px": 5.861435026531856,
+        "exposed_fold_height_design_px": 4.206226292776705,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.4631715792247633,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.38680691209617,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2531.331131744024,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 89.0907615404285,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8096,
+      "fold": {
+        "head_bottom_design_y": 274.53199449225355,
+        "return_compression_design_px": 5.865604965020569,
+        "exposed_fold_height_design_px": 4.086764666300439,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.3256268450868447,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.445965439519156,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2538.5470746928186,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.56619339302415,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8097,
+      "fold": {
+        "head_bottom_design_y": 274.87490299124545,
+        "return_compression_design_px": 5.868292134856035,
+        "exposed_fold_height_design_px": 4.006913578203694,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.233599262698931,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.48555972952667,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2543.412355010667,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.21282981800323,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8098,
+      "fold": {
+        "head_bottom_design_y": 274.9999694824219,
+        "return_compression_design_px": 5.869252327446736,
+        "exposed_fold_height_design_px": 3.9778112208853145,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.2000305175781136,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.5,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2545.193759333786,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.0835021219973,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8099,
+      "fold": {
+        "head_bottom_design_y": 280.2473102209778,
+        "return_compression_design_px": 5.901726601332877,
+        "exposed_fold_height_design_px": 3.943692915079623,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.459034427019901,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.495845377227774,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2553.7881462733567,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.0827033816895,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8100,
+      "fold": {
+        "head_bottom_design_y": 280.48945504158746,
+        "return_compression_design_px": 5.902923780690981,
+        "exposed_fold_height_design_px": 3.937069047409068,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.734610815970484,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.48397713631402,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2529.451322276691,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.0803529136465,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8101,
+      "fold": {
+        "head_bottom_design_y": 279.2286155994365,
+        "return_compression_design_px": 5.896440911274265,
+        "exposed_fold_height_design_px": 3.9349473013106717,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.025851976122908,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.46527941779589,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2507.9235841658374,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.07644408619672,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8102,
+      "fold": {
+        "head_bottom_design_y": 278.2151953192497,
+        "return_compression_design_px": 5.890750625074578,
+        "exposed_fold_height_design_px": 3.929338496426965,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.578326590953907,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.44062866885909,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2532.5893900348237,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.07090844558843,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8103,
+      "fold": {
+        "head_bottom_design_y": 278.446070410398,
+        "return_compression_design_px": 5.892087271776649,
+        "exposed_fold_height_design_px": 3.914473786679082,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.392933517546396,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.41089890160894,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2528.549835496502,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.06365874831681,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8104,
+      "fold": {
+        "head_bottom_design_y": 278.9218270400038,
+        "return_compression_design_px": 5.894765874835082,
+        "exposed_fold_height_design_px": 3.896408075174577,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.4656640245698895,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.37696620016001,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2511.966491964551,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.05462570617965,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8105,
+      "fold": {
+        "head_bottom_design_y": 278.6477721689269,
+        "return_compression_design_px": 5.893235164888772,
+        "exposed_fold_height_design_px": 3.8810636299893417,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.7934919159804394,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.33971247654408,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2496.947722704892,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.0437883639679,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8106,
+      "fold": {
+        "head_bottom_design_y": 275.89071145883497,
+        "return_compression_design_px": 5.8757991326663355,
+        "exposed_fold_height_design_px": 3.880458186519661,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.1252568579946,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.30002847543656,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2517.822916244688,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.03119809002965,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8107,
+      "fold": {
+        "head_bottom_design_y": 275.36953380113874,
+        "return_compression_design_px": 5.872029519333005,
+        "exposed_fold_height_design_px": 3.865672641851347,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.715705767609279,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.25881602770123,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2519.9834830535256,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.01699621636362,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8108,
+      "fold": {
+        "head_bottom_design_y": 278.0637455341988,
+        "return_compression_design_px": 5.889860360282995,
+        "exposed_fold_height_design_px": 3.829252093400555,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.050387261817548,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.216989552753475,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2481.3797307913337,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 88.00142540475645,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8109,
+      "fold": {
+        "head_bottom_design_y": 277.78521802067934,
+        "return_compression_design_px": 5.888194622782368,
+        "exposed_fold_height_design_px": 3.8123795431678786,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 2.8891872038627184,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.17547680974186,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2486.1726863462245,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.98483484744793,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8110,
+      "fold": {
+        "head_bottom_design_y": 276.0279648692278,
+        "return_compression_design_px": 5.876764360340845,
+        "exposed_fold_height_design_px": 3.8058164881529706,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.2187213799892334,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.13521889754812,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2494.955791895918,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.9676794270199,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8111,
+      "fold": {
+        "head_bottom_design_y": 275.753755196965,
+        "return_compression_design_px": 5.87482472802926,
+        "exposed_fold_height_design_px": 3.790877686322915,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.5425171373516946,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.09716950360561,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2490.487977082121,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.95051296558813,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8112,
+      "fold": {
+        "head_bottom_design_y": 274.9899667413798,
+        "return_compression_design_px": 5.869175915898291,
+        "exposed_fold_height_design_px": 3.7810726152832785,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.8587690018194394,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.062293401536046,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2490.027892558952,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.93397569104854,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8113,
+      "fold": {
+        "head_bottom_design_y": 274.72159715658916,
+        "return_compression_design_px": 5.867100747242573,
+        "exposed_fold_height_design_px": 3.7695923627003367,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.6745339319446657,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.03156419760477,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2496.097264591459,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.91877602522436,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8114,
+      "fold": {
+        "head_bottom_design_y": 273.7209118875178,
+        "return_compression_design_px": 5.858914775084335,
+        "exposed_fold_height_design_px": 3.766459231714009,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 4.216444198271404,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 51.00596132599436,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2495.0929215334545,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.90566677310562,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8115,
+      "fold": {
+        "head_bottom_design_y": 273.7067574305919,
+        "return_compression_design_px": 5.858793656687272,
+        "exposed_fold_height_design_px": 3.7580267473246636,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 3.7645018194672843,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 50.9864662928966,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2477.3748862259818,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.89541574701434,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8116,
+      "fold": {
+        "head_bottom_design_y": 274.4329357328995,
+        "return_compression_design_px": 5.864813500813845,
+        "exposed_fold_height_design_px": 3.746618886202441,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 4.034211100183484,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 50.97405816942295,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2466.291434154191,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.88877081069222,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    },
+    {
+      "frame": 8117,
+      "fold": {
+        "head_bottom_design_y": 274.67464912923174,
+        "return_compression_design_px": 5.866732689643365,
+        "exposed_fold_height_design_px": 3.7428106545657442,
+        "key_facing_normal": 0.0,
+        "neck_head_clearance_design_px": 4.287850870768239,
+        "native_head_contact_closure": 1.0,
+        "hidden_fold_control_radius_design_px": 50.96970833333333,
+        "restored_dark_return_at_contact": 1.0,
+        "upper_reflection_strength_unchanged": true,
+        "upper_reflection_occluder": "actual_retained_head_geometry",
+        "owner": "shared_front_neck_shoulder_body_support",
+        "drivers": "retained_head_pose_and_shared_section_clearance",
+        "per_frame_light_keys": false
+      },
+      "contours": {
+        "neck_surface": {
+          "area_design_px2": 2478.787391845275,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        },
+        "shoulder_surface": {
+          "area_design_px2": 87.88641925604315,
+          "proper_boundary_crossings": 0,
+          "baseline_boundary_crossings": 0
+        }
+      },
+      "hem_geometry_matches_R10E": true
+    }
+  ],
+  "render_calls": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "final_approved_frames_added": 0,
+  "native_frames": [
+    8058,
+    8066,
+    8070,
+    8098,
+    8099,
+    8107,
+    8108,
+    8117
+  ],
+  "hybrid": {
+    "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+    "profile": "V1_HYBRID_ILLUSTRATION",
+    "source_frames": [
+      8058,
+      8066,
+      8070,
+      8098,
+      8099,
+      8107,
+      8108,
+      8117
+    ],
+    "art_animation_scope": "RISK_KEYS_ONLY",
+    "full_art_animation_complete": false,
+    "full_scene_animation_complete": false,
+    "objects": 877,
+    "vertices": 782640,
+    "triangles": 260880,
+    "build_seconds": 40.47313979899991,
+    "process_peak_rss_mib": 438.72265625,
+    "hidden_support": {
+      "camera_hidden_objects": 29,
+      "rig_retained": "GravityV1Rig",
+      "camera_hidden_facial_objects": 0,
+      "shadow_support_retained": true,
+      "head_and_limbs_bound_to_art": true
+    },
+    "reference_pixels": 0,
+    "image_inputs": 0,
+    "source_identity": {
+      "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+      "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+      "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+      "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+      "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+      "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+      "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+      "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+      "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+      "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+      "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+      "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+      "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+      "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+      "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+      "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+      "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+      "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+      "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+      "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+      "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+      "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+      "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+      "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+      "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+      "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+      "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+      "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+      "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+      "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+      "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+      "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+      "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+      "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+      "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+      "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+      "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+      "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+      "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+      "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+    },
+    "frames": {
+      "8058": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8058,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 107,
+        "native_art_triangles_before": 13227,
+        "native_art_triangles_after": 31939,
+        "native_art_vertices_after": 95817,
+        "bone_count": 58,
+        "skinned_art_objects": 107,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.423258561756084,
+          10.394676310228592
+        ],
+        "support_depth_span_m": 0.9714177484725077,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 1.5644887250310918e-12,
+        "minimum_inverse_skin_determinant": 0.08003215491771698,
+        "guarded_skin_vertices": 3884,
+        "maximum_absolute_bind_coordinate_m": 2.4545400142669678,
+        "semantic_art_domains": {
+          "head": 23,
+          "body": 25,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8066": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8066,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 107,
+        "native_art_triangles_before": 13321,
+        "native_art_triangles_after": 31546,
+        "native_art_vertices_after": 94638,
+        "bone_count": 58,
+        "skinned_art_objects": 107,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.389582304408114,
+          10.426535000367558
+        ],
+        "support_depth_span_m": 1.0369526959594442,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 1.4617119499259865e-12,
+        "minimum_inverse_skin_determinant": 0.08079072833061218,
+        "guarded_skin_vertices": 3562,
+        "maximum_absolute_bind_coordinate_m": 2.456200361251831,
+        "semantic_art_domains": {
+          "head": 23,
+          "body": 25,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8070": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8070,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 114,
+        "native_art_triangles_before": 13202,
+        "native_art_triangles_after": 31250,
+        "native_art_vertices_after": 93750,
+        "bone_count": 58,
+        "skinned_art_objects": 114,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.376617174599838,
+          10.43932886759077
+        ],
+        "support_depth_span_m": 1.0627116929909324,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 1.5644969579449297e-12,
+        "minimum_inverse_skin_determinant": 0.08319998532533646,
+        "guarded_skin_vertices": 3311,
+        "maximum_absolute_bind_coordinate_m": 2.455899953842163,
+        "semantic_art_domains": {
+          "head": 26,
+          "body": 29,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8098": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8098,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 111,
+        "native_art_triangles_before": 14037,
+        "native_art_triangles_after": 33174,
+        "native_art_vertices_after": 99522,
+        "bone_count": 58,
+        "skinned_art_objects": 111,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.36706523951138,
+          10.475475523920045
+        ],
+        "support_depth_span_m": 1.1084102844086647,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 5.096824520574924e-12,
+        "minimum_inverse_skin_determinant": 0.08180562406778336,
+        "guarded_skin_vertices": 3237,
+        "maximum_absolute_bind_coordinate_m": 2.4679203033447266,
+        "semantic_art_domains": {
+          "head": 24,
+          "body": 28,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8099": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8099,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 111,
+        "native_art_triangles_before": 14483,
+        "native_art_triangles_after": 34461,
+        "native_art_vertices_after": 103383,
+        "bone_count": 58,
+        "skinned_art_objects": 111,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.385751640932934,
+          10.484639889143743
+        ],
+        "support_depth_span_m": 1.0988882482108089,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 2.2234942581074483e-12,
+        "minimum_inverse_skin_determinant": 0.08165951818227768,
+        "guarded_skin_vertices": 3657,
+        "maximum_absolute_bind_coordinate_m": 2.469088315963745,
+        "semantic_art_domains": {
+          "head": 24,
+          "body": 28,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8107": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8107,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 111,
+        "native_art_triangles_before": 13874,
+        "native_art_triangles_after": 32588,
+        "native_art_vertices_after": 97764,
+        "bone_count": 58,
+        "skinned_art_objects": 111,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.368497392425212,
+          10.47755490666565
+        ],
+        "support_depth_span_m": 1.1090575142404386,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 1.7132826948581121e-12,
+        "minimum_inverse_skin_determinant": 0.08005456626415253,
+        "guarded_skin_vertices": 3203,
+        "maximum_absolute_bind_coordinate_m": 2.4648613929748535,
+        "semantic_art_domains": {
+          "head": 24,
+          "body": 28,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8108": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8108,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 111,
+        "native_art_triangles_before": 14395,
+        "native_art_triangles_after": 33603,
+        "native_art_vertices_after": 100809,
+        "bone_count": 58,
+        "skinned_art_objects": 111,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.380770256281558,
+          10.483086510986306
+        ],
+        "support_depth_span_m": 1.102316254704748,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 1.9262900303246576e-12,
+        "minimum_inverse_skin_determinant": 0.08032426238059998,
+        "guarded_skin_vertices": 3313,
+        "maximum_absolute_bind_coordinate_m": 2.46494460105896,
+        "semantic_art_domains": {
+          "head": 24,
+          "body": 28,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      },
+      "8117": {
+        "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+        "frame": 8117,
+        "source_frame_range": [
+          8058,
+          8117
+        ],
+        "native_art_objects": 105,
+        "native_art_triangles_before": 13665,
+        "native_art_triangles_after": 32319,
+        "native_art_vertices_after": 96957,
+        "bone_count": 58,
+        "skinned_art_objects": 105,
+        "support_grid_spacing_design_pixels": 16.0,
+        "support_depth_range_m": [
+          9.37036390378976,
+          10.479993701050965
+        ],
+        "support_depth_span_m": 1.1096297972612046,
+        "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+        "max_relative_art_area_error": 8.305036842116516e-13,
+        "minimum_inverse_skin_determinant": 0.08081886917352676,
+        "guarded_skin_vertices": 3488,
+        "maximum_absolute_bind_coordinate_m": 2.4609038829803467,
+        "semantic_art_domains": {
+          "head": 22,
+          "body": 24,
+          "arm_l": 24,
+          "arm_r": 8,
+          "leg_l": 17,
+          "leg_r": 10
+        },
+        "source_art_modified": true,
+        "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+        "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+        "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+        "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+        "reference_pixels": 0,
+        "raster_inputs": 0,
+        "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+        "limits": [
+          "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+          "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+          "Rig-edit response, actual room occlusion and source-frame clips require verification."
+        ],
+        "shared_section_owner": "body_support_neck_front_shoulder",
+        "per_frame_warm_intensity_keys": false,
+        "source_closure": {
+          "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+          "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+          "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+          "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+          "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+          "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+          "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+          "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+          "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+          "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+          "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+          "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+          "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+          "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+          "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+          "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+          "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+          "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+          "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+          "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+          "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+          "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+          "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+          "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+          "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+          "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+          "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+          "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+          "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+          "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+          "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+          "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+          "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+          "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+          "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+          "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+          "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+          "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+          "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+          "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+        }
+      }
+    },
+    "status": "CANDIDATE_REQUIRES_ACTUAL_GITHUB_IMAGE_AND_MOTION_QA",
+    "native_animation_checks": [
+      {
+        "frame": 8058,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 107
+      },
+      {
+        "frame": 8066,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 107
+      },
+      {
+        "frame": 8070,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 114
+      },
+      {
+        "frame": 8098,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 111
+      },
+      {
+        "frame": 8099,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 111
+      },
+      {
+        "frame": 8107,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 111
+      },
+      {
+        "frame": 8108,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 111
+      },
+      {
+        "frame": 8117,
+        "root_matrix_max_error": 0.0,
+        "world_head_error_m": 0.0,
+        "visible_art_objects": 105
+      }
+    ]
+  },
+  "state_receipts": {
+    "8058": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8058,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 107,
+      "native_art_triangles_before": 13227,
+      "native_art_triangles_after": 31939,
+      "native_art_vertices_after": 95817,
+      "bone_count": 58,
+      "skinned_art_objects": 107,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.423258561756084,
+        10.394676310228592
+      ],
+      "support_depth_span_m": 0.9714177484725077,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 1.5644887250310918e-12,
+      "minimum_inverse_skin_determinant": 0.08003215491771698,
+      "guarded_skin_vertices": 3884,
+      "maximum_absolute_bind_coordinate_m": 2.4545400142669678,
+      "semantic_art_domains": {
+        "head": 23,
+        "body": 25,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8066": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8066,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 107,
+      "native_art_triangles_before": 13321,
+      "native_art_triangles_after": 31546,
+      "native_art_vertices_after": 94638,
+      "bone_count": 58,
+      "skinned_art_objects": 107,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.389582304408114,
+        10.426535000367558
+      ],
+      "support_depth_span_m": 1.0369526959594442,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 1.4617119499259865e-12,
+      "minimum_inverse_skin_determinant": 0.08079072833061218,
+      "guarded_skin_vertices": 3562,
+      "maximum_absolute_bind_coordinate_m": 2.456200361251831,
+      "semantic_art_domains": {
+        "head": 23,
+        "body": 25,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8070": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8070,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 114,
+      "native_art_triangles_before": 13202,
+      "native_art_triangles_after": 31250,
+      "native_art_vertices_after": 93750,
+      "bone_count": 58,
+      "skinned_art_objects": 114,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.376617174599838,
+        10.43932886759077
+      ],
+      "support_depth_span_m": 1.0627116929909324,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 1.5644969579449297e-12,
+      "minimum_inverse_skin_determinant": 0.08319998532533646,
+      "guarded_skin_vertices": 3311,
+      "maximum_absolute_bind_coordinate_m": 2.455899953842163,
+      "semantic_art_domains": {
+        "head": 26,
+        "body": 29,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8098": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8098,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 111,
+      "native_art_triangles_before": 14037,
+      "native_art_triangles_after": 33174,
+      "native_art_vertices_after": 99522,
+      "bone_count": 58,
+      "skinned_art_objects": 111,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.36706523951138,
+        10.475475523920045
+      ],
+      "support_depth_span_m": 1.1084102844086647,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 5.096824520574924e-12,
+      "minimum_inverse_skin_determinant": 0.08180562406778336,
+      "guarded_skin_vertices": 3237,
+      "maximum_absolute_bind_coordinate_m": 2.4679203033447266,
+      "semantic_art_domains": {
+        "head": 24,
+        "body": 28,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8099": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8099,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 111,
+      "native_art_triangles_before": 14483,
+      "native_art_triangles_after": 34461,
+      "native_art_vertices_after": 103383,
+      "bone_count": 58,
+      "skinned_art_objects": 111,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.385751640932934,
+        10.484639889143743
+      ],
+      "support_depth_span_m": 1.0988882482108089,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 2.2234942581074483e-12,
+      "minimum_inverse_skin_determinant": 0.08165951818227768,
+      "guarded_skin_vertices": 3657,
+      "maximum_absolute_bind_coordinate_m": 2.469088315963745,
+      "semantic_art_domains": {
+        "head": 24,
+        "body": 28,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8107": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8107,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 111,
+      "native_art_triangles_before": 13874,
+      "native_art_triangles_after": 32588,
+      "native_art_vertices_after": 97764,
+      "bone_count": 58,
+      "skinned_art_objects": 111,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.368497392425212,
+        10.47755490666565
+      ],
+      "support_depth_span_m": 1.1090575142404386,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 1.7132826948581121e-12,
+      "minimum_inverse_skin_determinant": 0.08005456626415253,
+      "guarded_skin_vertices": 3203,
+      "maximum_absolute_bind_coordinate_m": 2.4648613929748535,
+      "semantic_art_domains": {
+        "head": 24,
+        "body": 28,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8108": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8108,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 111,
+      "native_art_triangles_before": 14395,
+      "native_art_triangles_after": 33603,
+      "native_art_vertices_after": 100809,
+      "bone_count": 58,
+      "skinned_art_objects": 111,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.380770256281558,
+        10.483086510986306
+      ],
+      "support_depth_span_m": 1.102316254704748,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 1.9262900303246576e-12,
+      "minimum_inverse_skin_determinant": 0.08032426238059998,
+      "guarded_skin_vertices": 3313,
+      "maximum_absolute_bind_coordinate_m": 2.46494460105896,
+      "semantic_art_domains": {
+        "head": 24,
+        "body": 28,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    },
+    "8117": {
+      "version": "GRAVITY_V1_RISE_R12_NECK_CONTACT_NATIVE_1",
+      "frame": 8117,
+      "source_frame_range": [
+        8058,
+        8117
+      ],
+      "native_art_objects": 105,
+      "native_art_triangles_before": 13665,
+      "native_art_triangles_after": 32319,
+      "native_art_vertices_after": 96957,
+      "bone_count": 58,
+      "skinned_art_objects": 105,
+      "support_grid_spacing_design_pixels": 16.0,
+      "support_depth_range_m": [
+        9.37036390378976,
+        10.479993701050965
+      ],
+      "support_depth_span_m": 1.1096297972612046,
+      "max_reprojection_error_design_pixels": 6.823937919616058e-05,
+      "max_relative_art_area_error": 8.305036842116516e-13,
+      "minimum_inverse_skin_determinant": 0.08081886917352676,
+      "guarded_skin_vertices": 3488,
+      "maximum_absolute_bind_coordinate_m": 2.4609038829803467,
+      "semantic_art_domains": {
+        "head": 22,
+        "body": 24,
+        "arm_l": 24,
+        "arm_r": 8,
+        "leg_l": 17,
+        "leg_r": 10
+      },
+      "source_art_modified": true,
+      "source_art_lineage": "V1 R10E preserved + R11 shared shoulder + R12 native head-contact occlusion",
+      "source_art_correction_receipt": "research/rise_r12_neck_contact/native_receipt.json",
+      "isolated_art_candidate": "research/rise_r12_neck_contact/character_native.py",
+      "isolated_head_candidate": "research/rise_head_motion_r10d/candidate_receipt.json",
+      "reference_pixels": 0,
+      "raster_inputs": 0,
+      "status": "NATIVE_HYBRID_CANDIDATE_NOT_VISUAL_APPROVAL",
+      "limits": [
+        "V1 R11 + R10E authored art is confined to this shot and its modest camera motion.",
+        "Support depth is inferred; a large novel camera rotation needs a new drawing/view.",
+        "Rig-edit response, actual room occlusion and source-frame clips require verification."
+      ],
+      "shared_section_owner": "body_support_neck_front_shoulder",
+      "per_frame_warm_intensity_keys": false,
+      "source_closure": {
+        "build_volume.py": "30d4a40608a4fa05329ea505dac3714cd13c9ba05912b12314ca5855efa78106",
+        "character_native.py": "e34a2fc8f64e4bebcdb251f720e065701033a596b38ef77f7d91a63de6fab293",
+        "contact_native.py": "358f72eef6769d386d24ba39b7dc436a571489beca2aefc1d99743f3f586acee",
+        "head_native.py": "c47c3cde1c51483fd83ceb4149c007e618d44557c45112b189589e71f44e462a",
+        "legacy_contours/room.py": "b6efec3c7fac4f45830f3cdfd20a948d238698b58f7d1e59c62b2361af47080c",
+        "legacy_contours/tools2.py": "ebf69f8a789b2700644fcbd08f306ac5783c3bac798f51515a83c86820720c97",
+        "legacy_contours/weight.py": "322237f9231bef06aa04b0f6ad16748264101651153ffbbe2034c83923aabb28",
+        "native_canvas.py": "39ce0245d867050ef1a4d9912649bd67da5a119d41785bfb191e6f924594ad40",
+        "prepare_garment.py": "f07c3b31d0e69c9c588f07ef6219680a631db0de956d58bcecc99c7a1c0af41b",
+        "render_config.json": "cdc9081295f13b1a664a8c9af471662b112689ce9269f8b7c0ea674ea952077c",
+        "research/rise_r12_neck_contact/character_native.py": "05bfedeff04b0c593db3f0c6cd9e506524b11249d26f80ddf0e76ad09271f8ac",
+        "research/rise_r12_neck_contact/entry.py": "3874ffd9c1b137807db523342254b554dd81ae94db2971b28c1638cf0cd15db9",
+        "rise_fx.py": "42e4442810c57f0f7ec25b2cd474cb3f3adef70153553dca226946e953856d2b",
+        "rise_head_track.py": "38880acbdeeb05a84af02940ca41b0ff93a696fd3a3aa4dde15c9873c87ed80a",
+        "room_native.py": "11afd5a605b418d18e9b4fdf072b95c8a82183ff43daab9d981e87aa9de3bf2a",
+        "volumetric/__init__.py": "defa581e60992957fca9032f2e10fac604c6d22897fdcba80bbe86a65ae74536",
+        "volumetric/camera.py": "4a1b6df3b9fa531c7c60c765d4e241561e411e10e4907bc15cbfe85fd0cb85a0",
+        "volumetric/character.py": "9b7145bbb47b4ca3fd30714b37a4b0cb6546b5a70e9e0bf5f3d3848fec68ed8d",
+        "volumetric/contours.py": "3babe609e9f27f58393d101b67c86f7a9a7ff1c52da649334f6b5355837c788e",
+        "volumetric/cup_fx.py": "b334ede2a48639865d6b1392c4864f586040618f5291060ae05f1bd3968d87fd",
+        "volumetric/cup_lighting.py": "46ebb989c5c4384972ed4493f0acd782bdd265c302467bb3c6fdd3a9033f17fe",
+        "volumetric/cup_stage.py": "1cc52d655103bf7e8b7a965a6133e0fa52595af0ec1b274befc528b693392c46",
+        "volumetric/environment.py": "a9d0bf1dbcd1c4072090fc99b95c147a3242d42544409512567c027747daa116",
+        "volumetric/face.py": "15aab5561bee773e0e44fcc3fe8d2eca8fd469d253b3d1cc0ad6f15e46e65afc",
+        "volumetric/fx.py": "e9bece92a9930027a73f4d1d3e3aa1c3a5e13ab2e6db1d3708eee4e40b235631",
+        "volumetric/garment_bake.py": "cb84a9a4fac49160cbbac12964b27fcae1db2fcf688b12f95ceb776a38934b29",
+        "volumetric/garment_cache.py": "d3df73b04a7d7c80e2bc79bb2cc74f3e1eb7f32d0b69c0f668943b8ac72356c3",
+        "volumetric/garment_cage.py": "9035ce4fca27e9a375e1ccfe09c98da152341bd2bc7cb56c255a3bf6afb5a3a6",
+        "volumetric/garment_kinematic.py": "1468d3f19e552765fb3614724e82e08e5418b85e423457ed378bc681632d1fe0",
+        "volumetric/hand_cage.py": "141361a26894f0acab912ba34e78ce16b090d2e29028710ff80785d3a5861af6",
+        "volumetric/hand_skin.py": "df8a0d793550bf0487eb3fb111c3da87c11b0f5b40bb63bba55bc301ae148206",
+        "volumetric/hatch.py": "e4e90b87fc5f33b571f659c6d7b7da5bad537d5007a0d98efbc8d740573da565",
+        "volumetric/illustration.py": "44e7b025ea0fbc855eda65a0c7db38cfbfafce1dcb41e7838523f8fb7dce3343",
+        "volumetric/materials.py": "34ae4847a351ecd4321ab9899cad423f8dc8f34c9a9e5087cb5094ca7bb44b2e",
+        "volumetric/neckline_anchor.py": "10ab575fabd988ed020d6bbd64718d800428a02ded3f024cef88f5eb402769c9",
+        "volumetric/neutral_pose.py": "60b924b859b869cceb98d1a0c761668d2a0acc4e7c6311889898bad243ea5afa",
+        "volumetric/pants_cage.py": "d5e4b4b79ce94021afb6d2cd0e2139ea0c4201c14e5c51b63990fcb57b2c4c2f",
+        "volumetric/props.py": "17b0fa9268c4e23952175da62d4d95a8945b646c9cae6307075581dbebe85174",
+        "volumetric/rise_head_style.py": "e8619746e6af9e8456ec50bdd4ccc100fa29ad4befeb21ce8091cba68dbcdaac",
+        "volumetric/torso_neck.py": "2bafcfb9290990768ef73d0e1a1a97b3e7c87d6cba7930358e6f4f3a82d9cb1f"
+      }
+    }
+  },
+  "bone_count": 58,
+  "external_reference_images": 0,
+  "native_replay": [
+    {
+      "frame": 8058,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 107
+    },
+    {
+      "frame": 8066,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 107
+    },
+    {
+      "frame": 8070,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 114
+    },
+    {
+      "frame": 8098,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 111
+    },
+    {
+      "frame": 8099,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 111
+    },
+    {
+      "frame": 8107,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 111
+    },
+    {
+      "frame": 8108,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 111
+    },
+    {
+      "frame": 8117,
+      "root_matrix_max_error": 0.0,
+      "world_head_error_m": 0.0,
+      "visible_art_objects": 105
+    }
+  ],
+  "saved_replay": [
+    {
+      "frame": 8058,
+      "visible_native_art_objects": 107,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8066,
+      "visible_native_art_objects": 107,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8070,
+      "visible_native_art_objects": 114,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8098,
+      "visible_native_art_objects": 111,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8099,
+      "visible_native_art_objects": 111,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8107,
+      "visible_native_art_objects": 111,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8108,
+      "visible_native_art_objects": 111,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    },
+    {
+      "frame": 8117,
+      "visible_native_art_objects": 105,
+      "bone_count": 58,
+      "saved_pose_matrix_max_error": 0.0
+    }
+  ],
+  "saved_blend": {
+    "name": "RISE_R12_RISK_KEYS_BUILD_ONLY.blend",
+    "sha256": "79bd8ce7428b5b1c9e0bf3f998223b04a2549b1024eb253d334f48eeb723b04a",
+    "bytes": 13719768
+  },
+  "elapsed_seconds": 48.32952556100008
+}
