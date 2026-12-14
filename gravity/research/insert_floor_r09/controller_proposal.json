@@ -1,0 +1,169 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; Ubuntu24.04; Gravity V1 source-bounded native mixed families",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-INSERT-FLOOR-R09-COMMON-CHART-PRESSURE-CyclesCPU16-1080p-UNAPPROVED",
+  "source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436",
+  "shared_dependencies": [
+    "build_closeup.py",
+    "head_native.py",
+    "native_canvas.py",
+    "qa/reproposals/closeup_r06n9.py",
+    "render_config.json",
+    "research/insert_floor_r09/art.py",
+    "research/insert_floor_r09/entry.py",
+    "research/insert_floor_r09/floor.py",
+    "research/insert_r07/art.py",
+    "research/insert_r07/entry.py",
+    "room_native.py",
+    "research/insert_floor_r09/source_closure.json"
+  ],
+  "limits": {
+    "runners": 1,
+    "batch_seconds": 400,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_INSERT_FLOOR_R09_F008118",
+      "frames": [
+        8118,
+        8118
+      ],
+      "range_mode": "whole",
+      "seconds_per_frame": 15,
+      "startup_seconds": 5,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/insert_floor_r09/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "research/insert_floor_r09/entry.py"
+      ],
+      "native_source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436"
+    },
+    {
+      "id": "G_INSERT_FLOOR_R09_F008130",
+      "frames": [
+        8130,
+        8130
+      ],
+      "range_mode": "whole",
+      "seconds_per_frame": 15,
+      "startup_seconds": 5,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/insert_floor_r09/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "research/insert_floor_r09/entry.py"
+      ],
+      "native_source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436"
+    },
+    {
+      "id": "G_INSERT_FLOOR_R09_F008137",
+      "frames": [
+        8137,
+        8137
+      ],
+      "range_mode": "whole",
+      "seconds_per_frame": 15,
+      "startup_seconds": 5,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/insert_floor_r09/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "research/insert_floor_r09/entry.py"
+      ],
+      "native_source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436"
+    },
+    {
+      "id": "G_INSERT_FLOOR_R09_F008143",
+      "frames": [
+        8143,
+        8143
+      ],
+      "range_mode": "whole",
+      "seconds_per_frame": 15,
+      "startup_seconds": 5,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/insert_floor_r09/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "research/insert_floor_r09/entry.py"
+      ],
+      "native_source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "gravity-actual-component-review/1",
+  "run_id": 49237047838,
+  "commit": "8da4175a18efa79fa912720bf4b4ac64819158a6",
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "review_method": "Root viewed exact source/native pairs and same-coordinate source/R07/R08 triptychs for cloth8126/8137 and floor8137. No resized source used in coordinates.",
+  "native_evidence": [
+    {
+      "shot": "G_INSERT_FLOOR_R08_F008137",
+      "frame": 8137,
+      "artifact_id": 16730169951,
+      "png_sha256": "23bba53246c826b953bfacddb5e6e648c0f8c5f90fde384f6ff73027c2219d6d",
+      "bytes": 2250734,
+      "native_source_sha256": "cc11ec9fc9580085814ba8666701cbd969190ea8257e4f5d5a6fa03341389dfc",
+      "native_receipt_sha256": "0aa65458b55c07beccc56d21503fc5e93707be13ea623385896fe6d968e63bf5",
+      "actual_source_comparison_viewed": true,
+      "reviewed_by": "root and family owner; INSERT root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "build_seconds": 2.5400232839999717,
+      "render_seconds": 12.952768418000005
+    },
+    {
+      "shot": "G_INSERT_CLOTH_R08_F008137",
+      "frame": 8137,
+      "artifact_id": 16730169951,
+      "png_sha256": "57a064e11a5e977ae4a4e15a29214761f03a0da927ec0eef6abeb673559826c4",
+      "bytes": 2257167,
+      "native_source_sha256": "83c16dcb5b9a7bb27af910de5731b076183fd4078bfc8f0980937844a09e083d",
+      "native_receipt_sha256": "90971f1b330a0ce71567efb51029a56a88849ae275d19ebb9451c2448820c2b0",
+      "actual_source_comparison_viewed": true,
+      "reviewed_by": "root and family owner; INSERT root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "build_seconds": 2.563937495999994,
+      "render_seconds": 12.928044898999985
+    },
+    {
+      "shot": "G_INSERT_CLOTH_R08_F008126",
+      "frame": 8126,
+      "artifact_id": 16730169951,
+      "png_sha256": "514b0d7a6e0c998a5e9e507bcf7f4e2e6a7c89c88e6cfac572301534c223a338",
+      "bytes": 2307367,
+      "native_source_sha256": "83c16dcb5b9a7bb27af910de5731b076183fd4078bfc8f0980937844a09e083d",
+      "native_receipt_sha256": "0fbdcdc9cdbacdd325f65029849828484032d21619adb4f99bad7b2f4e173aaf",
+      "actual_source_comparison_viewed": true,
+      "reviewed_by": "root and family owner; INSERT root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "build_seconds": 1.6320525890000113,
+      "render_seconds": 11.228178722999985
+    }
+  ],
+  "pixel_difference_diagnostic": [
+    {
+      "frame": 8126,
+      "component": "cloth",
+      "changed_over_3_255_pixels": 34584,
+      "bbox_xyxy": [
+        495,
+        326,
+        1909,
+        983
+      ]
+    },
+    {
+      "frame": 8137,
+      "component": "cloth",
+      "changed_over_3_255_pixels": 42152,
+      "bbox_xyxy": [
+        457,
+        202,
+        1354,
+        1012
+      ]
+    },
+    {
+      "frame": 8137,
+      "component": "floor",
+      "changed_over_3_255_pixels": 10253,
+      "bbox_xyxy": [
+        0,
+        456,
+        1919,
+        1079
+      ]
+    }
+  ],
+  "pixel_difference_is_not_quality_score": true,
+  "cloth": {
+    "status": "RETAIN_LOCAL_GAIN_NOT_SCENE_APPROVAL",
+    "gains": [
+      "Continuous lower shirt pigment band replaces the old isolated pointed patch.",
+      "Diagonal fold now follows the source gesture instead of detached horizontal line.",
+      "Native100G mark is present; early chest naturally occludes its upper portion."
+    ],
+    "open": [
+      "Label remains too fully readable/low at8126; chart fit and lower shirt silhouette remain approximate.",
+      "Extra crease, hand shape, warm edge widths, foot silhouettes, chalk placement and shared background remain visibly different."
+    ],
+    "protected_geometry_evidence": "research/insert_r08_cloth/README.md",
+    "unchanged_other_pixels_claimed": false
+  },
+  "floor": {
+    "status": "MIXED_CHANGE_NO_COMPONENT_PASS",
+    "gains": [
+      "Rear curved worn mark loses the false flat hard stroke and resembles a broad soft impression more closely.",
+      "Dark fissure core remains visible inside a thinner soft bank."
+    ],
+    "regressions": [
+      "Foreground worn mark is softened too far; source has a denser irregular near-edge stroke with broken pale end."
+    ],
+    "common_causes": [
+      "Depression bank, fill, footprint pigment and sole-contact cover use separate drawing ownership; whole basin remains too smooth and uniform.",
+      "Right foreground cover is attached to a foot transform while the background depression is in a separate floor transform; continuous physical ownership is not demonstrated."
+    ],
+    "next": "Preserve R07 and isolated R08 evidence; revise basin/rim/contact construction together before more arbitrary line-strength tuning. Keep rear and front wear semantics distinct."
+  },
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "full26_native_motion_reviewed": false,
+  "local_render_calls": 0,
+  "privacy": "Source-containing triptychs remain private."
+}

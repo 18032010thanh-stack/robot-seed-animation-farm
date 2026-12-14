@@ -1,0 +1,161 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; Gravity V1 native cleaner reverse39 with fixed canonical prop candidate",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "v1-CLEANER-REVERSE-native39-canonical-prop-CyclesCPU16-1080p-NOT-FINAL",
+  "shared_dependencies": [
+    "native_canvas.py",
+    "render_config.json",
+    "research/cleaner_character_v1/__init__.py",
+    "research/cleaner_character_v1/character.py",
+    "research/cleaner_character_v1/head.py",
+    "research/cleaner_character_v1/source_closure.json",
+    "research/cleaner_character_v1/source_identity.py",
+    "research/cleaner_character_v1/verify_native.py",
+    "research/cleaner_corridor_v1/actor_staging.py",
+    "research/cleaner_corridor_v1/camera_fit.json",
+    "research/cleaner_corridor_v1/entry.py",
+    "research/cleaner_corridor_v1/environment.py",
+    "research/cleaner_corridor_v1/integration_contract.json",
+    "research/cleaner_reverse_v1/camera.py",
+    "research/cleaner_reverse_v1/camera_controls.json",
+    "research/cleaner_reverse_v1/canonical_prop_construction.json",
+    "research/cleaner_reverse_v1/entry.py",
+    "research/cleaner_reverse_v1/foreground.py",
+    "research/cleaner_reverse_v1/staging.py",
+    "research/mountain_landscape_v1/geometry.py",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py",
+    "research/cleaner_reverse_v1/source_closure.json"
+  ],
+  "limits": {
+    "runners": 3,
+    "batch_seconds": 180,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "G_CLEANER_REVERSE_V1_F008398",
+      "frames": [
+        8398,
+        8398
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_reverse_v1/entry.py"
+      ],
+      "seconds_per_frame": 75,
+      "startup_seconds": 60,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_reverse_v1/entry.py",
+        "--",
+        "--shot",
+        "cleaner_reverse",
+        "--art-profile",
+        "native_cleaner_reverse",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8f9177e10bdcc4445f1161aeb43a0f6eeafbaa56ce09f01190255af53ad17c69"
+    },
+    {
+      "id": "G_CLEANER_REVERSE_V1_F008416",
+      "frames": [
+        8416,
+        8416
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_reverse_v1/entry.py"
+      ],
+      "seconds_per_frame": 75,
+      "startup_seconds": 60,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_reverse_v1/entry.py",
+        "--",
+        "--shot",
+        "cleaner_reverse",
+        "--art-profile",
+        "native_cleaner_reverse",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8f9177e10bdcc4445f1161aeb43a0f6eeafbaa56ce09f01190255af53ad17c69"
+    },
+    {
+      "id": "G_CLEANER_REVERSE_V1_F008436",
+      "frames": [
+        8436,
+        8436
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_reverse_v1/entry.py"
+      ],
+      "seconds_per_frame": 75,
+      "startup_seconds": 60,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_reverse_v1/entry.py",
+        "--",
+        "--shot",
+        "cleaner_reverse",
+        "--art-profile",
+        "native_cleaner_reverse",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "8f9177e10bdcc4445f1161aeb43a0f6eeafbaa56ce09f01190255af53ad17c69"
+    }
+  ]
+}

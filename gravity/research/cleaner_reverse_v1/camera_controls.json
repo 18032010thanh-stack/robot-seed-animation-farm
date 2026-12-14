@@ -1,0 +1,200 @@
+{
+  "method": "bounded_reverse_roll_correction_and_reject_underconstrained_late_depth_drift",
+  "frozen_world_changed": false,
+  "forward_camera_changed": false,
+  "parent_source_sha256": "9bc589a84dfc098443411c4bfaf42f1159d522ac6b9bd8c6a525b4970318c104",
+  "reference_image_inputs": 0,
+  "source_observations": {
+    "8398": {
+      "warm_left_bottom": [
+        540,
+        204
+      ],
+      "warm_right_bottom": [
+        770,
+        226
+      ],
+      "panel_rail_joint": [
+        261,
+        201
+      ],
+      "aperture_far_x": 120,
+      "aperture_near_x": 870
+    },
+    "8416": {
+      "warm_left_bottom": [
+        546,
+        203
+      ],
+      "warm_right_bottom": [
+        822,
+        222
+      ],
+      "panel_rail_joint": [
+        235,
+        195
+      ],
+      "aperture_far_x": 75,
+      "aperture_near_x": 940
+    },
+    "8436": {
+      "warm_left_bottom": [
+        547,
+        205
+      ],
+      "warm_right_bottom": [
+        831,
+        220
+      ],
+      "panel_rail_joint": [
+        230,
+        187
+      ],
+      "aperture_far_x": 68
+    }
+  },
+  "held_out_upper_jamb_x_at_source_y50": {
+    "8398": 234.0,
+    "8416": 142.0,
+    "8436": 118.0
+  },
+  "cameras": {
+    "8398": {
+      "location": [
+        -1.2332965308453157,
+        1.7997129584369074,
+        1.4174839127249423
+      ],
+      "yaw": 1.5601831848848113,
+      "pitch": -0.14220082459825117,
+      "roll": 0.054876057572458316,
+      "lens_mm": 22.043868051567763
+    },
+    "8416": {
+      "location": [
+        -1.2302209536582291,
+        1.8094777414392083,
+        1.534753133655476
+      ],
+      "yaw": 1.5553745152683238,
+      "pitch": -0.1605451093428256,
+      "roll": 0.05064412039975675,
+      "lens_mm": 25.41847360838988
+    },
+    "8436": {
+      "location": [
+        -1.2302209536582291,
+        1.8094777414392083,
+        1.534753133655476
+      ],
+      "yaw": 1.5542377019894684,
+      "pitch": -0.16243011901187596,
+      "roll": 0.05064412039975675,
+      "lens_mm": 25.982291434008165
+    }
+  },
+  "key_diagnostics": {
+    "8398": {
+      "before_rms_px": 19.579907942751507,
+      "after_rms_px": 11.776190858008466,
+      "before_max_px": 42.36809855535603,
+      "after_max_px": 26.536588088785948,
+      "converged": true,
+      "evaluations": 9,
+      "before_holdout_jamb_error_px": -53.15131157049274,
+      "after_holdout_jamb_error_px": -9.133667333951507,
+      "predictions_design": {
+        "warm_left_bottom": [
+          526.731705955607,
+          209.62715643447723
+        ],
+        "warm_right_bottom": [
+          775.5110159975859,
+          223.38788905005322
+        ],
+        "panel_rail_joint": [
+          265.70268758182806,
+          197.84329848889013
+        ],
+        "aperture_far_x": 120.46090393492825,
+        "aperture_far_x_at50": 112.43316633302425,
+        "aperture_near_x": 870.3974135902264,
+        "aperture_near_x_at50": 907.1855214661953
+      }
+    },
+    "8416": {
+      "before_rms_px": 16.610580077021897,
+      "after_rms_px": 6.903769031270511,
+      "before_max_px": 36.708901553195915,
+      "after_max_px": 15.974136955414451,
+      "converged": true,
+      "evaluations": 9,
+      "before_holdout_jamb_error_px": -48.31176390919282,
+      "after_holdout_jamb_error_px": -14.025982762562833,
+      "predictions_design": {
+        "warm_left_bottom": [
+          538.0129315222928,
+          205.84783843162256
+        ],
+        "warm_right_bottom": [
+          825.3252524904619,
+          220.68729673405477
+        ],
+        "panel_rail_joint": [
+          237.81083620105233,
+          193.38671269150257
+        ],
+        "aperture_far_x": 75.28789931764354,
+        "aperture_far_x_at50": 63.98700861871858,
+        "aperture_near_x": 940.2317994354983,
+        "aperture_near_x_at50": 979.6234387964424
+      }
+    },
+    "8436": {
+      "before_rms_px": 20.062039843367824,
+      "after_rms_px": 6.9849920413455235,
+      "before_max_px": 43.13688419757119,
+      "after_max_px": 13.657893992525942,
+      "converged": true,
+      "evaluations": 9,
+      "before_holdout_jamb_error_px": -24.445302376894986,
+      "after_holdout_jamb_error_px": -5.9983961619645925,
+      "predictions_design": {
+        "warm_left_bottom": [
+          540.171053003737,
+          203.152255716213
+        ],
+        "warm_right_bottom": [
+          834.1038166002204,
+          218.35454981820038
+        ],
+        "panel_rail_joint": [
+          233.35144431188172,
+          190.39494696974918
+        ],
+        "aperture_far_x": 67.51523668329035,
+        "aperture_far_x_at50": 56.000801919017704,
+        "aperture_near_x": 951.4817246245243,
+        "aperture_near_x_at50": 991.2560908975959
+      },
+      "rejected_unconstrained_terminal_camera": {
+        "location": [
+          -0.7468587579234872,
+          2.1417574300007525,
+          1.3583290492573934
+        ],
+        "yaw": 1.6264184836333064,
+        "pitch": -0.1371621401640024,
+        "roll": 0.0617350016952669,
+        "lens_mm": 23.4442802484564
+      },
+      "constrained_terminal_evaluations": 4,
+      "terminal_location_and_roll_held": true
+    }
+  },
+  "last_camera_reframe_finishes": 8420,
+  "combined_before_rms_px": 18.75664684860136,
+  "combined_after_rms_px": 8.92543113174883,
+  "visual_gate_pass": false,
+  "original_metric_camera_recovered": false
+}

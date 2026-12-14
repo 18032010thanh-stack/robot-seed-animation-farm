@@ -1,0 +1,70 @@
+{
+  "schema": "gravity-next-actual-requests/1",
+  "source_only_checkpoint": true,
+  "not_dispatched": [
+    {
+      "family": "office_r19",
+      "source_sha256": "a0721c8216fa391f6dfd067f1dd4f5343cfe8f61ee541a131f31a1892a26f932",
+      "runtime_files": 25,
+      "proposal": "research/office_r19/controller_proposal.json",
+      "frames": [
+        330,
+        332,
+        326,
+        335
+      ],
+      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "G1": false,
+      "G2": false,
+      "G3": false
+    },
+    {
+      "family": "cleaner_reverse_v1",
+      "source_sha256": "8f9177e10bdcc4445f1161aeb43a0f6eeafbaa56ce09f01190255af53ad17c69",
+      "runtime_files": 24,
+      "proposal": "research/cleaner_reverse_v1/controller_proposal.json",
+      "frames": [
+        8398,
+        8416,
+        8436
+      ],
+      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "G1": false,
+      "G2": false,
+      "G3": false
+    },
+    {
+      "family": "insert_floor_r09",
+      "source_sha256": "5eb9fd655fe711d8597fb7c9d4694defc6f4e89a399ff03eb1519a1736cab436",
+      "runtime_files": 11,
+      "proposal": "research/insert_floor_r09/controller_proposal.json",
+      "frames": [
+        8118,
+        8130,
+        8137,
+        8143
+      ],
+      "status": "FROZEN_NATIVE_BUILD_ONLY_WAITING_RUNNER_ALLOCATION",
+      "G1": false,
+      "G2": false,
+      "G3": false
+    }
+  ],
+  "runner_budget": 4,
+  "existing_allocations": [
+    {
+      "run_id": 49239952227,
+      "remaining_render_max_parallel": 1
+    },
+    {
+      "run_id": 49245535131,
+      "max_parallel": 1
+    },
+    {
+      "run_id": 49247796282,
+      "max_parallel": 2
+    }
+  ],
+  "policy": "Pending render matrices may start at any time; do not over-allocate. Continue independent source and QA while queued. Publish a new render request only after a completed batch wave releases capacity.",
+  "final_approved_frames": 0
+}
