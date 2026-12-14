@@ -5,9 +5,9 @@
   "request": "G_V1_PHASE2_FOURTH10_SHARED_SUPPORT_FLOOR_AND_LANDSCAPE",
   "request_source_sha256": "130a50aefe56b42288cb290c2ee286dae6686eb8ade03627630e78714d431eab",
   "expected_frame_count": 10,
-  "verified_native_frame_count": 4,
-  "status": "PARTIAL_ACTUALS_REMAINING_JOBS_PENDING",
-  "exact_shot_frame_coverage": false,
+  "verified_native_frame_count": 10,
+  "status": "ALL_ACTUALS_VERIFIED_VISUAL_REVIEW_COMPLETED_NOT_FINAL",
+  "exact_shot_frame_coverage": true,
   "zip_crc_and_artifact_sha_verified": true,
   "png_source_commit_native_scene_bindings_verified": true,
   "native_sources": {
@@ -75,25 +75,91 @@
       ],
       "commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
       "visual_status": "NOT_FINAL"
+    },
+    {
+      "file": "b003.zip",
+      "sha256": "6ba474d269522b022087aa7e5652bed455824ac93e36c29b558e364651cd125c",
+      "bytes": 53521668,
+      "artifact_id": 16734692793,
+      "frames": [
+        7962,
+        7969,
+        8117,
+        21714,
+        21715,
+        34014
+      ],
+      "shot_frames": [
+        [
+          "G_CITY_OPTICS_R02_F034014",
+          34014
+        ],
+        [
+          "G_CUP_R14_DIAGNOSTIC_F7962",
+          7962
+        ],
+        [
+          "G_CUP_R14_DIAGNOSTIC_F7969",
+          7969
+        ],
+        [
+          "G_MOUNTAIN_IMPACT_NATIVE_R02",
+          21714
+        ],
+        [
+          "G_MOUNTAIN_IMPACT_NATIVE_R02",
+          21715
+        ],
+        [
+          "G_RISE_FLOOR_R13_F008117",
+          8117
+        ]
+      ],
+      "source_sha256": "130a50aefe56b42288cb290c2ee286dae6686eb8ade03627630e78714d431eab",
+      "native_source_ids": [
+        "40adfe4f4750ca03c70498b47bf3c688a9748e52e8c062d990f7830d1e1ab0e2",
+        "bfd0952a26794ee26e066533ba7b7d099cf10dd94d510c2e4f41d0ca05ae18b2",
+        "ca853d587740a3df55ad76f1a4130ae709d9cc8b17702c4ba9c6f84ae145e203",
+        "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c"
+      ],
+      "commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
+      "visual_status": "NOT_FINAL"
     }
   ],
   "frames": [
     {
-      "shot": "G_MOUNTAIN_LANDSCAPE_V1_F021646",
-      "frame": 21646,
-      "artifact_id": 16730600694,
-      "png_sha256": "598feafcdabb7e0328156e44b5ffd9f19f685627470763d276249f059da2fb19",
-      "bytes": 2278982,
-      "native_source_sha256": "32aab7909ca6ad2ad568a5730d0a031148a3bcdc4574d4adfcb8dc8877d389aa",
-      "native_receipt_sha256": "fbbb98b639b1fbb74388874e548d3ee187a229dcc51f909cbb8fff4d28f9d111",
+      "shot": "G_CUP_R14_DIAGNOSTIC_F7962",
+      "frame": 7962,
+      "artifact_id": 16734692793,
+      "png_sha256": "1aed472f34c8225958eaf7c2c49004aeccd5d64c2b7bacd23c0576b9eea9fc5c",
+      "bytes": 2276262,
+      "native_source_sha256": "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c",
+      "native_receipt_sha256": "4692dc6a02d09112a859b5b84237ac4188422853411639a3fd42df6e16557cda",
       "actual_source_comparison_viewed": true,
+      "reviewer": "root",
       "G1": false,
       "G2": false,
       "G3": false,
-      "saved_scene_sha256": "d049a665e187e2b2f08e8ad4a9c74e85b7d3b76ff2d4fee79db310bc6ed695a1",
-      "build_seconds": 7.741369672000019,
-      "render_seconds": 81.59475777899999,
-      "saved_scene_replay_maximum_error": 0.0
+      "saved_scene_sha256": "e2aa203127b59d9ddf7c3394ed43998bce6ac645988d1e41ba62fa580cb3af7d",
+      "build_seconds": 86.16336394900009,
+      "render_seconds": 19.826914889000022
+    },
+    {
+      "shot": "G_CUP_R14_DIAGNOSTIC_F7969",
+      "frame": 7969,
+      "artifact_id": 16734692793,
+      "png_sha256": "a571b5ae24ce189096aa169b4da29adba52a8171f72dff7151fd9d95d62840dd",
+      "bytes": 2259790,
+      "native_source_sha256": "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c",
+      "native_receipt_sha256": "430886152b8616dfb493c60204b7c2cb72110465378d91711f0b29f5da56ae79",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "saved_scene_sha256": "e2aa203127b59d9ddf7c3394ed43998bce6ac645988d1e41ba62fa580cb3af7d",
+      "build_seconds": 1.145385497999996,
+      "render_seconds": 19.885042989
     },
     {
       "shot": "G_RISE_FLOOR_R13_F008058",
@@ -104,6 +170,7 @@
       "native_source_sha256": "bfd0952a26794ee26e066533ba7b7d099cf10dd94d510c2e4f41d0ca05ae18b2",
       "native_receipt_sha256": "fe6df156f46befa97e1d3fa6b61dc296e968461b28ad3f1fca3406d8346106df",
       "actual_source_comparison_viewed": true,
+      "reviewer": "root",
       "G1": false,
       "G2": false,
       "G3": false,
@@ -119,11 +186,83 @@
       "native_source_sha256": "bfd0952a26794ee26e066533ba7b7d099cf10dd94d510c2e4f41d0ca05ae18b2",
       "native_receipt_sha256": "61164da72eb28edc65446e31d159032c865f15d223a8e2c906529c63a8a15063",
       "actual_source_comparison_viewed": true,
+      "reviewer": "root",
       "G1": false,
       "G2": false,
       "G3": false,
       "build_seconds": 35.48921273099998,
       "render_seconds": 39.46066198699998
+    },
+    {
+      "shot": "G_RISE_FLOOR_R13_F008117",
+      "frame": 8117,
+      "artifact_id": 16734692793,
+      "png_sha256": "fb875dbb5b804e13b658e828b6e29f458ede63a4a1d5465bed5c3cc4c7911144",
+      "bytes": 2471743,
+      "native_source_sha256": "bfd0952a26794ee26e066533ba7b7d099cf10dd94d510c2e4f41d0ca05ae18b2",
+      "native_receipt_sha256": "ce2b12ae70133407b7f543dc7bb71540626bd8e5855e98655656b18392cec2c5",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "build_seconds": 33.02897744200004,
+      "render_seconds": 38.834615996000025
+    },
+    {
+      "shot": "G_MOUNTAIN_LANDSCAPE_V1_F021646",
+      "frame": 21646,
+      "artifact_id": 16730600694,
+      "png_sha256": "598feafcdabb7e0328156e44b5ffd9f19f685627470763d276249f059da2fb19",
+      "bytes": 2278982,
+      "native_source_sha256": "32aab7909ca6ad2ad568a5730d0a031148a3bcdc4574d4adfcb8dc8877d389aa",
+      "native_receipt_sha256": "fbbb98b639b1fbb74388874e548d3ee187a229dcc51f909cbb8fff4d28f9d111",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "saved_scene_sha256": "d049a665e187e2b2f08e8ad4a9c74e85b7d3b76ff2d4fee79db310bc6ed695a1",
+      "build_seconds": 7.741369672000019,
+      "render_seconds": 81.59475777899999
+    },
+    {
+      "shot": "G_MOUNTAIN_IMPACT_NATIVE_R02",
+      "frame": 21714,
+      "artifact_id": 16734692793,
+      "png_sha256": "e5ec55e0dadce46d512005362e03914aa86296a15c78b2f2fc4666352bcaad14",
+      "bytes": 1062186,
+      "native_source_sha256": "40adfe4f4750ca03c70498b47bf3c688a9748e52e8c062d990f7830d1e1ab0e2",
+      "native_receipt_sha256": "e0312c0eac9d8b69d26ab5294d501a5105d1a167c3c36c5e1800d3f59f6ce922",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": true,
+      "G2": false,
+      "G3": false,
+      "saved_scene_sha256": "baa93b4723b4c5120a5ff0b999634f0f999cc5def6fe3eb820c1ad24afb562bf",
+      "build_seconds": 0.13868810100007067,
+      "render_seconds": 3.369067546999986,
+      "local_image_review": "ACCEPT_WITH_MINOR_RIDGE_MICRODETAIL_DIFFERENCES",
+      "local_image_evidence": "qa/phase2_mountain_impact_r02_actual_review.json"
+    },
+    {
+      "shot": "G_MOUNTAIN_IMPACT_NATIVE_R02",
+      "frame": 21715,
+      "artifact_id": 16734692793,
+      "png_sha256": "b6065eb56ca086013fd26b32870ecc6237cd1b02d0f4eff46351623e7b288cf0",
+      "bytes": 1099686,
+      "native_source_sha256": "40adfe4f4750ca03c70498b47bf3c688a9748e52e8c062d990f7830d1e1ab0e2",
+      "native_receipt_sha256": "1337e19dc0f7e0c7d290248355aa3802e3f5b1fde144922a00a4a59154d2481d",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": true,
+      "G2": false,
+      "G3": false,
+      "saved_scene_sha256": "baa93b4723b4c5120a5ff0b999634f0f999cc5def6fe3eb820c1ad24afb562bf",
+      "build_seconds": 0.13868810100007067,
+      "render_seconds": 3.1639605689999826,
+      "local_image_review": "ACCEPT_WITH_MINOR_RIDGE_MICRODETAIL_DIFFERENCES",
+      "local_image_evidence": "qa/phase2_mountain_impact_r02_actual_review.json"
     },
     {
       "shot": "G_MOUNTAIN_LANDSCAPE_V1_F021735",
@@ -134,13 +273,30 @@
       "native_source_sha256": "32aab7909ca6ad2ad568a5730d0a031148a3bcdc4574d4adfcb8dc8877d389aa",
       "native_receipt_sha256": "97b653ecb05e2d817dbfdab71ed3c089735c18c4eb0f0fc970730a1f646de7a7",
       "actual_source_comparison_viewed": true,
+      "reviewer": "root",
       "G1": false,
       "G2": false,
       "G3": false,
       "saved_scene_sha256": "2717be5729ee7667603b88ba613f8e44af1e6e94b54454e282f0449a21a3c16d",
       "build_seconds": 7.862712606000002,
-      "render_seconds": 99.706867282,
-      "saved_scene_replay_maximum_error": 0.0
+      "render_seconds": 99.706867282
+    },
+    {
+      "shot": "G_CITY_OPTICS_R02_F034014",
+      "frame": 34014,
+      "artifact_id": 16734692793,
+      "png_sha256": "e6a7eb476eb31945fef619d290cee813b2bccaebac838a5673f0517d782eeb6c",
+      "bytes": 1981007,
+      "native_source_sha256": "ca853d587740a3df55ad76f1a4130ae709d9cc8b17702c4ba9c6f84ae145e203",
+      "native_receipt_sha256": "8eaa2df614b7c849b5e2b3aa2aa55f8409024e98a75d8969ab329d917ae13807",
+      "actual_source_comparison_viewed": true,
+      "reviewer": "root",
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "saved_scene_sha256": "30956ba8087face0246b5b23b8fafda005e0dfaf1c1d11867527b978a55f9ca3",
+      "build_seconds": 1.9020296159999361,
+      "render_seconds": 8.548239655999964
     }
   ],
   "final_approved_frames": 0,

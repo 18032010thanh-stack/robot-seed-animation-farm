@@ -1,6 +1,6 @@
 {
   "schema": "gravity-next-actual-requests/1",
-  "source_only_checkpoint": true,
+  "source_only_checkpoint": false,
   "not_dispatched": [
     {
       "family": "office_r19",
@@ -13,11 +13,12 @@
         326,
         335
       ],
-      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
+      "status": "DISPATCHED_REQUEST07_QUEUED",
       "G1": false,
       "G2": false,
       "G3": false,
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864
     },
     {
       "family": "cleaner_reverse_v1",
@@ -46,11 +47,12 @@
         8137,
         8143
       ],
-      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
+      "status": "DISPATCHED_REQUEST07_QUEUED",
       "G1": false,
       "G2": false,
       "G3": false,
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864
     },
     {
       "family": "cup_r17_diagnostic",
@@ -61,11 +63,12 @@
         7975,
         7969
       ],
-      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
+      "status": "DISPATCHED_REQUEST07_QUEUED",
       "G1": false,
       "G2": false,
       "G3": false,
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864
     },
     {
       "family": "chamber_window_r2",
@@ -76,11 +79,12 @@
         8376,
         8397
       ],
-      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
+      "status": "DISPATCHED_REQUEST07_QUEUED",
       "G1": false,
       "G2": false,
       "G3": false,
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864
     },
     {
       "family": "mountain_post_r02",
@@ -91,11 +95,39 @@
         21720,
         21735
       ],
-      "status": "IN_REQUEST07_AWAITING_PUSH_RUN_ID",
+      "status": "DISPATCHED_REQUEST07_QUEUED",
       "G1": false,
       "G2": false,
       "G3": false,
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES"
+      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864
+    },
+    {
+      "family": "cleaner_corridor_r02",
+      "proposal": "research/cleaner_corridor_r02/controller_proposal.json",
+      "frames": [
+        8356,
+        8316,
+        8371
+      ],
+      "source_sha256": "ad08fd061e835ea9382fa750485284891dfd8edebd58b4bb1b2ee503bc677839",
+      "status": "FROZEN_READY_AWAITING_RENDER_CAPACITY",
+      "G1": false,
+      "G2": false,
+      "G3": false
+    },
+    {
+      "family": "rise_r12_full60_motion",
+      "proposal": "research/rise_r12_motion/controller_proposal.json",
+      "frames": [
+        8058,
+        8117
+      ],
+      "source_sha256": "067c68c1438982c1c1e38a643cb68d4b89c5a6014d3ec4fd02196a7855c9ed42",
+      "status": "FROZEN_READY_AWAITING_RENDER_CAPACITY",
+      "G1": false,
+      "G2": false,
+      "G3": false
     }
   ],
   "runner_budget": 4,
@@ -106,13 +138,22 @@
     },
     {
       "run_id": 49247796282,
-      "max_parallel": 2
+      "max_parallel": 1,
+      "remaining_batches": [
+        "b002"
+      ],
+      "original_matrix_limit": 2
     },
     {
-      "request": "G_V1_PHASE2_SEVENTH14_FROZEN_REPAIR_CANARIES",
+      "run_id": 49253507864,
+      "max_parallel": 1
+    },
+    {
+      "request": "G_V1_PHASE2_EIGHTH_CUP41_MOTION",
       "max_parallel": 1
     }
   ],
   "policy": "Pending render matrices may start at any time; do not over-allocate. Continue independent source and QA while queued. Publish a new render request only after a completed batch wave releases capacity.",
-  "final_approved_frames": 0
+  "final_approved_frames": 0,
+  "motion_dispatch_decision": "Use one currently free allocation for CUP41 now; RISE60 uses next released allocation. The earlier combined101 draft is superseded and was never dispatched."
 }

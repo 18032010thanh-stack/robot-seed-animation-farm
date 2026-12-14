@@ -1,0 +1,173 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2; V1 fixed corridor and shared45-bone cleaner R02 native art",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-CLEANER-CORRIDOR-R02-CyclesCPU16-1080p-ACTUAL-DRIVEN-ART-REPAIR-NOT-FINAL",
+  "source_sha256": "ad08fd061e835ea9382fa750485284891dfd8edebd58b4bb1b2ee503bc677839",
+  "shared_dependencies": [
+    "native_canvas.py",
+    "render_config.json",
+    "research/cleaner_character_r02/__init__.py",
+    "research/cleaner_character_r02/character.py",
+    "research/cleaner_character_r02/head.py",
+    "research/cleaner_character_r02/props.py",
+    "research/cleaner_character_r02/source_closure.json",
+    "research/cleaner_character_r02/source_identity.py",
+    "research/cleaner_character_r02/support.py",
+    "research/cleaner_corridor_r02/actor_staging.py",
+    "research/cleaner_corridor_r02/entry.py",
+    "research/cleaner_corridor_r02/environment.py",
+    "research/cleaner_corridor_r02/integration_contract.json",
+    "research/cleaner_corridor_v1/camera_fit.json",
+    "research/cleaner_corridor_v1/environment.py",
+    "research/mountain_landscape_v1/geometry.py",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py",
+    "research/cleaner_corridor_r02/source_closure.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 480,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "G_CLEANER_CORRIDOR_R02_F008356",
+      "frames": [
+        8356,
+        8356
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_r02/entry.py"
+      ],
+      "seconds_per_frame": 180,
+      "startup_seconds": 100,
+      "reason": "shared profile skull/nose/jaw-collar/cloth and finite pane bands",
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CLEANER_CORRIDOR_R02_F008316",
+      "frames": [
+        8316,
+        8316
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_r02/entry.py"
+      ],
+      "seconds_per_frame": 180,
+      "startup_seconds": 100,
+      "reason": "whole silhouette, visible grips/arms, canonical shaft and chamber wear",
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_CLEANER_CORRIDOR_R02_F008371",
+      "frames": [
+        8371,
+        8371
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/cleaner_corridor_r02/entry.py"
+      ],
+      "seconds_per_frame": 180,
+      "startup_seconds": 100,
+      "reason": "rounded shaft tip/glass accent and late hidden-hand regression",
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/cleaner_corridor_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ],
+  "full_primary_native_scope": [
+    8316,
+    8375
+  ],
+  "reverse_environment_diagnostic_scope": [
+    8398,
+    8436
+  ],
+  "excluded_source_range": [
+    8376,
+    8397
+  ],
+  "render_cost_estimate_status": "V1_actual82\u201387s/frame;R02_build69.43s;candidate render cost unbenchmarked",
+  "visual_status": "FROZEN_NATIVE_REPLAY_VERIFIED_ACTUAL_G1_G2_G3_UNPASSED",
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "priority_order": [
+    8356,
+    8316,
+    8371
+  ],
+  "known_motion_blocker": {
+    "frame": 8355,
+    "L_wrist_target_clamp_m": 0.007389587128713515,
+    "scope": "transition source timing/pose unpassed; canaries are not full60 approval"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "ACTUAL_TWO_KEYS_REVIEWED_LOCAL_OWNERSHIP_GAIN_NON_APPROVED",
+  "frames_reviewed": [
+    7962,
+    7969
+  ],
+  "source_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "R14": {
+    "source_sha256": "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c",
+    "run_id": "49239952227",
+    "commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
+    "artifact_id": 16734692793,
+    "artifact_sha256": "6ba474d269522b022087aa7e5652bed455824ac93e36c29b558e364651cd125c"
+  },
+  "R12": {
+    "source_sha256": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
+    "run_id": "49232599805",
+    "commit": "35df9100bd61793ad468e539ed245a6084db1cd8"
+  },
+  "actual_frame_evidence": [
+    {
+      "frame": 7962,
+      "source_png_sha256": "691597698cfffb25cf97b574cf0ed97278e3df242ddf453410429de03d3d27ca",
+      "r12_png_sha256": "8288a5bb3ae5afd915b7eb942a799ae944bc964258380c47debc8b6916d71597",
+      "r14_png_sha256": "1aed472f34c8225958eaf7c2c49004aeccd5d64c2b7bacd23c0576b9eea9fc5c",
+      "changed_native_pixels": 7459,
+      "changed_native_bounds_exclusive_px": [
+        982,
+        712,
+        1471,
+        1080
+      ],
+      "r14_source_sha256": "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c",
+      "native_receipt_commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
+      "native_receipt_run_id": "49239952227",
+      "strict_head_gate": false,
+      "strict_physical_gate": false,
+      "render_seconds_R14": 19.826914889000022,
+      "render_seconds_R12": 20.01007040999997,
+      "r14_saved_scene_sha256": "e2aa203127b59d9ddf7c3394ed43998bce6ac645988d1e41ba62fa580cb3af7d",
+      "original_strict_R14_gate_pass": false
+    },
+    {
+      "frame": 7969,
+      "source_png_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+      "r12_png_sha256": "a8a7eadc258ced070634251aeed63db47f2b7a76e78e458833ff97a4d9235c74",
+      "r14_png_sha256": "a571b5ae24ce189096aa169b4da29adba52a8171f72dff7151fd9d95d62840dd",
+      "changed_native_pixels": 688,
+      "changed_native_bounds_exclusive_px": [
+        861,
+        835,
+        1322,
+        1057
+      ],
+      "r14_source_sha256": "f9d08d79af7d858906461547aa47fa8a35a189d9d0c494f5f28f359c6c83b58c",
+      "native_receipt_commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
+      "native_receipt_run_id": "49239952227",
+      "strict_head_gate": false,
+      "strict_physical_gate": false,
+      "render_seconds_R14": 19.885042989,
+      "render_seconds_R12": 20.025885320999976,
+      "r14_saved_scene_sha256": "e2aa203127b59d9ddf7c3394ed43998bce6ac645988d1e41ba62fa580cb3af7d",
+      "original_strict_R14_gate_pass": false
+    }
+  ],
+  "actual_gains": [
+    "F7962 near forearm inner boundary now continues to the wrist instead of losing its upper portion to the crossing arm sheet.",
+    "F7962 stray far-arm stroke inside lower head is shortened but remains visible.",
+    "F7969 near-arm ownership improves over a small boundary region; the difference is minor at native viewing scale."
+  ],
+  "retained_actual_failures": [
+    "F7962 black arm stroke still intrudes visibly into uninterrupted source head.",
+    "Restored F7962 wrist junction is still heavy; overall arm and sleeve staging differ from the source.",
+    "Repeated broad hands, closed wrists, palm/finger shape and compact source pose remain unresolved.",
+    "Head/neck design, bowl form/rim, warm lighting and room layout remain visibly different."
+  ],
+  "regression_observation": "No broad new appearance regression established in these two actual images; newly revealed wrist junction remains a design concern, and other views/intermediate motion are untested.",
+  "pixel_difference_policy": "RGBA any-channel differences, exclusive maximum box coordinates; all pixels outside each box are byte-identical. Not a source similarity score.",
+  "recommendation": "Retain demonstrated shared-support ownership method and historical proof. Do not promote R14, silently merge it into frozen R18, relax failed clearance gates, or run another depth sweep. Head/forearm boundary and hand design remain separate visible causes.",
+  "head_clearance_gate_pass": false,
+  "physical_construction_gate_pass": false,
+  "original_strict_R14_gate_pass": false,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "new_scene_builds": 0,
+  "new_render_calls": 0,
+  "local_render_calls": 0,
+  "reference_pixels_in_git": 0,
+  "runtime_changes": 0
+}

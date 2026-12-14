@@ -1,0 +1,43 @@
+{
+  "schema": "gravity-actual-visual-review/1",
+  "frame": 34014,
+  "evidence": {
+    "shot": "G_CITY_OPTICS_R02_F034014",
+    "frame": 34014,
+    "artifact_id": 16734692793,
+    "png_sha256": "e6a7eb476eb31945fef619d290cee813b2bccaebac838a5673f0517d782eeb6c",
+    "bytes": 1981007,
+    "native_source_sha256": "ca853d587740a3df55ad76f1a4130ae709d9cc8b17702c4ba9c6f84ae145e203",
+    "native_receipt_sha256": "8eaa2df614b7c849b5e2b3aa2aa55f8409024e98a75d8969ab329d917ae13807",
+    "actual_source_comparison_viewed": true,
+    "reviewer": "root",
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "saved_scene_sha256": "30956ba8087face0246b5b23b8fafda005e0dfaf1c1d11867527b978a55f9ca3",
+    "build_seconds": 1.9020296159999361,
+    "render_seconds": 8.548239655999964
+  },
+  "run_id": 49239952227,
+  "commit": "be34ed3a0707a22222eefd365baa12fa3bab7826",
+  "status": "LOCAL_ROUND_CORE_GAIN_HALO_RAYS_AND_SCENE_UNPASSED",
+  "observed": [
+    "The old opaque six-petal light is removed. A compact round white core is now close to the intended family.",
+    "The broad faint halo is substantially too weak/narrow, and thin rays are too short and differently oriented.",
+    "Inherited trees remain coarse faceted gold clumps, crater rocks too clean and geometric, and facades too regular."
+  ],
+  "decision": "Retain independent raw-render halo/streak routing and round-core construction; one bounded radiance/filter-support correction can target the remaining optics. Do not approve the full scene or change unrelated assets through the optics patch.",
+  "technical_cause_under_review": [
+    "R02 base emission2 with tiny high-radiance glint feeds limited scatter energy; author-selected values require actual review.",
+    "R02 did not specify glare iterations; installed Blender4.3.2 default is3, allowed2..5. Any next identity must record iterations explicitly."
+  ],
+  "technical_sources": [
+    "https://docs.blender.org/api/4.3/bpy.types.CompositorNodeGlare.html",
+    "https://docs.blender.org/manual/en/4.3/compositing/types/filter/glare.html"
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "final_approved_frames": 0,
+  "no_local_recompositing_as_render": true
+}
