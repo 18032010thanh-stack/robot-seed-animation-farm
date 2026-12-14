@@ -88,11 +88,11 @@
     "new_volumetric_diagnostics_are_not_final_routes": true
   },
   "next": [
-    "Complete isolated RISE/CUP/OFFICE/INSERT shared-cause repairs and native build-only checks.",
-    "Dispatch exact affected risk keys on GitHub; inspect source-synchronous native outputs and repair regressions.",
-    "Render full60 RISE,41 CUP,46 OFFICE and26 INSERT only when major shared defects improve; validate actual motion.",
-    "Promote only passed modules and implement every remaining actual shot by the existing resource dependency plan.",
-    "Assemble all34015frames with permitted audio and complete3 comprehensive QA rounds."
+    "Inspect actual17 GitHub risk keys at their exact source frames, repair common causes and regressions.",
+    "Evaluate source-ready CUP41,RISE return122,OFFICE actor and final-plaza environment with bounded exact risk keys; no sparse proof is scene acceptance.",
+    "Render continuous60RISE/41CUP/46OFFICE/26INSERT only after major graphics defects improve; then verify actual movement.",
+    "Use passed families to implement every remaining real scene in the production index.",
+    "Assemble34015 native frames, preserve exact permitted private audio data/timing, and complete3 full-film QA rounds."
   ],
   "open_limits": [
     "Zero final-approved frames/scenes; full film unproduced; no full-film QA round passed.",
@@ -142,7 +142,7 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "QUEUED_PLAN_NO_RUNNER_ASSIGNED",
+    "status": "PLAN_VERIFIED_RENDER_BATCHES_QUEUED",
     "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS",
     "exact_frame_count": 17,
     "native_sources": {
@@ -167,9 +167,13 @@
     "run": 49225425777,
     "commit": "7eaf806180fcc3ae5b0ba486d85a104d4b01147d",
     "job": 151436562520,
-    "last_observed_at": "2026-12-14T13:26:04.685808+07:00",
-    "runner_name": "",
-    "started_steps": 0
+    "last_observed_at": "2026-12-14T13:38:57.613495+07:00",
+    "plan_artifact_id": 16722534957,
+    "plan_lock_id": "a01334fd474288f6ee8a712d6a8761fcb7b3d844cb318a67dbfa65ca4404a0df",
+    "plan_matches_local": true,
+    "plan_completed_at": "2026-12-14T06:31:39Z",
+    "planned_batches": 15,
+    "max_parallel": 4
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -206,7 +210,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-14T13:26:04.685808+07:00",
+  "updated_at": "2026-12-14T13:38:57.613495+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -393,18 +397,83 @@
     "commit": "6ed67f989b811f763d31127c8b0cd654eaf0631f"
   },
   "phase2_followup_candidates": {
-    "office_actor": "research/office_actor_r16_art/native_build_receipt.json",
-    "office_actor_status": "46 states save/reload exact; source bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd; needs actual F350/F332 images",
-    "camera_spatial": "research/chamber_camera_spatial_r11/spatial_path_receipt.json",
-    "camera_spatial_status": "Bounded probe improved numeric holdout but not converged or accepted; no production route",
-    "cup41": "Implementation and saved-scene replay repair ongoing in isolated folder",
-    "rise_return122": "Implementation ongoing in isolated folder",
-    "final_city": "Environment-only build ongoing; early camera and character/FX remain open"
+    "office_actor": {
+      "entry": "research/office_actor_r16_art/entry.py",
+      "source_sha256": "bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd",
+      "scope": [
+        309,
+        354
+      ],
+      "native_replay_frames": 46,
+      "actual_images_reviewed": 0
+    },
+    "cup41": {
+      "entry": "research/cup_r11_sequence/entry.py",
+      "source_sha256": "5bda8a4e99e7adee3c7fafc7ca0dc72e90ec125dc5b9809e0f10da0057e9e126",
+      "scope": [
+        7954,
+        7994
+      ],
+      "native_replay_frames": 41,
+      "contact_failure_keys": [
+        7962,
+        7969
+      ],
+      "native_receipt": "research/cup_r11_sequence/native_build_receipt.json",
+      "actual_images_reviewed": 0
+    },
+    "rise_return122": {
+      "entry": "research/rise_return_r12/entry.py",
+      "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+      "scope": [
+        8144,
+        8265
+      ],
+      "native_rig_camera_frames": 122,
+      "native_art_replay_frames": [
+        8144,
+        8158,
+        8197,
+        8220,
+        8235,
+        8240,
+        8265
+      ],
+      "built_source_sha256": "ff874929638cb266e85c1650f436674f92378c82baa5f6eb8458f6d6c5cdca66",
+      "packaging_only_delta": "research/rise_return_r12/packaging_revision.json",
+      "maximum_joint_ray_residual_m": 0.23396,
+      "actual_images_reviewed": 0
+    },
+    "final_city_environment": {
+      "entry": "research/city_plaza_v1/entry.py",
+      "source_sha256": "2d7cac21b6882a311b8ebce87bd058722220140575c1a245d01215e9ca5eae6a",
+      "scope": [
+        33894,
+        34014
+      ],
+      "native_camera_replay_frames": 121,
+      "diagnostic_first_key": 34014,
+      "primary_actor_present": false,
+      "early_camera_maximum_error_px": 188.53,
+      "actual_images_reviewed": 0
+    },
+    "downward_camera": {
+      "receipt": "research/chamber_camera_spatial_r11/spatial_path_receipt.json",
+      "status": "BOUNDED_NUMERIC_PROBE_NOT_ACCEPTED_NO_RUNTIME_CHANGE"
+    },
+    "private_master_mux": {
+      "entry": "tools/mux_private_master.py",
+      "preflight": "qa/phase2_private_mux_preflight.json",
+      "full_master_mux_executed": false
+    }
   },
   "runner_availability_probe": {
-    "purpose": "One independent ubuntu24 scheduling diagnostic; original ubuntu22 plan remains queued and untouched",
+    "purpose": "Independent ubuntu24 job confirmed actual runner availability after delayed allocation; no native source or images changed",
     "workflow": ".github/workflows/gravity-runner-probe.yml",
     "rendered_frames": 0,
-    "status": "PENDING_PUSH"
+    "status": "COMPLETED_SUCCESS",
+    "run": 49226990347,
+    "job": 151441646186,
+    "completed_at": "2026-12-14T06:34:50Z"
   }
 }

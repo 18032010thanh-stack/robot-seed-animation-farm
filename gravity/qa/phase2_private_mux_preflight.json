@@ -1,0 +1,23 @@
+{
+  "status": "IMPLEMENTED_PREFLIGHT_ONLY_FULL_PICTURE_NOT_YET_AVAILABLE",
+  "tool": "tools/mux_private_master.py",
+  "peer_review": "Read-only independent review found missing exact PTS validation and missing binding to the verified original soundtrack; both corrected.",
+  "checks": {
+    "sparse17_frame_lock_rejected": true,
+    "exact34015_presentation_pts_and_negative_b_frame_dts_accepted": true,
+    "duplicate_pts_rejected": true,
+    "altered_audio_payload_rejected": true,
+    "clipped2942_sample_audio_tail_rejected": true,
+    "current_private_audio_matches_original_packet_config_payload_timing_padding_endpoints": true
+  },
+  "full_master_mux_executed": false,
+  "quality_gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false
+  },
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_audio_tail_seconds": "1471/22050",
+  "private_audio_evidence": "qa/phase2_audio_preservation.json",
+  "public_media_uploads": 0
+}

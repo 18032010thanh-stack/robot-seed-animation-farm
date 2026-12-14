@@ -1,0 +1,36 @@
+{
+  "schema": "gravity.v1.rise_return.r12.packaging_revision.v1",
+  "status": "PACKAGING_ONLY_PY_COMPILE_PASSED_NO_NATIVE_REBUILD",
+  "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+  "previous_built_source_sha256": "ff874929638cb266e85c1650f436674f92378c82baa5f6eb8458f6d6c5cdca66",
+  "previous_native_receipt": "native_receipt.json",
+  "previous_native_receipt_sha256": "4d3420159fbe18259dae84170be6f9101ae55c7ab1858667b8fd32dc87fd117c",
+  "changed_runtime_files": [
+    "research/rise_return_r12/entry.py"
+  ],
+  "entry_previous_sha256": "be9ba7d59f6f401dd0cc6750bf1022bae1ba42045f3debf4560ddc84eb65e7b7",
+  "entry_current_sha256": "76c9986e9cfc2c08d9327ba0e555c1881995c3bc1019691f9e00abd46084ae9e",
+  "runtime_changes": [
+    "Actual output directory uses outputs/volume-<sid16>.",
+    "Standalone native_receipt.json is written only for build-only runs; each F receipt embeds structural and validation context.",
+    "Every F receipt includes external_reference_images:0.",
+    "Saved scene SHA256 is included when a scene is saved."
+  ],
+  "validation": {
+    "command": "python -m py_compile gravity/research/rise_return_r12/entry.py",
+    "exit_code": 0,
+    "all_other_41_runtime_source_files_unchanged": true,
+    "native_receipt_preserved_byte_for_byte": true,
+    "blender_rebuild_performed": false,
+    "render_calls": 0
+  },
+  "visual_gates": {
+    "G1_graphics": false,
+    "G2_motion": false,
+    "G3_complete_video": false
+  },
+  "limits": [
+    "The existing saved/reopened native replay belongs to previous_built_source_sha256.",
+    "This packaging-only revision does not claim a new Blender replay or visual approval."
+  ]
+}

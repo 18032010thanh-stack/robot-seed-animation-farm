@@ -28,5 +28,55 @@
       }
     }
   ],
-  "intended_use": "Private final mux after GitHub picture assembly; no source audio in repository"
+  "intended_use": "Private final mux after GitHub picture assembly; no source audio in repository",
+  "source_bound_packet_verification": {
+    "status": "EXACT_MATCH_WITH_VERIFIED_ORIGINAL_AUDIO",
+    "current_ffmpeg_decoder": {
+      "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "build_text_sha256": "4d1ef871a0241a5e6ca4da6a39e18b3ec0c05b4b58e127d95b7a388ba2039e3a",
+      "threads": 1
+    },
+    "audio": {
+      "codec_name": "aac",
+      "profile": "LC",
+      "sample_rate": "44100",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "time_base": "1/44100",
+      "start_pts": 0,
+      "duration_ts": 50004992,
+      "initial_padding": 0,
+      "extradata_hash": "SHA256:cabb50233fa5538a610abfe04caaa74502e99d0bbee694f437026906bf1f1568",
+      "nb_frames": "48833",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "start_seconds": "0",
+      "duration_seconds": "12501248/11025",
+      "end_seconds": "12501248/11025"
+    },
+    "packets": {
+      "count": 48833,
+      "payload_sequence_sha256": "e3614b29a00bee526d5fdddebe688199f9b165a39322b80abbcf2cef2dff0103",
+      "relative_timing_sha256": "5f56d742ece9c75a444fddd287165668bf3ad19914045559767ecd70eb6b31a4",
+      "padding_side_data_sha256": "3e541346e140792cc62b22028c02c95495e6f1eef388aec912da3cd124c505ad",
+      "first_pts_seconds": "0",
+      "first_dts_seconds": "0",
+      "end_seconds": "12501248/11025",
+      "duration_sum_seconds": "12501248/11025",
+      "noncontiguous_pts_boundaries": 0,
+      "negative_pts_count": 0,
+      "skip_samples_total": 0,
+      "discard_padding_total": 0,
+      "packets_with_side_data": 0
+    },
+    "expected_video": {
+      "frames": 34015,
+      "fps": "30",
+      "duration_seconds": "6803/6",
+      "audio_tail_seconds": "1471/22050",
+      "audio_tail_sample_frames": "2942"
+    },
+    "listening_qa": "NOT_PERFORMED",
+    "visual_sync_qa": "NOT_PERFORMED"
+  }
 }
