@@ -1,0 +1,27 @@
+name: Gravity runner availability probe
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [.github/workflows/gravity-runner-probe.yml]
+permissions: {}
+concurrency:
+  group: gravity-runner-availability-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ubuntu24_availability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record actual hosted-runner availability
+        run: |
+          python3 - <<'PY'
+          import datetime, json, platform
+          print(json.dumps({
+              'purpose': 'One bounded scheduling diagnostic for queued Gravity render',
+              'runner': 'ubuntu-24.04',
+              'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'system': platform.platform(),
+              'rendered_frames': 0,
+              'changes_to_native_source': 0,
+          }))
+          PY

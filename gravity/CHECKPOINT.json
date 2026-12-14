@@ -75,7 +75,8 @@
     "extended_v1_recovery": "Five original V1 staging artifact ZIPs,46 payload members+5receipts archived in verified draft release480282683; reference media excluded. Legacy Cairo/PIL outputs remain evidence only, not native final renders.",
     "actual_r10m": "All60 native frames and4 native animated chunk scenes hash verified; GitHub clip60frames2.0s1080p30 verified. All3 earlier R10C keys decode identically. All60 source/native frames reviewed; boundaries/events stable, no new P0 observed. P1 art/contact/room and head timing at8066 remain open.",
     "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627→0.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open.",
-    "actual_r10e": "Completed9 exact keys, run49101821377; POST_R09 audit finds warm-seam/shoulder/room defects. Full60 unchanged R10E remains on hold."
+    "actual_r10e": "Completed9 exact keys, run49101821377; POST_R09 audit finds warm-seam/shoulder/room defects. Full60 unchanged R10E remains on hold.",
+    "phase2_audio_preservation": "Copied AAC source bitstream privately; decoded PCM SHA256 agrees exactly. qa/phase2_audio_preservation.json. Subjective listening and final mux remain open."
   },
   "production_manifest": "production_manifest.json",
   "production_state": {
@@ -141,7 +142,7 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "SOURCE_FROZEN_PREFLIGHT_PASSED_PENDING_PUSH",
+    "status": "QUEUED_PLAN_NO_RUNNER_ASSIGNED",
     "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS",
     "exact_frame_count": 17,
     "native_sources": {
@@ -162,7 +163,13 @@
       "G_RISE_R11_F008107": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
       "G_RISE_R11_F008108": "760c69161e31b1655f99309df2e6fbf21a77250d3c85b6f21c663253b649e1ed",
       "G_CUP_R11_ART_F7975": "7591b49ab4242382b1d839af85a4260a586a91be8299db400a0ecd6e04a8ed8f"
-    }
+    },
+    "run": 49225425777,
+    "commit": "7eaf806180fcc3ae5b0ba486d85a104d4b01147d",
+    "job": 151436562520,
+    "last_observed_at": "2026-12-14T13:26:04.685808+07:00",
+    "runner_name": "",
+    "started_steps": 0
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -199,7 +206,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-14T13:09:38.537116+07:00",
+  "updated_at": "2026-12-14T13:26:04.685808+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -231,30 +238,6 @@
     "status": "TIMING_REDUCES_NUMERIC_ROOM_RESIDUALS_BUT_SPATIAL_PATH_OR_TRACKING_STILL_UNRESOLVED",
     "runtime_changed": false,
     "gates_passed": false
-  },
-  "queued_render": {
-    "revision": "RISE_R10E_COMMON_SECTION_FLOOR_9KEY_CANARY",
-    "frames": [
-      8058,
-      8066,
-      8070,
-      8087,
-      8098,
-      8099,
-      8107,
-      8108,
-      8117
-    ],
-    "source_sha256": "6acb269bde8ec7ecd76ef672486d9349b5897b9b52b1f54d80f2b26116913981",
-    "status": "IN_PROGRESS_NOT_QUEUED",
-    "run": 49101821377,
-    "native_evidence": "qa/r10e_integrated_native.json",
-    "freeze_receipt": "qa/r10e_freeze.json",
-    "lock_id": "0074bbf2477ffe2b9ea2263636548db0606a7ae69dcd47f3b680de664cb856ae",
-    "plan_id": "b526403e7b270491e67ecef8adb9799c144b31ad6cb7c7f6c7a7c5b20ca1a8b0",
-    "estimated_wall_seconds": 705,
-    "estimate_is_not_a_completion_promise": true,
-    "commit": "6ed67f989b811f763d31127c8b0cd654eaf0631f"
   },
   "isolated_office_r14": {
     "snapshot": "research/office_r14/snapshot_manifest.json",
@@ -384,5 +367,44 @@
     "source_reference_private": true,
     "final_gates_unchanged": true,
     "first_request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS"
+  },
+  "queued_render_previous": {
+    "revision": "RISE_R10E_COMMON_SECTION_FLOOR_9KEY_CANARY",
+    "frames": [
+      8058,
+      8066,
+      8070,
+      8087,
+      8098,
+      8099,
+      8107,
+      8108,
+      8117
+    ],
+    "source_sha256": "6acb269bde8ec7ecd76ef672486d9349b5897b9b52b1f54d80f2b26116913981",
+    "status": "IN_PROGRESS_NOT_QUEUED",
+    "run": 49101821377,
+    "native_evidence": "qa/r10e_integrated_native.json",
+    "freeze_receipt": "qa/r10e_freeze.json",
+    "lock_id": "0074bbf2477ffe2b9ea2263636548db0606a7ae69dcd47f3b680de664cb856ae",
+    "plan_id": "b526403e7b270491e67ecef8adb9799c144b31ad6cb7c7f6c7a7c5b20ca1a8b0",
+    "estimated_wall_seconds": 705,
+    "estimate_is_not_a_completion_promise": true,
+    "commit": "6ed67f989b811f763d31127c8b0cd654eaf0631f"
+  },
+  "phase2_followup_candidates": {
+    "office_actor": "research/office_actor_r16_art/native_build_receipt.json",
+    "office_actor_status": "46 states save/reload exact; source bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd; needs actual F350/F332 images",
+    "camera_spatial": "research/chamber_camera_spatial_r11/spatial_path_receipt.json",
+    "camera_spatial_status": "Bounded probe improved numeric holdout but not converged or accepted; no production route",
+    "cup41": "Implementation and saved-scene replay repair ongoing in isolated folder",
+    "rise_return122": "Implementation ongoing in isolated folder",
+    "final_city": "Environment-only build ongoing; early camera and character/FX remain open"
+  },
+  "runner_availability_probe": {
+    "purpose": "One independent ubuntu24 scheduling diagnostic; original ubuntu22 plan remains queued and untouched",
+    "workflow": ".github/workflows/gravity-runner-probe.yml",
+    "rendered_frames": 0,
+    "status": "PENDING_PUSH"
   }
 }
