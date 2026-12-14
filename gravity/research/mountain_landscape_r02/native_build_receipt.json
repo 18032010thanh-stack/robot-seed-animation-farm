@@ -1,0 +1,470 @@
+{
+  "version": "GRAVITY_V1_MOUNTAIN_LANDSCAPE_R02_NATIVE_CURVED_CLOUDS_AND_CROWNS",
+  "source_sha256": "37e93c29a55f0bd641371204efb3ac9d7026c9d49b08744e3ca03753f4921c20",
+  "base_source_sha256": "32aab7909ca6ad2ad568a5730d0a031148a3bcdc4574d4adfcb8dc8877d389aa",
+  "commit": "local-build-only",
+  "run_id": null,
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_closure_file_count": 13,
+  "runtime": "4.3.2",
+  "renderer": "CYCLES",
+  "device": "CPU",
+  "samples": 16,
+  "size": [
+    1920,
+    1080
+  ],
+  "picture_fps": 30,
+  "implemented_animation_scopes": [
+    [
+      21646,
+      21713
+    ],
+    [
+      21716,
+      21744
+    ]
+  ],
+  "changed_visual_scope": [
+    21646,
+    21713
+  ],
+  "excluded_source_frames": [
+    21714,
+    21715
+  ],
+  "native_baked_frames": 97,
+  "saved_scene_sha256": "7dc7179c82198b5ea7816fd5f2471043fb1391e56bba83883a8ae4a0a0327dec",
+  "native_live_geometry_attributes_sha256": "7145568ff53e8531a5dede13847b0873f7c09370664b207edb5cdeba0480fe97",
+  "native_material_graph_sha256": "fae4d4d9e67c99ecd2a40678d8246ac89f1bace024eb077406c28ced09c8d029",
+  "saved_scene_replay_maximum_error": 0.0,
+  "saved_live_geometry_equal": true,
+  "saved_material_graph_equal": true,
+  "build_seconds": 30.4279970839998,
+  "baseline_preservation": {
+    "pre_core_maximum_error": 0.0,
+    "post_original_objects_material_sockets_and_fields_maximum_error": 0.0,
+    "post_states_checked": 29,
+    "pre_states_checked": 68,
+    "post_soil_material_values_checked_in_every_state": true,
+    "permitted_pre_changes": [
+      "two soil base RGB values",
+      "seven old cloud visibility flags"
+    ],
+    "added_object_count": 47,
+    "old_geometry_sha256": "edc94452be58a989056be822c827f83a6bf480bf827c495421cd6520cae22e10",
+    "old_geometry_unchanged": true
+  },
+  "saved_baseline_preservation": {
+    "pre_core_maximum_error": 0.0,
+    "post_original_objects_material_sockets_and_fields_maximum_error": 0.0,
+    "post_states_checked": 29,
+    "pre_states_checked": 68,
+    "post_soil_material_values_checked_in_every_state": true,
+    "permitted_pre_changes": [
+      "two soil base RGB values",
+      "seven old cloud visibility flags"
+    ],
+    "added_object_count": 47
+  },
+  "repair": {
+    "soil": {
+      "MOUNTAIN forest soil": {
+        "native_RGB_node": "RGB",
+        "pre_base_hex": "293d66",
+        "pre_base_linear": [
+          0.02217388479338738,
+          0.046665086336880095,
+          0.13286832155381798,
+          1.0
+        ],
+        "restored_post_base_linear": [
+          0.06480326503515244,
+          0.09530746936798096,
+          0.18116424977779388,
+          1.0
+        ],
+        "heat_mix_and_field_untouched": true
+      },
+      "MOUNTAIN bare gullies": {
+        "native_RGB_node": "RGB",
+        "pre_base_hex": "2b3f67",
+        "pre_base_linear": [
+          0.024157632448504756,
+          0.04970656598412723,
+          0.13563332965520566,
+          1.0
+        ],
+        "restored_post_base_linear": [
+          0.1441284716129303,
+          0.12213877588510513,
+          0.19806931912899017,
+          1.0
+        ],
+        "heat_mix_and_field_untouched": true
+      }
+    },
+    "canopy": {
+      "independent_seed": 22021646,
+      "placement_step_world": 1.04,
+      "new_crown_count": 18012,
+      "native_mesh_batches": 23,
+      "new_vertices": 594396,
+      "new_polygons": 540360,
+      "radius_range_world": [
+        0.32322706018046693,
+        0.5099850481709665
+      ],
+      "height_range_world": [
+        0.5041844818140986,
+        1.079999136603644
+      ],
+      "summed_bounding_circle_footprint_world2": 11127.710381147592,
+      "summed_bounding_circle_footprint_is_not_union_or_image_coverage": true,
+      "boundary_rejections": 182,
+      "grove_density_rejections": 3428,
+      "old_forest_vertices_or_attributes_changed": 0,
+      "new_crowns_centre_and_eight_perimeter_probes_inside_bare_channels": 0,
+      "new_layer_visible_source_scope": [
+        21646,
+        21713
+      ],
+      "post_impact_layer_hidden": true,
+      "visual_density_approval": false
+    },
+    "clouds": {
+      "mesh_objects": 24,
+      "vertices": 5448,
+      "polygons": 2772,
+      "finite_world_depths": [
+        949.55,
+        950.0,
+        1069.55,
+        1070.0,
+        1140.0,
+        1147.0,
+        1150.0,
+        1200.0,
+        1210.0,
+        1250.0,
+        1279.55,
+        1280.0,
+        1300.0,
+        1310.0,
+        1510.0,
+        1540.0,
+        1600.0
+      ],
+      "analytic_bend_width_limits": {
+        "MOUNTAIN R02 upper left open upper strand": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 upper left open inner strand": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 upper left broken lower tongue": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 middle left open tongue": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 middle left upper fragment": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 upper right offscreen sweep": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 long right upper wisp": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 long right open lower wisp": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 far left faint drift": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        },
+        "MOUNTAIN R02 right mid faint drift": {
+          "samples": 0,
+          "minimum_width_ratio": 1.0
+        }
+      },
+      "converted_curve_geometry_is_fully_in_mesh_digest": true,
+      "camera_parented_objects": 0,
+      "raster_inputs": 0,
+      "groups": [
+        {
+          "role": "summit rear lobe bank",
+          "design_center_px": [
+            935,
+            515
+          ],
+          "design_width_px": 730,
+          "design_height_unit_px": 175,
+          "world_y": 950,
+          "world_depth": 26
+        },
+        {
+          "role": "upper right lobe bank",
+          "design_center_px": [
+            1635,
+            414
+          ],
+          "design_width_px": 760,
+          "design_height_unit_px": 145,
+          "world_y": 1280,
+          "world_depth": 32
+        },
+        {
+          "role": "lower right lobe bank",
+          "design_center_px": [
+            1630,
+            565
+          ],
+          "design_width_px": 740,
+          "design_height_unit_px": 118,
+          "world_y": 1070,
+          "world_depth": 27
+        },
+        {
+          "role": "upper left open upper strand",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1150,
+          "world_depth": 14
+        },
+        {
+          "role": "upper left open inner strand",
+          "open_native_path": true,
+          "semantic_knots": 4,
+          "world_y": 1147,
+          "world_depth": 12
+        },
+        {
+          "role": "upper left broken lower tongue",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1140,
+          "world_depth": 13
+        },
+        {
+          "role": "middle left open tongue",
+          "open_native_path": true,
+          "semantic_knots": 6,
+          "world_y": 1300,
+          "world_depth": 12
+        },
+        {
+          "role": "middle left upper fragment",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1310,
+          "world_depth": 10
+        },
+        {
+          "role": "upper right offscreen sweep",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1250,
+          "world_depth": 13
+        },
+        {
+          "role": "long right upper wisp",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1200,
+          "world_depth": 12
+        },
+        {
+          "role": "long right open lower wisp",
+          "open_native_path": true,
+          "semantic_knots": 5,
+          "world_y": 1210,
+          "world_depth": 10
+        },
+        {
+          "role": "far left faint drift",
+          "open_native_path": true,
+          "semantic_knots": 4,
+          "world_y": 1540,
+          "world_depth": 8
+        },
+        {
+          "role": "right mid faint drift",
+          "open_native_path": true,
+          "semantic_knots": 4,
+          "world_y": 1510,
+          "world_depth": 8
+        }
+      ],
+      "pre_only_replacement": true,
+      "visual_cloud_approval": false
+    }
+  },
+  "source_image_inputs": 0,
+  "external_reference_images": 0,
+  "local_render_calls": 0,
+  "runtime_private_reference_reads": 0,
+  "native_all_97_states_saved_and_replayed": true,
+  "actual_R02_native_render_viewed": false,
+  "continuous_motion_compared": false,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "baseline_structural": {
+    "geometry": "true_world_space_native_meshes_curves_and_lights",
+    "mesh_objects": 314,
+    "vertices": 2300790,
+    "polygons": 2146054,
+    "curve_objects": 95,
+    "tree_structure": {
+      "trees": 67573,
+      "mountain_trees": 29176,
+      "base_trees": 38397,
+      "batches": 76,
+      "branch_whorls_per_tree": 3,
+      "native_trunks": 67573
+    },
+    "rock_body_fragments": 92,
+    "lifted_shelf_fragments": 86,
+    "airborne_native_shards": 34,
+    "cloud_setup_counts": [
+      7,
+      8
+    ],
+    "projection_probes_are_construction_values_not_visual_pass": true,
+    "camera_probes": [
+      {
+        "frame": 21646,
+        "location": [
+          0.0,
+          -190.0,
+          25.0
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          979.1116333007812,
+          458.62310886383057
+        ],
+        "descending_point_projection_px": [
+          1669.6557998657227,
+          -396.5841293334961
+        ]
+      },
+      {
+        "frame": 21690,
+        "location": [
+          0.0,
+          -190.0,
+          25.0
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          979.1116333007812,
+          458.62310886383057
+        ],
+        "descending_point_projection_px": [
+          1207.4697875976562,
+          103.48651170730591
+        ]
+      },
+      {
+        "frame": 21713,
+        "location": [
+          0.0,
+          -190.0,
+          25.0
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          979.1116333007812,
+          458.62310886383057
+        ],
+        "descending_point_projection_px": [
+          967.2045135498047,
+          309.6865439414978
+        ]
+      },
+      {
+        "frame": 21716,
+        "location": [
+          0.0,
+          -600.0,
+          24.0
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          966.1895370483398,
+          369.2969226837158
+        ],
+        "descending_point_projection_px": null
+      },
+      {
+        "frame": 21720,
+        "location": [
+          0.0,
+          -602.2157592773438,
+          24.22857093811035
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          966.166877746582,
+          370.5522608757019
+        ],
+        "descending_point_projection_px": null
+      },
+      {
+        "frame": 21735,
+        "location": [
+          0.0,
+          -630.2587280273438,
+          25.08571434020996
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          965.8935928344727,
+          380.33316135406494
+        ],
+        "descending_point_projection_px": null
+      },
+      {
+        "frame": 21744,
+        "location": [
+          0.0,
+          -640.0,
+          25.600000381469727
+        ],
+        "lens_mm": 50.0,
+        "intact_summit_construction_projection_px": [
+          965.8042144775391,
+          384.0914511680603
+        ],
+        "descending_point_projection_px": null
+      }
+    ],
+    "external_images": [],
+    "excluded_graphic_frames": [
+      21714,
+      21715
+    ],
+    "python_frame_handlers": 0
+  },
+  "known_open": [
+    "R02 is build-only until its genuine GitHub images arrive. No graphics, likeness, motion or continuity gate passes from native save/replay.",
+    "The real clearings are preserved. Their unlit dark-blue soil and existing timed warm response are a source-grounded material hypothesis, not a measured image-color match.",
+    "Broad additional native conifer crowns repair the authored footprint budget; their actual screen coverage, trunk detail, overlap, silhouette and render cost need comparison at21646 and21713.",
+    "Finite curved lobe banks and open wind paths replace only the seven old PRE cloud objects' visibility. Semantic cloud shapes are manually authored; edge softness, precise scale and source motion remain unapproved.",
+    "All original POST geometry, material values, camera, shock/clearance/heat fields and event timing remain unchanged. This repair does not approve the inherited destruction construction.",
+    "No sky palette, compositor, exposure, global light energy, meteor trajectory, mountain profile or bare-channel function is retuned here; inherited mismatches in these components remain open.",
+    "The full97 saved states are a native animation completeness check. No continuous97-frame native clip has been rendered or compared, and graphic21714/21715 still belong to their independent frozen entry.",
+    "CPU cost may grow from the additional broad crown meshes; two actual sparse keys must measure it before production chunk expansion."
+  ]
+}

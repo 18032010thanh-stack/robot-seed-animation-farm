@@ -1,0 +1,366 @@
+{
+  "schema": "gravity-rejected-anatomical-design-study/1",
+  "status": "REJECTED_BEFORE_RENDER",
+  "baseline_source_sha256": "8c01d32c812fd079f33ee7672c89bbb8765f3df6f0c0d985adeee118c3cfd7c6",
+  "actual_image_basis": "qa/phase2_office_actor_r16_actual_review.json",
+  "cause": "The held arm rest was much longer than the opposite arm. Matching bilateral anatomical lengths materially improves lower-view elbow placement, but inherited staging/contact cannot support that coherent anatomy across the source views.",
+  "decision": "Neither candidate is a production runtime. Preserve existing R17 body-only candidate. No further scalar depth/pole/anatomy parameter sweep. Remaining repair requires one jointly designed anatomy, actor relationship and grasp frame with continuous motion and visible contact evidence.",
+  "rejected_hypotheses": [
+    {
+      "candidate": "ONE_FIXED_LEFT_ARM_REST_LENGTH_MATCH_TO_RIGHT_NO_DEPTH_OR_POLE_CHANGES",
+      "rest_design": {
+        "before_left": [
+          0.6307931339693188,
+          0.5889821549219545
+        ],
+        "right": [
+          0.45825761823043454,
+          0.35916571639219963
+        ]
+      },
+      "after_bind_lengths": {
+        "L": [
+          0.43812018632888794,
+          0.3421415686607361
+        ],
+        "R": [
+          0.4687637388706207,
+          0.3390185534954071
+        ]
+      },
+      "keys": [
+        {
+          "frame": 330,
+          "shoulder_px": [
+            556.1993408203125,
+            395.538067817688
+          ],
+          "elbow_px": [
+            582.6119041442871,
+            418.75709295272827
+          ],
+          "wrist_px": [
+            602.8791046142578,
+            436.4436435699463
+          ],
+          "joint_to_source_region_distance_px": 13.248592583965314,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.5477300374655556e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 0.5585053606381855,
+            "elbow_pole_prior_rad": 0.5585053606381855,
+            "capsule_head_minimum_margin_m": 0.016869152697704642,
+            "capsule_feasible_within_80degree_swing": true,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 350,
+          "shoulder_px": [
+            790.0809288024902,
+            321.50394916534424
+          ],
+          "elbow_px": [
+            810.7637786865234,
+            375.0283098220825
+          ],
+          "wrist_px": [
+            835.1447296142578,
+            372.1489691734314
+          ],
+          "joint_to_source_region_distance_px": 9.781431809537896,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.4654663765822917e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.1693705988362009,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": 0.0034568287992967003,
+            "capsule_feasible_within_80degree_swing": true,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 351,
+          "shoulder_px": [
+            813.6671447753906,
+            375.13169288635254
+          ],
+          "elbow_px": [
+            829.0213966369629,
+            423.6010980606079
+          ],
+          "wrist_px": [
+            856.2749290466309,
+            426.9143772125244
+          ],
+          "joint_to_source_region_distance_px": 9.086428515837328,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.5691083810054351e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": 0.000696342128955578,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 352,
+          "shoulder_px": [
+            834.1046333312988,
+            422.7801489830017
+          ],
+          "elbow_px": [
+            851.6817855834961,
+            463.83745193481445
+          ],
+          "wrist_px": [
+            875.4816055297852,
+            474.3945622444153
+          ],
+          "joint_to_source_region_distance_px": 7.849037885518702,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.2733245591256548e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.01672998063524389,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 353,
+          "shoulder_px": [
+            852.4098014831543,
+            464.42665815353394
+          ],
+          "elbow_px": [
+            875.0808334350586,
+            492.24056482315063
+          ],
+          "wrist_px": [
+            891.9893646240234,
+            512.2747993469238
+          ],
+          "joint_to_source_region_distance_px": 13.089106901010963,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.477798012294862e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.05612449497732547,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 354,
+          "shoulder_px": [
+            870.1018524169922,
+            500.03446340560913
+          ],
+          "elbow_px": [
+            889.9102592468262,
+            525.6394743919373
+          ],
+          "wrist_px": [
+            904.7216606140137,
+            544.3062973022461
+          ],
+          "joint_to_source_region_distance_px": 4.454520790725251,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.2733245591256548e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.05628579360692543,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.016732987135583577
+          }
+        }
+      ],
+      "input_sha256": "c50ca30a9df997912ff758875389902ab7476a87600c09dcc0434838786fed1c"
+    },
+    {
+      "candidate": "FIXED_BILATERAL_ARM_LENGTHS_PLUS_SOURCE_UNDERJAW_LATITUDE20_NO_DEPTH_OR_POLE_CHANGES",
+      "rest_design": {
+        "before_left": [
+          0.6307931339693188,
+          0.5889821549219545
+        ],
+        "right": [
+          0.45825761823043454,
+          0.35916571639219963
+        ]
+      },
+      "after_bind_lengths": {
+        "L": [
+          0.43812018632888794,
+          0.3421415686607361
+        ],
+        "R": [
+          0.4687637388706207,
+          0.3390185534954071
+        ]
+      },
+      "keys": [
+        {
+          "frame": 330,
+          "shoulder_px": [
+            559.1128921508789,
+            397.8518271446228
+          ],
+          "elbow_px": [
+            585.2245330810547,
+            421.6940474510193
+          ],
+          "wrist_px": [
+            605.2898597717285,
+            439.9303436279297
+          ],
+          "joint_to_source_region_distance_px": 10.543301445493661,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.5477300374655556e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 0.5585053606381855,
+            "elbow_pole_prior_rad": 0.5585053606381855,
+            "capsule_head_minimum_margin_m": 0.01220378627081823,
+            "capsule_feasible_within_80degree_swing": true,
+            "fixed_link_reach_error_m": 0.054911510954988585
+          }
+        },
+        {
+          "frame": 350,
+          "shoulder_px": [
+            790.0809288024902,
+            321.50394916534424
+          ],
+          "elbow_px": [
+            818.4379577636719,
+            376.98479890823364
+          ],
+          "wrist_px": [
+            841.8431854248047,
+            381.86317920684814
+          ],
+          "joint_to_source_region_distance_px": 15.858520891239282,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.4654663765822917e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 0.9075712110370514,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": 0.0034223832904060544,
+            "capsule_feasible_within_80degree_swing": true,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 351,
+          "shoulder_px": [
+            813.6671447753906,
+            375.13169288635254
+          ],
+          "elbow_px": [
+            832.4511337280273,
+            426.63313150405884
+          ],
+          "wrist_px": [
+            862.8227233886719,
+            436.6720390319824
+          ],
+          "joint_to_source_region_distance_px": 10.74534654215782,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.2733245591256548e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": 0.0013362139021589267,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 352,
+          "shoulder_px": [
+            834.1046333312988,
+            422.7801489830017
+          ],
+          "elbow_px": [
+            857.2416687011719,
+            464.3156147003174
+          ],
+          "wrist_px": [
+            881.6794395446777,
+            483.86203050613403
+          ],
+          "joint_to_source_region_distance_px": 3.7530027707689384,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.2733245591256548e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.036979870874844625,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 353,
+          "shoulder_px": [
+            856.1460113525391,
+            467.3303961753845
+          ],
+          "elbow_px": [
+            879.8684692382812,
+            498.4922790527344
+          ],
+          "wrist_px": [
+            897.6908683776855,
+            521.1681890487671
+          ],
+          "joint_to_source_region_distance_px": 6.770643191151275,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.477798012294862e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.07359126201629879,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.0
+          }
+        },
+        {
+          "frame": 354,
+          "shoulder_px": [
+            869.630069732666,
+            500.6525731086731
+          ],
+          "elbow_px": [
+            891.727180480957,
+            529.4399929046631
+          ],
+          "wrist_px": [
+            908.3779335021973,
+            550.649163722992
+          ],
+          "joint_to_source_region_distance_px": 2.7840835696043165,
+          "native_clavicle_length": 0.34091317653656006,
+          "maximum_link_error_m": 1.3073787047401808e-07,
+          "arm_clearance": {
+            "elbow_pole_swing_rad": 1.3962634015954636,
+            "elbow_pole_prior_rad": 0.0,
+            "capsule_head_minimum_margin_m": -0.0689232140222077,
+            "capsule_feasible_within_80degree_swing": false,
+            "fixed_link_reach_error_m": 0.05119931995041105
+          }
+        }
+      ],
+      "input_sha256": "a7a8403c2599776c9cbb0c958c2107b3086923a7a6a89309691b8b962fba4a17"
+    }
+  ],
+  "render_calls": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false
+}

@@ -1,0 +1,57 @@
+{
+  "status": "ACTUAL_F7975_REVIEWED_R13_HAND_COMPONENT_REJECTED_PENDING_COHERENT_CHART_REPAIR",
+  "frame": 7975,
+  "source_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_frame_sha256": "affb76ad6b9a8a05002b3e0c741abab4eec095267591a7becb3093c5eb33586d",
+  "R12": {
+    "source_sha256": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
+    "commit": "35df9100bd61793ad468e539ed245a6084db1cd8",
+    "run_id": "49232599805",
+    "png_sha256": "29b951787feb9f195449c10284f1caf9bc284629e759b05d3d78bc79210fb82c",
+    "render_seconds": 19.883566256999984
+  },
+  "R13": {
+    "source_sha256": "e992e108297c5997820d2a554e88d76bfa7746bb09306e1440e0b85936a366b7",
+    "commit": "8da4175a18efa79fa912720bf4b4ac64819158a6",
+    "run_id": "49237047838",
+    "png_sha256": "8b6e55e64de56c8e4d6fd1a28c7dc11e3a75ed41504bfbc07c7974e68a91ac4a",
+    "render_seconds": 27.60108090799997
+  },
+  "artifact": {
+    "id": 16730169951,
+    "sha256": "0c625e5b615fea0261f6908a00659098f8b63a0c24bec5ecf9a7db194296c7c0"
+  },
+  "native_R12_R13_pixel_diagnostic": {
+    "changed_pixels": 29930,
+    "changed_bounds_xyxy": [
+      894,
+      661,
+      1116,
+      896
+    ],
+    "mean_absolute_channel_difference": 0.4030859375,
+    "is_image_similarity_score": false
+  },
+  "actual_gains": [
+    "Near/far frontal outlines no longer repeat the same mitten shape.",
+    "The closed wrist-contour lines seen in R12 have been removed."
+  ],
+  "actual_failures": [
+    "Both hands have much longer internal finger-separator lines than the exact source; they reach roughly40\u201350px deeper than R12 into the palm.",
+    "The screen-left lower skin fill closes in an exposed triangular corner.",
+    "The screen-right skin fill ends in an exposed nearly horizontal cutoff near the wrist.",
+    "Open outline topology alone has not produced an anatomically coherent palm-to-wrist-to-sleeve transition."
+  ],
+  "approximate_visual_measurement_policy": "Separator-end differences are manual approximate observations under reference bloom; not recovered hidden MCP positions or independent numerical fidelity metrics.",
+  "protected_appearance_scope": "All R12/R13 pixels outside x894..1115,y661..895 inclusive are byte-identical. Inside that rectangle changed hand coverage can alter previously visible bowl/head pixels; this does not claim per-object image equality.",
+  "next_shared_cause": "The canonical chart fits caps while finger-base, palm and wrist/fill termination are authored independently. Repair one coherent chart and let actual sleeve coverage hide the terminating skin edge.",
+  "known_unresolved_construction": [
+    "R13 at7969 has99 inter-hand art crossings,97 opaque/opaque, in x1100..1104,y755..780. F7975 actual does not validate this region or resolve it.",
+    "Inherited R12 early arm/head physical construction failures remain open."
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "local_render_calls": 0,
+  "reference_pixels_in_git": 0
+}

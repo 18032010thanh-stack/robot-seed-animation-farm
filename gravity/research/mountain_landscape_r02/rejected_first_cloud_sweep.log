@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/entry.py", line 134, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/entry.py", line 78, in main
+    patch=patch_scene(scene,state)
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/entry.py", line 54, in patch_scene
+    cloud_objects,cloud_receipt=clouds.build(scene,collection)
+                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/clouds.py", line 155, in build
+    objects.append(wisp(scene,collection,name,knots,depth,thickness,materials))
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/clouds.py", line 100, in wisp
+    return volume(scene,collection,name,left+right[::-1],depth,thickness,materials)
+  File "/workspace/scratch/5c12038a128a/gravity_repo/gravity/research/mountain_landscape_r02/clouds.py", line 54, in volume
+    raise RuntimeError('Self-crossing semantic cloud outline: '+name)
+RuntimeError: Self-crossing semantic cloud outline: upper left open hook
+
+Error: script failed, file: 'research/mountain_landscape_r02/entry.py', exiting.
+Blender 4.3.2
+
+Blender quit

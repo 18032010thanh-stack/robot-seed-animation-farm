@@ -1,0 +1,157 @@
+{
+  "review": "GRAVITY_V1_OFFICE_R18_ACTUAL_326_330_PARTIAL_REVIEW_1",
+  "status": "LOCAL_GAINS_WITH_CEILING_EVENT_REGRESSION_FULL_SCENE_UNAPPROVED",
+  "scope": {
+    "viewed_actual_keys": [
+      326,
+      330
+    ],
+    "pending_request03_keys": [
+      316,
+      332
+    ],
+    "continuous_motion_reviewed": false,
+    "R17_standalone_actual_available": false,
+    "comparison": "exact source vs prior actual R16 vs actual combined R17/R18 candidate"
+  },
+  "provenance": {
+    "repository": "18032010thanh-stack/robot-seed-animation-farm",
+    "branch": "gravity-full-native-20261213",
+    "run_id": 49237047838,
+    "commit": "8da4175a18efa79fa912720bf4b4ac64819158a6",
+    "artifact_id": 16730468638,
+    "artifact_sha256": "4ddb781fe6aabf7352ab8680bc0fc35feb5b7ce1b5b1fd72be9bfbd9b288d86f",
+    "native_source_sha256": "83956cae86058cbe21d3b97425bfab26ee75d43547949d60a5136e6a0d6bd72a",
+    "previous_run_id": "49229697652",
+    "previous_commit": "e8b557e92ddd8cf9f492cca1a764bec72ff5b7aa",
+    "previous_native_source_sha256": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+    "reference_mp4_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+    "archive_and_source_bindings_verified_by_root": true,
+    "reviewer_png_receipt_hashes_checked": true
+  },
+  "frames": [
+    {
+      "frame": 326,
+      "global_seconds": 10.866666666666667,
+      "paths": {
+        "reference": "/workspace/scratch/5c12038a128a/work/qa_phase2_request03/REFERENCE_F000326.png",
+        "previous_actual_R16": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000326.png",
+        "candidate_actual_R18": "/workspace/scratch/5c12038a128a/work/github_third12/NATIVE_F000326.png"
+      },
+      "sha256": {
+        "reference": "26c4c4aaa42e7cbc2118cc9b71cc681d201a8d5787a83326d90c7c26b51d11b4",
+        "previous_actual_R16": "f2cb6631a120259f30aea406d61a3b7e499b737e7bd39c175daf1ba7813da37b",
+        "candidate_actual_R18": "d6e6e551e046b210daf17100b45de3e4bfc1858c7cea99196805721b543e864a"
+      },
+      "render_seconds": 21.027702492000003,
+      "native_blend_sha256": "725d261a4f7bb5fd2792b218652c3244e41a503b4587ee97e4145affff872414"
+    },
+    {
+      "frame": 330,
+      "global_seconds": 11.0,
+      "paths": {
+        "reference": "/workspace/scratch/5c12038a128a/work/qa_phase2_request03/REFERENCE_F000330.png",
+        "previous_actual_R16": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000330.png",
+        "candidate_actual_R18": "/workspace/scratch/5c12038a128a/work/github_third12/NATIVE_F000330.png"
+      },
+      "sha256": {
+        "reference": "a986f55f9d7c6671c9dfc9ec1acb0281e9f2a459a98c1a691e921226f4cd93b6",
+        "previous_actual_R16": "6611b4544c2692794bd722e0303e858524f87fb190bc1761afdc4a0f37fdd352",
+        "candidate_actual_R18": "351fead0244c5cb4fd5b5445389a3d68139282639a245252378143f9e83cec00"
+      },
+      "render_seconds": 20.01663413999998,
+      "native_blend_sha256": "9bf6400ef01a597e24e3278379f7d827095c78944fa7d20abe7f69a34cc7de59"
+    }
+  ],
+  "observed_gains": [
+    {
+      "id": "geometry_station_layout",
+      "keys": [
+        326,
+        330
+      ],
+      "finding": "Fewer, larger station groups and wider gaps reduce the prior dense picket-fence repetition. The foreground table, partition and right counter still retain the established broad camera composition. Repetition and source-specific furniture differences remain."
+    },
+    {
+      "id": "chair_supports",
+      "keys": [
+        326,
+        330
+      ],
+      "finding": "Native star bases/casters and chair support detail are visible instead of the prior largely unsupported repeated seats. Chairs remain boxy, pale and very uniform compared with source."
+    },
+    {
+      "id": "plant_prop_forms",
+      "keys": [
+        326,
+        330
+      ],
+      "finding": "Plant leaves now have narrower pointed/folded forms rather than the old broad polygon paddles. A local warm desktop-lamp pool is visibly distinct, and the right-counter small prop has a more cup-like silhouette. These are local gains, not a complete source prop match."
+    },
+    {
+      "id": "ceiling_shell_coverage",
+      "keys": [
+        326
+      ],
+      "finding": "The prior top-left triangular blue ceiling gap is absent, while the wrong broad slab remains removed. This is a structural coverage gain."
+    },
+    {
+      "id": "direct_receiver_coverage",
+      "keys": [
+        326,
+        330
+      ],
+      "finding": "Warm far-window apertures and cast floor patterns are now visible. The right-counter apron receives actual warm patches rather than staying uniformly unlit. Coverage alone does not certify the source shape or timing."
+    }
+  ],
+  "new_regressions_since_actual_R16": [
+    {
+      "id": "ceiling_event_ownership_and_timing",
+      "severity": "HIGH",
+      "keys": [
+        326,
+        330
+      ],
+      "finding": "F326 now has strong long warm ceiling stripes that are absent from the source and previous actual R16. At F330 the source and prior R16 have a broad diagonal fan associated with the actor event; R18 replaces it with shallower, nearly parallel window bands. The change removes a major source event silhouette.",
+      "attribution_limit": "R17 has not been rendered independently, so the observed revision delta is combined R17/R18. Source inspection localizes the relevant override without claiming an isolated R18 image experiment."
+    },
+    {
+      "id": "pre_event_counter_light",
+      "severity": "MEDIUM",
+      "keys": [
+        326
+      ],
+      "finding": "The new warm right-apron coverage is already conspicuous at F326, where the reference apron is predominantly subdued. It helps establish receiving geometry but does not yet match the reference temporal illumination."
+    }
+  ],
+  "remaining_legacy_or_unresolved": [
+    "The foreground cool worktop remains too broadly uniform; its source-specific cool pool and shadow boundary are not recovered by merely adding nonzero fixture weights.",
+    "The right wall lacks the source F330 angular highlight distribution; the native blue wall band remains broad and flat.",
+    "Station chairs, monitor backs and repeated distant props remain too uniform; the source has more varied orientation, dark upholstery/forms and clustered small counter props.",
+    "The city skyline/window pattern, corridor wear and material variation remain flatter and more regular than source.",
+    "The 40 sign and circular poster graphics still have source-specific proportion, tone and line differences inherited from earlier native art.",
+    "This R18 environment retains the earlier actor setup. The separate actor R16 art candidate is not integrated. Existing halo, anatomy, grip/costume and pose deficits remain; they are not new actor regressions caused by these two environment images.",
+    "Two still keys do not validate movement, full46 continuity, the331-333 fracture effect or audio."
+  ],
+  "code_grounded_common_cause": {
+    "files": [
+      "research/office_r17/illustrated_office.py",
+      "research/office_r18/illustrated_office.py"
+    ],
+    "facts": [
+      "R17 set_frame explicitly zeros the inherited Office event ceiling amount and hides the Floor1 slashes.",
+      "The replacement room-ceiling receiver shares the window/floor opacity level: .78 through324-328 and .90 at330.",
+      "R18 deliberately retains R17 LIGHT_ORIGIN for the room ceiling in both angular states. Other receivers switch between the new source-direction fields.",
+      "R18 angular phase remains0 through330, becomes1 at331-333, then returns0 at334."
+    ],
+    "inference": "The broad ceiling event and ordinary window/floor illumination have lost independent source timing and direction ownership. A global intensity change would sacrifice new useful floor/apron coverage while leaving the wrong fan shape.",
+    "next_action_after_remaining_keys": "Wait for actual316/332; preserve layout, structural ceiling coverage, caster/plant and local lamp gains. Then repair the ceiling event as a separately owned native light/receiver construction with proper scene depth, and evaluate other receivers without importing a screen-space mask."
+  },
+  "private_comparison_directory": "/workspace/scratch/5c12038a128a/office_evidence/r18_actual_326_330",
+  "public_source_images_added": false,
+  "production_edits_made_during_review": false,
+  "local_render_calls": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false
+}
