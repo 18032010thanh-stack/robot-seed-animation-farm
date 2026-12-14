@@ -81,3 +81,77 @@ archives. Source video/audio and source-containing comparisons remain private.
 
 Current truth: zero final-approved frames; full film incomplete. The execution
 does not stop at this plan or at an intermediate preview.
+
+
+## Phase 2 continuation — 2026-12-14
+
+The user explicitly confirmed Phase 2 on 2026-12-14 (Asia/Bangkok). Continue
+through implementation, GitHub rendering, repair and the actual final film
+without step approvals. The original foundation remains authoritative;
+`approved/POST_R09_AUDIT_TECHNICAL_SPEC.md` is the latest supplementary audit.
+Its historical “awaiting evaluation” text is retained verbatim; the current
+authorization is recorded here, separately from any visual acceptance.
+
+### Reconciled starting state
+
+Branch HEAD at takeover: `57649abc8ce4c46cadb0dc9007fc11c17db03812`.
+Completed actual scopes are OFFICE R15, run49104693415 (12 keys),
+RISE R10E, run49101821377 (9 keys), and CUP frozen F7975,
+run49102886827 (one key). Their success is technical evidence only.
+The old checkpoint's “in progress” entries were stale. No current full46
+OFFICE, full60 R10E or full41 CUP has a source-likeness and motion pass.
+
+### First integrated work packages
+
+| Package | Owner and source | Concrete change | Next actual evidence | Expansion dependency |
+| --- | --- | --- | --- | --- |
+| RISE | rise; research/rise_r11_art | Shared neck/shoulder and warm-seam ownership, retaining R10E finite hem, R10D head track and contact | Source-synchronous risk keys; then all60 F8058–8117 | Stable illustrative body/garment, room and FX for chamber scenes |
+| CUP | cup; research/cup_r11_* | Packed illustrated hand surfaces, joined shoulder/collar, head shading; retained fixed-length rig/prop construction | F7975 A/B first; then7962/69/75/7990/94 and full41 F7954–7994 | Bowl handling and view-aware upper body; no extrapolation from one frozen grasp |
+| OFFICE | office; research/office_r16_* | Asymmetric brush impact, slab visibility, furniture and event receiver lighting; preserve R15 world/camera/arm | Affected R15 keys plus both sides of cuts; then full46 F309–354 | Interior/city kit, contact staging, pane fracture and lighting events |
+| INSERT | integration; research/insert_r07 | Retain N9 native illustration and motion, correct bounded wrist/gray-strip ownership without reworking preserved art | F8126/F8137 first; then affected neighbors and full26 F8118–8143 | Join the actual RISE timeline; it is a shot-specific illustration route |
+| CAMERA | integration after initial candidates | Reuse retained F8266–8315 path/pose research, solve actual shot camera before adapting artwork | Real moving-camera source interval, not a turntable | Separate genuinely reusable modules from projection-specific artwork |
+
+All four first packages are isolated continuations. Source dependencies are
+frozen before the GitHub request; do not import old media or untested changes
+into a passed route. A saved still is not an animated scene. Geometry or replay
+validity alone cannot close G1/G2.
+
+### Full-film dependency order
+
+The existing `production_manifest.json` remains the authoritative892-record
+coverage index. It already contains23 blocks,25 resource groups and priority
+ranks; preserve its detailed observations and all frame ranges. Work is
+organized by reusable resources, without turning generic templates into
+completed shots.
+
+| Wave | Blocks / resources | Implementation dependency | Deliverable used in film |
+| --- | --- | --- | --- |
+| Chamber | B02–B06; adult/child protagonist, chamber, caretaker, force graphics | Approved pose/line/material modules; measured age and wardrobe changes | Every actual shot's pose, camera, dialogue/graphic events and damage state |
+| Medical escape | B07–B10; medical lab, guards, Vesper, corridor/shaft, gravity star | Character families plus lab/corridor coordinates; explicit prop/hand contacts | Scene-specific combat, destruction, rescue and exit shots |
+| City and speedster | B11–B14; city, sunset, trophy room, Flicker, speed and flight FX | City/world kit, distinct wardrobe/face, actual speed poses and transition timing | Source-specific home, street, forest, space and landing intervals |
+| Public confrontation | B15–B16; auditorium, crowd, Uplift, broadcast and gravity FX | Stage/audience geography, character identity, event/destruction state | Intact-to-damaged auditorium and recorded confrontation |
+| Daybreak and aftermath | B01,B17–B23; city, protagonist, Daybreak, broadcast, regeneration | Shared city/cast assets with independent framing and timing per shot | Cold open and reprise both retained; battle, confession and final pullback |
+| Full assembly | All0–34014 | Every shot route has actual G1/G2 evidence; licensed private audio | Exactly34,015 pictures at30fps,1920×1080 and complete permitted audio tail |
+
+The cold open and reprise are related content, not verified identical images.
+Do not reuse their rendered frames by a guessed time offset. Environment and
+prop work independent of an unresolved hand rig can proceed in parallel.
+Shot-level details must follow the frozen source map and exact reference.
+
+### Dispatch and quality decisions
+
+Reuse `control/renderctl.py` freeze/plan/cache/receipts/assembly. At most four
+render workers, pinned Blender4.3.2/Cycles and1920×1080/30fps. Combine independent
+keys in one request where useful; retain each entry's own dependency closure.
+Use measured build/render times for later chunk sizing. No broad render of a
+known bad common dependency, and no full re-render for a local change.
+
+Inspect images immediately, publish the actual proof privately to the user,
+and continue working. Two non-improving attempts on a cause trigger a method
+change. Large anatomy, silhouette, pose, camera, contact and lighting failures
+are repaired before propagation; small remaining details are tracked without
+blocking unrelated resources. Whole-film QA covers image detail, motion/contact,
+and complete continuity/AV, with actual evidence and affected-range repairs.
+
+Completion remains a verified full film. Planning coverage, a build, a preview,
+a valid MP4 or a green workflow is not the final deliverable.

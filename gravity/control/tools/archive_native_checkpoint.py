@@ -49,9 +49,10 @@ def verify_garment_cache_archive(path,artifact,source_id,commit):
         'cache_picture_ranges':{'rise':[8058,8117],'cup':[7954,7994]},'visual_status':'NOT_FINAL'}
 
 
-def verify_archive(path,artifact,source_id,commit):
+def verify_archive(path,artifact,source_id,commit,native_sources=None):
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     assert artifact.get('digest')=='sha256:'+digest,'Artifact digest mismatch'
+    permitted_sources=set(native_sources.values()) if native_sources is not None else {source_id}
     with zipfile.ZipFile(path) as archive:
         names=set(archive.namelist()); native={}; frames=[]
         for info in archive.infolist():
@@ -59,13 +60,14 @@ def verify_archive(path,artifact,source_id,commit):
             assert not name.startswith('/') and '..' not in parts,'Unsafe archive path'
             assert ((info.external_attr>>16)&0o170000)!=0o120000,'Symlink prohibited'
             allowed=(re.fullmatch(r'render_frames/(?:[0-9a-f]{64}(?:\.png|\.frame\.json)|batch_receipt\.json)',name)
-                     or re.fullmatch(r'outputs/volume-[0-9a-f]{16}/(?:F\d{6}\.json|[A-Za-z0-9_-]+\.blend)',name))
+                     or re.fullmatch(r'outputs/(?:volume|native-insert)-[0-9a-f]{16}/(?:F\d{6}\.json|[A-Za-z0-9_-]+\.blend)',name))
             assert allowed,'Unexpected non-native artifact member: '+name
-            if re.fullmatch(r'outputs/volume-[0-9a-f]{16}/F\d{6}\.json',name):
+            if re.fullmatch(r'outputs/(?:volume|native-insert)-[0-9a-f]{16}/F\d{6}\.json',name):
                 receipt=json.loads(archive.read(name))
-                assert receipt['source_sha256']==source_id and receipt['commit']==commit
+                assert receipt['source_sha256'] in permitted_sources and receipt['commit']==commit
+                assert parts[1].endswith(receipt['source_sha256'][:16]),'Native directory/source mismatch'
                 assert receipt['external_reference_images']==0
-                native[receipt['frame']]=receipt
+                native[(receipt['source_sha256'],receipt['frame'])]=receipt
             if name.endswith('.frame.json'):frames.append(json.loads(archive.read(name)))
         assert frames and native,'No verified native frames'
         pngs=set()
@@ -73,13 +75,15 @@ def verify_archive(path,artifact,source_id,commit):
             name='render_frames/'+frame['key']+'.png';pngs.add(name)
             data=archive.read(name);actual=hashlib.sha256(data).hexdigest()
             assert len(data)==frame['bytes'] and actual==frame['sha256']
-            assert native[frame['frame']]['png_sha256']==actual
+            expected_source=native_sources[frame['shot']] if native_sources is not None else source_id
+            assert native[(expected_source,frame['frame'])]['png_sha256']==actual
         assert pngs=={n for n in names if n.endswith('.png')},'Unreceipted image'
         assert any(n.endswith('.blend') for n in names),'Editable scene absent'
     return {'file':path.name,'sha256':digest,'bytes':path.stat().st_size,
-            'artifact_id':artifact['id'],'frames':sorted(native),
+            'artifact_id':artifact['id'],'frames':sorted({frame for _,frame in native}),
             'shot_frames':sorted([[f['shot'],f['frame']] for f in frames]),
-            'source_sha256':source_id,'commit':commit,'visual_status':'NOT_FINAL'}
+            'source_sha256':source_id,'native_source_ids':sorted({sid for sid,_ in native}),
+            'commit':commit,'visual_status':'NOT_FINAL'}
 
 
 def main():
@@ -91,6 +95,12 @@ def main():
     repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['GITHUB_RUN_ID']
     attempt=os.environ['GITHUB_RUN_ATTEMPT'];commit=os.environ['GITHUB_SHA']
     source_id=request['native_source_sha256']
+    native_sources=request.get('native_sources')
+    project=json.loads(Path('render-project.json').read_text())
+    if native_sources is not None:
+        assert isinstance(native_sources,dict) and set(native_sources)=={s['id'] for s in project['shots']},'Exact per-shot native source bindings required'
+        assert all(isinstance(v,str) and re.fullmatch(r'[0-9a-f]{64}',v) for v in native_sources.values()),'Invalid native source binding'
+        assert not request.get('prepare_garment_cache'),'Mixed-source garment cache is not supported'
     assert re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo)
     assert run.isdigit() and attempt.isdigit() and re.fullmatch(r'[0-9a-f]{64}',source_id)
     token=os.environ['GH_TOKEN'];prefix='https://api.github.com/repos/'+repo
@@ -127,14 +137,17 @@ def main():
             # Download signed storage URL without forwarding the GitHub token.
             with urllib.request.urlopen(location,timeout=60) as response,path.open('wb') as out:
                 while block:=response.read(1024*1024):out.write(block)
-            verifier=verify_garment_cache_archive if artifact['name']==cache_name else verify_archive
-            verified.append(verifier(path,artifact,source_id,commit));files.append(path)
-        project=json.loads(Path('render-project.json').read_text())
+            if artifact['name']==cache_name:
+                verified.append(verify_garment_cache_archive(path,artifact,source_id,commit))
+            else:
+                verified.append(verify_archive(path,artifact,source_id,commit,native_sources))
+            files.append(path)
         required={(s['id'],f) for s in project['shots'] for f in range(s['frames'][0],s['frames'][1]+1)}
         archived={(shot,frame) for row in verified for shot,frame in row['shot_frames']}
         manifest=folder/'NATIVE_CHECKPOINT.json'
         manifest.write_text(json.dumps({'status':'DRAFT_RESEARCH_CHECKPOINT_NOT_FINAL',
-            'run_id':run,'commit':commit,'source_sha256':source_id,'archives':verified,
+            'run_id':run,'commit':commit,'source_sha256':source_id,
+            'native_sources':native_sources,'archives':verified,
             'archive_scope':'current_run_and_attempt_new_native_artifacts_only',
             'requested_frame_receipts':len(required),'archived_frame_receipts':len(archived),
             'complete_requested_frame_coverage':archived==required,
