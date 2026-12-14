@@ -4,6 +4,7 @@ Only the explicit current request is archived. No reference media, comparisons,
 audio, arbitrary workspace files, or public release publication are accepted.
 """
 import hashlib
+import base64
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -13,6 +14,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+
+
+HTTP_PHASE = 'initialization'
+
+
+def checkpoint_request(opener, request, phase):
+    """Name the operation, never a signed URL or token, in failure evidence."""
+    global HTTP_PHASE
+    HTTP_PHASE = phase
+    return opener(request, timeout=60)
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -87,22 +98,12 @@ def verify_archive(path,artifact,source_id,commit,native_sources=None):
 
 
 def main():
-    request=json.loads(Path('render-request.json').read_text())
-    if request.get('archive_native_checkpoint') is not True:
-        print(json.dumps({'checkpoint_archive':'SKIPPED_NOT_REQUESTED'}));return
     if os.environ.get('GITHUB_ACTIONS')!='true':
         raise RuntimeError('Archive writes run only in the authorized GitHub workflow')
     repo=os.environ['GITHUB_REPOSITORY'];run=os.environ['GITHUB_RUN_ID']
     attempt=os.environ['GITHUB_RUN_ATTEMPT'];commit=os.environ['GITHUB_SHA']
-    source_id=request['native_source_sha256']
-    native_sources=request.get('native_sources')
-    project=json.loads(Path('render-project.json').read_text())
-    if native_sources is not None:
-        assert isinstance(native_sources,dict) and set(native_sources)=={s['id'] for s in project['shots']},'Exact per-shot native source bindings required'
-        assert all(isinstance(v,str) and re.fullmatch(r'[0-9a-f]{64}',v) for v in native_sources.values()),'Invalid native source binding'
-        assert not request.get('prepare_garment_cache'),'Mixed-source garment cache is not supported'
     assert re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repo)
-    assert run.isdigit() and attempt.isdigit() and re.fullmatch(r'[0-9a-f]{64}',source_id)
+    execution={'run_id':run,'attempt':attempt,'commit':commit}
     token=os.environ['GH_TOKEN'];prefix='https://api.github.com/repos/'+repo
     headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'gravity-native-checkpoint'}
@@ -110,8 +111,39 @@ def main():
         body=None if data is None else json.dumps(data).encode()
         h=dict(headers)
         if body is not None:h['Content-Type']='application/json'
-        with urllib.request.urlopen(urllib.request.Request(prefix+path,data=body,headers=h),timeout=60) as r:
+        verb='POST' if data is not None else 'GET'
+        with checkpoint_request(urllib.request.urlopen,urllib.request.Request(prefix+path,data=body,headers=h),verb+' '+path.split('?',1)[0]) as r:
             return json.load(r)
+    recovery_path=os.environ.get('GRAVITY_ARCHIVE_RECOVERY_CONFIG')
+    if recovery_path:
+        recovery=json.loads(Path(recovery_path).read_text())
+        assert set(recovery)=={'run_id','attempt','project_path','request_path'},'Unexpected recovery input'
+        run=str(recovery['run_id']);attempt=str(recovery['attempt'])
+        assert run.isdigit() and attempt.isdigit()
+        metadata=api('/actions/runs/'+run)
+        assert metadata['repository']['full_name']==repo
+        assert metadata['head_branch']=='gravity-full-native-20261213'
+        assert metadata['status']=='completed' and int(attempt)<=int(metadata['run_attempt'])
+        commit=metadata['head_sha'];assert re.fullmatch(r'[0-9a-f]{40}',commit)
+        def committed_json(path):
+            assert re.fullmatch(r'gravity/[A-Za-z0-9_-]+\.json',path),'Unsafe recovery input path'
+            blob=api('/contents/'+path+'?ref='+commit)
+            assert blob['type']=='file' and blob['encoding']=='base64'
+            return json.loads(base64.b64decode(blob['content'],validate=False))
+        project=committed_json(recovery['project_path'])
+        request=committed_json(recovery['request_path'])
+    else:
+        request=json.loads(Path('render-request.json').read_text())
+        project=json.loads(Path('render-project.json').read_text())
+    if request.get('archive_native_checkpoint') is not True:
+        print(json.dumps({'checkpoint_archive':'SKIPPED_NOT_REQUESTED'}));return
+    source_id=request['native_source_sha256']
+    native_sources=request.get('native_sources')
+    if native_sources is not None:
+        assert isinstance(native_sources,dict) and set(native_sources)=={s['id'] for s in project['shots']},'Exact per-shot native source bindings required'
+        assert all(isinstance(v,str) and re.fullmatch(r'[0-9a-f]{64}',v) for v in native_sources.values()),'Invalid native source binding'
+        assert not request.get('prepare_garment_cache'),'Mixed-source garment cache is not supported'
+    assert run.isdigit() and attempt.isdigit() and re.fullmatch(r'[0-9a-f]{64}',source_id)
     metadata=api('/actions/runs/'+run+'/artifacts?per_page=100')
     assert metadata['total_count']<=100,'Archive paging required'
     artifacts=[x for x in metadata['artifacts'] if re.fullmatch('gravity-frames-'+run+r'-b\d+-'+attempt,x['name'])]
@@ -127,7 +159,7 @@ def main():
         for artifact in artifacts:
             endpoint=prefix+'/actions/artifacts/'+str(artifact['id'])+'/zip'
             try:
-                urllib.request.build_opener(NoRedirect).open(urllib.request.Request(endpoint,headers=headers),timeout=60)
+                checkpoint_request(urllib.request.build_opener(NoRedirect).open,urllib.request.Request(endpoint,headers=headers),'GET artifact redirect '+str(artifact['id']))
                 raise RuntimeError('Expected a temporary artifact download redirect')
             except urllib.error.HTTPError as error:
                 if error.code!=302:raise
@@ -135,7 +167,7 @@ def main():
             assert urllib.parse.urlsplit(location).scheme=='https'
             path=folder/(artifact['name']+'.zip')
             # Download signed storage URL without forwarding the GitHub token.
-            with urllib.request.urlopen(location,timeout=60) as response,path.open('wb') as out:
+            with checkpoint_request(urllib.request.urlopen,location,'GET signed native artifact '+str(artifact['id'])) as response,path.open('wb') as out:
                 while block:=response.read(1024*1024):out.write(block)
             if artifact['name']==cache_name:
                 verified.append(verify_garment_cache_archive(path,artifact,source_id,commit))
@@ -147,6 +179,7 @@ def main():
         manifest=folder/'NATIVE_CHECKPOINT.json'
         manifest.write_text(json.dumps({'status':'DRAFT_RESEARCH_CHECKPOINT_NOT_FINAL',
             'run_id':run,'commit':commit,'source_sha256':source_id,
+            'archive_execution':execution,
             'native_sources':native_sources,'archives':verified,
             'archive_scope':'current_run_and_attempt_new_native_artifacts_only',
             'requested_frame_receipts':len(required),'archived_frame_receipts':len(archived),
@@ -173,7 +206,7 @@ def main():
             else:
                 h=dict(headers);h['Content-Type']='application/zip' if path.suffix=='.zip' else 'application/json'
                 url=upload+'?'+urllib.parse.urlencode({'name':path.name})
-                with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=h),timeout=60) as response:asset=json.load(response)
+                with checkpoint_request(urllib.request.urlopen,urllib.request.Request(url,data=data,headers=h),'POST native release asset '+path.name) as response:asset=json.load(response)
             assert asset['size']==len(data) and asset.get('digest')==digest,'Release asset digest mismatch'
             assets.append({'id':asset['id'],'name':asset['name'],'sha256':digest.split(':',1)[1]})
         result={'status':'DRAFT_NATIVE_CHECKPOINT_VERIFIED','release_id':release['id'],
@@ -185,4 +218,9 @@ def main():
 if __name__=='__main__':
     try:main()
     except urllib.error.HTTPError as error:
-        raise SystemExit('GitHub checkpoint HTTP failure '+str(error.code)) from None
+        detail=''
+        if HTTP_PHASE.startswith(('GET /','POST /','POST native release')):
+            try:detail=str(json.loads(error.read()).get('message',''))[:300]
+            except (ValueError,UnicodeDecodeError):pass
+        raise SystemExit(json.dumps({'checkpoint_archive':'HTTP_FAILURE','status':error.code,
+            'operation':HTTP_PHASE,'message':detail})) from None

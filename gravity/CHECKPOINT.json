@@ -142,7 +142,7 @@
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "READY_TO_REQUEUE_ON_VERIFIED_UBUNTU24",
+    "status": "GITHUB_NATIVE_WORKERS_STARTING",
     "request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS_UBUNTU24",
     "exact_frame_count": 17,
     "native_sources": {
@@ -168,7 +168,10 @@
     "native_source_changes": 0,
     "max_parallel": 4,
     "planned_batches": 4,
-    "batch_seconds": 600
+    "batch_seconds": 600,
+    "run": 49229697652,
+    "commit": "e8b557e92ddd8cf9f492cca1a764bec72ff5b7aa",
+    "previous_queued_render_jobs_cancelled": true
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -205,7 +208,7 @@
     "fixed_source_sha256": "9b079e0456bcee31574fcf5b9810a196255709c63db2fbbf49c3862c431d9900",
     "actual_failed_run": 49088716901
   },
-  "updated_at": "2026-12-14T13:45:55.578332+07:00",
+  "updated_at": "2026-12-14T13:52:19.184970+07:00",
   "legacy_archive_recovery": {
     "status": "FIVE_V1_LEGACY_ZIPS_AND_MANIFEST_DRAFT_ARCHIVE_LIVE_VERIFIED",
     "failed_run": 49092350137,
@@ -336,7 +339,7 @@
   "phase2": {
     "authorization": "User explicitly confirmed Phase2 on2026-12-14; no per-step confirmation required",
     "baseline_commit": "57649abc8ce4c46cadb0dc9007fc11c17db03812",
-    "status": "IMPLEMENTING_PARALLEL_CANDIDATES_NO_NEW_VISUAL_PASS",
+    "status": "ACTUAL_CUP_F7975_REVIEWED_G1_FAIL_OTHER_RISK_KEYS_RENDERING",
     "owners": {
       "rise": "rise",
       "cup": "cup",
@@ -365,7 +368,13 @@
     "source_access_reverified": true,
     "source_reference_private": true,
     "final_gates_unchanged": true,
-    "first_request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS"
+    "first_request": "G_V1_PHASE2_FIRST17_NATIVE_RISK_KEYS",
+    "preview_delivery": {
+      "native_artifact_verified": true,
+      "private_source_comparison_shared": true,
+      "library_save": "FAILED_STORAGE_LIMIT_EXCEEDED",
+      "source_pixels_published_in_git": false
+    }
   },
   "queued_render_previous": {
     "revision": "RISE_R10E_COMMON_SECTION_FLOOR_9KEY_CANARY",
@@ -415,7 +424,7 @@
         7969
       ],
       "native_receipt": "research/cup_r11_sequence/native_build_receipt.json",
-      "actual_images_reviewed": 0
+      "actual_images_reviewed": 1
     },
     "rise_return122": {
       "entry": "research/rise_return_r12/entry.py",
@@ -460,6 +469,21 @@
       "entry": "tools/mux_private_master.py",
       "preflight": "qa/phase2_private_mux_preflight.json",
       "full_master_mux_executed": false
+    },
+    "cup_cached": {
+      "entry": "research/cup_r11_cached/entry.py",
+      "source_sha256": "3b5a6c3904b25ab476a0c7f4a88290cc40d89ead79d99651f0d1e51260eb204f",
+      "base_source_sha256": "5bda8a4e99e7adee3c7fafc7ca0dc72e90ec125dc5b9809e0f10da0057e9e126",
+      "source_files": 83,
+      "cold_build_seconds": 133.18,
+      "cache_hit_seconds": 2.44,
+      "native_cache_hit_rebuilds": 0,
+      "actual_render_equivalence_verified": false,
+      "receipt": "research/cup_r11_cached/native_cache_verification.json",
+      "unfixed_contact_failures": [
+        7962,
+        7969
+      ]
     }
   },
   "runner_availability_probe": {
@@ -510,8 +534,20 @@
     "commit": "cddfb224bb267519d2b0996040e02d45a57f024f",
     "source_sha256": "5bda8a4e99e7adee3c7fafc7ca0dc72e90ec125dc5b9809e0f10da0057e9e126",
     "frame": 7975,
-    "status": "NATIVE_RENDER_STEP_IN_PROGRESS",
+    "status": "NATIVE_ARTIFACT_VERIFIED_VISUAL_FAIL_ARCHIVE_HTTP403",
     "runner": "ubuntu-24.04",
-    "actual_images_reviewed": 0
+    "actual_images_reviewed": 1,
+    "native_artifact_id": 16724682208,
+    "artifact_sha256": "d215d15e96f9e1c390bd4958c63ddb3e7ed2c0a1a62672d1f6ac944e74f9d030",
+    "png_sha256": "d37fdc495c466bc7d5aae03c55418ab339e9cd4859b0a451bcca5160d7037a66",
+    "external_reference_images": 0,
+    "image_dimensions": [
+      1920,
+      1080
+    ],
+    "archive_recovery": "archive-recovery.json",
+    "G1": false,
+    "G2": false,
+    "G3": false
   }
 }

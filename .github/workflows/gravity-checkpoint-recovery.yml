@@ -1,0 +1,37 @@
+name: Gravity native checkpoint recovery
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths:
+      - .github/workflows/gravity-checkpoint-recovery.yml
+      - gravity/archive-recovery.json
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gravity-checkpoint-recovery-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: gravity
+jobs:
+  archive_existing_native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify and preserve existing native outputs without rendering
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRAVITY_ARCHIVE_RECOVERY_CONFIG: archive-recovery.json
+        run: python control/tools/archive_native_checkpoint.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-archive-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/checkpoint-archive.json
+          if-no-files-found: warn
+          retention-days: 90
