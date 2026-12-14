@@ -1,0 +1,137 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; V1 POST R02 connected massif/shelf, native shock waves and participating dust; frozen PRE R02 preserved",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-MOUNTAIN-POST-R02-CONNECTED-MASSIF-OWNED-SHOCK-CyclesCPU16-1080p-UNAPPROVED",
+  "source_sha256": "a7727625509cc3de7a634f3b34871cd8252cfcc530226a619c58f9d57604e892",
+  "shared_dependencies": [
+    "render_config.json",
+    "research/mountain_landscape_r02/canopy.py",
+    "research/mountain_landscape_r02/clouds.py",
+    "research/mountain_landscape_r02/entry.py",
+    "research/mountain_landscape_r02/shot_contract.json",
+    "research/mountain_landscape_r02/verify.py",
+    "research/mountain_landscape_v1/entry.py",
+    "research/mountain_landscape_v1/environment.py",
+    "research/mountain_landscape_v1/geometry.py",
+    "research/mountain_landscape_v1/shot_contract.json",
+    "research/mountain_landscape_v1/source_closure.json",
+    "volumetric/__init__.py",
+    "volumetric/materials.py",
+    "research/mountain_landscape_r02/source_closure.json",
+    "research/mountain_post_r02/entry.py",
+    "research/mountain_post_r02/repair.py",
+    "research/mountain_post_r02/shot_contract.json",
+    "research/mountain_post_r02/source_closure.json"
+  ],
+  "limits": {
+    "runners": 1,
+    "batch_seconds": 600,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "G_MOUNTAIN_POST_R02_F021720",
+      "frames": [
+        21720,
+        21720
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/mountain_post_r02/entry.py"
+      ],
+      "seconds_per_frame": 300,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/mountain_post_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_MOUNTAIN_POST_R02_F021735",
+      "frames": [
+        21735,
+        21735
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/mountain_post_r02/entry.py"
+      ],
+      "seconds_per_frame": 300,
+      "startup_seconds": 90,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/mountain_post_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ],
+  "full_native_scopes": [
+    [
+      21646,
+      21713
+    ],
+    [
+      21716,
+      21744
+    ]
+  ],
+  "excluded_source_frames": [
+    21714,
+    21715
+  ],
+  "render_cost_estimate_status": "BASELINE_POST21735_ACTUAL99.71S; NEW_POST300S_UNBENCHMARKED_WITH_DENSER_FOREST_AND_THREE_VOLUME_ENVELOPES",
+  "visual_status": "POST_R02_BUILD_ONLY_PENDING_ACTUAL_ALL_GATES_FALSE",
+  "changed_visual_scope": [
+    21716,
+    21744
+  ],
+  "native_proof": {
+    "frames": 97,
+    "replay_maximum_error": 0.0,
+    "original_PRE_frames_exact": 68,
+    "original_camera_and_event_frames_exact": 97,
+    "closed_structural_and_volume_objects": 125,
+    "local_render_calls": 0
+  }
+}
