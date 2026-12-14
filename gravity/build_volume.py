@@ -1,4 +1,4 @@
-"""Render the V1 volumetric candidate on GitHub, with exact source frame IDs.
+"""Render the V1 native candidate on an authorized backend with source IDs.
 
 This driver is deliberately scope-gated. It does not output placeholders for
 unimplemented sections and never substitutes the reference image for a render.
@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import resource
 import sys
 import time
 from pathlib import Path
@@ -25,6 +26,7 @@ from volumetric.environment import build_chamber,build_contact
 from volumetric.fx import bake_rise_fx
 from volumetric.character import build_actor, set_pose
 from volumetric.face import build_face, set_expression
+from control.runtime.render_backend import resolve_backend
 
 
 def source_id():
@@ -33,6 +35,8 @@ def source_id():
                              'head_native.py','character_native.py','rise_head_track.py',
                              'contact_native.py','rise_fx.py','render_config.json')]
     paths+=sorted((ROOT/'legacy_contours').glob('*.py'))
+    paths+=[ROOT/'control/runtime/render_backend.py',
+            ROOT/'docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md']
     h=hashlib.sha256()
     for path in sorted(set(paths)):
         h.update(path.relative_to(ROOT).as_posix().encode());h.update(b'\0');h.update(path.read_bytes())
@@ -235,18 +239,28 @@ def main():
     parser.add_argument('--garment-profile',choices=['kinematic','cloth_cache'],default='kinematic')
     parser.add_argument('--art-profile',choices=['volume','hybrid_rise'],default='volume')
     parser.add_argument('--art-frames',help='Optional comma-separated native illustration states; defaults to the requested range')
+    parser.add_argument('--frames',help='Optional selected source frame IDs within start/end; all are rendered without changing quality')
+    parser.add_argument('--receipt-dir',type=Path,help='Native scene and receipt directory; useful for bounded cloud storage')
+    parser.add_argument('--render-backend',choices=['auto','cloud','github'],default='auto')
+    parser.add_argument('--source-base-commit',help='Locked source base, recorded separately from the executed working tree')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     scope=(8058,8117) if args.shot=='rise' else (7954,7994)
     if not scope[0]<=args.start<=args.end<=scope[1]:
         raise ValueError('No candidate implementation outside its declared source interval')
+    requested_frames=([int(value) for value in args.frames.split(',')]
+                      if args.frames else list(range(args.start,args.end+1)))
+    if not requested_frames or len(set(requested_frames))!=len(requested_frames):
+        raise ValueError('Selected source frames must be nonempty and unique')
+    if any(frame<args.start or frame>args.end for frame in requested_frames):
+        raise ValueError('Selected source frame leaves the declared render range')
+    requested_frames=sorted(requested_frames)
     if args.art_profile=='hybrid_rise' and args.shot!='rise':
         raise ValueError('V1 authored hybrid illustration is implemented only for RISE')
     if args.art_frames and args.art_profile!='hybrid_rise':
         raise ValueError('Art-state selection requires the hybrid RISE profile')
-    if not args.build_only and os.environ.get('GITHUB_ACTIONS')!='true':
-        raise RuntimeError('User requires all Blender rendering on GitHub Actions')
+    execution=resolve_backend(args.render_backend,args.source_base_commit)
     args.out.mkdir(parents=True,exist_ok=True)
-    sid=source_id();durable=ROOT/'outputs'/('volume-'+sid[:16]);durable.mkdir(parents=True,exist_ok=True)
+    sid=source_id();durable=args.receipt_dir or ROOT/'outputs'/('volume-'+sid[:16]);durable.mkdir(parents=True,exist_ok=True)
     started=time.perf_counter();scene,camera,room,actor,face=build_scene(args.shot,(args.start,args.end),args.garment_profile)
     build_seconds=time.perf_counter()-started
     # Store the complete declared candidate shot as editable animation even
@@ -261,8 +275,8 @@ def main():
     if args.art_profile=='hybrid_rise':
         from volumetric.illustration import bake_illustration,verify_native_animation
         art_frames=([int(value) for value in args.art_frames.split(',')]
-                    if args.art_frames else list(range(args.start,args.end+1)))
-        if not set(range(args.start,args.end+1)).issubset(art_frames):
+                    if args.art_frames else requested_frames)
+        if not set(requested_frames).issubset(art_frames):
             raise ValueError('Every requested render frame needs its own native art state')
         hybrid=bake_illustration(scene,camera,actor,art_frames,
             pose_callback=lambda frame:_frame_state(scene,camera,actor,face,frame,args.shot))
@@ -276,8 +290,9 @@ def main():
             for point in fcurve.keyframe_points:point.interpolation=('CONSTANT' if fcurve.data_path in ('hide_render','hide_viewport') else 'LINEAR')
     _frame_state(scene,camera,actor,face,args.start,args.shot)
     structure=_structure(scene,camera,actor,room)
-    structure.update({'source_sha256':sid,'commit':os.environ.get('GITHUB_SHA','local-build-only'),
-                      'run_id':os.environ.get('GITHUB_RUN_ID'),'runtime':bpy.app.version_string,
+    structure.update({'source_sha256':sid,'commit':execution['commit'],
+                      'run_id':execution['run_id'],'backend':execution['backend'],
+                      'execution':execution,'runtime':bpy.app.version_string,
                       'renderer':'CYCLES','device':'CPU','samples':scene.cycles.samples,
                       'build_seconds':build_seconds,'actor_animation_scope':list(scope),
                       'fx_animation_scope':[args.start,args.end] if args.shot=='rise' else list(scope),
@@ -286,10 +301,19 @@ def main():
                       'art_profile':args.art_profile,
                       'art_animation_scope':hybrid['receipt']['art_animation_scope'] if hybrid else 'VOLUMETRIC_RIG',
                       'animation_completeness_scope':'implemented_candidate_components_only_not_source_content_approval',
-                      'picture_fps':30,'size':[1920,1080]})
+                      'picture_fps':30,'size':[1920,1080],
+                      'requested_source_frames':requested_frames,
+                      'peak_rss_mib_after_build':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024})
+    scene['render_execution_backend']=execution['backend']
+    scene['render_execution_id']=execution['run_id']
+    scene['render_source_sha256']=sid
     if args.save_scene:
-        bpy.ops.wm.save_as_mainfile(filepath=str(durable/(f'{args.shot}_{args.start}_{args.end}_animated.blend')),compress=True)
-    for frame in range(args.start,args.end+1):
+        scene_path=durable/(f'{args.shot}_{args.start}_{args.end}_animated.blend')
+        bpy.ops.wm.save_as_mainfile(filepath=str(scene_path),compress=True)
+        structure['saved_scene']={'path':str(scene_path.resolve()),
+                                 'sha256':hashlib.sha256(scene_path.read_bytes()).hexdigest(),
+                                 'bytes':scene_path.stat().st_size}
+    for frame in requested_frames:
         _frame_state(scene,camera,actor,face,frame,args.shot)
         receipt=dict(structure,frame=frame,source_seconds=frame/30)
         receipt['head_projected_pixel']=projected_pixel(scene,camera,actor['head'].matrix_world.translation)
@@ -305,7 +329,8 @@ def main():
             t=time.perf_counter();bpy.ops.render.render(write_still=True)
             path=Path(scene.render.filepath)
             if not path.is_file():raise RuntimeError('No actual native output')
-            receipt.update({'render_seconds':time.perf_counter()-t,'png_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'bytes':path.stat().st_size})
+            receipt.update({'render_seconds':time.perf_counter()-t,'png_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'bytes':path.stat().st_size,
+                            'peak_rss_mib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024})
         (durable/f'F{frame:06d}.json').write_text(json.dumps(receipt,indent=2)+'\n')
         print('VOLUME_RECEIPT '+json.dumps(receipt),flush=True)
 

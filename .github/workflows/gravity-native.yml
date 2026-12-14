@@ -1,8 +1,9 @@
 name: Gravity native render control
+run-name: 'GRAVITY V1 | chat tiep quan | ${{ github.ref_name }} | ${{ github.event_name }}'
 on:
   push:
-    branches: [gravity-full-native-20261213]
-    paths: [gravity/render-request.json, .github/workflows/gravity-native.yml]
+    branches: [gravity-rise-recovery-20261215]
+    paths: [gravity/render-request.json]
   workflow_dispatch:
     inputs:
       reuse_run_ids:
@@ -238,3 +239,4 @@ jobs:
           if-no-files-found: warn
           compression-level: 0
           retention-days: 90
+

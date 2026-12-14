@@ -1,0 +1,103 @@
+{
+  "authorized": true,
+  "request": "G_V1_PHASE2_RISE_B004_180_RECOVERY_20261215",
+  "scope": "Render only missing source frames F8103-F8117 as one 15-frame batch; retain the three active upstream batches.",
+  "source_frames": [
+    8103,
+    8104,
+    8105,
+    8106,
+    8107,
+    8108,
+    8109,
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117
+  ],
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "native_sources": {
+    "G_RISE_RETAINED_R12_FULL60_GITHUB_FALLBACK": "9701acacc4d77acc7c64624f5dcbbae656cebe51b80b3bc027b9121ef7c78257"
+  },
+  "native_source_sha256": "9701acacc4d77acc7c64624f5dcbbae656cebe51b80b3bc027b9121ef7c78257",
+  "review_contract": "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+  "visual_status": "DIAGNOSTIC_NOT_APPROVED",
+  "motion_status": "NOT_REVIEWED",
+  "final_approved_frames_added": 0,
+  "backend_policy": "cloud_first_with_github_fallback",
+  "requested_backend": "github",
+  "actual_github_run_id": null,
+  "fallback_reason": "The upstream b004 job failed before rendering when its pinned Blender runtime download returned HTTP 403 and installer exit 22. The user authorized 18032010thanh as the fallback account; only its missing 15-frame range is requested.",
+  "reuse_run_ids": [],
+  "prepare_garment_cache": false,
+  "archive_native_checkpoint": false,
+  "archive_recovered_v1": false,
+  "scheduling": {
+    "max_parallel": 1,
+    "requested_render_job_count": 1,
+    "frames_per_batch": 15,
+    "planned_ranges": [
+      [
+        8103,
+        8117
+      ]
+    ],
+    "known_upstream_render_jobs_in_progress": 3,
+    "known_upstream_batches": [
+      "b001",
+      "b002",
+      "b003"
+    ],
+    "planned_new_plus_known_upstream_workers": 4,
+    "other_unrelated_running_render_workers": null,
+    "maximum_combined_actual_render_workers": null,
+    "other_worker_budget_status": "Other unrelated allocations remain unknown. Only one recovery job is requested, while three known upstream jobs continue.",
+    "independent_commit_concurrency": true,
+    "pixels_or_quality_reduced": false
+  },
+  "timing_estimates": {
+    "seconds_per_frame": 120,
+    "startup_seconds": 500,
+    "batch_seconds": 2300,
+    "runner_setup_seconds": 0,
+    "status": "PLANNING_ESTIMATES_NOT_ACTUAL_GITHUB_MEASUREMENTS"
+  },
+  "known_open": [
+    "Only F8103-F8117 is dispatched on the fallback account; the upstream three batches are not cancelled or rerun.",
+    "The renderer pixel identity must match the upstream full60 master despite repository,commit,batch-range and runner-allocation differences.",
+    "Actual backend,commit and run are recorded by GitHub receipts; no run identity is fabricated.",
+    "Each batch retains the full60 rig but builds only its requested native art and FX states.",
+    "No source video/reference pixels or full native input upload is required.",
+    "Completion remains a motion diagnostic, not final visual approval."
+  ],
+  "chat_owner": "GRAVITY V1 — chat hiện tại tiếp quản và chuyển source",
+  "target_repository": "18032010thanh-stack/robot-seed-animation-farm",
+  "target_branch": "gravity-rise-recovery-20261215",
+  "upstream": {
+    "repository": "decadentnz04/planck-cut-benchmark",
+    "run_id": 49375045426,
+    "commit": "87312da7ff7edc80a972c61896addfa427801482",
+    "failed_job_id": 151958182296,
+    "failed_batch": "b004",
+    "failed_source_frames": [
+      8103,
+      8117
+    ],
+    "failure_step": "Install verified Blender only when needed",
+    "http_status": 403,
+    "installer_exit_code": 22,
+    "renderer_started": false,
+    "master_lock_id": "9dba89ce5c5bd8956e34d2debbbddceefb0cef0ddd367e053eebdbdd360a6863",
+    "master_plan_id": "6acb9f7fdddab15ad11a0c8b1b3013f6f8e98fed6f75e7f8c4959cfd333918b6",
+    "other_batches_preserved": [
+      "b001",
+      "b002",
+      "b003"
+    ]
+  },
+  "recovery_local_batch_id": "b001"
+}
