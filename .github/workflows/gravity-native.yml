@@ -20,11 +20,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: gravity-native-${{ github.ref }}
-  # Replacement is explicit and limited to this branch's render group.
-  # Invalid-foundation replacement is used only after a concrete rig/render
-  # defect is recorded; completed artifacts remain available for diagnosis.
-  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[supersede-queued]') || contains(github.event.head_commit.message, '[replace-invalid-foundation]') }}
+  # Each committed request has its own checkout and run-specific artifacts.
+  # Dispatch budgets overlapping render waves to at most four workers total.
+  # Housekeeping for an earlier source must not hold an unrelated source wave.
+  group: gravity-native-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true

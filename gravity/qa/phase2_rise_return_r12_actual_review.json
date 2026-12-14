@@ -1,0 +1,111 @@
+{
+  "schema": "gravity_actual_visual_review/1",
+  "review": "Phase2 Request02 RISE return R12 four actual keys",
+  "reviewer": "rise_agent",
+  "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+  "github_run_id": 49232599805,
+  "artifact_id": 16727994087,
+  "artifact_sha256_reported_verified_by_root": "227faf6b78bb14d6d52fee44fe75e7da6935ce45eca8dab98b8767933e4ecaea",
+  "scope": "Direct visual review of same-frame original/native pairs. Four stills do not establish122-frame motion or audio quality.",
+  "severity_definition": {
+    "P0": "Blocks production promotion of the character/event shown.",
+    "P1": "Material likeness/detail discrepancy remaining after the P0 construction repair."
+  },
+  "frames": [
+    {
+      "frame": 8144,
+      "reference_sha256": "496af609633f46154f83c093aa4525c47c558bbd37999964aec2ea082bb7f7ab",
+      "native_png_sha256": "dace21a75a46f121fbaedbc0bd618ed99837d544086b6085f6c0ec6399da54d0",
+      "native_receipt_sha256": "32ed2fdde9532beff849fa8e2cad0bc48a1aea5b11dfbcb8bd57ad866d6ece59",
+      "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+      "external_reference_images": 0,
+      "render_seconds": 56.333032345999996,
+      "visual_status": "NOT_PROMOTED",
+      "retained": [
+        "Correct return-crouch event, approximate head placement/scale, native x50/arrows and femur graphics present."
+      ],
+      "issues": [
+        "P0: mitered straight-band arms/pants and detached-looking box sleeve caps replace the source round cloth/skin silhouettes.",
+        "P0: exposed neck/chest and body border are too plain and broad, with missing source clavicles/folds; hands are generic compared with the source gripping shapes.",
+        "P1: arrow tips and bone junction symbols do not match their source positions/structure; floor pool/marks and uniform wall wear remain inherited."
+      ]
+    },
+    {
+      "frame": 8220,
+      "reference_sha256": "4a301a611750d0cf8aae03b82a28ed1fadc00d7909af69e4376fc5c54d5ca85d",
+      "native_png_sha256": "72cf8a573302b39f3be6fdf739c8aac62137b38f48fe64c2231e03d1e7a37c8f",
+      "native_receipt_sha256": "2bfd845f2276bbae10ce6bbe83219046cd2a3a1dc381032c73d0970063c3fc62",
+      "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+      "external_reference_images": 0,
+      "render_seconds": 55.715485266,
+      "visual_status": "NOT_PROMOTED",
+      "retained": [
+        "The lifted head/upright strain and bent knee construction are present; head image center is broadly near the reference."
+      ],
+      "issues": [
+        "P0: source eyes are squeezed shut; actual eyes are open grit. controls.expression selects grit through frame8220.",
+        "P0: straight narrow arms, rectangular sleeves, long plain neck/chest and angular legs do not match the illustrated anatomy/clothing.",
+        "P1: 100G stencil is too fine/faint; source bone-head circles and fuller chalk contours are missing."
+      ]
+    },
+    {
+      "frame": 8240,
+      "reference_sha256": "8d555c4ca51f7ab789ce6c70f3c6712a9194580bdda93e314b80875164cf982e",
+      "native_png_sha256": "58af11c180fae2798c69ccd465f9102e4441a815f4acd366fe10da37b0e12bd0",
+      "native_receipt_sha256": "f6349cf98db2b5a710a3d54b83ad5e197688bf24d3af41b5d7a5a002483e8af8",
+      "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+      "external_reference_images": 0,
+      "render_seconds": 52.853809334999994,
+      "visual_status": "NOT_PROMOTED",
+      "retained": [
+        "The knee-collapse timing is represented, with a down knee, concerned face, native white bone overlay and floor ring."
+      ],
+      "issues": [
+        "P0: knee and trouser turn form a rigid right-angle ribbon; hand/forearm and cuff shapes remain simplified and misaligned.",
+        "P0: broad plain neck/chest and detached sleeve construction are repeated.",
+        "P1: native ring is a much larger ellipse than the compact source contact ring; source bone junction circles and small fracture/star detail are absent.",
+        "P1: whole-room/floor shading and source wear layout remain visibly different."
+      ]
+    },
+    {
+      "frame": 8265,
+      "reference_sha256": "f213d488dd2baf9990b62eda393967e943f359b7751ca31c494166856a43f4b3",
+      "native_png_sha256": "ee60f562613457091074363f24e5b67e97a5bbddb26ab5a2f9328f21b904c3dc",
+      "native_receipt_sha256": "061b03d901f02a291f9865b8b8d8f9b21aa8e285dc9a9ae2143a0225dfcf06b8",
+      "source_sha256": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
+      "external_reference_images": 0,
+      "render_seconds": 51.36888524700004,
+      "visual_status": "NOT_PROMOTED",
+      "retained": [
+        "Renewed effort face and the low recovery body phase are represented; native geometry remains complete and editable."
+      ],
+      "issues": [
+        "P0: left foot remains laid back/horizontal while source plants the toe/foot vertically during recovery. pose.collapse saturates at1 and _foot reuses that collapsed shape through the endpoint.",
+        "P0: straight-band leg/arm and blank neck/chest remain the shared art blocker.",
+        "P1: source anger mark is small and reduced, while the native red flower remains prominent; logo and bone joints differ.",
+        "P1: late room/window and floor registration retain visible drift; no continuous motion acceptance follows from this still."
+      ]
+    }
+  ],
+  "common_cause_confirmed_in_code": {
+    "file": "research/rise_return_r12/art.py",
+    "function": "_ribbon",
+    "finding": "Both cubic-control chains are linear mixtures of their two segment endpoints. They stay on straight segments and meet at a mitered joint; this explains the angular band silhouette across all4poses. Sleeve/torso/foot drawings are also separate return-shot approximations, not the complete approved RISE pose-specific contour system.",
+    "secondary_state_causes": [
+      "controls.expression excludes F8220 from squeezed eyes.",
+      "pose.collapse remains1 after8240; _foot uses one laid-back left-foot shape whenever collapse>.75, including the renewed-strain endpoint."
+    ]
+  },
+  "best_next_shared_repair": "Develop one source-led body contour/profile family for return standing/loaded-kneel poses using retained V1 arm/neck/garment/foot art conventions and shared native support ownership. Preserve measured head/camera and valid event structure. Separate recovering toe/foot pitch from knee-collapse state; correct squeezed-eye interval after checking neighboring source frames. Do not chase this construction error with lighting/pigment gains or merge the independent R12-neck/R13-floor candidates as a presumed fix.",
+  "retained_useful_foundation": [
+    "122-frame native scene/rig/event representation exists and renders; this is coverage progress, not evidence of visual quality.",
+    "Head boundary/material/curl and broad shot phase are closer to the target than the unrefined body-art template.",
+    "Editable native bone/force graphics, room and source control structure can be reused."
+  ],
+  "visual_promotion": false,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "approved_final_frames_added": 0,
+  "runtime_files_changed": []
+}

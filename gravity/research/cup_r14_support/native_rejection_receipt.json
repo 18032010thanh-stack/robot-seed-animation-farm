@@ -1,0 +1,116 @@
+{
+  "status": "REJECTED_BEFORE_NATIVE_SAVE_AND_RENDER",
+  "source_sha256": "9521aa08121b6c8fd9e4bc8e04ff8a6447621d7a34469a9a946194ce4f6cceb0",
+  "source_files": 92,
+  "runtime": "Blender 4.3.2",
+  "frozen_parent_source_sha256": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
+  "frozen_parent_scene_sha256": "d3797f03b3033da05ac4b63bcd414901e6ef57d9958eb00be72bedb6f75315f6",
+  "scope": "12 arm-support objects only; all 44 hand/hook/body art objects retained",
+  "computed_support_separation": {
+    "method": "one_global_bound_from_all_five_saved_projected_meshes",
+    "minimum_order_margin_m": 0.0005,
+    "minimum_original_camera_depth_m": 1.8092579220939733,
+    "conservative_target_depth_floor_m": 1.7892579220939733,
+    "maximum_triangle_interpolation_error_bound_reciprocal_m": 3.228504105673394e-05,
+    "numerical_margin_reciprocal_m": 0.00015622318415301276,
+    "ordered_step_reciprocal_m": 0.00022079326626648065,
+    "balanced_rank_center": 3.587311441024436,
+    "far_ranks": [
+      -3.587311441024436,
+      -2.587311441024436,
+      -1.5873114410244362,
+      -0.5873114410244362,
+      0.4126885589755638
+    ],
+    "near_ranks": [
+      1.4126885589755638,
+      2.412688558975564,
+      3.412688558975564,
+      4.412688558975564,
+      5.412688558975564,
+      6.412688558975564,
+      7.412688558975564
+    ],
+    "global_depth_push_iterations": 0
+  },
+  "native_applications_completed": [
+    7962,
+    7969,
+    7975,
+    7990,
+    7994
+  ],
+  "application_invariant_limits": {
+    "maximum_projected_vertex_error_px": 0.05,
+    "maximum_native_target_error_m": 1e-05,
+    "topology_uv_material_object_transform_unchanged": true
+  },
+  "all_five_protected_geometry_and_visibility_guard_loops_completed_before_rejection": true,
+  "failure": {
+    "gate": "modified-arm/head-and-bowl proper-crossing clearance",
+    "first_failed_frame": 7962,
+    "current_counts": {
+      "frame": 7962,
+      "arm_l/arm_r": {
+        "proper_crossing_pairs": 0,
+        "coplanar_candidates_not_counted": 0
+      },
+      "arm_l/head": {
+        "proper_crossing_pairs": 6,
+        "coplanar_candidates_not_counted": 0
+      },
+      "arm_l/bowl": {
+        "proper_crossing_pairs": 0,
+        "coplanar_candidates_not_counted": 0
+      },
+      "arm_r/head": {
+        "proper_crossing_pairs": 0,
+        "coplanar_candidates_not_counted": 0
+      },
+      "arm_r/bowl": {
+        "proper_crossing_pairs": 0,
+        "coplanar_candidates_not_counted": 0
+      }
+    },
+    "baseline_far_arm_head_crossing_pairs": 7,
+    "candidate_far_arm_head_crossing_pairs": 6,
+    "baseline_arm_pair_crossing_pairs": 155,
+    "candidate_arm_pair_crossing_pairs": 0,
+    "classification": "Existing far-arm/head crossing class remains unresolved. Matching or lower counts do not prove unchanged visible head ownership."
+  },
+  "not_completed": [
+    "Strict full five-key gate",
+    "Native scene save",
+    "Reopened ownership verification",
+    "Reopened replay",
+    "Actual GitHub image inspection",
+    "Motion validation"
+  ],
+  "unretained_diagnostic_values": [
+    "All after-contact rows except first failed frame",
+    "Before/after ownership ray rows",
+    "Head/bowl precedence rows",
+    "Exact per-frame application errors from corrected full run"
+  ],
+  "native_build_attempts": 2,
+  "successful_native_builds": 0,
+  "fixed_target_numerical_diagnostic_invocations": 2,
+  "read_only_baseline_invocations": 1,
+  "depth_push_iterations": 0,
+  "separation_calculation_changed_between_build_attempts": false,
+  "production_cache_created": false,
+  "native_artifact_published": false,
+  "controller_dispatch_ready": false,
+  "local_render_calls": 0,
+  "source_image_inputs": 0,
+  "external_reference_images": 0,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "evidence_sha256": {
+    "rejected_initial_application.log": "359d2c92b393fe5b7d9bea511e52ab86ba1a6c01cd7e05495f53288ca7128c2e",
+    "rejected_corrected_support.log": "2b3a7390dbb190c4fd2712f84a5fe90689c546041216dd1d80f30ce9e7c1a52c",
+    "basis_precision_diagnostic.json": "1d134aa1d745e8ee634984141948f11002867f3e3a49ad6937966d4326323ee8",
+    "r12_baseline_clearance.json": "ef85c1793b1ca87db7868033b6cd657ff6544cf2d0fe8f5c7aeecbc4cedd6ae9"
+  }
+}

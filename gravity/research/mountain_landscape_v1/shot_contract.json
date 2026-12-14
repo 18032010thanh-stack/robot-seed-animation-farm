@@ -1,0 +1,54 @@
+{
+  "family": "GRAVITY_V1_MOUNTAIN_LANDSCAPE_NATIVE_1",
+  "source_reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "authoritative_mapping": "analysis/shotmap_21000_23099.json",
+  "scope": [
+    {"source_shot": "PART11_013", "start": 21646, "end": 21713, "frame_count": 68, "kind": "forested_mountain_approach"},
+    {"source_shot": "PART11_015", "start": 21716, "end": 21744, "frame_count": 29, "kind": "mountain_fracture_and_expanding_shock"}
+  ],
+  "excluded": {
+    "source_frames": [21714, 21715],
+    "reason": "The two-frame graphic is already owned by research/mountain_impact_v1; this entry rejects it."
+  },
+  "private_source_inspection": {
+    "exact_primary_frames": [21646, 21690, 21713, 21716, 21720, 21735, 21744],
+    "targeted_motion_frames": [21705, 21724, 21728, 21740],
+    "source_images_in_runtime": 0,
+    "source_images_in_git": 0
+  },
+  "observed_requirements": [
+    "Broad, asymmetric curved mountain with densely resolved conifer texture and separate bare channels.",
+    "Several depth layers of distant terrain and irregular stratified clouds; open holes and thin curled wisps remain visible.",
+    "The pre-impact camera and mountain silhouette remain almost fixed while the bright point descends from the upper right; the upper slope grows warm.",
+    "The post-impact cut begins under a decaying pale exposure wash, with genuine dark angular summit debris.",
+    "The source post-impact mountain progressively breaks into large faceted blocks and a much wider lifted, irregular base shelf.",
+    "Two expanding horizontal luminous rings and warm dust cross the dense forest base; the camera moves backward through a real 3D scene.",
+    "No character is visible in these source shots."
+  ],
+  "native_ownership": {
+    "terrain": "One asymmetric relief mesh with real gullies, intact and collapsing interior shape keys.",
+    "forest": "Batched genuine mesh trunks and three jagged branch whorls per tree; density, pigment and world radius are authored geometry attributes.",
+    "clouds": "Finite extruded irregular cloud strata and open curled 3D ribbons, staged for the two source shots. Post clouds remain fixed during camera travel.",
+    "fracture": "Closed faceted volumetric rock fragments, interlocking mountain cells and separately activated base shelves.",
+    "debris": "Thirty-four angular native pieces with anisotropic ballistic paths and spin, including larger near-camera pieces.",
+    "rings": "Native horizontal annular mesh shape keys increase radius while preserving line thickness; no camera mask or image plane.",
+    "light": "V1 linear color conversion, world-space NPR heat/clearance fields, real sky/event lights and native optical glare.",
+    "exposure_wash": "An animated procedural compositor color mix for the observed short flash, with no external input."
+  },
+  "first_actual_canaries": [21646, 21713, 21720, 21735],
+  "second_risk_frames": [21690, 21716, 21728, 21744],
+  "open_risks": [
+    "This is the first native mountain-family construction. No actual GitHub mountain render has been viewed, so all graphics, likeness, motion and continuity gates remain open.",
+    "Terrain silhouettes, gullies, forest density, tree palette and branch readability are manually authored candidates. Dense true geometry does not establish visual equivalence.",
+    "Cloud volumes and holes are manually authored scenography for the two observed camera setups; their exact silhouettes, strata and relative motion need source/native comparison.",
+    "The real post camera travels from world Y=-600 to -640 at fixed 50 mm lens. Its travel magnitude, tilt and framing are first fit hypotheses, not measured original-camera values.",
+    "The summit fracture topology, block directions, progressive forest clearance and ballistic debris need actual synchronized sequence review. The shader-based forest clearance is hidden geometry, not simulated falling trees.",
+    "The foreground shock echo uses a nearer horizontal world plane; both wave-front trajectories, radii, ellipse projection and native dust silhouettes require visual comparison.",
+    "The current NPR heat fields supply stylized world-space illumination. Actual cast-shadow strength, native point-light falloff, flash decay and optical glow are not yet visually validated.",
+    "The full 97-frame family is keyed natively, but no continuous native clip has yet been rendered or compared. The two independent graphic frames must be assembled from their existing entry.",
+    "CPU render time and memory are unbenchmarked until the first GitHub canary. The densely modelled forest must be measured before enlarging render chunks."
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false
+}

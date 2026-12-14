@@ -1,0 +1,83 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; Gravity V1 final plaza native actor candidate",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "V1-CITY-OPTICS-R02-INDEPENDENT-RAW-SCATTER-CyclesCPU16-1080p-NOT-FINAL",
+  "shared_dependencies": [
+    "data/office_actors_309_354.json",
+    "render_config.json",
+    "research/city_optics_r02/entry.py",
+    "research/city_optics_r02/optics.py",
+    "research/city_optics_r02/source_closure.json",
+    "research/city_plaza_actor_v1/entry.py",
+    "research/city_plaza_actor_v1/protagonist.py",
+    "research/city_plaza_actor_v1/source_closure.json",
+    "research/city_plaza_v1/camera_contract.json",
+    "research/city_plaza_v1/camera_fit.py",
+    "research/city_plaza_v1/entry.py",
+    "research/city_plaza_v1/environment.py",
+    "research/city_plaza_v1/source_closure.json",
+    "research/office_actor_r15_staging/office_actors.py",
+    "research/office_actor_r15_staging/office_grip_constraints_r15.py",
+    "research/office_actor_r16_art/office_actors.py",
+    "research/office_actor_r16_art/portrait.py",
+    "research/office_r15/runtime_candidate/illustrated_office_candidate.py",
+    "research/office_r15/runtime_candidate/office_contract.json",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py"
+  ],
+  "limits": {
+    "runners": 1,
+    "batch_seconds": 400,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_CITY_OPTICS_R02_F034014",
+      "frames": [
+        34014,
+        34014
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/city_optics_r02/entry.py"
+      ],
+      "seconds_per_frame": 20,
+      "startup_seconds": 5,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/city_optics_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "native_source_sha256": "ca853d587740a3df55ad76f1a4130ae709d9cc8b17702c4ba9c6f84ae145e203"
+    }
+  ]
+}

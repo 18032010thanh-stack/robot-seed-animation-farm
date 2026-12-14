@@ -1,0 +1,80 @@
+{
+  "status": "SOURCE_OWNERSHIP_PROPOSAL_ONLY_NO_NATIVE_BUILD",
+  "reference_video_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "source_frame_sha256": {
+    "7962": "691597698cfffb25cf97b574cf0ed97278e3df242ddf453410429de03d3d27ca",
+    "7969": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6",
+    "7975": "affb76ad6b9a8a05002b3e0c741abab4eec095267591a7becb3093c5eb33586d"
+  },
+  "coordinate_system": "1920x1080 original source, x right y down, source global frames",
+  "ownership": [
+    {
+      "frame": 7962,
+      "review_region_px": [
+        1275,
+        697,
+        1295,
+        803
+      ],
+      "visible_owner": "near_arm_r",
+      "behind": "far_arm_l",
+      "certainty": "clear visible surface and contour ownership",
+      "runtime_mask": false
+    },
+    {
+      "frame": 7969,
+      "review_region_px": [
+        1143,
+        834,
+        1150,
+        868
+      ],
+      "visible_owner": "near_arm_r",
+      "behind": "far_arm_l",
+      "certainty": "clear visible surface and contour ownership",
+      "runtime_mask": false
+    },
+    {
+      "frame": 7969,
+      "review_region_px": [
+        1100,
+        755,
+        1104,
+        780
+      ],
+      "visible_owner": "continuing_far_finger_group_l",
+      "not_owner": "near_inner_wrap_r",
+      "certainty": "visible far-finger continuation clear; exact soft boundary to the right is not measured as hidden anatomy",
+      "runtime_mask": false
+    },
+    {
+      "frame": 7969,
+      "relationship": "near frontal finger group obscures inner far digits in the actual grip overlap",
+      "evidence": "frozen source observations plus direct original-frame inspection",
+      "not_global_rule": "does not assign the entire near palm or hidden thumb in front everywhere"
+    },
+    {
+      "frame": 7975,
+      "review_region_px": [
+        995,
+        740,
+        1015,
+        850
+      ],
+      "decision": "preserve narrow adjacent-hand interface, far sleeve entry and near wrist continuation",
+      "certainty": "outer hand grouping clear; exact internal edge softened by glow",
+      "runtime_mask": false
+    }
+  ],
+  "proposal": "shared camera-space reciprocal-depth support plus semantic part ordering",
+  "physical_pose_change": false,
+  "cap_control_change": false,
+  "reference_image_inputs": 0,
+  "local_render_calls": 0,
+  "native_builds": 0,
+  "ray_flag_changes": 0,
+  "shadow_proxy_status": "existing hidden construction unapproved as production shadow support; dedicated proxy requirement to resolve after accepted pose/support and actual shadow evidence",
+  "G1": false,
+  "G2": false,
+  "G3": false
+}

@@ -1,0 +1,71 @@
+{
+  "status": "MANUAL_EXACT_SOURCE_OWNER_REVIEW_FOR_NON_APPROVED_DIAGNOSTIC",
+  "frames": [
+    {
+      "frame": 7962,
+      "source_sha256": "691597698cfffb25cf97b574cf0ed97278e3df242ddf453410429de03d3d27ca"
+    },
+    {
+      "frame": 7969,
+      "source_sha256": "e9d656beb15bf19c8185b16393fad13cc08741cf86e8be1baf07f18c654c08b6"
+    },
+    {
+      "frame": 7975,
+      "source_sha256": "affb76ad6b9a8a05002b3e0c741abab4eec095267591a7becb3093c5eb33586d"
+    },
+    {
+      "frame": 7990,
+      "source_sha256": "c60a4e950f3e653aedc0018a97423ed4557ffe77936c11fae3b867c97e7f69b5"
+    },
+    {
+      "frame": 7994,
+      "source_sha256": "9f6c9f89c45f778736d9f8506b09734706298713bb3880580fb1ccce4f4d10d1"
+    }
+  ],
+  "allowed_first_hit_changes": {
+    "7962": [
+      {
+        "from": "arm_l",
+        "to": "arm_r",
+        "bounds_px": [
+          1210,
+          712,
+          1285,
+          919
+        ],
+        "observation": "Near forearm owns its vertical inner boundary above the crossing sleeve."
+      },
+      {
+        "from": "arm_l",
+        "to": "GravityHeadVolume",
+        "bounds_px": [
+          990,
+          794,
+          1002,
+          813
+        ],
+        "observation": "Source shows uninterrupted lower head here. Actual R12 has a stray dark arm stroke through this area."
+      }
+    ],
+    "7969": [
+      {
+        "from": "arm_l",
+        "to": "arm_r",
+        "bounds_px": [
+          1124,
+          839,
+          1151,
+          942
+        ],
+        "observation": "Near forearm owns the vertical boundary below the frontal grip."
+      }
+    ]
+  },
+  "data_use": "Verification of computed native first-hit changes only; never geometry fitting, image masking, textures, shading or rendering.",
+  "reference_image_inputs": 0,
+  "head_clearance_gate_pass": false,
+  "physical_contact_gate_pass": false,
+  "G1": false,
+  "G2": false,
+  "G3": false
+}

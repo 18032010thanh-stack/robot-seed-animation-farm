@@ -74,6 +74,13 @@ their evidence. Do not dilute the target to get a PASS.
 Use the existing freeze/plan/cache/receipt/assembly controller, Blender4.3.2 and
 the retained quality configuration for comparable early gates. Keep at most
 four GitHub runners; use early risk images and separate recovery for failures.
+Independent source commits may overlap when their combined planned render
+workers remain at most four. Each request records the other active wave and
+its worker budget. Request03 has three batches; Request04 is limited to one
+worker. Checkout and artifact identities are isolated by commit/run, so an
+older assembly/archive step cannot block independent native production.
+No valid earlier request is canceled to open this overlap.
+
 No long render of an unpassed foundation. Only measured optimization with no
 quality loss is admissible. Keep code, source identity, plans, QA and checkpoint
 metadata in this branch; actual native output in GitHub artifacts/checkpoint

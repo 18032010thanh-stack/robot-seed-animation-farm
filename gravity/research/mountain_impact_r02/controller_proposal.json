@@ -1,0 +1,48 @@
+{
+  "source_sha256": "f975a02fa06f56dab1750ad8df5c68c14442593a7302ed5acefd17569b7ed611",
+  "shots": [
+    {
+      "id": "G_MOUNTAIN_IMPACT_NATIVE_R02",
+      "frames": [
+        21714,
+        21715
+      ],
+      "expected_seconds_per_frame": 8,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/mountain_impact_r02/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ],
+      "dependencies": [
+        "research/mountain_impact_r02/entry.py"
+      ],
+      "native_source_sha256": "40adfe4f4750ca03c70498b47bf3c688a9748e52e8c062d990f7830d1e1ab0e2",
+      "seconds_per_frame": 5,
+      "startup_seconds": 3,
+      "range_mode": "whole"
+    }
+  ],
+  "visual_status": "BUILD_ONLY_NOT_REVIEWED",
+  "native_entry_builds_full_discrete_scope": true,
+  "shared_dependencies": [
+    "native_canvas.py",
+    "render_config.json",
+    "research/mountain_impact_r02/art.py",
+    "research/mountain_impact_r02/entry.py",
+    "research/mountain_impact_r02/source_closure.json"
+  ],
+  "quality_identity": "V1-MOUNTAIN-IMPACT-R02-23-NATIVE-ANCHORS-CyclesCPU16-1080p-NOT-FINAL"
+}

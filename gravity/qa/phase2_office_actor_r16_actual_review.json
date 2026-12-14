@@ -1,0 +1,117 @@
+{
+  "status": "ACTUAL_TWO_KEY_REVIEW_PARTIAL_LOCAL_GAINS_WHOLE_ACTOR_UNAPPROVED",
+  "run_id": 49232599805,
+  "commit_prefix": "35df9100",
+  "artifact_id": 16727994087,
+  "artifact_sha256": "227faf6b78bb14d6d52fee44fe75e7da6935ce45eca8dab98b8767933e4ecaea",
+  "source_sha256": "bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd",
+  "evidence": [
+    {
+      "frame": 332,
+      "files": {
+        "reference": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/qa_phase2_request01/REFERENCE_F000332.png",
+          "sha256": "8cda079d2cb0be60d81f2a5d4190070e285d2c601cb51d3001499d973e7c3d13"
+        },
+        "old_r16_environment_r15_actors": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000332.png",
+          "sha256": "f70916dd6c1c6a32fa6e0cac4ae44bb702c03bed421d173547ff1da59b3ab9b7"
+        },
+        "actor_candidate_bf0611": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/github_second14/NATIVE_F000332.png",
+          "sha256": "7096454f8d4f5f5e6325569feb8c6fbaa396c9ff8f3ad7448d3523029259840d"
+        }
+      },
+      "private_detail_board": "/workspace/scratch/5c12038a128a/office_evidence/actor_actual02/actor_triple_F000332.jpg"
+    },
+    {
+      "frame": 350,
+      "files": {
+        "reference": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/qa_phase2_request01/REFERENCE_F000350.png",
+          "sha256": "d1962e64d37685f88d0f510e11c2ef673626ba3fa41cc250d129b9c9358cd1cb"
+        },
+        "old_r16_environment_r15_actors": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000350.png",
+          "sha256": "9acb399511dc4edb0c8320a1ed0346f295ab4df791669af28c69b65c72e9ff16"
+        },
+        "actor_candidate_bf0611": {
+          "private_path": "/workspace/scratch/5c12038a128a/work/github_second14/NATIVE_F000350.png",
+          "sha256": "30284bbff12467f4b7d92bf60796254454000e04fec3e630ba7a4de5344c8fa1"
+        }
+      },
+      "private_detail_board": "/workspace/scratch/5c12038a128a/office_evidence/actor_actual02/actor_triple_F000350.jpg"
+    }
+  ],
+  "viewed": [
+    "Full exact source/native comparison332",
+    "Full exact source/native comparison350",
+    "Same-coordinate source/old/new actor detail crops332/350"
+  ],
+  "local_gains": [
+    {
+      "frames": [
+        350
+      ],
+      "change": "The protagonist crown curl now projects as a recognizable loop; the old view reduced it to a small vertical nub.",
+      "scope": "Actual local contour gain only."
+    },
+    {
+      "frames": [
+        332,
+        350
+      ],
+      "change": "Pocket fingers protrude less; the old forked fingers at332 are reduced.",
+      "scope": "Palm silhouette improvement; forearm placement and clothing ownership remain wrong."
+    },
+    {
+      "frames": [
+        332,
+        350
+      ],
+      "change": "The cape is narrower and less saturated, reducing the large gold sail outside the torso.",
+      "scope": "Closer local color/width; the remaining wedge still separates from the source silhouette."
+    },
+    {
+      "frames": [
+        350
+      ],
+      "change": "The broad grin and upright striped quiff are reduced.",
+      "scope": "Partial expression/hair gain; the new adult portrait remains unlike the source."
+    }
+  ],
+  "inherited_major_failures": [
+    {
+      "cause": "Shoulder/wrist/torso staging and fixed body proportions",
+      "observed": "At350 source hero forearm crosses nearer horizontally around the head/upper torso; native elbow and forearm droop. The hero knee/boot masses and the protagonist bent legs/pointed shoes remain unlike the source. The pocket edit cannot fix these support-level differences."
+    },
+    {
+      "cause": "Garment surface ownership",
+      "observed": "The source has legible suit seams, pocket/cuff structure and gold piping. The native torso remains a smooth simplified tunic and the cuffs/piping are incomplete or embedded. This is unchanged by the portrait/curl edit."
+    },
+    {
+      "cause": "Adult head identity",
+      "observed": "At350 the new portrait still has a long angular jaw, tall upright head and swept blond crest; source head is a shorter, close-cropped adult with a different tilt and chin/nose relation."
+    },
+    {
+      "cause": "Halo/event ownership",
+      "observed": "The native closed bright circular ring remains more regular than the source irregular halo/flare and surrounding fracture light. The new ring softness does not establish source likeness."
+    }
+  ],
+  "new_regressions": {
+    "confirmed_gross_pose_or_contact_regression": false,
+    "note": "Neither viewed key shows a new gross hand-head separation or body pose change against the old native. This does not verify hidden contact or continuous motion. Small portrait/cape differences remain candidate changes, not a full acceptance."
+  },
+  "environment_scope": "This actor candidate retains its pre-R17/R18 OFFICE environment. Its layout, ceiling and event-light mismatch are not evidence about the pending R18 scene.",
+  "recommended_next": [
+    "Preserve the actual local curl/palm/cape gains without marking whole actor G1 passed.",
+    "Address the source350 shoulder/wrist/body staging and limb silhouette before more small pigment or elbow-pole tuning.",
+    "Rework portrait proportion/tilt and source-specific garment seams/cuffs/piping on correct support.",
+    "Evaluate any integrated actor/environment candidate with exact350/332 and then a continuous sequence; the two current images do not prove G2."
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "local_render_calls": 0,
+  "code_changed_for_review": false
+}
