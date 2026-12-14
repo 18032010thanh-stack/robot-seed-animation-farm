@@ -19,42 +19,28 @@
   "full_video_rendered": false,
   "full_video_qa_passes_completed": 0,
   "latest_completed_actual": {
-    "revision": "OFFICE_R15_12_EXACT_NATIVE_KEYS",
-    "run": 49104693415,
-    "commit": "57649abc8ce4c46cadb0dc9007fc11c17db03812",
-    "source_sha256": "2b5abb958309a7664bfeb74a2963939f7c7aee3a603e1e7bfc0ae9ee637c0fe3",
-    "frames": [
-      309,
-      311,
-      315,
-      316,
-      321,
-      326,
-      330,
-      332,
-      335,
-      346,
-      350,
-      354
-    ],
-    "frame_count": 12,
-    "technical_render": "COMPLETED_SUCCESS_DELIVERY12_OF12",
-    "visual_status": "POST_R09_G1_G2_NOT_PASSED",
-    "qa": "docs/approved/POST_R09_AUDIT_TECHNICAL_SPEC.md"
+    "revision": "PHASE2_MAIN17_NATIVE_MIXED_FAMILIES",
+    "run": 49229697652,
+    "commit": "e8b557e92ddd8cf9f492cca1a764bec72ff5b7aa",
+    "frame_count": 17,
+    "technical_render": "17_OF17_NATIVE_FRAMES_AND_SCENES_INDEPENDENTLY_VERIFIED",
+    "visual_status": "G1_G2_G3_OPEN",
+    "qa": "qa/phase2_first17_actual_inventory.json"
   },
   "current_implementation": {
-    "revision": "RISE_R10E_COMBINED_COMMON_SECTION_SEAM_FLOOR",
-    "status": "R10E_COMPLETED9_KEYS_POST_R09_REPAIR_ACTIVE",
-    "scope": [
-      8058,
-      8117
-    ],
-    "source_sha256": "6acb269bde8ec7ecd76ef672486d9349b5897b9b52b1f54d80f2b26116913981",
-    "native_evidence": "qa/r10e_integrated_native.json",
-    "freeze_receipt": "qa/r10e_freeze.json",
+    "revision": "PHASE2_SHARED_CAUSE_REPAIRS_AND_SOURCE_SPECIFIC_EXPANSION",
+    "status": "ACTUAL_REVIEW_AND_GITHUB_PRODUCTION_ACTIVE",
     "graphics_gate": false,
-    "production_expansion": false,
-    "protected": "R10D head track, camera, rig/root/body timing, cuffs/feet, room geometry/UV/depth and existing floor light/contact coefficients unchanged."
+    "families": [
+      "RISE retained58bone rig and native illustration; neck/contact/floor repair",
+      "CUP retained41pose rig and actual5key layer/hand diagnostics",
+      "OFFICE46pose native room,actor,and aperture/light repairs",
+      "INSERT26frame procedural native closeup",
+      "CHAMBER_WINDOW22pose frontal native candidate",
+      "FINAL_CITY121pose native candidate, ending actual G1FAIL",
+      "MOUNTAIN2frame graphic and source-specific landscape expansion"
+    ],
+    "protected": "Earlier frozen code and native scene receipts remain preserved in their original closures."
   },
   "verified_milestones": {
     "source": "Full source recovered, SHA verified and complete AV decode passed; private reference pixels are not render inputs.",
@@ -74,9 +60,11 @@
     "actual_r10c": "All3 exact native images SHA verified against receipts. Single face, continuous neck/shoulder and head crescent visibly improved. Residual P1 cloth/contact/room prevents G1 pass; bounded full60 diagnostic is next.",
     "extended_v1_recovery": "Five original V1 staging artifact ZIPs,46 payload members+5receipts archived in verified draft release480282683; reference media excluded. Legacy Cairo/PIL outputs remain evidence only, not native final renders.",
     "actual_r10m": "All60 native frames and4 native animated chunk scenes hash verified; GitHub clip60frames2.0s1080p30 verified. All3 earlier R10C keys decode identically. All60 source/native frames reviewed; boundaries/events stable, no new P0 observed. P1 art/contact/room and head timing at8066 remain open.",
-    "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627\u21920.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open.",
+    "actual_r10d": "All6 exact native PNGs and6 native scenes independently hash/source/commit verified. Head motion boundary error8066 improved9.627→0.663px,8070 stable within uncertainty; no reopened neck. Floating foreground floor oval reduced. Shared hem remains thin spur; room/floor/shoulder design and affected continuous motion remain open.",
     "actual_r10e": "Completed9 exact keys, run49101821377; POST_R09 audit finds warm-seam/shoulder/room defects. Full60 unchanged R10E remains on hold.",
-    "phase2_audio_preservation": "Copied AAC source bitstream privately; decoded PCM SHA256 agrees exactly. qa/phase2_audio_preservation.json. Subjective listening and final mux remain open."
+    "phase2_audio_preservation": "Copied AAC source bitstream privately; decoded PCM SHA256 agrees exactly. qa/phase2_audio_preservation.json. Subjective listening and final mux remain open.",
+    "phase2_main17": "All17 actual requested frames, native scenes, source/commit and image bindings verified. Actual graphics remain open; retained gains and bounded new failures recorded in QA.",
+    "phase2_city_ending": "First actual ending frame34014 source-verified and visually reviewed; tree/crater/facade/optical-light likeness FAIL. No actor or motion approval inferred."
   },
   "production_manifest": "production_manifest.json",
   "production_state": {
@@ -96,9 +84,9 @@
   ],
   "open_limits": [
     "Zero final-approved frames/scenes; full film unproduced; no full-film QA round passed.",
-    "Current latest actuals are sparse R10E/RISE,R15/OFFICE,F7975/CUP; none implies continuous motion approval.",
-    "Production index has889unimplemented routes and3legacy candidates, all final routes null.",
-    "New phase2 candidates must be rendered on GitHub and viewed before any graphical acceptance."
+    "Native candidates, build proofs and actual canaries are distinct from continuous animation and final routes.",
+    "Production index retains889unimplemented final routes and3legacy candidates; all final routes remain null.",
+    "Library storage is full; public source/QA are committed and native GitHub artifacts retained90days. GitHub Release creation403 remains blocked."
   ],
   "documentation": {
     "foundation": "docs/FOUNDATION_SPEC.md",
@@ -136,37 +124,35 @@
     "archive_live_api_verified": true
   },
   "parallel_private_work": [
-    "CUP rigid-palm/fixed-link contact constraints: F7975 native proof valid in isolation;7962/7969 fail. Exact experiments preserved, no full41 or actual expansion.",
-    "OFFICE R15 C+D isolated candidate has46 saved pose/visibility replay; actor R15 fixes hand/head contact but full46 arm/thumb collision gate remains open. Native/local tests are not imagery.",
-    "RISE R10E art native60 and combined9art/60pose proof complete. Exact GitHub canary required before full60 motion."
+    "CUP bounded shared forearm support correction, preserving known physical construction limitations.",
+    "RISE fixed world floor mark/profile correction, preserving camera/rig and recording8117 residual.",
+    "Native mountain landscape/forest/cloud/impact group using actual source21646–21744."
   ],
   "takeover_verification": "qa/takeover_restore_verified.json",
   "active_render": {
-    "status": "PENDING_GITHUB_BRANCH_CONCURRENCY",
-    "request": "G_V1_PHASE2_SECOND14_LAYER_REPAIR_AND_REAL_SCENE_KEYS",
-    "exact_frame_count": 14,
-    "native_source_sha256": "3823563453b43741183b8585df6a8c6d9ca4de913e2b44046b472bc78a4f5a1c",
+    "status": "REQUEST03_READY_FOR_GITHUB_PUSH",
+    "request": "G_V1_PHASE2_THIRD12_NATIVE_ART_LIGHT_AND_WINDOW",
+    "exact_frame_count": 12,
+    "native_source_sha256": "3f6f366e51bba5bcbe8f892face152d3230aec13556930691e5ea7aa762e546a",
     "native_sources": {
-      "G_CUP_R12_LAYERS_A_F7975": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
-      "G_CUP_R12_LAYERS_F7962": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
-      "G_CUP_R12_LAYERS_F7969": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
-      "G_CUP_R12_LAYERS_F7990": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
-      "G_CUP_R12_LAYERS_F7994": "04c81eab9a6288c1279aceadc00cc502b7714d1b47ddfa56b32434670f768de4",
-      "G_OFFICE_ACTOR_R16_F000332": "bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd",
-      "G_OFFICE_ACTOR_R16_F000350": "bf0611d0a7d4f8d09e1bc922b954dd99781cb60d6e332906df727c3b910f7cfd",
-      "G_RISE_RETURN_R12_F008144": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
-      "G_RISE_RETURN_R12_F008220": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
-      "G_RISE_RETURN_R12_F008240": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
-      "G_RISE_RETURN_R12_F008265": "7b70e01cda8b3c3b9554bcc9aeca716d61c7d26d65c59abb51992d239d728402",
-      "G_MOUNTAIN_IMPACT_NATIVE_V1": "f975a02fa06f56dab1750ad8df5c68c14442593a7302ed5acefd17569b7ed611",
-      "G_CITY_PLAZA_ACTOR_V1_F034014": "83ea29f3d96fea6f2ae15d2f3f4de38685f022c23c826a4bf284e6c7121c591c"
+      "G_RISE_NECK_R12_F008098": "067c68c1438982c1c1e38a643cb68d4b89c5a6014d3ec4fd02196a7855c9ed42",
+      "G_RISE_NECK_R12_F008117": "067c68c1438982c1c1e38a643cb68d4b89c5a6014d3ec4fd02196a7855c9ed42",
+      "G_CHAMBER_WINDOW_V1_F008376": "489c7d1c0ab089e94f00ecd38a409f4bcabfaeb42249b130e71b2eedbf64ac24",
+      "G_CHAMBER_WINDOW_V1_F008397": "489c7d1c0ab089e94f00ecd38a409f4bcabfaeb42249b130e71b2eedbf64ac24",
+      "G_INSERT_CLOTH_R08_F008126": "83c16dcb5b9a7bb27af910de5731b076183fd4078bfc8f0980937844a09e083d",
+      "G_INSERT_CLOTH_R08_F008137": "83c16dcb5b9a7bb27af910de5731b076183fd4078bfc8f0980937844a09e083d",
+      "G_INSERT_FLOOR_R08_F008137": "cc11ec9fc9580085814ba8666701cbd969190ea8257e4f5d5a6fa03341389dfc",
+      "G_CUP_R13_HANDS_F7975": "e992e108297c5997820d2a554e88d76bfa7746bb09306e1440e0b85936a366b7",
+      "G_OFFICE_R18_F000330": "83956cae86058cbe21d3b97425bfab26ee75d43547949d60a5136e6a0d6bd72a",
+      "G_OFFICE_R18_F000332": "83956cae86058cbe21d3b97425bfab26ee75d43547949d60a5136e6a0d6bd72a",
+      "G_OFFICE_R18_F000326": "83956cae86058cbe21d3b97425bfab26ee75d43547949d60a5136e6a0d6bd72a",
+      "G_OFFICE_R18_F000316": "83956cae86058cbe21d3b97425bfab26ee75d43547949d60a5136e6a0d6bd72a"
     },
-    "planned_batches": 3,
-    "max_parallel": 4,
-    "lock_id": "00bd1654e59897e7119ca71c1c1045c69127d8a140188f5c0f4603dc06a220cc",
-    "plan_id": "f41eac5b0e93153a577d55ad2624ab47cdd45cf4a157e6441a6b66dec7bfa0d5",
-    "run_id": 49232599805,
-    "commit": "35df9100bd61793ad468e539ed245a6084db1cd8"
+    "gates": {
+      "G1": false,
+      "G2": false,
+      "G3": false
+    }
   },
   "parallel_office": {
     "status": "R14_ALL11_ACTUAL_NATIVE_ARCHIVE_VERIFIED_G1_G2_FAIL_R15_SYSTEM_REPAIR_ISOLATED",
@@ -680,5 +666,17 @@
     "G1": false,
     "G2": false,
     "G3": false
-  }
+  },
+  "other_inflight_runs": [
+    {
+      "run": 49232599805,
+      "commit": "35df9100bd61793ad468e539ed245a6084db1cd8",
+      "request": "G_V1_PHASE2_SECOND14_LAYER_REPAIR_AND_REAL_SCENE_KEYS",
+      "expected_frames": 14,
+      "verified_local_frames": [
+        34014
+      ],
+      "remaining": "CUP5+MOUNTAIN2 and RISE_RETURN4+OFFICE_ACTOR2 workers awaiting runner at last observed status"
+    }
+  ]
 }

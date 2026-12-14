@@ -1,0 +1,175 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender4.3.2 official Linux x64; V1 OFFICE R18 source-direction fields over preserved R17 furniture/camera",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "v1-approvedV2-OFFICE-R18-source-direction-owned-fixture-CyclesCPU16-1080p-NOT-FINAL",
+  "shared_dependencies": [
+    "build_office.py",
+    "data/office_actors_309_354.json",
+    "native_canvas.py",
+    "render_config.json",
+    "research/office_actor_r15_staging/office_actors.py",
+    "research/office_actor_r15_staging/office_grip_constraints_r15.py",
+    "research/office_r15/runtime_candidate/illustrated_office_candidate.py",
+    "research/office_r15/runtime_candidate/office_contract.json",
+    "research/office_r15_joint_surface/bindings.py",
+    "research/office_r15_joint_surface/construction.py",
+    "research/office_r15_joint_surface/field.py",
+    "research/office_r15_joint_surface/geometry.py",
+    "research/office_r15_joint_surface/surface.py",
+    "rise_head_track.py",
+    "volumetric/__init__.py",
+    "volumetric/character.py",
+    "volumetric/materials.py",
+    "research/office_r16/illustrated_office.py",
+    "research/office_r17/illustrated_office.py",
+    "research/office_r18/entry.py",
+    "research/office_r18/illustrated_office.py",
+    "research/office_r18/light_contract.json",
+    "research/office_r18/source_closure.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "batch_seconds": 400,
+    "runner_setup_seconds": 60,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "G_OFFICE_R18_F000330",
+      "frames": [
+        330,
+        330
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_r18/entry.py"
+      ],
+      "seconds_per_frame": 140,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_r18/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_OFFICE_R18_F000332",
+      "frames": [
+        332,
+        332
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_r18/entry.py"
+      ],
+      "seconds_per_frame": 140,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_r18/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_OFFICE_R18_F000326",
+      "frames": [
+        326,
+        326
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_r18/entry.py"
+      ],
+      "seconds_per_frame": 140,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_r18/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    },
+    {
+      "id": "G_OFFICE_R18_F000316",
+      "frames": [
+        316,
+        316
+      ],
+      "range_mode": "whole",
+      "dependencies": [
+        "research/office_r18/entry.py"
+      ],
+      "seconds_per_frame": 140,
+      "startup_seconds": 65,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "3",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "research/office_r18/entry.py",
+        "--",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--save-scene"
+      ]
+    }
+  ]
+}

@@ -51,5 +51,158 @@
   "G1": false,
   "G2": false,
   "G3": false,
-  "final_approved_frames": 0
+  "final_approved_frames": 0,
+  "actual_frames": [
+    8126,
+    8137
+  ],
+  "early_wrist": {
+    "frame": 8126,
+    "native_png_sha256": "fc5ab461dca4c2ea1bfec8b723cfea75ff24cd6ba5b32b45724aa6443cb533e6",
+    "reference_png_sha256": "a367ce197378df1d51cafd292fa47475e236d412625745d2de20c179f415c7a7",
+    "measurement_rule": "maxRGB>60 in a bounded24-pixel scan window x306..329; support diagnostic only, no whole-hand gate",
+    "rows": [
+      {
+        "design_y": 132,
+        "source_visible_gray_run_design_x": [
+          154.0,
+          157.5
+        ],
+        "native_visible_gray_run_design_x": [
+          154.0,
+          156.0
+        ]
+      },
+      {
+        "design_y": 133,
+        "source_visible_gray_run_design_x": [
+          155.0,
+          157.0
+        ],
+        "native_visible_gray_run_design_x": [
+          155.0,
+          155.5
+        ]
+      },
+      {
+        "design_y": 134,
+        "source_visible_gray_run_design_x": [
+          155.5,
+          156.5
+        ],
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 135,
+        "source_visible_gray_run_design_x": [
+          156.0,
+          156.0
+        ],
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 136,
+        "source_visible_gray_run_design_x": null,
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 137,
+        "source_visible_gray_run_design_x": null,
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 138,
+        "source_visible_gray_run_design_x": null,
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 139,
+        "source_visible_gray_run_design_x": null,
+        "native_visible_gray_run_design_x": null
+      },
+      {
+        "design_y": 140,
+        "source_visible_gray_run_design_x": [
+          158.0,
+          158.0
+        ],
+        "native_visible_gray_run_design_x": [
+          158.0,
+          158.5
+        ]
+      },
+      {
+        "design_y": 141,
+        "source_visible_gray_run_design_x": [
+          158.5,
+          160.0
+        ],
+        "native_visible_gray_run_design_x": [
+          158.5,
+          159.5
+        ]
+      },
+      {
+        "design_y": 142,
+        "source_visible_gray_run_design_x": [
+          159.0,
+          161.5
+        ],
+        "native_visible_gray_run_design_x": [
+          159.0,
+          161.0
+        ]
+      },
+      {
+        "design_y": 143,
+        "source_visible_gray_run_design_x": [
+          159.5,
+          163.5
+        ],
+        "native_visible_gray_run_design_x": [
+          159.5,
+          162.5
+        ]
+      },
+      {
+        "design_y": 144,
+        "source_visible_gray_run_design_x": [
+          160.0,
+          164.5
+        ],
+        "native_visible_gray_run_design_x": [
+          160.5,
+          164.0
+        ]
+      },
+      {
+        "design_y": 145,
+        "source_visible_gray_run_design_x": [
+          161.0,
+          164.0
+        ],
+        "native_visible_gray_run_design_x": [
+          161.0,
+          164.0
+        ]
+      },
+      {
+        "design_y": 146,
+        "source_visible_gray_run_design_x": [
+          162.0,
+          163.5
+        ],
+        "native_visible_gray_run_design_x": [
+          161.5,
+          163.5
+        ]
+      }
+    ],
+    "judgement": {
+      "gain": "The false continuous gray strip across designrows136..139 is absent in actual native and source. The separate lower gray fragment remains visible.",
+      "remaining": "Upper fragment is cut off about1\u20132 design pixels too early atrows134..135. Native ink is harder than compressed source.",
+      "decision": "Preserve the successful occlusion correction. Do not start another subpixel curve iteration while whole-cloth, floor and hand-style failures dominate. Revisit at full-scene/motion QA if perceptible.",
+      "whole_hand_or_scene_pass": false
+    }
+  }
 }

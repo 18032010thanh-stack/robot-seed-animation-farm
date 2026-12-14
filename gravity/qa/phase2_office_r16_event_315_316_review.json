@@ -1,0 +1,95 @@
+{
+  "schema": "gravity-office-actual-event-review/1",
+  "status": "ACTUAL_R16_SOURCE_R15_IMAGES_VIEWED_NOT_APPROVED",
+  "github_run_id": "49229697652",
+  "github_commit_prefix": "e8b557e",
+  "source_sha256": "28c51c36e079ae7987e93713b98d5b60246e18e5ab123ce7aa141e37a2795ec2",
+  "reference_source_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "frames": [
+    {
+      "frame": 315,
+      "time_rational": "21/2",
+      "fps": "30/1",
+      "size": [
+        1920,
+        1080
+      ],
+      "native_sha256": "8c2f4ae141d53f9cc791314a29b9163ca276da4872ccb64b86a5f95ea94c4c1e",
+      "reference_frame_sha256": "049052f8cae5a7109e71e3261d3a0aabdd9666d410cbee39935ba57e0b9c03fc",
+      "baseline_r15_sha256": "f88eb2a5de7e585670b7f96337cf7288ed21ca2c62a9fb8c59e3ec94e167b7dc",
+      "native_path": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000315.png",
+      "reference_private_path": "/workspace/scratch/5c12038a128a/work/qa_phase2_request01/REFERENCE_F000315.png"
+    },
+    {
+      "frame": 316,
+      "time_rational": "158/15",
+      "fps": "30/1",
+      "size": [
+        1920,
+        1080
+      ],
+      "native_sha256": "0af302a2a552acbb262f0893528d5020355bd29566e1fc3054a24ace658f3b48",
+      "reference_frame_sha256": "4ba19ca94f1016a64a135b6524643dad4c2f412bed0aa22a0acb8bdd88607981",
+      "baseline_r15_sha256": "980e2beac2fbbc5335aba5eca642edd859b05b9ad3b392bb13f976c63139ed72",
+      "native_path": "/workspace/scratch/5c12038a128a/work/github_main17/NATIVE_F000316.png",
+      "reference_private_path": "/workspace/scratch/5c12038a128a/work/qa_phase2_request01/REFERENCE_F000316.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "IMPACT_MASS_GAIN",
+      "frame": 315,
+      "classification": "CONFIRMED_LOCAL_GAIN_NOT_SOURCE_MATCH",
+      "observation": "The24 irregular broad native masses and secondary beige swaths read more like the source impact graphic than R15 thin regular78-spoke field.",
+      "remaining": "Directions, clustering, thick/thin hierarchy and negative spaces are still too regular. Broad source clusters and short ragged accents are not matched by counting primary strokes."
+    },
+    {
+      "id": "IMPACT_ACTOR",
+      "frame": 315,
+      "classification": "LEGACY_ACTOR_ART_FAILURE",
+      "observation": "Native face, suit folds, cape and internal contour detail remain where the source uses an almost flat pale actor silhouette. The main pair/star placement is broadly recognizable, but body/head/cape contours differ.",
+      "next": "Review a real315 output of the separately frozen actor-art route if promoted; code that hides facial lines is not visual evidence."
+    },
+    {
+      "id": "CUT316",
+      "frame": 316,
+      "classification": "OBSERVED_KEY_BOUNDARY_CORRECT_NO_MOTION_PASS",
+      "observation": "Actual315 is the inverted impact insert; actual316 is the native office/window collision, with no insert geometry visibly leaking into316.",
+      "limit": "Only these exact adjacent output keys establish the boundary. No continuous309-354 motion gate is passed."
+    },
+    {
+      "id": "LIGHT316",
+      "frame": 316,
+      "classification": "LEGACY_RECEIVER_FAILURE_WITH_R16_CONTRAST_WEAKENING",
+      "observation": "The source has bright window-top/column/floor/desktop illumination. Both revisions lack much of it, and R16 has weaker ceiling-beam contrast than R15 in this bright source key.",
+      "next": "Correct native event ownership and bounded receiving areas; reducing opacity alone is not an improvement across every office family."
+    },
+    {
+      "id": "FRACTURE316",
+      "frame": 316,
+      "classification": "LEGACY_SEMANTIC_EFFECT_FAILURE",
+      "observation": "Source fracture has bright thick joins and filled streaks around the hero/window. Native lines remain mainly uniform tube-like paths; R16 branch hierarchy does not reproduce those areas.",
+      "next": "Use actual owned pane/flare geometry and primary/secondary width hierarchy together; do not use only another global width/gain adjustment."
+    },
+    {
+      "id": "CUP316",
+      "frame": 316,
+      "classification": "NEW_R16_UNMATCHED_NEAR_WORKTOP_PROP",
+      "observation": "New native cup near x1270,y985 occupies an area that is a pale lamp-lit worktop in the source. Source small cyan prop is farther right/back, aroundx1469,y854, and is not the same placement. R15 had no new near cup.",
+      "next": "Record for the next source-reviewed correction; frozen R17 intentionally remains unchanged."
+    },
+    {
+      "id": "ROOM316",
+      "frame": 316,
+      "classification": "LEGACY_ROOM_LIKENESS_FAILURE",
+      "observation": "Chair/support forms, desk/lamp proportions, city/cloud art and adult pose remain visibly different.",
+      "next": "Do not infer whole-room approval from successful impact rewrite or clean source cut."
+    }
+  ],
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "source_metric_pass": false,
+  "local_rendered_images": 0,
+  "runtime_files_changed": false
+}

@@ -38,6 +38,7 @@ jobs:
       runtime_sha: ${{ steps.plan.outputs.runtime_sha }}
       native_room_cache: ${{ steps.plan.outputs.native_room_cache }}
       garment_cache: ${{ steps.plan.outputs.garment_cache }}
+      archive_requested: ${{ steps.plan.outputs.archive_requested }}
       native_source_sha256: ${{ steps.plan.outputs.native_source_sha256 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -63,6 +64,7 @@ jobs:
               output.write("native_room_cache=" + str(uses_cache).lower() + "\n")
               output.write("garment_cache=" + str(request.get("prepare_garment_cache") is True).lower() + "\n")
               output.write("native_source_sha256=" + request["native_source_sha256"] + "\n")
+              output.write("archive_requested=" + str(request.get("archive_native_checkpoint") is True or request.get("archive_recovered_v1") is True).lower() + "\n")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -161,7 +163,7 @@ jobs:
           retention-days: 90
   archive:
     needs: [plan,render,assemble]
-    if: always() && needs.render.result == 'success' && needs.assemble.result == 'success' && !cancelled()
+    if: always() && needs.plan.outputs.archive_requested == 'true' && needs.render.result == 'success' && needs.assemble.result == 'success' && !cancelled()
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
