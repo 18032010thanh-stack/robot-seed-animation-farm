@@ -3,20 +3,12 @@
   "request_kind": "production_candidate",
   "authorized": true,
   "source_comparison_reviewed": true,
-  "manifest": "github-stage2-window-coins100-candidates.json",
-  "request_id": "gravity-stage2-window-coins100-20261215",
+  "manifest": "github-stage2-ceremony51-candidates.json",
+  "request_id": "gravity-stage2-ceremony51-20261215",
   "frame_ranges": [
     [
-      7632,
-      7690
-    ],
-    [
-      7744,
-      7753
-    ],
-    [
-      7755,
-      7785
+      6690,
+      6740
     ]
   ],
   "source_pins": {
@@ -27,8 +19,12 @@
     "production/cup_r20_arm/render_range.py": "f40db1ee7d8a90ecef7c7e5c2d646115bf2911addb0556a83e23a753a8a832bf",
     "production/runtime_20261215/render_entry.py": "5323bdc2698c1388e79d2987ae4f9e4e3479c4dcea78fcb519cd3199fce9e1a8",
     "production/runtime_20261215/setup_runner_dependencies_r04.py": "04297894aef20a2b9fc52274d95b13d240616becd0765ae84a41d7ccca228be8",
+    "production/chamber_ceremony_tv_6687_r01/art.py": "04648ad61821a66d0c815e2ca544a0421f3b06443d77295df240f6f08c74bd0f",
+    "production/chamber_ceremony_tv_6687_r01/entry.py": "052824a7154efec669a92a5296e98a9277cdd2d159ca72e4e26e7f61af6ded7f",
+    "production/chamber_ceremony_tv_6687_r01/projection.py": "88394f69679be66dca685b481c96c76456e280ff5a0a13693b06b739fa3be5d0",
+    "production/chamber_ceremony_tv_6687_r02_runtime/entry.py": "020b198457fa0b14337925f769560b2cd6ddea5773f689cab430c7bc0c2be6e2",
+    "production/chamber_rest_4711_r01/art.py": "497b98122181a5db7bab33614f58ee476744983a75a7ca5f2a53c87f98a6aba1",
     "production/chamber_training_3719_r01/art.py": "09e22cd753256963ece9cbb501b4c82dcbb838d122d0a0ff8297009bd034de8c",
-    "production/chamber_tv_4886_r01/SHARED_HELPER_FREEZE.json": "2de0c11974500cc354a3752f05d80f9576b5eb311e72371525341074f5b614fc",
     "production/chamber_tv_4886_r01/art.py": "534a325f09bd856851fb1de5d4669412efe9c6e8e1836529166a2e8b5366f6f0",
     "production/chamber_window_2820_r01/art.py": "ff71259134f5d5255a47f02c0944827b3ce082195f475988c714ae456d3c73f1",
     "production/opening_beam_r01/entry.py": "e7c30ab58bb99583c352a7b316e5eb991810841ebf41f6feb47bb682867efb75",
@@ -39,24 +35,22 @@
     "production/opening_plaza_r01/entry.py": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156",
     "production/opening_plaza_r01/geometry.py": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782",
     "production/opening_rooftop_r01/entry.py": "bb75524fa4b1a32b84deca5dc08776abb58460c15933fae8249f735cc05e831e",
-    "production/opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61",
-    "production/origin_home_r01/environment.py": "b021673fc71f9fca13c36fd5eae164c7e0a9d782fb1c0359b19b362199245985",
-    "production/window_tv_reflection_7632_r01/art.py": "cb28c43a365a93b8ed510981500fb1e12017ccc3ec2b4e2512b301d1d6716044",
-    "production/window_tv_reflection_7632_r01/entry.py": "a3ff3cb240a4a8a6f50d2f852c290f81205ab057fbd8bdbd531ac74408483850",
-    "production/coins_bench_7744_r01/art.py": "35ae4415a363690ed1e7d500110bff4dc4186ff5399ba8570a0f8749c1730fa7",
-    "production/coins_bench_7744_r01/entry.py": "d78e0e9350aa1a3ce99d3de1d481600f8d53cb3c63a1bfa5de56b7f53119454c"
+    "production/opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61"
   },
   "max_parallel": 4,
   "final_visual_status": "HOLD",
   "final_delivery_authorized": false,
-  "source_comparison_review": "production/runtime_20261215/stage2_window_coins100_review.json",
+  "source_comparison_review": "production/runtime_20261215/stage2_ceremony51_review.json",
   "reference_pixels_uploaded": false,
-  "created_at_utc": "2026-12-15T16:20:36.168832+00:00",
+  "created_at_utc": "2026-12-15T16:28:21.669502+00:00",
   "deduplication": {
-    "excluded_already_rendered": [
-      7691,
-      7754
+    "excluded_already_rendered_cloud": [
+      6687,
+      6688,
+      6689
     ],
-    "active_main_jobs_overlap": false
-  }
+    "active_main_and_fallback_jobs_overlap": false,
+    "remainder_only": true
+  },
+  "runtime_repair": "Save the full native scene before the first frame and enforce three CPU threads; art, camera and animation remain unchanged."
 }
