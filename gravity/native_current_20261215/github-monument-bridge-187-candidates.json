@@ -1,0 +1,485 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "OPEN699_1140_CyclesCPU16-1080p30-native-CANDIDATE_HOLD-187",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md"
+  ],
+  "gate_evidence": [],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 32,
+    "batch_seconds": 125,
+    "runner_setup_seconds": 0,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "BRIDGE_OPEN043_R01_187",
+      "frames": [
+        954,
+        984
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN044_R01_187",
+      "frames": [
+        985,
+        1006
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN045_R01_187",
+      "frames": [
+        1007,
+        1033
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN046_R01_187",
+      "frames": [
+        1034,
+        1053
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN047_R01_187",
+      "frames": [
+        1054,
+        1069
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN048_R01_187",
+      "frames": [
+        1070,
+        1093
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN049_R01_187",
+      "frames": [
+        1094,
+        1109
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN050_R01_187",
+      "frames": [
+        1110,
+        1119
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN051_R01_187",
+      "frames": [
+        1120,
+        1140
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}

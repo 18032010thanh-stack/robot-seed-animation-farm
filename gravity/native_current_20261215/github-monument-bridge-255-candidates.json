@@ -1,0 +1,569 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "OPEN699_1140_CyclesCPU16-1080p30-native-CANDIDATE_HOLD-255",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md"
+  ],
+  "gate_evidence": [],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 32,
+    "batch_seconds": 125,
+    "runner_setup_seconds": 0,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "MONUMENT_GROUND_R01_255",
+      "frames": [
+        699,
+        710
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_LIFT_R01_255",
+      "frames": [
+        711,
+        728
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_CLOSE_R01_255",
+      "frames": [
+        729,
+        744
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_ARC_R01_255",
+      "frames": [
+        745,
+        758
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_IMPACT_R01_255",
+      "frames": [
+        759,
+        761
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_LAND_R01_255",
+      "frames": [
+        762,
+        762
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_STREET_DUST_R01_255",
+      "frames": [
+        763,
+        819
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "MONUMENT_PORTRAIT_R01_255",
+      "frames": [
+        820,
+        853
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_monument_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_monument_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN041_R01_255",
+      "frames": [
+        854,
+        915
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN042_R01_255",
+      "frames": [
+        916,
+        945
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "BRIDGE_OPEN043_R01_255",
+      "frames": [
+        946,
+        953
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_bridge_r01/actors.py",
+        "production/opening_bridge_r01/chamber.py",
+        "production/opening_bridge_r01/city.py",
+        "production/opening_bridge_r01/common.py",
+        "production/opening_bridge_r01/drawing.py",
+        "production/opening_bridge_r01/entry.py",
+        "production/opening_bridge_r01/heads.py",
+        "production/opening_bridge_r01/receiver_body.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_bridge_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}

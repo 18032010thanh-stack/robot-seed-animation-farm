@@ -1,0 +1,64 @@
+{
+  "schema": "gravity-source-freeze/1",
+  "source_frames": [
+    699,
+    853
+  ],
+  "fps": 30,
+  "intended_size": [
+    1920,
+    1080
+  ],
+  "entrypoint": "production/opening_monument_r01/entry.py",
+  "files": [
+    {
+      "path": "production/opening_monument_r01/entry.py",
+      "sha256": "35e02a03592249bee08342bc8f15f15bef3a42dd1ddc0bf55fae2449191acbc5"
+    },
+    {
+      "path": "production/opening_monument_r01/art.py",
+      "sha256": "74242f8fd465225319b23416fde4dd54e0fd8a59179a2d91c769dfa362d7d7c7"
+    },
+    {
+      "path": "production/opening_plaza_r01/entry.py",
+      "sha256": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156"
+    },
+    {
+      "path": "production/opening_plaza_r01/geometry.py",
+      "sha256": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782"
+    },
+    {
+      "path": "production/opening_impacts_r01/build_impacts.py",
+      "sha256": "5863e737660da8dc7841725f5fcd7c24841e06d09f183bd34de8e7b0a5a08b91"
+    }
+  ],
+  "code_package_sha256": "bb88fff5827d6d6c08d204f78ed128cd49b861e4709a48b685ca2b0f8b87d280",
+  "status": "FROZEN_CANDIDATE",
+  "approved_final_frames": 0,
+  "native_only": true,
+  "reference_pixels_loaded": false,
+  "quality_gates": {
+    "G1_visual": "HOLD",
+    "G2_motion": "HOLD",
+    "G3_integrated": "HOLD"
+  },
+  "actual_checks": {
+    "all_155_preview_frames": "chronological contact sheets actually inspected; native video overview across sequence seen",
+    "full1080_actual_viewed": [
+      729,
+      759,
+      820
+    ],
+    "other_key_canaries": "699,711,744,745,758,762,763,819 and portrait839 viewed at960",
+    "impact_patch": "759\u2013761 corrected at640 and1080; head silhouette visible",
+    "blink": "all34 exact source eye crops inspected; native833\u2013846 crop sheet viewed; closing834\u2013835/closed836\u2013842/opening843\u2013845/open846",
+    "native_image_textures_loaded": false
+  },
+  "known_limits": [
+    "City and monument geometry/material detail differ from reference; source likeness remains HOLD.",
+    "Raised hero face/fist proportions and wide-shot contact trajectory require later integrated comparison.",
+    "Dust curl repetition and shader density need final visual comparison.",
+    "Native movie is silent; no audio approval.",
+    "Success of structural checks does not approve animation/art as final."
+  ]
+}
