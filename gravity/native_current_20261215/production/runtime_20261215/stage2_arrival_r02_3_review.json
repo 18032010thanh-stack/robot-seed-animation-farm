@@ -1,0 +1,54 @@
+{
+  "schema": "gravity-stage2-arrival-r02-review/1",
+  "recorded_at_utc": "2026-12-15T16:55:52.986492+00:00",
+  "source_interval": [
+    5368,
+    5550
+  ],
+  "parent_revision": "chamber_arrival_5368_r01",
+  "parent_source_commit": "e673e42d1531649b36a0d13565878125cb6376e4",
+  "actual_r01_canary_run": 49591312147,
+  "actual_r01_artifact": 16905855065,
+  "actual_r01_and_private_reference_viewed": [
+    5408,
+    5480,
+    5520
+  ],
+  "comparison_basis": "Private side-by-side reference and actual GitHub HD R01 candidates; reference pixels excluded from payload",
+  "actual_findings": [
+    "F5408: elongated narrow neck and hexagonal shoulder overlays",
+    "F5480: rear knee/ankle oscillations swap lateral order and thin leg silhouette",
+    "F5520: worried reaction has low eye aperture and undersized iris relative to source"
+  ],
+  "repairs": [
+    "Shared rounded shoulder/elbow contours replace quadrilateral limbs and hexagonal shoulder overlays",
+    "Head and neck affine control shortens visible gap while keeping the collar attachment fixed",
+    "Shared continuous thigh/knee/calf contours and phase-based stance/swing contacts preserve R01 travel; rear contact lanes do not cross",
+    "Worried woman only: rounder open lids, larger iris/pupil and raised inner brow ends; original blink timing retained"
+  ],
+  "preserved": [
+    "env.py exact bytes",
+    "Existing camera and actor travel",
+    "Bodice, hair, identities, palm lowering, main-woman eyelid timing and orb choreography",
+    "Original R01 source remains untouched"
+  ],
+  "source_pixels_loaded": false,
+  "reference_pixels_uploaded": false,
+  "new_per_frame_limb_coordinate_collection": false,
+  "r02_native_render_status": "NOT_RENDERED",
+  "r02_visual_approval": "HOLD",
+  "candidate_only": true,
+  "approved_final_frames": 0,
+  "authorized_canary_frames": [
+    5408,
+    5480,
+    5520
+  ],
+  "full_183_render_authorized_by_this_request": false,
+  "required_actual_checks": [
+    "F5408 rounded shoulder silhouette, collar join and stable hand/orb composition",
+    "F5480 thigh/calf width, knee coherence and separated soles",
+    "F5520 startled eye aperture without identity drift or blink leakage",
+    "Review motion separately before expanding the 183-frame interval"
+  ]
+}
