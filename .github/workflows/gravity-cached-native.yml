@@ -1,0 +1,196 @@
+name: Gravity retained native cache candidates
+run-name: 'GRAVITY | saved window61 incoming candidates | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/native_current_20261215/production/runtime_20261215/window_cache61_request.json]
+  workflow_dispatch:
+    inputs:
+      authorize:
+        description: 'Replay only the reviewed missing incoming layers from the verified saved native'
+        required: true
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gravity-additional-native-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  cached_native_request:
+    if: github.event_name == 'push' || inputs.authorize == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: native-source/gravity
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: workflow
+          persist-credentials: false
+          sparse-checkout: gravity/native_current_20261215/production/runtime_20261215/window_cache61_request.json
+          sparse-checkout-cone-mode: false
+      - name: Validate reviewed scope and primary source checkout
+        id: request
+        working-directory: workflow
+        run: |
+          python - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads(Path('gravity/native_current_20261215/production/runtime_20261215/window_cache61_request.json').read_text())
+          assert r['authorized'] is True and r['source_comparison_reviewed'] is True
+          assert r['frame_ranges']==[[7995,7999],[8001,8017],[8019,8057]]
+          assert r['max_parallel']==1 and r['additional_runner_authorized'] is True
+          assert r['final_visual_status']=='HOLD' and r['final_delivery_authorized'] is False
+          assert r['source_repository']=='decadentnz04/planck-cut-benchmark'
+          assert re.fullmatch('[0-9a-f]{40}',r['source_commit'])
+          assert r['native_cache']['run_id']==49555694770 and r['native_cache']['artifact_id']==16886392027
+          assert r['native_cache']['retained_canaries']==[8000,8018]
+          assert len(r['sparse_paths'])<=120
+          assert all(p.startswith('gravity/') and '..' not in Path(p).parts and '\n' not in p and '\r' not in p for p in r['sparse_paths'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('source_commit='+r['source_commit']+'\n')
+              f.write('paths<<GRAVITY_CACHE_SOURCE_PATHS\n'+'\n'.join(r['sparse_paths'])+'\nGRAVITY_CACHE_SOURCE_PATHS\n')
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: decadentnz04/planck-cut-benchmark
+          ref: ${{ steps.request.outputs.source_commit }}
+          path: native-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: ${{ steps.request.outputs.paths }}
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Bind and freeze the reviewed request with the existing controller
+        id: plan
+        run: |
+          python - <<'PY'
+          import json,os,shutil,subprocess
+          from pathlib import Path
+          p=Path(os.environ['GITHUB_WORKSPACE'])/'workflow/gravity/native_current_20261215/production/runtime_20261215/window_cache61_request.json'
+          r=json.loads(p.read_text())
+          assert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==r['source_commit']
+          shutil.copyfile(p,Path('production/runtime_20261215/github_request.json'))
+          PY
+          python production/runtime_20261215/github_plan.py
+          python production/runtime_20261215/setup_runner_dependencies_r04.py --validate-config
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-source/gravity/github-current-lock.json
+            native-source/gravity/github-current-plan.json
+            native-source/gravity/github_current_native/kaggle_availability.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify the original native cache artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request
+          from pathlib import Path
+          r=json.loads(Path('production/runtime_20261215/github_request.json').read_text());c=r['native_cache']
+          url='https://api.github.com/repos/'+c['repository']+'/actions/artifacts/'+str(c['artifact_id'])
+          q=urllib.request.Request(url,headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+os.environ['GH_TOKEN']})
+          with urllib.request.urlopen(q,timeout=30) as f:a=json.load(f)
+          assert a['id']==c['artifact_id'] and a['name']==c['name'] and not a['expired']
+          assert a['digest']=='sha256:'+c['archive_sha256'] and a['workflow_run']['id']==c['run_id']
+          Path('outputs/native_cache_artifact_identity.json').parent.mkdir(exist_ok=True)
+          Path('outputs/native_cache_artifact_identity.json').write_text(json.dumps({k:a[k] for k in ['id','name','size_in_bytes','digest','expired','workflow_run']},indent=2))
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16886392027'
+          run-id: '49555694770'
+          repository: 18032010thanh-stack/robot-seed-animation-farm
+          github-token: ${{ github.token }}
+          path: native-source/gravity/outputs/native_cache_r06
+          merge-multiple: true
+      - name: Independently verify extracted native bytes and frozen build receipt
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path('production/runtime_20261215/github_request.json').read_text());c=r['native_cache'];p=Path('outputs/native_cache_r06')
+          sha=lambda q:hashlib.sha256(q.read_bytes()).hexdigest()
+          assert sha(p/c['native'])==c['native_sha256']
+          assert sha(p/'build_receipt.json')==c['build_receipt_sha256']
+          m=json.loads((p/'NATIVE_CACHE_MANIFEST.json').read_text())
+          assert m['source_sha256']==c['parent_source_sha256'] and m['native_state_count']==63
+          assert m['rendered_canaries']==[8000,8018] and m['runtime_threads']==3
+          PY
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/${{ steps.plan.outputs.runtime_sha }}
+          key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ steps.plan.outputs.runtime_sha }}
+      - name: Install and verify the official runtime
+        env:
+          RENDERCTL_DEPENDENCY_HELPER: production/runtime_20261215/setup_runner_dependencies_r04.py
+          GRAVITY_CANARY_MANIFEST: ${{ steps.plan.outputs.manifest }}
+        run: bash control/runtime/setup_blender.sh "$GRAVITY_CANARY_MANIFEST"
+      - name: Replay controller batches sequentially from the saved native cache
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys,time
+          from pathlib import Path
+          r=json.loads(Path('production/runtime_20261215/github_request.json').read_text())
+          p=json.loads(Path('github-current-plan.json').read_text());assert p['total_frames']==61 and p['max_parallel']==1
+          results=[]
+          for batch in p['batches']:
+              started=time.monotonic()
+              q=subprocess.run([sys.executable,'control/renderctl.py','run','--manifest',r['manifest'],'--lock','github-current-lock.json','--plan','github-current-plan.json','--batch',batch['id'],'--out','github_current_native/frames'])
+              results.append({'batch':batch['id'],'exit_code':q.returncode,'wall_seconds':time.monotonic()-started})
+              Path('outputs/CACHE_REQUEST_EXECUTION_RECEIPT.json').write_text(json.dumps({'native_build_invocations':0,'retained_canaries_not_rendered':[8000,8018],'batches':results,'complete':len(results)==len(p['batches']) and q.returncode==0,'visual_final':False},indent=2))
+              if q.returncode:raise SystemExit(q.returncode)
+          PY
+      - name: Retain one complete controller verification tree without duplicating bytes
+        if: always() && steps.plan.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import os,shutil
+          from pathlib import Path
+          root=Path('github_current_native/captured_outputs');root.mkdir(parents=True,exist_ok=True)
+          for source in [Path('outputs/stage2-20261215'),Path('outputs/runtime')]:
+              if source.exists():shutil.copytree(source,root/source.name,copy_function=os.link)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-native-${{ github.run_id }}-cache61-${{ github.run_attempt }}
+          path: |
+            native-source/gravity/github_current_native/frames
+            native-source/gravity/outputs/stage2-20261215
+            native-source/gravity/outputs/runtime/install_receipt.json
+            native-source/gravity/outputs/runtime/dependency_receipt.json
+            native-source/gravity/outputs/native_cache_artifact_identity.json
+            native-source/gravity/outputs/CACHE_REQUEST_EXECUTION_RECEIPT.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - name: Assemble and package actual native candidates with the existing verifier
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRAVITY_CANARY_MANIFEST: ${{ steps.plan.outputs.manifest }}
+        run: |
+          python production/runtime_20261215/setup_runner_dependencies_r04.py --encoding
+          python control/renderctl.py assemble --manifest "$GRAVITY_CANARY_MANIFEST" --lock github-current-lock.json --cache github_current_native --out github_current_native/delivery
+      - name: Package independently verified native frames and cache provenance
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRAVITY_CANARY_MANIFEST: ${{ steps.plan.outputs.manifest }}
+        run: |
+          python production/runtime_20261215/compact_delivery.py --manifest "$GRAVITY_CANARY_MANIFEST" --lock github-current-lock.json --cache github_current_native --out github_current_native/compact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-compact-${{ github.run_id }}-${{ github.run_attempt }}
+          path: native-source/gravity/github_current_native/compact
+          if-no-files-found: warn
+          retention-days: 30
