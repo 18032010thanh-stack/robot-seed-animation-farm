@@ -217,12 +217,17 @@ def main():
                 event("private_gpu_cv_notebook_submitted")
                 private_call(api.kernels_pull, kernel, str(remote), metadata=True, quiet=True)
             confirmed = json.loads((remote / "kernel-metadata.json").read_text())
+            remote_book = json.loads((remote / Path(confirmed["code_file"]).name).read_text())
+            remote_code = "".join("".join(c.get("source", [])) for c in remote_book["cells"] if c.get("cell_type") == "code")
+            report["server_notebook_code_sha256"] = digest(remote_code.encode())
+            if digest(remote_code.encode()) != digest(code.encode()):
+                raise RuntimeError("The server notebook source differs from the authorized encrypted submission")
             report["server_metadata"] = {n: confirmed.get(n) for n in
                 ("id", "is_private", "enable_gpu", "enable_tpu", "enable_internet", "machine_shape", "kernel_sources")}
             if any(confirmed.get(n) is not expected for n, expected in
                 [("is_private", True), ("enable_gpu", True), ("enable_tpu", False), ("enable_internet", False)]):
                 raise RuntimeError("Private offline GPU execution metadata was not confirmed")
-            if not any(str(x).rstrip("/").startswith(key_source) for x in confirmed.get("kernel_sources", [])):
+            if confirmed.get("kernel_sources") != [key_source] or confirmed.get("dataset_sources") or confirmed.get("competition_sources"):
                 raise RuntimeError("The private key source mount was not confirmed")
             event("private_offline_gpu_and_key_source_metadata_verified")
             report["phase"] = "private_cv_execution"

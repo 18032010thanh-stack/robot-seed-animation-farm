@@ -1,14 +1,14 @@
 {
   "schema": "gravity-private-real-cv-request/1",
   "authorized": true,
-  "request_id": "gravity-private-real-cv-batch01-20261215-r01",
-  "notebook_slug": "gravity-cv-batch01-20261215",
-  "run_nonce": "5495e1b31f6e79e355aff342",
+  "request_id": "gravity-private-real-cv-batch01-20261215-r02-nested-key-mount",
+  "notebook_slug": "gravity-cv-batch01-20261215-r02",
+  "run_nonce": "801dca5f6ac0c4b64cce7b2b",
   "max_notebook_runtime_seconds": 180,
   "source_size_cap_bytes": 950000,
   "source_pins": {
-    "cv_run.py": "13ab0be39814fecbc2650a0118b000d98d425f150459d06aa99ca4e8727d1226",
-    "cv_notebook.py": "db22b6ebdf2f3770ce7944470c232e2e6d7664148bed7b0e0347ec11d8f13dcf",
+    "cv_run.py": "56b959a8374594f64b01dd27f8590257259d7b7745c57d1bf810fbb96d1e3aec",
+    "cv_notebook.py": "4c43f648dc502cd9ecc367dd5f66c1435dca7a13fa0d36b210ef749b76e39322",
     "allowlisted_output.py": "ea84c9bc496f2083003c8aee54023274e3b7291c09e757f9c0b27ff253b06ee8",
     "probe.py": "18896392ac04e301c5a9f7ea8e9b7afcefec607ef10d7208f38fa63ab42c3908"
   },
@@ -83,5 +83,7 @@
   ],
   "reference_pixels_in_public_repository": false,
   "require_existing_kernel": false,
-  "manual_validation_required": true
+  "manual_validation_required": true,
+  "prior_finished_notebook_run": 49507816975,
+  "corrective_revision_reason": "R01 returned pre-decryption ValueError; support direct and nested Kaggle notebook-output mounts; add safe phase and count diagnostics"
 }

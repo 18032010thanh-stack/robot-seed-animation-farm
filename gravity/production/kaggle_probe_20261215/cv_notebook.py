@@ -285,31 +285,45 @@ def main():
         "private_key_exported": False, "blender_executed": False, "automatic_visual_approval": False}
     signal.signal(signal.SIGALRM, deadline); signal.alarm(150)
     try:
+        result["phase"] = "cryptography_import"
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import padding
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        result["phase"] = "ciphertext_identity"
         envelope = json.loads(base64.b64decode(ENVELOPE_B64))
         ciphertext = base64.b64decode(CIPHERTEXT_B64, validate=True)
         if digest(ciphertext) != envelope["ciphertext_sha256"]:
             raise ValueError("Ciphertext digest mismatch")
-        keys = list(Path("/kaggle/input").glob(KEY_SOURCE_SLUG + "*/private_key.pem"))
+        # Kaggle can nest attached notebook outputs under notebooks/owner/slug.
+        # This notebook has exactly one approved kernel_source and no datasets.
+        result["phase"] = "private_key_mount"
+        keys = [p for p in Path("/kaggle/input").rglob("private_key.pem") if p.is_file()]
+        result["private_key_mount_match_count"] = len(keys)
         if len(keys) != 1:
             raise ValueError("Expected exactly one private key source mount")
+        result["private_key_mount_depth"] = len(keys[0].relative_to("/kaggle/input").parts)
+        if keys[0].stat().st_size > 16384:
+            raise ValueError("Unexpected private key file size")
+        result["phase"] = "private_key_identity"
         private = serialization.load_pem_private_key(keys[0].read_bytes(), password=None)
         public_der = private.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
         if digest(public_der) != envelope["key_id_sha256"]:
             raise ValueError("Private source key does not match the public handoff identity")
+        result["phase"] = "key_unwrap"
         key = private.decrypt(base64.b64decode(envelope["wrapped_key_b64"]),
             padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
+        result["phase"] = "authenticated_archive_decryption"
         plaintext = AESGCM(key).decrypt(base64.b64decode(envelope["nonce_b64"]), ciphertext, base64.b64decode(envelope["aad_b64"]))
         if digest(plaintext) != envelope["plaintext_sha256"]:
             raise ValueError("Decrypted archive digest mismatch")
         result["decrypt_and_verify_seconds"] = time.monotonic() - started
+        result["phase"] = "private_cv_analysis"
         tick = time.monotonic(); result["analysis"] = analyze_archive(plaintext)
         result["analysis_seconds"] = time.monotonic() - tick
         result["ciphertext_sha256"] = envelope["ciphertext_sha256"]
         result["key_id_sha256"] = envelope["key_id_sha256"]
         result["status"] = "COMPLETE_ANALYSIS_CANDIDATE_ONLY"
+        result["phase"] = "complete"
     except BaseException as exc:
         result["status"] = "ANALYSIS_ERROR"
         result["error_type"] = type(exc).__name__
