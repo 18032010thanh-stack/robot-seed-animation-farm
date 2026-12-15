@@ -1,0 +1,62 @@
+{
+  "schema": "gravity-arm21-reviewed-native-candidate/1",
+  "source_frames": [
+    2597,
+    2617
+  ],
+  "native_keyframes_viewed": [
+    2597,
+    2617
+  ],
+  "native_keyframe_size": [
+    960,
+    540
+  ],
+  "source_comparison_reviewed": true,
+  "final_quality_status": "HOLD",
+  "repair": "Extend the exact existingR02 held-hand contour to the proven macro shot start2597; preserve original early label timing.",
+  "baseline_source_run_id": 49522970609,
+  "baseline_source_commit": "ef3047428db285bce730fed2936b31ef220a944b",
+  "retained_earlier_frames": [
+    2481,
+    2596
+  ],
+  "retained_R02_frames": [
+    2618,
+    2654
+  ],
+  "unchanged_corrected_R02_source_run_id": 49550764352,
+  "borrowed_functions_exact_AST_match": [
+    "Source640",
+    "held_open_hand"
+  ],
+  "geometry_origin_sha256": "68fcde44dfe20d40a33cff1a4acff105dd337c98d22461387e3060d6916b8a7e",
+  "label_schedule_preserved": {
+    "blank": [
+      2597,
+      2613
+    ],
+    "1": [
+      2614,
+      2617
+    ]
+  },
+  "private_comparison_sha256": "ecdc3d80fca70b82eb7d0a638d813f30d698d8da5a2fcd91d1cb2dc4f19d024e",
+  "reviewed_source_sha256": {
+    "entry.py": "2f9dc48c3bf3ab47a03246f6c51fc9a6674d1ed54490701c995709c2f47e4911"
+  },
+  "native_keyframe_sha256": {
+    "2597": "ab30e203cb1c7d53bd08bc17aa92e7449f3ffd4ec8b3a766661bcc67d367917d",
+    "2617": "69439c98171bf0d63874301ebf2a63596a3bd0dbaebc2790bc302bff852e797e"
+  },
+  "reference_pixels_uploaded": false,
+  "observed_cloud_build_seconds": 1.863,
+  "observed_cloud_render_seconds_960x540_threads2": {
+    "2597": 9.875,
+    "2617": 13.466
+  },
+  "planning_timing_note": "60s/frame and30s/startup are extrapolated HD scheduling estimates, not measured GitHub throughput. The slowest observed960x540 key took13.466s at2threads; four times its pixels suggests53.864s before platform differences. Production uses3threads. One21-frame batch avoids repeated runner setup and scene builds.",
+  "runtime": "One native scene per batch; fixed3threads; label visibility uses constant native keys; production saves a compressed full21-frame scene before rendering.",
+  "local_checkpoint_note": "Two bounded native Cloud keypose PNGs and source hashes were reviewed. A previous local checkpoint save failed with disk-full, was recorded incomplete, and was not represented as successful. The successful local PNG-only check did not save a blend; GitHub native checkpoint is mandatory.",
+  "remaining_QA": "Verify full21 native1080frames, original early label schedule and2617/2618 seam. Inherited macro entry optical/grass transition remains a broader visual quality limit."
+}
