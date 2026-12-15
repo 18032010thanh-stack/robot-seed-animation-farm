@@ -99,6 +99,8 @@ def main():
                 raise RuntimeError("Existing key-notebook search returned no response")
             existing = [item for item in own.kernels or [] if str(getattr(item, "ref", "")).lower() == kernel.lower()]
             report["existing_matching_notebook"] = bool(existing)
+            if request.get("require_existing_kernel") is True and not existing:
+                raise RuntimeError("This retrieval-only request must find the existing private key notebook")
             remote = private / "metadata"
             if existing:
                 private_call(api.kernels_pull, kernel, str(remote), metadata=True, quiet=True)
@@ -159,9 +161,20 @@ def main():
             output = private / "public_only"
             output.mkdir()
             report["phase"] = "allowlisted_public_output_retrieval"
-            private_call(api.kernels_output, kernel, str(output),
-                file_pattern=r"^(?:public_key\.pem|public_metadata\.json)$", force=True, quiet=True)
-            actual_files = {p.name for p in output.iterdir() if p.is_file()}
+            for attempt in range(4):
+                private_call(api.kernels_output, kernel, str(output),
+                    file_pattern=r"^(?:public_key\.pem|public_metadata\.json)$", force=True, quiet=True)
+                actual_files = {p.name for p in output.iterdir() if p.is_file()}
+                report["retrieved_public_filenames"] = sorted(actual_files)
+                if "public_metadata.json" in actual_files:
+                    observed = json.loads((output / "public_metadata.json").read_text())
+                    report["observed_public_metadata"] = observed
+                    if observed.get("status") == "ERROR":
+                        raise RuntimeError("Private CPU notebook reported: " + str(observed.get("error_type", "unknown error")))
+                if actual_files == PUBLIC_FILENAMES:
+                    break
+                if attempt < 3:
+                    time.sleep(3)
             if actual_files != PUBLIC_FILENAMES:
                 raise RuntimeError("Output retrieval did not match the exact public-only allowlist")
             public = (output / "public_key.pem").read_bytes()
