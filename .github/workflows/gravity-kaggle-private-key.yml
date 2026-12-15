@@ -1,0 +1,42 @@
+name: Gravity private CPU key handoff
+run-name: 'GRAVITY | private CPU key handoff | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/production/kaggle_probe_20261215/key_handoff_request.json]
+permissions:
+  contents: read
+concurrency:
+  group: gravity-kaggle-private-key-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  private_cpu_key:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned API client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gravity-private-key-client"
+          "$RUNNER_TEMP/gravity-private-key-client/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5 six==1.17.0
+      - name: Generate private CPU key and retrieve public files only
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: >-
+          "$RUNNER_TEMP/gravity-private-key-client/bin/python"
+          gravity/production/kaggle_probe_20261215/key_handoff.py
+          --request gravity/production/kaggle_probe_20261215/key_handoff_request.json
+          --out gravity/kaggle_public_key_handoff
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-public-key-handoff-${{ github.run_id }}
+          path: |
+            gravity/kaggle_public_key_handoff/key_handoff_report.json
+            gravity/kaggle_public_key_handoff/public_key.pem
+            gravity/kaggle_public_key_handoff/public_metadata.json
+          if-no-files-found: error
+          retention-days: 30
