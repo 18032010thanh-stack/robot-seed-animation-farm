@@ -3,17 +3,9 @@
   "request_kind": "production_candidate",
   "authorized": true,
   "source_comparison_reviewed": true,
-  "manifest": "github-tv-r05-risk3-canary.json",
-  "request_id": "gravity-tv-r05-risk3-20261215",
+  "manifest": "github-tv-r06-risk1-canary.json",
+  "request_id": "gravity-tv-r06-risk1-20261215",
   "frame_ranges": [
-    [
-      4893,
-      4893
-    ],
-    [
-      4970,
-      4970
-    ],
     [
       4982,
       4982
@@ -30,6 +22,7 @@
     "production/chamber_training_3719_r01/art.py": "09e22cd753256963ece9cbb501b4c82dcbb838d122d0a0ff8297009bd034de8c",
     "production/chamber_tv_4886_r01/art.py": "534a325f09bd856851fb1de5d4669412efe9c6e8e1836529166a2e8b5366f6f0",
     "production/chamber_tv_4886_r01/entry.py": "3be078295009a527d62882682fe5a9cb1633ad72c9f7112e26dc6ed02a1040e5",
+    "production/chamber_tv_4886_r01/entry_r06.py": "8a8bfaceea274fb944a24edf0b5e54eb5403a9179d30e1e348b12a3063884e23",
     "production/chamber_tv_4886_r01/push.py": "2c92303bf33dd4055be7a9afe4faf5758750c63aeae95bbdc7d36d37be2b4c25",
     "production/chamber_window_2820_r01/art.py": "ff71259134f5d5255a47f02c0944827b3ce082195f475988c714ae456d3c73f1",
     "production/opening_beam_r01/entry.py": "e7c30ab58bb99583c352a7b316e5eb991810841ebf41f6feb47bb682867efb75",
@@ -46,26 +39,24 @@
   "final_visual_status": "HOLD",
   "final_delivery_authorized": false,
   "source_comparison_review": {
-    "pin_manifest": "production/chamber_tv_4886_r01/GITHUB_CANARY_PIN_R05.json",
-    "closure_sha256": "066053f9cb71fd8296659074f3288ef8b3b4e8585edfe8e91723a0061e2df00a",
-    "current_portrait44_preview_actually_viewed": true,
-    "risk_frames_hd_review_pending": [
+    "pin_manifest": "production/chamber_tv_4886_r01/GITHUB_CANARY_PIN_R06.json",
+    "closure_sha256": "da0321bd493da744002016bd46fd70c48751ec86d5644745e7a25cb3a858cfb9",
+    "reviewed_r05_frames": [
       4893,
       4970,
+      4982
+    ],
+    "observed_defect": "Underfill seam at fullscreen4982 to4983; R06 entry wrapper only expands native UV aperture at4981..4982",
+    "current_revision_native_hd_review_pending": [
       4982
     ],
     "quality_status": "HOLD",
     "final_approved_frames": 0
   },
   "reference_pixels_uploaded": false,
-  "created_at_utc": "2026-12-15T12:25:32.991994+00:00",
+  "created_at_utc": "2026-12-15T13:03:53.919289+00:00",
   "risk_canary_only": true,
   "full_candidate_authorized": false,
   "artifact_capture_revision": 2,
-  "operational_retry": {
-    "prior_run_id": 49544100483,
-    "reason": "Native launch and checkpoint output directory omitted from first artifact capture",
-    "source_and_pixel_settings_changed": false,
-    "full_candidate_authorized": false
-  }
+  "prior_native_capture_run_id": 49545261447
 }
