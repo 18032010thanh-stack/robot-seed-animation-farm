@@ -35,6 +35,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Validate signed Ubuntu dependency setup before the matrix
+        run: bash production/runtime_20261215/setup_runner_dependencies_r02.sh
       - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
       - name: Freeze the reviewed canary request
         id: plan
@@ -73,7 +75,7 @@ jobs:
           path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
           key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}
       - name: Install signed Ubuntu native dependencies
-        run: bash production/runtime_20261215/setup_runner_dependencies.sh
+        run: bash production/runtime_20261215/setup_runner_dependencies_r02.sh
       - name: Install the pinned Blender runtime
         env:
           GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}

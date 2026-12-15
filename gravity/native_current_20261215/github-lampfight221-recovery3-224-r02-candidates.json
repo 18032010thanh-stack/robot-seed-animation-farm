@@ -1,0 +1,145 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "lampfight221-recovery3-224_CyclesCPU16_1080p30_HOLD-runtime_r02",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+    "production/runtime_20261215/setup_runner_dependencies_r02.sh"
+  ],
+  "gate_evidence": [],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 32,
+    "batch_seconds": 125,
+    "runner_setup_seconds": 0,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "F001321_BROADCAST_RECOVERY",
+      "frames": [
+        1321,
+        1323
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_beam_r01/entry.py",
+        "production/opening_broadcast_1141_r01/art.py",
+        "production/opening_broadcast_1141_r01/entry.py",
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_throw_r01/entry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_broadcast_1141_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "F001456_LAMPFIGHT_R01",
+      "frames": [
+        1456,
+        1676
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_beam_r01/entry.py",
+        "production/opening_broadcast_1141_r01/art.py",
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_lamp_1324_r01/entry.py",
+        "production/opening_lampfight_1456_r01/arm_pose_r04.py",
+        "production/opening_lampfight_1456_r01/art.py",
+        "production/opening_lampfight_1456_r01/entry.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_throw_r01/entry.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_lampfight_1456_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}
