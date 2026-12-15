@@ -1,0 +1,87 @@
+{
+  "schema": "gravity-avenue47-r03-reviewed-native-candidate/1",
+  "source_frames": [
+    1497,
+    1543
+  ],
+  "approved_to_render_candidate_scope": true,
+  "source_comparison_reviewed": true,
+  "parent_actual_key_review": {
+    "R02": [
+      1497,
+      1520,
+      1543
+    ],
+    "R03": [
+      1520
+    ]
+  },
+  "key_gate": "Root reviewed R02 three composition/camera keys and R03 changed-asset key1520.",
+  "R03_camera_retained_from_reviewed_R02": true,
+  "final_quality_status": "HOLD",
+  "final_approved_frames": 0,
+  "source_freeze_sha256": "8210786a724f6132c94ebac236223d9240362a39e77c704c99fc7fb2c6d11eea",
+  "reviewed_source_pins": {
+    "production/avenue_plaza_1497_r03/composition.py": "069489115207bd6ad729178390e5702ceb22a1889f034cd5e99824e49f61cebb",
+    "production/avenue_plaza_1497_r03/entry.py": "7a3ff4b463b64958c407d080e21e7f1787df0a07a2a030bc4d904c9aaebe6953",
+    "production/opening_beam_r01/entry.py": "e7c30ab58bb99583c352a7b316e5eb991810841ebf41f6feb47bb682867efb75",
+    "production/opening_broadcast_1141_r01/art.py": "a629c8f61760afab3fab91aea2331545800ebdd021bceab2675a91825898ba7b",
+    "production/opening_impacts_r01/build_impacts.py": "5863e737660da8dc7841725f5fcd7c24841e06d09f183bd34de8e7b0a5a08b91",
+    "production/opening_lamp_1324_r01/entry.py": "4e488d071d05bfccae2a6f7a6fdd1b0b3e51dbb24ac8e874c7e2ce0f2655073d",
+    "production/opening_lampfight_1456_r01/arm_pose_r04.py": "1ccf73190b682892b714fe87886e2e546586aa25321388a0c3ac5bb5fc5c5dec",
+    "production/opening_lampfight_1456_r01/art.py": "4a1a743c45d3bb6eb05ba0507a12cf8315d8221bfb7fb09ecb5d07a94832bde7",
+    "production/opening_lampfight_1456_r01/entry.py": "2bd75abec24daf08ad517fed971cfb1206ecf3fa8288098eb02164a0de802d49",
+    "production/opening_monument_r01/art.py": "74242f8fd465225319b23416fde4dd54e0fd8a59179a2d91c769dfa362d7d7c7",
+    "production/opening_necklift_r01/entry.py": "3653634b563e64ddfaec6cdd09d33ca9b1a34c933409cd4c0369bab1a7eefa46",
+    "production/opening_plaza_r01/entry.py": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156",
+    "production/opening_plaza_r01/geometry.py": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782",
+    "production/opening_rooftop_r01/entry.py": "bb75524fa4b1a32b84deca5dc08776abb58460c15933fae8249f735cc05e831e",
+    "production/opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61"
+  },
+  "private_execution_receipt_sha256": "2acb3d675a65ff07ce5b990db9dd55d6dffbbc4c7094f0b027ef268622f76545",
+  "private_parent_gate_sha256": "df4139e8d71f497a965f1b02ab46ad5dae18b472b6bee97e9564a4cbafa774a4",
+  "observations": [
+    "Taller trees read clearly; lamp pools are soft.",
+    "C-building windows no longer read as bright square cells.",
+    "Broad C-building/plaza/avenue axis relationships improve the old symmetric narrow-canyon topology."
+  ],
+  "remaining_QA": [
+    "Actual47-frame production motion.",
+    "Joins1496/1497 and1543/1544.",
+    "Inherited style/environment remains HOLD."
+  ],
+  "revision_description": "R02 composition/camera retained; taller roadside trees, soft light pools and narrow civic window strips",
+  "reference_pixels_uploaded": false,
+  "new_unique_timeline_coverage": 0,
+  "observed_cloud_R03_key": {
+    "frames": [
+      1520
+    ],
+    "wall_seconds": 9.375636230994132,
+    "size": [
+      640,
+      360
+    ],
+    "samples": 8,
+    "threads": 3,
+    "is_HD_measurement": false
+  },
+  "observed_cloud_R02_three_key_seconds_reported_by_parent": 18.9288,
+  "runtime": [
+    "Build animated47-frame scene once per batch.",
+    "Fixed3 CPU threads, Cycles16 samples, denoising disabled.",
+    "Save one compressed native snapshot before first requested render.",
+    "All native frames outside1497\u20131543 preserved."
+  ],
+  "planning_timing": {
+    "seconds_per_frame": 20,
+    "startup_seconds": 45,
+    "runner_setup_seconds": 25,
+    "batch_seconds": 550,
+    "parent_batch_ceiling_seconds": 600,
+    "chunk_timeout_seconds": 900,
+    "workflow_job_timeout_minutes": 30,
+    "is_measured_HD": false,
+    "method": "Parent-authorized conservative scheduling estimate. Low-resolution Cloud execution is evidence only; it is not labeled measured HD."
+  }
+}

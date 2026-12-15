@@ -1,0 +1,264 @@
+{
+  "schema": "gravity-medical265-r04-reviewed-depth-and-motion-authorization/1",
+  "reviewed_at_utc": "2026-12-15T18:54:22.379829+00:00",
+  "source_scope": [
+    8744,
+    9008
+  ],
+  "source_frames": 265,
+  "native_HD_frames_directly_viewed_by_agent_and_root": [
+    8795,
+    8910,
+    8971
+  ],
+  "retained_existing_HD_frames": [
+    {
+      "frame": 8795,
+      "sha256": "3df58438ed4d2ad8359b0cf10d1f08a06d126f8ca5baffe2a093e8b82eee4eba",
+      "bytes": 1914304,
+      "build_seconds": 1.7369825469999967,
+      "render_seconds": 9.458347666999998,
+      "launch_wall_seconds": 11.747896825999995,
+      "backend": "github",
+      "source_revision": "R03",
+      "run_id": 49617091734,
+      "commit": "ddb39808ae541922730c57b069ba8709f591133f",
+      "artifact_id": 16917090956,
+      "archive_sha256": "8fef423ac4f925d7bb6b6f39f2bcabdf0fb200a01720bc582682738bc7db5700",
+      "reused_by_evaluated_visible_scene_equivalence": true
+    },
+    {
+      "frame": 8910,
+      "sha256": "543f71bb0f7769a605ba631f763ccb1a9ae412014fde459b8c7b966f6d7457e5",
+      "bytes": 2314533,
+      "backend": "cloud",
+      "source_revision": "R04",
+      "source_freeze_sha256": "20396b5f9d91c0137d7fc860631d07ebb2902cb5ca7bf80d51b544d2b09c3cb6",
+      "native_checkpoint_sha256": "815961f56d981b655eb2b03ee25b8823f803bffed48239f170a7f83210b1ac23"
+    },
+    {
+      "frame": 8971,
+      "sha256": "86e83c123fb62830ad4e3321220e75f43ff02790ed85217de05e80320be69548",
+      "bytes": 2048023,
+      "backend": "cloud",
+      "source_revision": "R04",
+      "source_freeze_sha256": "20396b5f9d91c0137d7fc860631d07ebb2902cb5ca7bf80d51b544d2b09c3cb6",
+      "native_checkpoint_sha256": "815961f56d981b655eb2b03ee25b8823f803bffed48239f170a7f83210b1ac23"
+    }
+  ],
+  "retired_R03_HD_frames_with_depth_interference": [
+    8910,
+    8971
+  ],
+  "source_freeze_sha256": "20396b5f9d91c0137d7fc860631d07ebb2902cb5ca7bf80d51b544d2b09c3cb6",
+  "source_change": "Only the Medical canvas_mesh adapter expands local layerZ256 times before adding worldZ; baseline Canvas is unchanged.",
+  "depth_evaluation": {
+    "schema": "gravity-medical-r04-evaluated-depth-adapter-proof/1",
+    "baseline_native_checkpoint_sha256": "e80e0e16556d9a005d6518e0f0c1e1523b48cabd5fbc80c5e328a4cc008868c1",
+    "baseline_camera": {
+      "location": [
+        960.0,
+        540.0,
+        2000.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "ORTHO",
+      "ortho_scale": 1920.0
+    },
+    "repaired_camera": {
+      "location": [
+        960.0,
+        540.0,
+        2000.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "type": "ORTHO",
+      "ortho_scale": 1920.0
+    },
+    "depth_gain": 256,
+    "samples_changed_as_a_repair": false,
+    "production_samples": 16,
+    "fullHD_frames": [
+      8910,
+      8971
+    ],
+    "retained_unaffected_HD_frame": 8795,
+    "checks": [
+      {
+        "check": "camera unchanged",
+        "pass": true
+      },
+      {
+        "check": "preserve authored localXY, faces, pigment and layer order",
+        "object": "MEDICAL_BUZZ_GUARD_FACE",
+        "max_local_XY_difference": 0.0,
+        "same_faces": true,
+        "same_pigment": true,
+        "layer_order_preserved": true,
+        "baseline_min_step": 3.814697265625e-05,
+        "repaired_min_step": 0.0102386474609375,
+        "repaired_z_range": [
+          64.03072357177734,
+          64.47103881835938
+        ],
+        "pass": true
+      },
+      {
+        "check": "preserve authored localXY, faces, pigment and layer order",
+        "object": "MEDICAL_TALL_GUARD_FACE",
+        "max_local_XY_difference": 0.0,
+        "same_faces": true,
+        "same_pigment": true,
+        "layer_order_preserved": true,
+        "baseline_min_step": 3.814697265625e-05,
+        "repaired_min_step": 0.0102386474609375,
+        "repaired_z_range": [
+          64.03072357177734,
+          64.93183898925781
+        ],
+        "pass": true
+      },
+      {
+        "check": "bounded projected XY difference from preserved projection",
+        "frame": 8910,
+        "maximum_design_pixel_difference": 0.061279296875,
+        "pass": true
+      },
+      {
+        "check": "bounded projected XY difference from preserved projection",
+        "frame": 8971,
+        "maximum_design_pixel_difference": 0.0,
+        "pass": true
+      },
+      {
+        "check": "unchanged visible woman/environment at8795",
+        "geometry_signature": "daa4adcdee02cbfc731077a795389a2a9f7604dd89685b338e8dcf8c9dad767e",
+        "objects": 57,
+        "changed_visible_objects": [],
+        "pass": true,
+        "scope": "Native geometry/camera invariance; no claim of a newly rendered R04 PNG for8795"
+      }
+    ],
+    "status": "PASS_BEFORE_NATIVE_RENDER",
+    "visual_status": "HOLD_NATIVE_IMAGES_PENDING"
+  },
+  "reuse_8795_source_equivalence": {
+    "unchanged_shared_source_files": 23,
+    "actors_environment_entry_byte_identical_to_R03": true,
+    "art_functions_AST_identical_to_R03": true,
+    "only_changed_common_function": "canvas_mesh",
+    "camera_unchanged": true,
+    "render_settings_unchanged": true,
+    "visible_object_count": 57,
+    "changed_visible_objects": [],
+    "geometry_signature": "daa4adcdee02cbfc731077a795389a2a9f7604dd89685b338e8dcf8c9dad767e",
+    "scope": "Unchanged visible woman/environment at8795; the failed R03 guard frames8910/8971 are excluded from reuse."
+  },
+  "root_review_observations": [
+    "The R04 actual HD frames remove horizontal bands on guard faces and necks.",
+    "Original authored occlusion, contact, shirt marking and camera are retained.",
+    "The full265-frame candidate is authorized for continuous seven-shot motion review."
+  ],
+  "candidate_render_authorized": true,
+  "final_delivery_authorized": false,
+  "final_visual_status": "HOLD",
+  "final_approved_frames": 0,
+  "G1": "PASS_FOR_BOUNDED_CONTINUOUS_MOTION_CANDIDATE",
+  "G2": "HOLD_265_FRAME_MOTION_REVIEW_PENDING",
+  "G3": "HOLD_FULL_FILM_PENDING",
+  "remaining_quality_holds": [
+    "Guard escort gait, arm support, foot contact and expression changes need the continuous clip.",
+    "Inherited proportions, guard cuffs and cel-shading are not finally approved."
+  ],
+  "request_partition": {
+    "reason": "Existing production request guard is256frames; preserve it.",
+    "waveA": {
+      "scope": [
+        8744,
+        8939
+      ],
+      "missing_frames": 194
+    },
+    "waveB": {
+      "scope": [
+        8940,
+        9008
+      ],
+      "missing_frames": 68
+    },
+    "new_total": 262,
+    "retained_total": 3,
+    "merged_total": 265,
+    "publish_sequence": "Parent publishes sequentially on existing general4 lane after prior queued work; do not replace a pending request."
+  },
+  "timing_basis": {
+    "measured_GitHub_R03_HD3": [
+      {
+        "frame": 8795,
+        "sha256": "3df58438ed4d2ad8359b0cf10d1f08a06d126f8ca5baffe2a093e8b82eee4eba",
+        "bytes": 1914304,
+        "build_seconds": 1.7369825469999967,
+        "render_seconds": 9.458347666999998,
+        "launch_wall_seconds": 11.747896825999995
+      },
+      {
+        "frame": 8910,
+        "sha256": "b3d6e31deb0d789f01ddbd157e57ca240a1439a8f6a3013936fa1057efb5717f",
+        "bytes": 2324862,
+        "build_seconds": 1.728031749000003,
+        "render_seconds": 12.393991614999997,
+        "launch_wall_seconds": 14.578783688999998
+      },
+      {
+        "frame": 8971,
+        "sha256": "51b580a140fc7711229b3d75cbfa046ccb37f0606ad10384d9a825b171be36b4",
+        "bytes": 2058447,
+        "build_seconds": 1.7874579900000072,
+        "render_seconds": 10.422169214999997,
+        "launch_wall_seconds": 12.686666043000002
+      }
+    ],
+    "measured_Cloud_R04_HD2": [
+      {
+        "frame": 8910,
+        "path": "F008910.png",
+        "bytes": 2314533,
+        "sha256": "543f71bb0f7769a605ba631f763ccb1a9ae412014fde459b8c7b966f6d7457e5",
+        "render_seconds": 61.24730110500241
+      },
+      {
+        "frame": 8971,
+        "path": "F008971.png",
+        "bytes": 2048023,
+        "sha256": "86e83c123fb62830ad4e3321220e75f43ff02790ed85217de05e80320be69548",
+        "render_seconds": 39.20612223000353
+      }
+    ],
+    "Cloud_R04_build_seconds": 7.574807454002439,
+    "budget_seconds_per_frame": {
+      "medical_room_establish": 30,
+      "bob_woman_reaction": 20,
+      "frontal_guard_escort": 30,
+      "oblique_guard_escort": 25,
+      "bare_feet_land_and_tile_cracks": 30,
+      "upper_arm_support_insert": 25,
+      "child_worry_settles_to_fatigue": 30
+    },
+    "startup_seconds": 12,
+    "runner_setup_seconds": 25,
+    "batch_seconds": 1500,
+    "chunk_timeout_seconds": 1600,
+    "rationale": "Measured GitHub key cuts use20–25s, at least1.9x actual render time; unmeasured cuts use30s above2.4x the slowest measured key. Cloud timings are reported separately, not substituted for GitHub runtime measurements.",
+    "estimate_is_not_an_observed_runtime": true
+  },
+  "reference_pixels_uploaded": false,
+  "ai_images": false
+}
