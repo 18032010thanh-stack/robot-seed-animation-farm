@@ -1,0 +1,247 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "Arrival_R04_rear55_fixed_bones_Cycles16_1080_motion_HOLD",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+    "production/runtime_20261215/setup_runner_dependencies_r04.py",
+    "control/runtime/setup_blender.sh"
+  ],
+  "gate_evidence": [
+    "production/runtime_20261215/stage2_arrival_r04_rear55_review.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 4,
+    "batch_seconds": 600,
+    "runner_setup_seconds": 25,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "F005459_ARRIVAL_R04_REAR_GAIT",
+      "frames": [
+        5459,
+        5472
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5459_r04/art.py",
+        "production/chamber_arrival_5459_r04/controls.py",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "production/chamber_arrival_5459_r04/env.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_arrival_5459_r04/SOURCE_FREEZE.json"
+      ],
+      "seconds_per_frame": 35,
+      "startup_seconds": 45,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "source_revision": "ARRIVAL_R04_REAR_FIXED_BONES_AND_ROLLING_CONTACTS",
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "F005473_ARRIVAL_R04_REAR_GAIT",
+      "frames": [
+        5473,
+        5486
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5459_r04/art.py",
+        "production/chamber_arrival_5459_r04/controls.py",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "production/chamber_arrival_5459_r04/env.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_arrival_5459_r04/SOURCE_FREEZE.json"
+      ],
+      "seconds_per_frame": 35,
+      "startup_seconds": 45,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "source_revision": "ARRIVAL_R04_REAR_FIXED_BONES_AND_ROLLING_CONTACTS",
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "F005487_ARRIVAL_R04_REAR_GAIT",
+      "frames": [
+        5487,
+        5500
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5459_r04/art.py",
+        "production/chamber_arrival_5459_r04/controls.py",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "production/chamber_arrival_5459_r04/env.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_arrival_5459_r04/SOURCE_FREEZE.json"
+      ],
+      "seconds_per_frame": 35,
+      "startup_seconds": 45,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "source_revision": "ARRIVAL_R04_REAR_FIXED_BONES_AND_ROLLING_CONTACTS",
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "F005501_ARRIVAL_R04_REAR_GAIT",
+      "frames": [
+        5501,
+        5513
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5459_r04/art.py",
+        "production/chamber_arrival_5459_r04/controls.py",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "production/chamber_arrival_5459_r04/env.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_arrival_5459_r04/SOURCE_FREEZE.json"
+      ],
+      "seconds_per_frame": 35,
+      "startup_seconds": 45,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5459_r04/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "source_revision": "ARRIVAL_R04_REAR_FIXED_BONES_AND_ROLLING_CONTACTS",
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}

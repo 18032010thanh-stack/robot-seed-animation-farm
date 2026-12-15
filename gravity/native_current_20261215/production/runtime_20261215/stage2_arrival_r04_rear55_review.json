@@ -1,0 +1,104 @@
+{
+  "schema": "gravity-arrival-r04-reviewed-motion/1",
+  "gate": "ROOT_REVIEWED_CANDIDATE_EXPANSION",
+  "reviewed_layout_frames": [
+    5459,
+    5481,
+    5513
+  ],
+  "reviewed_layout_size": [
+    960,
+    540
+  ],
+  "source_freeze_sha256": "718ded52123a1b00b58d911eb9621eb20ecab36ed9f10f2c7925416e51ff5309",
+  "cloud_execution_sha256": "2d241824e455f593deacaa832d8f52bbe73d7cb453bea336c7e6b36fa71d9254",
+  "comparison_sha256": "2d1c672f2d0e3e9068a24604e4f313283d5d4ca63938d841ba04ced78a8f486b",
+  "camera_cut_comparison_sha256": "4fc8f79568ce44aed3502705a23de82bb3b297604cf988123e62a1703c1a5348",
+  "source_validation_sha256": "0f607ee4af381e595d75db1f4b619e1d95a7a65e08830810aabbf554de7887dc",
+  "all14_reviewed_source_runtime_pins_unchanged": true,
+  "reviewed_finding": "Fixed-length joints and passing steps correct the straight length-changing R03 rear gait; intentional source camera cuts are retained.",
+  "motion_residuals": [
+    "Support-leg projected bend at5481 remains visible.",
+    "Calf/leg silhouette remains narrower than the source.",
+    "Body/face likeness, profile proportions and corridor shading remain held."
+  ],
+  "continuous_hd_motion_review_required": true,
+  "changed_revision_ranges": [
+    [
+      5459,
+      5513
+    ]
+  ],
+  "changed_revision_frames": 55,
+  "new_unique_timeline_frames": 0,
+  "unchanged_original_native_ranges": [
+    [
+      5368,
+      5458
+    ],
+    [
+      5514,
+      5550
+    ]
+  ],
+  "seam_qa_frames": [
+    5458,
+    5459,
+    5513,
+    5514
+  ],
+  "root_camera_environment_unchanged": true,
+  "gait_uses_absolute_global_frame_phase_across_batches": true,
+  "timing": {
+    "same_cut_R03_GitHub_HD": {
+      "frame": 5488,
+      "size": [
+        1920,
+        1080
+      ],
+      "samples": 16,
+      "render_seconds": 12.538,
+      "build_seconds": 0.096,
+      "receipt_sha256": "7e88a5c43469847a71eb342668da3f2300516fd7bcbbde3ca238c18612e893f3",
+      "qualification": "Measured R03 parent rear cut; not an R04 HD measurement"
+    },
+    "R04_Cloud_layout": {
+      "size": [
+        960,
+        540
+      ],
+      "samples": 8,
+      "wall_seconds": 17.290449284002534,
+      "frames": [
+        {
+          "frame": 5459,
+          "render_seconds": 3.948,
+          "build_seconds": 0.608
+        },
+        {
+          "frame": 5481,
+          "render_seconds": 4.338,
+          "build_seconds": 0.181
+        },
+        {
+          "frame": 5513,
+          "render_seconds": 5.032,
+          "build_seconds": 0.175
+        }
+      ],
+      "receipt_sha256": "32f6c2492637392d9d7a21a1f34c1284847bd043e60286315bdf713333b21515",
+      "qualification": "Actual layout timing; no linear resolution extrapolation claimed"
+    },
+    "budget": {
+      "seconds_per_frame": 35,
+      "startup_seconds_per_chunk": 45,
+      "setup_seconds_per_batch": 25,
+      "batch_cap_seconds": 600,
+      "chunk_timeout_seconds": 1200,
+      "existing_workflow_job_seconds": 1800
+    }
+  },
+  "final_visual_status": "HOLD",
+  "final_delivery_authorized": false,
+  "private_source_pixels_or_audio_uploaded": false
+}

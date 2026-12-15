@@ -1,0 +1,87 @@
+{
+  "schema": "gravity-monument14-r03-reviewed-native-candidate/1",
+  "source_frames": [
+    745,
+    758
+  ],
+  "native_keyframes_viewed": [
+    745,
+    750,
+    755
+  ],
+  "proof_size": [
+    640,
+    360
+  ],
+  "proof_samples": 8,
+  "proof_threads": 3,
+  "source_comparison_reviewed": true,
+  "source_comparison_frames": [
+    745,
+    750,
+    755,
+    757,
+    758,
+    759
+  ],
+  "approved_to_render_candidate_scope": true,
+  "final_quality_status": "HOLD",
+  "final_approved_frames": 0,
+  "reviewed_source_sha256": {
+    "bronze_controls.py": "4b0faeefe3252512737491956a0f2dc87f1bbc61cfca410816869a48169e2358",
+    "entry.py": "e130234a253327da4cad6d1bf910a31b72982e9ef539ef2075b5836b944704b6"
+  },
+  "private_keypose_review_sha256": "8f94a34719145e1e6a7f33de44689c12bf91a8885ec567cc50ee68dfedbb709e",
+  "native_key_sha256": {
+    "745": "b765e8861e7f009e7901137148fb7d8ca6f429ee05da91dd54d925326c4b8e00",
+    "750": "ff760bd2f60f3bccf02bcd9a13eb6768444a7b72b77546304705d5657f9f6f36",
+    "755": "11a86fd69b37cd64d3372a6c654706977772197661596bacaccdca5f8df0a8a6"
+  },
+  "private_native_checkpoint_sha256": "b8a5d38908f2a42dcd6bdaf103d71c67c87f5147a580802fc705c38989a6454e",
+  "root_cause": [
+    "Frozen bronze repeats wide torso/straight limb silhouettes; upside-down body/head masses read as broad bars.",
+    "In-plane rotation alone does not foreshorten the overhead view; tower and plaza translate vertically, bringing continuous street frontage and crater into view too early.",
+    "Frozen hero screen trajectory rises by200design units745\u2013750 while the observed source nearly holds vertically and moves left."
+  ],
+  "changes": [
+    "Local body-contour refinement on the same three-figure/long-element asset and bronze palette family.",
+    "One animated native foreshortening shape key controls fill, carving and outline together.",
+    "Reuse frozen facade, paving, crater, hero, smoke and debris builders; separate linked pitch projection for tower/plaza/crater roots.",
+    "No output frames outside745\u2013758, no old baseline source edits, no source pixels in native rendering.",
+    "Replace the two independent legacy perpendicular bars and central extra arm with one connected long carved arm; three bodies now carry three paired arm silhouettes.",
+    "Anchor the new arm at the central shoulder, change distal projected direction/length with the turn, and apply the same per-view foreshortening to its fill/ink/shadow.",
+    "R02 camera, bronze body poses, hero trajectory, plaza/crater, smoke and debris are byte-retained apart from source/revision identifiers."
+  ],
+  "remaining_QA": [
+    "Actual14-frame GitHub HD output and full14 motion must be reviewed.",
+    "Exit758 to unchanged impact759 and hero view change756/757 remain unreviewed native timing boundaries.",
+    "P2 facade/crowd/paper surface detail, bronze carving and precise source likeness remain approximate."
+  ],
+  "reference_pixels_uploaded": false,
+  "observed_cloud_proof": {
+    "build_seconds": 1.6695208009987255,
+    "frame_render_seconds": {
+      "745": 2.82785577600589,
+      "750": 1.1345215850014938,
+      "755": 1.6839302649968886
+    },
+    "is_HD_measurement": false
+  },
+  "runtime": [
+    "One build of the animated14-frame scene per batch.",
+    "Fixed3 CPU threads; denoise disabled.",
+    "Save one compressed native snapshot before the first requested render.",
+    "Only the14revised native frames, with every existing frame outside scope preserved."
+  ],
+  "planning_timing": {
+    "seconds_per_frame": 45,
+    "startup_seconds": 30,
+    "batch_seconds": 720,
+    "chunk_timeout_seconds": 900,
+    "workflow_job_timeout_minutes": 30,
+    "is_measured_HD": false,
+    "method": "Conservative scheduling estimate: measured640x360 samples8 keys about1.7\u20131.9s;9x pixels and2x samples is a rough32\u201334s extrapolation, with45s allowance for production runner/geometry variation. Not an HD benchmark."
+  },
+  "new_unique_timeline_coverage": 0,
+  "base_source_run": 49507541083
+}
