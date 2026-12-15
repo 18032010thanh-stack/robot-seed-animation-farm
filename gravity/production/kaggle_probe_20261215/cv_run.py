@@ -276,7 +276,7 @@ def main():
             report["exported_files"] = sorted(OUTPUT_ALLOWLIST)
             report["analysis_status"] = result.get("status")
             report["notebook_elapsed_seconds"] = result.get("notebook_elapsed_seconds")
-            if result.get("status") != "COMPLETE_ANALYSIS_CANDIDATE_ONLY":
+            if result.get("status") not in {"COMPLETE_ANALYSIS_CANDIDATE_ONLY", "PARTIAL_ANALYSIS_CANDIDATE_ONLY"}:
                 report["notebook_error_type"] = result.get("error_type")
                 raise RuntimeError("Private analysis returned an explicit error result")
             if result.get("ciphertext_sha256") != request["ciphertext_sha256"] or result.get("key_id_sha256") != request["key_id_sha256"]:
@@ -287,6 +287,14 @@ def main():
             report["actual_device"] = analysis.get("device")
             report["gpu_operations_executed"] = analysis.get("gpu_operations_executed")
             report["analysis_seconds"] = result["analysis_seconds"]
+            report["task_execution_status"] = analysis.get("task_execution_status")
+            report["gpu_completed_tasks"] = analysis.get("gpu_completed_tasks")
+            report["gpu_metric_status"] = "PASS" if set(analysis.get("gpu_completed_tasks", [])) == {"lighting", "face"} else "NOT_VERIFIED_ALL_GPU_METRICS"
+            if result.get("status") == "PARTIAL_ANALYSIS_CANDIDATE_ONLY":
+                report["status"] = "PARTIAL_PRIVATE_REAL_DATA_CV_NUMERICAL_RETURN"
+                report["phase"] = "complete_with_task_errors"
+                event("partial_numerical_metrics_verified_and_exported")
+                return 3
             report["status"] = "PASS_PRIVATE_REAL_DATA_CV_NUMERICAL_RETURN"
             report["phase"] = "complete"
             event("numerical_metrics_verified_and_exported")

@@ -24,7 +24,24 @@ def deadline(signum, frame):
     raise TimeoutError("Private CV analysis exceeded its 150-second local budget")
 
 
-def analyze_archive(archive_bytes, device_override=None):
+def safe_failure(exc):
+    """Return types and code locations; never messages, locals or input arrays."""
+    text = str(exc).lower()
+    categories = [("cuda_allocator_not_initialized", "invalid device argument"),
+        ("out_of_memory", "out of memory"), ("tensor_dtype_mismatch", "same dtype"),
+        ("tensor_dtype_mismatch", "expected scalar type"), ("cuda_kernel_unavailable", "no kernel image"),
+        ("cudnn_execution", "cudnn"), ("tensor_shape", "size of tensor")]
+    sites, trace = [], exc.__traceback__
+    while trace is not None:
+        sites.append({"function": trace.tb_frame.f_code.co_name[:80], "line": trace.tb_lineno})
+        trace = trace.tb_next
+    return {"error_type": type(exc).__name__, "error_category": next((name for name, pattern in categories if pattern in text), "unclassified"),
+        "call_sites": sites[-6:]}
+
+
+def analyze_archive(archive_bytes, device_override=None, progress=None):
+    outcome = progress if progress is not None else {}
+    outcome["active_phase"] = "library_import"
     import numpy as np
     import cv2
     import torch
@@ -32,14 +49,13 @@ def analyze_archive(archive_bytes, device_override=None):
     cv2.setNumThreads(2)
     torch.set_num_threads(2)
     device = torch.device(device_override or ("cuda:0" if torch.cuda.is_available() else "cpu"))
-    if device.type == "cuda":
-        torch.cuda.reset_peak_memory_stats(device)
-    outcome = {"input_archive_sha256": digest(archive_bytes), "device": str(device),
+    outcome.update({"input_archive_sha256": digest(archive_bytes), "device": str(device),
         "gpu_operations_executed": False, "versions": {"torch": str(torch.__version__),
         "cuda_runtime": torch.version.cuda, "opencv": cv2.__version__, "numpy": np.__version__},
         "cuda_available": bool(torch.cuda.is_available()), "cuda_device_count": int(torch.cuda.device_count()),
-        "cuda_device_names": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
-        "tasks": {}, "task_wall_seconds": {}, "automatic_visual_approval": False}
+        "cuda_device_names": [], "tasks": {}, "task_wall_seconds": {}, "task_execution_status": {},
+        "gpu_completed_tasks": [], "automatic_visual_approval": False})
+    outcome["active_phase"] = "private_input_verification"
     archive = zipfile.ZipFile(io.BytesIO(archive_bytes))
     if sum(info.file_size for info in archive.infolist()) > 20_000_000:
         raise ValueError("Private archive exceeds the approved decompressed budget")
@@ -68,9 +84,7 @@ def analyze_archive(archive_bytes, device_override=None):
             value = F.interpolate(value, size=target_size, mode="bilinear", align_corners=False)
         return value
 
-    weights = torch.tensor([0.2126, 0.7152, 0.0722], device=device).view(1, 3, 1, 1)
-    kx = torch.tensor([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], device=device, dtype=torch.float32).view(1, 1, 3, 3) / 8
-    ky = kx.transpose(2, 3)
+    weights = kx = ky = None
 
     def luminance(rgb):
         return (rgb * weights).sum(1, keepdim=True)
@@ -82,7 +96,7 @@ def analyze_archive(archive_bytes, device_override=None):
     def stats(rgb):
         gray = luminance(rgb)
         edge = edges(gray)
-        quantiles = torch.quantile(gray.flatten(), torch.tensor([.05, .5, .95], device=device))
+        quantiles = torch.quantile(gray.flatten(), torch.tensor([.05, .5, .95], device=device, dtype=gray.dtype))
         return {"mean_luminance_srgb": float(gray.mean()), "std_luminance_srgb": float(gray.std(unbiased=False)),
             "p05_luminance": float(quantiles[0]), "p50_luminance": float(quantiles[1]), "p95_luminance": float(quantiles[2]),
             "fraction_luminance_ge_0_8": float((gray >= .8).float().mean()),
@@ -115,12 +129,22 @@ def analyze_archive(archive_bytes, device_override=None):
             "sobel_spatial_cosine": float((ea * eb).sum() / denominator) if float(denominator) > 0 else None,
             "luminance_histogram_js_divergence_nats": float(js), "ssim_luminance_uniform_11x11": float(ssim.mean())}
 
-    def timed(name, function):
-        if device.type == "cuda": torch.cuda.synchronize(device)
-        tick = time.monotonic(); value = function()
-        if device.type == "cuda": torch.cuda.synchronize(device)
-        outcome["task_wall_seconds"][name] = time.monotonic() - tick
-        outcome["tasks"][name] = value
+    def timed(name, function, use_gpu=False):
+        outcome["active_phase"] = name
+        tick = time.monotonic()
+        try:
+            if use_gpu and device.type == "cuda": torch.cuda.synchronize(device)
+            value = function()
+            if use_gpu and device.type == "cuda": torch.cuda.synchronize(device)
+            outcome["tasks"][name] = value
+            outcome["task_execution_status"][name] = "COMPLETE_METRICS"
+            if use_gpu and device.type == "cuda": outcome["gpu_completed_tasks"].append(name)
+        except Exception as exc:
+            outcome["tasks"][name] = {"status": "TASK_ERROR", **safe_failure(exc)}
+            outcome["task_execution_status"][name] = "ERROR"
+            if isinstance(exc, TimeoutError): raise
+        finally:
+            outcome["task_wall_seconds"][name] = time.monotonic() - tick
 
     def lighting():
         task = manifest["tasks"]["lighting"]
@@ -267,13 +291,36 @@ def analyze_archive(archive_bytes, device_override=None):
             "limitations": "Initial head seed is approximate. Features can follow nearby background; coordinates are not verified anatomical landmarks.",
             "manual_validation_required": True}
 
-    timed("lighting", lighting)
-    timed("face", face)
-    outcome["gpu_operations_executed"] = device.type == "cuda"
+    # Independent CPU tasks survive an unrelated GPU metric failure.
     timed("blink", blink)
     timed("motion", motion)
-    if device.type == "cuda":
-        outcome["gpu_peak_allocated_bytes"] = int(torch.cuda.max_memory_allocated(device))
+    outcome["active_phase"] = "gpu_initialization"
+    try:
+        if device.type == "cuda":
+            # is_available() does not initialize the CUDA caching allocator.
+            # Allocate before resetting statistics; otherwise reset can reject
+            # even a valid cuda:0 device before the first CUDA allocation.
+            torch.cuda.init()
+            warmup = torch.empty(1, device=device)
+            torch.cuda.synchronize(device)
+            del warmup
+            torch.cuda.reset_peak_memory_stats(device)
+            outcome["cuda_device_names"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+        weights = torch.tensor([.2126, .7152, .0722], device=device, dtype=torch.float32).view(1, 3, 1, 1)
+        kx = torch.tensor([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], device=device, dtype=torch.float32).view(1, 1, 3, 3) / 8
+        ky = kx.transpose(2, 3).contiguous()
+        timed("lighting", lighting, use_gpu=True)
+        timed("face", face, use_gpu=True)
+        if device.type == "cuda": outcome["gpu_peak_allocated_bytes"] = int(torch.cuda.max_memory_allocated(device))
+    except Exception as exc:
+        outcome["gpu_initialization_error"] = safe_failure(exc)
+        for name in ("lighting", "face"):
+            if name not in outcome["tasks"]:
+                outcome["tasks"][name] = {"status": "NOT_RUN_GPU_INITIALIZATION_FAILED", **safe_failure(exc)}
+                outcome["task_execution_status"][name] = "ERROR"
+        if isinstance(exc, TimeoutError): raise
+    outcome["gpu_operations_executed"] = bool(outcome["gpu_completed_tasks"])
+    outcome["active_phase"] = "complete"
     archive.close()
     return outcome
 
@@ -317,16 +364,18 @@ def main():
         if digest(plaintext) != envelope["plaintext_sha256"]:
             raise ValueError("Decrypted archive digest mismatch")
         result["decrypt_and_verify_seconds"] = time.monotonic() - started
-        result["phase"] = "private_cv_analysis"
-        tick = time.monotonic(); result["analysis"] = analyze_archive(plaintext)
-        result["analysis_seconds"] = time.monotonic() - tick
         result["ciphertext_sha256"] = envelope["ciphertext_sha256"]
         result["key_id_sha256"] = envelope["key_id_sha256"]
-        result["status"] = "COMPLETE_ANALYSIS_CANDIDATE_ONLY"
+        result["phase"] = "private_cv_analysis"
+        result["analysis"] = {}
+        tick = time.monotonic(); analyze_archive(plaintext, progress=result["analysis"])
+        result["analysis_seconds"] = time.monotonic() - tick
+        complete = all(result["analysis"]["task_execution_status"].get(n) == "COMPLETE_METRICS" for n in ("blink", "motion", "lighting", "face"))
+        result["status"] = "COMPLETE_ANALYSIS_CANDIDATE_ONLY" if complete else "PARTIAL_ANALYSIS_CANDIDATE_ONLY"
         result["phase"] = "complete"
     except BaseException as exc:
         result["status"] = "ANALYSIS_ERROR"
-        result["error_type"] = type(exc).__name__
+        result.update(safe_failure(exc))
         # No exception message, traceback, arrays or input bytes enter public output.
     finally:
         signal.alarm(0)
