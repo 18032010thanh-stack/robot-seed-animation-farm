@@ -1,0 +1,93 @@
+{
+  "schema": "gravity-renewal-r06-reviewed-hd3-missing173-candidate/1",
+  "reviewed_at_utc": "2026-12-15T18:18:33.556217+00:00",
+  "source_scope": [
+    8568,
+    8743
+  ],
+  "source_pins_unchanged_from_reviewed_hd3": true,
+  "native_HD_frames_directly_viewed_by_agent_and_root": [
+    8581,
+    8629,
+    8703
+  ],
+  "retained_HD_run_id": 49609426268,
+  "retained_HD_commit": "3966a39d22b1b6b2a6f2a7af0ffdf296ebf8c649",
+  "retained_HD_artifact_id": 16913710987,
+  "retained_HD_artifact_sha256": "a7679a364ac1379e5bb27d1ea7d0a5eae25e2e53a68bbb9c3f929982ad778566",
+  "retained_HD_frames": [
+    {
+      "frame": 8581,
+      "png_sha256": "24a4e4fc05f32f616c95fd6ef33602905f4134866100ae1ef4acb97f3ff045c5",
+      "png_bytes": 1794532,
+      "build_seconds": 3.1265534409999987,
+      "render_seconds": 15.825796755000013,
+      "launch_wall_seconds": 19.59114542600001,
+      "peak_rss_bytes": 690311168,
+      "native_checkpoint_sha256": "198cf835be93bc71d32fd9d47660636ee58f5769f7c10cfa791b32c800e9b1b1"
+    },
+    {
+      "frame": 8629,
+      "png_sha256": "b751a86885fd0fedb6fef8658d9341069f6e830c3e35a81ae71d5f6fabfe6b35",
+      "png_bytes": 1844281,
+      "build_seconds": 2.995242531999992,
+      "render_seconds": 12.443594198,
+      "launch_wall_seconds": 15.964488184000004,
+      "peak_rss_bytes": 689438720,
+      "native_checkpoint_sha256": "3bd85e0fbcb460a466b685527eadd87ff49cdc2a6d4f4a437db3f73827288cdc"
+    },
+    {
+      "frame": 8703,
+      "png_sha256": "4e8638a1faff949fcc035b6fb73a4b998b0b5afc272dee720f8e0de088237014",
+      "png_bytes": 2354964,
+      "build_seconds": 3.054044129999994,
+      "render_seconds": 23.24268248599998,
+      "launch_wall_seconds": 26.816495970000005,
+      "peak_rss_bytes": 702599168,
+      "native_checkpoint_sha256": "da917deefffce183690776dbf8fb0c3aa0b8af243c777cd97a107c86d762c8a5"
+    }
+  ],
+  "root_review_observations": [
+    "F8581 has one connected palm and finger mass; the previous gap is absent.",
+    "F8629 has a readable board, hand and connected wrist.",
+    "F8703 retains the sign, cleaner and reflection.",
+    "The reviewed source is authorized for the 173 missing candidate frames to inspect continuous motion across all five shots."
+  ],
+  "remaining_quality_holds": [
+    "The complete open-to-closed hand motion, contact and release require the continuous clip.",
+    "Hand silhouette and shading still differ from the private reference.",
+    "Full five-shot motion, cut continuity and adjacent-scene audiovisual review remain pending."
+  ],
+  "historical_failures_preserved": [
+    "R01 build failure",
+    "R03 open hook pose",
+    "R04 downward hooks",
+    "R05 palm-to-pad gap"
+  ],
+  "G1": "PASS_FOR_BOUNDED_CONTINUOUS_CANDIDATE",
+  "G2": "HOLD_CONTINUOUS_176_FRAMES_PENDING",
+  "G3": "HOLD_FULL_FILM_PENDING",
+  "candidate_render_authorized": true,
+  "final_approved_frames": 0,
+  "final_visual_status": "HOLD",
+  "final_delivery_authorized": false,
+  "reference_pixels_uploaded": false,
+  "timing_basis": {
+    "measured_on": "GitHub native HD3, Cycles CPU, 1920x1080, 16 samples, 3 threads",
+    "seconds_per_frame_budget": {
+      "child_ledge_tension": 25,
+      "board_turn_insert": 20,
+      "renewal_words_and_reflection": 35,
+      "cleaner_reaches_board": 40,
+      "cleaner_settles_with_mop": 40
+    },
+    "unmeasured_HD_shots": [
+      "cleaner_reaches_board",
+      "cleaner_settles_with_mop"
+    ],
+    "headroom_rule": "Measured cuts use at least 1.5 times the actual key render time, rounded up; unmeasured cuts use 40 seconds, above 1.7 times the slowest measured key.",
+    "startup_seconds_per_chunk": 12,
+    "runner_setup_seconds": 25,
+    "estimate_is_not_a_render_measurement": true
+  }
+}
