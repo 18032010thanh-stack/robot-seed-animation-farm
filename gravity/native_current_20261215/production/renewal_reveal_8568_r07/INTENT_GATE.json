@@ -1,0 +1,42 @@
+{
+  "schema": "gravity-renewal-r07-float-only-gate/1",
+  "execution_scope": [
+    8568,
+    8589
+  ],
+  "inherited_scene_scope": [
+    8568,
+    8743
+  ],
+  "first_cloud_frames": [
+    8571,
+    8572,
+    8573
+  ],
+  "source_change": "Only squeeze ID property literals0/1 become0.0/1.0 before driver creation",
+  "unchanged": [
+    "all authored open/closed contours",
+    "key times and endpoint values",
+    "palm/forearm controls",
+    "camera",
+    "environment",
+    "all cleaner/board/sign source functions"
+  ],
+  "diagnosis": {
+    "old_property_type": "int",
+    "old_evaluated_jump_subframe": 8572.5,
+    "counterfactual_float_intermediates": 19,
+    "keys_and_handles_preserved": true,
+    "loaded_checkpoint_driver_after_inplace_retype": "Not accepted as a fresh-driver proof; new build must verify evaluated geometry before render"
+  },
+  "required_pre_render_gate": [
+    "float ID type",
+    "19 monotonic quarter-frame intermediate values",
+    "evaluated finger mesh follows expected shared float value",
+    "five original endpoint geometries and camera equal R06"
+  ],
+  "existing_R06_media_unchanged": true,
+  "whole176_rerender_authorized": false,
+  "visual_status": "HOLD_THREE_NATIVE_KEYS_PENDING",
+  "final_approved_frames": 0
+}
