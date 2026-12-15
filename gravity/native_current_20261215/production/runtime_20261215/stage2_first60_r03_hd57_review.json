@@ -1,0 +1,115 @@
+{
+  "schema": "gravity-first60-r03-reviewed-expansion/1",
+  "gate": "ROOT_REVIEWED_MOTION_CANDIDATE_ONLY",
+  "reviewed_native_layout_keys_r03": [
+    1613,
+    1614,
+    1648,
+    1688,
+    1706
+  ],
+  "reviewed_native_layout_keys_r02": [
+    1609,
+    1613,
+    1686
+  ],
+  "r03_comparison_sha256": "44ecca6415eb173dfcc3c787a92dbfb4137ae61faa370cafcd705bfd65b81247",
+  "r03_execution_receipt_sha256": "3dd3604a69b37bca8dc6360d005235587f1f7d084e8f52d6c7a5a818655a2dc7",
+  "r03_original_source_freeze_sha256": "f691dc8d23f3a026881fbda29d1d0a1548fa2be3649560fd1689f9376a0593bb",
+  "all21_reviewed_source_pins_unchanged": true,
+  "public_freeze_metadata_only_difference": [
+    "Private workspace locator omitted",
+    "Layout-only label replaced by explicit reviewed candidate scope"
+  ],
+  "findings": [
+    "1614 coherent cupped-palm silhouette approved for motion evaluation",
+    "1613 and1648 relaxed open hands match source gesture timing",
+    "Rapid1685-to1686 turn and1688 push-in remain intentional and unchanged in timing",
+    "1686-to1687 registration and lower-body shape improved",
+    "Camera, scale, and style limitations inherited from prior art remain HOLD"
+  ],
+  "unchanged_hd_reuse": {
+    "ranges": [
+      [
+        1593,
+        1593
+      ],
+      [
+        1649,
+        1685
+      ],
+      [
+        1688,
+        1706
+      ]
+    ],
+    "window19_state_proof_sha256": "fc9460be259b2ef9006f3c75d8e0545b10af95a17e2286071a32c0e0e7e4e0ff",
+    "window19_added_lower_body_outside_crop": true,
+    "window19_original_pixels_retained": true,
+    "pixel_byte_equality_of_new_renders_not_claimed": true
+  },
+  "changed_revision_ranges": [
+    [
+      1594,
+      1648
+    ],
+    [
+      1686,
+      1687
+    ]
+  ],
+  "changed_revision_frames": 57,
+  "new_unique_timeline_frames": 0,
+  "grip1410_1464_untouched": true,
+  "timing": {
+    "old_same_family_hd": {
+      "size": [
+        1920,
+        1080
+      ],
+      "samples": 16,
+      "denoise": false,
+      "receipt_sha256": "4e3af084a9b5e76cfd8a90b9907893862f6e81db26c1128eebc39fc001c0cf5f",
+      "frames": [
+        {
+          "source_frame": 1593,
+          "render_seconds": 14.976127209998594,
+          "build_seconds": 2.8863949989990942
+        },
+        {
+          "source_frame": 1615,
+          "render_seconds": 10.788701200001015,
+          "build_seconds": 2.8863949989990942
+        },
+        {
+          "source_frame": 1648,
+          "render_seconds": 11.801482520999343,
+          "build_seconds": 2.8863949989990942
+        }
+      ],
+      "qualification": "Measured old alarm art on Cloud; not measured R03HD or GitHub runtime"
+    },
+    "r03_cloud_layout": {
+      "size": [
+        640,
+        360
+      ],
+      "samples": 8,
+      "receipt_sha256": "3dd3604a69b37bca8dc6360d005235587f1f7d084e8f52d6c7a5a818655a2dc7",
+      "wall_seconds": 72.84143653800129,
+      "qualification": "Five native layout keys; no proportional HD-time claim"
+    },
+    "planning_budget": {
+      "seconds_per_frame": 40,
+      "startup_seconds_per_chunk": 45,
+      "runner_setup_seconds_per_batch": 25,
+      "batch_cap_seconds": 900,
+      "chunk_timeout_seconds": 1200,
+      "workflow_job_timeout_seconds": 1800,
+      "qualification": "Conservative budget; actual R03HD timing not yet measured"
+    }
+  },
+  "final_visual_status": "HOLD",
+  "final_delivery_authorized": false,
+  "private_reference_pixels_or_audio_uploaded": false
+}
