@@ -1,0 +1,58 @@
+{
+  "schema": "gravity-stage2-arrival-r03-source-review/1",
+  "recorded_at_utc": "2026-12-15T17:06:43.829111+00:00",
+  "source_interval": [
+    5368,
+    5550
+  ],
+  "parent_revision": "chamber_arrival_5368_r02",
+  "parent_commit": "efe97f8b005c87999ba5bade79a5383054b82939",
+  "actual_r02_comparison": {
+    "run_id": 49596211877,
+    "artifact_id": 16908305424,
+    "archive_sha256": "76b795cf679f9ccb3551eb402ed8d9eec594ddfea26409a449776c1dd90e3edb",
+    "native_hd_viewed": [
+      5408,
+      5480,
+      5520
+    ],
+    "png_sha256": {
+      "5408": "0ff09d279602e01d28ebdabcd1ff69d8dc36fe8f64f17d3e22c867f69c6f3c34",
+      "5480": "a75c3b8c7f686c02e97038f992a302992d2cdd4f31321e9913428f100093c354",
+      "5520": "84f7f6a5a71b61b6b1a7291336bca180e34fd6f20a8a4444f56ded2ffb6888b6"
+    },
+    "reference_keys_compared": [
+      5408,
+      5480,
+      5520
+    ],
+    "observations": [
+      "F5408 rounded shoulders and shorter neck materially improve the R01 joint silhouette",
+      "F5480 rear legs retain side order and coherent widths rather than crossing as an X",
+      "F5520 is now visibly worried/startled, but two quadratic upper-lid segments form a small center notch"
+    ]
+  },
+  "change": "Only two art.py paths change: the eye-white upper boundary and its ink outline each use one symmetric cubic with a single apex. Bottom lid, iris, pupil, eyebrows, blink timing, joint/gait controls and all other geometry are unchanged.",
+  "functional_changed_lines_in_art": [
+    221,
+    225
+  ],
+  "entry_controls_env_byte_identical_to_r02": {
+    "entry.py": "26b6e898589840f9f66f83803f5c1feb7070715224c6db0500511bb969823348",
+    "controls.py": "27bd09248681381497988138c53001bb7c416c28103401765fc645928091ee6d",
+    "env.py": "b556c462064b31a606a8b61f8384a4b9f1c651c68d91baec5c5fcff04c387dab"
+  },
+  "native_receipt_control_revision_note": "The R02 shared-control identity is intentionally retained because controls.py and entry.py are byte-identical. R03 source paths, art hash, manifest quality identity and frozen request identify the curve revision.",
+  "requested_canaries": {
+    "5450": "First actual HD sample of R02 profile gait; pose/foot planting still needs review",
+    "5488": "Alternate rear stance relative to previously viewed5480; ankle order/contact still needs review",
+    "5520": "Same worried source pose as the reviewed R02 frame, for the isolated upper-lid curve change"
+  },
+  "r03_native_render_status": "NOT_RENDERED",
+  "candidate_only": true,
+  "full_183_render_authorized_by_this_request": false,
+  "reference_pixels_uploaded": false,
+  "source_pixels_loaded": false,
+  "final_visual_status": "HOLD",
+  "approved_final_frames": 0
+}
