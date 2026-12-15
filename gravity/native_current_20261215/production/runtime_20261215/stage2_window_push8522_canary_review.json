@@ -1,0 +1,83 @@
+{
+  "schema": "gravity-window-push8522-native-canary-review/1",
+  "reviewed_at_utc": "2026-12-15T16:55:35.073236+00:00",
+  "source_scope": [
+    8522,
+    8567
+  ],
+  "source_frame_count": 46,
+  "revision": "r02",
+  "private_reference_keys_directly_reviewed": [
+    8522,
+    8527,
+    8537,
+    8540,
+    8555,
+    8567
+  ],
+  "native_canary_directly_viewed_frames": [
+    8522,
+    8537,
+    8567
+  ],
+  "native_canary_size": [
+    640,
+    360
+  ],
+  "native_canary_samples": 8,
+  "native_canary_purpose": "Fundamental layout, joint connection, approach camera and reflection QA; these are not HD production frames.",
+  "fundamental_pose_camera_gate": "PASS_FOR_BOUNDED_HD_CANARY",
+  "observations": [
+    "F8522 retains the right-facing round child profile, single curl, connected neck/shirt and observation-window context.",
+    "F8537 moves the enlarged foreground head/curl left of the monitor and softens it using a native object-index compositor mask.",
+    "F8567 frames the four-portrait television and shows the faint frontal child reflection at right.",
+    "The scene built once with48610 native mesh vertices, five room controls and six foreground controls. All three requested keys rendered without missing geometry or a blank image."
+  ],
+  "r01_to_r02_corrections_reviewed": [
+    "Shifted the F8537 child parallax80 design pixels left while preserving the linked head/neck/face/curl hierarchy.",
+    "Flattened generated shader coordinates toXY for radial transparency, strengthened the glass face and added foreground-only softening."
+  ],
+  "remaining_quality_holds": [
+    "Four-portrait human likeness and the facade/window details retain known approximations from the frozen native master.",
+    "Vault shape, metal wear, local lighting and global haze do not yet match the reference closely enough for final approval.",
+    "The complete46-frame motion, acceleration and adjoining scene cut have not been rendered and reviewed continuously.",
+    "The new revision has no completed1920x1080 production frames yet; this request is only a three-key HD canary."
+  ],
+  "G1": "HOLD_CANDIDATE_REVIEWED_NOT_FINAL",
+  "G2": "HOLD_FULL_46_FRAME_MOTION_PENDING",
+  "G3": "HOLD_FULL_FILM_PENDING",
+  "final_approved_frames": 0,
+  "candidate_render_authorized": true,
+  "final_delivery_authorized": false,
+  "reference_pixels_uploaded": false,
+  "source_pixels_loaded": false,
+  "ai_images": false,
+  "source_freeze_sha256": "78dfd4d711f7b834cec67a7eeed696fd1369d41a8e270733926bf4f2eca83c26",
+  "native_canary_png_sha256": {
+    "8522": "db14005a9d0f819c2b0ce063d805dc877e1409085d8680a652e6d725e84f94da",
+    "8537": "591a54a99cceed38869581f11b82f33a7bf5365fd8028c9796509995de063490",
+    "8567": "9cfba6c994f5a14911564b7f2639b4d0268f1152884b9b2eb6f9017a0d97953b"
+  },
+  "measured_cloud_execution": {
+    "wall_seconds": 148.68504442199628,
+    "peak_rss_bytes": 526581760,
+    "raw_child_returncode": 0,
+    "build_seconds": 56.481756510002015,
+    "frame_render_seconds": {
+      "8522": 15.356815533996269,
+      "8537": 27.271392443006334,
+      "8567": 37.6189688279992
+    },
+    "threads": 3,
+    "scene_build_count": 1,
+    "native_checkpoint_saved_locally": false,
+    "native_checkpoint_plan": "The HD request saves the complete R02 native scene before its first render; the local PNG-only check used1MB while the workspace was being compacted."
+  },
+  "root_direct_review": {
+    "comparison_contact_sheet_actually_viewed": true,
+    "authorization_scope": "Bounded HD3 canary only; no full46-frame candidate",
+    "observation": "AtF8537 the remaining foreground head fills more lower-left area than the source, while the TV remains readable. The final right-side reflection is visible and scene intent is coherent.",
+    "further_local_canary_loop_authorized": false,
+    "status": "HOLD_FOR_FINAL_QUALITY"
+  }
+}

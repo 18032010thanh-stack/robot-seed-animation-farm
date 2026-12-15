@@ -1,0 +1,60 @@
+{
+  "schema": "gravity-source-intent-gate/1",
+  "shot": "PART05_006",
+  "source_scope": [
+    8522,
+    8567
+  ],
+  "frame_count": 46,
+  "source_fps": "30/1",
+  "target_size": [
+    1920,
+    1080
+  ],
+  "reference_sha256": "b20791a83a5193b20554a2651c5d9606c2f7195cec93926b4168a41ef21ea95b",
+  "private_reference_keys_directly_reviewed": [
+    8522,
+    8527,
+    8537,
+    8540,
+    8555,
+    8567
+  ],
+  "author_intent": "A weary child watches the corridor television. The camera rushes past his foreground profile to the four portraits, leaving his faint face reflected on the glass.",
+  "observed_action": [
+    "F8522 establishes the child's right-facing round head, single curl, gray neck/shirt and observation-window context.",
+    "F8527 starts an accelerating continuous camera move; it is not a cut.",
+    "By F8537 the enlarged foreground head and curl leave at the left and the monitor dominates.",
+    "The push settles by the end of the shot and a low-opacity frontal child face is visible in the right glass."
+  ],
+  "production_design": [
+    "Build chamber, monitor and child native geometry once; use independent camera, child and reflection parent controls.",
+    "Reuse the frozen native four-portrait master with no logo or lower-third text, matching this source shot.",
+    "Link torso, neck, head, face and curl in one hierarchy so perspective motion cannot detach the body parts.",
+    "Use five room approach keys and six foreground parallax keys; no framewise mesh rebuilding or source silhouette tracing."
+  ],
+  "bounded_duplicate_check": {
+    "completed": true,
+    "prior_last_implemented_frame": 8521,
+    "matching_retained_implementation_for_this_scope": false,
+    "method": "Production/research Python references and current route manifests around the selected scope only."
+  },
+  "native_canary_frames": [
+    8522,
+    8537,
+    8567
+  ],
+  "reference_pixels_are_production_inputs": false,
+  "ai_images": false,
+  "G1": "HOLD_NATIVE_CANARY_REVIEW_PENDING",
+  "G2": "HOLD_CONTINUOUS_46_FRAME_MOTION_PENDING",
+  "G3": "HOLD_FULL_FILM_PENDING",
+  "candidate_render_authorized": true,
+  "final_delivery_authorized": false,
+  "revision": "r02",
+  "revision_from_r01_native_review": [
+    "Move foreground parallax80 design pixels left atF8537 to clear the monitor view.",
+    "Flatten generated shader coordinates toXY before radial glass/haze ramps; strengthen the observed final face reflection.",
+    "Use a native object-index compositor mask for depth softening of the foreground during the rapid push."
+  ]
+}
