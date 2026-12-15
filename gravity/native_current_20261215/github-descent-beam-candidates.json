@@ -1,0 +1,368 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "OPEN016_019_029_031_CyclesCPU16-1920x1080-30fps-CANDIDATE_HOLD",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md"
+  ],
+  "gate_evidence": [
+    "production/runtime_20261215/github_request.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 32,
+    "batch_seconds": 125,
+    "runner_setup_seconds": 0,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "OPEN016_DESCENT_R01",
+      "frames": [
+        355,
+        382
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_descent_r01/characters.py",
+        "production/opening_descent_r01/entry.py",
+        "production/opening_descent_r01/environment.py",
+        "production/opening_descent_r01/face_views.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_descent_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN017_DESCENT_R01",
+      "frames": [
+        383,
+        395
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_descent_r01/characters.py",
+        "production/opening_descent_r01/entry.py",
+        "production/opening_descent_r01/environment.py",
+        "production/opening_descent_r01/face_views.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_descent_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN018_DESCENT_R01",
+      "frames": [
+        396,
+        412
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_descent_r01/characters.py",
+        "production/opening_descent_r01/entry.py",
+        "production/opening_descent_r01/environment.py",
+        "production/opening_descent_r01/face_views.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_descent_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN019_DESCENT_R01",
+      "frames": [
+        413,
+        428
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_descent_r01/characters.py",
+        "production/opening_descent_r01/entry.py",
+        "production/opening_descent_r01/environment.py",
+        "production/opening_descent_r01/face_views.py",
+        "production/opening_r01/native.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_descent_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN029_BEAM_R05",
+      "frames": [
+        600,
+        626
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_beam_r01/entry.py",
+        "production/opening_throw_r01/entry.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_impacts_r01/build_impacts.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_beam_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN030_BEAM_R05",
+      "frames": [
+        627,
+        669
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_beam_r01/entry.py",
+        "production/opening_throw_r01/entry.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_impacts_r01/build_impacts.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_beam_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "OPEN031_BEAM_R05",
+      "frames": [
+        670,
+        678
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_beam_r01/entry.py",
+        "production/opening_throw_r01/entry.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_impacts_r01/build_impacts.py"
+      ],
+      "seconds_per_frame": 8.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/opening_beam_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--save-native",
+        "--native-argument=--no-denoise"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}

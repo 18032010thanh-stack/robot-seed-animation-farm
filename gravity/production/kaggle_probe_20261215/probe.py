@@ -96,7 +96,7 @@ def main():
             return 2
         report["secret_format_compatible_with_pinned_cli"] = bool(re.fullmatch(r"KGAT_[0-9a-fA-F]{32}", token))
         report["installed_versions"] = {name: importlib.metadata.version(name)
-                                         for name in ("kaggle", "kagglesdk", "requests", "certifi")}
+                                         for name in ("kaggle", "kagglesdk", "requests", "certifi", "six")}
         if report["installed_versions"]["kaggle"] != EXPECTED_KAGGLE_VERSION:
             raise ValueError("Unexpected installed Kaggle version")
         # An empty temporary config forces real token introspection instead of

@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 -c 'import sys; assert sys.version_info >= (3, 11)'
           python3 -m venv "$RUNNER_TEMP/gravity-kaggle-venv"
-          "$RUNNER_TEMP/gravity-kaggle-venv/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5
+          "$RUNNER_TEMP/gravity-kaggle-venv/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5 six==1.17.0
       - name: Verify authentication and the authorized private CV probe
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
