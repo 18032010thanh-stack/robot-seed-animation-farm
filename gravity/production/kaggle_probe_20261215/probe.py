@@ -137,16 +137,20 @@ def main():
                 report["gpu_submission_count"] = 0
                 return 0
 
-            nonce = digest((request["request_id"] + os.environ.get("GITHUB_RUN_ID", "local")
-                            + os.environ.get("GITHUB_SHA", "local")).encode())[:24]
-            slug = "gravity-cv-probe-" + nonce[:12]
+            # The notebook identity and output nonce remain stable across
+            # runner retries. An existing matching execution is observed and
+            # reused; it is never silently submitted as another GPU run.
+            nonce = request["probe_nonce"]
+            slug = request["notebook_slug"]
+            if not re.fullmatch(r"[0-9a-f]{24}", nonce) or not re.fullmatch(r"gravity-cv-[a-z0-9-]{8,70}", slug):
+                raise ValueError("Stable synthetic notebook identity is required")
             kernel = username + "/" + slug
             submit = private / "submission"
             submit.mkdir()
             code = (HERE / "notebook_probe.py").read_text().replace("__GRAVITY_PROBE_NONCE__", nonce)
             if token in code:
                 raise RuntimeError("Notebook source must never contain credentials")
-            notebook = {"cells": [{"cell_type": "code", "metadata": {}, "source": code.splitlines(True),
+            notebook = {"cells": [{"cell_type": "code", "id": "synthetic-cv-probe", "metadata": {}, "source": code.splitlines(True),
                                     "outputs": [], "execution_count": None}],
                         "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
                         "nbformat": 4, "nbformat_minor": 5}
@@ -162,17 +166,32 @@ def main():
             report["submitted_code_sha256"] = digest(code.encode())
             report["requested_accelerator"] = "NvidiaTeslaT4"
             report["max_notebook_runtime_seconds"] = 180
-            report["phase"] = "private_gpu_notebook_submission"
-            result = private_call(api.kernels_push, str(submit), timeout="180", acc="NvidiaTeslaT4")
-            if result is None or getattr(result, "error", None):
-                raise RuntimeError(sanitize(getattr(result, "error", "No submission response")))
-            report["gpu_submission_count"] = 1
-            report["kernel_version"] = getattr(result, "versionNumber", None)
-            event("private_gpu_notebook_submitted", runtime_limit_seconds=180)
-
+            report["gpu_submission_count"] = 0
+            report["phase"] = "idempotent_existing_notebook_check"
+            own = private_call(api.kernels_list_with_response, mine=True, search=slug, page_size=100)
+            if own is None:
+                raise RuntimeError("Existing-notebook check returned no response")
+            existing = [x for x in (own.kernels or []) if str(getattr(x, "ref", "")).lower() == kernel.lower()]
+            report["existing_matching_notebook"] = bool(existing)
             remote = private / "server_metadata"
-            report["phase"] = "server_privacy_verification"
-            private_call(api.kernels_pull, kernel, str(remote), metadata=True, quiet=True)
+            if existing:
+                private_call(api.kernels_pull, kernel, str(remote), metadata=True, quiet=True)
+                old_meta = json.loads((remote / "kernel-metadata.json").read_text())
+                old_notebook = json.loads((remote / Path(old_meta["code_file"]).name).read_text())
+                old_code = "".join("".join(cell.get("source", [])) for cell in old_notebook["cells"] if cell.get("cell_type") == "code")
+                if digest(old_code.encode()) != digest(code.encode()):
+                    raise RuntimeError("Existing notebook source differs; no overwrite or GPU resubmission allowed")
+                event("existing_matching_notebook_reused_without_submission")
+            else:
+                report["phase"] = "private_gpu_notebook_submission"
+                result = private_call(api.kernels_push, str(submit), timeout="180", acc="NvidiaTeslaT4")
+                if result is None or getattr(result, "error", None):
+                    raise RuntimeError(sanitize(getattr(result, "error", "No submission response")))
+                report["gpu_submission_count"] = 1
+                report["kernel_version"] = getattr(result, "versionNumber", None)
+                event("private_gpu_notebook_submitted", runtime_limit_seconds=180)
+                report["phase"] = "server_privacy_verification"
+                private_call(api.kernels_pull, kernel, str(remote), metadata=True, quiet=True)
             confirmed = json.loads((remote / "kernel-metadata.json").read_text())
             report["server_metadata"] = {name: confirmed.get(name) for name in
                                           ("id", "is_private", "enable_gpu", "enable_tpu", "enable_internet", "machine_shape")}
