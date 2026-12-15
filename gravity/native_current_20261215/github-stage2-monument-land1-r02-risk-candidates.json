@@ -1,0 +1,94 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "MONUMENT_LAND1_R02_Cycles16_1080P30_native_risk_HOLD",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+    "production/runtime_20261215/setup_runner_dependencies_r04.py",
+    "control/runtime/setup_blender.sh"
+  ],
+  "gate_evidence": [
+    "production/runtime_20261215/stage2_monument_land1_r02_hd_review.json"
+  ],
+  "limits": {
+    "runners": 1,
+    "matrix_cap": 1,
+    "batch_seconds": 240,
+    "runner_setup_seconds": 25,
+    "chunk_timeout_seconds": 900
+  },
+  "shots": [
+    {
+      "id": "F000762_MONUMENT_LAND1_R02",
+      "frames": [
+        762,
+        762
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/opening_monument_r01/entry.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/monument_arc_745_r03/bronze_controls.py",
+        "production/monument_land_762_r02/entry.py",
+        "production/monument_land_762_r02/SOURCE_FREEZE.json"
+      ],
+      "seconds_per_frame": 45,
+      "startup_seconds": 30,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/monument_land_762_r02/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--no-denoise",
+        "--native-argument=--save-native"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "denoise": false,
+        "native_evidence": true,
+        "source_pixels": 0,
+        "build_scene_once": true,
+        "saved_native_before_render": true,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}
