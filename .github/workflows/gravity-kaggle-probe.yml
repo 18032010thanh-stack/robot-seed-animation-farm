@@ -1,0 +1,49 @@
+name: Gravity isolated Kaggle CV infrastructure probe
+run-name: 'GRAVITY | Kaggle verification | ${{ github.repository }} | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/production/kaggle_probe_20261215/request.json]
+  workflow_dispatch:
+    inputs:
+      authorize:
+        description: 'Execute the explicitly bounded Kaggle verification request'
+        required: true
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: gravity-kaggle-probe-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.event_name == 'push' || inputs.authorize == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install the observed, pinned official Kaggle CLI
+        run: |
+          python3 -c 'import sys; assert sys.version_info >= (3, 11)'
+          python3 -m venv "$RUNNER_TEMP/gravity-kaggle-venv"
+          "$RUNNER_TEMP/gravity-kaggle-venv/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5
+      - name: Verify authentication and the authorized private CV probe
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: >-
+          "$RUNNER_TEMP/gravity-kaggle-venv/bin/python"
+          gravity/production/kaggle_probe_20261215/probe.py
+          --request gravity/production/kaggle_probe_20261215/request.json
+          --out gravity/kaggle_probe_evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-kaggle-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            gravity/kaggle_probe_evidence/integration_report.json
+            gravity/kaggle_probe_evidence/probe_result.json
+          if-no-files-found: warn
+          retention-days: 30
