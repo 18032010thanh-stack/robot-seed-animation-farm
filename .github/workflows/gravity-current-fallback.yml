@@ -18,8 +18,8 @@ defaults:
     working-directory: gravity/native_current_20261215
 concurrency:
   group: gravity-fallback-native-${{ github.ref }}
-  # One explicitly authorized superseding commit; ordinary future requests remain queued.
-  cancel-in-progress: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[supersede-invalid-225-e6c37a4]') }}
+  cancel-in-progress: false
+  queue: max
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true
@@ -140,6 +140,24 @@ jobs:
           --lock github-current-lock.json
           --cache github_current_native/downloaded
           --out github_current_native/delivery
+      - name: Package verified native segments and compact review evidence
+        if: always() && !cancelled()
+        env:
+          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python production/runtime_20261215/compact_delivery.py
+          --manifest "$GRAVITY_CANARY_MANIFEST"
+          --lock github-current-lock.json
+          --cache github_current_native/downloaded
+          --out github_current_native/compact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-compact-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/native_current_20261215/github_current_native/compact
+          if-no-files-found: warn
+          retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
