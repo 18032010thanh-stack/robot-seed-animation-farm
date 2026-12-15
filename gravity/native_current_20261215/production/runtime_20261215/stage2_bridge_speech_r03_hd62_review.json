@@ -1,0 +1,102 @@
+{
+  "schema": "gravity-bridge-speech-r03-expansion/1",
+  "gate": "ALLOW_62_FRAME_HD_MOTION_CANDIDATE",
+  "reviewed_native_layout_keys": [
+    854,
+    883,
+    902,
+    908
+  ],
+  "root_gate_sha256": "0fdc7e6022d511f0774dba432687e9ff4e665f480eb1eedb81cef233196e01af",
+  "reviewed_source_pins": {
+    "production/opening_bridge_acting_r03/acting.py": "cac3812623f389dd2b3d0f458cda40b5db1271cf0fe45554650af76246050c75",
+    "production/opening_bridge_acting_r03/controls.py": "59fcefcb042dc15a0d60329a411af5372602c09fbf25d80f00edfb9543185c4a",
+    "production/opening_bridge_acting_r03/entry.py": "4df44ffdf93cafa2526923dc47fc7c2beffe895916d55d9758c4950c02f49210",
+    "production/opening_bridge_flare_r02/entry.py": "d0b4463eb359657cc90ed6a83466c7c37aab8e0b6a9f0c86226c4cdb0af78d0c",
+    "production/opening_bridge_r01/actors.py": "369b9b1c75cc735f3164abd724c1baadce46fc2bbc805f90bc8fc0eafdbe0559",
+    "production/opening_bridge_r01/chamber.py": "8db5775c18141884774c97ec5d52a53ef40ee684d539938fbbcd5d0788df4ef0",
+    "production/opening_bridge_r01/city.py": "31841961d1d544f24daec56f691a917a525706ae33ec450a4f05c44ea817a3df",
+    "production/opening_bridge_r01/common.py": "fcdcd4c252d4d8c75add6b9ef97dedd95bb68ef3f3d8d693f9a841768f7dac93",
+    "production/opening_bridge_r01/drawing.py": "c251aa7355d738a18265af9d739f09bca10374f24efc2896a13eca28e2476dbf",
+    "production/opening_bridge_r01/entry.py": "19b412f928c6f680dd2b2af2f77956787adb579d1b8d3ba0f1ba07c4a57a6dbd",
+    "production/opening_bridge_r01/heads.py": "514c0b77a51a2ba15714c2ca04ee2bd8c89471f5ff269bcb0d7c5c3d2a546469",
+    "production/opening_bridge_r01/receiver_body.py": "9e0b4a93dcb3f95b75be2315c60f84cc96166a30658f535b07634d3c71d2aea6",
+    "production/opening_r01/native.py": "1fedac7042714c9dfd3d314fdd29bd6579fbd8a71ea2176318e84519da57c2cb"
+  },
+  "source_pixels_in_native": 0,
+  "private_reference_pixels_uploaded": false,
+  "findings": [
+    "854 and883 retain connected hanging hand rather than early chest pose",
+    "902 displays second outward offer;908 reaches chest",
+    "Shoulder,elbow,wrist and hand share body-space controls during camera growth",
+    "Scoped883 flare correction is inherited from unchanged R02 module"
+  ],
+  "remaining_limits": [
+    "Angular sleeve silhouette remains consistent with inherited native line art; evaluate in full motion",
+    "Camera/head/body likeness and environment retain inherited differences",
+    "No full62-frame motion or integrated audio approval from sparse keys"
+  ],
+  "changed_frame_ranges": [
+    [
+      854,
+      915
+    ]
+  ],
+  "revision_frames": 62,
+  "new_unique_frames": 0,
+  "flare_R02_preserved_frames": [
+    883,
+    884,
+    885
+  ],
+  "untouched_flare_R02_frames": [
+    [
+      934,
+      936
+    ],
+    [
+      1081,
+      1083
+    ]
+  ],
+  "timing": {
+    "old_unchanged_bridge_family_GitHub_HD": {
+      "run_id": 49507541083,
+      "frames": [
+        854,
+        868
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "samples": 16,
+      "threads": 3,
+      "render_seconds_observed": [
+        8.893,
+        9.555
+      ],
+      "qualification": "Old bridge source measured on GitHub; R03 HD has not yet been timed."
+    },
+    "R03_Cloud_layout4": {
+      "size": [
+        640,
+        360
+      ],
+      "samples": 8,
+      "threads": 3,
+      "wall_seconds": 114.51188820300013,
+      "receipt_sha256": "6500c30bf21014ee65c055c61fb8847d94cd82d3a80b463e32dcee2bd123fdc2"
+    },
+    "planning_budget": {
+      "seconds_per_frame": 18,
+      "startup_seconds": 45,
+      "batch_cap_seconds": 600,
+      "chunk_timeout_seconds": 900,
+      "job_timeout_seconds": 1800,
+      "qualification": "Conservative planning allowance using old same-family HD evidence; not a measured R03 guarantee."
+    }
+  },
+  "final_visual_status": "HOLD",
+  "final_delivery_authorized": false
+}
