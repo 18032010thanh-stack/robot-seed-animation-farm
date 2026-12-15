@@ -1,0 +1,67 @@
+{
+  "schema": "gravity-source-freeze/1",
+  "source_frames": [
+    820,
+    853
+  ],
+  "fps": 30,
+  "intended_size": [
+    1920,
+    1080
+  ],
+  "entrypoint": "production/opening_portrait_r07/entry.py",
+  "files": [
+    {
+      "path": "production/opening_portrait_r07/entry.py",
+      "sha256": "e521a4cce75c9855e7cb455acdd7676124e334b7898a00a41d3c7ed6df00b76a"
+    },
+    {
+      "path": "production/opening_monument_r01/entry.py",
+      "sha256": "35e02a03592249bee08342bc8f15f15bef3a42dd1ddc0bf55fae2449191acbc5"
+    },
+    {
+      "path": "production/opening_monument_r01/art.py",
+      "sha256": "74242f8fd465225319b23416fde4dd54e0fd8a59179a2d91c769dfa362d7d7c7"
+    },
+    {
+      "path": "production/opening_plaza_r01/entry.py",
+      "sha256": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156"
+    },
+    {
+      "path": "production/opening_plaza_r01/geometry.py",
+      "sha256": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782"
+    },
+    {
+      "path": "production/opening_impacts_r01/build_impacts.py",
+      "sha256": "5863e737660da8dc7841725f5fcd7c24841e06d09f183bd34de8e7b0a5a08b91"
+    }
+  ],
+  "code_package_sha256": "510434df793d72810a4ad10db3681e449e8dc842bfcbef9d3af8f9b5f3fc4512",
+  "status": "FROZEN_CANDIDATE",
+  "approved_final_frames": 0,
+  "native_only": true,
+  "reference_pixels_loaded": false,
+  "quality_gates": {
+    "G1_visual": "HOLD",
+    "G2_motion": "HOLD",
+    "G3_integrated": "HOLD"
+  },
+  "actual_checks": {
+    "full1080_keys": [
+      820,
+      835,
+      839,
+      846
+    ],
+    "all34_preview_frames": "All34 native eye/head crops actually viewed in chronological sheet",
+    "same_frame_comparison": "Exact source/native 4key crop sheet actually viewed; sourcefull820 andnativefull820 observed",
+    "source_blink": "Frozen R06 source-defined eye aperture and closed836..842 retained",
+    "bounded_fix": "Face/body tones, head ink weight and bronze native gradient activation; no motion trajectory changes"
+  },
+  "known_limits": [
+    "No final approval or audio listening approval.",
+    "Head shadow shape/rim shading and body proportions differ from source.",
+    "Face ROI metrics are unregistered descriptive measurements, not a quality score.",
+    "Cloud canaries and full34 small preview checked; full34 uniform GitHub render remains to execute."
+  ]
+}

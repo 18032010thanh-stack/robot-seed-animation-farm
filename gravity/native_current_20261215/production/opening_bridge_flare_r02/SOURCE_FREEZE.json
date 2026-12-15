@@ -1,0 +1,101 @@
+{
+  "schema": "gravity-source-freeze/1",
+  "source_frames_exact": [
+    883,
+    884,
+    885,
+    934,
+    935,
+    936,
+    1081,
+    1082,
+    1083
+  ],
+  "frame_count": 9,
+  "fps": 30,
+  "intended_size": [
+    1920,
+    1080
+  ],
+  "entrypoint": "production/opening_bridge_flare_r02/entry.py",
+  "files": [
+    {
+      "path": "production/opening_bridge_flare_r02/entry.py",
+      "sha256": "d0b4463eb359657cc90ed6a83466c7c37aab8e0b6a9f0c86226c4cdb0af78d0c"
+    },
+    {
+      "path": "production/opening_bridge_r01/actors.py",
+      "sha256": "369b9b1c75cc735f3164abd724c1baadce46fc2bbc805f90bc8fc0eafdbe0559"
+    },
+    {
+      "path": "production/opening_bridge_r01/chamber.py",
+      "sha256": "8db5775c18141884774c97ec5d52a53ef40ee684d539938fbbcd5d0788df4ef0"
+    },
+    {
+      "path": "production/opening_bridge_r01/city.py",
+      "sha256": "31841961d1d544f24daec56f691a917a525706ae33ec450a4f05c44ea817a3df"
+    },
+    {
+      "path": "production/opening_bridge_r01/common.py",
+      "sha256": "fcdcd4c252d4d8c75add6b9ef97dedd95bb68ef3f3d8d693f9a841768f7dac93"
+    },
+    {
+      "path": "production/opening_bridge_r01/drawing.py",
+      "sha256": "c251aa7355d738a18265af9d739f09bca10374f24efc2896a13eca28e2476dbf"
+    },
+    {
+      "path": "production/opening_bridge_r01/entry.py",
+      "sha256": "19b412f928c6f680dd2b2af2f77956787adb579d1b8d3ba0f1ba07c4a57a6dbd"
+    },
+    {
+      "path": "production/opening_bridge_r01/heads.py",
+      "sha256": "514c0b77a51a2ba15714c2ca04ee2bd8c89471f5ff269bcb0d7c5c3d2a546469"
+    },
+    {
+      "path": "production/opening_bridge_r01/receiver_body.py",
+      "sha256": "9e0b4a93dcb3f95b75be2315c60f84cc96166a30658f535b07634d3c71d2aea6"
+    },
+    {
+      "path": "production/opening_r01/native.py",
+      "sha256": "1fedac7042714c9dfd3d314fdd29bd6579fbd8a71ea2176318e84519da57c2cb"
+    }
+  ],
+  "code_package_sha256": "87f2aba31cdb20aed0cf7597b99218b290574b775a9bb115e657a964448e4917",
+  "status": "FROZEN_CANDIDATE",
+  "approved_final_frames": 0,
+  "native_only": true,
+  "reference_pixels_loaded": false,
+  "quality_gates": {
+    "G1_visual": "HOLD",
+    "G2_motion": "HOLD",
+    "G3_integrated": "HOLD"
+  },
+  "actual_checks": {
+    "full1080_keys_actually_viewed": [
+      883,
+      934,
+      1081
+    ],
+    "all9_native640_preview_actually_viewed": [
+      883,
+      884,
+      885,
+      934,
+      935,
+      936,
+      1081,
+      1082,
+      1083
+    ],
+    "confirmed_repair": "BoxMask true mask_width/mask_height replace accidental node-UI sizing, two-axis blur removes hard vertical rectangle boundaries",
+    "source_native_comparison": [
+      883,
+      934
+    ]
+  },
+  "limits": [
+    "This repairs a compositing defect only. City detail, actor likeness and arm timing remain on HOLD.",
+    "Do not replace any frame outside the nine exact IDs.",
+    "All original bridge source hashes retained unchanged."
+  ]
+}
