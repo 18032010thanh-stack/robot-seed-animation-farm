@@ -1,0 +1,93 @@
+{
+  "schema": "gravity-codec-fixture-test/1",
+  "status": "PASS",
+  "fixture_only": true,
+  "production_frames_claimed": 0,
+  "size": [
+    1920,
+    1080
+  ],
+  "frames": 48,
+  "fixed_closed_gop": 10,
+  "b_frames": 2,
+  "audio": "AAC sine synthetic fixture",
+  "non_keyframe_sparse_patch": {
+    "frames": 48,
+    "affected_gops_half_open": [
+      [
+        10,
+        30
+      ]
+    ],
+    "copied_ranges_half_open": [
+      [
+        0,
+        10
+      ],
+      [
+        30,
+        48
+      ]
+    ],
+    "patched_relative_frames": [
+      12,
+      23
+    ],
+    "reencoded_frame_count": 20,
+    "unchanged_context_reencoded_count": 18,
+    "copied_decoded_frame_identity": "PASS",
+    "decoded_piece_identity": "PASS",
+    "exact_i_over_30_timestamps": "PASS",
+    "audio_packet_payload_and_timing_identity": "PASS",
+    "audio_streams": 1,
+    "processing_wall_seconds": 6.213558248000481
+  },
+  "keyframe_tail_patch": {
+    "frames": 48,
+    "affected_gops_half_open": [
+      [
+        30,
+        48
+      ]
+    ],
+    "copied_ranges_half_open": [
+      [
+        0,
+        30
+      ]
+    ],
+    "patched_relative_frames": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "reencoded_frame_count": 18,
+    "unchanged_context_reencoded_count": 0,
+    "copied_decoded_frame_identity": "PASS",
+    "decoded_piece_identity": "PASS",
+    "exact_i_over_30_timestamps": "PASS",
+    "audio_packet_payload_and_timing_identity": "PASS",
+    "audio_streams": 1,
+    "processing_wall_seconds": 4.562721244998102
+  },
+  "patch_color_positions": "PASS",
+  "all_other_frame_color_alignment": "PASS",
+  "fixture_files_retained": false,
+  "helper_sha256": "8ea0cc9c01c1c49c0b1f8c83ca82f01dfd224c8880bc8f116c5ecd070168da64",
+  "total_wall_seconds": 18.291376543998922
+}
