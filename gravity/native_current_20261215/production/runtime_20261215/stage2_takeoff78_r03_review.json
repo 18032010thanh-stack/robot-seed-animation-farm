@@ -1,0 +1,80 @@
+{
+  "schema": "gravity-takeoff78-r03-reviewed-native-candidate/1",
+  "source_frames": [
+    231,
+    308
+  ],
+  "approved_to_render_candidate_scope": true,
+  "source_comparison_reviewed": true,
+  "final_quality_status": "HOLD",
+  "final_approved_frames": 0,
+  "parent_gate_sha256": "abfa27739ec039d5c5d1fc49e108e4e430d32f79224dfc2928a22036e7fd64fa",
+  "source_freeze_sha256": "8bd2a6f2481b96704d9890dc1c11f5a94e15b65c3cbc1b677ec5b66324e713ca",
+  "reviewed_source_pins": {
+    "production/takeoff_carry_231_r03/entry.py": "0822f54b67d015a17806703955c73063a807cbc4ee462e6bd70ce21d9d8857fd",
+    "production/takeoff_carry_231_r03/carry_controls.py": "2b93752553d9bfb3b61f532f6f66de5089e3e1a0c83504c4ef282af8067aaeff",
+    "production/opening_takeoff_r01/entry.py": "6130108ab320dba932f2f9d698f6d1d3859f61a9377fafb2f7ad8138b1a85927",
+    "production/opening_rooftop_r01/entry.py": "bb75524fa4b1a32b84deca5dc08776abb58460c15933fae8249f735cc05e831e"
+  },
+  "actual_reviewed_native_keys_by_revision": {
+    "R02": [
+      250,
+      269,
+      300
+    ],
+    "R03": [
+      269,
+      300
+    ]
+  },
+  "native_evaluated_pose_and_contact_count": 78,
+  "R03_phase_pose_camera_exact_R02": true,
+  "private_evaluated_receipt_sha256": "f85828f4bc77649ca5e5eda8554b242ccdfb3cd5b76e8775700d0dd4d373ea9c",
+  "private_canary_receipt_sha256": "de3e8a0307c70caab1585a437572c1d4093959d28c52215693c56fcd6cc1d817",
+  "observations": [
+    "Native shoulder gap is closed.",
+    "Grip and forearm form a connected silhouette.",
+    "Boot soles remain visible through late flight.",
+    "Preserve the exact reviewed R02 phase/camera controls and R03 native78 contact/geometry audit."
+  ],
+  "remaining_QA": [
+    "All78 HD motion and intended orbit/approach phases.",
+    "Integrated cuts230/231 and308/309.",
+    "Inherited proportion/style/perspective residuals remain scoped; no full-film approval."
+  ],
+  "reference_pixels_uploaded": false,
+  "new_unique_timeline_coverage": 0,
+  "runtime": [
+    "Rebuild each frame with frozen native primitives; measured setup is small and included in the per-frame estimate.",
+    "Fixed3 CPU threads, Cycles16 samples, denoise off.",
+    "Save compressed native checkpoint for each rendered frame before rendering."
+  ],
+  "observed_cloud_canary": {
+    "frames": [
+      269,
+      300
+    ],
+    "size": [
+      960,
+      540
+    ],
+    "samples": 8,
+    "threads": 3,
+    "total_child_wall_seconds": 8.638016792006965,
+    "render_seconds": [
+      2.0916445609982475,
+      1.5948289680018206
+    ],
+    "is_HD_measurement": false
+  },
+  "planning_timing": {
+    "seconds_per_frame": 20,
+    "startup_seconds": 45,
+    "runner_setup_seconds": 25,
+    "batch_seconds": 600,
+    "chunk_timeout_seconds": 900,
+    "workflow_job_timeout_minutes": 30,
+    "is_measured_HD": false,
+    "method": "Conservative20s/frame estimate: measured540p8sample maximum2.092s multiplied by4 pixels and2 samples is16.74s; allowance for rebuild and runner variance. Not a measured HD timing."
+  }
+}
