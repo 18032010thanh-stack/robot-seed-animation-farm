@@ -129,24 +129,13 @@ jobs:
           pattern: gravity-current-native-${{ github.run_id }}-*-${{ github.run_attempt }}
           path: gravity/native_current_20261215/github_current_native/downloaded
       - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
-      - name: Install the encoding tool only if missing
-        run: python production/runtime_20261215/setup_runner_dependencies_r04.py --encoding
-      - name: Verify coverage and encode the diagnostic
-        env:
-          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
-        run: >-
-          python control/renderctl.py assemble
-          --manifest "$GRAVITY_CANARY_MANIFEST"
-          --lock github-current-lock.json
-          --cache github_current_native/downloaded
-          --out github_current_native/delivery
-      - name: Package verified native segments and compact review evidence
+      - name: Package verified media or canonical raw frames without installing an encoder
         if: always() && !cancelled()
         env:
           GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
           GH_TOKEN: ${{ github.token }}
         run: >-
-          python production/runtime_20261215/compact_delivery.py
+          python production/runtime_20261215/compact_delivery_encoder_fallback_r01.py
           --manifest "$GRAVITY_CANARY_MANIFEST"
           --lock github-current-lock.json
           --cache github_current_native/downloaded
@@ -158,10 +147,4 @@ jobs:
           path: gravity/native_current_20261215/github_current_native/compact
           if-no-files-found: warn
           retention-days: 30
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: gravity-current-delivery-${{ github.run_id }}-${{ github.run_attempt }}
-          path: gravity/native_current_20261215/github_current_native/delivery
-          if-no-files-found: warn
-          retention-days: 30
+

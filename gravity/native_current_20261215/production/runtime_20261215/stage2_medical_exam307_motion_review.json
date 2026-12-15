@@ -1,0 +1,86 @@
+{
+  "schema": "gravity-exam307-root-reviewed-native-HD3-motion-release/1",
+  "reviewed_at_utc": "2026-12-15T20:14:40.103701+00:00",
+  "source_scope": [
+    9081,
+    9387
+  ],
+  "source_frames": 307,
+  "excluded_held_wide": [
+    9009,
+    9080
+  ],
+  "native_scene_art_revision": "medical_exam_9009_r03",
+  "independent_entry": "production/medical_exam_9081_r01/entry.py",
+  "source_freeze_sha256": "fb47846b4e5df29016361c5487bb798cea51f5fda67e36825c63ce312590abbf",
+  "source37pins_unchanged_after_actual_HD_review": true,
+  "root_and_agent_actual_HD_frames_directly_viewed": [
+    9166,
+    9189,
+    9286
+  ],
+  "retained_HD_PNG_sha256": {
+    "9166": "8078180286e56d6834c3a6e75b1870b91a8ceca9161afb6c69e26852ea281e67",
+    "9189": "acbaa1f0b5fd6d6430e15d6a5f8a6b988ec026402de15691dbc82738f9e18360",
+    "9286": "a26a6cd34a5ce3568c5fae58b65770703529dca9ee9cab0106644530a14798a5"
+  },
+  "actual_Cloud_HD_settings": {
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": "30/1",
+    "samples": 16,
+    "engine": "CYCLES",
+    "threads": 3,
+    "denoise": false
+  },
+  "actual_Cloud_native_checkpoint_sha256": "a0030820fb7c8f338aca9714a56c65efab3ef60b3a19a650586479b47d78971c",
+  "actual_Cloud_native_checkpoint_saved_before_first_render": true,
+  "actual_Cloud_execution_receipt_sha256": "16b6f4d4ad3b50d1f50fed3c7f6fbc958e25ae993c9a19205fd1068f6197558d",
+  "actual_Cloud_wall_seconds": 53.95090618199902,
+  "actual_render_seconds": {
+    "9166": 23.15450489399518,
+    "9189": 11.624009970997577,
+    "9286": 9.74962443199911
+  },
+  "actual_build_seconds": 3.9825123339978745,
+  "root_observations": [
+    "9166 glove and fruit are clear, with the piece lowered to the upper chest.",
+    "9189 table, face and restraints remain linked in the shared room camera.",
+    "9286 head and eye-side drop remain in front of the pillow.",
+    "No guard-like horizontal bands or the wide-shot bright broken cabinet lines are visible in these three HD keys."
+  ],
+  "key9121_reuse_proof": {
+    "prior_revision": "medical_exam_9009_r02",
+    "compared_visible_objects": 103,
+    "geometry_materials_and_camera_identical_to_R03": true,
+    "additional_native_render": false
+  },
+  "cabinet_audit": {
+    "objects_checked": 57,
+    "axis_aligned_faces_checked": 337,
+    "exact_coplanar_pairs": 9,
+    "classification": "Interior contact between cabinet tops atz176 and the underside of an opaque countertop whose exposed top isz186; no overlapping upper-front/label/handle planes found.",
+    "not_automatically_a_visible_P1": true,
+    "cause_of_wide_bright_edges_not_claimed_to_be_sampling": true
+  },
+  "decision": "Authorize307-frame motion candidate using retained3 CloudHD frames plus304 missing GitHub frames.",
+  "request_partition_counts": {
+    "A": 219,
+    "B": 85
+  },
+  "G1": "PASS_BOUNDED_HD3_TO_MOTION_CANDIDATE",
+  "G2": "HOLD_CONTINUOUS_MOTION_REVIEW",
+  "G3": "HOLD_FULL_FILM",
+  "residual_P2": [
+    "Billboarding",
+    "Anatomy and native style approximation",
+    "Perspective differences"
+  ],
+  "full_candidate_authorized": true,
+  "final_delivery_authorized": false,
+  "final_visual_status": "HOLD",
+  "final_approved_frames": 0,
+  "reference_pixels_uploaded": false
+}
