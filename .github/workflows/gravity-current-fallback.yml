@@ -18,7 +18,8 @@ defaults:
     working-directory: gravity/native_current_20261215
 concurrency:
   group: gravity-fallback-native-${{ github.ref }}
-  cancel-in-progress: false
+  # One explicitly authorized superseding commit; ordinary future requests remain queued.
+  cancel-in-progress: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[supersede-invalid-225-e6c37a4]') }}
 jobs:
   plan:
     if: github.event_name == 'push' || inputs.authorize == true
@@ -70,7 +71,9 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
-          path: gravity
+          path: gravity/native_current_20261215
+      - name: Verify downloaded plan before runtime setup
+        run: test -s github-current-lock.json && test -s github-current-plan.json
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
@@ -117,7 +120,9 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
-          path: gravity
+          path: gravity/native_current_20261215
+      - name: Verify downloaded plan before runtime setup
+        run: test -s github-current-lock.json && test -s github-current-plan.json
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:

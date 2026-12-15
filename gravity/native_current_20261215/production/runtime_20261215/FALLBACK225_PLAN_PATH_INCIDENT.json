@@ -1,0 +1,32 @@
+{
+  "target_failed_run": 49517673019,
+  "failed_head": "e6c37a41f244b4297df730604b96e6dfafdf0026",
+  "cause": "Fallback plan downloads were rooted at gravity, while execution used gravity/native_current_20261215",
+  "observed_failure_job": 152458868702,
+  "blender_started_in_observed_job": false,
+  "corrected_downloads": [
+    {
+      "job": "render",
+      "path": "gravity/native_current_20261215"
+    },
+    {
+      "job": "assemble",
+      "path": "gravity/native_current_20261215"
+    }
+  ],
+  "actual_prior_artifact_layout_verified": true,
+  "workflow_guard_before_runtime_setup": true,
+  "native_source_pins_changed": false,
+  "dependency_fastpath_observed": {
+    "status": "READY",
+    "missing_elf": [],
+    "apt_executed": false,
+    "helper_seconds": 0.17872690599995167,
+    "setup_approx_seconds": 15.6
+  },
+  "visual_final": false,
+  "recovery_request_id": "fallback-origin182-portrait34-flare9-225-r02-20261215",
+  "unchanged_lock_id": "63a822c0762df556cfe87b6ebebeecd9239c51b3b4df6fe45b6aee9f3169967d",
+  "cancellation_method": "One explicitly authorized commit-message condition on existing fallback-native concurrency group; all ordinary requests keep cancel-in-progress false",
+  "cancellation_commit_marker": "[supersede-invalid-225-e6c37a4]"
+}
