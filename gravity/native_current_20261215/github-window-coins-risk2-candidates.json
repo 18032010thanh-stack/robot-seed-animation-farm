@@ -1,0 +1,146 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "preview",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "Window_Coins_two_risk_keys_Cycles16_1080_HOLD",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+    "production/runtime_20261215/setup_runner_dependencies_r04.py",
+    "control/runtime/setup_blender.sh"
+  ],
+  "gate_evidence": [],
+  "limits": {
+    "runners": 1,
+    "matrix_cap": 3,
+    "batch_seconds": 125,
+    "runner_setup_seconds": 0,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "F007691_WINDOW_TV_REFLECTION_7632_R01_RISK",
+      "frames": [
+        7691,
+        7691
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_training_3719_r01/art.py",
+        "production/chamber_tv_4886_r01/SHARED_HELPER_FREEZE.json",
+        "production/chamber_tv_4886_r01/art.py",
+        "production/chamber_window_2820_r01/art.py",
+        "production/opening_beam_r01/entry.py",
+        "production/opening_broadcast_1141_r01/art.py",
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_necklift_r01/entry.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/opening_rooftop_r01/entry.py",
+        "production/opening_throw_r01/entry.py",
+        "production/origin_home_r01/environment.py",
+        "production/window_tv_reflection_7632_r01/art.py",
+        "production/window_tv_reflection_7632_r01/entry.py"
+      ],
+      "seconds_per_frame": 60.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/window_tv_reflection_7632_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-native"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD"
+      }
+    },
+    {
+      "id": "F007754_COINS_BENCH_7744_R01_RISK",
+      "frames": [
+        7754,
+        7754
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/coins_bench_7744_r01/art.py",
+        "production/coins_bench_7744_r01/entry.py",
+        "production/opening_impacts_r01/build_impacts.py",
+        "production/opening_monument_r01/art.py",
+        "production/opening_plaza_r01/entry.py",
+        "production/opening_plaza_r01/geometry.py",
+        "production/origin_home_r01/environment.py"
+      ],
+      "seconds_per_frame": 60.0,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/coins_bench_7744_r01/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-native"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD"
+      }
+    }
+  ]
+}

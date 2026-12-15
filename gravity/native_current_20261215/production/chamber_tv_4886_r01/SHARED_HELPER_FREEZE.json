@@ -1,0 +1,69 @@
+{
+  "schema": "gravity-native-shared-helper-freeze/1",
+  "immutable": true,
+  "helper": "chamber_tv_4886_r01/art.py",
+  "sha256": "534a325f09bd856851fb1de5d4669412efe9c6e8e1836529166a2e8b5366f6f0",
+  "source_closure": {
+    "chamber_tv_4886_r01/art.py": "534a325f09bd856851fb1de5d4669412efe9c6e8e1836529166a2e8b5366f6f0",
+    "chamber_training_3719_r01/art.py": "09e22cd753256963ece9cbb501b4c82dcbb838d122d0a0ff8297009bd034de8c",
+    "chamber_window_2820_r01/art.py": "ff71259134f5d5255a47f02c0944827b3ce082195f475988c714ae456d3c73f1",
+    "opening_broadcast_1141_r01/art.py": "a629c8f61760afab3fab91aea2331545800ebdd021bceab2675a91825898ba7b",
+    "opening_beam_r01/entry.py": "e7c30ab58bb99583c352a7b316e5eb991810841ebf41f6feb47bb682867efb75",
+    "opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61",
+    "opening_necklift_r01/entry.py": "3653634b563e64ddfaec6cdd09d33ca9b1a34c933409cd4c0369bab1a7eefa46",
+    "opening_rooftop_r01/entry.py": "bb75524fa4b1a32b84deca5dc08776abb58460c15933fae8249f735cc05e831e",
+    "opening_monument_r01/art.py": "74242f8fd465225319b23416fde4dd54e0fd8a59179a2d91c769dfa362d7d7c7",
+    "opening_plaza_r01/entry.py": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156",
+    "opening_plaza_r01/geometry.py": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782",
+    "opening_impacts_r01/build_impacts.py": "5863e737660da8dc7841725f5fcd7c24841e06d09f183bd34de8e7b0a5a08b91"
+  },
+  "package_sha256": "98da37f5cd8de6016aca5252d098a8b2bf71e5928ab898d20208e3100b313308",
+  "actual_visual_evidence": [
+    {
+      "path": "/workspace/scratch/2c560795135b/tv_actual/portrait_r02_1080/F005026.png",
+      "sha256": "749a5e3c0107251042d84791adbd6ef4e38347a36be2a0257865779d2e714392",
+      "pixels": [
+        1920,
+        1080
+      ],
+      "directly_viewed": true
+    },
+    {
+      "path": "/workspace/scratch/2c560795135b/tv_actual/portrait_r02_960/F005026.png",
+      "pixels": [
+        960,
+        540
+      ],
+      "directly_viewed": true
+    }
+  ],
+  "api": {
+    "function": "four_portraits(first,last,lowerthird=True,progress=False,logo=True)",
+    "design": [
+      960,
+      540
+    ],
+    "native_scale": 2,
+    "pivot": [
+      480,
+      270
+    ],
+    "returns": [
+      "root",
+      "objects",
+      "portrait_roots",
+      "title_root",
+      "pivot",
+      "size"
+    ],
+    "hold_at_5026": "root at design(480,270),scale1,angle0. progress=False gives all4 panels illuminated and static banner. Caller controls scene camera, visibility and shot transition."
+  },
+  "quality_gates": {
+    "G1": "HOLD human likeness, exact shading, facade/window pattern and native typography differ from source",
+    "G2": "HOLD full lighting-sequence timing not yet reviewed; fully illuminated5026 pose is visually checked",
+    "G3": "HOLD full141 output pending"
+  },
+  "provenance_note": "Helper art.py and all its import pins were unchanged throughout the HD5026 render. The caller entry.py was extended with the new screen_push unit during the run; this helper-only freeze deliberately excludes that mutable caller and the new push.py. Native geometry of the reviewed four_portraits branch is unchanged.",
+  "no_raster_production_input": true,
+  "no_ai_images": true
+}
