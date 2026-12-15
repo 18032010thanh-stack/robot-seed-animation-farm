@@ -72,6 +72,8 @@ jobs:
         with:
           path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
           key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}
+      - name: Install signed Ubuntu native dependencies
+        run: bash production/runtime_20261215/setup_runner_dependencies.sh
       - name: Install the pinned Blender runtime
         env:
           GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
