@@ -1,0 +1,781 @@
+{
+  "schema": "renderctl/1",
+  "authorized": true,
+  "stage": "motion",
+  "fps": "30/1",
+  "size": [
+    1920,
+    1080
+  ],
+  "runtime": {
+    "kind": "blender",
+    "identity": "Blender 4.3.2 native; actual binary recorded per launch",
+    "version": "4.3.2",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz"
+  },
+  "quality_identity": "Arrival_R03_same_native_HD_motion183_reuse3_render180_1080_Cycles16_HOLD",
+  "shared_dependencies": [
+    "production/runtime_20261215/render_entry.py",
+    "production/cup_r20_arm/render_range.py",
+    "control/renderctl.py",
+    "control/runtime/render_backend.py",
+    "docs/CLOUD_EXECUTION_AUTHORIZATION_20261215.md",
+    "production/runtime_20261215/setup_runner_dependencies_r04.py",
+    "control/runtime/setup_blender.sh"
+  ],
+  "gate_evidence": [
+    "production/runtime_20261215/stage2_arrival180_r03_review.json"
+  ],
+  "limits": {
+    "runners": 4,
+    "matrix_cap": 4,
+    "batch_seconds": 1050,
+    "runner_setup_seconds": 25,
+    "chunk_timeout_seconds": 1200
+  },
+  "shots": [
+    {
+      "id": "F005368_ARRIVAL_R03_ELEVATOR_WIDE",
+      "frames": [
+        5368,
+        5382
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "ELEVATOR_WIDE"
+    },
+    {
+      "id": "F005383_ARRIVAL_R03_ELEVATOR_WIDE",
+      "frames": [
+        5383,
+        5394
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "ELEVATOR_WIDE"
+    },
+    {
+      "id": "F005395_ARRIVAL_R03_FRONT_HAND",
+      "frames": [
+        5395,
+        5409
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "FRONT_HAND"
+    },
+    {
+      "id": "F005410_ARRIVAL_R03_FRONT_HAND",
+      "frames": [
+        5410,
+        5424
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "FRONT_HAND"
+    },
+    {
+      "id": "F005425_ARRIVAL_R03_PROFILE_WALK",
+      "frames": [
+        5425,
+        5439
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "PROFILE_WALK"
+    },
+    {
+      "id": "F005440_ARRIVAL_R03_PROFILE_WALK",
+      "frames": [
+        5440,
+        5449
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "PROFILE_WALK"
+    },
+    {
+      "id": "F005451_ARRIVAL_R03_PROFILE_WALK",
+      "frames": [
+        5451,
+        5458
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "PROFILE_WALK"
+    },
+    {
+      "id": "F005459_ARRIVAL_R03_REAR_HALL",
+      "frames": [
+        5459,
+        5473
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "REAR_HALL"
+    },
+    {
+      "id": "F005474_ARRIVAL_R03_REAR_HALL",
+      "frames": [
+        5474,
+        5487
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "REAR_HALL"
+    },
+    {
+      "id": "F005489_ARRIVAL_R03_REAR_HALL",
+      "frames": [
+        5489,
+        5503
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "REAR_HALL"
+    },
+    {
+      "id": "F005504_ARRIVAL_R03_REAR_HALL",
+      "frames": [
+        5504,
+        5513
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "REAR_HALL"
+    },
+    {
+      "id": "F005514_ARRIVAL_R03_WORRIED_WINDOW",
+      "frames": [
+        5514,
+        5519
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "WORRIED_WINDOW"
+    },
+    {
+      "id": "F005521_ARRIVAL_R03_WORRIED_WINDOW",
+      "frames": [
+        5521,
+        5535
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "WORRIED_WINDOW"
+    },
+    {
+      "id": "F005536_ARRIVAL_R03_WORRIED_WINDOW",
+      "frames": [
+        5536,
+        5550
+      ],
+      "range_mode": "independent",
+      "dependencies": [
+        "production/chamber_arrival_5368_r03/entry.py",
+        "production/chamber_arrival_5368_r03/art.py",
+        "production/chamber_arrival_5368_r03/env.py",
+        "production/opening_r01/native.py",
+        "production/origin_drop_r01/support.py",
+        "production/chamber_tv_features_5057_r01/common.py",
+        "production/chamber_arrival_5368_r03/controls.py"
+      ],
+      "seconds_per_frame": 21,
+      "startup_seconds": 5,
+      "pattern": "F%06d.png",
+      "command": [
+        "python3",
+        "production/runtime_20261215/render_entry.py",
+        "--script",
+        "production/chamber_arrival_5368_r03/entry.py",
+        "--start",
+        "{start}",
+        "--end",
+        "{end}",
+        "--out",
+        "{out}",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--samples",
+        "16",
+        "--threads",
+        "3",
+        "--native-argument=--threads=3",
+        "--native-argument=--save-blend"
+      ],
+      "settings": {
+        "engine": "CYCLES",
+        "samples": 16,
+        "threads": 3,
+        "source_pixels": 0,
+        "native_evidence": true,
+        "final_visual_status": "HOLD",
+        "source_revision": "ARRIVAL_R03_SINGLE_CUBIC_UPPER_LID",
+        "shared_control_revision": "ARRIVAL_R02_SHARED_JOINTS_GAIT_EXPRESSION"
+      },
+      "phase": "WORRIED_WINDOW"
+    }
+  ]
+}
