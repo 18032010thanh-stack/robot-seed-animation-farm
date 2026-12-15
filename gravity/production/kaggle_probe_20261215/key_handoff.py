@@ -14,6 +14,7 @@ import tempfile
 import time
 
 from probe import private_call, alarm_handler
+from allowlisted_output import download_allowlisted
 
 HERE = Path(__file__).resolve().parent
 PUBLIC_FILENAMES = {"public_key.pem", "public_metadata.json"}
@@ -162,8 +163,7 @@ def main():
             output.mkdir()
             report["phase"] = "allowlisted_public_output_retrieval"
             for attempt in range(4):
-                private_call(api.kernels_output, kernel, str(output),
-                    file_pattern=r"^(?:public_key\.pem|public_metadata\.json)$", force=True, quiet=True)
+                private_call(download_allowlisted, api, kernel, output, PUBLIC_FILENAMES)
                 actual_files = {p.name for p in output.iterdir() if p.is_file()}
                 report["retrieved_public_filenames"] = sorted(actual_files)
                 if "public_metadata.json" in actual_files:
