@@ -1,0 +1,41 @@
+name: Gravity private real-data CV
+run-name: 'GRAVITY | private real-data CV | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/production/kaggle_probe_20261215/cv_request.json]
+permissions:
+  contents: read
+concurrency:
+  group: gravity-kaggle-private-cv-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  private_real_data_cv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned API client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gravity-private-cv-client"
+          "$RUNNER_TEMP/gravity-private-cv-client/bin/python" -m pip install --disable-pip-version-check --quiet kaggle==2.2.5 six==1.17.0
+      - name: Execute bounded private CV and retrieve numerical JSON only
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: >-
+          "$RUNNER_TEMP/gravity-private-cv-client/bin/python"
+          gravity/production/kaggle_probe_20261215/cv_run.py
+          --request gravity/production/kaggle_probe_20261215/cv_request.json
+          --out gravity/kaggle_private_cv_metrics
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-private-cv-numerical-${{ github.run_id }}
+          path: |
+            gravity/kaggle_private_cv_metrics/cv_execution_report.json
+            gravity/kaggle_private_cv_metrics/cv_metrics.json
+          if-no-files-found: error
+          retention-days: 30
