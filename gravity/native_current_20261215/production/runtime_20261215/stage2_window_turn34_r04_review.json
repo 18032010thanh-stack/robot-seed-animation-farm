@@ -1,0 +1,46 @@
+{
+  "schema": "gravity-window34-single-head-root-layout-gate/1",
+  "reviewed_utc": "2026-12-15T19:17:43.089412+00:00",
+  "decision": "ALLOW34_HD_MOTION_CANDIDATE",
+  "scope": [
+    3020,
+    3053
+  ],
+  "revision": "R04",
+  "source_freeze_sha256": "0d2f5c4f7dda8bf04ab4cea86e2b326fd7b3542b3f7f00f9198777834ceaf69e",
+  "actual_R04_keys": [
+    3020,
+    3026
+  ],
+  "actual_R03_retained_keys_with_same_later_head_pose": [
+    3032,
+    3040
+  ],
+  "native_resolution": [
+    640,
+    360
+  ],
+  "R04_cloud_wall_seconds": 5.363040008000098,
+  "head_identity_same_over_all34": true,
+  "initial_nod_registered_to_unchanged_neck_anchor": true,
+  "R02_sleeve_cuff_palm_and_environment_retained": true,
+  "actual_review": [
+    "R03 first key incorrectly raised the nose; reference3020 clearly bows. R04 fixes rotation sign about lower neck.",
+    "R04 actual3020 bows downward with neck remaining at collar;3026 lifts into smile.",
+    "R03 actual3032/3040 retain one coherent head anatomy; those late head transforms are unchanged inR04.",
+    "Visibility topology switch3031/3032 removed; evaluated projected head root changes continuously."
+  ],
+  "evaluated_max_adjacent_head_root_step_px": 15.649204895713828,
+  "remaining": [
+    "Full34HDmotion required including3031/3032, expression trajectory and integrated3019/3020,3053/3054 cuts.",
+    "Inherited flatface/shading/style and framing differences remain."
+  ],
+  "visual_final": false,
+  "final_approved_frames": 0,
+  "final_status": "HOLD",
+  "reference_pixels_uploaded": false,
+  "planning_timing": "20 seconds per HD frame plus45 startup/25 setup are conservative scheduling budgets; actual GitHub timing is recorded separately.",
+  "source_pixels_loaded": false,
+  "one_scene_build_per_batch": true,
+  "compressed_native_saved_before_render": true
+}
