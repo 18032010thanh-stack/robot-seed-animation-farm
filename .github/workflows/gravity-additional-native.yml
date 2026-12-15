@@ -1,0 +1,178 @@
+name: Gravity isolated fallback native candidates
+run-name: 'GRAVITY | additional native candidate | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/native_current_20261215/production/runtime_20261215/extra_request.json]
+  workflow_dispatch:
+    inputs:
+      authorize:
+        description: 'Execute the reviewed current native candidate request'
+        required: true
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: gravity/native_current_20261215
+concurrency:
+  group: gravity-additional-native-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  plan:
+    if: github.event_name == 'push' || inputs.authorize == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      manifest: ${{ steps.plan.outputs.manifest }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      runtime_sha: ${{ steps.plan.outputs.runtime_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Bind the additional request to the existing controller with one runner
+        run: |
+          python - <<'PYPLAN'
+          from pathlib import Path
+          import json, shutil
+          path=Path('production/runtime_20261215/extra_request.json')
+          request=json.loads(path.read_text())
+          assert request['max_parallel']==1 and request['additional_runner_authorized'] is True
+          assert request['final_visual_status']=='HOLD' and request['final_delivery_authorized'] is False
+          manifest=json.loads(Path(request['manifest']).read_text())
+          assert manifest['limits']['runners']==1
+          shutil.copyfile(path,Path('production/runtime_20261215/github_request.json'))
+          PYPLAN
+      - name: Validate signed Ubuntu dependency setup before the matrix
+        run: python production/runtime_20261215/setup_runner_dependencies_r04.py --validate-config
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Freeze the reviewed canary request
+        id: plan
+        run: python production/runtime_20261215/github_plan.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            gravity/native_current_20261215/github-current-lock.json
+            gravity/native_current_20261215/github-current-plan.json
+            gravity/native_current_20261215/github_current_native/kaggle_availability.json
+            gravity/native_current_20261215/outputs/runtime/dependency_config.json
+          if-no-files-found: error
+          retention-days: 30
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/native_current_20261215
+      - name: Verify downloaded plan before runtime setup
+        run: test -s github-current-lock.json && test -s github-current-plan.json
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/${{ needs.plan.outputs.runtime_sha }}
+          key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-${{ needs.plan.outputs.runtime_sha }}
+      - name: Install the pinned Blender runtime
+        env:
+          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
+          RENDERCTL_DEPENDENCY_HELPER: production/runtime_20261215/setup_runner_dependencies_r04.py
+        run: bash control/runtime/setup_blender.sh "$GRAVITY_CANARY_MANIFEST"
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Render the requested canary batch
+        env:
+          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
+          GRAVITY_CANARY_BATCH: ${{ matrix.id }}
+        run: >-
+          python control/renderctl.py run
+          --manifest "$GRAVITY_CANARY_MANIFEST"
+          --lock github-current-lock.json
+          --plan github-current-plan.json
+          --batch "$GRAVITY_CANARY_BATCH"
+          --out github_current_native/frames
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-native-${{ github.run_id }}-${{ matrix.id }}-${{ github.run_attempt }}
+          path: |
+            gravity/native_current_20261215/github_current_native/frames
+            gravity/native_current_20261215/outputs/stage2-20261215
+            gravity/native_current_20261215/outputs/runtime/install_receipt.json
+            gravity/native_current_20261215/outputs/runtime/dependency_receipt.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+  assemble:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gravity-current-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/native_current_20261215
+      - name: Verify downloaded plan before runtime setup
+        run: test -s github-current-lock.json && test -s github-current-plan.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: gravity-current-native-${{ github.run_id }}-*-${{ github.run_attempt }}
+          path: gravity/native_current_20261215/github_current_native/downloaded
+      - run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Install the encoding tool only if missing
+        run: python production/runtime_20261215/setup_runner_dependencies_r04.py --encoding
+      - name: Verify coverage and encode the diagnostic
+        env:
+          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
+        run: >-
+          python control/renderctl.py assemble
+          --manifest "$GRAVITY_CANARY_MANIFEST"
+          --lock github-current-lock.json
+          --cache github_current_native/downloaded
+          --out github_current_native/delivery
+      - name: Package verified native segments and compact review evidence
+        if: always() && !cancelled()
+        env:
+          GRAVITY_CANARY_MANIFEST: ${{ needs.plan.outputs.manifest }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python production/runtime_20261215/compact_delivery.py
+          --manifest "$GRAVITY_CANARY_MANIFEST"
+          --lock github-current-lock.json
+          --cache github_current_native/downloaded
+          --out github_current_native/compact
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-compact-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/native_current_20261215/github_current_native/compact
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-current-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gravity/native_current_20261215/github_current_native/delivery
+          if-no-files-found: warn
+          retention-days: 30
