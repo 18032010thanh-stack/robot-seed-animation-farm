@@ -1,0 +1,54 @@
+{
+  "schema": "gravity-stage2-actual-canary-review/1",
+  "created_at_utc": "2026-12-15T16:20:36.168832+00:00",
+  "source_run": 49562142890,
+  "source_artifact": 16892475545,
+  "actual_native_frames_reviewed": [
+    7691,
+    7754
+  ],
+  "comparison": "Synchronized private source and native image comparison at original source frame IDs, source decoded by exact CFR timestamp",
+  "decision": "CONTINUE_BOUNDED_MOTION_CANDIDATE",
+  "G1_image": "HOLD_P1_STYLE_AND_ANATOMY",
+  "G2_motion": "PENDING_FULL_NATIVE_MOTION",
+  "G3_integrated": "PENDING",
+  "findings": [
+    {
+      "frame": 7691,
+      "preserved": "TV insert, four portraits, reflected subject, direction of glass reflection",
+      "remaining": "Reflected actor has polygonal shoulders and flat garment; window surface and overall shading differ from illustrated reference."
+    },
+    {
+      "frame": 7754,
+      "preserved": "Table framing, coin arrangement, forward-reaching hand, sleeve direction",
+      "remaining": "Hand contour and sleeve planes remain angular; surface detail and soft strokes do not yet match reference."
+    }
+  ],
+  "full_hd_empty_or_missing_objects": false,
+  "candidate_render_ranges": [
+    [
+      7632,
+      7690
+    ],
+    [
+      7744,
+      7753
+    ],
+    [
+      7755,
+      7785
+    ]
+  ],
+  "existing_hd_frames_reused": [
+    7691,
+    7754
+  ],
+  "reference_pixels_uploaded": false,
+  "final_visual_status": "HOLD",
+  "final_delivery_authorized": false,
+  "benchmark_basis": {
+    "window_single_canary_build_render_seconds": 25.405734574,
+    "coins_single_canary_build_render_seconds": 15.690342972,
+    "single_frame_timings_are_estimates_for_continuous_batch": true
+  }
+}

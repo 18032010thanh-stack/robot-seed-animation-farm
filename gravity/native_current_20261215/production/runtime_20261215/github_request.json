@@ -3,12 +3,20 @@
   "request_kind": "production_candidate",
   "authorized": true,
   "source_comparison_reviewed": true,
-  "manifest": "github-rest4711-175-candidates.json",
-  "request_id": "gravity-rest4711-175-20261215",
+  "manifest": "github-stage2-window-coins100-candidates.json",
+  "request_id": "gravity-stage2-window-coins100-20261215",
   "frame_ranges": [
     [
-      4711,
-      4885
+      7632,
+      7690
+    ],
+    [
+      7744,
+      7753
+    ],
+    [
+      7755,
+      7785
     ]
   ],
   "source_pins": {
@@ -19,12 +27,9 @@
     "production/cup_r20_arm/render_range.py": "f40db1ee7d8a90ecef7c7e5c2d646115bf2911addb0556a83e23a753a8a832bf",
     "production/runtime_20261215/render_entry.py": "5323bdc2698c1388e79d2987ae4f9e4e3479c4dcea78fcb519cd3199fce9e1a8",
     "production/runtime_20261215/setup_runner_dependencies_r04.py": "04297894aef20a2b9fc52274d95b13d240616becd0765ae84a41d7ccca228be8",
-    "production/chamber_rest_4711_r01/art.py": "497b98122181a5db7bab33614f58ee476744983a75a7ca5f2a53c87f98a6aba1",
-    "production/chamber_rest_4711_r01/entry.py": "fbd4d6fa79780336479efaa4c0cc20b48ac13df6b9110caef564152a91269a33",
-    "production/chamber_rest_4711_r01/guard.py": "05f7fd10be60724af5b0d03d1f54db060eb9ba4221bc4de5933d8a18288a4f4f",
-    "production/chamber_rest_4711_r01/hand_r02.py": "c403833c02181e771fae250c760b4a8ccab30033175264ec0fb3b4ff62fc8f8a",
-    "production/chamber_rest_4711_r01/overhead.py": "45331b815c3bfdaa314f3779d3081276076ac72a03f108fefba1321990273cb4",
     "production/chamber_training_3719_r01/art.py": "09e22cd753256963ece9cbb501b4c82dcbb838d122d0a0ff8297009bd034de8c",
+    "production/chamber_tv_4886_r01/SHARED_HELPER_FREEZE.json": "2de0c11974500cc354a3752f05d80f9576b5eb311e72371525341074f5b614fc",
+    "production/chamber_tv_4886_r01/art.py": "534a325f09bd856851fb1de5d4669412efe9c6e8e1836529166a2e8b5366f6f0",
     "production/chamber_window_2820_r01/art.py": "ff71259134f5d5255a47f02c0944827b3ce082195f475988c714ae456d3c73f1",
     "production/opening_beam_r01/entry.py": "e7c30ab58bb99583c352a7b316e5eb991810841ebf41f6feb47bb682867efb75",
     "production/opening_broadcast_1141_r01/art.py": "a629c8f61760afab3fab91aea2331545800ebdd021bceab2675a91825898ba7b",
@@ -34,22 +39,24 @@
     "production/opening_plaza_r01/entry.py": "a920e52e3fc05e21374ef848d9d9bd6347e195b60cf7eea02a2cbb3de167d156",
     "production/opening_plaza_r01/geometry.py": "da3691f6426406450f18c23186b65b117fa2280b3bad98adb875ecb625420782",
     "production/opening_rooftop_r01/entry.py": "bb75524fa4b1a32b84deca5dc08776abb58460c15933fae8249f735cc05e831e",
-    "production/opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61"
+    "production/opening_throw_r01/entry.py": "0d7e57bc7517a824be780ce9ff818a1dda8644770d6f8f0352c124b132168b61",
+    "production/origin_home_r01/environment.py": "b021673fc71f9fca13c36fd5eae164c7e0a9d782fb1c0359b19b362199245985",
+    "production/window_tv_reflection_7632_r01/art.py": "cb28c43a365a93b8ed510981500fb1e12017ccc3ec2b4e2512b301d1d6716044",
+    "production/window_tv_reflection_7632_r01/entry.py": "a3ff3cb240a4a8a6f50d2f852c290f81205ab057fbd8bdbd531ac74408483850",
+    "production/coins_bench_7744_r01/art.py": "35ae4415a363690ed1e7d500110bff4dc4186ff5399ba8570a0f8749c1730fa7",
+    "production/coins_bench_7744_r01/entry.py": "d78e0e9350aa1a3ce99d3de1d481600f8d53cb3c63a1bfa5de56b7f53119454c"
   },
   "max_parallel": 4,
   "final_visual_status": "HOLD",
   "final_delivery_authorized": false,
-  "source_comparison_review": {
-    "freezes": [
-      "production/chamber_rest_4711_r01/SOURCE_FREEZE.json"
-    ],
-    "all175_native640_preview_frames_viewed": true,
-    "full_HD_canaries_viewed": 7,
-    "covered_units": 6,
-    "correct_hand_r02_included_prototype_hand_py_excluded": true,
-    "quality_status": "HOLD",
-    "final_approved_frames": 0
-  },
+  "source_comparison_review": "production/runtime_20261215/stage2_window_coins100_review.json",
   "reference_pixels_uploaded": false,
-  "created_at_utc": "2026-12-15T12:13:50.026010+00:00"
+  "created_at_utc": "2026-12-15T16:20:36.168832+00:00",
+  "deduplication": {
+    "excluded_already_rendered": [
+      7691,
+      7754
+    ],
+    "active_main_jobs_overlap": false
+  }
 }
