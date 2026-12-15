@@ -1,0 +1,111 @@
+name: Gravity retained window native cache canary
+run-name: 'GRAVITY | retained window R06 two canaries | ${{ github.run_number }}'
+on:
+  push:
+    branches: [gravity-full-native-20261213]
+    paths: [gravity/native_current_20261215/production/runtime_20261215/window_bridge_r06_request.json]
+  workflow_dispatch:
+    inputs:
+      authorize:
+        description: 'Build the frozen native cache and render only two authorized canaries'
+        type: boolean
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: gravity-isolated-risk-native-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  native_cache_canary:
+    if: github.event_name == 'push' || inputs.authorize == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: workflow
+          persist-credentials: false
+          sparse-checkout: gravity/native_current_20261215/production/runtime_20261215/window_bridge_r06_request.json
+          sparse-checkout-cone-mode: false
+      - name: Validate the bounded source checkout request
+        id: request
+        working-directory: workflow
+        run: |
+          python - <<'PYCODE'
+          import json,os,re
+          from pathlib import Path
+          r=json.loads(Path('gravity/native_current_20261215/production/runtime_20261215/window_bridge_r06_request.json').read_text())
+          assert r['authorized'] is True and r['full_sequence_authorized'] is False
+          assert r['canary_frames']==[8000,8018] and r['threads']==3
+          assert r['samples']==16 and r['size']==[1920,1080]
+          assert r['source_repository']=='decadentnz04/planck-cut-benchmark'
+          assert re.fullmatch('[0-9a-f]{40}',r['source_commit'])
+          assert re.fullmatch('[0-9a-f]{64}',r['source_sha256'])
+          assert len(r['sparse_paths'])<=100
+          assert all(p.startswith('gravity/') and '..' not in Path(p).parts and '\n' not in p and '\r' not in p for p in r['sparse_paths'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('source_commit='+r['source_commit']+'\n')
+              f.write('paths<<GRAVITY_R06_SPARSE_PATHS\n'+'\n'.join(r['sparse_paths'])+'\nGRAVITY_R06_SPARSE_PATHS\n')
+          PYCODE
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: decadentnz04/planck-cut-benchmark
+          ref: ${{ steps.request.outputs.source_commit }}
+          path: native-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: ${{ steps.request.outputs.paths }}
+          sparse-checkout-cone-mode: false
+      - name: Install the frozen verifier dependencies
+        working-directory: native-source/gravity
+        run: python -m pip install --disable-pip-version-check -r control/requirements.txt
+      - name: Verify every source pin before installing Blender
+        working-directory: native-source/gravity
+        run: |
+          python production/window_bridge_r06/launch.py --check-only --request "$GITHUB_WORKSPACE/workflow/gravity/native_current_20261215/production/runtime_20261215/window_bridge_r06_request.json" --out outputs/window-bridge-r06-runtime
+          python production/runtime_20261215/setup_runner_dependencies_r04.py --validate-config
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/renderctl/blender/4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          key: renderctl-blender-${{ runner.os }}-${{ runner.arch }}-4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+      - name: Install and verify the official Blender runtime
+        working-directory: native-source/gravity
+        env:
+          RENDERCTL_DEPENDENCY_HELPER: production/runtime_20261215/setup_runner_dependencies_r04.py
+        run: bash control/runtime/setup_blender.sh production/window_bridge_r06/runtime_manifest.json
+      - name: Build native63 once and fresh-replay only8000 and8018
+        working-directory: native-source/gravity
+        run: python production/window_bridge_r06/launch.py --request "$GITHUB_WORKSPACE/workflow/gravity/native_current_20261215/production/runtime_20261215/window_bridge_r06_request.json" --out outputs/window-bridge-r06-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-window-r06-native-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-source/gravity/outputs/window-bridge-r06-runtime/WINDOW_BRIDGE_R06_RUNTIME_INCOMING63.blend
+            native-source/gravity/outputs/window-bridge-r06-runtime/build_receipt.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/NATIVE_CACHE_MANIFEST.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gravity-window-r06-canary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native-source/gravity/outputs/window-bridge-r06-runtime/F*.png
+            native-source/gravity/outputs/window-bridge-r06-runtime/*.receipt.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/fresh_replay_*.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/*_EXECUTION_RECEIPT.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/build_receipt.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/NATIVE_CACHE_MANIFEST.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/R06_CANONICAL_FRAME_ALIASES.json
+            native-source/gravity/outputs/window-bridge-r06-runtime/*.log
+            native-source/gravity/outputs/runtime/install_receipt.json
+            native-source/gravity/outputs/runtime/dependency_receipt.json
+            native-source/gravity/production/window_bridge_r06/source_closure.json
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
