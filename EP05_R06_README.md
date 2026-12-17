@@ -1,0 +1,11 @@
+# WILLFORGE EP05 R06 — 540p60 review
+- Parent production branch R05. EP06 untouched.
+- 50 seconds / 3000 native frames; split into 12 ranges. No 1080p or upscale.
+- R05 typography and locked chain dimensions retained. R06 continuous cadence accelerated smoothly, contact-constrained arm IK, damped pendulum and indentation, progressive permanent dents, gravity debris, dual final break and air rift. These are stylized analytic physics, not finite-element or true fluid simulation.
+- EP01/EP04 comparison sheet and EP04 final inspected before render. Full EP01 MP4 unavailable in this session; EP01 original motion source and comparison frames used instead.
+- Real field-recorded SFX, not generated. No synthetic fallback. Sound snippets are cut/panned/mixed only.
+  - aidansamuel, Punching Bag.wav, CC0: https://freesound.org/people/aidansamuel/sounds/540131/
+  - alex36917, metal hits concrete, CC BY 4.0: https://freesound.org/people/alex36917/sounds/521270/ ; edited for timing and gain.
+  - loganzsound, Concrete Breaks Several Denoised, CC0: https://freesound.org/people/loganzsound/sounds/843339/
+- Music: user's supplied Fearless Funk (EP04) mixed privately after GitHub render; never committed.
+- Workflow R06 separate from R05, uses existing repository. Review only.
