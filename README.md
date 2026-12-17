@@ -1,36 +1,34 @@
-# Xà đơn 365 ngày — reference recreation
+# WILLFORGE — EP05 Boxing / EP06 Squats (Recovery Preview)
 
-Independent 2D recreation of the user-provided Motivation / Discipline / Obsession reference. Python computes articulated poses from absolute time. Skia rasterizes imported assets, characters, typography, and weather. GitHub Actions exports PNGs and a 1080×1920 / 60fps visual master.
+**Trạng thái:** Phục dựng từ source EP04 gốc và các video review R02 do dự án tạo. Đây **không phải** bản byte-identical của EP05/06 R02. Không gọi là final.
 
-This branch is a separate project. It does not continue an earlier film and does not use the Roblox master package, its source code, or its production rules. The reference creator's original project/code is unavailable; this is newly implemented reconstruction code.
+## Source và đầu vào
 
-## Current output target
+- Base nguyên gốc: `74252140a1423f2db2b334a8702812e14134d961`, repo 18032010thanh-stack/robot-seed-animation-farm (EP04). EP01/EP04 rig, tỷ lệ, geometry, asset và compositor được giữ nguyên.
+- EP05 checkpoint cũ: `9cc8dc79ba5ddabb963631da9083de9bddef9c17`, Actions 49479172386.
+- EP06 checkpoint cũ: `7865bb51251fdc486c826f8a4c3b994f1df30007`, Actions 49480794355.
+- Repository lufyffq cũ không truy cập được trong phiên recovery; các module EP05/06 được viết lại dựa trên preview 50 giây đã lưu.
+- Asset gốc có attribution/license; không mang nhạc thương mại lên repository. SFX được tổng hợp theo event; bản nhạc có quyền dùng ghép riêng sau khi render.
 
-- 2999 global frames: `000000.png` through `002998.png`.
-- Source image duration: 49.983333s; final image timestamp49.966667s.
-- Final counters:8 /16,458 /66,359.
-- Motion and intermediate timing reconstructed from source observations; visual fidelity is assessed from actual render output, not numeric checks alone.
+## Code
 
-## GitHub render controls
+- `src/ep05.py`: Boxing — first round, jab/cross, footwork, counter, hook/slip, lightning combos.
+- `src/ep06.py`: Squats — standard, deep/jump, split/switch, pistol/tuck.
+- `src/recovery_motion.py`, `src/recovery_geometry.py`: joint-length IK and Blender planar geometry, không dùng AI ảnh.
+- `tools/recovery_blender.py`: Blender Cycles atlas; native 540 cho preview, 1080 cho sản xuất sau approval.
+- `render_recovery.py`: giữ môi trường/UI từ EP04, giống nền của hai review cũ; việc đổi nền riêng mỗi tập vẫn cần review sáng tạo.
+- `tools/recovery_audio.py`: SFX procedural.
+- `tools/audit_recovery.py`, `tools/recovery_concat.py`: kiểm tra motion, coverage/format.
 
-`render_request.json` selects `proof` or `full`. Push on a `xa-don-365-*` branch starts the workflow.
+## Chạy
 
-Proof exports eight stills individually and immediately publishes each as an artifact. It then exports a120-frame motion clip. Full mode produces20 frame groups with complete PNG galleries, verifies all2999 frames, and encodes a silent visual master. Each completed group is published before later groups finish.
-
-Source video/audio is not committed. The user-provided audio may be muxed back into the downloaded visual master for private reference review. Rendering remains on GitHub.
-
-```bash
+```sh
 python -m pip install -r requirements-render.txt
 python tools/fetch_fonts.py
-python render.py --frames '60' --output out/proof
-python render.py --start 0 --end 150 --output out/chunk
-python tools/assemble.py --frames out/frames --start 0 --end 2999 --output out/visual_master.mp4
+PYTHONPATH=. python tools/audit_recovery.py 05
+PYTHONPATH=. python tools/audit_recovery.py 06
+python render_ep05.py --width 540 --frames 180,1080,1620,2400 --output out/ep05
+python render_ep06.py --width 540 --frames 180,1080,1620,2426 --output out/ep06
 ```
 
-## Source and credits
-
-See `assets_manifest.json` and `assets/ATTRIBUTION.md`. Props are imported existing artwork, with documented crops/scales/recolors. Rendered frames do not contain embedded frames from the reference video.
-
-**Smartphone icon by Delapouite (game-icons.net), CC BY3.0; cropped and recolored.** Retain this credit when distributing the video/package.
-
-Anton is a comparison font candidate, not a confirmed identification of the source font. No claim of original-author code or frame-exact reconstruction is made.
+GitHub workflow `willforge-ep05-06-540.yml`: two episodes x six shards; 3,000 frames/50s each, 540×960 at 60fps. Produces preview MP4s + assembly/analytic QA. No auto upgrade to 1080. Keep old workflows in `workflow_history/`, not active on this branch. Commit and artifacts are source/preview evidence, not visual approval.

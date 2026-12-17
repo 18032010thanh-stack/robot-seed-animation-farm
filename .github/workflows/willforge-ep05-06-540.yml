@@ -1,0 +1,120 @@
+name: WILLFORGE recovered EP05 EP06 540p preview
+on:
+  push:
+    branches: [willforge-ep05-06-recovery-540]
+    paths: ['.github/workflows/willforge-ep05-06-540.yml', 'src/ep05.py', 'src/ep06.py', 'src/recovery*', 'render_recovery.py', 'tools/recovery*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: willforge-recovery-540-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m compileall -q src tools render_recovery.py
+          mkdir -p out
+          PYTHONPATH=. python tools/audit_recovery.py 05 --output out/EP05_ANALYTIC_QA.json
+          PYTHONPATH=. python tools/audit_recovery.py 06 --output out/EP06_ANALYTIC_QA.json
+          python -c 'import json; from pathlib import Path; assert all(json.loads(p.read_text())["max_floor_penetration"] < 1e-5 and json.loads(p.read_text())["max_contact_error"] < 1e-5 for p in Path("out").glob("*.json"))'
+      - name: Canary render native preview frames (before 12 shards)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+          python render_recovery.py --episode 05 --width 540 --frames 180,1080,1620,2400 --samples 2 --output out/canary05
+          python render_recovery.py --episode 06 --width 540 --frames 180,1080,1620,2426 --samples 2 --output out/canary06
+          python tools/frame_manifest.py --input out/canary05 --frames 180,1080,1620,2400 --width 540 --height 960 --output out/canary05/manifest.json
+          python tools/frame_manifest.py --input out/canary06 --frames 180,1080,1620,2426 --width 540 --height 960 --output out/canary06/manifest.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: recovery-preflight-${{ github.run_id }}
+          path: out/
+  render:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        episode: ['05', '06']
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender ffmpeg libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+          blender --version
+      - name: Native 540x960 Blender and compositor shard
+        env:
+          EP: ${{ matrix.episode }}
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          S=$((CHUNK * 500)); E=$((S + 500))
+          python render_recovery.py --episode "$EP" --width 540 --start "$S" --end "$E" --samples 2 --output out/chunk
+          python tools/frame_manifest.py --input out/chunk --start "$S" --end "$E" --width 540 --height 960 --output out/chunk/manifest.json
+          python -c 'import json; from pathlib import Path; p=Path("out/chunk"); a=json.loads((p/"manifest.json").read_text()); b=json.loads((p/"render_manifest.json").read_text()); assert [(x["frame"],x["sha256"]) for x in a["frames"]]==[(x["frame"],x["sha256"]) for x in b["frames"]]'
+          mkdir -p out/delivery
+          python tools/assemble.py --frames out/chunk --start "$S" --end "$E" --width 540 --height 960 --fps 60 --require-manifests --preset veryfast --output out/delivery/chunk.mp4
+          cp out/chunk/{manifest,blender_receipt,render_manifest}.json out/delivery/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: recovery-ep${{ matrix.episode }}-chunk${{ matrix.chunk }}-${{ github.run_id }}
+          path: out/delivery/
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ['05','06']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: recovery-ep${{ matrix.episode }}-chunk*-${{ github.run_id }}
+          path: chunks
+      - name: Verify and concatenate chunks once
+        env:
+          EP: ${{ matrix.episode }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install numpy==2.3.5
+          mkdir -p out
+          python tools/recovery_concat.py --chunks chunks --episode "$EP" --out out
+          PYTHONPATH=. python tools/recovery_audio.py --episode "$EP" --out out/sfx.wav
+          ffmpeg -hide_banner -loglevel error -y -i out/visual.mp4 -i out/sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -movflags +faststart "out/WILLFORGE_EP${EP}_RECOVERY_PREVIEW_540P60.mp4"
+          ffmpeg -v error -i "out/WILLFORGE_EP${EP}_RECOVERY_PREVIEW_540P60.mp4" -f null -
+          rm out/visual.mp4 out/sfx.wav
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-EP${{ matrix.episode }}-RECOVERY-540-${{ github.run_id }}
+          path: out/
+          retention-days: 14
