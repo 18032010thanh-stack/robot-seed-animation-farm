@@ -32,3 +32,16 @@ python render_ep06.py --width 540 --frames 180,1080,1620,2426 --output out/ep06
 ```
 
 GitHub workflow `willforge-ep05-06-540.yml`: two episodes x six shards; 3,000 frames/50s each, 540×960 at 60fps. Produces preview MP4s + assembly/analytic QA. No auto upgrade to 1080. Keep old workflows in `workflow_history/`, not active on this branch. Commit and artifacts are source/preview evidence, not visual approval.
+
+## EP05 R03 — From Human to Superhuman (storyboard only)
+
+36 native Blender 540×960 stills cover 0.6–49.7s. Four original environments:
+boxing gym → foundry → stormy industrial training yard → red storm quarry.
+Motivation leaves immediately on Day 1, returns briefly and leaves again on Day 100,
+then witnesses Obsession's air-tearing punch and holds his head in regret on Day 365.
+Props evolve from bags to steel and concrete; environmental shockwaves and rift are
+stylized fictional powers. More character dialogue; UI has increased title/counter gaps.
+The storyboard uses staged key poses from the recovered rig, not full motion.
+No MP4, no EP06 render, no AI images. Full animation follows visual approval.
+Run `blender -b --python-exit-code 1 --python tools/ep05_r03_storyboard.py -- --out out/storyboard --samples 32`.
+GitHub workflow `ep05-r03-storyboard.yml` renders four day batches in parallel.

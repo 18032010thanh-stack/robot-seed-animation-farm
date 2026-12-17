@@ -1,0 +1,36 @@
+name: WILLFORGE EP05 R03 storyboard 540 (stills only)
+on:
+  push:
+    branches: [willforge-ep05-06-recovery-540]
+    paths: ['tools/ep05_r03_storyboard.py', '.github/workflows/ep05-r03-storyboard.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  storyboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        day: [1, 30, 100, 365]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Blender and font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender fonts-dejavu-core
+      - name: Render portrait storyboard frames (no MP4)
+        env:
+          DAY: ${{ matrix.day }}
+        run: |
+          blender -b -t 4 --python-exit-code 1 --python tools/ep05_r03_storyboard.py -- --day "$DAY" --out "out/day$DAY" --samples 32
+          python -c 'import json,struct,pathlib,os; p=pathlib.Path("out/day"+os.environ["DAY"]); m=json.loads((p/"manifest.json").read_text()); expected={1:9,30:7,100:9,365:11}; assert len(m["shots"])==expected[int(os.environ["DAY"])]; assert all(struct.unpack(">II",(p/x["file"]).read_bytes()[16:24])==(540,960) for x in m["shots"]); print(m)'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: EP05-R03-DAY${{ matrix.day }}-${{ github.run_id }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
