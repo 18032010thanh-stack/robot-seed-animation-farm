@@ -1,0 +1,62 @@
+name: WILLFORGE EP05 R06 540p60 review
+on:
+  push:
+    branches: [willforge-ep05-06-recovery-540]
+    paths: ['.github/workflows/ep05-r06-video-540.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Blender and compositor
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends blender ffmpeg python3-pil
+      - name: Render native frames and encode range
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          S=$((SHARD * 250)); E=$((S + 250))
+          blender -b -t 4 --python-exit-code 1 --python tools/ep05_r06_video_blender.py -- --start "$S" --end "$E" --out layers --samples 4
+          /usr/bin/python3 tools/ep05_r06_video_compose.py --in layers --out out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: EP05-R06-CHUNK-${{ matrix.shard }}-${{ github.run_id }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: EP05-R06-CHUNK-*-${{ github.run_id }}
+          path: chunks
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg python3-numpy
+          sh tools/ep05_r06_recorded_sfx.sh
+          /usr/bin/python3 tools/ep05_r06_video_assemble.py --chunks chunks --out out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-EP05-R06-540-REVIEW-${{ github.run_id }}
+          path: out/
+          retention-days: 14
+
