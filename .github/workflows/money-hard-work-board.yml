@@ -1,0 +1,52 @@
+name: WILLFORGE | Money vs Hard Work | 9 stills
+run-name: Money vs Hard Work · R01 · 9 PNG · Blender
+on:
+  push:
+    branches: [willforge-money-hard-work-board-r01]
+    paths: ['tools/money_board.py', '.github/workflows/money-hard-work-board.yml']
+permissions:
+  contents: read
+jobs:
+  storyboard:
+    name: 9 images · 1080 × 1920
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/money_board.py
+          sparse-checkout-cone-mode: false
+      - name: Install Blender and Open Sans
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y blender fonts-open-sans fonts-dejavu-core
+          blender --version
+      - name: Render only stills 01 to 09
+        run: |
+          set -eu
+          for i in {1..9}; do
+            echo "::group::Still $i / 9"
+            blender -b -t 4 --factory-startup --python-exit-code 1 -P tools/money_board.py -- "$i"
+            echo "::endgroup::"
+          done
+      - name: Verify 9 portrait PNG files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct,hashlib
+          images=sorted(Path('out').glob('*.png'))
+          assert len(images)==9
+          for i,p in enumerate(images,1):
+              b=p.read_bytes()
+              assert p.name.startswith(f'{i:02d}-') and b.startswith(b'\x89PNG') and b[-8:-4]==b'IEND'
+              assert struct.unpack('>II',b[16:24])==(1080,1920)
+              print(p,hashlib.sha256(b).hexdigest())
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WILLFORGE-Money-vs-Hard-Work-R01-9PNG
+          path: out/*.png
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
