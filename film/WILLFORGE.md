@@ -51,3 +51,7 @@ Chạy `/usr/bin/python3 film/check_motion.py` ở thư mục gốc của nhánh
 - Bài kiểm tra dùng các điểm đầu, vai, hông, tay và chân với hình bao của máy ép và búa. Khoảng hở nhỏ nhất ước tính 5,5 px tại máy ép và 19,8 px khi né búa lần hai. Vẫn cần xem hình để phát hiện vướng khuỷu, đầu gối và phụ kiện.
 - Bỏ kiểm tra mặt sàn danh nghĩa khi nhân vật đu trên vực trống. Bóng tiếp đất cũng phải biến mất trong khoảng này.
 - Xem riêng khoảng giây phát 20,3–21,4 ở tốc độ thường để kiểm tra chuyển từ bật dậy sang hạ thấp thân. Kiểm tra tiếp đoạn 36–42 giây để xem cả chuyển động của MONEY lẫn nhịp đi vào cửa.
+
+### Giới hạn cỡ cảnh đã chốt
+
+Ưu tiên giữ HARD WORK ở cùng kích thước. Không thu nhỏ nhân vật cho từng lần nhảy, né búa, đu dây hoặc vượt cửa. Máy quay có thể di chuyển ngang và dọc mà vẫn giữ tiêu cự. Chỉ nhấn vào lúc tự đứng dậy và đoạn kết. Trong R06, từ đầu đến chân tháp, máy giữ 1× ngoài khoảng 16,35–20,70 giây. Khi nhấn vào khoảnh khắc quyết tâm, mức phóng gần nhất là 1,36×. Toàn phim không lùi ra xa hơn khung cơ sở 1×.
