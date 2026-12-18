@@ -70,15 +70,17 @@ def label(p,m=False,a=1,dx=0):
   a*=1-sm(abs((p.imag-CY-480)*ZOOM),324,421)
  if m:a*=sm((p.imag-CY-523)*ZOOM+480,66,113)
  if a<=0:return
+ if stage==0 and not m:
+  for t0,t1 in [(7.43,8.46),(30.9,31.87)]:
+   a*=1-sm(T,t0-.24,t0)*(1-sm(T,t1,t1+.24))
+  dx-=96*sm(T,17.36,17.98)*(1-sm(T,18.74,19.38))
+  a*=1-.89*sm(T,18.58,18.91)*(1-sm(T,19.72,20.05))
  name='MONEY' if m else 'HARD WORK'
  x,y=xy(p)
  x=min(260-(55 if m else 85),max(-260+(55 if m else 85),(x+dx-CX)*ZOOM))+270
  lift=43
 
 
- if not m and stage==0:
-  dx-=119*(arc(T,7.15,8.69)+arc(T,30.68,31.97))
-  dx-=92*arc(T,17.17,20.53)
  if not m and stage==4:lift=ler(43,32,sm(T,59,60.8))
  y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
@@ -490,7 +492,7 @@ def course(t):
    k=(t*3.6+i*.23)%1
    a=p[1]-33-117*k+1j*(i*15-16)
    line(a,a-26,1.2,ice,(1-k)*.67)
- if abs(p[0].imag-y)<80:shadow(P(x,y),39,.57)
+ if abs(p[0].imag-y)<80 and not 17.24<t<20.5:shadow(P(x,y),39,.57)
  for a,b,h in jumps:spark(P(pos(b),Y-4),t-b,9,3,ice,69)
  drawpose(p,off=4+9*bent,tilt=.15+.25*bent,bow=keys(t,(0,164),(24,164),(24.8,232),(25.4,234),(26.71,143),(28.39,101),(29.88,157),(31,168)))
 def climb(x,y,dist,m=False,phase0=0,loss=0,pose=False):
