@@ -76,6 +76,9 @@ def label(p,m=False,a=1,dx=0):
  lift=43
 
 
+ if not m and stage==0:
+  dx-=86*(arc(T,7.15,8.69)+arc(T,30.68,31.97))
+  dx-=43*arc(T,17.17,20.53)
  if not m and stage==4:lift=ler(43,32,sm(T,59,60.8))
  y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
@@ -199,8 +202,8 @@ def gait(x,y,stride=72,h=0,origin=0):
  phase=((x-origin)/stride)%2
  z=phase%1;walk=sm(68-stride,5,27)
  load=(cos(tau*(z-.205))+1)*.5
- rise=6.4*(1-load)
- hip=P(x,y-61-rise-h-walk*2)
+ rise=5.45*(1-load)
+ hip=P(x,y-60.65-rise-h-walk*2)
  sh=hip+down(163+13*walk+2*sin(phase*tau),37)
  feet=[];sl=[];hands=[]
  contact=52/stride
@@ -297,7 +300,7 @@ def pos(t):
  return -175+(130*u*u if u<1 else 260*(u-.5))
 def express(t):
  if t<=24:return pos(t)+34+36*sin(t*.87)
- if t<31.5:return ler(34+36*sin(24*.87),194,sm(t,24,31.5))
+ if t<31.5:return ler(34+36*sin(24*.87),194,sm(t,24.5,31.5))
  return pos(t)+109-106*sm(t,31.5,43)
 def deck(a,b,y,paid=False):
  a=max(a,CX-355);b=min(b,CX+355)
@@ -326,11 +329,27 @@ def walker(x,y,phase,bag=False):
   hands.append(sh+swing(a,a+15+4*sin(pi*u)))
  if bag:hands[0]=sh+swing(-16-6*cos(phase*pi),-3)
  return hip,sh,feet,hands,sl
+def pend(t):
+ pivot=P(pos(18.85),394)
+ a=-.99*cos((t-17.84)*1.555)
+ grip=pivot+P(166*sin(a),166*cos(a))
+ return pivot,grip
+def hang(t):
+ pivot,g=pend(t)
+ u=sm(t,17.96,19.74)
+ sh=g+down(-18+35*u,53)
+ hip=sh+down(-19+33*u,37)
+ feet=[hip+flex(35+31*u,-26+22*u),hip+flex(-16+43*u,-49+28*u)]
+ return hip,sh,feet,[g,sh+swing(-35+89*u,12+100*u)],[.42,.85]
 def pose6(t):
  x=pos(t)
  speed=94 if t<30 else 109
  def jog(v):return gait(pos(v),Y,speed,origin=-175)
  p=jog(t)
+ if 17.17<=t<20.53:
+  if t<17.98:return airpose(jog(17.17),hang(17.98),ramp(t,17.17,17.98),40)
+  if t<19.72:return hang(t)
+  return airpose(hang(19.72),jog(20.53),ramp(t,19.72,20.53),31)
  # The first pass ends in a shoulder hit. Slide to rest, push up, set and drive.
  if 24<=t<30.76:
   def shape(h,a,l,r,w,v,fl):
@@ -358,16 +377,16 @@ def pose6(t):
    p=blendpose(p,slide,sm(t,a,a+.36)*(1-sm(t,b-.39,b)))
    if a+.3<t<b-.32:spark(hip-19+13j,.04+t%.1,5,int(t*18))
  return p
-jumps=[(1.07,2.51,116),(3.03,4.49,107),(5.04,6.23,99),(10.03,11.35,116),(12.12,13.62,131),(15.44,16.74,99),(17.17,18.54,124),(19.01,20.53,139),(21.49,22.84,100),(32.48,33.68,100),(34.23,35.78,151),(36.53,37.83,117),(39.72,41.02,118),(41.36,42.86,146),(43.2,44.62,127)]
+jumps=[(1.07,2.51,116),(3.03,4.49,107),(5.04,6.23,99),(10.03,11.35,116),(12.12,13.62,131),(15.44,16.74,99),(17.17,20.53,139),(21.49,22.84,100),(32.48,33.68,100),(34.23,35.78,151),(36.53,37.83,117),(39.72,41.02,118),(41.36,42.86,146),(43.2,44.62,127)]
 def course(t):
  x=pos(t);m=express(t);y=Y
  # Breakaway piers over the shaft. Purchases lay a bridge on the parallel track.
  gaps=[]
  for j,(a,b,h) in enumerate(jumps):
   v=pos(a);w=pos(b);mid=(v+w)/2
-  if j in (2,3,5,8,9,11):
+  if j in (2,3,5,7,8,10):
    if abs(mid-CX)<421:
-    if j in (2,5,9):
+    if j in (2,5,8):
      blade(P(mid,y-12),41,-t*5)
     else:
      dy=38*sm(t,a-.42,a+.21)
@@ -383,9 +402,15 @@ def course(t):
    deck(last,l,y+fall)
    if 0<fall<280:spark(P(l,y+4),age,11)
   last=r
-  if abs((l+r)/2-CX)<510:
+  if abs((l+r)/2-CX)<720:
    for u in (l,r):glow(P(u,y+17),29,red,.3)
-   for u in range(int(l)+33,int(r),73):blade(P(u,y+100),38,4*t)
+   for u in range(int(l)+33,int(r),73):
+    if a!=17.17 and a<40:blade(P(u,y+100),38,4*t)
+    else:line(P(u,y+125),P(u+11,y+110),1.6,red,.5)
+ pivot,g=pend(t)
+ if abs(pivot.real-CX)<530:
+  wire(pivot,g,4);hub(pivot,10);dot(g,5,gold)
+  curve(g,g+26j,g-32+44j,g+P(12*sin(5*t),80),3,0x9098ad)
  for at in [8.01,9.39,14.77,38.94]:
   xx=pos(at)- (0 if at==8.01 else 87)
   if abs(xx-CX)<425:
@@ -410,6 +435,31 @@ def course(t):
  last=-6000
  for f in [1.13,5.05,7.89,10.28,12.45,15.45,19.03,21.6,24.35,32.7,34.44,36.68,39.78,41.41,43.25,55]:
   xx=pos(f) if f!=24.35 else 79
+  if f in (5.05,7.89,10.28,15.45,19.03,21.6,24.35,32.7,36.68,39.78,43.25):
+   if abs(xx-CX)>425:continue
+   a=P(xx,346)
+   k=sm(m,xx-161,xx-53)
+   if f in (7.89,15.45,24.35,36.68,43.25):
+    for side in (-1,1):
+     u=xx+side*18
+     rect(u-2,91,4,258,0x424359)
+    yy=346-153*k
+    plate(xx-17,yy-155,34,155,grad(xx-17,0,xx+17,0,0x27283a,0x474b63,0x202336))
+    for i in range(6):line(P(xx-15,yy-11-i*23),P(xx+15,yy-11-i*23),2,0x161b29)
+    beam(P(xx-14,yy-4),P(xx+14,yy-4),gold if k>.91 else red,2)
+    hub(P(xx,164),10)
+   else:
+    for i in range(4):
+     z=xx+i*24
+     h=98*(1-sm(m,xx-179+16*i,xx-50+16*i))
+     if h>1:
+      rect(z,346-h,21,h,grad(z,0,z+21,0,0x202238,0x55576a,0x1d2231))
+      beam(P(z+1,346-h),P(z+18,346-h),red if k<.8 else gold,2)
+   for j in range(4):
+    u=ramp(m,xx-218+j*9,xx-133+j*9)
+    if 0<u<1:bill(ler(P(m+34,267),a-84j,u)-24j*sin(pi*u),3*u)
+   glow(a-72j,58,gold,.5*arc(m,xx-161,xx-58))
+   continue
   if last<CX+355 and xx>CX-355:deck(last,xx,346,True)
   last=xx+170
   if abs(xx-CX)>510:continue
@@ -423,14 +473,19 @@ def course(t):
   glow(a,54,gold,.57*arc(m,xx-147,xx-57))
   if -214<m-xx<-69:beam(a-3-11j,a-3-48j,gold,2)
  # Money walks on the powered lane, arm extended only while paying.
+ # Treads move at the difference between the walkway and walking speeds.
  phase=(m+4400)/85
+ for j in range(-6,7):
+  z=m-36*phase%39+j*39
+  line(P(z-5,356),P(z,352),1.4,0xa49970,.52)
+  line(P(z-5,348),P(z,352),1.4,0xa49970,.52)
  p=walker(m,346,phase,True)
  reach=max(arc(m,pos(f)-232,pos(f)-61) for f in [1.13,5.05,7.89,10.28,12.45,15.45,19.03,21.6,24,32.7,34.44,36.68,39.78,41.41,43.25])
  p[3][1]=ler(p[3][1],p[1]+46+9j,reach)
  shadow(P(m,346));drawpose(p,m=True,bag=True)
  p=pose6(t)
  bent=sm(t,24.3,25)*(1-sm(t,28.5,29.78))
- if t>30:
+ if t>30.36:
   for i in range(5):
    k=(t*3.6+i*.23)%1
    a=p[1]-33-117*k+1j*(i*15-16)
@@ -655,9 +710,9 @@ def frame(n):
  labels=[];ZOOM=1;CY=0
  CX=pos(t)+69 if not stage else 0
  if not stage:
-  CX+=max(0,express(t)-pos(t)-145)*.43
+  CX+=max(0,express(t)-pos(t)-145)*.53
   focus=sm(t,24.53,26.45)*(1-sm(t,29.55,31.05))
-  CX=ler(CX,pos(t)+14,focus);CY=133*focus;ZOOM=1+.51*focus
+  CX=ler(CX,pos(t)+44,focus);CY=131*focus;ZOOM=1+.40*focus
  if stage==4:
   CY=keys(t,(0,0),(.65,-9),(5.25,-554),(8.98,-874),(10.92,-988),(14.25,-988))
   CX=keys(t,(0,0),(6,0),(9.81,2),(12.9,34))
@@ -701,7 +756,7 @@ if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in [round(60*j) for j in (.4,1.74,3.6,5.66,7.93,9.44,11.3,15.85,18.5,21,24,24.43,25.5,26.9,28.3,29.87,30.94,31.37,33.09,35,40,44,49,58,61)]:
+  for i in [round(60*j) for j in (.4,1.74,3.6,5.66,7.93,9.44,11.3,16.15,17.77,18.24,18.85,19.62,20.07,21,24,24.43,25.5,26.9,28.3,29.87,30.94,31.37,33.09,35,40,44,49,58,61)]:
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
