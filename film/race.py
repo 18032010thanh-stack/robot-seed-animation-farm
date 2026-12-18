@@ -190,26 +190,28 @@ def gait(x,y,stride=72,h=0,origin=0):
  phase=((x-origin)/stride)%2
  z=phase%1;walk=sm(68-stride,5,27)
  load=(cos(tau*(z-.205))+1)*.5
- rise=ler(10,3,walk)*(1-load)
- hip=P(x,y-57-rise-h-walk*4)
+ rise=ler(5.2,3,walk)*(1-load)
+ hip=P(x,y-59-rise-h-walk*2)
  sh=hip+down(163+13*walk+2*sin(phase*tau),37)
  feet=[];sl=[];hands=[]
- contact=ler(.57,1.02,walk)
+ contact=ler(.665,1.02,walk)
  lead=contact*stride*.49
  for i in [0,1]:
   u=(phase+i)%2
   if u<contact:
-   angle=ler(.58,.35,walk)*sm(u/contact,.7,1)
+   angle=ler(.40,.35,walk)*sm(u/contact,.7,1)
    pt=P(lead-u*stride,-3-10*sin(angle))
   else:
    v=(u-contact)/(2-contact)
    # Toe leaves the ground, heel folds behind, knee drives and shin opens.
-   A=P(lead-contact*stride,-3-10*sin(ler(.58,.35,walk)))
+   A=P(lead-contact*stride,-3-10*sin(ler(.40,.35,walk)))
    B=P(lead,-3)
-   running=bez(A,A-25-37j,6-57j,22-30j,v/.66) if v<.66 else bez(22-30j,31-20j,B+10,B,(v-.66)/.34)
+   # Keep the heel close to the ground. Match velocity at toe off,
+   # at the passing pose, and on contact with the next support.
+   running=bez(A,A-21-17j,-5-30j,17-17j,v/.66) if v<.66 else bez(17-17j,28.33-10.303j,B+10.9,B,(v-.66)/.34)
    walking=bez(A,A-9-16j,B+9-8j,B,v)
    pt=ler(running,walking,walk)
-   angle=ler(ler(.58,.35,walk),0,sm(v,.26,.9))+(.79-.6*walk)*sin(pi*v)**2
+   angle=ler(ler(.40,.35,walk),0,sm(v,.26,.9))+(.53-.34*walk)*sin(pi*v)**2
   feet.append(P(x,y-h)+pt);sl.append(angle)
   hands.append(ler(stride_arm(sh,u-.08),sh+swing(-6-21*cos(pi*u),17-22*cos(pi*u-.26)),walk))
  return hip,sh,feet,hands,sl
@@ -231,7 +233,7 @@ def launch(a,b,q,height):
  p=airpose(a,b,q,height)
  r=sin(pi*q)**2
  hip,sh,ft,ha,sl=p
- return hip,sh,[ler(ft[0],hip+flex(78,-9),r),ler(ft[1],hip+flex(-1,-78),r)],ha,[ler(sl[0],.45,r),ler(sl[1],1.23,r)]
+ return hip,sh,[ler(ft[0],hip+flex(56,-11),r),ler(ft[1],hip+flex(-3,-60),r)],ha,[ler(sl[0],.45,r),ler(sl[1],1.23,r)]
 def wire(p,q,w=4):
  line(p,q,w+1.85,0x121828);line(p,q,w,0x7486a5);line(p-.6,q-.6,w*.53,0xddedff)
 def scene1(t):
@@ -450,21 +452,21 @@ def scene4(t):
   pos=P(xx+drift,yy-3+drift**2/87)
   hip=P(xx-13+26*phase,yy-63+14*drop-1*r)
   sh=hip+down(166-12*drop,37)
-  legs=[pos,hip+flex(8+53*r,-67+42*r)]
+  legs=[pos,hip+flex(6+36*r,-53+33*r)]
   hands=[stride_arm(sh,.14+.56*r),stride_arm(sh,1.14+.56*r)]
-  sl=[.24*r,1.05-.66*r]
+  sl=[.24*r,.81-.50*r]
   if idx%2:legs.reverse();hands.reverse();sl.reverse()
   return hip,sh,legs,hands,sl
  def bound(idx,q):
   a=plant(idx,1);b=plant(idx+1,0)
-  h=34+(.5*abs(top[idx][1]-top[idx+1][1]))
+  h=24+(.46*abs(top[idx][1]-top[idx+1][1]))
   hip=ler(a[0],b[0],q)-4j*h*q*(1-q)
   sh=hip+down(166-6*sin(pi*q),37)
   legs=[];hands=[];sl=[]
   for j in (0,1):
    lead=(j!=idx%2)
    v=a[2][j]-a[0];w=b[2][j]-b[0]
-   legs.append(hip+(bez(v,flex(78,-25),flex(60,2),w,q) if lead else bez(v,flex(-14,-52),flex(-2,-92),w,q)))
+   legs.append(hip+(bez(v,flex(53,-21),flex(41,0),w,q) if lead else bez(v,flex(-11,-43),flex(-4,-70),w,q)))
    aa=a[3][j]-a[1];bb=b[3][j]-b[1]
    hands.append(sh+bez(aa,swing(-61,6) if lead else swing(47,129),swing(-60,14) if lead else swing(38,120),bb,q))
    sl.append(ler(a[4][j],b[4][j],q)+(.08 if lead else .42)*sin(pi*q))
@@ -728,7 +730,7 @@ if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in (13,47,76,126,174,208,261,382,405,430,453,485,657,840,924,956,1098,1132,1213,1304,1438,1507,1795,1847,1861,1925,1942,1964,1987,2003,2017,2052,2078,2101,2136,2163,2199):
+  for i in (4,8,12,16,20,24,28,32,240,248,257,265,273,665,691,705,973,1000,1083,1109,1130,1182,1260,1336):
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
