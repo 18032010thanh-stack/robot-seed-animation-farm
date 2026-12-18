@@ -7,7 +7,7 @@ from argparse import ArgumentParser
 ROOT=Path.cwd();sys.path.insert(0,str(ROOT))
 from src import ep04
 from src.ep04_geometry import shapes,TOP,H,W
-p=ArgumentParser();p.add_argument("--frames",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--atlas",type=int,default=8);p.add_argument("--samples",type=int,default=4);p.add_argument("--save-scene",action="store_true")
+p=ArgumentParser();p.add_argument("--frames",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--atlas",type=int,default=8);p.add_argument("--samples",type=int,default=4);p.add_argument("--save-scene",action="store_true");p.add_argument("--profile",choices=("ep04","l-sit"),default="ep04");p.add_argument("--half",action="store_true")
 a=p.parse_args(sys.argv[sys.argv.index("--")+1:]);frames=[int(n) for n in a.frames.split(",")];a.out.mkdir(parents=True,exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -25,14 +25,21 @@ def material(c):
     if c not in materials:
         m=bpy.data.materials.new("Flat "+str(c));m.use_nodes=True;nodes=m.node_tree.nodes;nodes.clear();em=nodes.new("ShaderNodeEmission");em.inputs[0].default_value=(*map(linear,c),1);out=nodes.new("ShaderNodeOutputMaterial");m.node_tree.links.new(em.outputs[0],out.inputs[0]);materials[c]=m
     return materials[c]
+if a.profile == "l-sit":
+    from src.l_sit import evaluate_frame
+else:
+    evaluate_frame = ep04.evaluate_frame
+scale = .5 if a.half else 1
+tile_w, tile_h = int(W * scale), int(H * scale)
+
 records=[];start=time.monotonic();obj=None
 for k in range(0,len(frames),a.atlas):
     batch=frames[k:k+a.atlas];cols=min(4,len(batch));rows=math.ceil(len(batch)/cols);tw,th=cols*W,rows*H
-    s.render.resolution_x=tw;s.render.resolution_y=th;cam.data.ortho_scale=max(tw,th)*.01
+    s.render.resolution_x=int(tw*scale);s.render.resolution_y=int(th*scale);cam.data.ortho_scale=max(tw,th)*.01
     verts=[];faces=[];colors=[]
     for i,n in enumerate(batch):
         col=i%cols;row=i//cols
-        for pts,c,z in shapes(ep04.evaluate_frame(n)):
+        for pts,c,z in shapes(evaluate_frame(n)):
             off=len(verts)
             # Use one atlas mesh; 2D meshes remain independent in pixel space.
             for x,y in pts:verts.append(((col*W+x-tw/2)*.01,(th/2-(row*H+y-TOP))*.01,z))
@@ -46,11 +53,11 @@ for k in range(0,len(frames),a.atlas):
     indices={c:i for i,c in enumerate(order)}
     for f,c in zip(mesh.polygons,colors):f.material_index=indices[c]
     fname=f"atlas_{k:04d}.png";s.render.filepath=str((a.out/fname).resolve())
-    s["source"]="EP04 analytic motion / EP01 joint/stroke identity, fixed projected side view"
+    s["source"]=a.profile + " analytic motion / EP01 joint/stroke identity, fixed projected side view"
     s["atlas_frames"]=batch
     if k==0 and a.save_scene:
         bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"EP04_BLENDER_ATLAS.blend").resolve()),compress=True)
     bpy.ops.render.render(write_still=True)
-    for i,n in enumerate(batch):records.append({"frame":n,"atlas":fname,"box":[i%cols*W,i//cols*H,(i%cols+1)*W,(i//cols+1)*H]})
+    for i,n in enumerate(batch):records.append({"frame":n,"atlas":fname,"box":[i%cols*tile_w,i//cols*tile_h,(i%cols+1)*tile_w,(i//cols+1)*tile_h]})
     print("EP04_ATLAS_DONE",k+len(batch),len(frames),round(time.monotonic()-start,2),flush=True)
-(a.out/"atlas.json").write_text(json.dumps({"engine":s.render.engine,"blender":bpy.app.version_string,"samples":a.samples,"crop_top":TOP,"width":W,"height":H,"frames":records,"elapsed_s":time.monotonic()-start},indent=2))
+(a.out/"atlas.json").write_text(json.dumps({"engine":s.render.engine,"blender":bpy.app.version_string,"samples":a.samples,"crop_top":TOP,"width":tile_w,"height":tile_h,"atlas_width":tile_w,"frames":records,"elapsed_s":time.monotonic()-start},indent=2))

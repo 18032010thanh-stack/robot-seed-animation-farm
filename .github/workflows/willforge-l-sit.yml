@@ -1,0 +1,103 @@
+name: WILLFORGE L-sit native review
+on:
+  push:
+    branches: [willforge-l-sit-review]
+    paths:
+      - .github/workflows/willforge-l-sit.yml
+      - src/l_sit.py
+      - render_l_sit.py
+      - tools/ep04_blender.py
+      - tools/l_sit_audio.sh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: willforge-l-sit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {start: 0, end: 220}
+          - {start: 220, end: 440}
+          - {start: 440, end: 660}
+          - {start: 660, end: 880}
+          - {start: 880, end: 1100}
+          - {start: 1100, end: 1320}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify choreography and install renderer
+        run: |
+          python -m src.l_sit
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Render native frames and verify receipt
+        env:
+          FIRST: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          python render_l_sit.py --start "$FIRST" --end "$END" --output out/chunk
+          python tools/frame_manifest.py --input out/chunk --output out/chunk/manifest.json --start "$FIRST" --end "$END" --width 540 --height 960
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: l-sit-frames-${{ github.run_id }}-${{ matrix.start }}
+          path: out/chunk/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: l-sit-frames-${{ github.run_id }}-*
+          path: frames
+      - name: Assemble review and verify decoded frames
+        shell: bash
+        run: |
+          mkdir -p out/review
+          audio=()
+          if sh tools/l_sit_audio.sh out/recorded-sfx.wav; then
+            audio=(--audio out/recorded-sfx.wav)
+            printf '%s\n' 'Metal hits concrete, alex36917, CC BY 4.0. Trimmed, faded and layered.' 'https://freesound.org/people/alex36917/sounds/521270/' 'https://creativecommons.org/licenses/by/4.0/' > out/review/audio-credits.txt
+          else
+            printf '%s\n' 'Picture-only review. The licensed audio source could not be retrieved or prepared in CI.' > out/review/audio-credits.txt
+          fi
+          python tools/assemble.py --frames frames --start 0 --end 1320 --fps 60 --width 540 --height 960 --preset fast --require-manifests "${audio[@]}" --output out/review/WILLFORGE_L_SIT_R01_REVIEW.mp4
+          ffmpeg -v error -i out/review/WILLFORGE_L_SIT_R01_REVIEW.mp4 -f null -
+          cp docs/L_SIT_R01.md out/review/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-l-sit-r01-review
+          path: out/review/
+          if-no-files-found: error
+          compression-level: 0
