@@ -1,0 +1,28 @@
+name: WILLFORGE | film layers
+on:
+  push:
+    branches: [willforge-money-hard-work-film-r01]
+    paths: ['film/plates.py', '.github/workflows/forge-plates.yml']
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            film
+            tools
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y blender fonts-open-sans fonts-dejavu-core
+          blender -b -t 4 --factory-startup --python-exit-code 1 -P film/plates.py -- 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: WF-Blender-scene-layers
+          path: out/*.png
+          retention-days: 14
+          if-no-files-found: error
