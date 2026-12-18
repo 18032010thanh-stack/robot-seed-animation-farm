@@ -65,6 +65,7 @@ def assets():
 def hub(p,r=10):
  for f,h in [(1.1,0x070c14),(1,0x637189),(.85,0x212d45),(.62,0x11192a),(.36,0xf8af3b)]:dot(p,r*f,h)
 def label(p,m=False,a=1,dx=0):
+ if m:a*=sm((p.imag-CY-523)*ZOOM+480,66,113)
  if a<=0:return
  name='MONEY' if m else 'HARD WORK'
  x,y=xy(p)
@@ -141,7 +142,14 @@ def scarf(p,tilt):
  dot(-11+0j,3.8,0x257aff);c.restore()
 def body(hip,should,feet,hands,m=False,bag=False,off=0,tilt=0,bends=(-1,1),slant=(0,0),nam=1,dx=0,elbows=None,knees=None,bow=None,cover=0):
  headpos=should+(P(3+off,-19+abs(off)*.28) if bow is None else down(bow,19))
- if not m:scarf(headpos,tilt-.12)
+ if not m:
+  energy=sm(T,27.5,30.07)*(1-sm(T,56.83,58.79))
+  glow(should,76+28*energy,0x007fff,.19+.39*energy,1.27)
+  glow(headpos,38,0x41cfff,.27+.27*energy)
+  if energy:
+   for a,b in [(should,headpos),(hip,should)]+[(p,q) for i in range(2) for p,q in [(hip,joint(hip,feet[i],34,-1)),(joint(hip,feet[i],34,-1),feet[i]),(should,joint(should,hands[i],27,bends[i])),(joint(should,hands[i],27,bends[i]),hands[i])]]:
+    line(a,b,15,0x008fff,.13*energy);line(a,b,9.3,0x60faff,.58*energy)
+  scarf(headpos,tilt-.12)
  glow(headpos,35,0xbcd3ff,.24)
  for i in [1,0]:
   f=feet[i];w=hands[i];k=joint(hip,f,34,-1) if knees is None else knees[i]
@@ -236,7 +244,25 @@ def launch(a,b,q,height):
  return hip,sh,[ler(ft[0],hip+flex(56,-11),r),ler(ft[1],hip+flex(-3,-60),r)],ha,[ler(sl[0],.45,r),ler(sl[1],1.23,r)]
 def wire(p,q,w=4):
  line(p,q,w+1.85,0x121828);line(p,q,w,0x7486a5);line(p-.6,q-.6,w*.53,0xddedff)
+def blade(p,r,ang):
+ glow(p,1.85*r,0xff2609,.4)
+ c.save();c.translate(*xy(p));c.rotate(ang)
+ for j in range(20):
+  a=j*pi/10
+  poly([.74*r*vec(a),r*vec(a+.24),.82*r*vec(a+.26),.76*r*vec(a+.34)],0xabb8c9)
+  line(.8*r*vec(a),r*vec(a+.24),1.6,0xff6632)
+ dot(0j,.81*r,0x101727)
+ dot(0j,.765*r,0xff4820,1,2)
+ spr(wheel,0j,r*.0075)
+ for i in range(6):dot(vec(i*pi/3)*r*.53,2.5,0xff7116)
+ hub(0j,9);c.restore()
+def trench(t,y):
+ for i in range(-2,3):
+  p=P(i*78,y+4*cos(t*4+i))
+  blade(p,42,t*(5.42+i*.21))
+  if i!=2:spark(p+38-9j,(t*.87+i*.34)%1,9,i,0xff6320,62)
 def scene1(t):
+ trench(t,788)
  for i in [-1,1]:
   bank(221*i,380,i,1);bank(186*i,688,i,0)
  # launch and accelerating rail
@@ -291,6 +317,7 @@ def scene1(t):
   run(x,688,h=-5*arc(t,3.85,4.1),origin=206)
  spark(P(210,687),t-3.86,13,9,ice,78)
 def scene2(t):
+ trench(t,774)
  for i in [-1,1]:
   bank(229*i,363,i,1);bank(228*i,690,i,0)
  x=-272+569*(.35*ramp(t,0,6)+.65*sm(t,-.15,5.85))
@@ -403,8 +430,8 @@ def injector(sh,t):
  # Hinged service arm swings the cartridge into the upper arm.
  k=sm(t,2.32,4.29)*(1-sm(t,6.86,7.53))
  push=sm(t,4.92,6.74)
- tip=sh-3+6j-P(82,39)*(1-k)
- angle=.22+.39*(1-k)
+ tip=sh-1+6j-P(82,39)*(1-k)
+ angle=-.11+.39*(1-k)
  a=tip-44*vec(angle)
  b=-157+680j
  elbow=joint(b,a,81,1)
@@ -455,13 +482,13 @@ def boost(t):
   for a in (A,B):
    rect(a-5,y+3,10,234,0x1c2940);beam(P(a,y+9),P(a,y+161),red)
   for i in range(3):
-   v=P(A+46+i*69,782)
-   spr(wheel,v,.43,t*4);glow(v,51,red,.42)
+   v=P(A+46+i*69,722)
+   blade(v,39,-t*5.5);glow(v,51,red,.42)
  for at in [9.55,11.09,12.65,17.28,21.93]:
-  xx=chase_x(at)-92
+  xx=chase_x(at)-77
   if abs(x-xx)>480:continue
   u=t-at
-  gap=187*(1-ramp(u,-.26,0)**2)+8*arc(u,0,.13)
+  gap=187*(1-ramp(u,-.19,0)**2)+8*arc(u,0,.13)
   piston(xx,y,gap)
   if -.79<u<0:
    glow(P(xx,y-6),65,red,.68+.24*sin(u*32),.32)
@@ -469,12 +496,12 @@ def boost(t):
   crash(P(xx,y-5),u,int(at*9))
  xx=chase_x(16.12)
  if abs(xx-x)<460:
-  piston(xx,y,54+131*(1-sm(t,15.28,15.66)),88)
-  spark(P(xx-41,y-55),t-15.66,16)
+  piston(xx,y,70+117*(1-sm(t,15.28,15.66)),88)
+  spark(P(xx-41,y-71),t-15.66,16)
  for at in (18.58,20.42):
   xx=chase_x(at)
   if abs(xx-x)<460:
-   spr(wheel,P(xx,y-8),.54,-t*6)
+   blade(P(xx,y-8),52,-t*6)
    glow(P(xx,y-15),65,red,.49)
    spark(P(xx-48,y-8),t-at+.21,12)
  if t<8:
@@ -482,7 +509,7 @@ def boost(t):
   beam(-173+667j,-144+667j,ice)
   hip=P(-9,y-34+2*sin(5*t))
   sh=hip+down(127+37*sm(t,2.1,4.1)+15*sm(t,5.6,6.85)-43*sm(t,6.86,7.39),37)
-  knee=(hip,sh,[P(35,y-4),P(-56,y-10)],[sh+swing(-2,62),P(46,y-6)],[.02,.74])
+  knee=(hip,sh,[P(35,y-4),P(-56,y-10)],[sh+swing(2,63),P(42,y-6)],[.02,.74])
   knee[3][1]=ler(knee[3][1],sh+swing(23,77),sm(t,1.95,3.05)*(1-sm(t,6.84,7.35)))
   p=blendpose(gait(x,y),knee,sm(t,.79,1.69)*(1-sm(t,7.28,7.99)))
   if 1.35<t<7.97:
@@ -506,7 +533,7 @@ def boost(t):
    h=high*4*q*(1-q)
    p=launch(gait(chase_x(a),y),gait(chase_x(b),y),q,high)
   spark(P(chase_x(b),y-6),t-b,18,5,ice)
- slide=sm(t,15.32,15.81)*(1-sm(t,16.47,16.89))
+ slide=sm(t,15.22,15.74)*(1-sm(t,16.61,17.02))
  if slide:
   hip=P(x,y-15);sh=hip-33-15j
   p=blendpose(p,(hip,sh,[hip+64+10j,hip+61+7j],[sh-34+26j,sh+43-4j],[.1,.25]),slide)
@@ -518,7 +545,7 @@ def boost(t):
   k=(t*2.75+i*.127)%1
   v=sh-25-k*224+1j*(i*9-31+4*sin(t*13+i))
   line(v,v-43,1.5,ice,.55*(1-k))
- drawpose(p,off=4,tilt=.1)
+ drawpose(p,off=4,tilt=.1,dx=-80*slide,nam=1-.9*slide)
 
 def gate(x,y,gap,m):
  col=gold if m else ice
@@ -861,6 +888,25 @@ def frame(n):
   CX=chase_x(t)+ler(53,-22,close)
   CY=close*(112+14*sm(t,3.2,5.5))-29*arc(t,13.28,14.69)
   ZOOM=1+close*(1.56+.57*sm(t,3.3,6.6))
+ # Camera follows the action, then restores the split composition.
+ def dolly(k,x,y,z):
+  global CX,CY,ZOOM
+  CX=ler(CX,x,k);CY=ler(CY,y-480,k);ZOOM=ler(ZOOM,z,k)
+ def window(a,b,d,e):return sm(t,a,b)*(1-sm(t,d,e))
+ if stage==0:
+  dolly(window(.75,1.85,2.74,3.94),-139*cos((t-.91)*1.215)+18,580,1.37)
+ if stage==1:
+  dolly(window(1.35,2.45,2.88,4.23),-180+88*(t-.59),551,1.64)
+ if stage==2:
+  dolly(window(1.34,3.42,4.81,5.74),-33+105*sm(t,3.62,4.96),619,1.69)
+ if stage==3:
+  dolly(window(1.58,2.76,3.15,4.52),-19+52*sm(t,2.9,3.82),582,1.52)
+ if stage==5:
+  dolly(window(8.52,9.5,10.84,12.68),chase_x(t)+19,593,1.39)
+  dolly(window(14.62,15.93,16.49,17.94),chase_x(t)+12,623,1.83)
+  dolly(window(18.19,19.5,20.06,21.84),chase_x(t)+23,569,1.36)
+ if stage==4:
+  dolly(window(.35,2.37,2.65,4.48),74,624-594*(.23*ramp(t,0,5.25)+.77*sm(t,-.44,6.25)/sm(5.25,-.44,6.25)),1.39)
  for at in (1.02,3.85,7.73,16.03,19.78,30,30.75,32.8,34.34,35.9,37.85,38.91,40.53,42.36,44.2,45.18,51,55.18,57):
   dt=T-at
   if 0<=dt<.4:
@@ -894,7 +940,7 @@ if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in [round(60*j) for j in (16.08,24,25,26,27,28.5,29.5,30.1,30.55,31,32.88,36.95,39.36,41.82,44.25,51.1,55.18,59)]:
+  for i in [round(60*j) for j in (2.16,7.81,14.33,15.69,16.08,20.12,26.73,28.5,29.85,30.37,31.04,32.82,34.3,37.25,39.37,41.82,48,55.45)]:
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
