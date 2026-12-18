@@ -58,7 +58,7 @@ def actor(name, day, index, local):
     # The compression just before the lift is smaller than a stickman stroke.
     lean = (5 + 19 * v_sit) * lift
     sway = sin(2 * pi * local * 1.2) * lift
-    theta = pi / 2 - .13 * lift - .30 * v_sit + .012 * sway
+    theta = pi / 2 - .13 * lift - .30 * v_sit * lift + .012 * sway
     shoulder = (base_x - 7 - lean, lerp(BAR_Y - 104, BAR_Y - 145, lift))
     ankles = {}
     knees = {}
