@@ -139,8 +139,8 @@ def scarf(p,tilt):
    pts.append((u,(3.2-1.95*f)*1j))
   poly([p+w for p,w in pts]+[p-w for p,w in pts[::-1]],0x226eff if i else 0x084deb)
  dot(-11+0j,3.8,0x257aff);c.restore()
-def body(hip,should,feet,hands,m=False,bag=False,off=0,tilt=0,bends=(-1,1),slant=(0,0),nam=1,dx=0,elbows=None,knees=None):
- headpos=should+P(3+off,-19+abs(off)*.28)
+def body(hip,should,feet,hands,m=False,bag=False,off=0,tilt=0,bends=(-1,1),slant=(0,0),nam=1,dx=0,elbows=None,knees=None,bow=None,cover=0):
+ headpos=should+(P(3+off,-19+abs(off)*.28) if bow is None else down(bow,19))
  if not m:scarf(headpos,tilt-.12)
  glow(headpos,35,0xbcd3ff,.24)
  for i in [1,0]:
@@ -153,54 +153,85 @@ def body(hip,should,feet,hands,m=False,bag=False,off=0,tilt=0,bends=(-1,1),slant
  spr(head,headpos,.48)
  if not m:
   c.save();c.translate(*xy(headpos));c.rotate(tilt-.12);curve(-11.4-1.1j,-4+1.4j,6+1j,11.4-.65j,4.65,0x135cf8);c.restore()
+ if cover:
+  for i in [1,0]:
+   line(elbows[i],hands[i],6,0xc4d4f0 if i else 0xffffff,cover)
+   dot(hands[i],4.7,0xd7e3fc if i else 0xffffff,cover)
  if bag:spr(case,hands[0]-2j,.5,.046*sin(T*7),anchor=(55,22))
  label(headpos,m,nam,dx)
 def idle(x,y,t,flight=0,reach=0,walk=None):
- hip=P(x,y-68-1.15*sin(t*4));sh=hip+P(1,-37)
+ hip=P(x,y-67-.65*sin(t*4));sh=hip+P(1,-37)
  feet=[P(x-12,y-3),P(x+10,y-3)]
  if walk!=None:
-  hip=P(x,y-62-2*sin(pi*x/41)**2)
-  sh=hip+P(3,-37)
-  feet=[]
-  for i in range(2):
-   q=(x/41+i+.5)%2
-   feet.append(P(x+(.5-q+2*sm(q,1,2))*41,y-3-14*arc(q,1,2)))
- hands=[sh+P(-13+4*sin(3*t),48),sh+P(29+reach*22,6+4*sin(t*4)-reach*12)]
+  hip,sh,feet,_,_=gait(x,y,41,origin=-109)
+ hands=[sh+P(-11+3*sin(3*t),51),sh+P(30+reach*21,8+3*sin(t*4)-reach*12)]
  if flight:
-  feet=[ler(feet[0],hip-23+57j,flight),ler(feet[1],hip+9+53j,flight)]
+  feet=[ler(feet[0],hip+flex(-2+9*sin(4*t),-48+6*sin(4*t-1)),flight),ler(feet[1],hip+flex(42-11*sin(4*t),-29-8*sin(4*t-1)),flight)]
  if not flight:shadow(P(x,y+1))
- body(hip,sh,feet,hands,True,True,bends=(1,1))
+ body(hip,sh,feet,hands,True,True,bends=(1,1),slant=(.98*flight,.47*flight))
  p=hands[1]-6j
  c.save();c.translate(*xy(p));c.rotate(-.31+reach*.5);rect(-4.5,-8,10,16,0x030912);rect(-3.5,-6,8,12,gold);c.restore()
  return hands[1]
-def gait(x,y,stride=72,h=0):
- # Phase by distance, feet locked to successive contacts
- phase=(x/stride)%2
- lift=sin(pi*phase)**2
- hip=P(x,y-61-7*lift-h);sh=hip+P(14,-35)
+# Pose controls. Angles measure forward swing from the downward vertical.
+def down(deg,n):
+ a=radians(deg);return P(n*sin(a),n*cos(a))
+def flex(thigh,shin):
+ return down(thigh,34)+down(shin,34)
+def swing(a,b):
+ return down(a,27)+down(b,27)
+def bez(a,b,c,d,t):
+ u=1-t
+ return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d
+def stride_arm(sh,phase):
+ # The elbow leads and the hand follows a smaller arc towards the chest.
+ a=-13-50*cos(pi*phase)
+ return sh+swing(a,a+74+12*sin(pi*phase-.55))
+def gait(x,y,stride=72,h=0,origin=0):
+ phase=((x-origin)/stride)%2
+ z=phase%1;walk=sm(68-stride,5,27)
+ load=(cos(tau*(z-.205))+1)*.5
+ rise=ler(10,3,walk)*(1-load)
+ hip=P(x,y-57-rise-h-walk*4)
+ sh=hip+down(163+13*walk+2*sin(phase*tau),37)
  feet=[];sl=[];hands=[]
- for j in [0,1]:
-  q=(phase+j+.29)%2
-  if q<.58:feet.append(P(x+(.29-q)*stride,y-3-h));sl.append(0)
+ contact=ler(.57,1.02,walk)
+ lead=contact*stride*.49
+ for i in [0,1]:
+  u=(phase+i)%2
+  if u<contact:
+   angle=ler(.58,.35,walk)*sm(u/contact,.7,1)
+   pt=P(lead-u*stride,-3-10*sin(angle))
   else:
-   f=(q-.58)/1.42
-   feet.append(P(x+stride*(-.29+.58*sm(f)) -16*sin(tau*f),y-3-h-38*sin(pi*f)**1.6*(1.24-.65*f)))
-   sl.append(1.17*sin(pi*f)**1.4)
-  sw=cos(pi*(phase+j));hands.append(sh+P(-39*sw,16+12*sw+11*(1-abs(sw))))
+   v=(u-contact)/(2-contact)
+   # Toe leaves the ground, heel folds behind, knee drives and shin opens.
+   A=P(lead-contact*stride,-3-10*sin(ler(.58,.35,walk)))
+   B=P(lead,-3)
+   running=bez(A,A-25-37j,6-57j,22-30j,v/.66) if v<.66 else bez(22-30j,31-20j,B+10,B,(v-.66)/.34)
+   walking=bez(A,A-9-16j,B+9-8j,B,v)
+   pt=ler(running,walking,walk)
+   angle=ler(ler(.58,.35,walk),0,sm(v,.26,.9))+(.79-.6*walk)*sin(pi*v)**2
+  feet.append(P(x,y-h)+pt);sl.append(angle)
+  hands.append(ler(stride_arm(sh,u-.08),sh+swing(-6-21*cos(pi*u),17-22*cos(pi*u-.26)),walk))
  return hip,sh,feet,hands,sl
-def run(x,y,stride=72,h=0,nam=1,**kw):
- hip,sh,feet,hands,sl=gait(x,y,stride,h)
+def run(x,y,stride=72,h=0,nam=1,origin=0,**kw):
+ pose=gait(x,y,stride,h,origin)
  shadow(P(x,y+1),43,.64*max(0,1-h/66))
- body(hip,sh,feet,hands,slant=sl,off=3,bends=(1,1),tilt=.09,nam=nam,**kw)
+ drawpose(pose,off=3,bends=(1,1),tilt=.09,nam=nam,**kw)
 def blendpose(a,b,k):
  return tuple([ler(x,y,k) for x,y in zip(p,q)] if type(p)==list else ler(p,q,k) for p,q in zip(a,b))
-def drawpose(p,**kw):body(*p[:4],slant=p[4],**kw)
-def hanging(hand,d,phase,other=None):
- sh=hand+P(-d,52*sqrt(max(0,1-(d/53)**2)))
- hip=sh+P(-9-7*sin(phase),35)
- foot=[hip+P(19+9*sin(phase),52+6*cos(phase)),hip+P(-51+14*cos(phase),25+11*sin(phase))]
- arms=[hand,other if other!=None else sh+P(-41+6*sin(phase),20+13*cos(phase))]
- return hip,sh,foot,arms,[.21,1.29]
+def drawpose(p,**kw):
+ kw.setdefault('bends',(1,1))
+ body(*p[:4],slant=p[4],**kw)
+def airpose(a,b,q,height):
+ # Center of mass follows a projectile, shoulders and feet keep their offsets.
+ p=blendpose(a,b,sm(q))
+ root=ler(a[0],b[0],q)-4j*q*(1-q)*height
+ return root,root+p[1]-p[0],[root+v-p[0] for v in p[2]],[root+v-p[0] for v in p[3]],p[4]
+def launch(a,b,q,height):
+ p=airpose(a,b,q,height)
+ r=sin(pi*q)**2
+ hip,sh,ft,ha,sl=p
+ return hip,sh,[ler(ft[0],hip+flex(78,-9),r),ler(ft[1],hip+flex(-1,-78),r)],ha,[ler(sl[0],.45,r),ler(sl[1],1.23,r)]
 def wire(p,q,w=4):
  line(p,q,w+1.85,0x121828);line(p,q,w,0x7486a5);line(p-.6,q-.6,w*.53,0xddedff)
 def scene1(t):
@@ -221,32 +252,41 @@ def scene1(t):
  pay(P(-196,258),t-.028)
  for j in range(5):
   if 1.04<t<4.28:line(P(x-70-j*9,y+14+j%3*5),P(x-79-j*10,y+14+j%3*5),1.3,gold,.8-.15*j)
- a,b=.99,3.14
+ a,b=.98,3.25
  pivot=P(0,390)
  def hold(f):
-  th=-.759*cos(pi*ramp(f,a,b))
-  if f<=a:th+=.24*(1-cos((a-f)*2.2))
-  if f>=b:th-=.76*(1-cos((f-b)*2.07))
-  return pivot+P(206*sin(th),206*cos(th))
+  # Pendulum; release before the apex so momentum carries into the landing.
+  th=-.766*cos((f-.91)*1.215)
+  if f<a:th=-.766*cos((a-.91)*1.215)+.36*(1-cos((a-f)*1.85))
+  if f>b:th=.766*cos((f-b-.143)*1.78)
+  return pivot+P(205*sin(th),205*cos(th))
  g=hold(t);v=(g-hold(t-.01))*35
  wire(pivot,g,4.5);hub(pivot,12);line(pivot+(g-pivot)*.08,pivot+(g-pivot)*.135,6,gold)
- tail=g+P(-32-v.real*1.36+23*sin(5*t),164-abs(v.real)*.34)
- curve(g,g+P(-v.real*.08,69),tail+P(64,-21),tail,4,0xa4b2c8);dot(tail,4,gold)
+ tail=g+P(-19-v.real*1.23+18*sin(4*t),164-abs(v.real)*.37)
+ curve(g,g+P(-v.real*.24,69),tail+P(42,-28),tail,4,0xa4b2c8);dot(tail,4,gold)
  def pose(f):
-  return hanging(hold(f),36-62*sm(f,1.84,3.22),f*4.5)
- if t<.56:
-  run(-308+197*t,688)
+  grip=hold(f);q=ramp(f,a,b)
+  th=keys(q,(0,-41),(.46,-19),(.83,16),(1,26))
+  sh=grip+down(th,53.6)
+  hip=sh+down(-22+48*sm(q,.28,.9),37)
+  drive=sm(q,.22,.81)
+  legs=[hip+flex(44+34*drive,-28+33*drive),hip+flex(-11+44*drive,-54+17*drive)]
+  free=sh+swing(-63+92*sm(q,.38,1),-26+123*sm(q,.28,1))
+  return hip,sh,legs,[grip,free],[.53-.26*drive,1.14-.42*drive]
+ if t<.55:run(-310+200*t,688,origin=-221)
  elif t<a:
-  u=(t-.56)/(a-.56);p=blendpose(gait(-197.68,688),pose(a),u)
-  drawpose(tuple(([v-31j*sin(pi*u)for v in q]if type(q)==list else q-31j*sin(pi*u))if i<4 else q for i,q in enumerate(p)),dx=-33)
- elif t<b:drawpose(pose(t),dx=-42+76*sm(t,2.19,3.1))
+  q=ramp(t,.55,a)
+  drawpose(launch(gait(-200,688,origin=-221),pose(a),q,30),dx=-33*sm(q))
+ elif t<b:
+  p=pose(t)
+  drawpose(p,dx=-42+76*sm(t,2.19,3.1),bends=(cos(pi*ramp(t,1.85,2.77)),1))
  elif t<3.85:
-  q=(t-b)/.71
-  p=blendpose(pose(b),gait(209,688),q)
-  drawpose(tuple(([v-42j*sin(pi*q)for v in k]if type(k)==list else k-42j*sin(pi*q))if i<4 else k for i,k in enumerate(p)),dx=34*(1-q))
+  q=ramp(t,b,3.85)
+  p=launch(pose(b),gait(206,688,origin=206),q,29)
+  drawpose(p,dx=34*(1-q),bends=(-1+2*sm(q,.12,.48),1))
  else:
-  x=209+98*(t-3.85)
-  run(x,688,h=-14*arc(t,3.85,4.13))
+  x=206+103*(t-3.85)
+  run(x,688,h=-5*arc(t,3.85,4.1),origin=206)
  spark(P(210,687),t-3.86,13,9,ice,78)
 def scene2(t):
  for i in [-1,1]:
@@ -261,11 +301,11 @@ def scene2(t):
  rect(-246,401,496,11,0x202d45);rect(-246,401,496,2,0x617491)
  for k in [-1,1]:line(P(229*k,362),P(175*k,407),8,0x293549)
  def grip(i,t):
-  x0=-177+88.5*i
-  ang=(.118 if i<4 else .08)*sin((t-.73-i*.88)*3.13-.71)
-  return P(x0+106*sin(ang),407+106*cos(ang)+7*cos(i*3.14)+12)
+  x0=-168+84*i
+  ang=.073*sin((t-.59-i*.89)*3.53-1.57)
+  return P(x0+106*sin(ang),407+106*cos(ang)+2*cos(i*pi)+12)
  for i in range(5):
-  o=P(-177+88.5*i,406);p=grip(i,t);q=p-12j
+  o=P(-168+84*i,406);p=grip(i,t);q=p-12j
   if i==1 and t>2.48:
    age=t-2.48;wire(o,o+P(4*sin(age*8),22));spark(o+22j,age,27,7)
    q+=P(-65*age,480*age*age)
@@ -273,29 +313,55 @@ def scene2(t):
   else:wire(o,q-11j)
   hub(o,8);dot(q,12,0x101930,1,5.4);dot(q,12,gold,1,3.2);glow(q,24,gold,.13)
  def traverse(t):
+  # Only release a ring once the other hand has taken the load.
   p=max(0,(t-.59)/.89);i=min(4,int(p));q=p-i
   if i==4:q=ramp(t,4.15,4.74)
-  a=grip(i,t);prev=grip(i-1,t) if i else a-77
-  b=grip(i+1,t) if i<4 else a+73
-  dip=arc(t,2.48,3.16)
-  sh=ler((a+prev)/2,(a+b)/2,q)+P(0,25+21*sin(pi*q)+4*dip)
-  hip=sh+P(-10*cos(p*pi),35)
-  feet=[hip+P(-43*cos(pi*p),39+10*sin(p*tau)),hip+P(36*cos(pi*p),40-12*sin(p*tau))]
-  if i==0:prev=a-78+31j
-  if i==4:b=a+74-3j
-  free=ler(prev,sh+P(-14,31),sm(q,0,.42))
-  free=ler(free,b,sm(q,.42,1))
-  hands=[a,free] if i%2==0 else [free,a]
-  hands=[sh+(w-sh)*min(1,54/max(.1,abs(w-sh))) for w in hands]
-  return hip,sh,feet,hands,[.32,.76]
+  a=grip(i,t);prev=grip(i-1,t) if i else a-76
+  b=grip(i+1,t) if i<4 else a+76
+  if i==2 and t>2.48:
+   prev=grip(1,2.48)+P(-65*(t-2.48),480*(t-2.48)**2)
+  rad=53.8
+  def half(k):
+   return (k+a)/2+1j*sqrt(max(1,rad**2-abs(k-a)**2*.25))
+  start=half(grip(i-1,t) if i else a-76)
+  end=half(b)
+  th0=atan2((start-a).real,(start-a).imag)
+  th1=atan2((end-a).real,(end-a).imag)
+  th=ler(th0,th1,.75*q+.25*sm(q))
+  dip=arc(t,2.48,3.12)
+  sh=a+P(sin(th),cos(th))*(rad-2.1*sin(pi*q)**2)
+  hip=sh+down(-13*cos(pi*(p-.09))-6*dip,37)
+  # The free arm draws a lower arc through release, recovery and catch.
+  if i==0:prev=sh+swing(-68,-27)
+  if i==4:b=sh+swing(32,95)
+  r=ramp(q,.055,.965)
+  if i==2:r=ramp(q,.14,.975)
+  low=sh+swing(-33,43)
+  if r<.48:
+   z=r/.48
+   free=bez(prev,sh-58+4j,sh-36+43j,low,z)
+  else:
+   z=(r-.48)/.52
+   free=bez(low,sh+29+38j,sh+54+11j,b,z)
+  narrow=sh+(free-sh)*min(1,53.9/max(.01,abs(free-sh)))
+  hands=[a,narrow];elbows=[joint(sh,a,27,cos(q*pi)),joint(sh,narrow,27,-1+2*sm(r,.08,.21))]
+  if i%2:hands.reverse();elbows.reverse()
+  # Knees travel with the pendulum. They do not pedal as on the ground.
+  drive=sin(t*3.53-1.68)
+  feet=[hip+flex(43+17*drive+9*dip,-21+13*drive),hip+flex(16+14*drive,-44+11*drive)]
+  return (hip,sh,feet,hands,[.32+.19*drive,.98+.16*drive]),elbows
  if t<.59:
-  q=t/.59;p=blendpose(gait(-292+71*q,690),traverse(.59),q)
-  drawpose(p,dx=-12)
- elif t<4.74:drawpose(traverse(t),dx=14*sin(t*4))
+  q=t/.59
+  p=launch(gait(-271,690,origin=-293),traverse(.59)[0],q,26)
+  drawpose(p,dx=-12,bends=(1,1-2*sm(q,.78,1)))
+ elif t<4.74:
+  p,el=traverse(t)
+  drawpose(p,dx=10*sin(t*4),elbows=el)
  elif t<5.39:
-  q=(t-4.74)/.65;p=blendpose(traverse(4.74),gait(253,690),q)
-  drawpose(tuple(([v-37j*sin(pi*q)for v in k]if type(k)==list else k-37j*sin(pi*q))if i<4 else k for i,k in enumerate(p)))
- else:run(253+114*(t-5.39),690)
+  q=(t-4.74)/.65
+  p=launch(traverse(4.74)[0],gait(248,690,origin=248),q,32)
+  drawpose(p,bends=(-1+2*sm(q,.09,.48),1))
+ else:run(248+114*(t-5.39),690,h=-6*arc(t,5.39,5.63),origin=248)
  spark(P(248,689),t-5.39,12,8,ice)
 def gate(x,y,gap,m):
  col=gold if m else ice
@@ -326,20 +392,25 @@ def scene3(t):
  for time in [1.79,2.69,3.48,4.78]:spark(P(48,y-h-4),t-time,15,2)
  def pull(t):
   f=(min(632,max(grip,592))-592)/40
-  hip=P(-68-6*f,y-60+12*f);sh=hip+P(12-20*f,-36+3*f)
-  return hip,sh,[-108+695j,-48+695j],[P(-33,max(592,grip)-6),P(-33,max(592,grip)-26)],[0,0]
+  hip=P(-73-7*f,y-57+9*f);sh=hip+down(160+33*f,37)
+  return hip,sh,[-105+695j,-49+695j],[P(-33,max(592,grip)-5),P(-33,max(592,grip)-24)],[0,0]
  if t<1.1:
-  p=blendpose(gait(-233+149*t,y),pull(t),sm(t,.67,1.1))
+  p=blendpose(gait(-233+149*t,y,origin=-74),pull(t),sm(t,.68,1.1))
   drawpose(p,dx=-31)
  elif t<3.67:drawpose(pull(t),dx=-31)
  elif t<4.99:
-  x=ler(-78,174,ramp(t,3.67,4.99)**1.22)
-  hip=P(x,y-17);sh=hip+33-13j
-  dive=hip,sh,[hip-62+12j,hip-59-4j],[sh+45+24j,sh+51-6j],[.08,.22]
-  p=blendpose(pull(3.67),dive,sm(t,3.67,4.08));p=blendpose(p,gait(x,y),sm(t,4.59,4.99))
-  shadow(P(x,y),68);drawpose(p,off=14,dx=-52+74*sm(t,4.3,4.64),tilt=.29)
-  if 4<t<4.84:spark(hip-42+15j,.06+t%.08,7,int(t*20))
- else:run(174+132*(t-4.99),y)
+  q=ramp(t,3.67,4.99)
+  x=ler(-80,174,q**1.18)
+  hip=P(x,y-16);sh=hip+35-11j
+  # Reach forward and brace, slide on the forearms, tuck one knee for the recovery.
+  dive=hip,sh,[hip-65+8j,hip-59-8j],[sh+42+23j,sh+50-6j],[.38,1.3]
+  p=blendpose(pull(3.67),dive,sm(t,3.67,4.09))
+  tuck=(P(x,y-35),P(x+33,y-53),[P(x+16,y-4),P(x-49,y-9)],[P(x+49,y-4),P(x+77,y-49)],[0,.72])
+  p=blendpose(p,tuck,sm(t,4.48,4.76))
+  p=blendpose(p,gait(x,y,origin=173),sm(t,4.74,4.99))
+  shadow(P(x,y),68);drawpose(p,off=14*arc(t,3.66,4.99),dx=-47+69*sm(t,4.3,4.64),tilt=.29)
+  if 4<t<4.69:spark(hip-42+15j,.06+t%.08,7,int(t*20))
+ else:run(174+132*(t-4.99),y,origin=173)
 def scene4(t):
  for sgn in [-1,1]:
   bank(223*sgn,368,sgn,1);bank(205*sgn,692,sgn,0)
@@ -370,55 +441,82 @@ def scene4(t):
    q=P0+27*vec(k*pi/2-t*(3.1+j*.4)-.5*sin(4*t+j))
    glow(q,11,gold,.49)
  ts=[.42,1.09,1.79,2.53,4.03,4.78,5.58]
- if t<ts[0]:run(-310+75*t/.42,692);return
- if t>=ts[-1]:run(235+(t-ts[-1])*147,692);return
- i=sum(t>=a for a in ts)-1
- x0,y0=top[i];x1,y1=top[i+1]
- a,b=ts[i:i+2]
- if i==3:a=3.36
- q=ramp(t,a,b);x=ler(x0,x1,q);y=ler(y0,y1,q)
- h=sin(pi*q)*(43 if i!=3 else 57)
- def step(u,idx,x,y,h):
-  hip=P(x,y-61-h);sh=hip+P(16,-34)
-  sw=cos(pi*(idx+u))
-  hands=[sh+P(-37*sw,13+16*sw+17*abs(sin(pi*u))),sh+P(37*sw,13-16*sw+17*abs(sin(pi*u)))]
-  legs=[hip+P(-43*sin(pi*u)-3*sw,58-33*sin(pi*u)),hip+P(26*sin(pi*u)+3*sw,58-16*sin(pi*u))]
-  sl=[1.25*sin(pi*u),.15]
-  if idx%2:legs.reverse();sl.reverse()
+ def plant(idx,phase):
+  # Point of support travels backwards over the rotating cylinder before toe-off.
+  xx,yy=top[idx]
+  r=sm(phase,0,1)
+  drop=sin(pi*phase)**1.22
+  drift=0 if idx in (0,6) else 10-20*r
+  pos=P(xx+drift,yy-3+drift**2/87)
+  hip=P(xx-13+26*phase,yy-63+14*drop-1*r)
+  sh=hip+down(166-12*drop,37)
+  legs=[pos,hip+flex(8+53*r,-67+42*r)]
+  hands=[stride_arm(sh,.14+.56*r),stride_arm(sh,1.14+.56*r)]
+  sl=[.24*r,1.05-.66*r]
+  if idx%2:legs.reverse();hands.reverse();sl.reverse()
   return hip,sh,legs,hands,sl
- if i==3 and t<3.36:
-  u=ramp(t,2.53,3.36)
-  x=-25*sin(pi*u);y=622+7*sin(pi*u);p=sin(pi*u)
-  hip=P(x,y-60+31*p);sh=hip+P(14-45*p,-34+19*p)
-  feet=[P(x+4,y-3),P(x-14+42*p,y-11-39*p)]
-  hands=[sh+P(38,-36*p),sh+P(-39,-25*p)]
-  pose=blendpose(step(0,3,0,622,0),(hip,sh,feet,hands,[0,0]),sm(p,0,.64))
-  drawpose(pose,off=4-2*p,tilt=-.53*p,bends=(1,-1));spark(P(x,624),t-2.53,18)
- else:
-  h-=7*arc(q,0,.22)
-  pose=step(q,i,x,y,h)
-  if i==0:pose=blendpose(gait(x,y,h=h),pose,sm(q,0,.42))
-  if i==5:pose=blendpose(pose,gait(x,y,h=h),sm(q,.6,1))
-  drawpose(pose,off=4,tilt=.1,bends=(1,1))
-  spark(P(x0,y0),t-a,10,i,glowcolor(i),66)
+ def bound(idx,q):
+  a=plant(idx,1);b=plant(idx+1,0)
+  h=34+(.5*abs(top[idx][1]-top[idx+1][1]))
+  hip=ler(a[0],b[0],q)-4j*h*q*(1-q)
+  sh=hip+down(166-6*sin(pi*q),37)
+  legs=[];hands=[];sl=[]
+  for j in (0,1):
+   lead=(j!=idx%2)
+   v=a[2][j]-a[0];w=b[2][j]-b[0]
+   legs.append(hip+(bez(v,flex(78,-25),flex(60,2),w,q) if lead else bez(v,flex(-14,-52),flex(-2,-92),w,q)))
+   aa=a[3][j]-a[1];bb=b[3][j]-b[1]
+   hands.append(sh+bez(aa,swing(-61,6) if lead else swing(47,129),swing(-60,14) if lead else swing(38,120),bb,q))
+   sl.append(ler(a[4][j],b[4][j],q)+(.08 if lead else .42)*sin(pi*q))
+  return hip,sh,legs,hands,sl
+ def skid(u):
+  # Heel slips, free leg shoots forward, then the runner compresses for takeoff.
+  drift=keys(u,(0,10),(.39,-24),(.68,-15),(1,-10))
+  drop=sin(pi*u)**2
+  hip=P(-13+26*u-22*drop,622-63+28*drop)
+  sh=hip+down(166+55*drop,37)
+  legs=[hip+flex(32+47*drop,-40+60*drop),P(drift,619+drift*drift/88)]
+  hands=[sh+swing(50,107),sh+swing(-85,-37)]
+  return blendpose(plant(3,u),(hip,sh,legs,hands,[.03,.2]),sm(u,0,.39)*(1-sm(u,.69,1)))
+ if t<ts[0]:
+  x=-310+62*t/.42
+  drawpose(blendpose(gait(x,692,origin=-248),plant(0,0),sm(t,.21,.42)))
+  return
+ if t>=ts[-1]:
+  x=222+(t-ts[-1])*162
+  drawpose(blendpose(plant(6,ramp(t,5.58,5.85)),gait(x,692,origin=222),sm(t,5.62,5.88)))
+  return
+ i=sum(t>=a for a in ts)-1
+ x0,y0=top[i]
+ a,b=ts[i:i+2]
+ toe=a+(.85 if i==3 else .212)
+ if t<toe:
+  u=ramp(t,a,toe)
+  pose=skid(u) if i==3 else plant(i,u)
+  if i==3:spark(P(-15,626),t-2.72,20,1)
+ else:pose=bound(i,ramp(t,toe,b))
+ shadow(P(x0,y0),26,.56*(1-sm(t,toe-.04,toe+.12)))
+ drawpose(pose,off=4,tilt=.1,bends=(1,1))
+ spark(P(x0,y0),t-a,10,i,glowcolor(i),66)
 def glowcolor(i):return ice if i%2 else gold
 def climb(x,y,dist,m=False,phase0=0,loss=0,pose=False):
- # Every hand stays fixed at its rung through the loaded half-cycle
- ph=dist/64+phase0
+ # Hand-over-hand rope lock. The upper grip stays at a constant world height
+ # for a complete transfer. The foot travels 18 to 59 px below the pelvis.
+ span=42
+ ph=dist/span+phase0
  shift=sin(ph*pi)
- sh=P(x-26+4*shift-loss*19,y-93+3*cos(ph*tau)+loss*11)
- hip=sh+P(-8-6*cos(ph*pi),35)
+ sh=P(x-27+3*shift-loss*9,y-96+1.7*cos(ph*tau)+loss*6)
+ hip=sh+down(-14-6*cos(ph*pi),37)
  hands=[];feet=[]
  for i in range(2):
   u=(ph+i)%2
-  reach=64*(u-sm(u,1,2)*2)-42
-  hands.append(P(x-17*arc(u,1,2),y-93+reach))
-  k=(ph+i+.28)%2
-  feet.append(P(x-8-19*arc(k,1,2),y-59+64*(k-2*sm(k,1,2))-7))
- if loss: hands[1]=ler(hands[1],sh-34+25j,loss)
- hands=[sh+(w-sh)*min(1,55/max(.1,abs(w-sh))) for w in hands]
- if pose:return hip,sh,feet,hands,[.36,.26]
- body(hip,sh,feet,hands,m,False,off=1,dx=-18,bends=(1,1),tilt=.08*shift,slant=[.36,.26])
+  reach=span*(u-sm(u,1,2)*2)-39
+  hands.append(P(x-10*arc(u,1,2)**2,y-96+reach))
+  k=(ph+i+.13)%2
+  feet.append(P(x-9-12*arc(k,1,2)**2,y-60+span*(k-2*sm(k,1,2))+17))
+ if loss:hands[1]=ler(hands[1],sh-29+39j,loss)
+ if pose:return hip,sh,feet,hands,[.34,.28]
+ body(hip,sh,feet,hands,m,False,off=1,dx=-18,bends=(1,1),tilt=.055*shift,slant=[.34,.28])
 def elevator(y,stopped):
  x=-114
  col=red if stopped else gold
@@ -459,6 +557,96 @@ def summit(u):
   for i in range(34):
    a=(u*.57+i*.613)%1
    dot(P(193+sin(i*56)*85,y-a*220),.6+i%3*.38,0xffebad,k*(1-a))
+def breakdown(t,y):
+ # Feet always stay on the lift after the fall. A weight shift onto both
+ # knees frees the hands to reach for the bag, then cradle the head.
+ settle=sm(t,9.42,9.91)
+ reach=arc(t,9.52,10.63)
+ look=sm(t,10.23,10.94)*(1-sm(t,11.18,12.01))
+ cover=sm(t,10.97,11.77)
+ bow=sm(t,11.47,12.68)
+ shiver=(2.8*arc(t,12.81,13.13)+2.25*arc(t,13.23,13.52)+1.4*arc(t,13.79,14.06))
+ knock=arc(t,9.43,9.83)
+ hip=P(-125-10*settle+12*reach-5*bow,y-35+8*settle+6*knock-6*look+6*bow)
+ angle=136-20*knock-16*reach+34*look-17*bow+4*shiver
+ sh=hip+down(angle,37)
+ head_angle=143-35*knock-20*reach+36*look-71*bow
+ skull=sh+down(head_angle,19)
+ feet=[P(-149,y-4),P(-166,y-5)]
+ knees=[P(-114,y-4),P(-132,y-5)]
+ palms=[P(-69+33*reach,y-4-23*reach),P(-94,y-4)]
+ palms[0]=ler(palms[0],sh+swing(40,72),look)
+ palms[1]=ler(palms[1],sh+swing(-14,26),look)
+ # Realise the lead is gone, lift both hands on arcs and fold forward.
+ goal=[skull+down(head_angle+34,12),skull+down(head_angle-55,12)]
+ arms=[];elbows=[]
+ for i in range(2):
+  k=sm(t,10.99+.20*i,11.69+.2*i)
+  v=bez(palms[i],sh+47+17j,sh+42-18j,goal[i],k)
+  hand=sh+(v-sh)*min(1,53.7/max(.1,abs(v-sh)))
+  arms.append(hand)
+  el=joint(sh,hand,27,1)
+  folded=sh+down(75-45*i-31*bow,27)
+  elbows.append(ler(el,folded,k))
+ return (hip,sh,feet,arms,[.0,.0]),knees,elbows,head_angle,cover
+
+def defeat(t,y):
+ throw=sm(t,5.64,6.19);drop=max(t-9.62,0)
+ bag=P(-125+55*throw,y-55+22*throw-23*arc(t,5.63,6.14)-7*arc(t,6.15,6.33))
+ # The case gets knocked off the lift. He reaches a fraction too late.
+ bag+=P(119*min(1.2,drop),-12*arc(drop,0,.29)+552*max(0,drop-.2)**2)
+ if drop<1.48:
+  spr(case,bag,.5,.28*arc(t,5.6,6.17)+drop*3.9,anchor=(55,22))
+ for j in range(10):
+  v=t-5.68-j*.038
+  if 0<v<1.88:bill(P(-91+v*(54+9*j),y-89-v*(194-8*j)+v*v*191+sin(v*9+j)*7),v*5+j,sat(1.88-v))
+  v=drop-.19-j*.014
+  if 0<v<1.14:bill(P(-42+v*(69+11*j),y-15-v*(132-26*j)+v*v*413),v*7+j,sat(1.13-v))
+ spark(P(-73,y-6),t-6.18,11)
+ spark(P(-119,y-4),t-9.43,28,3)
+ spark(P(-49,y-7),drop-.14,12,6)
+ if t<6.36:
+  p=sm(t,5.68,6.21)
+  hip=P(-114-23*p,y-67+14*arc(t,5.67,6.22));sh=hip+down(178-26*arc(t,5.68,6.21),37)
+  right=bez(sh+30+5j,sh+41-28j,sh+36+4j,P(-114,y-132),p)
+  grip=ler(bag,sh+21+16j,sm(t,5.82,6.15))
+  pos=(hip,sh,[P(-126,y-3),P(-104,y-3)],[grip,right],[0,0])
+  drawpose(blendpose(pos,climb(-114,y,0,True,pose=True),sm(t,6.01,6.36)),m=True,dx=-18*p,bends=(1,1))
+  return
+ # Grip fails twice. Keep the feet scrambling while the whole body slides.
+ def effort(u):
+  height=keys(u,(6.36,0),(6.81,56),(7.02,63),(7.44,111),(7.54,111),(7.89,26),(8.27,64),(8.42,65),(8.74,87),(8.88,87))
+  phase=keys(u,(6.36,0),(6.81,56),(7.02,63),(7.44,111),(7.89,111),(8.27,149),(8.42,150),(8.74,172))
+  p=climb(-114,y-height,phase,True,pose=True)
+  shake=arc(u,7.28,7.75)+arc(u,8.33,8.96)
+  hip,sh,feet,hands,sl=p
+  hip+=shake*P(2*sin(u*57),2*cos(u*50))
+  sh+=shake*P(1.82*cos(u*57),1.48*sin(u*50))
+  fail=arc(u,7.43,7.99)
+  feet[0]=ler(feet[0],hip+flex(-13,-60),fail)
+  feet[1]=ler(feet[1],hip+flex(39,-1),fail)
+  hands[1]=ler(hands[1],sh+swing(-46,25),fail)+27*sin(pi*fail)
+  return hip,sh,feet,hands,sl
+ spark(P(-114,y-221),t-7.46,12)
+ spark(P(-114,y-203),t-8.85,17)
+ if t<8.8:
+  drawpose(effort(t),m=True,dx=-18)
+ elif t<9.43:
+  u=ramp(t,8.8,9.43)
+  start=effort(8.8);end=breakdown(9.43,y)[0]
+  # Lose one hand, then both. Knees hit first and the palms brace.
+  p=blendpose(start,end,u*u)
+  hip,sh,feet,hands,sl=p
+  for i in (0,1):
+   a=sm(u,.04*i,.49+.07*i)*(1-sm(u,.62,.99))
+   w=sh+(swing(94,154) if not i else swing(-95,-43))
+   hands[i]=ler(hands[i],w,a)
+   feet[i]=ler(feet[i],hip+(flex(21,-32) if i==0 else flex(-5,-62)),a)
+  drawpose(p,m=True,dx=-18,bow=171-29*u)
+ else:
+  p,k,e,b,h=breakdown(t,y)
+  drawpose(p,m=True,bow=b,cover=h,dx=-18,elbows=e,knees=k)
+
 def tower_race(t):
  # Absolute height, common camera. The lift stops on the first bass hit.
  y=442-732*sm(t,-.12,5.25)+18*arc(t,5.25,5.56)-7*arc(t,5.56,5.83)
@@ -477,32 +665,7 @@ def tower_race(t):
    k=(t*2.3+i*.125)%1
    if t<5.25:line(P(-178-i*3,y+60+k*92),P(-178-i*3,y+69+k*117),1.4,gold,(1-k)*.74)
  else:
-  p=sm(t,5.68,6.2);bag=P(-127+48*p,y-46+14*p-24*arc(t,5.68,6.2))
-  spr(case,bag,.5,.15*arc(t,5.68,6.25),anchor=(55,22))
-  for j in range(9):
-   v=(t-5.63-j*.068)
-   if 0<v<2.17:bill(P(-84+v*(50+7*j),y-104-v*(172-9*j)+v*v*159+sin(v*9+j)*9),v*4+j,sat(2.1-v))
-  if t<6.23:
-   hip=P(-114-24*p,y-67);sh=hip+P(4,-37)
-   grip=ler(bag,sh-7+23j,sm(t,5.91,6.1))
-   pose=(hip,sh,[hip-14+64j,hip+10+64j],[grip,ler(sh+26+7j,P(-114,y-134),p)],[0,0])
-   drawpose(blendpose(pose,climb(-114,y,0,True,pose=True),sm(t,5.94,6.23)),m=True,dx=-18*p,bends=(1,1))
-  elif t<9.31:
-   climb_amt=keys(t,(6.23,0),(7.44,111),(7.87,26),(8.72,91),(9.31,0))
-   climb(-114,y-climb_amt,climb_amt,True,0,arc(t,8.8,9.42))
-   spark(P(-114,y-climb_amt-112),t-7.46,11);spark(P(-114,y-climb_amt-112),t-8.76,15)
-  else:
-   p=sm(t,9.31,9.68)
-   q=sm(t,10.18,11.53)
-   hip=P(-145,y-62+p*23);sh=hip+P(9+15*p+11*q,-35+6*p+16*q+sin(t*5)*1.8)
-   f1=P(-114,y-4);f2=P(-165,y-3)
-   arms=[ler(P(-114,y-105),P(-110,y-18),p),ler(P(-114,y-128),P(-75,y-26),p)]
-   end=(hip,sh,[f1,f2],arms,[0,0])
-   start=climb(-114,y,0,True,loss=.45,pose=True)
-   pose=blendpose(start,end,p)
-   knees=[ler(joint(start[0],start[2][i],34,-1),z,p)for i,z in enumerate([P(-119,y-32),P(-138,y-6)])]
-   drawpose(pose,m=True,off=q*11,dx=-25,knees=knees,bends=(1,1))
-   spark(P(-135,y-3),t-9.48,22,1)
+  defeat(t,y)
  # Pull up, plant a knee, stand, then enter the doorway
  if t<10.22:
   base=715-594*(.23*ramp(t,0,5.25)+.77*sm(t,-.44,6.25)/sm(5.25,-.44,6.25)) if t<5.25 else 121-607*(.53*ramp(t,5.25,10.22)+.47*sm(t,5.25,10.22))
@@ -512,10 +675,10 @@ def tower_race(t):
   hip=ler(P(68,-545),P(89,-602),q);hip=ler(hip,P(124,-673),a)
   sh=ler(hip+P(9,-36),hip+P(30,-22),arc(t,10.21,11.29))
   feet=[ler(hip+23+54j,P(141,-615),sm(t,10.56,11.18)),ler(hip-18+47j,P(105,-615),a)]
-  hands=[ler(P(106,-613),sh+29+34j,a),ler(P(118,-613),sh-17+47j,a)]
+  hands=[ler(P(133,-613),sh+29+34j,a),ler(P(148,-613),sh-17+47j,a)]
   p=blendpose(climb(105,-486,1201,pose=True),(hip,sh,feet,hands,[0,.36*(1-a)]),sm(t,10.22,10.61))
   x=124+91*sm(t,11.34,13.89)
-  p=blendpose(p,gait(x,-612,40),sm(t,11.33,11.73))
+  p=blendpose(p,gait(x,-612,40,origin=124),sm(t,11.33,11.73))
   c.push_group();drawpose(p,dx=-48,nam=1-sm(t,12.54,13.19));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,12.67,13.83))
   glow(P(199,-697),124,0xfff3ca,.78*sm(t,12.3,13.94),1.3)
 cuts=(0,5.25,11.25,17.25,23.25,37.5)
@@ -529,11 +692,14 @@ def frame(n):
  if stage==4:
   CY=keys(t,(0,0),(.65,-9),(5.25,-554),(8.98,-874),(10.92,-988),(14.25,-988))
   CX=keys(t,(0,0),(6,0),(9.81,2),(12.9,34))
-  ZOOM=1+.076*arc(t,5.25,9.75)+.06*sm(t,11.48,14.25)
- for at in (1.02,3.85,7.73,16.03,19.78,28.5,32.73,34.5):
+  focus=sm(t,8.14,9.61)*(1-sm(t,9.98,11.36))
+  CX=ler(CX,-38,focus)
+  CY=ler(CY,-885,focus)
+  ZOOM=1+.06*arc(t,5.25,9.75)+.07*sm(t,11.48,14.25)+.34*focus
+ for at in (1.02,3.85,7.73,16.03,19.78,28.5,32.68,34.5):
   dt=T-at
   if 0<=dt<.4:
-   scale=1 if at!=28.5 else 2.4
+   scale=.58 if at!=28.5 else 1.75
    CX+=scale*2.7*sin(dt*100)*exp(-dt*9);CY+=scale*3.9*sin(dt*79)*exp(-dt*9)
    ZOOM+=.022*scale*arc(dt,0,.31)
  surf=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(surf)
@@ -562,7 +728,7 @@ if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in (6,65,166,338,455,508,746,858,925,958,1116,1208,1320,1440,1600,1708,1825,1912,2008,2076,2138,2200):
+  for i in (13,47,76,126,174,208,261,382,405,430,453,485,657,840,924,956,1098,1132,1213,1304,1438,1507,1795,1847,1861,1925,1942,1964,1987,2003,2017,2052,2078,2101,2136,2163,2199):
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
