@@ -1,0 +1,73 @@
+name: WILLFORGE | 37.5s native review
+run-name: Money vs Hard Work • 2250 frames • 60fps
+on:
+  push:
+    branches: [willforge-money-hard-work-film-r01]
+    paths: ['film/race.py', '.github/workflows/forge-race.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  motion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: film
+      - uses: actions/download-artifact@v4
+        with:
+          name: WF-Blender-scene-layers
+          path: out
+          run-id: 50327813283
+          github-token: ${{ github.token }}
+      - name: Set up compositor and encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-cairo ffmpeg fonts-open-sans
+      - name: Test key poses on all sets
+        run: /usr/bin/python3 film/race.py test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QA-poses
+          path: review/*.png
+          retention-days: 2
+      - name: Animate, light and encode
+        run: |
+          set -eu
+          /usr/bin/python3 film/race.py 0 675 &
+          p1=$!
+          /usr/bin/python3 film/race.py 675 1395 &
+          p2=$!
+          /usr/bin/python3 film/race.py 1395 2250 &
+          p3=$!
+          wait "$p1"
+          wait "$p2"
+          wait "$p3"
+      - name: Verify all ranges and assemble
+        run: |
+          python3 - <<'PY'
+          import json,glob,os
+          n=0
+          with open('list.txt','w') as f:
+              for file in sorted(glob.glob('part*.json')):
+                  p=json.load(open(file))
+                  assert p['first']==n and p['commit']==os.environ['GITHUB_SHA']
+                  n+=len(p['raw'])
+                  assert p['stop']==n
+                  print('file '+file[:-5]+'.mp4',file=f)
+          assert n==2250
+          PY
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy -movflags +faststart picture.mp4
+          frames=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 picture.mp4)
+          test "$frames" = 2250
+          sha256sum picture.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WILLFORGE-Picture-Only-540p60
+          path: |
+            picture.mp4
+            part*.json
+          retention-days: 14
+          compression-level: 0
