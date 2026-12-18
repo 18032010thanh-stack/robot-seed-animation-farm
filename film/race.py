@@ -69,7 +69,11 @@ def label(p,m=False,a=1,dx=0):
  name='MONEY' if m else 'HARD WORK'
  x,y=xy(p)
  x=min(260-(55 if m else 85),max(-260+(55 if m else 85),(x+dx-CX)*ZOOM))+270
- y=max(85,min(815,(y-CY-43-480)*ZOOM+480))
+ lift=43
+ if not m and stage==1:lift=80
+ if not m and stage==0:lift+=16*arc(T,.72,3.64)
+ if not m and stage==4 and T>33:x=ler(x,min(x,270+(112-CX)*ZOOM-79),sm(T,33,34.4))
+ y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
 def txt(name,x,y,a=1,size=20,space=2,shade=True):
  c.select_font_face('Open Sans',C.FONT_SLANT_NORMAL,C.FONT_WEIGHT_BOLD);c.set_font_size(size)
@@ -151,12 +155,19 @@ def body(hip,should,feet,hands,m=False,bag=False,off=0,tilt=0,bends=(-1,1),slant
   c.save();c.translate(*xy(headpos));c.rotate(tilt-.12);curve(-11.4-1.1j,-4+1.4j,6+1j,11.4-.65j,4.65,0x135cf8);c.restore()
  if bag:spr(case,hands[0]-2j,.5,.046*sin(T*7),anchor=(55,22))
  label(headpos,m,nam,dx)
-def idle(x,y,t,flight=0,reach=0,walk=0):
- hip=P(x,y-68-1.15*sin(t*4)-abs(walk)*2);sh=hip+P(1+3*walk,-37)
- feet=[P(x-12-walk*14,y-3-flight*6),P(x+10+walk*14,y-3-flight*10)]
+def idle(x,y,t,flight=0,reach=0,walk=None):
+ hip=P(x,y-68-1.15*sin(t*4));sh=hip+P(1,-37)
+ feet=[P(x-12,y-3),P(x+10,y-3)]
+ if walk!=None:
+  hip=P(x,y-62-2*sin(pi*x/41)**2)
+  sh=hip+P(3,-37)
+  feet=[]
+  for i in range(2):
+   q=(x/41+i+.5)%2
+   feet.append(P(x+(.5-q+2*sm(q,1,2))*41,y-3-14*arc(q,1,2)))
  hands=[sh+P(-13+4*sin(3*t),48),sh+P(29+reach*22,6+4*sin(t*4)-reach*12)]
  if flight:
-  feet=[hip-23+57j,hip+9+53j]
+  feet=[ler(feet[0],hip-23+57j,flight),ler(feet[1],hip+9+53j,flight)]
  if not flight:shadow(P(x,y+1))
  body(hip,sh,feet,hands,True,True,bends=(1,1))
  p=hands[1]-6j
@@ -205,7 +216,7 @@ def scene1(t):
   if t<1.3:spark(P(end,377),.06+(t%.10),12,int(t*9))
  x=keys(t,(0,-232),(1.02,-164),(3.93,200),(5.55,314))
  y=380-33*sm(t,.18,.87)+33*sm(t,3.94,5.3)-1.65*sin(6*t)
- if t<4.94:platform(x,y)
+ platform(x,y)
  idle(x,y,t,reach=arc(t,0,.67))
  pay(P(-196,258),t-.028)
  for j in range(5):
@@ -262,22 +273,20 @@ def scene2(t):
   else:wire(o,q-11j)
   hub(o,8);dot(q,12,0x101930,1,5.4);dot(q,12,gold,1,3.2);glow(q,24,gold,.13)
  def traverse(t):
-  p=min(4.4,max(0,(t-.59)/.89));i=min(int(p),4);q=p-i
-  a=grip(i,t);b=grip(min(4,i+1),t)
-  d=33*cos(pi*q)
-  if i==4:d=32-64*sm(t,4.15,4.74)
-  missed=arc(t,2.48,3.08)
-  sh=a+P(-d,39+12*sin(pi*q)+9*missed)
-  if i<4:sh+=P((b-a).real*.186*sm(q,.32,1),0)
-  hip=sh+P(-13*cos(q*pi),35)
-  feet=[hip+P(-42*cos(pi*q),41+9*sin(q*tau)),hip+P(34*cos(pi*q),38-13*sin(pi*q))]
-  prev=grip(max(0,i-1),t) if i else sh-39+24j
-  if i==4:b=sh+44-12j
-  free=ler(prev,sh+P(-23,31),sm(q,.02,.39))
-  free=ler(free,b,sm(q,.39,.98))
-  if i==4:free=ler(prev,sh+43-23j,sm(t,4.15,4.71))
-  hands=[a,free]
-  if i%2:hands.reverse();feet.reverse()
+  p=max(0,(t-.59)/.89);i=min(4,int(p));q=p-i
+  if i==4:q=ramp(t,4.15,4.74)
+  a=grip(i,t);prev=grip(i-1,t) if i else a-77
+  b=grip(i+1,t) if i<4 else a+73
+  dip=arc(t,2.48,3.16)
+  sh=ler((a+prev)/2,(a+b)/2,q)+P(0,25+21*sin(pi*q)+4*dip)
+  hip=sh+P(-10*cos(p*pi),35)
+  feet=[hip+P(-43*cos(pi*p),39+10*sin(p*tau)),hip+P(36*cos(pi*p),40-12*sin(p*tau))]
+  if i==0:prev=a-78+31j
+  if i==4:b=a+74-3j
+  free=ler(prev,sh+P(-14,31),sm(q,0,.42))
+  free=ler(free,b,sm(q,.42,1))
+  hands=[a,free] if i%2==0 else [free,a]
+  hands=[sh+(w-sh)*min(1,54/max(.1,abs(w-sh))) for w in hands]
   return hip,sh,feet,hands,[.32,.76]
  if t<.59:
   q=t/.59;p=blendpose(gait(-292+71*q,690),traverse(.59),q)
@@ -311,14 +320,14 @@ def scene3(t):
  pay(-68+251j,t-.44,4);spark(P(-42,308),t-.84,13)
  h=keys(t,(0,0),(1.13,0),(1.8,33),(2.07,20),(2.67,65),(2.93,55),(3.51,108),(4.04,106),(4.57,43),(4.79,0))
  gate(49,y,h,0)
- grip=keys(t,(0,543),(1.1,543),(1.8,601),(2.07,548),(2.67,605),(2.93,557),(3.51,626),(3.72,627),(4.4,523))
+ grip=keys(t,(0,592),(1.1,592),(1.8,627),(2.07,592),(2.67,625),(2.93,592),(3.51,632),(3.72,632),(4.4,536))
  wire(P(-33,grip),P(-33,y-215));curve(P(-33,y-215),P(-28,y-241),P(44,y-241),P(49,y-215),4,0xa4b4ce)
  hub(P(-33,y-215),10);dot(P(-33,grip),5,gold)
  for time in [1.79,2.69,3.48,4.78]:spark(P(48,y-h-4),t-time,15,2)
  def pull(t):
-  f=(grip-543)/84
-  hip=P(-71-8*f,y-60+12*f);sh=hip+P(10-22*f,-36+3*f)
-  return hip,sh,[-108+695j,-48+695j],[P(-33,grip-8),P(-33,grip-29)],[0,0]
+  f=(min(632,max(grip,592))-592)/40
+  hip=P(-68-6*f,y-60+12*f);sh=hip+P(12-20*f,-36+3*f)
+  return hip,sh,[-108+695j,-48+695j],[P(-33,max(592,grip)-6),P(-33,max(592,grip)-26)],[0,0]
  if t<1.1:
   p=blendpose(gait(-233+149*t,y),pull(t),sm(t,.67,1.1))
   drawpose(p,dx=-31)
@@ -328,7 +337,7 @@ def scene3(t):
   hip=P(x,y-17);sh=hip+33-13j
   dive=hip,sh,[hip-62+12j,hip-59-4j],[sh+45+24j,sh+51-6j],[.08,.22]
   p=blendpose(pull(3.67),dive,sm(t,3.67,4.08));p=blendpose(p,gait(x,y),sm(t,4.59,4.99))
-  shadow(P(x,y),68);drawpose(p,off=14,dx=-52 if t<4.45 else 22,tilt=.29)
+  shadow(P(x,y),68);drawpose(p,off=14,dx=-52+74*sm(t,4.3,4.64),tilt=.29)
   if 4<t<4.84:spark(hip-42+15j,.06+t%.08,7,int(t*20))
  else:run(174+132*(t-4.99),y)
 def scene4(t):
@@ -348,7 +357,7 @@ def scene4(t):
    for i in range(6):
     q=(i*.174+t*3)%1
     line(p+v*q*1.65-3*sin(i*8),p+v*(q*1.65+.07),1.4,gold,1-q)
- idle(x,y,t,flight=int(.15<t<5.58))
+ idle(x,y,t,flight=power)
  floor(-225,225,755)
  top=[(-235,692),(-151,648),(-76,634),(0,622),(76,634),(151,648),(235,692)]
  for j,(xx,yy) in enumerate(top[1:-1]):
@@ -369,26 +378,31 @@ def scene4(t):
  if i==3:a=3.36
  q=ramp(t,a,b);x=ler(x0,x1,q);y=ler(y0,y1,q)
  h=sin(pi*q)*(43 if i!=3 else 57)
+ def step(u,idx,x,y,h):
+  hip=P(x,y-61-h);sh=hip+P(16,-34)
+  sw=cos(pi*(idx+u))
+  hands=[sh+P(-37*sw,13+16*sw+17*abs(sin(pi*u))),sh+P(37*sw,13-16*sw+17*abs(sin(pi*u)))]
+  legs=[hip+P(-43*sin(pi*u)-3*sw,58-33*sin(pi*u)),hip+P(26*sin(pi*u)+3*sw,58-16*sin(pi*u))]
+  sl=[1.25*sin(pi*u),.15]
+  if idx%2:legs.reverse();sl.reverse()
+  return hip,sh,legs,hands,sl
  if i==3 and t<3.36:
   u=ramp(t,2.53,3.36)
-  x=-25*sin(pi*u);y=622+7*sin(pi*u);p=arc(t,2.53,3.36)
+  x=-25*sin(pi*u);y=622+7*sin(pi*u);p=sin(pi*u)
   hip=P(x,y-60+31*p);sh=hip+P(14-45*p,-34+19*p)
   feet=[P(x+4,y-3),P(x-14+42*p,y-11-39*p)]
-  hands=[sh+P(-39,-25*p),sh+P(38,-36*p)]
-  body(hip,sh,feet,hands,off=2,tilt=-.53*p,bends=(1,-1));spark(P(x,624),t-2.53,18)
+  hands=[sh+P(38,-36*p),sh+P(-39,-25*p)]
+  pose=blendpose(step(0,3,0,622,0),(hip,sh,feet,hands,[0,0]),sm(p,0,.64))
+  drawpose(pose,off=4-2*p,tilt=-.53*p,bends=(1,-1));spark(P(x,624),t-2.53,18)
  else:
   h-=7*arc(q,0,.22)
-  # Each step transfers weight onto the next roller
-  hip=P(x,y-61-h);sh=hip+P(16,-34)
-  back=hip+P(-43*sin(pi*q)-3,58-33*sin(pi*q))
-  front=hip+P(26*sin(pi*q)+4,58-16*sin(pi*q))
-  hands=[sh+P(41,-12+sin(q*tau)*11),sh+P(-39,26)]
-  legs=[back,front];sl=[1.25*sin(pi*q),.23]
-  if i%2:legs.reverse();hands.reverse();sl.reverse()
-  body(hip,sh,legs,hands,off=4,tilt=.1,bends=(1,1),slant=sl)
+  pose=step(q,i,x,y,h)
+  if i==0:pose=blendpose(gait(x,y,h=h),pose,sm(q,0,.42))
+  if i==5:pose=blendpose(pose,gait(x,y,h=h),sm(q,.6,1))
+  drawpose(pose,off=4,tilt=.1,bends=(1,1))
   spark(P(x0,y0),t-a,10,i,glowcolor(i),66)
 def glowcolor(i):return ice if i%2 else gold
-def climb(x,y,dist,m=False,phase0=0,loss=0):
+def climb(x,y,dist,m=False,phase0=0,loss=0,pose=False):
  # Every hand stays fixed at its rung through the loaded half-cycle
  ph=dist/64+phase0
  shift=sin(ph*pi)
@@ -402,6 +416,8 @@ def climb(x,y,dist,m=False,phase0=0,loss=0):
   k=(ph+i+.28)%2
   feet.append(P(x-8-19*arc(k,1,2),y-59+64*(k-2*sm(k,1,2))-7))
  if loss: hands[1]=ler(hands[1],sh-34+25j,loss)
+ hands=[sh+(w-sh)*min(1,55/max(.1,abs(w-sh))) for w in hands]
+ if pose:return hip,sh,feet,hands,[.36,.26]
  body(hip,sh,feet,hands,m,False,off=1,dx=-18,bends=(1,1),tilt=.08*shift,slant=[.36,.26])
 def elevator(y,stopped):
  x=-114
@@ -446,7 +462,7 @@ def summit(u):
 def tower_race(t):
  # Absolute height, common camera. The lift stops on the first bass hit.
  y=442-732*sm(t,-.12,5.25)+18*arc(t,5.25,5.56)-7*arc(t,5.56,5.83)
- if t<4.48:floor(-363,5,446,1)
+ floor(-363,5,446,1)
  floor(19,395,715)
  summit(t)
  beam(P(-302,-708),P(110,-708),0x67778b,6)
@@ -468,7 +484,9 @@ def tower_race(t):
    if 0<v<2.17:bill(P(-84+v*(50+7*j),y-104-v*(172-9*j)+v*v*159+sin(v*9+j)*9),v*4+j,sat(2.1-v))
   if t<6.23:
    hip=P(-114-24*p,y-67);sh=hip+P(4,-37)
-   body(hip,sh,[hip-14+64j,hip+10+64j],[bag,ler(sh+26+7j,P(-114,y-134),p)],True,bends=(1,1))
+   grip=ler(bag,sh-7+23j,sm(t,5.91,6.1))
+   pose=(hip,sh,[hip-14+64j,hip+10+64j],[grip,ler(sh+26+7j,P(-114,y-134),p)],[0,0])
+   drawpose(blendpose(pose,climb(-114,y,0,True,pose=True),sm(t,5.94,6.23)),m=True,dx=-18*p,bends=(1,1))
   elif t<9.31:
    climb_amt=keys(t,(6.23,0),(7.44,111),(7.87,26),(8.72,91),(9.31,0))
    climb(-114,y-climb_amt,climb_amt,True,0,arc(t,8.8,9.42))
@@ -479,7 +497,11 @@ def tower_race(t):
    hip=P(-145,y-62+p*23);sh=hip+P(9+15*p+11*q,-35+6*p+16*q+sin(t*5)*1.8)
    f1=P(-114,y-4);f2=P(-165,y-3)
    arms=[ler(P(-114,y-105),P(-110,y-18),p),ler(P(-114,y-128),P(-75,y-26),p)]
-   body(hip,sh,[f1,f2],arms,True,off=q*11,dx=-25,knees=[P(-119,y-32),P(-138,y-6)],bends=(1,1))
+   end=(hip,sh,[f1,f2],arms,[0,0])
+   start=climb(-114,y,0,True,loss=.45,pose=True)
+   pose=blendpose(start,end,p)
+   knees=[ler(joint(start[0],start[2][i],34,-1),z,p)for i,z in enumerate([P(-119,y-32),P(-138,y-6)])]
+   drawpose(pose,m=True,off=q*11,dx=-25,knees=knees,bends=(1,1))
    spark(P(-135,y-3),t-9.48,22,1)
  # Pull up, plant a knee, stand, then enter the doorway
  if t<10.22:
@@ -491,7 +513,7 @@ def tower_race(t):
   sh=ler(hip+P(9,-36),hip+P(30,-22),arc(t,10.21,11.29))
   feet=[ler(hip+23+54j,P(141,-615),sm(t,10.56,11.18)),ler(hip-18+47j,P(105,-615),a)]
   hands=[ler(P(106,-613),sh+29+34j,a),ler(P(118,-613),sh-17+47j,a)]
-  p=(hip,sh,feet,hands,[0,.36*(1-a)])
+  p=blendpose(climb(105,-486,1201,pose=True),(hip,sh,feet,hands,[0,.36*(1-a)]),sm(t,10.22,10.61))
   x=124+91*sm(t,11.34,13.89)
   p=blendpose(p,gait(x,-612,40),sm(t,11.33,11.73))
   c.push_group();drawpose(p,dx=-48,nam=1-sm(t,12.54,13.19));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,12.67,13.83))
