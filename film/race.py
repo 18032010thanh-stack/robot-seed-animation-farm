@@ -72,7 +72,7 @@ def label(p,m=False,a=1,dx=0):
  lift=43
  if not m and stage==1:lift=80
  if not m and stage==0:lift+=16*arc(T,.72,3.64)
- if not m and stage==4 and T>33:x=ler(x,min(x,270+(112-CX)*ZOOM-79),sm(T,33,34.4))
+ if not m and stage==4 and T>55.5:x=ler(x,min(x,270+(112-CX)*ZOOM-79),sm(T,55.5,56.9))
  y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
 def txt(name,x,y,a=1,size=20,space=2,shade=True):
@@ -365,6 +365,161 @@ def scene2(t):
   drawpose(p,bends=(-1+2*sm(q,.09,.48),1))
  else:run(248+114*(t-5.39),690,h=-6*arc(t,5.39,5.63),origin=248)
  spark(P(248,689),t-5.39,12,8,ice)
+# Two-stage pneumatic presses and a telescoping dose cartridge.
+def crash(p,u,seed=1):
+ if not 0<=u<.72:return
+ x,y=xy(p)
+ glow(p,178,0xff8d27,.95*(1-sm(u,0,.25)),.41)
+ rnd=random.Random(seed)
+ for side in (-1,1):
+  spark(p+side*19,u,28,seed+side,0xffb02f,178)
+  for i in range(18):
+   v=P(side*rnd.uniform(48,338),-rnd.uniform(65,230))
+   q=p+side*20+v*u+380j*u*u
+   if q.imag<y:line(q,q-.042*(v+760j*u),rnd.uniform(1,2.5),0xffedac,1-sm(u,.08,.47))
+  for i in range(12):
+   q=p+side*(22+u*rnd.uniform(52,218))-1j*(7+u*rnd.uniform(5,85))
+   glow(q,(10+u*58)*rnd.uniform(.7,1.3),0xc1cede,.28*(1-sm(u,.05,.69)),.52)
+  line(p+side*27,p+side*(30+180*sm(u,0,.28)),2,0xffefe3,1-sm(u,0,.28))
+def piston(x,y,gap,w=74):
+ yy=y-gap
+ for s in (-1,1):
+  xx=x+s*w*.28
+  rect(xx-7,y-277,14,yy-y+243,grad(xx-7,0,xx+7,0,0x273249,0xb7c7d4,0x24354e))
+  line(P(xx,y-271),P(xx,y-226),20,0x202a40)
+  line(P(xx,y-262),P(xx,y-228),4,0x637591)
+ plate(x-w*.61,y-289,w*1.22,30,0x131b2c)
+ for j in (-1,1):hub(P(x+j*w*.42,y-274),9)
+ plate(x-w/2,yy-49,w,48,grad(0,yy-49,0,yy,0x65768a,0x29364b,0x121a2f),5)
+ rect(x-w/2+2,yy-30,w-4,16,0x090f18)
+ for k in range(int(w/14)-1):
+  v=P(x-w/2+4+14*k,yy-15)
+  poly([v,v+7,v+15-14j,v+8-14j],0xffae30)
+ beam(P(x-w/2+4,yy-6),P(x+w/2-4,yy-6),red,3)
+ for j in (-1,1):dot(P(x+j*(w/2-8),yy-39),2,0xbfccda)
+def chase_x(t):
+ return -175*(1-sm(t,-.48,1.68))+222*(max(0,t-7.35)-.32*sm(t,7.35,7.99)) if t<7.35 else (222*(t-7.35)**2/1.28 if t<7.99 else 222*(t-7.67))
+def injector(sh,t):
+ # Hinged service arm swings the cartridge into the upper arm.
+ k=sm(t,2.32,4.29)*(1-sm(t,6.86,7.53))
+ push=sm(t,4.92,6.74)
+ tip=sh-3+6j-P(82,39)*(1-k)
+ angle=.22+.39*(1-k)
+ a=tip-44*vec(angle)
+ b=-157+680j
+ elbow=joint(b,a,81,1)
+ for p,q in [(b,elbow),(elbow,a)]:
+  line(p,q,13,0x0a1427);line(p,q,9,0x485970);line(p,q,4,0x223045)
+ for p in (b,elbow,a):hub(p,9)
+ c.save();c.translate(*xy(tip));c.rotate(angle)
+ line(-15+0j,0j,1.38,0xe2f8ff)
+ plate(-21,-3,9,6,0x91accc,1)
+ plate(-53,-7,34,14,0xd6f7ff,2)
+ rect(-52,-5,32,10,0x081831)
+ rect(-51+29*push,-5,30-29*push,10,0x00d3ff)
+ beam(P(-50+29*push,0),-21+0j,0x00cfff,2)
+ for j in range(7):rect(-24-4*j,-6,.7,2+j%2,0x203353)
+ rect(-56,-10,4,20,0x6c849f);rect(-76+29*push,-2,25,4,0xaabfdd)
+ rect(-51+29*push,-5,3,10,0x607390);plate(-79+29*push,-8,4,16,0xff573a,1)
+ c.restore()
+ if k>.93:glow(tip,17,ice,.4+.48*sin(t*17)**2)
+def pulse(p,t):
+ for u in (t-4.31,t-5.51,t-6.75,t-7.5):
+  if 0<=u<.75:
+   k=1-sm(u,0,.75)
+   dot(p,5+u*(91 if t<6.75 else 420),0x67ecff,k*.91,1+2*k)
+   glow(p,122,ice,.79*k)
+ if 6.75<=t<7.8:
+  r=random.Random(67)
+  for j in range(44):
+   v=vec(j*tau/44)
+   a=(t-6.75)*r.uniform(97,389)
+   line(p+v*a,p+v*(a*1.4+8),1.2,0xd5fdff,1-sm(t,6.75,7.69))
+def boost(t):
+ x=chase_x(t);y=694
+ # Upper lane. Money rides an automatic express rail.
+ z=x+104+53*sin(t*.69)-110*sm(t,16,21)
+ floor(int(x//48)*48-480,int(x//48)*48+528,370,1)
+ for i in range(int(x//240)-2,int(x//240)+3):
+  for j in range(3):
+   a=P(i*240+j*13,399)
+   line(a-6j,a+6,2.4,gold);line(a+6j,a+6,2.4,gold)
+ platform(z,342);idle(z,342,t)
+ for j in range(5):
+  v=P(z-72,342+j*3)
+  line(v,v-30-26*sin(j*71+t*15),1,gold,.58)
+ A=chase_x(13.44);B=chase_x(14.48)
+ floor(int(x//48)*48-480,min(A,int(x//48)*48+528),y)
+ floor(max(B,int(x//48)*48-480),int(x//48)*48+528,y)
+ if abs(x-A)<560:
+  for a in (A,B):
+   rect(a-5,y+3,10,234,0x1c2940);beam(P(a,y+9),P(a,y+161),red)
+  for i in range(3):
+   v=P(A+46+i*69,782)
+   spr(wheel,v,.43,t*4);glow(v,51,red,.42)
+ for at in [9.55,11.09,12.65,17.28,21.93]:
+  xx=chase_x(at)-92
+  if abs(x-xx)>480:continue
+  u=t-at
+  gap=187*(1-ramp(u,-.26,0)**2)+8*arc(u,0,.13)
+  piston(xx,y,gap)
+  if -.79<u<0:
+   glow(P(xx,y-6),65,red,.68+.24*sin(u*32),.32)
+   beam(P(xx-31,y-7),P(xx+31,y-7),red,2.2)
+  crash(P(xx,y-5),u,int(at*9))
+ xx=chase_x(16.12)
+ if abs(xx-x)<460:
+  piston(xx,y,54+131*(1-sm(t,15.28,15.66)),88)
+  spark(P(xx-41,y-55),t-15.66,16)
+ for at in (18.58,20.42):
+  xx=chase_x(at)
+  if abs(xx-x)<460:
+   spr(wheel,P(xx,y-8),.54,-t*6)
+   glow(P(xx,y-15),65,red,.49)
+   spark(P(xx-48,y-8),t-at+.21,12)
+ if t<8:
+  plate(-178,661,40,33,0x232f47)
+  beam(-173+667j,-144+667j,ice)
+  hip=P(-9,y-34+2*sin(5*t))
+  sh=hip+down(127+37*sm(t,2.1,4.1)+15*sm(t,5.6,6.85)-43*sm(t,6.86,7.39),37)
+  knee=(hip,sh,[P(35,y-4),P(-56,y-10)],[sh+swing(-2,62),P(46,y-6)],[.02,.74])
+  knee[3][1]=ler(knee[3][1],sh+swing(23,77),sm(t,1.95,3.05)*(1-sm(t,6.84,7.35)))
+  p=blendpose(gait(x,y),knee,sm(t,.79,1.69)*(1-sm(t,7.28,7.99)))
+  if 1.35<t<7.97:
+   c.push_group()
+   injector(sh,t);c.pop_group_to_source();c.paint_with_alpha(sm(t,1.35,2)*(1-sm(t,7.25,7.97)))
+   glow(sh,96,ice,.52*sm(t,4.25,6.8))
+  shadow(P(x,y),56)
+  drawpose(p,off=12*sm(t,1.1,1.75)*(1-sm(t,5.6,6.78)),tilt=.28*(1-sm(t,2.35,4.5)),nam=1-sm(t,1.8,2.78)+sm(t,7.48,8))
+  if 1.7<t<7.55:
+   f=sm(t,4.33,6.75)
+   line(sh,ler(sh,hip,f),2.7,0x13d9ff,f)
+   glow(sh-1+5j,16,0x4feeff,f)
+   pulse(sh,t)
+  if t>7.35:spark(-33+686j,t-7.39,25,8,ice)
+  return
+ h=0
+ p=gait(x,y)
+ for a,b,high in [(13.32,14.6,151),(18.05,19.11,117),(19.89,20.95,117)]:
+  if a<=t<=b:
+   q=ramp(t,a,b)
+   h=high*4*q*(1-q)
+   p=launch(gait(chase_x(a),y),gait(chase_x(b),y),q,high)
+  spark(P(chase_x(b),y-6),t-b,18,5,ice)
+ slide=sm(t,15.32,15.81)*(1-sm(t,16.47,16.89))
+ if slide:
+  hip=P(x,y-15);sh=hip-33-15j
+  p=blendpose(p,(hip,sh,[hip+64+10j,hip+61+7j],[sh-34+26j,sh+43-4j],[.1,.25]),slide)
+  if slide>.92:spark(hip-23+9j,.055+t%.09,14,int(t*20))
+ if not A<x<B:shadow(P(x,y),44,.65*max(0,1-h/80))
+ sh=p[1]
+ glow(sh,102,0x1a94ff,.38)
+ for i in range(11):
+  k=(t*2.75+i*.127)%1
+  v=sh-25-k*224+1j*(i*9-31+4*sin(t*13+i))
+  line(v,v-43,1.5,ice,.55*(1-k))
+ drawpose(p,off=4,tilt=.1)
+
 def gate(x,y,gap,m):
  col=gold if m else ice
  for dx in [-25,25]:
@@ -381,13 +536,15 @@ def scene3(t):
  floor(-520,540,364,1);floor(-530,541,y)
  gap=172*sm(t,.72,1.42)*(1-sm(t,4.29,4.76))
  gate(49,364,gap,1)
+ crash(49+360j,t-4.76,33)
  plate(-57,303,32,61,0x172034);beam(P(-52,312),P(-30,312))
  txt('$',-41,333,1,17,0)
  x=keys(t,(0,-222),(.83,-108),(1.16,-101),(5.91,312))
  idle(x,364,t,reach=arc(t,.38,1.2),walk=sin(x/13))
  pay(-68+251j,t-.44,4);spark(P(-42,308),t-.84,13)
- h=keys(t,(0,0),(1.13,0),(1.8,33),(2.07,20),(2.67,65),(2.93,55),(3.51,108),(4.04,106),(4.57,43),(4.79,0))
+ h=keys(t,(0,0),(1.13,0),(1.8,33),(2.07,20),(2.67,65),(2.93,55),(3.51,108),(4.04,106),(4.53,83),(4.79,0),(4.87,6),(4.95,0))
  gate(49,y,h,0)
+ crash(49+694j,t-4.79,53)
  grip=keys(t,(0,592),(1.1,592),(1.8,627),(2.07,592),(2.67,625),(2.93,592),(3.51,632),(3.72,632),(4.4,536))
  wire(P(-33,grip),P(-33,y-215));curve(P(-33,y-215),P(-28,y-241),P(44,y-241),P(49,y-215),4,0xa4b4ce)
  hub(P(-33,y-215),10);dot(P(-33,grip),5,gold)
@@ -683,12 +840,13 @@ def tower_race(t):
   p=blendpose(p,gait(x,-612,40,origin=124),sm(t,11.33,11.73))
   c.push_group();drawpose(p,dx=-48,nam=1-sm(t,12.54,13.19));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,12.67,13.83))
   glow(P(199,-697),124,0xfff3ca,.78*sm(t,12.3,13.94),1.3)
-cuts=(0,5.25,11.25,17.25,23.25,37.5)
+cuts=(0,5.25,11.25,17.25,23.25,45.75,60)
 def frame(n):
  global T,stage,CX,CY,ZOOM,labels,c
  T=n/60;stage=sum(T>=t for t in cuts)-1;t=T-cuts[stage];dur=cuts[stage+1]-cuts[stage]
+ if stage>=4:stage=9-stage
  labels=[]
- target=[(146,166),(149,154),(95,160),(140,152),(0,0)][stage]
+ target=[(146,166),(149,154),(95,160),(140,152),(0,0),(0,0)][stage]
  CX=ler(-target[0],target[1],.44*ramp(t,0,dur)+.56*sm(t,0,dur))
  CY=0;ZOOM=1+.038*sin(pi*t/dur)**2
  if stage==4:
@@ -698,17 +856,22 @@ def frame(n):
   CX=ler(CX,-38,focus)
   CY=ler(CY,-885,focus)
   ZOOM=1+.06*arc(t,5.25,9.75)+.07*sm(t,11.48,14.25)+.34*focus
- for at in (1.02,3.85,7.73,16.03,19.78,28.5,32.68,34.5):
+ if stage==5:
+  close=sm(t,1.33,3.85)*(1-sm(t,6.77,8.12))
+  CX=chase_x(t)+ler(53,-22,close)
+  CY=close*(112+14*sm(t,3.2,5.5))-29*arc(t,13.28,14.69)
+  ZOOM=1+close*(1.56+.57*sm(t,3.3,6.6))
+ for at in (1.02,3.85,7.73,16.03,19.78,30,30.75,32.8,34.34,35.9,37.85,38.91,40.53,42.36,44.2,45.18,51,55.18,57):
   dt=T-at
   if 0<=dt<.4:
-   scale=.58 if at!=28.5 else 1.75
+   scale=1.79 if at in (16.03,30,32.8,34.34,35.9,40.53,45.18,51) else .68
    CX+=scale*2.7*sin(dt*100)*exp(-dt*9);CY+=scale*3.9*sin(dt*79)*exp(-dt*9)
    ZOOM+=.022*scale*arc(dt,0,.31)
  surf=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(surf)
  c.set_line_cap(C.LINE_CAP_ROUND);c.set_line_join(C.LINE_JOIN_ROUND)
  background()
  c.save();c.translate(270,480);c.scale(ZOOM,ZOOM);c.translate(-CX,-480-CY)
- [scene1,scene2,scene3,scene4,tower_race][stage](t)
+ [scene1,scene2,scene3,scene4,tower_race,boost][stage](t)
  c.restore()
  for name,x,y,a in labels:txt(name,x,y,a)
  for edge in [0,960]:
@@ -722,15 +885,16 @@ def frame(n):
    for dx in [-302,-270,271,302]:
     rect(x+dx,0,6,960,0x394760 if abs(dx)>300 else 0x060c16)
     for yy in [254,739]:beam(P(x+dx,yy),P(x+dx,yy+35),gold if yy<500 else ice)
- if abs(T-28.5)<.22:rect(0,0,540,960,0xffdb93,.26*max(0,1-abs(T-28.5)/.18))
- if T>37.19:rect(0,0,540,960,0x040712,sm(T,37.19,37.51))
+ if abs(T-30)<.23:rect(0,0,540,960,0xb5faff,.49*max(0,1-abs(T-30)/.23))
+ if abs(T-51)<.22:rect(0,0,540,960,0xffdb93,.26*max(0,1-abs(T-51)/.18))
+ if T>59.69:rect(0,0,540,960,0x040712,sm(T,59.69,60.01))
  surf.flush()
  return surf
 if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in (4,8,12,16,20,24,28,32,240,248,257,265,273,665,691,705,973,1000,1083,1109,1130,1182,1260,1336):
+  for i in [round(60*j) for j in (16.08,24,25,26,27,28.5,29.5,30.1,30.55,31,32.88,36.95,39.36,41.82,44.25,51.1,55.18,59)]:
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'

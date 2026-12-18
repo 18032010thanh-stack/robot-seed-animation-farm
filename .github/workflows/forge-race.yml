@@ -1,5 +1,5 @@
-name: WILLFORGE | 37.5s native review
-run-name: Money vs Hard Work R04 • Lower running stride • 60fps
+name: WILLFORGE | R05 40s review
+run-name: Money vs Hard Work R05 • Adrenaline and presses • 60fps
 on:
   push:
     branches: [willforge-money-hard-work-film-r01]
@@ -22,12 +22,6 @@ jobs:
           path: out
           run-id: 50327813283
           github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: WILLFORGE-Picture-Only-540p60
-          path: prior
-          run-id: 50332175248
-          github-token: ${{ github.token }}
       - name: Set up compositor and encoder
         run: |
           sudo apt-get update -qq
@@ -42,14 +36,10 @@ jobs:
       - name: Animate, light and encode
         run: |
           set -eu
-          /usr/bin/python3 film/race.py 0 675 &
+          /usr/bin/python3 film/race.py 0 1800 &
           p1=$!
-          /usr/bin/python3 film/race.py 675 1395 &
+          /usr/bin/python3 film/race.py 1800 3600 &
           p2=$!
-          # The tower sequence starts on its own keyframe at 23.25s.
-          ffmpeg -v error -ss 23.25 -i prior/picture.mp4 -map 0:v:0 -c:v copy part1395.mp4
-          cp prior/part1395.json .
-          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 part1395.mp4)" = 855
           wait "$p1"
           wait "$p2"
       - name: Verify all ranges and assemble
@@ -60,15 +50,16 @@ jobs:
           with open('list.txt','w') as f:
               for file in sorted(glob.glob('part*.json')):
                   p=json.load(open(file))
-                  assert p['first']==n and p['commit']==('b1c1bb724bc8e640e5c8edabd47b014b01fc59da' if n==1395 else os.environ['GITHUB_SHA'])
+                  assert p['first']==n and p['commit']==os.environ['GITHUB_SHA']
                   n+=len(p['raw'])
                   assert p['stop']==n
                   print('file '+file[:-5]+'.mp4',file=f)
-          assert n==2250
+          assert n==3600
           PY
-          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy -movflags +faststart picture.mp4
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy master.mp4
+          ffmpeg -v error -i master.mp4 -vf 'setpts=PTS/1.5,fps=60' -c:v libx264 -preset veryfast -crf 15 -movflags +faststart picture.mp4
           frames=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 picture.mp4)
-          test "$frames" = 2250
+          test "$frames" = 2400
           sha256sum picture.mp4
       - uses: actions/upload-artifact@v4
         with:
