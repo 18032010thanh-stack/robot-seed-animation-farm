@@ -77,8 +77,8 @@ def label(p,m=False,a=1,dx=0):
 
 
  if not m and stage==0:
-  dx-=86*(arc(T,7.15,8.69)+arc(T,30.68,31.97))
-  dx-=43*arc(T,17.17,20.53)
+  dx-=119*(arc(T,7.15,8.69)+arc(T,30.68,31.97))
+  dx-=92*arc(T,17.17,20.53)
  if not m and stage==4:lift=ler(43,32,sm(T,59,60.8))
  y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
@@ -351,7 +351,7 @@ def pose6(t):
   if t<19.72:return hang(t)
   return airpose(hang(19.72),jog(20.53),ramp(t,19.72,20.53),31)
  # The first pass ends in a shoulder hit. Slide to rest, push up, set and drive.
- if 24<=t<30.76:
+ if 24<=t<30.52:
   def shape(h,a,l,r,w,v,fl):
    hip=P(x,Y)+h;sh=hip+down(a,37)
    return hip,sh,[hip+l,hip+r],[sh+w,sh+v],fl
@@ -365,12 +365,12 @@ def pose6(t):
   p=blendpose(flat,sit,sm(t,25.57,26.74))
   p=blendpose(p,tuck,sm(t,27.01,28.33))
   p=blendpose(p,setp,sm(t,28.74,29.85))
-  return blendpose(p,jog(t),sm(t,30,30.76))
+  return blendpose(p,jog(t),sm(t,30,30.52))
  for a,b,h in jumps:
   if a<=t<b:return launch(jog(a),jog(b),ramp(t,a,b),h)
   if b<=t<b+.22:
    p=list(p);k=arc(t,b,b+.22);p[0]+=8j*k;p[1]+=k*(6+11j)
- for a,b in [(7.12,8.65),(30.6,31.96)]:
+ for a,b in [(7.12,8.65),(30.66,32.08)]:
   if a<t<b:
    hip=P(x,Y-16);sh=hip-34-14j
    slide=hip,sh,[hip+65+12j,hip+59+9j],[sh-38+26j,sh+48-6j],[0,.15]
@@ -492,7 +492,7 @@ def course(t):
    line(a,a-26,1.2,ice,(1-k)*.67)
  if abs(p[0].imag-y)<80:shadow(P(x,y),39,.57)
  for a,b,h in jumps:spark(P(pos(b),Y-4),t-b,9,3,ice,69)
- drawpose(p,off=4+9*bent,tilt=.15+.25*bent,bow=keys(t,(0,164),(24,164),(24.8,232),(25.4,234),(26.71,143),(28.39,101),(29.88,158),(31,168)))
+ drawpose(p,off=4+9*bent,tilt=.15+.25*bent,bow=keys(t,(0,164),(24,164),(24.8,232),(25.4,234),(26.71,143),(28.39,101),(29.88,157),(31,168)))
 def climb(x,y,dist,m=False,phase0=0,loss=0,pose=False):
  # Hand-over-hand rope lock. The upper grip stays at a constant world height
  # for a complete transfer. The foot travels 18 to 59 px below the pelvis.
@@ -712,7 +712,7 @@ def frame(n):
  if not stage:
   CX+=max(0,express(t)-pos(t)-145)*.53
   focus=sm(t,24.53,26.45)*(1-sm(t,29.55,31.05))
-  CX=ler(CX,pos(t)+44,focus);CY=131*focus;ZOOM=1+.40*focus
+  CX=ler(CX,pos(t)+63,focus);CY=131*focus;ZOOM=1+.36*focus
  if stage==4:
   CY=keys(t,(0,0),(.65,-9),(5.25,-554),(8.98,-874),(10.92,-988),(14.25,-988))
   CX=keys(t,(0,0),(6,0),(9.81,2),(12.9,34))
@@ -747,7 +747,7 @@ def frame(n):
    for dx in [-302,-270,271,302]:
     rect(x+dx,0,6,960,0x394760 if abs(dx)>300 else 0x060c16)
     for yy in [254,739]:beam(P(x+dx,yy),P(x+dx,yy+35),gold if yy<500 else ice)
- if abs(T-30)<.23:rect(0,0,540,960,0xb5faff,.16*max(0,1-abs(T-30)/.23))
+ if abs(T-30)<.23:rect(0,0,540,960,0xb5faff,.08*max(0,1-abs(T-30)/.23))
  if abs(T-51)<.22:rect(0,0,540,960,0xffdb93,.26*max(0,1-abs(T-51)/.18))
  if T>62.69:rect(0,0,540,960,0x040712,sm(T,62.69,63.01))
  surf.flush()
@@ -756,7 +756,7 @@ if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in [round(60*j) for j in (.4,1.74,3.6,5.66,7.93,9.44,11.3,16.15,17.77,18.24,18.85,19.62,20.07,21,24,24.43,25.5,26.9,28.3,29.87,30.94,31.37,33.09,35,40,44,49,58,61)]:
+  for i in [round(60*j) for j in (.4,1.74,3.6,5.66,7.93,9.44,11.3,16.15,17.77,18.24,18.85,19.62,20.07,21,24,24.43,25.5,26.9,28.3,29.87,30.54,30.7,30.85,31.05,31.37,33.09,35,40,44,49,58,61)]:
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
