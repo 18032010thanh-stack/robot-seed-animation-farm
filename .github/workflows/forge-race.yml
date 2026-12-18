@@ -1,5 +1,5 @@
 name: WILLFORGE | R05 42s review
-run-name: Money vs Hard Work R05c • MONEY to HARD WORK camera handoff • 60fps
+run-name: Money vs Hard Work R05d • Tower finish and relaxed walk • 60fps
 on:
   push:
     branches: [willforge-money-hard-work-film-r01]
@@ -22,6 +22,12 @@ jobs:
           path: out
           run-id: 50327813283
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: WILLFORGE-Picture-Only-540p60
+          path: prior
+          run-id: 50338994681
+          github-token: ${{ github.token }}
       - name: Set up compositor and encoder
         run: |
           sudo apt-get update -qq
@@ -36,9 +42,9 @@ jobs:
       - name: Animate, light and encode
         run: |
           set -eu
-          /usr/bin/python3 film/race.py 0 1800 &
+          /usr/bin/python3 film/race.py 2745 3270 &
           p1=$!
-          /usr/bin/python3 film/race.py 1800 3780 &
+          /usr/bin/python3 film/race.py 3270 3780 &
           p2=$!
           wait "$p1"
           wait "$p2"
@@ -46,7 +52,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,glob,os
-          n=0
+          n=2745
           with open('list.txt','w') as f:
               for file in sorted(glob.glob('part*.json')):
                   p=json.load(open(file))
@@ -57,9 +63,10 @@ jobs:
           assert n==3780
           PY
           ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy master.mp4
-          ffmpeg -v error -i master.mp4 -vf 'setpts=PTS/1.5,fps=60' -c:v libx264 -preset veryfast -crf 15 -movflags +faststart picture.mp4
+          ffmpeg -v error -i prior/picture.mp4 -i master.mp4 -filter_complex '[0:v]trim=end_frame=1830,setpts=PTS-STARTPTS[head];[1:v]setpts=PTS/1.5,fps=60[tail];[head][tail]concat=n=2:v=1:a=0,fps=60[out]' -map '[out]' -c:v libx264 -preset veryfast -crf 13 -movflags +faststart picture.mp4
           frames=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 picture.mp4)
           test "$frames" = 2520
+          cp prior/part*.json .
           sha256sum picture.mp4
       - uses: actions/upload-artifact@v4
         with:

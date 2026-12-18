@@ -76,7 +76,7 @@ def label(p,m=False,a=1,dx=0):
  lift=43
  if not m and stage==1:lift=80
  if not m and stage==0:lift+=16*arc(T,.72,3.64)
- if not m and stage==4 and T>55.5:x=ler(x,min(x,270+(112-CX)*ZOOM-79),sm(T,55.5,56.9))
+ if not m and stage==4:lift=ler(43,32,sm(T,59,60.8))
  y=max(72,min(815,(y-CY-lift-480)*ZOOM+480))
  labels.append((name,x,y,a))
 def txt(name,x,y,a=1,size=20,space=2,shade=True):
@@ -795,8 +795,8 @@ def defeat(t,y):
  for j in range(13):
   u=t-9.68-j*.038
   if 0<u<3.48:
-   px=-58-(14+j*5)*u+15*sin(4*u+j*.8)
-   py=y-19-(153+j*9)*u+(74+j*3.2)*u*u+8*sin(6*u+j)
+   px=-58-(18+j*4+26*sin(j*3.7))*u+17*sin(4*u+j*.8)
+   py=y-19-(137+j*9+28*sin(7*j))*u+(74+j*3.2)*u*u+8*sin(6*u+j)
    if py>y-7 and -177<px<-53:py=y-7
    bill(P(px,py),.47*sin(4*u+j)+u*(1+j%4),1-sm(u,2.48,3.47))
  spark(P(-73,y-6),t-6.18,11)
@@ -877,14 +877,26 @@ def tower_race(t):
   # Rest, lower both arms, walk heel to toe into the open lift.
   x=124+96*sm(t,13.52,16.91)
   rest=1-sm(t,13.39,14.04)
-  walk=gait(x,-612,34,origin=124)
-  hip=walk[0]-1j*rest*(1.4+.95*sin(5*t))
+  # A quiet three-step walk. Straight support at midstance,
+  # a small heel lift on the free foot and relaxed pendulum arms.
+  phase=(x-124)/32
+  hip=P(x,-612-68.4-2.15*sin(phase*pi)**2-.42*rest*sin(5*t))
   sh=hip+down(179-2*(1-rest),37)
-  hands=[ler(sh+swing(-4,14),w,.64*(1-rest)) for w in walk[3]]
-  hands[1]=ler(sh+swing(5,18),walk[3][1],.64*(1-rest))
-  pose=hip,sh,walk[2],hands,walk[4]
+  feet=[];hands=[];sl=[]
+  for i in (0,1):
+   q=(phase+i)%2
+   if q<=1:
+    foot=P(x+16-32*q,-615);angle=0
+   else:
+    u=q-1
+    angle=.36*sin(pi*u)**2
+    foot=P(x-16-32*u+64*sm(u),-615-6*sin(pi*u)**2)
+   feet.append(foot);sl.append(angle)
+   swingAngle=-5+(1-rest)*(-17*cos(q*pi))+(i-.5)*6
+   hands.append(sh+swing(swingAngle,swingAngle+13+4*sin(pi*q)))
+  pose=hip,sh,feet,hands,sl
   p=blendpose(p,pose,sm(t,11.25,11.87))
-  c.push_group();drawpose(p,dx=-16,nam=1-sm(t,15.55,16.14));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,15.87,16.87))
+  c.push_group();drawpose(p,dx=-5,nam=1-sm(t,15.55,16.14));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,15.87,16.87))
   glow(P(199,-697),134,0xfff3ca,.82*sm(t,15.32,17.02),1.3)
 cuts=(0,5.25,11.25,17.25,23.25,45.75,63)
 def frame(n):
