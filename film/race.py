@@ -65,6 +65,9 @@ def assets():
 def hub(p,r=10):
  for f,h in [(1.1,0x070c14),(1,0x637189),(.85,0x212d45),(.62,0x11192a),(.36,0xf8af3b)]:dot(p,r*f,h)
 def label(p,m=False,a=1,dx=0):
+ if stage==4:
+  a*=1-sm(abs((p.real-CX)*ZOOM),172,257)
+  a*=1-sm(abs((p.imag-CY-480)*ZOOM),324,421)
  if m:a*=sm((p.imag-CY-523)*ZOOM+480,66,113)
  if a<=0:return
  name='MONEY' if m else 'HARD WORK'
@@ -262,7 +265,7 @@ def trench(t,y):
   blade(p,42,t*(5.42+i*.21))
   if i!=2:spark(p+38-9j,(t*.87+i*.34)%1,9,i,0xff6320,62)
 def scene1(t):
- trench(t,788)
+ trench(t,807)
  for i in [-1,1]:
   bank(221*i,380,i,1);bank(186*i,688,i,0)
  # launch and accelerating rail
@@ -723,7 +726,7 @@ def summit(u):
  rect(110,y+44,22,205,0x0c1220)
  line(P(116,y+159),P(232,y+48),11,0x1e2b42)
  p=P(194,y-94)
- k=sm(u,10.88,12.36)
+ k=sm(u,13.14,14.98)
  plate(126,y-211,143,215,grad(126,0,270,0,0x85592c,0xb9b5aa,0x583e29),14)
  plate(132,y-205,131,208,0x0d1526,12)
  for j in [-1,1]:
@@ -788,6 +791,14 @@ def defeat(t,y):
   if 0<v<1.88:bill(P(-91+v*(54+9*j),y-89-v*(194-8*j)+v*v*191+sin(v*9+j)*7),v*5+j,sat(1.88-v))
   v=drop-.19-j*.014
   if 0<v<1.14:bill(P(-42+v*(69+11*j),y-15-v*(132-26*j)+v*v*413),v*7+j,sat(1.13-v))
+ # Lighter banknotes flutter after the heavy case has fallen clear.
+ for j in range(13):
+  u=t-9.68-j*.038
+  if 0<u<3.48:
+   px=-58-(14+j*5)*u+15*sin(4*u+j*.8)
+   py=y-19-(153+j*9)*u+(74+j*3.2)*u*u+8*sin(6*u+j)
+   if py>y-7 and -177<px<-53:py=y-7
+   bill(P(px,py),.47*sin(4*u+j)+u*(1+j%4),1-sm(u,2.48,3.47))
  spark(P(-73,y-6),t-6.18,11)
  spark(P(-119,y-4),t-9.43,28,3)
  spark(P(-49,y-7),drop-.14,12,6)
@@ -863,11 +874,19 @@ def tower_race(t):
   feet=[ler(hip+23+54j,P(141,-615),sm(t,10.56,11.18)),ler(hip-18+47j,P(105,-615),a)]
   hands=[ler(P(133,-613),sh+29+34j,a),ler(P(148,-613),sh-17+47j,a)]
   p=blendpose(climb(105,-486,1201,pose=True),(hip,sh,feet,hands,[0,.36*(1-a)]),sm(t,10.22,10.61))
-  x=124+91*sm(t,11.34,13.89)
-  p=blendpose(p,gait(x,-612,40,origin=124),sm(t,11.33,11.73))
-  c.push_group();drawpose(p,dx=-48,nam=1-sm(t,12.54,13.19));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,12.67,13.83))
-  glow(P(199,-697),124,0xfff3ca,.78*sm(t,12.3,13.94),1.3)
-cuts=(0,5.25,11.25,17.25,23.25,45.75,60)
+  # Rest, lower both arms, walk heel to toe into the open lift.
+  x=124+96*sm(t,13.52,16.91)
+  rest=1-sm(t,13.39,14.04)
+  walk=gait(x,-612,34,origin=124)
+  hip=walk[0]-1j*rest*(1.4+.95*sin(5*t))
+  sh=hip+down(179-2*(1-rest),37)
+  hands=[ler(sh+swing(-4,14),w,.64*(1-rest)) for w in walk[3]]
+  hands[1]=ler(sh+swing(5,18),walk[3][1],.64*(1-rest))
+  pose=hip,sh,walk[2],hands,walk[4]
+  p=blendpose(p,pose,sm(t,11.25,11.87))
+  c.push_group();drawpose(p,dx=-16,nam=1-sm(t,15.55,16.14));c.pop_group_to_source();c.paint_with_alpha(1-sm(t,15.87,16.87))
+  glow(P(199,-697),134,0xfff3ca,.82*sm(t,15.32,17.02),1.3)
+cuts=(0,5.25,11.25,17.25,23.25,45.75,63)
 def frame(n):
  global T,stage,CX,CY,ZOOM,labels,c
  T=n/60;stage=sum(T>=t for t in cuts)-1;t=T-cuts[stage];dur=cuts[stage+1]-cuts[stage]
@@ -879,14 +898,19 @@ def frame(n):
  if stage==4:
   CY=keys(t,(0,0),(.65,-9),(5.25,-554),(8.98,-874),(10.92,-988),(14.25,-988))
   CX=keys(t,(0,0),(6,0),(9.81,2),(12.9,34))
-  focus=sm(t,8.14,9.61)*(1-sm(t,9.98,11.36))
-  CX=ler(CX,-38,focus)
-  CY=ler(CY,-885,focus)
-  ZOOM=1+.06*arc(t,5.25,9.75)+.07*sm(t,11.48,14.25)+.34*focus
+  # Track the fall. Hold on both hands, widen to connect the two
+  # elevations, then pass the frame to the winner, following his walk.
+  close=sm(t,8.25,9.86)*(1-sm(t,12.39,13.52))
+  win=sm(t,13.54,14.97)
+  CX=ler(ler(CX,14,sm(t,8,10)), -91-22*sm(t,10,12.1), close)
+  CY=ler(CY,-902+77*sm(t,8.87,9.6),close)
+  CX=ler(CX,147+39*sm(t,14.31,16.81),win)
+  CY=ler(CY,-1174,win)
+  ZOOM=1+.06*arc(t,5.25,9.75)+close*(1.25+.59*sm(t,9.71,12.41))+win*(1.31+.33*sm(t,14.93,17.24))
  if stage==5:
   close=sm(t,1.33,3.85)*(1-sm(t,6.77,8.12))
   CX=chase_x(t)+ler(53,-22,close)
-  CY=close*(112+14*sm(t,3.2,5.5))-29*arc(t,13.28,14.69)
+  CY=close*(128+14*sm(t,3.2,5.5))-29*arc(t,13.28,14.69)
   ZOOM=1+close*(1.56+.57*sm(t,3.3,6.6))
  # Camera follows the action, then restores the split composition.
  def dolly(k,x,y,z):
@@ -933,14 +957,14 @@ def frame(n):
     for yy in [254,739]:beam(P(x+dx,yy),P(x+dx,yy+35),gold if yy<500 else ice)
  if abs(T-30)<.23:rect(0,0,540,960,0xb5faff,.49*max(0,1-abs(T-30)/.23))
  if abs(T-51)<.22:rect(0,0,540,960,0xffdb93,.26*max(0,1-abs(T-51)/.18))
- if T>59.69:rect(0,0,540,960,0x040712,sm(T,59.69,60.01))
+ if T>62.69:rect(0,0,540,960,0x040712,sm(T,62.69,63.01))
  surf.flush()
  return surf
 if __name__=='__main__':
  assets()
  if sys.argv[1]=='test':
   os.makedirs('review',exist_ok=True)
-  for i in [round(60*j) for j in (2.16,7.81,14.33,15.69,16.08,20.12,26.73,28.5,29.85,30.37,31.04,32.82,34.3,37.25,39.37,41.82,48,55.45)]:
+  for i in [round(60*j) for j in (54.25,54.83,55.23,55.72,56.1,56.54,57.05,57.67,58.07,58.43,58.94,59.27,59.81,60.48,61.10,61.6,62.11,62.63)]:
    frame(i).write_to_png('review/%04d.png'%i)
  else:
   start,end=map(int,sys.argv[1:3]);part=f'part{start:04d}'
