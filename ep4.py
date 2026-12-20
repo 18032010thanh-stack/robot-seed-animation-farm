@@ -23,7 +23,7 @@ def draw(t):
   line(P(i*50,y-6),P(i*50,y),1,B,.55)
  floor(-300,3800,y,112)
  for j in (9,12):
-  v=240*j-756
+  v=240*j-756+96
   plate(v-11,y-34,22,34,0x9f4223)
   line(P(v-10,y-34),P(v+10,y-34),3,A)
   for i in range(3):line(P(v-9,y-26+9*i),P(v+8,y-31+9*i),2,A)
