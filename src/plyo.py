@@ -197,14 +197,21 @@ def actor_frame(name, day, local):
     else:
         upright = thought = slump = exit_x = 0.
 
-    sy = lerp(value["sy"], SOLE - 246 + 54 * slump + 22 * thought, upright)
-    axis = pi - asin(min(.9998, (SOLE - sy) / lerp(255, 257, upright)))
+    sy = value["sy"]
+    axis = pi - asin((SOLE - sy) / 255)
     ankle_x = -143 + exit_x
     sx = ankle_x - cos(axis) * (92 + value["leg"])
-    shoulder = (sx, sy)
-    if slump or thought:
-        axis -= .13 * slump + .055 * thought
-    hip = add(shoulder, v(axis, 92))
+    hip = add((sx, sy), v(axis, 92))
+    if upright > 0:
+        # A human-like standing stance or sitting back on bent knees.
+        sit = max(thought, smooth((local - 4.8) / .78) if day == 365 else 0.)
+        spine = pi / 2 + .14 * sit + .33 * slump
+        acting_hip = (ankle_x + 12 + 24 * sit, SOLE - 158 + 72 * sit)
+        weight = max(upright, sit)
+        hip = (lerp(hip[0], acting_hip[0], weight), lerp(hip[1], acting_hip[1], weight))
+        axis = lerp(axis, spine, weight)
+    shoulder = sub(hip, v(axis, 92))
+    sx, sy = shoulder
     head = add(shoulder, v(axis, -50))
     ankles, wrists, elbows, knees = {}, {}, {}, {}
     for i, side in enumerate(("l", "r")):
@@ -248,7 +255,8 @@ def evaluate_frame(n):
     local = (n - CUTS[phase]) / FPS
     if phase == 0:
         local = 6.43 + n / FPS * .54
-    result = {name: actor_frame(name, day, local) for name in NAMES}
+    result = {name: actor_frame(name, day, 3.9 if phase == 0 and name == "motivation" else local)
+              for name in NAMES}
     return {"phase": phase, "day": day, "local": local,
             "counts": {name: count for name, (_, count) in result.items()},
             "actors": [a for a, _ in result.values() if a]}
