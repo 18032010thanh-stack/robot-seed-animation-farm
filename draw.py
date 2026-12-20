@@ -73,7 +73,10 @@ def actor(t,i):
  sp=s(t,16.4,17.97) if white else (s(t,base-.78,base+.03) if i>=3 else 0)
  flap=.48+.24*sin(3*t) if t<base-.65 else cos((t-base+.06)*3.06)*(.99-.67*s(t,25,27) if white else .93)
  if white and 17.95<t<18.6:flap=mix(.48+.24*sin(3*t),cos((t-base+.06)*3.06),s(t,17.95,18.6))
- if not folded:wing(root,sp,flap,white,True)
+ if not folded:
+  wing(root,sp,flap,white,True)
+  # Keep the leading silhouette and knees legible through the downstroke.
+  if flight_age(t,i)>=0:wing(root,sp,flap,white)
  col=WHITE if white else 0x9398a5
  if white:haze(j['shoulder'],84,101,0xc6d8fc,.16)
  for b,clr in [('back_',0xaeb7c7 if white else 0x505461),('front_',col)]:
@@ -86,7 +89,7 @@ def actor(t,i):
   stroke('hip',b+'knee',6.1);stroke(b+'knee',b+'ankle',5.3);stroke(b+'ankle',b+'toe',5.2)
   stroke('shoulder',b+'elbow',5.7);stroke(b+'elbow',b+'wrist',4.9)
   dot(j[b+'wrist'],3.6,clr)
- if not folded:wing(root,sp,flap,white)
+ if not folded and flight_age(t,i)<0:wing(root,sp,flap,white)
  if white and 6.58<t<11.33:
   side=j['front_wrist']
   path=mix(P(-104,-180)+P(-43,-7)*sin(2.3*(t-6.58)),side,s(t,6.58,8.69))

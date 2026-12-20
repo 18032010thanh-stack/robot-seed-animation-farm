@@ -25,3 +25,26 @@ class Flight(unittest.TestCase):
   self.assertLess(bird(14.8).imag,-679)
   self.assertAlmostEqual(center(.88,0).real,0)
   self.assertAlmostEqual(center(5.75,1).real,0)
+ def test_flight_articulation(self):
+  for i in range(2,9):
+   start=LIFT if i==2 else 31.54+.64*(i-3)
+   for n in range(20, 650 if i==2 else 246):
+    j=body(start+n/60,i)
+    self.assertGreater(j['shoulder'].real,j['hip'].real)
+    for side in ('front_', 'back_'):
+     self.assertAlmostEqual(abs(j['hip']-j[side+'knee']),34)
+     self.assertAlmostEqual(abs(j[side+'ankle']-j[side+'knee']),34)
+     self.assertAlmostEqual(abs(j[side+'toe']-j[side+'ankle']),10)
+     self.assertLess(j[side+'toe'].imag,0)
+   for side in ('front_','back_'):
+    offsets=[]
+    for frame in range(24,148):
+     p=body(start+frame/60,i)
+     offsets.append((p[side+'knee']-p['hip']).real)
+    self.assertGreater(max(offsets)-min(offsets),12)
+ def test_clearance_flight(self):
+  for n in range(1157,1800):
+   j=body(n/60,2)
+   for v in j.values():
+    if 126<v.real<260:self.assertLess(v.imag,-690)
+    if 19.94<n/60<20.36 and -35<v.real<-6:self.assertLess(v.imag,-152)

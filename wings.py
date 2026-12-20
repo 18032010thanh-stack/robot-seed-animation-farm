@@ -5,7 +5,7 @@ P=complex
 DURATION=38
 FPS=60
 FRAMES=FPS*DURATION
-STILLS=[.15,.9,1.42,3.95,5.79,7.5,9.9,11.78,13.18,14.8,15.7,17.9,18.75,19.95,21.4,23,25.5,26.8,28.91,30.42,31.95,33.25,34.5,36.96]
+STILLS=[19.12,19.28,19.43,19.65,19.87,20.14,20.48,20.8,21.08,21.4,21.79,22.1,22.57,23.23,24,24.8,25.8,26.9,27.7,29.2,31.54,31.94,32.61,35.5]
 RED=0xff1d37
 WHITE=0xf2f5fa
 INK=0x07080a
@@ -22,21 +22,25 @@ def key(t,*pairs):
 def unit(a):return P(cos(a),sin(a))
 def belt(t):
  return 250*s(t,1.54,4.91)+66*s(t,16.81,19.17)+434*s(t,20.96,27.62)+250*s(t,33.46,36.93)
+LIFT=19.28
 def glide(t):
- # Takeoff at the end of the planted stride. Move away from the wall on the upstroke.
- a=max(0,t-19.1)
- x=key(t,19.1,-22.17075108701476,19.72,27,22.7,-62,24.5,-42,26.8,111,30,631,38,1750)
- y=key(t,19.1,0,20.35,-225,21.24,-231,22.81,-467,23.4,-482,24.97,-708,26.9,-816,30,-840,38,-923)
- return P(x+50*a*exp(-a*8),y+11*sin(a*4.9)*s(a,0,1))
+ a=t-LIFT
+ # Continue the last stride's horizontal velocity and bank clear of the wall.
+ x=21.2+34.8*(1-exp(-240*a/34.8))-108*s(a,0,3.21)
+ x+=max(0,a-4)**2*20
+ if a>8:x=268+160*(a-8)
+ y=-110*a-104*(1-exp(-5*a)*(1+4*a))-14*sin(3.06*a)
+ y=mix(y,-814-13*(a-6.5)-5*sin(2.35*a),s(a,5.64,7.83))
+ return P(x,y)
 def center(t,i):
  if i==2:
-  if t>=19.1:return glide(t)
+  if t>=LIFT:return glide(t)
   q=max(0,t-18.35)
   return P(belt(t)-500+240*(q*q/.3 if q<.15 else q-.075),0)
  if i>=3:
   delay=(i-3)*.64
   v=t-delay
-  return P(belt(min(t,31.54+delay))-250*i+45*s(v,31.54,33.16)+360*s(v,36.52,39.91),-735*s(v,31.54,36.99)-27*sin((v-31.54)*4.3)*s(v,31.54,32.48))
+  return P(belt(min(t,31.54+delay))-250*i+45*s(v,31.54,33.16)+360*s(v,36.52,39.91),-762*s(v,31.54,37.28)-12*sin((v-31.54)*3.06)*s(v,31.54,32.48))
  return P(belt(t)-250*i,0)
 def bird(t):
  if t<11:
@@ -50,40 +54,98 @@ def camera(t):
  if t<15.22:
   p=bird(t);return min(p.real+33,150),p.imag-27,key(t,11.33,1.5,14.1,1.07)
  if t<18.31:return -255+55*s(t,16.81,18.31),-120,key(t,15.22,2.12,18.31,1.53)
- if t<20.93:return key(t,18.31,-147,19.61,-27),key(t,18.31,-117,19.15,-118,20.93,-249),1.23
+ if t<20.93:
+  p=center(t,2)
+  return mix(key(t,18.31,-147,19.61,-27),p.real+25,s(t,19.46,20.93)),mix(-118,p.imag-98,s(t,19.22,20.93)),1.23+.09*s(t,19.46,20.93)
  if t<26.93:
-  p=glide(t);return p.real+25,p.imag-120,1.32-.31*s(t,24.56,26.93)
+  p=glide(t);return p.real+25,p.imag-98+9*sin((t-20.93)*3.06),1.32-.39*s(t,24.56,26.93)
  if t<30.18:
-  p=glide(t);return p.real+39,p.imag-106,.93
+  p=glide(t);return p.real+25+14*s(t,26.93,27.88),p.imag-102,.93
  if t<33.21:return -11,-94-130*s(t,31.8,33.21),2.22-1.1*s(t,31.1,33.21)
  return key(t,33.21,-198,36.99,-521),key(t,33.21,-298,37.64,-382),key(t,33.21,.71,36.98,.394)
+def flight_age(t,i):
+ return t-(LIFT if i==2 else 31.54+.64*(i-3))
+
+def airborne(t,i):
+ # One power stroke per 2.05 s. Joint angles are measured from straight down.
+ a=flight_age(t,i)
+ cruise=s(a,4.88,7.93)
+ phase=3.06*a+.66
+ pump=sin(phase-.12)
+ pitch=mix(24-7*pump+6*s(a,3.5,5),68+3*sin(phase),cruise)
+ p=center(t,i)
+ hip=p-1j*(66+1.5*pump)
+ sh=hip+37*unit((pitch-90)*pi/180)
+ head=sh+21*unit((pitch*.67-82)*pi/180)
+ out=dict(hip=hip,shoulder=sh,head=head)
+ def link(joint,theta,length):return joint+length*unit((90-theta)*pi/180)
+ for n,b in enumerate(('front_','back_')):
+  # A leading knee folds at the root of the stroke. Shins and feet trail.
+  k=phase-.55*n
+  lift=.5+.5*cos(k-.48)
+  lag=.5+.5*cos(k-1.08)
+  if n==1:
+   thigh=16+37*lift
+   shin=-51+26*lag
+   thigh=mix(68,thigh,s(a,.09,.77))
+   shin=mix(-12,shin,s(a,.035,.57))
+  else:
+   thigh=-24+28*lift
+   shin=-69+30*lag
+   thigh=mix(-19,thigh,s(a,.11,.89))
+   shin=mix(-32,shin,s(a,.04,.83))
+  thigh=mix(thigh,-61+21*n+6*sin(k),cruise)
+  shin=mix(shin,-76+8*n+7*sin(k-.66),cruise)
+  foot=shin+21+6*sin(k-1.32)-10*cruise
+  knee=link(hip,thigh,34)
+  ankle=link(knee,shin,34)
+  out[b+'knee']=knee;out[b+'ankle']=ankle;out[b+'toe']=link(ankle,foot,10)
+  if not n:
+   shoulder=mix(-42-13*pump,-76+4*pump,cruise)
+   forearm=mix(8-23*sin(k-.55),-56+7*sin(k-.55),cruise)
+  else:
+   shoulder=mix(3+16*pump,68+5*pump,cruise)
+   forearm=mix(65+22*sin(k-.55),96+5*sin(k-.55),cruise)
+  elbow=link(sh,shoulder,27)
+  out[b+'elbow']=elbow;out[b+'wrist']=link(elbow,forearm,27)
+ return out
+
 def body(t,i):
+ if i<2 or flight_age(t,i)<0:return grounded(t,i)
+ a=flight_age(t,i)
+ target=airborne(t,i)
+ if a>=.32:return target
+ # Hold the last support pose relative to the moving body, not a running cycle.
+ takeoff=t-a
+ last=grounded(takeoff,i)
+ d=center(t,i)-center(takeoff,i)
+ return {k:mix(last[k]+d,v,s(a,0,.32)) for k,v in target.items()}
+
+def grounded(t,i):
  p=center(t,i);x=p.real
  start=19.1 if i==2 else 31.54+.64*(i-3)
- air=s(t,start-.01,start+.49) if i>=2 else 0
  awaken=(s(t,6.88,8.1) if i==2 else s(t,18.5+i*.29,19.5+i*.29))
  bow=1-awaken
  reach=(s(t,6.92,8.55)*(1-s(t,11.3,12.6))) if i==2 else 0
  crane=s(t,10.92,11.62)*(1-s(t,16.75,17.54)) if i==2 else .6*awaken
  bend=(pulse(t,17.92,18.54) if i==2 else pulse(t,start-.59,start+.08) if i>=3 else pulse(t,CUT[i]-.2,CUT[i]+.57))
  hip=p+P(0,-67+12*bend+sin(3*t+i)*1.1)
- tilt=.13*bow+.35*bend-.12*crane+.66*air
+ tilt=.13*bow+.35*bend-.12*crane
  sh=hip+37*unit(tilt-pi/2)
- j={'hip':hip,'shoulder':sh,'head':sh+P(3+6*bow-5*crane+9*air,-20+6*bow)}
+ j={'hip':hip,'shoulder':sh,'head':sh+P(3+6*bow-5*crane,-20+6*bow)}
  for n,b in enumerate(('front_','back_')):
   side=1-2*n
   foot=p+P(13*side,-3)
-  ankle=mix(foot,hip+P(-32+17*side-10*cos(4*t+n),42+8*side+6*sin(4*t+n)),air)
-  toe=ankle+10*unit(air*1.02)
+  ankle=foot
+  toe=ankle+10
   hand=sh+P(side*6-7*bow,50)
-  hand=mix(hand,sh+P(-43,24+side*10),air)
   if not n:hand=mix(hand,P(-202,-103-24*crane),reach)
   else:hand+=P(-10,1)*reach
   j[b+'ankle']=ankle;j[b+'toe']=toe;j[b+'wrist']=hand
   for base,end,L,d,label in ((hip,ankle,34,-1,'knee'),(sh,hand,27,1,'elbow')):
    v=end-base;j[b+label]=(base+end)/2+d*1j*v/max(abs(v),.01)*max(0,L**2-abs(v)**2/4)**.5
- if i==2 and 18.35<t<19.67:
-  q=s(t,18.35,18.54)*(1-s(t,19.11,19.67))
+ if i==2 and 18.35<t<=LIFT+.00001:
+  q=s(t,18.35,18.54)
   running=run.pose(x+189,p.imag,-189)
   j={k:mix(v,running[k],q) for k,v in j.items()}
  return j
