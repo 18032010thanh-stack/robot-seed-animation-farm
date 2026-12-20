@@ -80,8 +80,12 @@ def draw(t):
   b=blendpose(b,mirror(rest(204,y,t),204),u)
   if 0<u<1:
    hip,sh,ft,ha,sl=b
-   b=(hip+28*sin(pi*u),sh+20*sin(pi*u),[v+P(54,-38)*sin(pi*u) for v in ft],ha,sl)
+   b=(hip+28*sin(pi*u),sh+20*sin(pi*u),[v+P(54,-55)*sin(pi*u) for v in ft],ha,sl)
   b=blendpose(b,pullarm(b,hand),hold)
+  if 0<u<1:
+   for _ in range(12):
+    hand=pullarm(b,pullarm(h,hand)[3][0])[3][0]
+   h=pullarm(h,hand);b=pullarm(b,hand)
  if t>30.6:
   bx=204+133*sm(t,30.6,33.5)
   b=blendpose(mirror(rest(204,y,t),204),k.walk(bx,y,bx-204),sm(t,30.6,30.97))
