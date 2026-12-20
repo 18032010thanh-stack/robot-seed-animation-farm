@@ -1,0 +1,44 @@
+name: WILLFORGE Stories
+on:
+  push:
+    branches: [wf-stories-01]
+    paths: ['take']
+permissions:
+  contents: read
+jobs:
+  animate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-cairo ffmpeg fonts-open-sans
+          /usr/bin/python3 engine.py poses
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Poses
+          path: poses/
+          retention-days: 2
+      - run: |
+          /usr/bin/python3 engine.py 0 &
+          a=$!
+          /usr/bin/python3 engine.py 1 &
+          b=$!
+          wait "$a"
+          wait "$b"
+          printf 'file p0.mp4\nfile p1.mp4\n' > parts.txt
+          ffmpeg -v error -f concat -safe 0 -i parts.txt -c copy -movflags +faststart picture.mp4
+          test "$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 picture.mp4)" = "$(cat frames)"
+          git rev-parse HEAD > source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Picture
+          compression-level: 0
+          path: |
+            picture.mp4
+            source
+            frames
+          retention-days: 14
