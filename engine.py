@@ -9,7 +9,7 @@ N=episode.duration*60
 def frame(n):
  t=n/60
  s=C.ImageSurface(C.FORMAT_RGB24,540,960);ctx=C.Context(s)
- with k.shot(ctx,t,(0,0,1),False,False):
+ with k.shot(ctx,t,(270,0,1),False,False):
   episode.draw(t)
   for y in [0,960]:
    g=C.LinearGradient(0,y,0,y+(168 if y==0 else -165))

@@ -9,7 +9,7 @@ def machine(t,x,level,stopped=False):
   line(P(x+dx,level-470),P(x+dx,level-5),2,0x46516a)
   for j in range(8):dot(P(x+dx,level-20-j*61),2.8,c)
  for j in (-37,37):
-  rect(x+j-8,level-380,16,380,grad(x+j-8,0,x+j+8,0,0x0c1420,0x657289,0x1b2436))
+  rect(x+j-8,level-520,16,249,grad(x+j-8,0,x+j+8,0,0x0c1420,0x657289,0x1b2436))
  plate(x-68,level-448,136,85,0x232d41,7)
  for j in range(3):
   v=P(x,level-420+15*j)
@@ -83,7 +83,7 @@ def draw(t):
   hall(t,-80);machine(t,x,y);floor(-500,380,y,113,R)
   for j in range(4):
    X=-38+83*min(t,.94)-j*96
-   if j or t<.92:marcher(X,y,t,j,False,False)
+   if j or t<.89:marcher(X,y,t,j,False,False)
   b=y-210*(1-ramp(t,.58,.93)**2)-187*sm(t,1.63,2.35)
   jaw(x,b,R);r.crash(P(x,y),t-.93,1)
   for i in range(7):
@@ -96,7 +96,7 @@ def draw(t):
   if t>=26:x+=76*sm(t,26,28.65)
   close=sm(t,15,18.6)*(1-sm(t,20.48,21.74))
   cx=x+32-85*sm(t,20.45,21.8)+65*sm(t,26,28)
-  view(cx,514+23*close,1.19+.66*close)
+  view(cx,514+23*close,1.12+.66*close)
   hall(t,cx)
   rows(t,cx,5)
   floor(cx-440,cx+440,y,115,R)
@@ -106,6 +106,7 @@ def draw(t):
    if not j or abs(X-cx)>330:continue
    if t>=23.5 and j<0:continue
    if t>=16 and j>0:X+=65*(t-16)
+   if 12.6<=t<21 and X>1068:continue
    if abs(X-cx)>340:continue
    marcher(X,y,t,j)
   p=k.walk(x,y,x)
@@ -148,7 +149,7 @@ def draw(t):
    machine(t,1112,y);jaw(1112,y-185+180*arc(t,13.03,13.81)**5,R)
  else:
   u=t-29;v=sm(t,35.38,38.79);win=t>=38.79
-  view(0,505,1.02)
+  view(0,505,.99)
   hall(t,0);machine(t,181,y);floor(-460,460,y,130,B if win else R)
   for j in range(4):marcher(106-83*j+min(75,u*8.8),y,t,j,win)
   gap=270-128*sm(t,36.15,39.15)+88*sm(t,38.81,39.38)
