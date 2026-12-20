@@ -1,0 +1,89 @@
+name: WILLFORGE Duels
+on:
+  push:
+    branches: ['wf-duel-0[1-5]']
+    paths: ['take']
+permissions:
+  contents: write
+concurrency:
+  group: wf-duel-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Check pinned revision, take and script
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          ep="${GITHUB_REF_NAME#wf-duel-0}"
+          stage="$(cat take)"
+          [[ "$ep" =~ ^[1-5]$ && "$stage" =~ ^(board|picture)$ ]]
+          echo "EP=$ep" >> "$GITHUB_ENV"
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+          test -s "episodes/0$ep/beats.md"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairo ffmpeg fonts-dejavu-core
+          /usr/bin/python3 -B test_scene.py "$ep"
+      - name: Storyboard from native frames
+        if: env.STAGE == 'board'
+        run: |
+          /usr/bin/python3 draw.py "$EP" board
+          ffmpeg -v error -framerate 1 -i board/%02d.png -vf scale=136:242,tile=4x3 -frames:v 1 -q:v 2 board.jpg
+      - uses: actions/upload-artifact@v4
+        if: env.STAGE == 'board'
+        with:
+          name: Board
+          path: board.jpg
+          if-no-files-found: error
+          retention-days: 5
+      - name: Native 60 fps picture
+        if: env.STAGE == 'picture'
+        run: |
+          n="$(/usr/bin/python3 -c "from episodes.data import EPISODES; print(EPISODES[$EP]['duration']*60)")"
+          /usr/bin/python3 draw.py "$EP" a 0 "$((n/2))" &
+          first=$!
+          /usr/bin/python3 draw.py "$EP" b "$((n/2))" "$n" &
+          second=$!
+          wait "$first"
+          wait "$second"
+          for part in a b; do
+            test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "$part.mp4")" = "$((n/2))"
+          done
+          printf 'file a.mp4\nfile b.mp4\n' > parts.txt
+          ffmpeg -v error -f concat -i parts.txt -c copy picture.mp4
+      - name: Assemble audio, posting kit and QA
+        if: env.STAGE == 'picture'
+        run: |
+          curl -fsSL --retry 3 https://audio.ncs.io/royaltyfunk/original-7cfaf611.mp3 -o song.mp3
+          curl -fsSL --retry 3 https://codeload.github.com/Boyquotes/kenney-impact-sounds-for-godot/zip/HEAD -o sfx.zip
+          unzip -q sfx.zip
+          /usr/bin/python3 publish.py "$EP"
+      - uses: actions/upload-artifact@v4
+        if: env.STAGE == 'picture'
+        with:
+          name: Review
+          path: |
+            review.jpg
+            probe.json
+            quality.log
+            posting.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Publish MP4 and verify both download links
+        if: env.STAGE == 'picture'
+        run: |
+          git config user.name WILLFORGE
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="${GITHUB_REF_NAME}-video"
+          tree="$(for f in publish/*; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$f")" "$(basename "$f")"; done | git mktree)"
+          id="$(git commit-tree "$tree" -m "WILLFORGE Duels EP$EP — $GITHUB_SHA")"
+          git push origin "$id:refs/heads/$branch"
+          filename="$(basename publish/*.mp4)"
+          curl -fLsS --retry 3 --retry-all-errors "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$branch/$filename" -o verify.mp4
+          cmp "publish/$filename" verify.mp4
+          curl -fLsS --retry 3 --retry-all-errors "https://codeload.github.com/$GITHUB_REPOSITORY/zip/refs/heads/$branch" -o verify.zip
+          for f in publish/*; do unzip -p verify.zip "*/$(basename "$f")" | cmp "$f" -; done
