@@ -21,7 +21,7 @@ cues={
     5: [(.95,'step'),(3.66,'click'),(7.4,'click'),(10.1,'drop'),(13.9,'click'),(18.9,'hit'),(21,'finish'),(24.1,'step'),(26.5,'step')],
 }[E]
 inputs=['-ss',str(D['offset']),'-i','song.mp3']
-filters=[f'[0:a]atrim=duration={LEN},asetpts=N/SR/TB,aresample=48000,volume=.52,afade=t=in:d=.17,afade=t=out:st={LEN-.85}:d=.85[bed]']
+filters=[f'[0:a]atrim=duration={LEN},asetpts=N/SR/TB,aresample=48000,volume=0.52,afade=t=in:d=0.17,afade=t=out:st={LEN-.85:.3f}:d=0.85[bed]']
 labels=['[bed]']
 for j,(at,kind) in enumerate(cues,1):
     inputs.extend(['-i',sounds/types[kind]])
@@ -29,7 +29,7 @@ for j,(at,kind) in enumerate(cues,1):
     gain=.56 if kind in ('hit','finish') else .41
     filters.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain},adelay={delay}:all=1[s{j}]')
     labels.append(f'[s{j}]')
-filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=.9:latency=1[mix]')
+filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.9:latency=1[mix]')
 ff(*inputs,'-filter_complex',';'.join(filters),'-map','[mix]','-c:a','aac','-b:a','192k','track.m4a')
 folder=Path('publish')
 folder.mkdir(exist_ok=True)
@@ -57,7 +57,7 @@ assert (v['codec_name'],v['pix_fmt'],v['width'],v['height'],v['avg_frame_rate'],
 assert a['codec_name']=='aac' and abs(float(a['duration'])-LEN)<.035 and float(v['duration'])==LEN
 with open('quality.log','w') as log:
     sp.run(['ffmpeg','-nostdin','-hide_banner','-xerror','-i',output,
-            '-vf','blackdetect=d=.23:pix_th=.045,freezedetect=n=-62dB:d=.5',
+            '-vf','blackdetect=d=0.23:pix_th=0.045,freezedetect=n=-62dB:d=0.5',
             '-af','volumedetect','-f','null','-'],check=True,stderr=log)
 select='+'.join(f'eq(n,{round(t*60)})' for t in D['samples'])
 ff('-i',output,'-vf',f"select='{select}',scale=136:242,tile=4x3",'-frames:v',1,'-q:v',2,'review.jpg')
