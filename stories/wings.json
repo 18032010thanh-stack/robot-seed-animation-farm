@@ -1,0 +1,184 @@
+{
+  "theme": "society",
+  "style": "dont-follow-the-crowd",
+  "question": "Would you give up your wings to fit through the only exit you can see?",
+  "ending_image": "The next wings open before the blade can rise. More silhouettes lift off behind them.",
+  "cast": {
+    "line": "Get through the factory wall",
+    "white": "Get past the wall with both wings",
+    "bird": "Cross to the sky above the wall"
+  },
+  "beats": [
+    {
+      "time": 0,
+      "image": "Red knife rises along the back of a bowed gray figure. Feathers fall.",
+      "change": "The figure fits the low opening. Intact folded wings are taller than the slot.",
+      "enter": [
+        "line"
+      ],
+      "uses": null,
+      "sets_up": "blade",
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "lit slot below a dark wall",
+          "choice": "ride the belt",
+          "why": "only visible route is marked by arrows",
+          "visible_cue": "bows, wings drop, passes through"
+        }
+      }
+    },
+    {
+      "time": 4.9,
+      "image": "The next gray pair drops. The white figure reaches for a drifting feather.",
+      "change": "The cost is visible to the next rider.",
+      "enter": [
+        "white"
+      ],
+      "uses": "blade",
+      "sets_up": null,
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "previous rider made it",
+          "choice": "copy him",
+          "why": "looking down at the slot",
+          "visible_cue": "repeated bowed head"
+        },
+        "white": {
+          "action": "act",
+          "sees": "loose feathers",
+          "choice": "raise palm",
+          "why": "next in line",
+          "visible_cue": "looks from the cut to own feathers"
+        }
+      }
+    },
+    {
+      "time": 9,
+      "image": "Small white bird alights, then climbs past the wall cap.",
+      "change": "The white head tilts up. The audience sees open sky.",
+      "enter": [
+        "bird"
+      ],
+      "uses": null,
+      "sets_up": "over",
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "floor lights",
+          "choice": "stay in file",
+          "why": "eyes down",
+          "visible_cue": "gray heads bowed"
+        },
+        "white": {
+          "action": "act",
+          "sees": "bird on hand",
+          "choice": "follow it",
+          "why": "the bird has wings too",
+          "visible_cue": "arm follows the bird skyward"
+        },
+        "bird": {
+          "action": "act",
+          "sees": "resting spot",
+          "choice": "lift off",
+          "why": "open roof",
+          "visible_cue": "wing beats above beacon"
+        }
+      }
+    },
+    {
+      "time": 15.2,
+      "image": "White wings fan open. Run as floor lights count down.",
+      "change": "The blade rises into empty air.",
+      "enter": [],
+      "uses": "over",
+      "sets_up": "flight",
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "wings opening",
+          "choice": "look up",
+          "why": "movement breaks pattern",
+          "visible_cue": "next head tips up"
+        },
+        "white": {
+          "action": "act",
+          "sees": "open space overhead",
+          "choice": "launch",
+          "why": "knife is cycling again",
+          "visible_cue": "runs before red flash"
+        },
+        "bird": {
+          "action": "act",
+          "sees": "clear sky",
+          "choice": "glide above tower",
+          "why": "clear of wall",
+          "visible_cue": "white silhouette against sky"
+        }
+      }
+    },
+    {
+      "time": 20,
+      "image": "Wingbeats carry the runner up the side of the tower.",
+      "change": "Both flyers clear the beacon with wings intact.",
+      "enter": [],
+      "uses": "flight",
+      "sets_up": null,
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "first flight",
+          "choice": "track it",
+          "why": "another exit",
+          "visible_cue": "tilted heads"
+        },
+        "white": {
+          "action": "act",
+          "sees": "beacon",
+          "choice": "follow bird",
+          "why": "same way across",
+          "visible_cue": "flies above the beacon"
+        },
+        "bird": {
+          "action": "act",
+          "sees": "updraft",
+          "choice": "cross",
+          "why": "sky ahead",
+          "visible_cue": "glides beside white wings"
+        }
+      }
+    },
+    {
+      "time": 30,
+      "image": "Match the first rider and knife. This time the next rider looks up.",
+      "change": "A second pair opens and the line begins to lift.",
+      "enter": [],
+      "uses": "flight",
+      "sets_up": null,
+      "responses": {
+        "line": {
+          "action": "act",
+          "sees": "white rider cleared wall",
+          "choice": "open wings",
+          "why": "keep wings and escape",
+          "visible_cue": "knife misses, wings open down the line"
+        },
+        "white": {
+          "action": "act",
+          "sees": "clear sky",
+          "choice": "glide away",
+          "why": "wall cleared",
+          "visible_cue": "above the tower"
+        },
+        "bird": {
+          "action": "act",
+          "sees": "open sky",
+          "choice": "continue",
+          "why": "clear route",
+          "visible_cue": "tiny white arc in distance"
+        }
+      }
+    }
+  ]
+}

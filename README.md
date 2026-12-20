@@ -1,6 +1,6 @@
 # WILLFORGE v2
 
-Nhánh độc lập cho các phim người que. Chỉ kế thừa chuyển động **RUN**. Chưa có tập mới, bộ vẽ hay lệnh render. Đẩy mã lên nhánh này chỉ chạy kiểm thử.
+Nhánh độc lập cho các phim người que. Chỉ kế thừa chuyển động **RUN**. Tập Wings nằm trong stories/wings.json. Chỉ commit có tiền tố Wings | board hoặc Wings | picture mới yêu cầu dựng ảnh hoặc phim trên GitHub.
 
 ## Tư liệu gốc
 

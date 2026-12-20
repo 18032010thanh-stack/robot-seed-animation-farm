@@ -1,0 +1,50 @@
+name: Wings
+on:
+  push:
+    branches: [willforge-v2]
+permissions:
+  contents: read
+jobs:
+  review:
+    if: startsWith(github.event.head_commit.message, 'Wings | board') || startsWith(github.event.head_commit.message, 'Wings | picture')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check story, run motion, blade and wall clearance
+        run: |
+          python3 -B story.py
+          python3 -B -m unittest
+      - name: Storyboard
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairo ffmpeg fonts-dejavu-core
+          /usr/bin/python3 draw.py board
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Board
+          path: board/
+          retention-days: 3
+      - name: Picture
+        if: startsWith(github.event.head_commit.message, 'Wings | picture')
+        run: |
+          /usr/bin/python3 draw.py 0 &
+          first=$!
+          /usr/bin/python3 draw.py 1 &
+          second=$!
+          wait "$first"
+          wait "$second"
+          printf 'file part0.mp4\nfile part1.mp4\n' > segments.txt
+          ffmpeg -v error -f concat -i segments.txt -c copy picture.mp4
+          test "$(ffprobe -v error -select_streams v -count_frames -show_entries stream=nb_read_frames -of csv=p=0 picture.mp4)" = 2280
+          git rev-parse HEAD > revision
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.event.head_commit.message, 'Wings | picture')
+        with:
+          name: Picture
+          path: |
+            picture.mp4
+            revision
+          retention-days: 5
