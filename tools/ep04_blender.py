@@ -7,7 +7,7 @@ from argparse import ArgumentParser
 ROOT=Path.cwd();sys.path.insert(0,str(ROOT))
 from src import ep04
 from src.ep04_geometry import shapes,TOP,H,W
-p=ArgumentParser();p.add_argument("--frames",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--atlas",type=int,default=8);p.add_argument("--samples",type=int,default=4);p.add_argument("--save-scene",action="store_true");p.add_argument("--profile",choices=("ep04","l-sit"),default="ep04");p.add_argument("--half",action="store_true")
+p=ArgumentParser();p.add_argument("--frames",required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--atlas",type=int,default=8);p.add_argument("--samples",type=int,default=4);p.add_argument("--save-scene",action="store_true");p.add_argument("--profile",choices=("ep04","l-sit","balance"),default="ep04");p.add_argument("--half",action="store_true")
 a=p.parse_args(sys.argv[sys.argv.index("--")+1:]);frames=[int(n) for n in a.frames.split(",")];a.out.mkdir(parents=True,exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -27,6 +27,8 @@ def material(c):
     return materials[c]
 if a.profile == "l-sit":
     from src.l_sit import evaluate_frame
+elif a.profile == "balance":
+    from src.balance import evaluate_frame
 else:
     evaluate_frame = ep04.evaluate_frame
 scale = .5 if a.half else 1
