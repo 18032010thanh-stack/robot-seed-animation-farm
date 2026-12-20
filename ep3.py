@@ -3,7 +3,7 @@ duration=35
 samples=[.2,1.4,2.5,4.1,5.48,6.7,8.2,10.2,11.75,13.55,14.48,15.23,16.6,17.5,18.9,20.31,21.4,22.9,24,26.4,27.2,29.6,31,34]
 def draw(t):
  y=keys(t,(0,600),(.75,600),(1,586),(5.4,192),(8.2,192),(8.46,184),(11.7,600),(11.97,608),(12.3,600),(20.32,600),(21,614),(23.15,340),(23.53,369),(27.2,-362),(27.6,-350),(30.5,-760),(30.85,-754),(31.22,-760))
- lava=keys(t,(0,984),(5,848),(14,788),(18,747),(20.7,706),(23.6,448),(27.25,-206),(30,-334))
+ lava=keys(t,(0,984),(5,848),(14,823),(18,790),(19.3,766),(20.7,706),(23.6,448),(27.25,-206),(30,-334))
  close=sm(t,5.6,6.94)*(1-sm(t,8.27,9.9))
  grip=sm(t,13.9,15.6)*(1-sm(t,19.9,22.2))
  cy=ler((y+600)*.5-75,y-74,max(close,sm(t,12,13)))+grip*88
@@ -11,7 +11,8 @@ def draw(t):
  z=1.01+.77*close+.48*grip+.22*sm(t,23,30)-.17*arc(t,2,6)
  dawn=sm(t,27.4,30.5)
  rect(0,0,540,960,grad(0,0,0,960,0x031421,0x144253,0x1f2431,0x190e1c))
- rect(0,0,540,960,grad(0,0,0,960,0x0c2043,0x5ba8b5,0xffd98e,0xe08354),dawn)
+ if dawn:
+  r.c.set_source(grad(0,0,0,960,0x0c2043,0x5ba8b5,0xffd98e,0xe08354));r.c.paint_with_alpha(dawn)
  glow(P(388,445),233,0xffc866,dawn);dot(P(388,445),48,0xfff8d6,dawn)
  c=r.c;c.save();view(cx,cy,z)
  for side in [-1,1]:
@@ -58,6 +59,7 @@ def draw(t):
  dot(knob,9,col);glow(knob,31,col,.63)
  x=keys(t,(0,114),(4,132),(6,125),(8.3,124),(11.7,192),(14,209),(15.2,218),(17.65,213),(20.31,119),(23,110),(30.6,113),(33.4,160))
  h=rest(x,y,t,11*arc(t,3,6))
+ if 11.7<t<14:h=blendpose(h,k.walk(x,y,x-192),arc(t,11.7,14))
  if 8.3<t<11.7:h=blendpose(h,k.walk(x,y,x-124),arc(t,8.3,11.7))
  h=blendpose(h,pullarm(h,knob),sm(t,6.81,7.7)*(1-sm(t,8.35,8.9)))
  bend=sm(t,13,15.2)*(1-sm(t,17.8,20.3))
@@ -65,17 +67,20 @@ def draw(t):
  h=blendpose(h,(P(x-10,y-40),P(x+24,y-26),f,[P(x+52,y+13),P(x+31,y-5)],l),bend)
  catch=P(271,y+12)
  u=sm(t,17.8,20.31)
- hand=ler(catch,P(161,y-86),u)
+ hand=ler(catch,P(161,y-86),u)+18*sin(pi*u)
  hold=sm(t,14,15.18)*(1-sm(t,20.31,21.31))
  h=blendpose(h,pullarm(h,hand),hold)
- bx=keys(t,(0,556),(2.4,368),(5,381),(7,398),(11,403),(13,437),(14,367))
- b=mirror(rest(bx,606,t),bx)
- if t<2.4 or 13<t<14:b=blendpose(b,mirror(k.sprint(bx,606,556),bx),max(1-sm(t,1.85,2.4),sm(t,13,13.31)))
+ bx=keys(t,(0,515),(2.4,368),(5,381),(7,398),(11,403),(13,437),(14,367))
+ b=mirror(rest(bx,600+6*sm(t,5.48,5.77),t),bx)
+ if t<2.4 or 13<t<14:b=blendpose(b,mirror(k.sprint(bx,600+6*sm(t,5.48,5.77),556),bx),max(1-sm(t,1.85,2.4),sm(t,13,13.31)))
  b=blendpose(b,pullarm(b,P(279,421+20*sin(t*10))),sm(t,2,2.5)*(1-sm(t,9,11)))
- hung=k.hanging(catch,.6+.22*sin(t*5))
+ hung=k.hanging(catch,.8+.14*sin(t*5))
  if t>=14:
   b=k.leap(mirror(k.sprint(367,606,556),367),hung,ramp(t,14,15.23),136)
   b=blendpose(b,mirror(rest(204,y,t),204),u)
+  if 0<u<1:
+   hip,sh,ft,ha,sl=b
+   b=(hip+28*sin(pi*u),sh+20*sin(pi*u),[v+P(54,-38)*sin(pi*u) for v in ft],ha,sl)
   b=blendpose(b,pullarm(b,hand),hold)
  if t>30.6:
   bx=204+133*sm(t,30.6,33.5)
