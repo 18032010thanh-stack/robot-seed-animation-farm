@@ -20,6 +20,7 @@ def ler(a,b,u):return a+(b-a)*u
 def arc(t,a,b):return math.sin(math.pi*ramp(t,a,b))
 def band(t,a,b,c,d):return s(t,a,b)*(1-s(t,c,d))
 def key(t,*points):
+ if not isinstance(points[0],tuple):points=tuple(zip(points[::2],points[1::2]))
  for (a,x),(b,y) in zip(points,points[1:]):
   if t<=b:return ler(x,y,s(t,a,b))
  return points[-1][1]
@@ -115,7 +116,7 @@ def hinge(a,b,l,d):
  v=b-a
  return (a+b)/2+d*1j*v*(max(0,l*l-(abs(v)*.5)**2)**.5)/max(.01,abs(v))
 
-def person(x,y,t,col,*,direction=1,dist=0,walk=0,run=0,crouch=0,lean=0,hands=(),pose_feet=None,look=0,light=1):
+def person(x,y,t,col,*,direction=1,dist=0,walk=0,run=0,crouch=0,lean=0,hands=(),reach=1,pose_feet=None,look=0,light=1):
  # Pose coordinates are in stage space. Support feet follow distance, not frame count.
  hip=P(x,y-63+17*crouch-1.7*walk*math.cos(dist*math.tau/60))
  sh=hip+P(direction*(4+15*lean+13*crouch),-36)
@@ -139,7 +140,7 @@ def person(x,y,t,col,*,direction=1,dist=0,walk=0,run=0,crouch=0,lean=0,hands=(),
  if pose_feet:f=list(pose_feet)
  for n,p in enumerate(hands):
   if p is None:continue
-  v=p-sh;h[n]=sh+v*min(1,53.9/max(.01,abs(v)))
+  v=p-sh;h[n]=ler(h[n],sh+v*min(1,53.9/max(.01,abs(v))),clamp(reach))
  head=sh+P(direction*(5+look*.65),-21+abs(look)*.22)
  def link(a,b,w,k):
   line(a,b,w+2.4,DARK);line(a,b,w,k,light)
@@ -207,7 +208,7 @@ def fast_floor(t):
    dy=97*s(t,9.38,10.93)*(1-s(t,16.64,18.24))
    cr=.77*band(t,7.82,8.31,8.5,9.06)+.96*band(t,9.34,11,16.17,18.1)
    actor(orange,y+dy,t,col,run=band(t,2.82,3.4,7.9,8.24),dist=orange-151,crouch=cr,lean=.38,walk=band(t,24,24.6,27.24,28)+band(t,15.26,15.64,17.4,18.1)*.8,
-         hands=(P(484,y-3),P(515,y-3)) if 16.48<t<18.14 else ())
+         hands=(P(484,y-3),P(515,y-3)),reach=band(t,16.35,16.68,17.95,18.32))
    for at,x in [(7.95,390),(9.35,509),(11,470)]:sparks(P(x,y if at<10 else y+99),t-at,col)
   else:
    actor(blue,y,t,col,walk=band(t,3,3.6,8,8.7)+band(t,10.1,10.85,22.27,22.8)*.88,dist=blue-142,
@@ -266,12 +267,14 @@ def counterweight(t):
    push=band(t,4,4.5,9.05,9.48)+band(t,11.66,12.22,19.45,20.05)
    goal=P(gx-28,y-38-lift*.82)
    actor(a,y,t,col,dist=a-72,direction=-1 if t>23.74 else 1,walk=max(band(t,0,.55,3.68,4),band(t,24,24.34,27.2,28.1)),crouch=.76*push,lean=push*.87,
-        hands=(goal,goal-18j) if push>.21 else (),look=-6*push)
+        hands=(goal,goal-18j),reach=push,look=-6*push)
   else:
    facing=-1 if 9.1<t<15.4 else 1
    pointing=band(t,6.7,7.2,10,10.3)
    actor(b,y,t,col,dist=b-74,direction=facing,walk=max(band(t,0,.45,3.61,4.04),band(t,9.2,9.56,11.9,12.21),band(t,18.55,19,26.94,28.04)),
-         crouch=.38*arc(t,13,15.5),look=-pointing*15,hands=(grip,grip+5j) if 13.54<t<15.29 else ((P(b-36,y-138),) if pointing>.12 else ()))
+         crouch=.38*arc(t,13,15.5),look=-pointing*15,
+         hands=(grip,grip+5j) if t>12 else (P(b-36,y-138),),
+         reach=band(t,13.28,13.7,15.18,15.53) if t>12 else pointing)
   sparks(P(gx,y-lift),t-(9.1 if i==0 else 18.2),col)
  nameplates(labels=('STRENGTH','STRATEGY'))
 
@@ -303,7 +306,7 @@ def quiet(t):
   if i==0:
    hit=band(t,11.33,11.94,12.13,12.59)
    actor(a,y,t,col,dist=a-62,run=band(t,3.4,3.89,7.84,8.91),walk=band(t,19.1,19.73,25.13,25.7),crouch=.44*arc(t,8,9.28),lean=.42*band(t,3.8,4.2,8.2,8.7),
-         hands=(P(389,y-82),) if hit>.32 else (),look=6*arc(t,8.9,10.9))
+         hands=(P(389,y-82),),reach=hit,look=6*arc(t,8.9,10.9))
    sparks(P(413,y),t-8.85,R)
   else:
    crouch=.59*band(t,3.32,4.18,21.7,23.43)
@@ -363,7 +366,7 @@ def track(t):
   x=key(t,0,105,2.1,154,7,157,11,169,13.95,171,16.2,171,23.2,171,27.6,225)
   push=(band(t,1.4,2,5.25,5.96)+band(t,8.9,9.4,11.18,11.89)+band(t,21.1,21.7,23.4,24.2)) if i==0 else (band(t,1.4,2,5.25,5.96)+band(t,13.8,14.2,16.08,16.65))
   actor(x,y,t,col,dist=x-100,walk=max(band(t,0,.35,1.75,2.1),band(t,25.77,26.16,27.24,27.61)),crouch=.31*push,lean=.46*push,
-        hands=(tip,tip+7j) if push>.24 else (),look=-12*arc(t,6.1,10))
+        hands=(tip,tip+7j),reach=push,look=-12*arc(t,6.1,10))
  nameplates(labels=('ROUTINE','ADAPTATION'))
 
 def trust(t):
@@ -401,13 +404,17 @@ def trust(t):
   approach=band(t,0,.33,2.58,2.78) if i==0 else band(t,0,.45,6.55,6.93)
   walk=max(approach,band(t,22 if i else 23.3,22.7 if i else 23.8,27.27,28.7))
   gesture=band(t,15.51,16.52,17.61,18.3)
-  hands=(tip,tip+6j) if .1<val and t<21.21 else ((P(x-side*42,y-95),) if i==1 and gesture>.18 else ())
+  reach=val*(1-s(t,21.06,21.79))
+  if i==1 and 15.68<t<18.14:
+   reach=gesture*.7
+   hands=(P(x-side*42,y-95),)
+  else:hands=(tip,tip+6j)
   depth=s(t,26.2,29.9)
   if t<29.96:
    c.save()
    c.translate(x,y);scale=1-.42*depth;c.scale(scale,scale);c.translate(-x,-y)
    actor(x,y-9*depth,t,col,direction=-side,dist=abs(x-(58 if i==0 else 482)),
-         walk=walk,crouch=val*.47*(1-pause),lean=lean*(1-pause),hands=hands,light=max(.25,1-depth*.73),look=6*gesture)
+         walk=walk,crouch=val*.47*(1-pause),lean=lean*(1-pause),hands=hands,reach=reach,light=max(.25,1-depth*.73),look=6*gesture)
    c.restore()
  for at in (7.4,10.1,13.9,21):sparks(P(270,y-lift),t-at,B if at==21 else R)
  text('RIVALRY',96,232,13,A)
