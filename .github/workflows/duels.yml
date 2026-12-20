@@ -58,7 +58,7 @@ jobs:
         if: env.STAGE == 'picture'
         run: |
           curl -fsSL --retry 3 https://audio.ncs.io/royaltyfunk/original-7cfaf611.mp3 -o song.mp3
-          curl -fsSL --retry 3 https://codeload.github.com/Boyquotes/kenney-impact-sounds-for-godot/zip/HEAD -o sfx.zip
+          curl -fsSL --retry 3 https://codeload.github.com/Boyquotes/kenney-impact-sounds-for-godot/zip/999dd1684873f8b020a3aa5b26e713da21688924 -o sfx.zip
           unzip -q sfx.zip
           /usr/bin/python3 publish.py "$EP"
       - uses: actions/upload-artifact@v4
