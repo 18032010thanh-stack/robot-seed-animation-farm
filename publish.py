@@ -29,7 +29,7 @@ for j,(at,kind) in enumerate(cues,1):
     gain=.56 if kind in ('hit','finish') else .41
     filters.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain},adelay={delay}:all=1[s{j}]')
     labels.append(f'[s{j}]')
-filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.9:latency=1[mix]')
+filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.74:latency=1:level=0,volume=0.89[mix]')
 ff(*inputs,'-filter_complex',';'.join(filters),'-map','[mix]','-c:a','aac','-b:a','192k','track.m4a')
 folder=Path('publish')
 folder.mkdir(exist_ok=True)
@@ -59,6 +59,8 @@ with open('quality.log','w') as log:
     sp.run(['ffmpeg','-nostdin','-hide_banner','-xerror','-i',output,
             '-vf','blackdetect=d=0.23:pix_th=0.045,freezedetect=n=-62dB:d=0.5',
             '-af','volumedetect','-f','null','-'],check=True,stderr=log)
+peak=next((line.rsplit('max_volume:',1)[1].strip().split()[0] for line in Path('quality.log').read_text().splitlines() if 'max_volume:' in line),None)
+assert peak is not None and float(peak) < -1.0, f'insufficient output headroom: {peak}'
 select='+'.join(f'eq(n,{round(t*60)})' for t in D['samples'])
 ff('-i',output,'-vf',f"select='{select}',scale=136:242,tile=4x3",'-frames:v',1,'-q:v',2,'review.jpg')
 with ZipFile('posting.zip','w') as z:
