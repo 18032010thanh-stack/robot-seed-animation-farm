@@ -19,7 +19,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           ep="${GITHUB_REF_NAME#wf-duel-0}"
-          stage="$(cat take)"
+          stage="$(head -n 1 take)"
           [[ "$ep" =~ ^[1-5]$ && "$stage" =~ ^(board|picture)$ ]]
           echo "EP=$ep" >> "$GITHUB_ENV"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
