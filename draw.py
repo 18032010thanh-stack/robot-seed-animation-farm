@@ -38,7 +38,12 @@ def wing(root,spread,flap,white,far=False,small=False):
  c.save();c.translate(*xy(root))
  if far:c.scale(1-.18*spread,1);c.translate(9,-5)
  # Sweep the leading edge and fan the primaries about the carpal joint.
- if far and spread>.001:c.scale(1-1.83*spread if abs(1-1.83*spread)>.01 else .01,1)
+ if far and spread>.001:
+  # As the flyer turns parallel to the tower, foreshorten the far wing.
+  reach=min(1,max(.09,(130-root.real)/195))
+  reach=mix(reach,1,s(-root.imag,838,949))
+  width=1-(1+.83*reach)*spread
+  c.scale(width if abs(width)>.01 else .01,1)
  c.rotate(spread*(.29+.74*flap))
  if small:c.scale(.7,.7)
  a=P(-32-18*spread,-55+39*spread)

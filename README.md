@@ -36,3 +36,7 @@ Giữ nền đen than có lớp xa gần, nhân vật mảnh đầu tròn, đám
 4. Duyệt câu chuyện trước khi dựng. Kiểm tra storyboard không chữ, không nhạc. Người xem phải kể được ai muốn gì, vì sao họ hành động như thế, điều gì đã đổi và kết cục do ai tạo ra. Ghi rõ phần nào chưa được xem. Chỉ render trên GitHub khi đã có yêu cầu và mã dựng mới.
 
 **Ca kiểm tra quan trọng** — Khi một nhóm được cứu, điều gì ngăn họ quay lại giúp người đã cứu mình? Nếu phim chưa cho thấy câu trả lời mà chỉ trông chờ người xem tự đoán, sửa tình huống hoặc bỏ nó.
+
+### The Price of Fitting In
+
+Khi người đầu tiên mất cánh, máy quay lùi để thấy khe cửa vừa đủ cho người đã mất cánh. Con chim mở ra đường trên đỉnh tường trước khi nhân vật trắng thử bay. Cuối phim quay lại đúng vị trí lưỡi cắt. Cánh của người kế tiếp vẫn còn. Đã kiểm tra 24 khung ở bản storyboard 4ecd991. Thu hẹp hình chiếu cánh xa tại mặt tường để tránh chồng lên tháp.
