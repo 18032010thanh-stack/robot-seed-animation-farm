@@ -29,7 +29,7 @@ for j,(at,kind) in enumerate(cues,1):
     gain=.56 if kind in ('hit','finish') else .41
     filters.append(f'[{j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={gain},adelay={delay}:all=1[s{j}]')
     labels.append(f'[s{j}]')
-filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.74:latency=1:level=0,volume=0.89[mix]')
+filters.append(''.join(labels)+f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.74:latency=1:level=0,volume=0.63[mix]')
 ff(*inputs,'-filter_complex',';'.join(filters),'-map','[mix]','-c:a','aac','-b:a','192k','track.m4a')
 folder=Path('publish')
 folder.mkdir(exist_ok=True)
