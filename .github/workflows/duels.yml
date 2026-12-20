@@ -20,7 +20,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           ep="${GITHUB_REF_NAME#wf-duel-0}"
           stage="$(head -n 1 take)"
-          [[ "$ep" =~ ^[1-5]$ && "$stage" =~ ^(board|picture)$ ]]
+          [[ "$ep" =~ ^[1-5]$ && "$stage" =~ ^(board|picture|remix)$ ]]
           echo "EP=$ep" >> "$GITHUB_ENV"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
           test -s "episodes/0$ep/beats.md"
@@ -54,15 +54,27 @@ jobs:
           done
           printf 'file a.mp4\nfile b.mp4\n' > parts.txt
           ffmpeg -v error -f concat -i parts.txt -c copy picture.mp4
+      - name: Retrieve the verified picture stream
+        if: env.STAGE == 'remix'
+        run: |
+          case "$EP" in
+            1) revision=9cdf5f6b2d28fc07b5e0025cb28aab3c186d4604 ;;
+            3) revision=b870059be1db44924079ebd2b4af680a3486b46d ;;
+            5) revision=020e23221ccd0355ebdbe4ffeb5b2022f8006510 ;;
+            *) exit 1 ;;
+          esac
+          filename="$(/usr/bin/python3 -c "from episodes.data import EPISODES; print(EPISODES[$EP]['name']+'.mp4')")"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$revision/$filename" -o prior.mp4
+          ffmpeg -v error -i prior.mp4 -map 0:v -c copy picture.mp4
       - name: Assemble audio, posting kit and QA
-        if: env.STAGE == 'picture'
+        if: env.STAGE == 'picture' || env.STAGE == 'remix'
         run: |
           curl -fsSL --retry 3 https://audio.ncs.io/royaltyfunk/original-7cfaf611.mp3 -o song.mp3
           curl -fsSL --retry 3 https://codeload.github.com/Boyquotes/kenney-impact-sounds-for-godot/zip/999dd1684873f8b020a3aa5b26e713da21688924 -o sfx.zip
           unzip -q sfx.zip
           /usr/bin/python3 publish.py "$EP"
       - uses: actions/upload-artifact@v4
-        if: env.STAGE == 'picture'
+        if: env.STAGE == 'picture' || env.STAGE == 'remix'
         with:
           name: Review
           path: |
@@ -74,11 +86,12 @@ jobs:
           compression-level: 0
           retention-days: 7
       - name: Publish MP4 and verify both download links
-        if: env.STAGE == 'picture'
+        if: env.STAGE == 'picture' || env.STAGE == 'remix'
         run: |
           git config user.name WILLFORGE
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           branch="${GITHUB_REF_NAME}-video"
+          if [[ "$STAGE" = remix ]]; then branch="${GITHUB_REF_NAME}-audio"; fi
           tree="$(for f in publish/*; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$f")" "$(basename "$f")"; done | git mktree)"
           id="$(git commit-tree "$tree" -m "WILLFORGE Duels EP$EP — $GITHUB_SHA")"
           git push origin "$id:refs/heads/$branch"
