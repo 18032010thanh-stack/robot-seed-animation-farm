@@ -1,0 +1,20 @@
+name: WILLFORGE v2 checks
+on:
+  push:
+    branches: [willforge-v2]
+  pull_request:
+    branches: [willforge-v2]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Motion and story regression tests
+        run: python3 -B -m unittest -v
+      - name: Draft structure only
+        run: python3 -B story.py
