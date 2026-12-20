@@ -1,0 +1,76 @@
+name: Wings final
+on:
+  push:
+    branches: [willforge-v2]
+    paths: ['.github/workflows/wings-final.yml','wings.py','draw.py']
+permissions:
+  contents: write
+jobs:
+  finish:
+    if: startsWith(github.event.head_commit.message, 'Wings final |')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Verify story and movement
+        run: |
+          python3 -B story.py
+          python3 -B -m unittest
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairo ffmpeg fonts-dejavu-core
+      - name: Native Full HD
+        run: |
+          /usr/bin/python3 draw.py 0 &
+          first=$!
+          /usr/bin/python3 draw.py 1 &
+          second=$!
+          wait "$first"
+          wait "$second"
+      - name: Copy mastered AAC and check every frame
+        run: |
+          set -eu
+          base=https://raw.githubusercontent.com/18032010thanh-stack/robot-seed-animation-farm/db5ce8a4ef26bda80e8cab4fe8aba0fa8fe6e2d6
+          mkdir kit
+          file=The-Price-of-Fitting-In.mp4
+          curl -fsSL --retry 3 "$base/$file" -o previous.mp4
+          for f in title.txt description.txt tags.txt pinned-comment.txt cover-time.txt; do
+            curl -fsSL --retry 3 "$base/$f" -o "kit/$f"
+          done
+          printf 'file part0.mp4\nfile part1.mp4\n' > parts.txt
+          ffmpeg -v error -f concat -i parts.txt -i previous.mp4 -map 0:v -map 1:a -map_metadata 1 -c copy -movflags +faststart kit/$file
+          ffmpeg -v error -ss 17.90 -i kit/$file -frames:v 1 -q:v 2 kit/cover.jpg
+          ffmpeg -v error -xerror -i kit/$file -map 0:v -map 0:a -f null -
+          ffprobe -v error -show_streams -of json kit/$file > probe.json
+          python3 - <<'PY'
+          import json
+          v,a=json.load(open('probe.json'))['streams']
+          assert (v['width'],v['height'],v['nb_frames'],v['avg_frame_rate'],a['codec_name'])==(1080,1920,'2280','60/1','aac')
+          assert all(abs(float(x['duration'])-38)<.02 for x in (v,a))
+          PY
+          ffmpeg -v error -i kit/$file -vf "select='between(t,0.7,1.95)+between(t,5.6,6.45)+between(t,19.85,20.15)+between(t,32.8,33.1)',select='not(mod(n,10))',scale=150:266,tile=6x3" -frames:v 1 -q:v 3 review.jpg
+          (cd kit && zip -q -0 ../Wings-Final.zip *)
+          unzip -tq Wings-Final.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wings-Full-HD
+          path: |
+            Wings-Final.zip
+            review.jpg
+            probe.json
+          compression-level: 0
+      - name: Publish the final package
+        run: |
+          set -eu
+          git config user.name WILLFORGE
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch=willforge-v2-wings-final
+          cp review.jpg kit/check.jpg
+          tree=$(for f in kit/*; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$f")" "$(basename "$f")"; done | git mktree)
+          id=$(git commit-tree "$tree" -m 'WILLFORGE • The Price of Fitting In 1080p60')
+          git push origin "$id:refs/heads/$branch"
+          base=18032010thanh-stack/robot-seed-animation-farm
+          file=The-Price-of-Fitting-In.mp4
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/$base/$branch/$file -o download.mp4
+          cmp kit/$file download.mp4
+          curl -fsSL --retry 3 https://codeload.github.com/$base/zip/refs/heads/$branch -o check.zip
+          for f in kit/*; do unzip -p check.zip "*/$(basename "$f")" | cmp "$f" -; done

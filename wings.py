@@ -129,10 +129,15 @@ def grounded(t,i):
  reach=(s(t,6.92,8.55)*(1-s(t,11.3,12.6))) if i==2 else 0
  crane=s(t,10.92,11.62)*(1-s(t,16.75,17.54)) if i==2 else .6*awaken
  bend=(pulse(t,17.92,18.54) if i==2 else pulse(t,start-.59,start+.08) if i>=3 else pulse(t,CUT[i]-.2,CUT[i]+.57))
- hip=p+P(0,-67+12*bend+sin(3*t+i)*1.1)
- tilt=.13*bow+.35*bend-.12*crane
+ # First recoil, buckle at the knees, then protect the injured shoulder.
+ q=t-CUT[i] if i<2 else -1
+ recoil=pulse(q,0,.29)
+ pain=key(q,0,0,.15,.15,.49,1,.86,.89,1.9,.5,3.9,.16,5,.0)
+ brace=s(q,.03,.33)*(1-s(q,1.55,3.7))
+ hip=p+P(-6*pain+4*recoil,-67+23*pain+12*bend+sin(3*t+i)*1.1)
+ tilt=.13*bow+.35*bend-.12*crane+.78*pain-.53*recoil+.041*sin(29*q)*pain
  sh=hip+37*unit(tilt-pi/2)
- j={'hip':hip,'shoulder':sh,'head':sh+P(3+6*bow-5*crane,-20+6*bow)}
+ j={'hip':hip,'shoulder':sh,'head':sh+P(3+6*bow-5*crane+6*pain-11*recoil,-20+6*bow+9*pain-6*recoil)}
  for n,b in enumerate(('front_','back_')):
   side=1-2*n
   foot=p+P(13*side,-3)
@@ -141,6 +146,9 @@ def grounded(t,i):
   hand=sh+P(side*6-7*bow,50)
   if not n:hand=mix(hand,P(-202,-103-24*crane),reach)
   else:hand+=P(-10,1)*reach
+  if i<2:
+   hand=mix(hand,sh+P(side*39,17),recoil)
+   hand=mix(hand,sh+(P(-10,13) if not n else P(20,30)),brace)
   j[b+'ankle']=ankle;j[b+'toe']=toe;j[b+'wrist']=hand
   for base,end,L,d,label in ((hip,ankle,34,-1,'knee'),(sh,hand,27,1,'elbow')):
    v=end-base;j[b+label]=(base+end)/2+d*1j*v/max(abs(v),.01)*max(0,L**2-abs(v)**2/4)**.5

@@ -199,6 +199,42 @@ def tower(t):
  for n in range(6):
   p=P(125,-578+n*77)
   line(p,p+13,2,INK);line(p-9j,p+9j,2,RED);haze(p,20,40,RED,.32)
+def wound(t,i):
+ q=t-CUT[i]
+ if q<0 or q>4.3:return
+ j=body(t,i)
+ root=j['shoulder']-7+8j
+ fade=1-s(q,2.8,4.3)
+ dark=0x960d22
+ dot(root,5,dark,fade)
+ dot(root-1,3.2,0xff3146,fade)
+ trail=mix(root,j['hip']-5,.95*s(q,0,.66))
+ line(root,trail,3.3,0xcd0f2b,fade)
+ dot(trail,2.35,RED,fade)
+ # Short arc from the detached wing, then slower drops off the moving back.
+ for n in range(19):
+  a=q-(n%4)*.017
+  if 0<a<.85:
+   p=P(-13,-91)+P(-62-(n*47)%232,-131+(n*79)%241)*a+334j*a*a
+   if p.imag<0:
+    v=P(-112-(n*47)%187,-113+(n*79)%241+668*a)
+    line(p-v*.031,p,2+n%4,0xec1231 if n%3 else dark,1-s(a,.46,.83))
+ for n in range(7):
+  start=.21+n*.188
+  a=q-start
+  if not 0<=a<1.44:continue
+  h=body(CUT[i]+start,i)
+  at=mix(h['shoulder']-8+10j,h['hip']-5,s(start,0,.66))
+  ground=(-at.imag/369)**.5
+  x=at.real-23*min(a,ground)+belt(t)-belt(t-min(a,ground))
+  if a<ground:
+   p=P(x,at.imag+369*a*a)
+   line(p-6j,p,3.6,RED);dot(p,2.5,dark)
+  else:
+   v=a-ground
+   line(P(x-6,-1),P(x+4,-1),3.5,dark,1-s(v,.36,.95))
+   dot(P(x,-1),2.1,RED,1-s(v,.36,.95))
+
 def knife(t):
  at=min(CUT,key=lambda k:abs(k-t))
  q=t-at
@@ -233,8 +269,8 @@ def knife(t):
 def draw(frame):
  global c
  t=frame/60
- surface=cairo.ImageSurface(cairo.FORMAT_RGB24,540,960)
- c=cairo.Context(surface);c.set_line_cap(cairo.LINE_CAP_ROUND);c.set_line_join(cairo.LINE_JOIN_ROUND)
+ surface=cairo.ImageSurface(cairo.FORMAT_RGB24,1080,1920)
+ c=cairo.Context(surface);c.scale(2,2);c.set_line_cap(cairo.LINE_CAP_ROUND);c.set_line_join(cairo.LINE_JOIN_ROUND)
  x,y,z=camera(t)
  for ct in CUT:
   if ct<t<ct+.29:y+=4.5*exp(-11*(t-ct))*cos((t-ct)*108)
@@ -248,6 +284,7 @@ def draw(frame):
    actor(t,i)
  if 8.04<t<30.16:dove(t)
  knife(t)
+ for i in range(2):wound(t,i)
  c.restore()
  for i in range(59):
   p=P((i*303.7-.29*x-7*t)%550-5,(i*67.48-.41*y+8*t)%990-2)
@@ -268,7 +305,7 @@ if __name__=='__main__':
   for n,t in enumerate(STILLS):draw(round(t*60)).write_to_png(f'board/{n:02}.png')
  else:
   i=int(sys.argv[1])
-  proc=subprocess.Popen(('ffmpeg -nostdin -v error -y -f rawvideo -pixel_format bgra -video_size 540x960 -framerate 60 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -threads 2 -crf 15 -g 60 part%d.mp4'%i).split(),stdin=subprocess.PIPE)
+  proc=subprocess.Popen(('ffmpeg -nostdin -v error -y -f rawvideo -pixel_format bgra -video_size 1080x1920 -framerate 60 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -threads 2 -crf 16 -g 60 part%d.mp4'%i).split(),stdin=subprocess.PIPE)
   for n in range(i*FRAMES//2,(i+1)*FRAMES//2):
    surf=draw(n);proc.stdin.write(surf.get_data())
   proc.stdin.close()
