@@ -177,8 +177,16 @@ def mask():
  line(P(39,126),P(501,126),1,0x354258)
  rect(0,869,W,91,grad(0,869,0,960,0x0c111a,0x020306))
 def fast_floor(t):
- orange=key(t,0,142,3,153,7.93,383,9.23,440,11.02,473,15.1,476,18.01,493,22.6,529,27.7,586)
- blue=key(t,0,142,3,160,7.9,318,10,328,11.9,367,14.1,480,16.2,596,18.48,712,20.5,824,22.2,956,27,1016)
+ orange=key(t,0,142,3,153,7.93,383,9.35,505,11.02,511,15.1,514,18.01,569,22.6,580,27.7,630)
+ blue=key(t,0,142,3,160,8.9,335,10.74,337,24.0,937,24.46,953,27,1003) if t<10.74 or t>=24 else 338
+ jump=0;prepare=0
+ for j,start in enumerate((10.74,13.21,15.83,18.24,20.66)):
+  x=338+120*j
+  if t>=start:
+   u=ramp(t,start,start+.84)
+   blue=ler(x,x+120,u) if t<24 else blue
+   if u<1:jump=4*u*(1-u)*63
+  prepare+=.5*arc(t,start-.25,start)+.46*arc(t,start+.84,start+1.12)
  cx=key(t,0,318,5.2,323,8,437,12.9,473,16.4,531,22,777,28.9,791)
  backdrop(t,cx,0x222738)
  c.save();c.translate(270-cx,0)
@@ -208,11 +216,15 @@ def fast_floor(t):
    dy=97*s(t,9.38,10.93)*(1-s(t,16.64,18.24))
    cr=.77*band(t,7.82,8.31,8.5,9.06)+.96*band(t,9.34,11,16.17,18.1)
    actor(orange,y+dy,t,col,run=band(t,2.82,3.4,7.9,8.24),dist=orange-151,crouch=cr,lean=.38,walk=band(t,24,24.6,27.24,28)+band(t,15.26,15.64,17.4,18.1)*.8,
-         hands=(P(484,y-3),P(515,y-3)),reach=band(t,16.35,16.68,17.95,18.32))
-   for at,x in [(7.95,390),(9.35,509),(11,470)]:sparks(P(x,y if at<10 else y+99),t-at,col)
+         hands=(P(568,y-3),P(590,y-3)),reach=band(t,16.35,16.68,17.95,18.32))
+   for at,x in [(7.95,390),(9.35,509),(11,511)]:sparks(P(x,y if at<10 else y+99),t-at,col)
   else:
-   actor(blue,y,t,col,walk=band(t,3,3.6,8,8.7)+band(t,10.1,10.85,22.27,22.8)*.88,dist=blue-142,
-        crouch=.24*arc(t,8.3,10.5),look=8*arc(t,7,11),lean=.22)
+   land=band(t,22,22.31,26.88,27.5)
+   f=(P(blue-16,y-jump-3-jump*.16),P(blue+18,y-jump-3-jump*.33)) if jump>.01 else None
+   actor(blue,y-jump,t,col,walk=band(t,3,3.6,8,8.7)+land*.84,dist=blue-142,
+        crouch=.24*arc(t,8.3,10.5)+prepare+jump*.009,pose_feet=f,look=8*arc(t,7,11),lean=.22+jump*.004)
+   for j,land_time in enumerate((11.58,14.05,16.67,19.08,21.50)):
+    sparks(P(458+j*120,y-3),t-land_time,B,n=7)
  c.restore()
  nameplates(labels=('SPEED','PRECISION'))
 
@@ -330,7 +342,7 @@ def track(t):
   sign(source,y-176,B,power=.26+arc(t,7.5,10.3)*.49)
   middle=P(326,y-108)
   flip=s(t,21.6,23.1) if i==0 else s(t,14.2,16.0)
-  ang=-.195+.39*flip
+  ang=.195-.39*flip
   v=104*unit(ang)
   p,q=middle-v,middle+v
   line(p,q,20,0x171f30);line(p-7j,q-7j,3,0x9aabc4)
@@ -341,16 +353,17 @@ def track(t):
   line(bar,bar+54j,7,0x434c5e)
   line(bar,tip,5,col);dot(tip,7,col)
   line(bar-10,middle-12j,1.7,col,.56)
+  line(middle-9j,middle+26j,5,0x72899f,.8)
   receive=P(326,y-25)
   rect(298,y-48,52,31,grad(298,y,350,y,0x0e121b,0x536479,0x0e121a))
   beam(P(291,y-32),70,31,0x3e4b61)
-  binposition=405 if i==0 else 410
-  rect(binposition-23,y-29,46,30,0x070c14)
-  line(P(binposition-28,y-29),P(binposition+27,y-29),3,R,.55)
+  binposition=467 if i==0 else 467
+  rect(binposition-18,y-29,36,30,0x070c14)
+  line(P(binposition-20,y-29),P(binposition+20,y-29),3,R,.55)
   for n in range(2):
    on=t>(4.9 if n==0 else (26 if i==0 else 19.65))
    if n==1 and i==0:on=False
-   sign(458+31*n,y-56,col,power=1 if on else 0)
+   sign(452+31*n,y-77,col,power=1 if on else 0)
   if t>(19.65 if i==1 else 99):
    glow(receive,70,80,col,.29);line(receive-26j,receive+26j,3,col,.47)
   schedule=[(2.53,4.9,245,True)]
@@ -409,8 +422,8 @@ def trust(t):
    reach=gesture*.7
    hands=(P(x-side*42,y-95),)
   else:hands=(tip,tip+6j)
-  depth=s(t,26.2,29.9)
-  if t<29.96:
+  depth=s(t,27.32,29.9) if i==0 else s(t,24.22,27.56)
+  if depth<.9997:
    c.save()
    c.translate(x,y);scale=1-.42*depth;c.scale(scale,scale);c.translate(-x,-y)
    actor(x,y-9*depth,t,col,direction=-side,dist=abs(x-(58 if i==0 else 482)),
