@@ -1,0 +1,91 @@
+name: WILLFORGE Plyo R01 — native 540p60 review
+on:
+  push:
+    branches: [willforge-plyo-r01]
+    paths:
+      - .github/workflows/willforge-plyo-review.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: willforge-plyo-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 0, end: 225}
+          - {first: 225, end: 450}
+          - {first: 450, end: 675}
+          - {first: 675, end: 900}
+          - {first: 900, end: 1125}
+          - {first: 1125, end: 1350}
+          - {first: 1350, end: 1575}
+          - {first: 1575, end: 1800}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify animation and install renderer
+        run: |
+          python -m src.plyo
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender libfontconfig1 libgl1 libegl1 fonts-dejavu-core
+          python -m pip install --only-binary=:all: -r requirements-render.txt
+          python tools/fetch_fonts.py
+      - name: Render and validate native frames
+        env:
+          FIRST: ${{ matrix.first }}
+          END: ${{ matrix.end }}
+        run: |
+          python render_plyo.py --range "$FIRST" "$END" --width 540 --output out/chunk
+          python tools/frame_manifest.py --input out/chunk --output out/chunk/manifest.json --start "$FIRST" --end "$END" --width 540 --height 960
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: plyo-frames-${{ github.run_id }}-${{ matrix.first }}
+          path: out/chunk/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --only-binary=:all: Pillow==13.0.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: plyo-frames-${{ github.run_id }}-*
+          path: frames
+      - name: Assemble and decode the picture edit
+        run: |
+          python tools/assemble.py --frames frames --start 0 --end 1800 --fps 60 --width 540 --height 960 --preset fast --require-manifests --output out/review/WILLFORGE_PLYO_R01_540P60_PICTURE.mp4
+          ffmpeg -v error -xerror -i out/review/WILLFORGE_PLYO_R01_540P60_PICTURE.mp4 -f null -
+          git rev-parse HEAD > out/review/source_sha.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: willforge-plyo-r01-540p60-picture
+          path: out/review/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
