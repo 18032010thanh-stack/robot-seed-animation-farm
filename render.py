@@ -92,7 +92,7 @@ def gate(t):
  locked=s(t,24.06,24.44)
  seen=hold(t,10.7,12.15,15.31,16.07)
  light=WHITE if locked>.55 else AMBER
- glow(P(47,-140),55+22*seen,64,light,.21+.31*seen+.37*locked)
+ haze(P(47,-140),55+22*seen,64,light,.21+.31*seen+.37*locked)
  # The external lever swings a distinct pin underneath the guide shoe.
  pin=P(68,-138)
  rect(41,-153,40,30,0x32343c)
