@@ -12,7 +12,7 @@ def hold(t,a,b,c,d):
  return s(t,a,b)*(1-s(t,c,d))
 
 def hoist(t):
- return key(t,0,18,1.64,58,2.1,56,2.65,0,2.75,4,2.92,0,5.08,0,7.38,81,7.91,78,8.45,0,8.57,4,8.7,0,11.3,0,12.15,19,15.91,19,16.8,0,17.65,0,19.8,51,21.9,107,23.77,148,24.25,148,38,148)
+ return key(t,0,18,1.64,58,2.1,56,2.65,0,2.75,4,2.92,0,5.08,0,7.38,81,7.91,78,8.45,0,8.57,4,8.7,0,11.3,0,12.15,71,15.91,71,16.8,0,17.65,0,19.8,51,21.9,107,23.77,148,24.25,148,38,148)
 
 def draw_end(t):
  # After locking, the rope is released. A free end sags but the shutter stays up.
@@ -60,11 +60,11 @@ def workers(t):
  release=hold(t,25.68,25.95,26.28,26.7)
  walk=hold(t,26.78,27.44,36.87,37.8)
  lead=standing(lead_x,0,t,walk=max(walk,hold(t,10.38,10.75,12.1,12.45),hold(t,15.81,16.18,17.04,17.47),.66*push),
-         distance=lead_x+136,crouch=max(.95*fall,.68*notice,.65*push),lean=-.78*push+1.04*fall,
+         distance=lead_x+136,crouch=max(.95*fall,1.19*notice,.65*push),lean=-.78*push+1.04*fall,
          reach=max(grip,fall,signal,release),wrist=P(-166,-7) if fall>.4 else (P(-28,-32) if notice>.2 else end),
          back=P(-131,-4) if fall>.4 else (P(-46,-40) if notice>.2 else end-10+5j),look=8*notice)
  peer=standing(peer_x,-6,t,walk=max(.64*push,hold(t,28.6,29.2,37.6,38)),distance=peer_x+203,
-         crouch=.47*push,lean=-.61*push,wrist=end-43-4j,back=end-50+1j,reach=max(grip*.7,ready))
+         crouch=.47*push,lean=-.61*push,wrist=end-43-4j,back=end-50+1j,reach=max(grip*.7,ready,hold(t,11.42,12.14,15.94,16.78)))
  last=standing(last_x,3,t,walk=max(.66*ready,hold(t,29.29,29.84,37.6,38),hold(t,2.3,3.13,9.1,10)),distance=last_x+60,
          crouch=.63*pulse(t,1.36,2.83)+.55*ready,lean=-.56*ready,reach=ready,wrist=end-101+7j,back=end-113+12j)
  return lead,peer,last

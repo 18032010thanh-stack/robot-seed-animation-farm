@@ -129,11 +129,11 @@ def figure(p,color,*,wing=None,soft=0):
  if soft:
   haze(head,36,29,WHITE,soft)
  if wing:
-  spread,flap=wing
+  spread,flap,facing=wing
   root=sh-7+11j
   c.save();c.translate(root.real,root.imag)
   # The close wing banks away from the wall on the far side.
-  c.scale(.7+.29*s(root.imag,-340,-182),.92)
+  c.scale(facing*(.7+.29*s(root.imag,-340,-182)),.92)
   art.wing(0j,spread,flap,True,True)
   art.wing(0j,spread,flap,True)
   c.restore()
@@ -176,7 +176,8 @@ def draw(n):
  figure(peer,0x9197a2);figure(last,0xadb0b8)
  figure(lead,0xd7d7d8,soft=.15*hold(t,10.85,12.27,17.1,18.3))
  pl,spread,flap=flyer(t)
- figure(pl,WHITE,wing=(spread,flap),soft=.20)
+ turn=mix(1,-1,s(t,10.73,14.3))+2*s(t,27.41,28.97)
+ figure(pl,WHITE,wing=(spread,flap,turn if abs(turn)>.025 else .025),soft=.20)
  for j,at in enumerate((2.65,8.45,24.25)):
   dust(t,23,-141 if j==2 else 0,at,True)
  dust(t,-181,-1,8.89)
