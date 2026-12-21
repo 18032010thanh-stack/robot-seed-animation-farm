@@ -97,7 +97,7 @@ def gate(t):
  pin=P(68,-138)
  rect(41,-153,40,30,0x32343c)
  rect(44,-146,16,12,0x101217)
- bolt=ler(P(66,-140),P(23,-140),locked)
+ bolt=mix(P(66,-140),P(23,-140),locked)
  line(bolt,P(71,-140),8,light,.96)
  dot(bolt,4.1,light)
  lever=pin+31*unit(-.61-2.14*locked)
