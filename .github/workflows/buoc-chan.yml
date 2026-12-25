@@ -1,0 +1,24 @@
+name: Buoc chan ninja
+on:
+  push:
+    branches: [buoc-chan-ninja-ep01]
+    paths: ['buocchan/**']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: buocchan
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - run: bash full.sh
+        working-directory: buocchan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buoc-chan-picture
+          path: buocchan/picture.mp4
+          if-no-files-found: error
