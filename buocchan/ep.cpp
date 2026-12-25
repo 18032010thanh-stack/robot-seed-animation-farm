@@ -94,6 +94,7 @@ void duck(D x,D y,D s,D h,D t){
 }
 void walk(D t,D x,D bottom,D sc,D steps,D stride,bool loud=false){
  int k=int(floor(steps));D u=steps-k,a=sm(u,.04,.96),p=pow(sin(PI*u),2),shift=((k+sm(u,0,1))*stride);
+ if(F>=324&&F<378)a=sm(u,.123,.877);
  D body=shift+10,ankle=-32,cy=ankle-289-10*p+17*pulse(t,3.27,.086);
  D gaze=sm(t,3.53,3.82)*(loud?1:0);
  tr(x,bottom,0,sc);
