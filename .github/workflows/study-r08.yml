@@ -5,6 +5,7 @@ on:
     paths: ['rig08/**', '.github/workflows/study-r08.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -12,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [0,1,2]
+        batch: [3,4]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -37,11 +38,20 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: rig08
+      - name: Reuse unchanged scenes by run ID
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52004711065
+          pattern: scene-*
+          merge-multiple: true
+          path: rig08/new
       - uses: actions/download-artifact@v4
         with:
           pattern: scene-*
           merge-multiple: true
-          path: rig08/new
+          path: rig08/patch
+      - run: test "$(ls -1 rig08/patch/*.mp4 |wc -l)" -eq 9 && cp rig08/patch/*.mp4 rig08/new/ && test "$(ls -1 rig08/new/*.mp4 |wc -l)" -eq 27
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Join chapters and verify retained shots
         working-directory: rig08

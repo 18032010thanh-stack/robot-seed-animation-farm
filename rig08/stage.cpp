@@ -106,7 +106,7 @@ void couple(D t,D u,bool baby=true){
  P w={41+11*sin(t*2.6),162+13*sin(t*2)};
  limb({-18,193},w,1,.66,blue,1-u,-1.34);
  P b=w+P{48+36*(1-u),-5-15*(1-u)};
- limb({119,111},b,1,.92,wine,0,-1.54,1,1);
+ limb({43,146},b,1,1.09,wine,0,-1.54,1,5);
  flat(-43,274,-.3,.98,.6);
  }
  pop();
@@ -129,8 +129,8 @@ void nursery(int n,D t){
    D lift=sm(t,4.1,6.8)-.7*sm(t,7.72,9);
    tr(483,194,.05*sin(t*3),1.04);
    grad(0xffbdd4,0xb54676,85,268,-52,86);R(-112,97,224,300,49,none,4);R(-24,94,48,38,13,lav,3);tr(1,0,.06-.18*lift,1.055);child(t,-.4,.8,1,.52,-.34,true);pop();
-   P w={-58+31*lift,202-81*lift};
-   for(int j:{-1,1})limb({76.*j,139},w+P{j*38.,40},j,1,0xf394b0,.3,-1.4,0,1);
+   P w={-58+31*lift,189-68*lift};
+   for(int j:{-1,1})limb({83.*j,131},w+P{j*38.,43},j,1,0xf394b0,.3,-1.4,0,1);
    R(w.x-36,w.y-66,72,128,12,0xf7e4fc,4);e(w.x-17,w.y-47,9,9,ink);e(w.x-17,w.y-47,4,4,0x94cbe4);pop();
   }else if(n==3&&t>=9.15)couple(t,u);
   else recorder(t,u);
@@ -303,8 +303,8 @@ void token(int n,D t){
   oval(2,9,14,8,.2,amber,2);oval(2,9,10,4,.2,wh,2);pop();
   for(int j=0;j<2;j++){R(607,108+j*109,327,93,5,0x77b8c3,3);for(int i=0;i<7;i++){R(619+i*45,122+j*109,31,68,3,i%2?red:amber,2);R(622+i*45,149+j*109,25,17,2,wh);}}
  }else{
-  Body g={{654,309},-.12,-1,1,true};g.legs({704,450},{618,450});g.drawBody(t,.36,.7,.7);
-  g.reach(1,{542+23*sin(2*t),206+15*sin(t*3)},.48,-1.3);g.reach(-1,{718,338},.24,1.3);
+  Body g={{679,309},-.12,-1,1,true};g.legs({704,450},{618,450});g.drawBody(t,.36,.7,.7);
+  g.reach(1,{542+23*sin(2*t),206+15*sin(t*3)},.48,-1.3);g.reach(-1,{746,338},.24,1.3);
   if(t<2){bear({533+22*sin(2*t),237+15*sin(t*3)},.9);}
   else bear(w+P{10,-36},.82);
  }
@@ -343,14 +343,24 @@ void basket(D t){
   Body b={{480+j*(166-31*move),307+30*bell(t,6.7,7.42,8.53,9.78)},d*(.07+.16*move),d,1,false};
   ground({b.hip.x,470});b.legs(b.hip+P{j*52.,450-b.hip.y},b.hip+P{-43.*j,450-b.hip.y});
   b.drawBody(t,.42*sin(2.7*t),.8,.37+.59*(1-v),.07*sin(3*t),1,j>0);
-  D grab=j<0?bell(t,.64,2.08,7.46,7.72):1-bell(t,2.89,4.26,8.06,8.31);
+  D grab=j<0?bell(t,.64,2.08,7.44,7.87):1-bell(t,2.89,4.26,7.91,8.31);
   for(int i:{-1,1}){
    P w=a+P{j*(i<0?52.:30.),i<0?-9.:38.};
-   P home=b.shoulder(i)+P{d*48.,60+13*sin(3*t+i)};
+   P home=b.shoulder(i)+P{d*(i>0?48.:76.),(i>0?77.:37.)+10*sin(3*t+i)};
    w=tween(home,w,grab);limb(b.shoulder(i),w,d,1,j>0?0xdf8622:blue,.74, j>0?-2.84:-.3,0,5);
   }
  }
  ball(a,3.1*in+take+4.7*u+.24*sin(2*t),.95);
+ // Draw the near fingers in front of the ball while weight is supported.
+ for(int j:{-1,1}){
+  D hold=j<0?bell(t,1.97,2.11,7.43,7.55):1-bell(t,2.89,3.03,8.16,8.31);
+  if(hold>.01){
+   tr(a.x+j*32,a.y+38,.09*j,-j*hold,hold);
+   oval(0,0,14,10,-.22,wh,2.3);
+   for(int k=0;k<3;k++)oval(3+5*k,-8+k*6,11-k*.72,4.3,.42-.11*k,wh,1.87);
+   oval(-10,-7,5,10,-.42,wh,2);pop();
+  }
+ }
  pop();
 }
 void press(D t){
@@ -413,7 +423,7 @@ void phone(D t){
   room(1);
   for(int j:{-1,1}){
    int d=-j;D q=j<0?1-move:sm(t,5.71,7.44);
-   Body b={{480+158*j*1.,306},d*(.07+.09*q),d,1,j==1};
+   Body b={{480+158*j*1.+(j==1?28*lift:0),306},d*(.07+.09*q),d,1,j==1};
    b.legs({b.hip.x+j*42,450},{b.hip.x-j*48,450});b.drawBody(t,.56*sin(3*t),.9,.6-lift*.53,.08*sin(3*t));
    b.reach(-1,b.shoulder(-1)+P{39.*j,116},.33,1.5);
    limb(b.shoulder(1),tween(b.shoulder(1)+P{d*53.,83},a+P{j*23.,21},q),d,1,j==1?wine:blue,.83,d==1?-.3:-2.7,0,5);

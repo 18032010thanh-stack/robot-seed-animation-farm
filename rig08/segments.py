@@ -9,4 +9,6 @@ def runs():
    start=f
 if __name__=='__main__':
  for x,a,b in runs():
-  if not x and int(a>=2600)+int(a>=4550)==int(sys.argv[1]): print(a,b)
+  group=int(sys.argv[1])
+  n=a//325+1
+  if not x and (int(a>=2600)+int(a>=4550)==group or group==3 and n<=5 or group==4 and n in [14,16,18]): print(a,b)
