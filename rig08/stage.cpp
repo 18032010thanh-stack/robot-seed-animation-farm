@@ -157,10 +157,25 @@ void practice(int n,D t){
  D y=sit?423:308+6*cos(phase*2*PI);
  Body b={{x,y},sit?.035+.193*reach:.08*sin(phase*PI),1,1,false};
  camera(t<4?x:t<8?480:x,sit?(t<4?319.:t<8?270.:316.):t>8?253:270,t<4?(sit?1.36:1.10):t<8?1:1.24);
- room(0);ground({x,470},1.63);
+ room(0);
+ if(sit){
+  glow(x+2,464,129,21,0x332243,.44);
+  tr(x-5,441,0,1);
+  R(-89,-17,182,38,18,0xac4255,3);
+  oval(2,-12,90,16,0,0xfe9774,2.6);
+  curve(-83,-4,-38,9,33,9,87,-4,2,0xffc47f);
+  glow(0,-13,69,14,0x5b1847,.52);
+  pop();
+ }else ground({x,470},1.23);
  if(!sit&&t>4&&t<8){
-  tr(786,149,0,.72);tr(0,300,0,1.6);Model::torso(1,22);pop();R(-25,92,50,42,13,wh,3);gran(t,-1,.68,1,.77,-.7);
-  for(int i:{-1,1}){P w={159.*i,-6+14*sin(3*t)};limb({95.*i,114},w,i,1.12,wine,1,-1.4,0,1);};pop();
+  Body g={{795,309},-.05,-1,.96,true};
+  ground({795,467});
+  g.legs({831,446},{753,445});
+  g.drawBody(t,.54+.22*sin(t*4),.78,.26,.067*sin(3*t));
+  for(int i:{-1,1}){
+   P w=g.shoulder(i)+P{-i*(56.+5*sin(5*t)),-79+12*sin(3*t)};
+   g.reach(i,w,1,-1.57-.27*i*cos(5*t));
+  }
  }
  if(!sit)b.legs(l,r);
  b.drawBody(t,reach>.65?.7:-.21,.45+.48*reach,-.07+.23*c,-.12*c);
@@ -293,7 +308,7 @@ void bucket(D t){
 }
 void token(int n,D t){
  D q=n==12?sm(t,0,3.88):sm(t,10.95,12.9);
- camera(n==12?418:t>11?343:622,260,n==12?1.08+.38*q:1.4);room(n==12?2:1);
+ camera(n==12?418:t>11?343:622,260,n==12?1.08+.38*q:1.4);room(n==12?2:1);if(n==18){ground({342,470});ground({679,470});}
  Body b={{342,302},.09,1,1,false};b.legs({302,450},{379,450});
  b.drawBody(t,.41-.8*q,.84,.62,.13*sin(3*t));
  P w={460+21*q,319-114*q};
@@ -420,7 +435,7 @@ void phone(D t){
   D approach=sm(t,4,6.37),move=sm(t,7.52,9.4),lift=sm(t,9.7,12.44);
   P a={381+87*approach+64*move,287-54*approach+23*move-68*lift};
   camera(t<6.5?480:t<10?477:584,t<6.5?270:t<10?213:193,t<6.5?1:t<10?1.27:1.44);
-  room(1);
+  room(1);ground({322,470});ground({638+28*lift,470});
   for(int j:{-1,1}){
    int d=-j;D q=j<0?1-move:sm(t,5.71,7.44);
    Body b={{480+158*j*1.+(j==1?28*lift:0),306},d*(.07+.09*q),d,1,j==1};

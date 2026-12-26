@@ -29,8 +29,13 @@ for i in range(4):
  x=1.22+i*.34
  line(dark,(x,2.59,2.46),(x,2.59,1.93),.035)
  ob([wood,plum,tea,red][i],(x,2.59,1.89),(.24,.26,.31),2)
+ob('d99e7a',(0,-3,-.115),(24,16,.2))
+for j in range(7):
+ for i in range(-6,7):
+  ob(['ffe3b8','f9d8af','ffe8cd'][(i+j*3)%3],(i*1.28,.85-j*1.28,-.04),(1.271,1.271,.08),0,.012)
+ob('986b55',(0,1.35,.051),(11.08,.12,.102))
 area(3,-2,4.5,(0,2,2),550,4)
 area(-2,-1,4.1,(-2,2,1.7),345,3)
 b.ops.object.camera_add();cam=s.camera=b.context.object;cam.data.lens=47
-cam.location=(0,-8.3,2.02);cam.rotation_euler=(V((0,2.1,2.22))-cam.location).to_track_quat('-Z','Y').to_euler()
+cam.location=(0,-12,4.1);cam.rotation_euler=(V((0,1.34,1.42))-cam.location).to_track_quat('-Z','Y').to_euler()
 s.render.filepath=os.path.abspath('bg/kitchen.png');b.ops.render.render(write_still=True)

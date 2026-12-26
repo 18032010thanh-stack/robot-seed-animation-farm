@@ -11,4 +11,4 @@ if __name__=='__main__':
  for x,a,b in runs():
   group=int(sys.argv[1])
   n=a//325+1
-  if not x and (int(a>=2600)+int(a>=4550)==group or group==3 and n<=5 or group==4 and n in [14,16,18]): print(a,b)
+  if not x and (int(a>=2600)+int(a>=4550)==group or group==3 and n<=5 or group==4 and n in [14,16,18] or group==5 and n in [6,7,16,18]): print(a,b)

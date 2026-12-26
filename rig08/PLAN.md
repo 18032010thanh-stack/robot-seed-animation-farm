@@ -24,3 +24,7 @@ Mục tiêu của lượt sửa là đọc rõ tư thế tay, quan hệ giữa b
 Dùng nền và chuyển động của bản dựng 790ff86 cho 16 bài còn lại. Dựng lại phần cảnh rộng và trung của bài 01–05, 14, 16, 18. Bài 01–05 dùng phòng khách. Nhóm 14, 16, 18 dùng sân và bếp. Kiểm tra riêng tư thế bế, tay mẹ cầm điện thoại, đón bóng, bà đưa điện thoại và cầm gấu. 2.625 khung cận tay lấy từ bản R07 do xưởng tự dựng.
 
 Lần sau, ghi lại mục tiêu, cảnh bị ảnh hưởng, rủi ro lớn, cách kiểm, phần chạy song song và phương án tái dùng trước khi bắt đầu. Không chờ hết một nhóm nếu còn việc khác độc lập.
+
+## Kiểm tra điểm tựa trước khi công bố
+
+Một khớp đúng số đo vẫn có thể trông sai khi bàn chân thiếu điểm tựa. So ở khung rộng nhất và khi camera đổi cỡ. Kiểm tra bề mặt ngồi, chân, bóng tiếp xúc và vị trí mặt sàn. Dựng riêng 1.075 khung của bài 06, 07, 16, 18. Giữ 4.100 khung đã sửa cùng toàn bộ phần cận 3D. Chạy kiểm tra chuyển động trên các đoạn này song song với chuẩn bị tệp bàn giao.

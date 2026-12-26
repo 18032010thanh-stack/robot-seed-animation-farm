@@ -4,6 +4,7 @@ export PRODUCTION=1
 mkdir -p bg new
 batch=$1
 plates="wide kitchen yard"
+if [ "$batch" = 5 ];then plates="wide kitchen";fi
 if [ "$batch" = 3 ];then plates="wide";fi
 if [ "$batch" = 4 ];then plates="kitchen yard";fi
 for py in $plates;do blender -b -t 4 --python-exit-code 1 -P "$py.py" > build.log || { tail -40 build.log;exit 1; };done

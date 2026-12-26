@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [3,4]
+        batch: [5]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -46,12 +46,20 @@ jobs:
           pattern: scene-*
           merge-multiple: true
           path: rig08/new
+      - name: Load shoulder correction pass
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52005049766
+          pattern: scene-*
+          merge-multiple: true
+          path: rig08/patch
       - uses: actions/download-artifact@v4
         with:
           pattern: scene-*
           merge-multiple: true
-          path: rig08/patch
-      - run: test "$(ls -1 rig08/patch/*.mp4 |wc -l)" -eq 9 && cp rig08/patch/*.mp4 rig08/new/ && test "$(ls -1 rig08/new/*.mp4 |wc -l)" -eq 27
+          path: rig08/floor
+      - run: test "$(ls -1 rig08/patch/*.mp4 |wc -l)" -eq 9 && cp rig08/patch/*.mp4 rig08/new/ && test "$(ls -1 rig08/floor/*.mp4 |wc -l)" -eq 5 && cp rig08/floor/*.mp4 rig08/new/ && test "$(ls -1 rig08/new/*.mp4 |wc -l)" -eq 27
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Join chapters and verify retained shots
         working-directory: rig08
