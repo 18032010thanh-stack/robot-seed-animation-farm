@@ -7,14 +7,15 @@ def wrap(grp,c,rope=False):
   u=sm(c,i*.116,.67+i*.116)
   # The phalanges are tangent to the cylinder. Each joint retains its length.
   ls=[(41,30,21),(50,38,25),(44,33,22)][i];w=[26.7,28.2,27][i]
-  angles=[(27,69,105),(29,81,122),(27,74,114)][i]
+  angles=[(26,67.4,101.5),(28,79.3,119.9),(26,70.2,109.6)][i]
   dirs=[rz((1-u)*[20,1,-14][i])@rx(lerp(2+j*4,angles[j],sm(u,.06*j,1)))@p(0,1) for j in range(3)]
   digit(['outer','long','index'][i],p((i-1)*55,33,3),dirs,ls,w,grp)
  f=sm(c,.45,1)
- d=[rz(x)@rx(y)@p(0,1) for x,y in zip([-70,-65,-63],[3,7,10])]
- aim=[p(.41,.18,.9),p(-.36,.20,.92),p(-.73,.68,.12)]
- if not rope:aim=[p(.19,-.02,.97),p(-.41,.33,.88),p(-.81,.52,.26)]
- digit('thumb',p(38,-58,6),[a.lerp(b,f).normalized() for a,b in zip(d,aim)],[58,56,49],28,grp,p(.38,-.89,0))
+ d=[rz(x)@rx(y)@p(0,1) for x,y in zip([-77,-73,-70],[1,5,9])]
+ aim=[p(.25,.06,.97),p(-.42,.40,.83),p(-.50,.86,-.134)]
+ pivot=[p(.69,-.12,.72),p(.54,-.04,.83),p(.11,.05,.99)]
+ dirs=[a.lerp(m,sm(f,0,.44)).lerp(b,sm(f,.44,1)).normalized() for a,m,b in zip(d,pivot,aim)]
+ digit('thumb',p(38,-58,6),dirs,[58,56,49],28,grp,p(.38,-.89,0))
 def give(grp=20):
  base(True,grp)
  for name,_,g,_,_,data in parts:
@@ -56,21 +57,22 @@ def pair(n,t):
 def cable(n,t):
  global view,offset
  u=t-4 if n==21 else t
- axis=rz(57 if n==21 else 68);pull=sm(u,1.8,3.2)-.62*sm(u,3.4,4.3)+.76*sm(u,5,6.4)
+ axis=rz(57 if n==21 else 68-30*sm(u,.23,5.7));pull=sm(u,1.8,3.2)-.62*sm(u,3.4,4.3)+.76*sm(u,5,6.4)
  view=ry(-24+36*sm(u,0,4))@rx(6) if u<4 else ry(30-36*sm(u,4,9))@rx(-12)
  offset=p(496-36*pull,286-49*pull)
  place(p(),axis)
- pill('rope',p(-800),p(800),18,7,69,p(0,1))
+ pill('rope',p(-800),p(800),20.4,7,69,p(0,1))
  for j in range(-33,34):
-  tube('twine',[(p(j*22+i*1.8,16*cos(i*.52),16*sin(i*.52)),3.4,3.4) for i in range(13)],14,68,p(1))
+  tube('twine',[(p(j*22+i*1.8,18*cos(i*.52),18*sin(i*.52)),3.4,3.4) for i in range(13)],14,68,p(1))
  for j in [-1,1]:
   ball('tie',p(245,j*18,20),(13,23,9),14,64,rz(34*j))
   pill('ends',p(246,0,24),p(216,j*29,22),5,14,66)
  ball('knot',p(246,0,19),(13,13,10),14,67)
  for j in range(2):
   q=1 if j else -1
-  if n==21:c=sm(u,.35+j*.52,1.8+j*.54)-sm(u,3.7+.88*j,4.56+.93*j)+sm(u,5.5+.9*j,6.8+.82*j)
-  else:c=sm(u,.31+j*.76,1.66+j*.76)-sm(u,3.26+j*.83,4.28+j*.83)+sm(u,4.71+j*.81,6.21+j*.81)
+  # one anchoring hand during each change of grip
+  if n==21:c=1-sm(u,2.34+j*2.9,3.24+j*2.9)+sm(u,3.61+j*2.9,4.9+j*2.9)
+  else:c=1-sm(u,.45+j*3.91,1.7+j*3.91)+sm(u,2.08+j*3.91,3.65+j*3.91)
   a=q*116+35*(1-c)
   M=axis@rx(177)@Mat.Diagonal(V((1 if j else -1,1,1)))
   place(axis@p(a)-M@p(0,33,59+90*(1-c)),M)
@@ -158,4 +160,5 @@ with open('joints'+args[1]+'.csv','w') as h,open('contacts'+args[1]+'.csv','w') 
  writer=csv.writer(h);out=csv.writer(k)
  for f in frames:
   if not is3(f):continue
+  if os.getenv("PATCH07") and 1+f//325 not in [1,2,5,21,22,24]:continue
   action(f);writer.writerows(log);out.writerows(extra);save('cache/%03d.mesh'%F)

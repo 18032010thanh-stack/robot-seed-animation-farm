@@ -3,7 +3,8 @@ set -euo pipefail
 export PRODUCTION=1
 mkdir -p bg cache
 batch=$1
-if [ "$batch" = 1 ];then 
+if [ "$batch" != 0 ];then
+ if [ "$batch" = 2 ];then export PATCH07=1;fi 
  src=zoom
  for py in wide yard;do blender -b -t 4 --python-exit-code 1 -P "$py.py" > build.log;done
  convert bg/wide.png -resize 960x540 -blur 0x17 -depth 8 bg/b.png
