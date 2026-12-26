@@ -1,0 +1,54 @@
+name: Character study R08
+on:
+  push:
+    branches: [demo-r08-rig]
+    paths: ['rig08/**', '.github/workflows/study-r08.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig08
+      - name: Install dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - name: Build geometry and animate
+        working-directory: rig08
+        run: bash batch.sh ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene-${{ matrix.batch }}
+          path: rig08/new
+          compression-level: 0
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig08
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scene-*
+          merge-multiple: true
+          path: rig08/new
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Join chapters and verify retained shots
+        working-directory: rig08
+        run: bash join.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r08
+          path: rig08/DEMO_24_DONG_TAC_R08_05m12.mp4
+          compression-level: 0
+          retention-days: 14
