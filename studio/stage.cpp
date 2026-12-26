@@ -169,7 +169,8 @@ void well(D t){
  R(522,337,360,28,9,0xffdea2,3);for(int k:{588,707}){e(k,59,25,25,amber,3);e(k,59,12,12,coffee,2);}
  twist({588,37},{707,37});
  P u=(lead-top)*(1/length(lead-top));P tail=lead+u*166;
- twist(top,tail);curve(tail.x,tail.y,tail.x-19,tail.y+24,439,475,484,468,10,0x996137);
+ twist(top,tail);curve(tail.x,tail.y,tail.x-42-8*v,tail.y+43,329+16*v,481,471+32*v,468,11,coffee);
+ curve(tail.x,tail.y,tail.x-42-8*v,tail.y+43,329+16*v,481,471+32*v,468,7,0xfcc985);
  ground({x,470});
  Body b={{x,330+22*pull},.19-.43*pull,1,1,false};
  b.legs({202,450},{335,450});b.drawBody(t,pull>.46?-.31:.11,.86,-.84,.06+.16*pull);
@@ -197,7 +198,7 @@ void carry(int n,D t){
  D u=n==10?sm(t,.3,12.33):0;
  D phase=u*6;
  D x=n==10?191+486*u:n==9?315:312;
- D h=308+5*cos(phase*2*PI)+((n==9)?10*sm(t,.13,3):n==11?27*sm(t,6,8.6):0);
+ D h=308-18*sm(x,380,607)+5*cos(phase*2*PI)+((n==9)?10*sm(t,.13,3):n==11?27*sm(t,6,8.6):0);
  D down=n==11?sm(t,6.18,8.8):0;
  D retire=n==11?sm(t,9.14,11.56):0;
  D y=n==10?266+3*sin(phase*2*PI):n==9?279-10*sm(t,0,2.7):259+52*down;
@@ -213,8 +214,8 @@ void carry(int n,D t){
   cloth(428,326);
  }
  if(n==10){
-  for(int j=0;j<3;j++)R(344+j*42,460-j*8,82,67,3,0xd59250,2,coffee);
-  R(487,444,600,120,4,0xf0c38a,2,coffee);
+  for(int j=0;j<3;j++)R(360+j*81,462-j*9,96,110,3,0xd59250,2,coffee);
+  R(605,444,600,120,4,0xf0c38a,2,coffee);
  }
  if(n==9&&t<3){
   Body g={{648,305},-.13,-1,1.06,true};
@@ -225,12 +226,12 @@ void carry(int n,D t){
   D f=(phase+(i<0?1:0))*.5;D j=floor(f);
   D m=sm(f-j,0,.5);D hh=sin(m*PI);
   D a=191+(2*j+2*m-(i<0?1:0)-.5)*81;
-  return P{a,450-45*hh-27*sm(a,291,502)};
+  return P{a,450-46*hh-9*(sm(a,321,376)+sm(a,402,457)+sm(a,483,538))};
  };
  Body b={{x-42*retire,h-30*retire},.08+.17*down-.3*retire,1,1,false};
  P l=step(-1),r=step(1);
  if(n!=10){l={x-42,450};r={x+29,450};}
- ground({x,n==10?470-27*sm(x,310,495):470});
+ ground({x,n==10?470-27*sm(x,334,570):470});
  b.legs(l,r);b.drawBody(t,.3*sin(2*t),.81,.69,.05*sin(2*t));
  for(int j:{-1,1}){
   P w=tray+P{j<0?-90.:8.,20};
@@ -381,7 +382,12 @@ void phone(D t){
    b.reach(-1,b.shoulder(-1)+P{39.*j,116},.33,1.5);
    limb(b.shoulder(1),tween(b.shoulder(1)+P{d*31.,83},a+P{j*23.,21},q),d,1,j==1?wine:blue,.83,d==1?-.3:-2.7);
   }
-  mobile(a,-.21+.38*move,.298,t);
+  D rot=-.21+.38*move;mobile(a,rot,.298,t);
+  tr(a.x,a.y,rot);
+  for(int j:{-1,1}){
+   D hold=j<0?1-sm(t,7.54,7.93):sm(t,7.01,7.41);
+   if(hold>.04){tr(j*29.,20,-.38*j,hold*j,hold);R(-16,-7,32,14,7,wh,2.2);pop();}
+  }pop();
  }
 }
 void react(int n,D t){
@@ -399,7 +405,11 @@ void react(int n,D t){
   P w=end?grip+P{j*13.,0}:b.shoulder(1)+P{d*(58+37*sin(t*2)),11+68*cos(t*1.68)};
   b.reach(1,w,end?.22:.51+.48*sin(3*t),d>0?-.13:3.12);
  }
- if(end){tr(grip.x,grip.y,0,.5);R(62,-21,18,44,5,coffee,2);clockface(69,0,.85,t);pop();}
+ if(end){
+  tr(grip.x,grip.y,0,.97);
+  R(-29,-7,48,13,6.5,wh,2.2);for(int k=0;k<3;k++)R(-28+10*k,-13,10,19,5,wh,2.15);
+  oval(-12,9,12,6,-.5,wh,2.2);pop();
+  tr(grip.x,grip.y,0,.5);R(62,-21,18,44,5,coffee,2);clockface(69,0,.85,t);pop();}
  pop();
 }
 void balance(int n,D t){
@@ -426,7 +436,8 @@ void balance(int n,D t){
  ground({x,472});b.legs(l,r);b.drawBody(t,.39*sin(2*t),.86,.66,.14*sin(PI*k));
  for(int j:{-1,1}){
   if(cane&&j==1){
-   P end={r.x+90,r.y+20},w=end+P{0,-204};
+   D f=(k+.22)*.5,j=floor(f),m=sm(f-j,0,.5);
+   P end={208+(2*j+2*m-.5)*85+73,469-29*sin(m*PI)},w=end+P{-8-12*sin(k*PI),-204};
    line(w.x,w.y-59,end.x,end.y,13,ink);line(w.x,w.y-59,end.x,end.y,9,coffee);
    e(w.x,w.y-59,12,12,amber,3);R(end.x-9,end.y-14,18,15,5,ink);
    b.reach(1,w,.13,-.39);
@@ -443,10 +454,11 @@ void pull(int n,D t){
  camera(466,292,n==21?(a<2?1:1.22):(a<2.4?1.62:1.11));room(2);
  Body b={{x,345+17*u},-.17-.28*u,1,1,false};
  b.legs({301,450},{448,450});b.drawBody(t,-.53+.28*u,1,-.09,-.12+.31*u);
- twist(knot,{1051,knot.y-78},12);twist(knot,knot+P{-175,28},12);
+ D ang=n==21?.18+.49*sm(t,1.25,4):.58-.4*sm(t,8,11.1);
+ P reel={cos(ang),-sin(ang)};twist(knot,knot+reel*700,12);twist(knot,knot-reel*198,12);
  for(int j:{-1,1}){
   oval(knot.x,knot.y+j*14,14,7,j*.87,0xfa912f,2);line(knot.x,knot.y,knot.x-20,knot.y+j*24,6,0xec5d23);
-  P w=knot+P{j<0?-136.:-63.,j<0?21.:10.};limb(b.shoulder(j),w,1,1,blue,.31-.28*u,-.27);
+  P w=knot-reel*(j<0?144.:70.);limb(b.shoulder(j),w,1,1,blue,.31-.28*u,-.27);
  }
  pop();
 }

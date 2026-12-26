@@ -119,10 +119,18 @@ def action(f):
  if n in [1,2,5,24]:pair(n,t)
  if n==4:
   u=t%5
-  a=141*sm(u,.14,2.31)-131*sm(u,2.7,4.98) if t<5 else -15+60*sm(u,.1,2.6)-44*sm(u,2.7,5)
+  a=141*sm(u,.14,2.31)-131*sm(u,2.7,4.98) if t<5 else -15+35*sm(u,.1,2.6)-28*sm(u,2.7,5)
   view=rz(-6*sin(t))@rx(-12)
   offset=p(449 if t<5 else 165,254+19*sin(2*t));place(p(),rz(90)@ry(a),1.35 if t<5 else 3.15);hand(b=True,fold=.64+.23*sin(t))
   pill('second',p(0,-89,52),p(21*sin(t),-89+21*cos(t),52),.79,10,18)
+  if t>=5:
+   # Place the other index at the outside edge of the dial
+   z=sm(t,5.4,7.34)-sm(t,8.35,9.98)
+   mark=world(p(-16,-85,51))
+   m=rz(36-9*z)@ry(183)
+   place(mark+p(130*(1-z)+15,-118*(1-z)-26,151)-m@p(55,197)*1.56,m,1.56)
+   give(30)
+   parts[:]=[a for a in parts if a[2] not in (33,34,35)]
  if n in [9,11]:
   u=(t-3)/7 if n==9 else .48+.49*sm(t,0,5.98)
   passbox(99*u)
@@ -160,5 +168,6 @@ with open('joints'+args[1]+'.csv','w') as h,open('contacts'+args[1]+'.csv','w') 
  writer=csv.writer(h);out=csv.writer(k)
  for f in frames:
   if not is3(f):continue
+  if os.getenv("DIAL07") and f//325!=3: continue
   if os.getenv("PATCH07") and 1+f//325 not in [1,2,5,21,22,24]:continue
   action(f);writer.writerows(log);out.writerows(extra);save('cache/%03d.mesh'%F)

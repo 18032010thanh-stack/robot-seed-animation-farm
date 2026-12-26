@@ -3,7 +3,15 @@ set -euo pipefail
 export PRODUCTION=1
 mkdir -p bg cache
 batch=$1
-if [ "$batch" != 0 ];then
+if [ "$batch" = 3 ];then
+ src=mixed
+ sed '/^#include/d;s/^void scene(/void closeAction(/' zoom.cpp > close.inc
+ sed '/^#include/d;s/^void scene(/void wideAction(/' stage.cpp > wide.inc
+ for py in wide kitchen yard;do blender -b -t 4 --python-exit-code 1 -P "$py.py" > build.log;done
+ for pair in "wide w" "yard y" "kitchen k";do set -- $pair;convert bg/$1.png -blur 0x2.4 -depth 8 bg/$2.png;done
+ convert bg/wide.png -resize 960x540 -blur 0x17 -depth 8 bg/b.png
+ DIAL07=1 blender -b -t 3 --python-exit-code 1 -P motion.py -- range 975 1225
+elif [ "$batch" != 0 ];then
  if [ "$batch" = 2 ];then export PATCH07=1;fi 
  src=zoom
  for py in wide yard;do blender -b -t 4 --python-exit-code 1 -P "$py.py" > build.log;done

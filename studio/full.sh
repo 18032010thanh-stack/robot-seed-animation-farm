@@ -1,1 +1,1 @@
-bash batch07.sh 2
+bash batch07.sh 3
