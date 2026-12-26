@@ -171,16 +171,20 @@ void well(D t){
  for(int i=0;i<3;i++)for(int j=0;j<6;j++)R(540+j*54,350+i*38,54,40,9,((i+j)%2)?0xdda479:0xf0c694,2,coffee);
  R(522,337,360,28,9,0xffdea2,3);for(int k:{588,707}){e(k,59,25,25,amber,3);e(k,59,12,12,coffee,2);}
  twist({588,37},{707,37});
- P u=(lead-top)*(1/length(lead-top));P tail=lead+u*166;
+ P u=(lead-top)*(1/length(lead-top));
+ P tail=top+u*(322+66*pull);
  twist(top,tail);curve(tail.x,tail.y,tail.x-42-8*v,tail.y+43,329+16*v,481,471+32*v,468,11,coffee);
  curve(tail.x,tail.y,tail.x-42-8*v,tail.y+43,329+16*v,481,471+32*v,468,7,0xfcc985);
  ground({x,470});
  Body b={{x,330+22*pull},.19-.43*pull,1,1,false};
  b.legs({202,450},{335,450});b.drawBody(t,pull>.46?-.31:.11,.86,-.84,.06+.16*pull);
+ twist(top,tail);
  for(int j:{-1,1}){
-  D shift=sm(p,2.08,2.56)-sm(p,2.56,3);
-  P w=lead+u*((j==1?0.:57)+14*j*shift);
-  limb(b.shoulder(j),w,1,1,blue,.4*shift,-1.32);
+  D r=j==1?sm(p,2.08,2.52):sm(p,2.54,2.99);
+  D shift=sin(PI*r);
+  D d=224.+(j==1?0:62)+66*(sm(p,.38,2.08)-r);
+  P w=top+u*d+P{u.y,-u.x}*(j*15.*shift);
+  limb(b.shoulder(j),w,1,1,blue,.89*shift,-1.32+.3*shift);
  }pop();
 }
 void pies(P a,D z){
@@ -204,13 +208,13 @@ void carry(int n,D t){
  D h=308-18*sm(x,380,607)+5*cos(phase*2*PI)+((n==9)?10*sm(t,.13,3):n==11?27*sm(t,6,8.6):0);
  D down=n==11?sm(t,6.18,8.8):0;
  D retire=n==11?sm(t,9.14,11.56):0;
- D y=n==10?266+3*sin(phase*2*PI):n==9?279-10*sm(t,0,2.7):259+52*down;
+ D y=n==10?266+3*sin(phase*2*PI):n==9?279-10*sm(t,0,2.7):300+11*down;
  P tray={x+(n==11?147.:101.)+28*down,y};
  D zoom=1,fx=480,fy=270;
  if(n==10&&t>3.81&&t<7.64){fx=x;fy=382;zoom=1.76;}
  if(n==10&&t>=7.64){fx=626;fy=273;zoom=1.27;}
  if(n==9&&t>10){fx=395;fy=241;zoom=1.48;}
- if(n==11&&t<9.26){fx=458;fy=285;zoom=1.69;}
+ if(n==11&&t<9.26){fx=463;fy=257;zoom=1.57;}
  camera(fx,fy,zoom);room(2);
  if(n==11){
   for(int i=0;i<3;i++)portrait(t,i,600+153*i,213+9*sin(4*t+i),.87);
@@ -453,15 +457,16 @@ void balance(int n,D t){
 }
 void pull(int n,D t){
  D a=t-(n==21?0:8),u=n==21?bell(a,.27,1.37,1.51,2.03)+sm(a,2.11,3.92):1-sm(a,.06,1.25)+bell(a,1.52,2.23,2.36,2.94)+sm(a,3.14,4.88);
- D x=418-56*u;P knot={578-63*u,277-32*u};
- camera(466,292,n==21?(a<2?1:1.22):(a<2.4?1.62:1.11));room(2);
+ D x=418-56*u;D match=n==21?sm(t,2.5,4):1-sm(t,8,9.5);
+ P knot={578-63*u+11*match,277-32*u-39*match};
+ camera(466-21*match,292,n==21?(a<2?1:1.26+.50*match):(a<2.4?1.62:1.11));room(2);
  Body b={{x,345+17*u},-.17-.28*u,1,1,false};
  b.legs({301,450},{448,450});b.drawBody(t,-.53+.28*u,1,-.09,-.12+.31*u);
- D ang=n==21?.18+.49*sm(t,1.25,4):.58-.4*sm(t,8,11.1);
+ D ang=n==21?.18+.79*sm(t,1.25,4):.67-.49*sm(t,8,11.1);
  P reel={cos(ang),-sin(ang)};twist(knot,knot+reel*700,12);twist(knot,knot-reel*198,12);
  for(int j:{-1,1}){
   oval(knot.x,knot.y+j*14,14,7,j*.87,0xfa912f,2);line(knot.x,knot.y,knot.x-20,knot.y+j*24,6,0xec5d23);
-  P w=knot-reel*(j<0?144.:70.);limb(b.shoulder(j),w,1,1,blue,.31-.28*u,-.27);
+  P w=knot-reel*(j<0?151.+17*match:70.);limb(b.shoulder(j),w,1,1,blue,.31-.28*u,-.27);
  }
  pop();
 }

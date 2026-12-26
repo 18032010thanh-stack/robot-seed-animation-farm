@@ -23,8 +23,13 @@ elif [ "$batch" = 1 ] || [ "$batch" = 2 ];then
  wait $p
 else
  src=stage
+ if [ "$batch" = 5 ];then
+  blender -b -t 4 --python-exit-code 1 -P yard.py > build.log
+  convert bg/yard.png -blur 0x2.4 -depth 8 bg/y.png
+ else
  for py in wide kitchen yard;do blender -b -t 4 --python-exit-code 1 -P "$py.py" > build.log;done
  for pair in "wide w" "yard y" "kitchen k";do set -- $pair;convert bg/$1.png -blur 0x2.4 -depth 8 bg/$2.png;done
+ fi
 fi
 g++ -std=gnu++17 -O3 -ffast-math "$src.cpp" -o film -l:libcairo.so.2
 render(){
