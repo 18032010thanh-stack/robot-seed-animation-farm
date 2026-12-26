@@ -6,7 +6,10 @@ using P=Pt;
 P tween(P a,P b,D u){return a+(b-a)*u;}
 D ease(D x){return sm(x,0,1);}
 D bell(D t,D a,D b,D c,D d){return sm(t,a,b)-sm(t,c,d);}
-void camera(D x,D y,D z){tr(480,270,0,z);cairo_translate(cr,-x,-y);}
+void camera(D x,D y,D z){
+  // Keep the entire projected gate within the fixed room plate.
+  x=clamp(x,480/z,960-480/z);y=clamp(y,270/z,540-270/z);
+  tr(480,270,0,z);cairo_translate(cr,-x,-y);}
 void room(int i){draw(load(i==1?"bg/k.png":i==2?"bg/y.png":"bg/w.png"),-4,-4,968,548);}
 void ground(P a,D z=1){glow(a.x,a.y,111*z,18*z,0x390f40,.44);}
 void point(D x,D y,D a,D z){
@@ -124,7 +127,7 @@ void practice(int n,D t){
  P l=foot(-1),r=foot(1);
  D y=sit?423:308+6*cos(phase*2*PI);
  Body b={{x,y},sit?.035+.193*reach:.08*sin(phase*PI),1,1,false};
- camera(t<4?x:t<8?480:x,sit?319:t>8?253:270,t<4?(sit?1.36:1.08):t<8?1:1.24);
+ camera(t<4?x:t<8?480:x,sit?(t<4?319.:t<8?270.:316.):t>8?253:270,t<4?(sit?1.36:1.10):t<8?1:1.24);
  room(0);ground({x,470},1.63);
  if(!sit&&t>4&&t<8){
   tr(786,142,0,.72);coat(0,92,1.3,1);gran(t,-1,.68,1,.77,-.7);
@@ -394,7 +397,7 @@ void react(int n,D t){
  bool end=n==24;D q=sm(t,6,9.38),m=sm(t,9.3,11.5);
  P grip={475+9*sin(2*t),310-59*m+12*sin(t*2.1)};
  if(end&&t<8.6)camera(480,293,2.21);
- else camera(480,229,t<10.6?1.04:1.24);
+ else camera(480,240,t<10.6?1.13:1.24);
  room(2);
  for(int j:{-1,1}){
   int d=-j;

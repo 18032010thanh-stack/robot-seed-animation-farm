@@ -8,4 +8,4 @@ def runs():
    start=f
 if __name__=='__main__':
  for x,a,b in runs():
-  if (sys.argv[1]=="3" and ((x==1 and 1+a//325==4) or (x==0 and 1+a//325 in [8,9,10,11,16,19,21,22,24]))) or x==int(sys.argv[1]) or (sys.argv[1]=="2" and x==1 and 1+a//325 in [1,2,5,21,22,24]): print(a,b)
+  if (sys.argv[1]=="4" and x==0 and 1+a//325 in [6,7,8,10,12,14,15,17,18,19,20,21,24]) or (sys.argv[1]=="3" and ((x==1 and 1+a//325==4) or (x==0 and 1+a//325 in [8,9,10,11,16,19,21,22,24]))) or x==int(sys.argv[1]) or (sys.argv[1]=="2" and x==1 and 1+a//325 in [1,2,5,21,22,24]): print(a,b)
