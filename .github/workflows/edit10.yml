@@ -1,0 +1,59 @@
+name: R10 integrated cuts
+on:
+  push:
+    branches: [demo-r10-ensemble]
+    paths: ['rig10/edit.py','.github/workflows/edit10.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hands-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52073088121
+          path: rig10/parts
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: rig10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/demo-dong-tac-r09/DEMO_R09_05m12.mp4" -o base.mp4
+          for i in $(seq 1 55);do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52073367217" --jq '.conclusion // "running"')
+            if [ "$state" = success ];then break;fi
+            if [ "$state" != running ];then exit 1;fi
+            sleep 6
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ensemble-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52073367217
+          path: rig10/parts
+      - working-directory: rig10
+        run: |
+          ls -lh parts
+          python3 -u edit.py
+          cd out
+          sha256sum *.mp4 > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof10
+          path: rig10/qa/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo10
+          path: rig10/out/
+          compression-level: 0
