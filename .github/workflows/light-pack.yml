@@ -1,0 +1,57 @@
+name: EP2 set pack
+on:
+  push:
+    branches: [ba-oi-ep02]
+    paths: ['.github/workflows/light-pack.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52035630626
+          path: data
+      - uses: actions/download-artifact@v4
+        with:
+          name: plate-v
+          github-token: ${{ github.token }}
+          run-id: 52072871966
+          path: data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coast-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52085733284
+          path: data
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 update -qq && sudo apt-get install -y --no-install-recommends blender imagemagick
+      - working-directory: rig10
+        env:
+          PRODUCTION: '1'
+        run: |
+          mkdir -p bg
+          for key in r c;do
+            if [ ! -s ../data/bg/$key.png ];then
+              LOC=$key blender -b -t 4 --python-exit-code 1 -P coast.py > scene.log || { tail -30 scene.log;exit 1; }
+              convert bg/$key.png -blur 0x1.5 -depth 8 ../data/bg/$key.png
+            fi
+          done
+          for key in b n s d a l f h r c w y k v;do test -s ../data/bg/$key.png;done
+          test -s ../data/form.bin
+          identify ../data/bg/?.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scenery
+          path: data
+          retention-days: 30
