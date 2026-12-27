@@ -1,0 +1,53 @@
+name: R09 selective rebuild
+on:
+  push:
+    branches: [demo-r09-acting]
+    paths: ['.github/workflows/patch09.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig09
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52035630626
+          github-token: ${{ github.token }}
+          pattern: plate-*
+          merge-multiple: true
+          path: rig09
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52036059383
+          github-token: ${{ github.token }}
+          pattern: act-*
+          merge-multiple: true
+          path: rig09/new
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg libcairo2 fonts-dejavu-core
+      - working-directory: rig09
+        run: |
+          bash quick.sh 6 7 16
+          cat changes.txt
+          test "$(wc -l < changes.txt)" = 3
+          bash join.sh
+          ffmpeg -v error -xerror -i DEMO_R09_05m12.mp4 -f null -
+          mkdir export
+          for i in 1625 1950 4875; do cp new/$i.mp4 export/;done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r09-fixes
+          path: rig09/export
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r09-revised
+          path: rig09/DEMO_R09_05m12.mp4
+          compression-level: 0
+          retention-days: 14

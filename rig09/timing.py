@@ -1,12 +1,14 @@
+from functools import lru_cache
 from segments import runs
 import sys
 # Retain 3D shots verbatim. Retime each acting shot individually in source time.
 delta=[0,-1,-2,0,-1,1,-2,1,1,-1,0,0,1,2,0,1,-1,1,0,-1,1,0,-1,1]
 def schedule():
     out=0
+    all_runs=list(runs())
     for idx,(kept,start,end) in enumerate(runs()):
         scene=start//325+1
-        count=sum(1 for c,a,b in runs() if not c and a//325+1==scene)
+        count=sum(1 for c,a,b in all_runs if not c and a//325+1==scene)
         size=end-start+(0 if kept else (delta[scene-1]*25//count + (delta[scene-1]*25%count if start%325==0 else 0)))
         yield idx,scene,kept,start,end,out,out+size
         out+=size

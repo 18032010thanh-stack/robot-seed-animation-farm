@@ -1,0 +1,733 @@
+{
+  "parts": {
+    "Character": [
+      "cast.h",
+      "volume.h",
+      "form.py",
+      "chart.h"
+    ],
+    "Motion": [
+      "rig.h",
+      "arm.h",
+      "stage.cpp"
+    ],
+    "Hand": [
+      "hands.h",
+      "nursery.h",
+      "cast.h",
+      "segments.py"
+    ],
+    "Interaction": [
+      "catch.h",
+      "court.h",
+      "phone.h",
+      "nursery.h",
+      "stage.cpp"
+    ],
+    "Camera": [
+      "stage.cpp",
+      "timing.py",
+      "nursery.h"
+    ],
+    "Environment": [
+      "wide.py",
+      "kitchen.py",
+      "yard.py",
+      "plates.yml"
+    ]
+  },
+  "fps": 25,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Đọc dáng bàn tay",
+      "entry": "nursery",
+      "reference_sec": 0,
+      "review": "Ngón cái nằm ngoài ngón trỏ của bà trước lúc khép.",
+      "cue": 149,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            0,
+            100
+          ],
+          "output": [
+            0,
+            100
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            100,
+            200
+          ],
+          "output": [
+            100,
+            200
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            200,
+            325
+          ],
+          "output": [
+            200,
+            325
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Khép từng ngón",
+      "entry": "nursery",
+      "reference_sec": 8.6,
+      "review": "Đầu ngón che lần lượt, cổ tay giữ trục khi siết.",
+      "cue": 580,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            325,
+            550
+          ],
+          "output": [
+            325,
+            550
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            550,
+            650
+          ],
+          "output": [
+            550,
+            625
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Đổi sang mắt người quay",
+      "entry": "nursery",
+      "reference_sec": 13.2,
+      "review": "Thấy màn hình, người quay và nôi cùng phía khi đổi góc.",
+      "cue": 769,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            650,
+            975
+          ],
+          "output": [
+            625,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Xoay cổ tay",
+      "entry": "nursery",
+      "reference_sec": 19.2,
+      "review": "Theo dõi đồng hồ và cổ tay khi xoay.",
+      "cue": 1184,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            975,
+            1225
+          ],
+          "output": [
+            900,
+            1150
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            1225,
+            1300
+          ],
+          "output": [
+            1150,
+            1225
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Giữ khoảng hở ngón cái",
+      "entry": "nursery",
+      "reference_sec": 24,
+      "review": "Kiểm tra khoảng hở khi bé nhả tay.",
+      "cue": 1495,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            1300,
+            1500
+          ],
+          "output": [
+            1225,
+            1425
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            1500,
+            1625
+          ],
+          "output": [
+            1425,
+            1525
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Vươn tay bắt đồ",
+      "entry": "practice",
+      "reference_sec": 48.4,
+      "review": "Thỏ trắng rơi, tay trống, thỏ nâu bay tới, bé đón rồi chuyển lại cho bà.",
+      "cue": 1613,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            1625,
+            1950
+          ],
+          "output": [
+            1525,
+            1875
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Đặt trọng lượng lên chân",
+      "entry": "practice",
+      "reference_sec": 53,
+      "review": "Mỗi bước có một chân trụ, kiểm tra độ tuổi và độ dài chân.",
+      "cue": 2002,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            1950,
+            2275
+          ],
+          "output": [
+            1875,
+            2150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Kéo dây giếng",
+      "entry": "well",
+      "reference_sec": 130.5,
+      "review": "Dây và tay cùng dịch chuyển. Ánh sáng trên tay áo chuyển liên tục.",
+      "cue": 2221,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            2275,
+            2600
+          ],
+          "output": [
+            2150,
+            2500
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Chuyển trọng lượng chiếc khay",
+      "entry": "carry",
+      "reference_sec": 251.2,
+      "review": "Bà đỡ đến khi hai tay cháu ở dưới khay.",
+      "cue": 2562,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            2600,
+            2675
+          ],
+          "output": [
+            2500,
+            2588
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            2675,
+            2850
+          ],
+          "output": [
+            2588,
+            2763
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            2850,
+            2925
+          ],
+          "output": [
+            2763,
+            2850
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Mang đồ qua bậc",
+      "entry": "carry",
+      "reference_sec": 256,
+      "review": "Chân trụ trên bậc, mặt khay giữ ngang.",
+      "cue": 2993,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            2925,
+            3250
+          ],
+          "output": [
+            2850,
+            3150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Kiểm tra từ dưới đáy",
+      "entry": "carry",
+      "reference_sec": 267.4,
+      "review": "So điểm tì và chủ thể đỡ khay ở hai phía cú cắt.",
+      "cue": 3360,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            3250,
+            3400
+          ],
+          "output": [
+            3150,
+            3300
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            3400,
+            3575
+          ],
+          "output": [
+            3300,
+            3475
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Vật nằm trong lòng tay",
+      "entry": "token",
+      "reference_sec": 335.8,
+      "review": "Vật nằm trên lòng bàn tay, ngón cái đọc rõ.",
+      "cue": 3529,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            3575,
+            3675
+          ],
+          "output": [
+            3475,
+            3575
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            3675,
+            3900
+          ],
+          "output": [
+            3575,
+            3800
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Nhấc xô bằng quai",
+      "entry": "bucket",
+      "reference_sec": 397,
+      "review": "Trọng lượng xô dồn vào quai, thân đổi hướng khi nâng.",
+      "cue": 3904,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            3900,
+            4225
+          ],
+          "output": [
+            3800,
+            4150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Giữ bóng sát thân",
+      "entry": "basket",
+      "reference_sec": 428.2,
+      "review": "Tách hướng nhìn, đổi người đỡ bóng, kiểm tra lúc bóng chạm nền.",
+      "cue": 4241,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            4225,
+            4550
+          ],
+          "output": [
+            4150,
+            4525
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Chống tay xuống nền",
+      "entry": "press",
+      "reference_sec": 458.3,
+      "review": "Hai tay giữ mốc trên sàn trong lúc thân hạ xuống.",
+      "cue": 4571,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            4550,
+            4875
+          ],
+          "output": [
+            4525,
+            4850
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Đưa điện thoại ra trước",
+      "entry": "phone",
+      "reference_sec": 577.7,
+      "review": "Ai cầm máy và màn hình hướng về ai khi chuyển tay?",
+      "cue": 5159,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            4875,
+            5200
+          ],
+          "output": [
+            4850,
+            5200
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Đổi từ hai tay sang mặt",
+      "entry": "react",
+      "reference_sec": 628.3,
+      "review": "Nối tư thế mở tay với biểu cảm của hai người.",
+      "cue": 5470,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            5200,
+            5400
+          ],
+          "output": [
+            5200,
+            5400
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            5400,
+            5525
+          ],
+          "output": [
+            5400,
+            5500
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Kẹp rồi đặt vật nhỏ",
+      "entry": "token",
+      "reference_sec": 730.6,
+      "review": "Kiểm tra gấu nằm trên tay ai trước và sau góc cận.",
+      "cue": 5553,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            5525,
+            5575
+          ],
+          "output": [
+            5500,
+            5563
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            5575,
+            5800
+          ],
+          "output": [
+            5563,
+            5788
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            5800,
+            5850
+          ],
+          "output": [
+            5788,
+            5850
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Giữ thăng bằng",
+      "entry": "balance",
+      "reference_sec": 758.4,
+      "review": "Gậy tách khỏi mặt và đầu gậy có điểm chống.",
+      "cue": 6051,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            5850,
+            6175
+          ],
+          "output": [
+            5850,
+            6175
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Bước qua chướng ngại",
+      "entry": "balance",
+      "reference_sec": 859,
+      "review": "Mũi giày phải vượt vật cản khi nhấc chân.",
+      "cue": 6293,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            6175,
+            6500
+          ],
+          "output": [
+            6175,
+            6475
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Giữ mốc khi đổi cỡ hình",
+      "entry": "pull",
+      "reference_sec": 1037.2,
+      "review": "Đối chiếu vị trí nút dây với cả hai bàn tay khi đổi góc.",
+      "cue": 6533,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            6500,
+            6600
+          ],
+          "output": [
+            6475,
+            6600
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            6600,
+            6825
+          ],
+          "output": [
+            6600,
+            6825
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Siết tay quanh vật",
+      "entry": "pull",
+      "reference_sec": 1042,
+      "review": "Các ngón ôm qua mặt trước sợi dây.",
+      "cue": 7092,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            6825,
+            7025
+          ],
+          "output": [
+            6825,
+            7025
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            7025,
+            7150
+          ],
+          "output": [
+            7025,
+            7150
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Ngón trỏ dẫn mắt",
+      "entry": "album",
+      "reference_sec": 1108,
+      "review": "Ánh mắt dẫn theo hướng ngón chỉ.",
+      "cue": 7183,
+      "shots": [
+        {
+          "keep": false,
+          "source": [
+            7150,
+            7225
+          ],
+          "output": [
+            7150,
+            7213
+          ]
+        },
+        {
+          "keep": true,
+          "source": [
+            7225,
+            7400
+          ],
+          "output": [
+            7213,
+            7388
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            7400,
+            7475
+          ],
+          "output": [
+            7388,
+            7450
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Từ cái nắm đến cảm xúc",
+      "entry": "react",
+      "reference_sec": 1156.4,
+      "review": "Sau góc cận vẫn còn một ngón đi ngang, ngón cái khép từ dưới.",
+      "cue": 7672,
+      "shots": [
+        {
+          "keep": true,
+          "source": [
+            7475,
+            7625
+          ],
+          "output": [
+            7450,
+            7600
+          ]
+        },
+        {
+          "keep": false,
+          "source": [
+            7625,
+            7800
+          ],
+          "output": [
+            7600,
+            7800
+          ]
+        }
+      ]
+    }
+  ]
+}

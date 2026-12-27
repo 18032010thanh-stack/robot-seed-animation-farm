@@ -57,19 +57,19 @@ void practice(int n,D t){
   }
  }
  D gaze=sit?.20+.62*look-.41*drop+.40*reach:.74;
- tr(6,-179,.14*drop-.2*look+.045*sin(t*2.6),sit?1.065:.965);
+ tr(6,-191,.14*drop-.2*look+.045*sin(t*2.6),sit?1.065:.965);
  e(-7,2,117,116,0x0a55cd,3.6);
  child(t,gaze,sit?.19+.78*drop-1.35*look+.62*grab:.38,1,sit?.62-.90*drop-.32*reach+1.02*grab:.5,.38+.49*gaze);pop();
  auto world=[&](P a){return root+rot2(a*z,bend);};
- P wa=world({-83+9*sin(t*2.7),-117+9*cos(t*3.1)});
- P wb=world({99+10*sin(3*t),-128+8*sin(t*3.1)});
+ P wa=world({-100+9*sin(t*2.7),-117+9*cos(t*3.1)});
+ P wb=world({110+10*sin(3*t),-128+8*sin(t*3.1)});
  if(sit){
    wb=tween(wb,{469,341},drop);
    wb=tween(wb,{510,302},look);
-   wb=tween(wb,{537,227},reach);
-   wb=tween(wb,{476,268},sm(t,3.65,4.39));
+   wb=tween(wb,{537,233},reach);
+   wb=tween(wb,{496,272},sm(t,3.65,4.39));
    wb=tween(wb,{549,263},give);
-   wb=tween(wb,{503+21*sin(t*7),220+7*cos(7*t)},wave);
+   wb=tween(wb,{529+11*sin(t*7),237+7*cos(7*t)},wave);
  }
  pop();
  if(sit&&release>0){
@@ -78,9 +78,9 @@ void practice(int n,D t){
   glow(492,394,40,9,ink,.42);plush(fall,.12+1.16*a,.9,false);
  }
  for(int i:{1,-1}){
-   P w=i<0?wa:wb,s=world({i*52.,-94});
+   P w=i<0?wa:wb,s=world({i*59.,sit?-54.:-61.});
    D open=i<0||!sit?0:release-grab+out;
-   limb(s,w,i,z,i<0?blue:0x0752d3,open,i<0?-1.1:-.67,3,1);
+   limb(s,w,i,z*1.12,i<0?blue:0x0752d3,open,i<0?-1.1:-.67,3,1);
    flat(w.x,w.y,i<0?-1.23:-.71,.81,.08+.91*open,i<0);
    if(i<0||!sit||t<1.35){
     plush(w+P{i*12.,-8},.15*i+.08*cos(t*2),.89,false);gripToy(w,i,1);
