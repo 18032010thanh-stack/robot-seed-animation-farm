@@ -1,0 +1,10 @@
+from pathlib import Path
+s=Path('acting.h').read_text()
+s=s.replace('D T;','D T; int gaitRole=0;string gaitObject;void item(string,D,D,D,D);').replace('C c=i>0?blue:0x1046bb;', 'C c=gaitRole?kit(gaitRole):(i>0?blue:0x1046bb);')
+s=s.replace('Model::torso(false,yaw);','Model::torso(gaitRole==1,yaw,gaitRole==3);')
+s=s.replace('child(T,.81,gaze,1,mood,.75+.39*moving);','if(gaitRole==1)gran(T,.77,gaze,1,mood,.71);else {child(T,.81,gaze,1,mood,.75+.32*moving,gaitRole==6);hat(gaitRole);}')
+s=s.replace('if(loadItem)platter(tray.x,tray.y,tilt,.77,loadItem,0);','if(loadItem) item(gaitObject,tray.x,tray.y,.86,tilt);')
+s=s.replace('if(F>=1100&&F<1150)', 'if(false)')
+Path('motion2.h').write_text(s)
+s=Path('story.h').read_text().split("void morning(")[0].replace('"acting.h"','"motion2.h"')
+Path('performance.h').write_text(s)

@@ -1,0 +1,5 @@
+set -e
+sed -i "s/D blink=1;for(D q/D blink=1;t=fmod(t,67.9);for(D q/" cast.h
+python3 index.py
+python3 adapt.py
+g++ -O3 -std=gnu++17 second.cpp -o cinema -l:libcairo.so.2

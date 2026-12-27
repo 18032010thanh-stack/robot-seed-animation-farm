@@ -1,0 +1,64 @@
+name: EP02 • Mật hiệu của bà
+on:
+  push:
+    branches: [ba-oi-ep02]
+    paths: ['.github/workflows/harbour.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenery
+          github-token: ${{ github.token }}
+          run-id: 52086337493
+          path: rig10
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=12 update -qq && sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - working-directory: rig10
+        env:
+          REEL: ${{ matrix.reel }}
+        run: bash shoot.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ matrix.reel }}
+          path: rig10/seq/
+          compression-level: 0
+          retention-days: 14
+  master:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-*
+          merge-multiple: true
+          path: rig10/seq
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=12 update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: rig10
+        run: bash cut.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-ep02
+          path: rig10/proof/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02
+          compression-level: 0
+          path: rig10/out/
