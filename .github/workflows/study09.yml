@@ -1,0 +1,62 @@
+name: R09 acting and contact
+on:
+  push:
+    branches: [demo-r09-acting]
+    paths: ['.github/workflows/study09.yml','rig09/*.cpp','rig09/*.h','rig09/batch.sh','rig09/timing.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig09
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52035630626
+          github-token: ${{ github.token }}
+          pattern: plate-*
+          merge-multiple: true
+          path: rig09
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg libcairo2 fonts-dejavu-core
+      - working-directory: rig09
+        run: bash batch.sh ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: act-${{ matrix.batch }}
+          path: rig09/new
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    needs: shots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig09
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: act-*
+          merge-multiple: true
+          path: rig09/new
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: rig09
+        run: |
+          bash join.sh
+          ffmpeg -v error -xerror -i DEMO_R09_05m12.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r09
+          path: rig09/DEMO_R09_05m12.mp4
+          compression-level: 0
+          retention-days: 14
