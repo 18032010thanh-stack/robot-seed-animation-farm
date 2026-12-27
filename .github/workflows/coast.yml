@@ -1,0 +1,36 @@
+name: EP02 • port and lantern interiors
+on:
+  push:
+    branches: [ba-oi-ep02]
+    paths: ['.github/workflows/coast.yml']
+permissions:
+  contents: read
+jobs:
+  plates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [bn, sd, rc, fh, al]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender imagemagick
+      - working-directory: rig10
+        env:
+          PRODUCTION: '1'
+          SETS: ${{ matrix.set }}
+        run: |
+          mkdir -p bg export/bg
+          for key in ${SETS:0:1} ${SETS:1:1};do
+            LOC=$key blender -b -t 4 --python-exit-code 1 -P coast.py > scene.log || { tail -30 scene.log;exit 1; }
+            convert bg/$key.png -blur 0x1.5 -depth 8 export/bg/$key.png
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coast-${{ matrix.set }}
+          path: rig10/export
+          retention-days: 30
