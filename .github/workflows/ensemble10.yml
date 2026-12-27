@@ -1,0 +1,46 @@
+name: R10 ensemble
+on:
+  push:
+    branches: [demo-r10-ensemble]
+    paths: ['rig10/team.h','.github/workflows/ensemble10.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  ensemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52035630626
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52072871966
+          path: rig10
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - working-directory: rig10
+        env:
+          N: ${{ matrix.batch }}
+          TYPE: ensemble
+        run: bash make.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ensemble-${{ matrix.batch }}
+          path: rig10/output/
+          retention-days: 10
