@@ -1,0 +1,73 @@
+name: R10 verified release
+on:
+  push:
+    branches: [demo-r10-ensemble]
+    paths: ['.github/workflows/publish10.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency: release-motion-r10
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - name: Confirm mix, frame totals and full decode succeeded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..66};do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52073798595" --jq '.conclusion // "running"')
+            if [ "$result" = success ];then exit 0;fi
+            if [ "$result" != running ];then echo "$result";exit 1;fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo10
+          github-token: ${{ github.token }}
+          run-id: 52073798595
+      - uses: actions/download-artifact@v4
+        with:
+          name: proof10
+          github-token: ${{ github.token }}
+          run-id: 52073798595
+          path: rig10/qa
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52035630626
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52072871966
+          path: rig10
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: demo-dong-tac-r10
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          test -s rig10/form.bin
+          for k in w g v t y;do test -s rig10/bg/$k.png;done
+          test $(find rig10/qa -name "*.jpg" | wc -l) = 70
+          zip -qr XUONG_R10.zip rig10 .github/workflows/{close,edit,ensemble,plates,publish,retakes}10.yml
+          unzip -tq XUONG_R10.zip
+          sha256sum XUONG_R10.zip >> SHA256SUMS
+          gh release create "$TAG" *.mp4 XUONG_R10.zip SHA256SUMS --target "$GITHUB_SHA" --title "R10 • Bàn tay và chuyển động nhóm" --notes-file rig10/README.md --latest=false
+          for f in *.mp4 XUONG_R10.zip;do
+            url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f"
+            curl -fsSL --retry 6 --retry-all-errors -o verified "$url"
+            cmp verified "$f"
+            echo "Verified $url"
+          done
