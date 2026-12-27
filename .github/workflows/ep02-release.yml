@@ -1,0 +1,50 @@
+name: Mật hiệu của bà • phát hành
+on:
+  push:
+    branches: [ba-oi-ep02]
+    paths: ['.github/workflows/ep02-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          name: ep02
+          run-id: 52088071132
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenery
+          run-id: 52086337493
+          github-token: ${{ github.token }}
+          path: rig10
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: mat-hieu-cua-ba-ep02-v1
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          test -s rig10/form.bin
+          for k in b n s d a l f h r c w y k v;do test -s rig10/bg/$k.png;done
+          mkdir EP02
+          cp rig10/{*.h,stage.cpp,second.cpp,form.bin,act.py,mesh.py,motion.py,hero.py,plan.py,wide.py,coast.py,form.py,adapt.py,closeups.py,index.py,script.txt,setup.sh,build,shoot.sh,score.sh,support.sh,cut.sh,patch.m4a,part[0-5].m4a,render02.sh,EP02.md} EP02/
+          cp -r rig10/bg EP02/
+          (cd EP02 && python3 index.py && python3 -m json.tool cuts.json >/dev/null)
+          zip -qr EP02_SOURCE.zip EP02 .github/workflows/{coast,light-pack,harbour,revisions,signal,quay,ep02-release}.yml
+          unzip -tq EP02_SOURCE.zip
+          sha256sum EP02_SOURCE.zip >> SHA256SUMS
+          gh release create "$TAG" MAT_HIEU_CUA_BA_EP02.mp4 EP02_SOURCE.zip SHA256SUMS --target "$GITHUB_SHA" --latest=false --title "Mật hiệu của bà • Tập 2" --notes "Hai chớp ngắn, một chớp dài. Đêm hội mất điện, hai đứa trẻ và bà tìm cách gọi bố về ăn cơm. Phim hoạt hình 15 phút • Full HD • 25 hình/giây • nhạc nền và thoại chữ tiếng Việt. Tệp nguồn kèm bối cảnh, nhạc, kịch bản và mã dựng."
+          for f in MAT_HIEU_CUA_BA_EP02.mp4 EP02_SOURCE.zip SHA256SUMS;do
+            url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f"
+            curl -fsSL --retry 6 --retry-all-errors -o verified "$url"
+            cmp verified "$f"
+            echo "Verified $url"
+          done
