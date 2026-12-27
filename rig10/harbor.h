@@ -87,6 +87,8 @@ void room2(){
 void fog(D power){
  for(int j=0;j<10;j++){D p=fmod(241*j+T*(j%2?28:48),1510.)-270;
  glow(p,134+42*(j%7),403,69+11*(j%3),0xc2e3ff,power*(.55+.38*sin(j*3)));}}
+void seascape(bool,D);
+#include "optic.h"
 void seascape(bool boat,D pulse){
  bool dark=night||r.k=="h";
  C sea=dark?0x145275:0x31aabd;
@@ -101,6 +103,8 @@ void seascape(bool boat,D pulse){
  for(int i=0;i<108;i++){
   D x=fmod(65.73*i+25*T*(1+(i%5)*.1),1090.)-60,y=315+fmod(19*i,220);
   line(x,y,x+8+i%35,y,1.7,wh,.13+.12*sin(i+3*t));}
+ if(ch==2){glitter(802,310,.67,0xfff4b5);gulls();}
+ if(dark&&(ch==0||ch==13||ch==14))nightHarbour();
  D X=boat?142:ch==9?720:252;
  tr(X,314,0,boat?.58:1.04);
  e(0,-1,142,16,0x263759);for(int j=-1;j<=1;j++)e(j*56,-13,56,27,0x425075);
@@ -111,9 +115,13 @@ void seascape(bool boat,D pulse){
  R(-14,-56,28,35,10,ink,2);
  if(pulse>0)ray({0,-248},{X>480?-718.:763.,170+88*sin(5*u)},68,.40*pulse);
  pop();
+ if(ch==13||ch==14){
+  glitter(X,335,pulse,0xffc454);
+  if(!boat)spark(X,56,pulse,1.06);
+ }
  if(boat||ch==0||ch==9){
   bool big=boat&&ch!=13;
-  D x=ch==14?824-315*v:ch==2?358+386*v:647+16*sin(T),z=big?1.06:.37;
+  D x=ch==14?729-276*v:ch==2?358+386*v:647+16*sin(T),z=big?1.06:.37;
   D y=big?416:338;
   tr(x,y+4*sin(2.8*T),.038*sin(2.31*T),z);
   line(-86,-7,-86,-248,8,coffee);
@@ -126,7 +134,13 @@ void seascape(bool boat,D pulse){
   line(-187,-40,170,-40,13,wh);fish(0,-19,1.16,amber);
   for(int j:{-1,1}){e(j*113,-14,18,18,wh,3);e(j*113,-14,9,9,ink,2);}
   D f=obj=="reply"?signal(u):ch==8?.8*signal(u):0;
-  if(f>.01){glow(-103,-238,152,150,0xffcf4d,f);star(-103,-238,73*f);}
+  if(ch==14){
+   for(int j=0;j<26;j++){
+    D k=fmod(j*.642+T*.67,1.);D xx=132+218*k,yy=15+14*sin(k*PI);
+    line(xx,yy,xx+14,yy,2.5,0xcaf5ff,.7*(1-k));e(xx,yy-27*sin(k*PI),2,2,wh,0,ink,(1-k)*.76);
+   }
+  }
+  if(f>.01&&ch!=13){glow(-103,-238,152,150,0xffcf4d,f);star(-103,-238,73*f);}
   pop();
  }
  if(dark&&ch!=14)fog(ch==0||ch==10?.69:.38);
@@ -295,7 +309,7 @@ void props(){
 void catAct(){
  D move=sm(u,.15,.73),nod=ping(.74);
  room2();
- D x=(ch==14?683:765)-207*move;
+ D x=ch==14&&act=="code"?526:(ch==14?683:765)-207*move;
  if(r.k=="w"){
   R(65,277,499,133,33,0xc0624d,3);R(66,256,490,94,31,wh,3);R(116,231,190,73,24,0xffe3c4,2);
   tr(237,217,1.38,.72);child(t,0,.25,fade(.55,.76),-.22,.2);pop();
@@ -310,7 +324,7 @@ void catAct(){
  if(obj=="ball")littleball(687-398*sm(u,.04,.61),452);
  if(obj=="roll"&&ch!=9&&r.k!="w")item("roll",484,452,.76);
  D height=ch==9?312:465;
- kitten(x,height-52*ping(.43,.103),1.11,-1,17*min(u,.74),nod);
+ kitten(x,height-52*ping(.43,.103),1.11,(ch==14&&act=="code")?1:-1,17*min(u,.74),nod);
  if(u>.75)gloss(x+14,height-69,-.56,19);
 }
 void group(){
@@ -464,6 +478,11 @@ void scene(D a){
   draw(load(("cache/"+r.k+".png").c_str()),-3,-3,966,546);
   Close::picture(F,atoi(getenv("SIZE")?getenv("SIZE"):"384"));
   if(act=="phone")phoneShot();
+  if((ch==0||ch==2)&&act=="inspect"&&obj=="key")marks(.94*signal(u));
+  if(ch==13&&obj=="lens"){
+   D f=fade(.67,.97);spark(489,215,f,2.1);R(-1,-1,962,542,0,0xfffbd4,0,ink,.75*f);}
+  if(ch==14&&obj=="bird")for(int i:{-1,1})twinkle(480+i*(182+38*v),243-91*v,.8*ping(i==1?.74:.62,.08));
+ 
   if(act=="macro"&&obj=="lens")twinkle(455-49*v,178+12*sin(6*u),.42+.7*ping(.53,.13));
   if(act=="macro"&&obj=="box"&&ch==10){
    R(376,294,208,58,6,wh,2);textAt("DỰ PHÒNG",480,324,25,crim);}
@@ -477,10 +496,27 @@ void scene(D a){
  else if(act=="ship"||act=="sea"||(act=="code"&&r.k!="w"&&r.k!="c")){
   D brightness=act=="code"?signal(u):obj=="beam"||ch==8&&act=="sea"?1:0;
   if(ch==9)brightness=1-fade(.12,.41);
-  seascape(act=="ship",brightness);
+  if(ch==13&&act=="ship")portal();
+  else if(ch==14&&act=="ship")quay();
+  else if(ch==13&&act=="sea"&&obj=="none"){
+   camera(563,282,1.43+.24*v);seascape(false,0);pop();
+   for(int i:{-1,1}){
+    tr(480+i*368,386,0,i<0?.97:-.89,.96);
+    e(0,8,142,152,0x101734);R(-109,115,241,132,47,0x101734);
+    if(i>0){R(-104,-132,221,36,18,0x101734);R(-110,-113,289,23,9,0x101734);}
+    curve(5,-143,74,-142,123,-81,139,-36,4,0xa6dafa,.69);pop();
+   }
+   R(210,402,540,17,3,0x302344);
+  }
+  else seascape(act=="ship",brightness);
  }
  else if(act=="wind"||act=="aim"||act=="flag")focus();
- else if(act=="hug")embrace();
+ else if(act=="hug"){
+  camera(481,234,1+.37*fade(.37,.79));embrace();pop();
+  glow(468,75,471,302,0xffac69,.2*fade(.47,.68));
+  for(int i=0;i<24;i++){D x=fmod(173*i+T*24,968.),y=fmod(1048-156*u+i*191,533.);if(abs(x-480)>201)
+    glow(x,y,11+i%7,11+i%7,0xffda83,(.41+.25*cos(i+T*3))*fade(.41,.62));}
+ }
  else if(act=="room"){camera(470+105*(v-.5),221,1+.16*v);room2();person(A,270,446,.85,1,false,false,obj);
   person(peer,680,446,.88,-1,true,true,id%2?"none":"lantern");if(obj=="gear")wheel2(493,276,2.19,.12);pop();}
  else if(act=="blackout"){
@@ -488,13 +524,21 @@ void scene(D a){
   R(0,0,960,540,0,0x080a26,0,ink,.88*(fade(.16,.31)-.65*ping(.39)-.59*ping(.59)));
  }
  else if(act=="code"){
-  if(ch==14){catAct();R(0,0,960,540,0,ink,0,ink,.49);item("light",485,438,.78);twinkle(482,407,signal(u)*2.2);}
+  if(ch==14){
+  catAct();D flash=signal(u);
+  R(0,0,960,540,0,ink,0,ink,.65-.28*flash);
+  D x=624;R(x-58,412,116,36,12,coffee,3);R(x-21,397+9*flash,42,14,6,red,2);
+  item("light",774,436,1.45);spark(774,387,flash,1.4);
+  glow(665,388,313,198,0xffce54,.48*flash);
+  P p={x,374+28*flash};line(546,438,p.x,p.y,20,ink);line(546,438,p.x,p.y,15,0xff9633);e(p.x,p.y,16,12,wh,2);
+ }
   else{room2();person(0,330,441,.86,1,true,false,"light");ray({427,206},{981,150},68,signal(u)*.64);twinkle(427,206,signal(u)*1.4);}
  }
  else abort();
  if(ch==8&&id<6)R(0,0,960,540,0,0xd79449,0,ink,.115);
  if(ch==0&&id<6)R(0,0,960,540,0,0x222655,0,ink,.13);
  if(ch==0&&id==7&&u<.68){R(27,25,206,45,18,ink,0,ink,.9);textAt("Ba tuần trước",130,47,21,wh);}
- subtitle();
+ if(ch==13&&id==6)R(0,0,960,540,0,0xfffbd4,0,ink,.75*(1-fade(0,.18)));
+ if(!(ch==13&&obj=="reply"&&u<.42)&&!(ch==14&&act=="code"&&u<.42))subtitle();
  if(F>22481)R(0,0,960,540,0,0x170d36,0,ink,sm(F,22481,22499));
 }
