@@ -90,7 +90,9 @@ void shout(){
  voiceOpen=yell;
  Body kid=stand(492,444-13*yell,.87,1,3,yell>.32?-.86:.52,-.31,.65,-.14*yell,8*(1-yell),.037*yell);
  voiceOpen=0;
- for(int j:{-1,1})hold(kid,3,j,j>0?41-28*yell:-14+112*yell,101-154*yell,.67,-1.3);
+ hold(kid,3,-1,-28-24*yell,119-31*yell,.21,1.71);
+ P s=kid.shoulder(1),palm=tween(s+P{21,92},s+P{37,-42},yell);
+ limb(s,palm,1,.87,kit(3),.89,-1.72,0,1);
  eyeStrain=1.5*flinch;
  Body b=stand(747,454,.93,-1,1,-.4,.15,.64,.11*flinch,18*flinch,.07*flinch);
  for(int j:{-1,1})hold(b,1,j,j*(21+27*flinch+38*ping(.231,.065)),114-202*flinch,.28+.26*flinch,-1.41);

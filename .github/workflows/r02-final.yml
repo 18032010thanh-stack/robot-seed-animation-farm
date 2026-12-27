@@ -1,0 +1,70 @@
+name: Mật hiệu của bà R02 • Kiểm tra tiếp xúc và ghép phim
+on:
+  push:
+    branches: [ba-oi-ep02]
+    paths: ['.github/workflows/r02-final.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: rig10
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: scenery
+          github-token: ${{ github.token }}
+          run-id: 52086337493
+          path: rig10
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=12 update -qq && sudo apt-get install -y --no-install-recommends ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - working-directory: rig10
+        run: |
+          bash score.sh &
+          score=$!
+          bash setup.sh
+          bash build
+          python3 polish_reels.py draw
+          wait "$score"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..55};do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52090420078/artifacts?per_page=100" --jq '[.artifacts[].name|select(startswith("reel-"))]|length')
+            echo "Ready $n / 15"
+            if [ "$n" = 15 ];then exit 0;fi
+            sleep 12
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52090420078
+          path: rig10/seq
+      - working-directory: rig10
+        run: |
+          python3 polish_reels.py join
+          sed '/^bash score.sh$/d' cut.sh > join.sh
+          bash join.sh
+          mkdir -p movement
+          cp seq/{01,03,04,05,06,07,09,11,12,13}.mp4 movement/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-ep02
+          path: rig10/proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep02
+          compression-level: 0
+          path: rig10/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-R02
+          compression-level: 0
+          path: rig10/movement

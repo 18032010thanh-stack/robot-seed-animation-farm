@@ -295,15 +295,15 @@ void crossing(){
  bool reverse=ch==7&&act=="race";int d=reverse?-1:1;
  D length=act=="jump"?600:run?919:stop?394:648;
  D q=stop?sm(u,.015,.55):run?.59*u+.41*sm(u,0,.98):mix(u,ease(u),.31);
- D distance=length*q;
+ D distance=length*q; if(ch==7&&act=="carry")distance*=.78;
  D x=d==1?(act=="jump"?327:stop?92:run?12:142)+distance:936-distance;
- D z=role==1?.9:.85;
+ D z=act=="jump"?.789:role==1?.9:.85;
  D amount=run?1:stop?1-sm(u,.43,.62):.88+.12*beat(0,.15,.79,1);
  D y=448;
- D hop=act=="jump"?max(0.,1-pow((u-.496)/.113,2)):0;
+ D hop=act=="jump"?max(0.,1-pow((u-.496)/.153,2)):0;
  D settle=stop?ping(.54,.09):0;
- D zoom=act=="jump"?1+.23*beat(.17,.36,.62,.84):run&&ch==10?1+.24*(1-fade(.12,.55)):1.0;
- camera(x+d*45,act=="jump"?385:288,zoom);room2();
+ D zoom=act=="jump"?1.0:run&&ch==10?1+.24*(1-fade(.12,.55)):1.0;
+ camera(x+d*45,act=="jump"?264:288,zoom);room2();
  if(act=="jump")littleball(716-175*u,439-5*sin(u*PI));
  if(ch==6||ch==7){cone(274,401,.69);cone(718,399,.69);}
  if(stop){
@@ -316,7 +316,7 @@ void crossing(){
   gaitRole=3;gaitObject="rope";profile(x+185,414,.71,1,distance/.71,amount,0,.025,0,.33,.39,1);}
  gaitRole=role;gaitObject=obj;
  bool held=act=="carry"||act=="jump"||stop&&(obj=="cup"||obj=="lens")||act=="walk"&&obj!="none"||obj=="box"||obj=="lantern"||ch==6&&run&&A==3;
- profile(x,y-hop*84,z,d,(distance+(act=="jump"?281:0))/z,amount,run,run?.096:(.007-.066*settle),22*settle+.9,.53-.71*fade(.11,.32),stop?-.52:ch>=10&&ch<14?-.24:.66,held,.073*settle-.03*hop);
+ profile(x,y-hop*72,z,d,(distance+(act=="jump"?281:0))/z,amount,run,run?.096:(.007-.066*settle),22*settle+.9,.53-.71*fade(.11,.32),stop?-.52:ch>=10&&ch<14?-.24:.66,held,.073*settle-.03*hop);
  if(ch==6&&act=="carry")cone(514,502,1.05);
  pop();
 }
@@ -327,25 +327,47 @@ void props(){
  D x=337;
  camera(463,255,1.09+.07*fade(.13,.72));
  room2();
- if(peer!=A&&!cat)person(peer,709,450,.84,-1,false,true,"none");
+ if(peer!=A&&!cat&&ch!=9)person(peer,709,450,.84,-1,false,true,"none");
  if(cat)kitten(664-73*move,468,1.05,-1,11*min(u,.6),move);
  Body b=stand(x,451,.9,1,A,.36-.68*low,.55,.86,.077*low,25*low,.047*low);
  hold(b,A,-1,-18+35*low,117-30*low,.48,1.27);
  P wrist=b.shoulder(1)+P{(61+36*move)*.9,(45+38*low)*.9};
  D handY=wrist.y;
- D baseY=294;
+ D baseY=obj=="cup"||obj=="tray"?305:obj=="box"?308:314;
  D target=place?fade(.04,.52):hunt?1-fade(.52,.88):0;
- if(!offer){table(532,318);if(hunt&&obj!="box")item("box",565,297,.68);}
- D dx=hunt?452-49*fade(.51,.92):422+57*move;
- D dy=place?mix(246.,baseY,target):hunt?mix(236.,baseY,target):237+36*cos(u*5);
- D wx=dx-16,wy=dy+3;
- if(place){wx-=53*fade(.61,.94);wy+=24*fade(.61,.94);}
+ if(!offer){table(509,318);if(hunt&&obj!="box"&&ch!=9)item("box",565,308,.68);}
+ D dx=hunt?464-11*fade(.51,.92):422+57*move;
+ D dy=place?mix(246.,baseY,target):hunt?mix(266.,baseY,target):237+36*cos(u*5);
+ if(ch==3&&hunt){dx=453-36*beat(.21,.41,.61,.92);dy=367-80*fade(.32,.76);}
+ D wx=dx-16,wy=dy+3;if(ch==3&&place){wx=458-26*fade(.46,.84);wy=269-37*fade(.46,.84);}
+ if(place&&ch!=3){wx-=53*fade(.61,.94);wy+=24*fade(.61,.94);}
  if(hunt){wx-=45*(1-move);wy+=9*(1-move);}
  P s=b.shoulder(1),delta=P{wx,wy}-s;
  D L=length(delta);if(L>115)delta=delta*(115/L);
  P dst=s+delta;
  limb(s,dst,1,.9,kit(A),.17,.12,3,5);
- if(obj!="none")item(obj,dx,dy,.79,.099*(1-move));
+ if(ch==9){
+  if(place){
+    D w=beat(.09,.39,.63,.87);
+    Body bp=stand(620,451,.84,-1,3,.53,.72,.79,.08*w,13*w,-.06*w);
+    hold(bp,3,-1,-21,124,.19,1.38);
+    P right=bp.shoulder(1);
+    P hit=tween(right+P{-24,96},P{dx+24,dy-15},w);
+    limb(right,hit,-1,.84,kit(3),.27,3.2,0,5);
+  }else person(3,709,450,.84,-1,false,true,"none");
+ }
+ if(ch==3&&place){
+   D a=fade(.54,.88);
+   R(430,267,104,46,5,0xb75d32,2.4);fish(483,290,.96,amber);
+   R(467,267,32,9,2,0x431e43,2);
+   tr(533,265,1.11*a);
+   R(-104,-15,106,16,4,0xffab40,2.2);line(-101,-9,-4,-9,2,0xffed97);
+   pop();
+   if(a>.26){e(482,269-8*a,24,7,teal,2);glow(482,252,73,49,0xa7ffff,.58*a);}
+ }else if(ch==11&&hunt){
+   for(int j=0;j<3;j++)wheel2(510+47*j,292,.39+.026*j,.14*j);
+   item("gear",dx,dy,.6);
+ }else if(obj!="none")item(obj,dx,dy,.79,.099*(1-move));
  flat(dst.x,dst.y,-.16,.69,place?.18+.64*fade(.5,.83):.47-.34*move);
  if(offer&&!cat&&peer!=A){
   if(u>.46)twinkle(dx,dy-26,.78*ping(.68));}
