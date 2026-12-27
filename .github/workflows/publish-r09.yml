@@ -1,0 +1,38 @@
+name: Verify and publish R09
+on:
+  push:
+    branches: [demo-r09-acting]
+    paths: ['.github/workflows/publish-r09.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency: publish-demo-dong-tac-r09
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig09
+      - name: Verify render and MP4 download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: DEMO_R09_05m12.mp4
+          TAG: demo-dong-tac-r09
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17947030895/zip" > rendered.zip
+          unzip -p rendered.zip "$FILE" > "$FILE"
+          echo "e15affdee7ad49f53f1271ca5f54b1bdb92e3846feeac67c5957dbdc06f35e26  $FILE" | sha256sum -c
+          zip -qr XUONG_R09.zip rig09 .github/workflows/plates09.yml .github/workflows/study09.yml .github/workflows/patch09.yml
+          unzip -tq XUONG_R09.zip
+          gh release create "$TAG" "$FILE" XUONG_R09.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "R09 • Thử chuyển động và tương tác" --notes "Bản thử chuyển động · 05:12 · 1920×1080 · 25 fps · 24 chương · MP4" --latest=false
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --output check.mp4 "$url"
+          cmp check.mp4 "$FILE"
+          curl -fsSL --retry 4 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/XUONG_R09.zip" -o source.zip
+          cmp source.zip XUONG_R09.zip
+          sha256sum check.mp4
+          echo "$url"
