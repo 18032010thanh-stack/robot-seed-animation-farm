@@ -58,7 +58,7 @@ def cable(n,t):
  global view,offset
  u=t-4 if n==21 else t
  axis=rz(57 if n==21 else 68-30*sm(u,.23,5.7));pull=sm(u,1.8,3.2)-.62*sm(u,3.4,4.3)+.76*sm(u,5,6.4)
- view=ry(-24+36*sm(u,0,4))@rx(6) if u<4 else ry(30-36*sm(u,4,9))@rx(-12)
+ view=ry(-22+42*sm(u,0,5.9))@rx(6-15*sm(u,3,5.9))
  offset=p(496-36*pull,286-49*pull)
  place(p(),axis)
  pill('rope',p(-800),p(800),20.4,7,69,p(0,1))
@@ -73,6 +73,11 @@ def cable(n,t):
   # one anchoring hand during each change of grip
   if n==21:c=1-sm(u,2.34+j*2.9,3.24+j*2.9)+sm(u,3.61+j*2.9,4.9+j*2.9)
   else:c=1-sm(u,.45+j*3.91,1.7+j*3.91)+sm(u,2.08+j*3.91,3.65+j*3.91)
+  if n==21:
+   f=u/5.9
+   if slip:c=1-sm(f,.13+.11*j,.31+.11*j)+sm(f,.79-.09*j,.95-.09*j)
+   elif reel_no==13:c=sm(f,.04,.28) if j else 1-sm(f,.36,.7)
+   else:c=1-sm(f,.1+.47*j,.25+.47*j)+sm(f,.29+.47*j,.49+.47*j)
   a=q*116+35*(1-c)
   M=axis@rx(177)@Mat.Diagonal(V((1 if j else -1,1,1)))
   place(axis@p(a)-M@p(0,33,59+90*(1-c)),M)
@@ -171,3 +176,4 @@ with open('joints'+args[1]+'.csv','w') as h,open('contacts'+args[1]+'.csv','w') 
   if os.getenv("DIAL07") and f//325!=3: continue
   if os.getenv("PATCH07") and 1+f//325 not in [1,2,5,21,22,24]:continue
   action(f);writer.writerows(log);out.writerows(extra);save('cache/%03d.mesh'%F)
+

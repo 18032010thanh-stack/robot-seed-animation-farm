@@ -8,7 +8,7 @@
 3 c close 00 key Lúc ấy tôi mới hiểu.
 5 w cat 07 roll Ba tuần trước, tôi có một mục tiêu rất đơn giản.
 4 w close 00 roll <Nghỉ hè. Ngủ tới trưa.
-4 k talk 10 bell <Dậy đi, thuyền trưởng!
+4 k talk 01 bell >Dậy đi, thuyền trưởng!
 4 k macro 11 bell Bà gọi tôi bằng cái chuông bán cá.
 5 k talk 01 roll <Bà ơi, mới năm giờ mà!|>Ừ, bà cho cháu ngủ thêm hẳn một tiếng rồi đấy.
 4 k carry 00 roll Tôi còn chưa kịp cắn miếng bánh đầu tiên.
@@ -17,7 +17,7 @@
 4 k close 00 roll <Chuyện gì cháu cũng làm được!
 # Cái giá của một lời hứa
 5 y talk 01 tray >Thật à? Vậy mang bữa sáng ra bến cho bố nhé.
-4 y offer 10 tray Bà đặt thêm một thứ lên khay.
+4 y offer 10 tray Bà đặt cốc lên khay.
 4 y macro 11 cup Một cốc nước đầy đến miệng.
 5 y swap 01 cup >Làm đổ một giọt là rửa bát đấy.
 4 y close 00 cup <Hôm qua cháu vừa cứu cả bánh sinh nhật mà!
@@ -27,9 +27,9 @@
 4 y macro 00 cup Một giọt. Đúng một giọt.
 4 k crowd 106 tray Cả nhà bỗng ăn sáng bằng mười hai cái đĩa.
 4 k close 00 none <Có ai dùng hai cái đĩa để ăn một quả trứng không?
-5 k talk 10 cup <Lúc dừng, đầu gối phải chịu lực thay cho cổ tay.
+5 k talk 01 cup >Lúc dừng, đầu gối phải chịu lực thay cho cổ tay.
 4 k place 01 tray Tôi thử hạ khay lần nữa.
-4 k talk 10 key <Được rồi. Cháu xứng đáng nhận cái này.
+4 k talk 01 key >Được rồi. Cháu xứng đáng nhận cái này.
 4 k inspect 00 key Một chiếc chìa khóa có hình con cá.
 # Cánh cửa không có ổ khóa
 4 b walk 00 key Tôi nghĩ bà định cho mình mượn thuyền.
@@ -49,7 +49,7 @@
 4 s close 00 none <Thế bà đưa chìa khóa cho mình làm gì?
 # Xưởng của bà
 4 s room 01 spool Cả căn phòng có mùi dầu máy và gỗ thông.
-4 s hunt 03 box Bắp kéo ra một chiếc hộp dưới bàn.
+4 s hunt 30 box Bắp kéo ra một chiếc hộp dưới bàn.
 4 s macro 03 box Trên nắp có một con cá giống hệt.
 4 s offer 03 key <Để tớ!
 4 s macro 00 lock Chìa vừa khít. Nhưng nó cứ xoay mãi.
@@ -66,7 +66,7 @@
 # Bắt nắng
 4 a offer 10 lens Bài học thứ hai bắt đầu trên bậc thềm.
 4 a inspect 00 lens Mặt kính dày ở giữa, mỏng dần ra mép.
-4 a talk 10 disk <Đưa đốm sáng đến con cá kia. Đừng chiếu vào mắt nhé.
+4 a talk 01 disk >Đưa đốm sáng đến con cá kia. Đừng chiếu vào mắt nhé.
 4 a aim 00 disk Tôi xoay cả người. Đốm sáng chạy lên mái.
 4 a close 33 none <Cá nhà cậu biết bay à?
 4 a macro 00 lens Bà khẽ xoay vành kính.
@@ -91,7 +91,7 @@
 4 b winch 00 basket Cái giỏ vừa lên đã tụt trở lại.
 4 b close 00 none <Cá trong này tập tạ à bà?
 4 b macro 00 basket Không có con cá nào. Toàn là bí ngô.
-4 b talk 10 rope <Một tay giữ. Tay kia mới được đổi chỗ.
+4 b talk 01 rope >Một tay giữ. Tay kia mới được đổi chỗ.
 4 b coil 10 rope Bà giữ tay dưới cho đến khi tay trên khép chặt.
 4 b pull 00 basket Tôi thử lại. Lần này, giỏ lên từng đoạn.
 4 b winch 01 basket Và đứng yên khi tôi nghỉ.
@@ -112,7 +112,7 @@
 4 v close 00 none Tôi đã tưởng mình thắng chắc.
 4 v wind 33 rope Đến khúc cua, dây của Bắp mắc vào cọc.
 4 v stop 00 cup Chỉ còn năm bước nữa là tới đích.
-4 v talk 30 rope <Cứ chạy đi! Đừng chờ tớ!
+4 v talk 03 rope >Cứ chạy đi! Đừng chờ tớ!
 4 v close 00 none Tôi nhìn vạch đích. Rồi quay lại.
 # Hạng chót
 4 v place 00 cup Tôi đặt khay xuống.
@@ -125,8 +125,8 @@
 4 v talk 43 flag <Thứ mười hai.|>Có bao nhiêu đội ạ?
 3 v close 44 none <Mười hai.
 4 v phone 60 phone Mẹ quay được đúng khoảnh khắc ấy.
-4 v talk 10 badge <Bà lại thích nhất lúc cháu quay đầu.
-4 v inspect 00 badge Bà ghim lên áo tôi một con cá nhỏ bằng đồng.
+4 v talk 01 badge >Bà lại thích nhất lúc cháu quay đầu.
+4 v inspect 10 badge Bà ghim lên áo tôi một con cá nhỏ bằng đồng.
 4 v macro 00 badge Hai vạch ngắn. Một vạch dài.
 4 s hunt 01 photo Tối đó, tôi lục lại những tấm ảnh trong xưởng.
 4 s macro 00 photo Có người đeo một chiếc huy hiệu y như thế.
@@ -143,7 +143,7 @@
 5 b ship 20 light Ngày bé, bố con cũng ngồi trên chiếc thuyền sơn đỏ ấy.
 4 b code 11 light Hai chớp ngắn. Một chớp dài.
 4 b ship 20 light Bố lại chớp đèn đáp lời.
-4 s talk 10 photo <Nghĩa là có người đang chờ con về ăn cơm.
+4 s talk 01 photo >Nghĩa là có người đang chờ con về ăn cơm.
 4 s close 00 none <Thế tối hội đèn, cho cháu ra hiệu nhé?
 4 s offer 10 key <Được. Lần này cháu giữ chìa.
 # Lễ hội trên bến
@@ -182,12 +182,12 @@
 4 c room 013 gear Ánh đèn pin quét qua cả một rừng bánh răng.
 4 c macro 00 lock Tôi nhận ngay ra hình con cá.
 4 c inspect 00 key Chiếc chìa trong túi tôi vừa đúng cỡ.
-4 c place 00 key Tôi vặn thử một vòng.
+4 c macro 00 turn Tôi vặn thử. Kẹt rồi!
 4 c macro 00 gear Bánh răng nhích được một chút rồi khựng lại.
 4 c pull 30 weight Bắp thử kéo dây. Quả nặng đứng im.
 4 c close 00 none <Khoan! Đừng cố nữa!
 4 c macro 00 broken Một chiếc răng đồng rơi ra.
-4 c talk 10 box <Trong hộp còn cái nào vừa không?
+4 c talk 01 box >Trong hộp còn cái nào vừa không?
 4 c hunt 30 box Bắp đếm được bốn chiếc.
 4 c macro 30 small Hai cái quá nhỏ. Một cái quá dày.
 4 c close 33 none <Còn cái cuối cùng… hình như là nắp hộp bánh.
@@ -201,7 +201,7 @@
 4 d carry 33 bird Mướp chấp nhận trong vòng nửa giây.
 4 c swap 03 bird Tôi đỡ con chim bằng cả hai tay.
 4 c macro 03 gear Cùng số răng. Cùng độ dày.
-4 c talk 10 bird <Tháo nó ra thì chim sẽ không bay được nữa.
+4 c talk 01 bird >Tháo nó ra thì chim sẽ không bay được nữa.
 4 c close 00 none <Bố về rồi, cháu sẽ sửa cho nó.
 4 c macro 10 fit Bà lắp bánh răng vào trục rồi khóa chốt.
 4 c winch 03 weight Quả nặng bắt đầu nhấc khỏi sàn.

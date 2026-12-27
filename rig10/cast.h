@@ -1,25 +1,40 @@
 const C wine=0x7f2c4b,coffee=0x66372e,plum=0x331575,blue=0x0860ef,rose=0xffb6bd,hair=0x98807d;
+D eyeBeat=0,eyeStrain=0,voiceOpen=0,smirk=0;int speakerRole=0;
 void eyes(D t,D x,D y,D gx,D gy,D lid,D sc,bool glasses){
- tr(x,y,0,sc);D blink=1;for(D q:{1.98,3.09,4.72,6.08,8.04,9.29,11.14,15.14,15.97,17.16,18.93,20.03,24.78,25.56,27.6,29.17,36.7,39.1,41.58,43.62,47.04,47.36,54.48,58.51,63.15,65.74,67.27})blink*=1-pulse(t,q,.061);
- D h=lid*blink;
- if(h<.13)curve(-25,8,-17,22,13,23,25,6,6.3,plum);
- else {
- D Y=23-42*h;
- ep(0,0,36,37);save();cairo_clip(cr);
- M(-39,Y-4);L(38,Y+2);L(38,44);L(-39,44);closep();cairo_clip(cr);
- D X=gx*9;grad(0x260854,0x643289,-4,38);e(X,5+gy*8,22,26);
- e(X+5,18+gy*8,3.7,3.8,0xffefeb,0,ink,.74);
- if(glasses){line(-17,9,-7,32,5,0xff997f,.36);line(-23,14,-16,30,2,0xffb791,.56);}
+ tr(x,y,0,sc);
+ D tm=fmod(t+speakerRole*.683,8.3);
+ D shut=1-pulse(tm,1.8,.069)-pulse(tm,4.3,.061)-pulse(tm,7.68,.077);
+ D h=clamp(lid*shut*(1+.18*eyeBeat-.25*eyeStrain),0.,1.21);
+ if(h<.16)curve(-23,9,-11,21,11,21,24,6,5.4,plum);
+ else{
+ D Y=29-44*h,X=10*gx;
+ save();ep(0,0,35,37);cairo_clip(cr);
+ M(-41,Y-1);B(-9,Y-5,12,Y-4,42,Y+2);L(43,48);L(-41,48);closep();cairo_clip(cr);
+ grad(0xd5c9ee,0xfffdfb,Y,21);e(0,0,35,39);
+ grad(0x200d4c,0x8457af,-8,47);e(X,5+gy*8,22,28,none,2.8,plum);
+ e(X+1,4+gy*8,14,18,0x281548);
+ curve(X-11,24+gy*8,X-4,31+gy*8,X+3,30+gy*8,X+10,25+gy*8,3.2,0xbe92ec,.8);
+ e(X-6,-2+gy*8,5.9,5.9,wh);e(X+8,15+gy*8,2.8,2.8,0x98d7fa);
  pop();
- line(-27,Y-2,25,Y+1,7.7,plum);
+ curve(-28,Y+1,-15,Y-3,12,Y-4,26,Y+1,6.1,plum);
  }
- if(glasses)e(0,0,36,37,0xffdbe3,4.6,coffee,.065);
- else curve(-17,29,-10,35,4,36,14,31,3.4,0xffbdcb,.47);
- pop();}
+ if(glasses){e(0,0,37,38,0xffdbe3,4.3,0x502447,.05);
+ curve(-31,-1,-31,-17,-13,-33,-6,-31,2.7,wh,.9);
+ line(18,-24,28,-10,5,wh,.47);line(14,-18,25,-4,2.5,wh,.4);}
+ else curve(-13,32,-6,35,5,36,11,32,2.3,0xb27cb4,.49);
+ pop();
+}
 void mouth(D m){
- if(m<-.47){M(-11,-2);L(11,-2);B(10,15,-10,17,-11,-2);closep();paintPath(plum,2);curve(-4,7,-1,5,2,5,5,7,2,0xff849b);}
- else if(m<-.15)line(-10,2,11,2,6.6,plum);
- else curve(-18,0,-9,5+m*11,6,7+m*10,18,0,7.5,plum);
+ if(m<-.47||voiceOpen>.3){
+ D wide=m<-.47?12:16,dp=10+12*voiceOpen;
+ tr(0,-3,0,wide/14,dp/15);
+ M(-14,0);B(-12,-4,7,-5,14,-2);B(15,21,-13,22,-14,0);closep();paintPath(0x3a164c,2.7);
+ curve(-7,11,-3,7,3,7,7,11,4.8,0xff7990);
+ if(voiceOpen>.4)curve(-10,-.7,-5,-.3,5,-1,10,-1.4,3.2,wh);
+ pop();
+ }else if(m<-.15)curve(-12,5,-8,-1,4,-5,12,0,5.6,plum);
+ else if(m>.76){M(-20,-2);B(-6,2,11,2,21,-4);B(15,16,-11,20,-20,-2);closep();paintPath(wh,3.6,plum);}
+ else curve(-17,0,-9,5+m*12,6,7+m*10,18,-2-3*smirk,6.1,plum);
 }
 void gran(D t,D gx,D gy,D lid,D m,D turn=0){
  // Reference features, local coordinates relative to face centre
@@ -33,17 +48,17 @@ void gran(D t,D gx,D gy,D lid,D m,D turn=0){
  for(int j:{-1,1}){
  tr(j*110,3,.01,j,1);
  M(8,-6);L(-5,-7);L(-13,12);L(-5,25);L(-13,44);L(-7,47);L(6,25);L(-2,12);closep();paintPath(hair,2.1);
- e(-3,49,5.6,5.6,wh,2.3);pop();}
+ e(-3,49,7,7,0xffbf52,2.3);e(-5,47,2.5,2.5,wh);pop();}
  tr(48*turn,gy*5);
  for(int j:{-1,1}){
- D x=j*43,sz=.92-.12*j*turn;glow(x,55,32,12,0xff827b,.11);
+ D x=j*43,sz=.92-.12*j*turn;glow(x,61,39,16,0xff766f,.37);
  line(j*73,18,j*110-48*turn,5,3.1,coffee);
  eyes(t,x,29,gx,gy,lid,sz,true);
- tr(x,-14-5*lid,.03*j+(m<-.2?j*.18:-.055*j));curve(-26,0,-13,-4,10,-4,27,-1,8,plum);pop();
+ tr(x,-14-5*lid-eyeBeat*6,.03*j+(m<-.2?j*.18:-.055*j));curve(-26,0,-13,-4,10,-4,27,-1,8,plum);pop();
  curve(j*39,67,j*44,71,j*45,76,j*43,80,1.9,0xd9b6bd);line(j*81,35,j*87,30,2,0xe4bdc8);
  }
  curve(-12,27,-5,19,4,18,12,27,3.5,coffee);
- tr(0,64+.8*gy,0,.91);mouth(m);pop();pop();
+ tr(0,71+.8*gy,0,.83);mouth(m);pop();pop();
 }
 void child(D t,D gx,D gy,D lid,D mood,D turn,bool mom=false){
  if(mom){grad(0xbe712f,0x803425,-114,205);R(-118,-117,235,224,109,none,3.7);}
@@ -55,12 +70,12 @@ void child(D t,D gx,D gy,D lid,D mood,D turn,bool mom=false){
  }else{curve(-78,-59,-65,-80,-35,-95,-14,-95,5.2,wh,.93);}
  tr(87*sin(.85*turn),gy*8-4,turn*.042,cos(.72*turn),1);
  for(int i:{-1,1}){
- D x=i*38,sz=.82-.165*turn*i;glow(x+i*9,46,28,12,0xff826d,.09);
+ D x=i*38,sz=.82-.165*turn*i;glow(x+i*10,51,36,16,0xff7183,.32);for(int k=0;k<3;k++)line(x+i*(15+6*k),47,x+i*(12+6*k),51,1.6,0xef7380,.49);
  eyes(t,x,20,gx,gy,lid,sz,false);
- tr(x,-3-5*lid,(mood<-.16?-.15:.05)*i);
+ tr(x,-12-6*lid-eyeBeat*7+i*smirk*4,(mood<-.16?-.21:.06)*i+eyeStrain*.21*i);
  curve(-21,0,-8,-2,9,-2,19,0,7.4,plum);pop();
  if(mom)curve(x+20*i,19,x+25*i,19,x+26*i,14,x+28*i,11,4.9,plum);}
- tr(0,55,0,.80);mouth(mood);pop();pop();
+ tr(0,58,0,.90);mouth(mood);pop();pop();
 }
 void coat(D x,D y,D sz,bool granny){
  tr(x,y,0,sz);
@@ -86,7 +101,7 @@ void barrel(D x,D y,D u,D v,D a,D b,C col,bool border){
    D t=atan2(v-y,u-x);D amount=.77*cos(t)-.5*sin(t);
    auto p=cairo_pattern_create_linear(0,-a,0,a);
    D q=.5+.5*tanh(amount*2.7);
-   C dark=shade(col,0x241552,.21),bright=shade(col,0xfffaf4,.105);
+   C dark=shade(col,0x241552,.35),bright=shade(col,0xfffaf4,.21);
    stop(p,0,shade(dark,bright,q));stop(p,.33,col);stop(p,.68,col);
    stop(p,1,shade(bright,dark,q));set(p);
  }
@@ -99,8 +114,8 @@ void sleeve(D x,D y,D X,D Y,D u,D v,C c,D r,bool timer=false){
   barrel(X,Y,u,v,.94*r,.84*r,c,b);
  }
  tr(u,v,a,r/22);
- grad(shade(c,wh,.12),shade(c,ink,.19),-21,42);R(-15,-21,25,42,6,none,2.3);
- line(-8,-14,-8,14,1.3,ink,.42);
+ grad(shade(c,wh,.12),shade(c,ink,.26),-21,42);R(-15,-21,25,42,6,none,2.3);
+ line(-8,-14,-8,14,1.3,ink,.42);line(-3,-16,-3,16,3.4,wh,.43);curve(-23,-12,-21,-7,-23,-3,-29,3,2,ink,.35);
  pop();
 }
 void flat(D x,D y,D a,D z,D f=1,bool flip=false){
@@ -111,3 +126,4 @@ void flat(D x,D y,D a,D z,D f=1,bool flip=false){
  lilac(-6,16);R(-4,-7.4,width,15.8,7.4,none,3);pop();}
  tr(-2,-16,-.58*f+.46*(1-f));lilac(-9,18);R(-15,-9,31+7*f,16,8,none,3.1);pop();pop();
 }
+

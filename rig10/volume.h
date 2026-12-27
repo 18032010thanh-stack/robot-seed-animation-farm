@@ -47,24 +47,25 @@ S project(int id,int turn){
    raster(vs[a-k],vs[a],vs[b],o.m,o.g,i-1,j,false);raster(vs[a-k],vs[b],vs[b-k],o.m,o.g,i-1,j,true);}
  }
  S im=cairo_image_surface_create(0,W,H);auto data=(unsigned*)cairo_image_surface_get_data(im);
- const C tones[][3]={{0xbdb1dc,0xf4effd,0xfffdfc},{0x142d93,0x1268ea,0x46aaff},{0x142376,0x0e4cb3,0x228dfe},{0x192e8e,0x1767ea,0x62c9ff},{0x501739,0x9a3757,0xc65c69},{0x932c50,0xe16865,0xf7aa80},{0x98351c,0xef8821,0xffcc4d}};
+ const C tones[][3]={{0xa39ad6,0xf5eef9,0xfffbf1},{0x111e79,0x0b67dc,0x59bdff},{0x142376,0x0e4cb3,0x228dfe},{0x192e8e,0x1767ea,0x62c9ff},{0x501739,0x9a3757,0xc65c69},{0x932c50,0xe16865,0xf7aa80},{0x98351c,0xef8821,0xffcc4d}};
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
   int ii=y*W+x;auto &q=px[ii];if(q.g<0)continue;
   float nx=q.a,ny=q.b,nz=q.c;if(nz<0){nx=-nx;ny=-ny;nz=-nz;}
   float light= -.44*nx-.66*ny+.60*nz;
   float L=sat(.38+.55*light);
-  if(id==3)L=sat(.55+.54*light-.10*sm(ny,.48,.85));
+  if(id==3)L=sat(.51+.56*light-.24*sm(ny,.29,.83));
   else L*=.71+.29*sm(y,57,202);
   auto color=tones[id==4?6:q.m];C c=L>.49?lerpC(color[1],color[2],(L-.49)/.51):lerpC(color[0],color[1],L/.49);
   if(id==2&&q.g==20){float a=(q.r>32?q.r-64:q.r);
    if(abs(a)<5.5){c=lerpC(0xcd8455,0xffe5ae,.2+.8*L);if(abs(a)>5.16)c=0x4c123f;}
   }
+  if(id==3&&nx>.64&&ny<.6)c=lerpC(c,0xffd796,.40*sm(nx,.64,.97));
   if(nz<.36)c=lerpC(c,id==3?0xffe5db:0xffd990,.43*sm(nz,.36,.0));
   bool edge=false;int delta=id==3?11:7;
   for(int sign:{1,-1})for(int off:{delta,delta*W}){
     int a=ii+off*sign;if(a<0||a>=W*H||px[a].g!=q.g&&px[a].z<q.z)edge=true;
   }
-  if(edge)c=0x241449;
+  if(edge)c=0x211642;
   data[ii]=0xff000000|c;
  }
  cairo_surface_mark_dirty(im);return atlas[idx]=im;
@@ -77,3 +78,4 @@ void torso(bool g,D yaw,bool gold=false){
  D r=512./(2*2.64);draw(project(gold?4:g?2:1,int(round(yaw))),-r,-55-r,2*r,2*r);
 }
 }
+

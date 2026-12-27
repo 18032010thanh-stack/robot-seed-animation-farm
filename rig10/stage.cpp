@@ -13,7 +13,7 @@ void camera(D x,D y,D z){
   x=clamp(x,480/z,960-480/z);y=clamp(y,270/z,540-270/z);
   tr(480,270,0,z);cairo_translate(cr,-x,-y);}
 void room(int i){draw(load(i==1?"bg/k.png":i==2?"bg/y.png":"bg/w.png"),-4,-4,968,548);}
-void ground(P a,D z=1){glow(a.x,a.y,111*z,18*z,0x390f40,.44);}
+void ground(P a,D z=1){glow(a.x,a.y,136*z,27*z,0x271742,.53);e(a.x,a.y,65*z,8*z,0x241139,0,ink,.21);}
 void point(D x,D y,D a,D z){
  tr(x,y,a,z);e(0,0,28,25,wh,3.3);
  R(-9,-68,20,61,10,wh,3.3);R(-30,-25,19,30,9,wh,3.3);R(-44,-16,17,26,8,wh,3.3);
@@ -82,7 +82,12 @@ struct Body{
   B(lean-8,-95,lean-34,-109,lean-39,-121);
   grad(g?0xffd999:special?0xffce58:0x59beff,g?0xd57a51:special?0xef7828:0x1558c6,-121,31);finish(2.3);
   curve(lean-26,-115,lean-8,-104,lean+13,-109,lean+24,-114,1.6,0x31245b,.52);
-  tr(lean,-190+3*gy,tilt,g?.784:.818);
+  if(!g){
+ tr(off,-28,0,.9);M(-33,10);L(-22,-11);L(21,-11);L(32,10);B(16,16,-18,16,-33,10);closep();grad(0x217df1,0x104db7,-11,23);finish(1.7);curve(-23,-7,-10,-5,10,-5,23,-7,1.9,0x83d5ff);pop();
+ }else{
+ for(int j=0;j<3;j++)curve(-40+14*j,-13,-35+14*j,-9,-32+14*j,-10,-27+14*j,-13,1.9,0xffca9a,.65);
+ }
+ tr(lean,-187+3*gy,tilt,g?.795:.826);
   if(g)gran(t,gx,gy,lid,m,.14+.64*gx);
   else child(t,gx,gy,lid,m,.21+.65*gx,special==2);
   if(special==1){ for(int k=0;k<9;k++)e(-86+k*21,-65-32*sin(k*.39),24,23,coffee,2.7); }
@@ -387,3 +392,4 @@ void scene(D a){
  else if(n==14)basket(t);else if(n==15)press(t);else if(n==16)phone(t);else if(n==17||n==24)react(n,t);else if(n==19||n==20)balance(n,t);else if(n==21||n==22)pull(n,t);else if(n==23)album(t);
 }
 #include "main.h"
+

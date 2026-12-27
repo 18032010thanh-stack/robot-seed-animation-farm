@@ -27,8 +27,8 @@ def clock3(q,u):
   D=i*pi/6
   pill('hour',q+p(45*sin(D),45*cos(D),14),q+p(50*sin(D),50*cos(D),14),2.2,8,66)
  hands=[2*pi*(.482+.001*u),pi*.746,2*pi*u]
- if F//1500==14:hands=[2*pi*(.5+1.5*sm(u,.1,.75)),2*pi*(.708+.125*sm(u,.1,.75)),2*pi*u]
- if F//1500==9:hands=[pi/3,pi*1.196,2*pi*u]
+ if reel_no==14:hands=[2*pi*(.5+1.5*sm(u,.1,.75)),2*pi*(.708+.125*sm(u,.1,.75)),2*pi*u]
+ if reel_no==9:hands=[pi/3,pi*1.196,2*pi*u]
  for i,d in enumerate(hands):
   pill('hand',q+p(0,0,18+i*2),q+p(sin(d),cos(d))*(39 if i!=1 else 29)+p(0,0,18+i*2),2 if i==2 else 3.5,10 if i==2 else 8,69+i)
  for i in [-1,1]:ball('cap',q+p(i*47,48,-5),(27,17,16),10,74,rz(-i*43))
@@ -105,7 +105,7 @@ def mechanism(o,ch,u):
   place(p(),rz(7*sin(u*6) if ch in (1,6) else 0),1.89)
   if o=='cup':
    tea()
-   if ch==1 and F%1500>615:ball('drop',p(52+37*v,134-189*v*v,25),(6,10,5),11,67)
+   if ch==1 and shot_no==8:ball('drop',p(52+37*v,134-189*v*v,25),(6,10,5),11,67)
   else:
    board()
    for i in [-1,0,1]:
@@ -132,12 +132,20 @@ def mechanism(o,ch,u):
  else:
   place(p(),rz((v-.5)*17),2.56 if o not in ['box','bird'] else 2.01)
   object3(o,p(),u)
+exec(open('contact.py').read())
 def generate(f,row):
- global F,parts,log,extra,view,offset,gift
+ global F,parts,log,extra,view,offset,gift,slip,shot_no,reel_no
  a,b,ch,i,k,act,roles,o,words=row
+ shot_no=i;reel_no=ch
  F=f;parts=[];log=[];extra=[];view=I;offset=p(480,244)
  u=(f-a)/(b-a-1);v=sm(u,0,1)
- if act=='macro':mechanism(o,ch,u)
+ if ch==4 and act=='macro' and o=='lens':lenshold(u)
+ elif ch==7 and act=='inspect' and o=='badge':pinning(u)
+ elif o=='lock':turning(u,'socket' if ch==11 else False)
+ elif o=='turn':turning(u,True)
+ elif o=='fit' and ch==12:gearfit(u)
+ elif act=='coil' and ch==7:freeLoop(u)
+ elif act=='macro':mechanism(o,ch,u)
  elif act=='inspect':
   view=rx(7+13*sin(pi*u))@ry((-1 if i%2 else 1)*(42-74*v))
   offset=p(439+20*v,231+24*sin(pi*u))
@@ -162,12 +170,18 @@ def generate(f,row):
    q[:,:,:3]=(q[:,:,:3]-array(offset))@mat*1.27+array(p(480,212))
    q[:,:,3:]=q[:,:,3:]@mat
  elif act=='coil':
+  slip=(ch==5 and i==6) or ch==12
   cable(21,4+5.9*u)
-  if roles[0] in '13':
+  if ch==13:tint(30,14)
+  if slip:
+   delta=array(view@rz(57)@p(226*sm(u,.27,.79)))
+   for _,_,g,_,_,xyz in parts:
+    if g>60:xyz[:,:,:3]+=delta
+  if ch!=13 and roles[0] in '13':
    for h in [10,30]:tint(h,3 if roles[0]=='1' else 14)
-  A=rz(-48 if ch==7 else -17 if ch==12 else 9 if ch==5 else -30)@ry(-16+31*v)
+  A=rz(-48 if ch==7 else -17 if ch==12 else 8 if ch==5 and i==6 else -18 if ch==5 else -30)@ry(-16+31*v)
   for *_,q in parts:
-   q[:,:,:3]=(q[:,:,:3]-array(offset))@array(A).T+array(p(487,266+29*sin(7*u)))
+   q[:,:,:3]=(q[:,:,:3]-array(offset))@array(A).T*(.76 if ch==13 else .9)+array(p(487,220+19*sin(7*u)))
    q[:,:,3:]=q[:,:,3:]@array(A).T
  for _,g,name,j,*pts in log:assert abs((V(pts[:3])-V(pts[3:6])).length-pts[-1])<.002
  save('cache/%03d.mesh'%f)
@@ -176,5 +190,8 @@ for row in json.load(open('cuts.json')):
  a,b,ch,i,k,act,roles,o,words=row
  if act not in ['phone','coil','swap','inspect','macro']:continue
  if args[0]=='proof':generate((a+b)//2,row)
+ elif args[0]=='focus':
+  if (ch,i) in [(4,5),(7,2),(7,11),(11,3),(12,8),(13,1),(5,6),(5,11),(3,4)]:
+   for v in [.17,.52,.84]:generate(a+int((b-a)*v),row)
  elif ch==int(args[0]):
   for f in range(a,b):generate(f,row)

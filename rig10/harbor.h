@@ -154,8 +154,13 @@ D mood(int who){
  return p;
 }
 D motion(int i){
- D q=i?.04:0;
- return bell(u,.09+q,.26+q,.44+q,.56+q)+.78*bell(u,.64+q,.71+q,.81+q,.96+q);
+ D delay=i?.091:0;
+ D a=.19+.048*((ch+id)%4);
+ return bell(u,.035+delay,a+delay,a+.14+delay,a+.32+delay)+((id%3==0)?.29:.56)*bell(u,.57+delay,.67+delay,.72+delay,.88+delay);
+}
+D speak(D f){
+ D k=sin(14.8*t+.91*sin(12*t)+ch)+.55*sin(23*t+f*3);
+ return sm(k,-.5,.93)*beat(.012,.078,.78,.92);
 }
 void propHand(Body b,int role,string k,D lift,D dx,D tilt){
  D height=105-151*lift;
@@ -168,12 +173,16 @@ void propHand(Body b,int role,string k,D lift,D dx,D tilt){
 void person(int who,D x,D y,D z,int d,bool saying,bool partner,string k="none",D feeling=3,int style=0){
  if(who==7){kitten(x,y,z,d,t*6,.42);return;}
  D q=motion(partner),j=(style+id+who)%5;
- D g=saying?.78:.46+.26*fade(.12,.39);
- D looking=k=="none"?-.03: .58-.69*fade(.28,.44)+.55*fade(.78,.9);
+ D pivot=fade(.06,.21)-.63*fade(.65,.81);
+ D g=saying?.66+.22*pivot:.57+.26*fade(.13,.27);
+ D looking=k=="none"?(who==0?-.29:.22): .70-.84*fade(.26,.38)+.5*fade(.76,.89);
  D emo=feeling==3?mood(who):feeling;
- D nod=saying?.053*q:-.073*ping(.64)+.032*ping(.78);
- D talk=saying&&u>.05&&u<.9&&sin(t*17+sin(t*9))>.11?-.59:emo;
- Body b=stand(x,y,z,d,who,talk,looking,g,nod,1.54+1.2*sin(3*t+who)+3*q,0);
+ D nod=(saying?-.084:.054)*q+.065*ping(.52,.064);
+ eyeBeat=(saying?.47:.79)*q;voiceOpen=saying?speak(1):0;
+ D talk=voiceOpen>.38?-.59:emo;
+ D bend=saying?.055*beat(.07,.27,.39,.73):-.027*ping(.35,.1);
+ Body b=stand(x,y,z,d,who,talk,looking,g,nod,1.3+1.2*sin(3*t+who)+4*q,d*bend);
+ voiceOpen=0;eyeBeat=0;
  if(ch>=8&&who==0)item("badge",x+11*d*z,b.hip.y-45*z,.31*z);
  if(saying&&j==3)hold(b,who,-1,-18-24*q,111-107*q,.52,-.61);
  else hold(b,who,-1,-12,128,.21,1.48);
@@ -192,18 +201,18 @@ void person(int who,D x,D y,D z,int d,bool saying,bool partner,string k="none",D
 }
 void talkscene(){
  bool reply=isReply;
- D cut=r.words.find('|')!=string::npos? .5:.62;
- D z=u>cut?1.34:1.;
- D x=u>cut?(reply?606:356):480;
- if(r.i%3==0){z=1.08+.12*v;x=480;}
- camera(x,237,z);room2();
- D lz=A==1?.91:A==0?.84:.87,rz=peer==1?.91:peer==0?.84:.87;
+ int framing=(ch*2+id)%4;
+ D lz=A==1?.94:A==0?.85:.89,rz=peer==1?.94:peer==0?.85:.89;
+ D z=framing==1?1.21:framing==3?1.13:1.055;
+ D x=framing==1?(reply?585:375):480;
+ if(framing==2)z+=.085*fade(.04,.56);
+ camera(x,246,z);room2();
  string l=reply?"none":obj,h=reply?obj:"none";
  if(obj=="tray"||obj=="cup"||obj=="box"){
   l=h="none";table(480,310);item(obj,480,287,.83);
  }
- person(A,287,446,lz,1,!reply,false,l);
- person(peer,679,446,rz,-1,reply,true,h);
+ person(A,framing==1?313:295,446,lz,1,!reply,false,l);
+ person(peer,framing==1?656:666,446,rz,-1,reply,true,h);
  if(act=="memory"){
   R(0,0,960,540,0,0xfab75d,0,ink,.15);R(0,0,960,540,0,none,28,0xfce8b4);}
  pop();
@@ -213,64 +222,101 @@ void face(){
  int who=A;
  bool alarm=ch==0&&id<6||ch>=10&&ch<=13;
  D p=motion(0);
- D x=(id%3==1?533:384)+18*(fade(.2,.51)-.5),z=1.16+.084*v;
- draw(load(("cache/"+r.k+".png").c_str()),-3,-3,966,546);
+ int framing=(id+2*ch)%4;
+ D x=(framing==0?581:framing==1?376:framing==2?489:405);
  int d=x>480?-1:1;
- D punch=ping(.28,.082);
- D y=218+3*sin(2*t)+4*ping(.33);
+ D focus=fade(.08,.36),resolve=fade(.47,.71),shock=ping(.21,.09);
+ D z=(framing==2?1.63:framing==1?1.40:1.31)+.064*focus;
+ D y=framing==2?206:202;if(who==3||who==2)y+=12;
+ if(who==1){y+=30;z*=.85;}
+ if(ch==6&&id==15)d=1;
  D mood1=mood(who);
- D look=obj=="none"?.04:.72-.79*fade(.23,.44)+.33*fade(.77,.91);
- D q=sin(t*17+2*sin(t*4));
- D m=spoken&&u<.88&&u>.055&&q>.03?-.66:mood1;
- tr(x,y,.049*d*(p-.33),z*d,z);
- if(who<=1)Model::torso(who==1,34);
- R(-69,63,138,198,45,kit(who),3);R(-65,86,130,41,16,kit(who),2.7);
- if(who==0){for(int i:{-1,1})line(13*i+15,111,13*i+19,143,3,lav);}
- if(who==1){for(int i=0;i<3;i++)e(11,123+i*24,4,4,amber,1.5);}
- D blink=1-.93*pulse(u,.15+.075*(id%8),.021);
- if(who==1)gran(t,.44+.39*fade(.13,.41),look,blink,m,.25+.36*v);
- else{child(t,.32+.48*fade(.22,.4),look,blink,m,.18+.55*v,who==6);hat(who);}
- if(ch>=8&&who==0)item("badge",-24,156,.58);
- if(obj!="none"){
-  D a=sm(u,.06,.38)-.38*fade(.75,.99);
-  P w={135+25*a,212-113*a};
-  line(57,205,w.x,w.y,45,ink);line(57,205,w.x,w.y,39,kit(who));
-  item(k,w.x+5,w.y,.99,.13*sin(5*u));
-  flat(w.x-10,w.y,.03,.76,.19);
- }else if(alarm||mood1<-.15){
-  D a=fade(.1,.43)-.8*fade(.77,.98);
-  line(61,178,89,190,44,kit(who));line(89,191,69,165-84*a,36,ink);line(89,191,69,165-84*a,31,kit(who));flat(69,165-84*a,-1.96,.74,.33);}
- if(alarm&&punch>.1)gloss(109,-51,-.49,14+14*punch);
+ bool ask=dialog.find("?")!=string::npos;
+ bool loud=dialog.find("!")!=string::npos;
+ D look=obj=="none"?-.13+.18*resolve:.87-1.07*fade(.24,.35)+.35*resolve;
+ D eye=.16+.62*fade(.12,.2)-.24*fade(.68,.77);
+ if(ch==6&&id==15)eye=.88-1.88*fade(.45,.57);
+ D turn=.08+.64*focus-.17*resolve;
+ if(ch==6&&id==15)turn=.78-1.56*fade(.5,.78);
+ D tilt=(ask?-.097:.056)*focus-.047*resolve+.052*shock;
+ if(ch==0&&id==8||ch==5&&id==2)tilt=.14-.17*resolve;
+ speakerRole=who;smirk=ask?.93:.17;eyeBeat=shock+(loud?.39:.07);
+ eyeStrain=alarm?.92*resolve:0;
+ D blink=1-.99*pulse(u,.42+.04*(id%5),.021);
+ if(ch==0&&id==8||ch==5&&id==2)blink*=.49+.34*resolve;
+ voiceOpen=spoken?speak(2):0;
+ D m=voiceOpen>.35?-.66:(ask&&u<.35?-.42:mood1);
+ draw(load(("cache/"+r.k+".png").c_str()),-3,-3,966,546);
+ glow(x-92,179,385,329,night?0x4474ff:0xffda89,.31);
+ tr(x,y,0,z*d,z);
+ tr(0,205,0,1.38);
+ if(who<=1)Model::torso(who==1,20+22*turn);
+ else{
+ grad(shade(kit(who),wh,.24),shade(kit(who),ink,.32),-108,116);
+ R(-57,-112,117,141,28,none,2.5);
+ if(who==3){tr(8,-39,0,d,1);textAt("07",0,0,38,wh);pop();line(-41,-92,11,-70,6,wh);line(11,-70,42,-91,6,wh);}
+ if(who==2)for(int i=0;i<3;i++)line(-54,-40+i*14,55,-40+i*14,4,wh);
+ if(who==4)for(int j=-2;j<3;j++)line(19*j,-91,19*j,0,8,wh);
+ }
  pop();
- if(ch==14&&id>=12)kitten(688,448,1.34,-1,2,1);
+ glow(2,99,93,35,ink,.42);
+ M(-74,91);B(-58,117,55,132,75,89);L(80,117);B(32,150,-67,148,-79,110);closep();
+ grad(shade(kit(who),wh,.32),kit(who),94,40);finish(2.8);
+ curve(-69,108,-43,126,37,142,72,111,2,wh,.6);
+ if(who==0)for(int i:{-1,1}){
+  D a=i*18+turn*19;
+  e(a,132,5,5,ink);
+  for(int k:{0,1})curve(a,132,a-5,150,a+9,165,a+3,182+8*i,k?3:6,k?wh:ink);
+  R(a,180+8*i,7,11,2,amber,1.6);
+ }
+ if(who==1)for(int i=0;i<3;i++)e(-17,144+i*28,6,6,amber,2);
+ if(ch>=8&&who==0)item("badge",-36,174,.58);
+ if(obj!="none"||alarm||mood1<-.15){
+  D a=fade(.06,.32)-.39*fade(.74,.9);
+  P w=obj!="none"?P{142+11*a,207-115*a}:P{101-34*a,176-97*a};
+  P shoulder={60,130};auto arm2=solve(T,"portrait",shoulder,w,89,81,-1);
+  arm(arm2,kit(who),23);
+  if(obj!="none")item(k,w.x+10,w.y,1.05,.08*sin(4*u));
+  flat(w.x-6,w.y,obj=="none"?-1.86:-.04,.93,obj=="none"?.47:.27);
+ }
+ tr(5*turn+4*p,-2-6*shock+4*p,tilt);
+ if(who==1)gran(T,eye,look,blink,m,turn*.88);
+ else{child(T,eye,look,blink,m,turn,who==6);hat(who);}
+ if(alarm&&shock>.13)gloss(112,-49,-.55,17+11*shock);
+ if((alarm||ask)&&u>.24&&u<.9){
+  D a=beat(.24,.39,.72,.90);tr(-89,1+26*fade(.24,.86),.16,max(.01,a));M(0,-13);B(20,14,-19,14,0,-13);closep();paintPath(0x80dcfe,1.7);e(2,1,2,2,wh);pop();
+ }
+ pop();pop();
+ if(ch==14&&id>=12)kitten(716,431,1.55,-1,2,1);
 }
+
 void crossing(){
  bool run=act=="race"||act=="jump",stop=act=="stop";int role=A;
  bool reverse=ch==7&&act=="race";int d=reverse?-1:1;
- D length=run?919:stop?394:648;
- D q=stop?sm(u,.015,.55):run?u:mix(u,ease(u),.51);
+ D length=act=="jump"?600:run?919:stop?394:648;
+ D q=stop?sm(u,.015,.55):run?.59*u+.41*sm(u,0,.98):mix(u,ease(u),.31);
  D distance=length*q;
- D x=d==1?(stop?92:run?12:142)+distance:936-distance;
+ D x=d==1?(act=="jump"?327:stop?92:run?12:142)+distance:936-distance;
  D z=role==1?.9:.85;
  D amount=run?1:stop?1-sm(u,.43,.62):.88+.12*beat(0,.15,.79,1);
  D y=448;
  D hop=act=="jump"?max(0.,1-pow((u-.496)/.113,2)):0;
  D settle=stop?ping(.54,.09):0;
- D zoom=act=="jump"&&u>.28&&u<.72?1.58:(run&&ch==10&&u<.31?1.47:1.0);
+ D zoom=act=="jump"?1+.23*beat(.17,.36,.62,.84):run&&ch==10?1+.24*(1-fade(.12,.55)):1.0;
  camera(x+d*45,act=="jump"?385:288,zoom);room2();
- if(act=="jump")littleball(466,443);
+ if(act=="jump")littleball(716-175*u,439-5*sin(u*PI));
  if(ch==6||ch==7){cone(274,401,.69);cone(718,399,.69);}
  if(stop){
-  if(ch==1)kitten(682-81*fade(.1,.74),465,1.06,-1,13*min(u,.82),settle);
+  if(ch==1)kitten(819-96*fade(.1,.74),452,1.06,-1,13*min(u,.82),settle);
   else if(ch==4){R(737,243,12,207,4,coffee,2.6);item("disk",743,264,2.38);}else{R(666,115,10,345,4,teal,2);item("flag",673,212,.89);}}
- if(run)dash(x-20,y-117,.42);
+ if(run&&d>0)dash(x-20,y-117,.42);
  if((act=="walk"&&A!=peer&&peer!=7)||(ch==10&&run)){
   gaitRole=peer;gaitObject="none";profile(x-d*170,y-28,.75,d,distance/.75,amount,run,run?.096:.012,0,.11,.5);}
  if(act=="carry"&&ch==7){
   gaitRole=3;gaitObject="rope";profile(x+185,414,.71,1,distance/.71,amount,0,.025,0,.33,.39,1);}
  gaitRole=role;gaitObject=obj;
  bool held=act=="carry"||act=="jump"||stop&&(obj=="cup"||obj=="lens")||act=="walk"&&obj!="none"||obj=="box"||obj=="lantern"||ch==6&&run&&A==3;
- profile(x,y-hop*84,z,d,distance/z,amount,run,run?.096:(.007-.066*settle),22*settle+.9,.53-.71*fade(.11,.32),stop?-.52:ch>=10&&ch<14?-.24:.66,held,.073*settle-.03*hop);
+ profile(x,y-hop*84,z,d,(distance+(act=="jump"?281:0))/z,amount,run,run?.096:(.007-.066*settle),22*settle+.9,.53-.71*fade(.11,.32),stop?-.52:ch>=10&&ch<14?-.24:.66,held,.073*settle-.03*hop);
  if(ch==6&&act=="carry")cone(514,502,1.05);
  pop();
 }
@@ -279,7 +325,7 @@ void props(){
  bool cat=peer==7;
  D move=fade(.07,.54),low=beat(.17,.43,.6,.9);
  D x=337;
- camera(u>.48?441:480,u>.48?268:270,u>.48?1.26:1.0);
+ camera(463,255,1.09+.07*fade(.13,.72));
  room2();
  if(peer!=A&&!cat)person(peer,709,450,.84,-1,false,true,"none");
  if(cat)kitten(664-73*move,468,1.05,-1,11*min(u,.6),move);
@@ -289,8 +335,8 @@ void props(){
  D handY=wrist.y;
  D baseY=294;
  D target=place?fade(.04,.52):hunt?1-fade(.52,.88):0;
- if(!offer){table(532,318);if(hunt)item("box",565,297,.68);}
- D dx=hunt?452-49*fade(.51,.92):422+74*move;
+ if(!offer){table(532,318);if(hunt&&obj!="box")item("box",565,297,.68);}
+ D dx=hunt?452-49*fade(.51,.92):422+57*move;
  D dy=place?mix(246.,baseY,target):hunt?mix(236.,baseY,target):237+36*cos(u*5);
  D wx=dx-16,wy=dy+3;
  if(place){wx-=53*fade(.61,.94);wy+=24*fade(.61,.94);}
@@ -380,12 +426,19 @@ void rigging(){
  D progress=(floor(phase)+sm(step,.055,.57))/cycle;
  bool stalled=ch==0||ch==11||(ch==12&&id>9);
  D up=(ch==5&&id<9?beat(.04,.44,.46,.8):stalled?.24*ping(.4,.24):sat(progress));
+ if(ch==5){
+  if(id==5)up=.79*fade(.08,.65);
+  if(id==7)up=.78*(1-fade(.11,.45))+.09*ping(.51,.065);
+  if(id==12)up=.84*sat(progress);
+  if(id==13)up=.84;
+ }
+ if(ch==11)up=0;
  D baseY=ch==13&&id>2?253:378;
  D weightY=baseY-(ch==13&&id>2?112:180)*up;
  if(ch==13){ D level=id==0?0.:id==2?.34:.69;weightY=364-218*(level+.31*sat(progress)); }
  if(ch==12)weightY=378-26*(id>=10?1.:sat(progress));
  D lead=two?471:302;
- camera(hoist?672:469,249,hoist?1.45:1);
+ camera(hoist?653:469,251,hoist?1.29:1);
  room2();
  if(two){
   glow(463,436,155,23,0x171229,.68);
@@ -409,7 +462,7 @@ void rigging(){
  P lineDir={rise,drop};P tail=pulley-lineDir*(two?692:546);twist(pulley,tail,11);
  for(int i=0;i<1+two;i++){
   int role=i?peer:A;D x=lead-223*i;
-  D q=tug;
+  D q=ch==5&&id==13?.16*(1-fade(.02,.32)):tug;
   D fy=two?321+113*i:438;
   Body b=stand(x-19*q,fy,two?.73:.91,1,role,.37-.79*q,-.63,.68,.09*q,18*q,.055-.146*q);
   for(int j:{-1,1}){
@@ -477,15 +530,16 @@ void subtitle(){
  for(int i=0;i<lines.size();i++)textAt(lines[i].c_str(),x,cy+31*(i-(lines.size()-1)*.5),sz,spoken?ink:wh);
 }
 bool has3(string k){return k=="inspect"||k=="macro"||k=="swap"||k=="coil"||k=="phone";}
+#include "staging.h"
 void scene(D a){
- T=a;F=round(25*a);joint_id=0;
+ eyeBeat=eyeStrain=voiceOpen=smirk=0;speakerRole=0;T=a;F=round(25*a);joint_id=0;
  auto it=lower_bound(film.begin(),film.end(),F,[](const Cut &row,int f){return row.b<=f;});r=*it;
  ch=r.ch;id=r.i;act=r.act;obj=r.obj;A=r.roles[0]-'0';peer=r.roles[1]-'0';H=r.roles.size()>2?r.roles[2]-'0':1;
  night=string("ndhcl").find(r.k)!=string::npos;
  u=(F-r.a)*1./(r.b-r.a-1);v=ease(u);t=(F-r.a)*.04;dt=(r.b-r.a)*.04;
  dialog=r.words;auto pos=dialog.find('|');if(pos!=string::npos)dialog=u<.5?dialog.substr(0,pos):dialog.substr(pos+1);
  isReply=dialog[0]=='>';spoken=isReply||dialog[0]=='<';
- if(has3(act)){
+ if(specialScene()){}else if(has3(act)){
   if(getenv("SCAN"))return;
   draw(load(("cache/"+r.k+".png").c_str()),-3,-3,966,546);
   Close::picture(F,atoi(getenv("SIZE")?getenv("SIZE"):"384"));
@@ -549,7 +603,7 @@ void scene(D a){
  else abort();
  if(ch==8&&id<6)R(0,0,960,540,0,0xd79449,0,ink,.115);
  if(ch==0&&id<6)R(0,0,960,540,0,0x222655,0,ink,.13);
- if(ch==0&&id==7&&u<.68){R(27,25,206,45,18,ink,0,ink,.9);textAt("Ba tuần trước",130,47,21,wh);}
+ if(false){R(27,25,206,45,18,ink,0,ink,.9);textAt("Ba tuần trước",130,47,21,wh);}
  if(ch==13&&id==6)R(0,0,960,540,0,0xfffbd4,0,ink,.75*(1-fade(0,.18)));
  if(!(ch==13&&obj=="reply"&&u<.42)&&!(ch==14&&act=="code"&&u<.42))subtitle();
  if(F>22481)R(0,0,960,540,0,0x170d36,0,ink,sm(F,22481,22499));
