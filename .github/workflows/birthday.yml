@@ -1,0 +1,85 @@
+name: Birthday short film
+on:
+  push:
+    branches: [ba-oi-sinh-nhat]
+    paths: ['.github/workflows/birthday.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  animate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {a: 0, b: 250}
+          - {a: 250, b: 515}
+          - {a: 515, b: 875}
+          - {a: 875, b: 1100}
+          - {a: 1100, b: 1290}
+          - {a: 1290, b: 1492}
+          - {a: 1492, b: 1700}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52035630626
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52072871966
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          name: plate-p
+          github-token: ${{ github.token }}
+          run-id: 52075310913
+          path: rig10
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg imagemagick libcairo2 fonts-dejavu-core
+      - working-directory: rig10
+        env:
+          A: ${{ matrix.a }}
+          B: ${{ matrix.b }}
+        run: bash film.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shot-${{ matrix.a }}
+          path: rig10/seq/
+          retention-days: 10
+  cut:
+    needs: animate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shot-*
+          merge-multiple: true
+          path: rig10/seq
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: rig10
+        run: bash finish.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: rig10/review/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: birthday
+          path: rig10/deliver/
+          compression-level: 0
