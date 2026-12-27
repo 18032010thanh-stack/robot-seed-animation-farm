@@ -1,0 +1,29 @@
+name: Birthday lighting
+on:
+  push:
+    branches: [ba-oi-sinh-nhat]
+    paths: ['rig10/patio.py','.github/workflows/birthday-set.yml']
+permissions:
+  contents: read
+jobs:
+  party:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender imagemagick
+      - working-directory: rig10
+        env:
+          PRODUCTION: '1'
+        run: |
+          mkdir -p bg data/bg
+          blender -b -t 4 --python-exit-code 1 -P patio.py > build.log || { tail -40 build.log;exit 1; }
+          convert bg/p.png -blur 0x1.25 -depth 8 data/bg/p.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plate-p
+          path: rig10/data/
+          retention-days: 14
