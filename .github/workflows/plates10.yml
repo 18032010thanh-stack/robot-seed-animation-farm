@@ -1,0 +1,39 @@
+name: R10 shared Blender plates
+on:
+  push:
+    branches: [demo-r10-acting]
+    paths: ['rig10/sets.py','.github/workflows/plates10.yml']
+permissions:
+  contents: read
+jobs:
+  plate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - {name: gym, key: g}
+          - {name: track, key: t}
+          - {name: village, key: v}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender imagemagick
+      - working-directory: rig10
+        env:
+          PRODUCTION: '1'
+          KEY: ${{ matrix.key }}
+          PLATE: ${{ matrix.name }}
+        run: |
+          mkdir -p bg cache/bg
+          blender -b -t 4 --python-exit-code 1 -P sets.py > build.log || { tail -40 build.log;exit 1; }
+          convert bg/"$PLATE".png -blur 0x1.35 -depth 8 cache/bg/"$KEY".png
+          identify cache/bg/"$KEY".png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plate-${{ matrix.key }}
+          path: rig10/cache/
+          retention-days: 14
+
