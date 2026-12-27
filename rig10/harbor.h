@@ -30,6 +30,9 @@ void item(string k,D x,D y,D z=1,D a=0){
  if(k=="key"){
   tr(0,-14,.46);R(-5,-19,10,44,4,amber,2);for(int j:{0,1})R(0,6+j*12,14,7,2,amber,1.7);
   e(0,-23,16,16,amber,2);e(0,-23,11,11,coffee,1.4);fish(1,-23,.39,amber);pop();}
+ else if(k=="tray"&&ch==7&&act=="carry"){
+ platter(-29,0,0,.61,1);e(31,-21,24,21,0xff9c32,2);line(31,-42,33,-49,4,teal);R(-84,-9,153,15,5,teal,2);
+ }
  else if(k=="cup"||k=="tray")platter(0,0,0,.78,1);
  else if(k=="roll"){
   e(0,-8,47,13,wh,3);oval(0,-17,36,15,-.08,0xffad51,2.6);for(int j=-1;j<=1;j++)oval(16*j,-24,2,6,-.48,0xffed9d,1);}
@@ -244,15 +247,15 @@ void crossing(){
  if(act=="jump")littleball(466,443);
  if(ch==6||ch==7){cone(274,401,.69);cone(718,399,.69);}
  if(stop){
-  if(ch==1||ch==4)kitten(682-81*fade(.1,.74),465,1.06,-1,13*min(u,.82),settle);
-  else{R(666,115,10,345,4,teal,2);item("flag",673,212,.89);}}
+  if(ch==1)kitten(682-81*fade(.1,.74),465,1.06,-1,13*min(u,.82),settle);
+  else if(ch==4){R(737,243,12,207,4,coffee,2.6);item("disk",743,264,2.38);}else{R(666,115,10,345,4,teal,2);item("flag",673,212,.89);}}
  if(run)dash(x-20,y-117,.42);
- if(id%2==1&&act=="walk"&&A!=peer&&peer!=7){
-  gaitRole=peer;gaitObject="none";profile(x-d*170,y-28,.75,d,distance/.75,amount,0,.012,0,.11,.5);}
+ if((act=="walk"&&A!=peer&&peer!=7)||(ch==10&&run)){
+  gaitRole=peer;gaitObject="none";profile(x-d*170,y-28,.75,d,distance/.75,amount,run,run?.096:.012,0,.11,.5);}
  if(act=="carry"&&ch==7){
-  gaitRole=3;gaitObject="rope";profile(x+134,414,.71,1,distance/.71,amount,0,.025,0,.33,.39,1);}
+  gaitRole=3;gaitObject="rope";profile(x+185,414,.71,1,distance/.71,amount,0,.025,0,.33,.39,1);}
  gaitRole=role;gaitObject=obj;
- bool held=act=="carry"||act=="jump"||stop&&obj=="cup"||obj=="box"||obj=="lantern"||ch==6&&run&&A==3;
+ bool held=act=="carry"||act=="jump"||stop&&(obj=="cup"||obj=="lens")||act=="walk"&&obj!="none"||obj=="box"||obj=="lantern"||ch==6&&run&&A==3;
  profile(x,y-hop*84,z,d,distance/z,amount,run,run?.096:(.007-.066*settle),22*settle+.9,.53-.71*fade(.11,.32),stop?-.52:ch>=10&&ch<14?-.24:.66,held,.073*settle-.03*hop);
  if(ch==6&&act=="carry")cone(514,502,1.05);
  pop();
@@ -305,7 +308,7 @@ void catAct(){
   if(ch==12)item("bird",493,446,1.03);
  }
  if(obj=="ball")littleball(687-398*sm(u,.04,.61),452);
- if(obj=="roll")item("roll",x-74,452,.76);
+ if(obj=="roll"&&ch!=9&&r.k!="w")item("roll",484,452,.76);
  D height=ch==9?312:465;
  kitten(x,height-52*ping(.43,.103),1.11,-1,17*min(u,.74),nod);
  if(u>.75)gloss(x+14,height-69,-.56,19);
@@ -361,10 +364,12 @@ void rigging(){
  D cycle=ch==0?1.35:hoist?1.99:2.7;
  D phase=u*cycle,step=fmod(phase,1.),tug=sm(step,.055,.57)-sm(step,.68,.99);
  D progress=(floor(phase)+sm(step,.055,.57))/cycle;
- bool stalled=ch==11||(ch==12&&id>9);
+ bool stalled=ch==0||ch==11||(ch==12&&id>9);
  D up=(ch==5&&id<9?beat(.04,.44,.46,.8):stalled?.24*ping(.4,.24):sat(progress));
  D baseY=ch==13&&id>2?253:378;
  D weightY=baseY-(ch==13&&id>2?112:180)*up;
+ if(ch==13){ D level=id==0?0.:id==2?.34:.69;weightY=364-218*(level+.31*sat(progress)); }
+ if(ch==12)weightY=378-26*(id>=10?1.:sat(progress));
  D lead=two?471:302;
  camera(hoist?672:469,249,hoist?1.45:1);
  room2();
@@ -489,7 +494,7 @@ void scene(D a){
  else abort();
  if(ch==8&&id<6)R(0,0,960,540,0,0xd79449,0,ink,.115);
  if(ch==0&&id<6)R(0,0,960,540,0,0x222655,0,ink,.13);
- if(ch==0&&id==6&&u<.68){R(27,25,206,45,18,ink,0,ink,.9);textAt("Ba tuần trước",130,47,21,wh);}
+ if(ch==0&&id==7&&u<.68){R(27,25,206,45,18,ink,0,ink,.9);textAt("Ba tuần trước",130,47,21,wh);}
  subtitle();
  if(F>22481)R(0,0,960,540,0,0x170d36,0,ink,sm(F,22481,22499));
 }

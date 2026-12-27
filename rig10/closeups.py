@@ -26,7 +26,10 @@ def clock3(q,u):
  for i in range(12):
   D=i*pi/6
   pill('hour',q+p(45*sin(D),45*cos(D),14),q+p(50*sin(D),50*cos(D),14),2.2,8,66)
- for i,d in enumerate([2*pi*(.478+.022*u),pi*.76,2*pi*u]):
+ hands=[2*pi*(.482+.001*u),pi*.746,2*pi*u]
+ if F//1500==14:hands=[2*pi*(.5+1.5*sm(u,.1,.75)),2*pi*(.708+.125*sm(u,.1,.75)),2*pi*u]
+ if F//1500==9:hands=[pi/3,pi*1.196,2*pi*u]
+ for i,d in enumerate(hands):
   pill('hand',q+p(0,0,18+i*2),q+p(sin(d),cos(d))*(39 if i!=1 else 29)+p(0,0,18+i*2),2 if i==2 else 3.5,10 if i==2 else 8,69+i)
  for i in [-1,1]:ball('cap',q+p(i*47,48,-5),(27,17,16),10,74,rz(-i*43))
 def gear3(q,r,c,g,turn,missing=False):
