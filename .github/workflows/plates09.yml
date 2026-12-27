@@ -1,0 +1,39 @@
+name: R09 shared Blender plates
+on:
+  push:
+    branches: [demo-r09-acting]
+    paths: ['rig09/*.py.blender','.github/workflows/plates09.yml','rig09/wide.py','rig09/yard.py','rig09/kitchen.py','rig09/form.py']
+permissions:
+  contents: read
+jobs:
+  plate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - {name: wide, key: w}
+          - {name: kitchen, key: k}
+          - {name: yard, key: y}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig09
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender imagemagick
+      - working-directory: rig09
+        env:
+          PRODUCTION: '1'
+          KEY: ${{ matrix.key }}
+          PLATE: ${{ matrix.name }}
+        run: |
+          mkdir -p bg cache/bg
+          if [ "$KEY" = w ]; then blender -b --python-exit-code 1 -P form.py && mv form.bin cache/; fi
+          blender -b -t 4 --python-exit-code 1 -P "$PLATE.py" > build.log || { tail -40 build.log;exit 1; }
+          convert bg/"$PLATE".png -blur 0x1.35 -depth 8 cache/bg/"$KEY".png
+          identify cache/bg/"$KEY".png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plate-${{ matrix.key }}
+          path: rig09/cache/
+          retention-days: 14
