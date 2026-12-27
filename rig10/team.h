@@ -167,14 +167,14 @@ void chores(int j,D t,bool after){
  watch(755,442,.95,1,-1,t,.09+.78*sm(t,10.2,13.6));
  D tilt=.06+.23*b;
  Body l=actor(321,447,1,1,0,t,tilt,10+13*b,.53,.82,.17);
- P q={410+21*b,227};D ang=.08+.47*b;
+ P q={417+20*b,227};D ang=-.06+.41*b;
  P d={sin(ang),cos(ang)},tip=q+d*218;
  for(int i=0;i<30;i++){
  D x=422+i*7+58*sm(t,8,12)*sin(i*.16),y=448+23*sin(i*23)-31*b*pulse(x,tip.x,35);
  oval(x,y,12,5,1.5*sin(i+x*.01),i%2?amber:0xe87032,1.3);}
- tr(q.x,q.y,-ang);R(-6,-85,12,294,6,coffee,2);M(-13,176);L(14,176);L(41,230);L(-42,230);closep();paintPath(amber,3);for(int i=-4;i<5;i++)line(3*i,182,9*i,224,2,coffee);R(-20,183,40,11,3,red,2);pop();
- grip(l,0,-1,q-d*35,1,.09,-.56);
- grip(l,0,1,q+d*41,1,.04,-.56);
+ tr(q.x,q.y,-ang);R(-6,-55,12,264,6,coffee,2);M(-13,176);L(14,176);L(41,230);L(-42,230);closep();paintPath(amber,3);for(int i=-4;i<5;i++)line(3*i,182,9*i,224,2,coffee);R(-20,183,40,11,3,red,2);pop();
+ grip(l,0,-1,q-d*2,1,.09,-.56);
+ grip(l,0,1,q+d*66,1,.04,-.56);
  }else{
  D pull=sm(t,.6,2.8)+sm(t,3.23,5)+sm(t,8.6,11.86)+sm(t,12,13.8);
  D p=fmod(t,2.45),k=sm(p,.06,1.59)-sm(p,1.59,2.45);
@@ -209,11 +209,35 @@ void sports(int j,D t,bool after){
  gesture(r,2,1,72,87-140*a,-1,.11);gesture(r,2,-1,-22,111,1,.18);
  P w=r.shoulder(1)+P{-52,(87-140*a)*r.z};
  e(w.x,w.y,16,16,amber,3);e(w.x,w.y,12,12,wh,2);line(w.x,w.y,w.x+7*cos(6*t),w.y+8*sin(6*t),2);
- for(int i=0;i<3;i++){
- D u=after?.5+.5*sin(t*6-i*.8):.06;
- Body b=actor(138+164*i,455,.74,1,i==1?0:3,t,.13+.13*u,8+49*u,.46-.68*u,-.49,-.14*u);
- for(int d:{-1,1})gesture(b,i==1?0:3,d,d*16,86-76*u,-.75,.42);
+ watch(155,402,.69,3,1,t,.18+.5*v);
+ watch(310,399,.64,4,1,t,.34*v);
+ tr(-79,66,0,.89);
+ {
+ t=after?(t-10)*1.84+3.1:t*1.46;D p=0;
+ for(int j=0;j<4;j++)p+=bell(t,.31+j*3.04,1.74+j*3.04,1.91+j*3.04,2.51+j*3.04);
+ D angle=.530-.350*p;
+ P toe={244,447};P axis{cos(angle),-sin(angle)};
+ P hip=toe+axis*150;D a=PI/2-angle;
+ P neck=hip+axis*96;
+ glow(441,469,316,26,0x151745,.42);
+ for(int j:{-1,1}){
+  P q=toe+P{j*13.,j*6.},h=hip+P{j*13.,j*6.};leg(h,q,1,1,j>0,-.41);
  }
+ tr(hip.x,hip.y,a,.94);Model::torso(0,35);pop();
+ P head=neck+axis*91+P{4,-24};
+ tr(head.x,head.y,.41+.21*p,.694);child(t,.89,.73,1-.68*p,-.34-.3*p,.8);pop();
+ for(int j:{-1,1}){
+  P anchor={486+j*32.,450.+7*j};
+  P from=neck+P{j*27.,j*7.};
+  limb(from,anchor,1,1,blue,.9,.15,0,3);
+  e(anchor.x+10,anchor.y+18,33,4,ink,0,ink,.16);
+ }
+ if(t>6)for(int k=0;k<3;k++){
+  D u=fmod(t*1.21+k*.33,1.);e(head.x+62+u*23,head.y+13+65*u,4,6,0x44ccfc,1.4,ink,1-u);
+ }
+
+ }
+ pop();
  }else{
  Body r=actor(802,416,.83,-1,4,t,-.05,0,.49,.14,.07*a);
  gesture(r,4,-1,-21,95,1.3);
@@ -243,5 +267,27 @@ void wide(int j,D t,string k){
  else if(j==2||j==3||j==12)chores(j,t,after);
  else if(j==7||j==11)sports(j,t,after);
  else relay(j,t,after);
+ pop();
+}
+
+
+// Fit a second live shot to the glass plane of the phone.
+struct GlassMatrix { double xx,yx,xy,yy,x0,y0; };
+extern "C" void cairo_transform(S,const GlassMatrix*);
+void liveview(int f,D t){
+ char name[70];sprintf(name,"cache/%03d.screen",f);auto file=fopen(name,"r");if(!file)abort();
+ double x,y,x1,y1,x2,y2;int m=fscanf(file,"%lf %lf %lf %lf %lf %lf",&x,&y,&x1,&y1,&x2,&y2);fclose(file);if(m!=6)abort();
+ GlassMatrix mat{(x1-x)/270,(y1-y)/270,(x2-x)/520,(y2-y)/520,x,y};
+ save();cairo_transform(cr,&mat);M(0,0);L(270,0);L(270,520);L(0,520);closep();cairo_clip(cr);
+ draw(load("bg/w.png"),-324,0,938,528);
+ D q=sm(t,4.25,5.49),k=sin(5*t);
+ Body b=actor(72,369,.53,1,0,t,.075,8+6*k,.77,-.27,.11*k);
+ Body r=actor(197,373,.72,-1,1,t,-.07,0,.75,.4,-.08*sin(3*t));
+ for(int i:{-1,1}){
+ gesture(b,0,i,i*23,45-89*q-14*sin(6*t+i),-1.18,.88);
+ gesture(r,1,i,i<0?-18:43,64-43*q+16*k,-.58,.53);}
+ for(int i:{-1,1})for(int v:{-1,1}){D u=135+i*113,w=249+v*139;line(u,w,u-28*i,w,4,wh);line(u,w,u,w-29*v,4,wh);}
+ R(10,15,91,34,10,ink,0,ink,.7);e(29,32,8,8,red);textAt("REC",65,40,20,wh);
+ e(135,460,34,34,wh,3);R(117,442,36,36,7,red);
  pop();
 }

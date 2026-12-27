@@ -61,7 +61,13 @@ def lens(j,u):
   block('glass',p(0,32,60),(66,130,2),7 if j==8 else 11,61,2)
   block('ear',p(0,152,63),(17,3,1),8,62,1)
   if j==0:
-   for i in [-1,1]:
+   # Orthographic screen plane for the live inset. Coordinates in output space.
+   def screen(x,y):
+    pt=view@world(p(x,y,64))+offset
+    return (pt.x,540-pt.y)
+   with open('cache/%03d.screen'%F,'w') as out:
+    print(*screen(-63,147),*screen(63,147),*screen(-63,-95),file=out)
+   for i in []:
     x=31*i;y=63+18*i+5*sin(7*u+i)
     ball('coat',p(x,y-43,65),(28,37,4),1 if i<0 else 3,63)
     ball('hair',p(x,y+9,65),(29,30,5),15 if i<0 else 0,64)
@@ -85,6 +91,13 @@ def build(f):
  elif j in (2,5,10,11):rods(j,u)
  elif j in (3,12):
   cable(22 if j==3 else 21,u*6.92+(4 if j==12 else 0))
+  if j==12:
+   # Load is below the lead hand, with a horizontal counter-pull towards the tyre.
+   A=rz(-70+5*sin(4*pi*u))@ry(15-28*u)
+   ctr=array(p(496,262,0))
+   for *_,v in parts:
+    v[:,:,:3]=(v[:,:,:3]-array(offset))@array(A).T+ctr+array(p(-61*sin(pi*u),23*sin(4*pi*u)))
+    v[:,:,3:]=v[:,:,3:]@array(A).T
  elif j==4:
   passbox(99*u)
   turn=rx(24+28*sin(pi*u))@ry(24-48*u)

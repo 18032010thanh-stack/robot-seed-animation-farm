@@ -7,6 +7,6 @@ void scene(D a){
  string k(1,venues[j]);
  if(t>=cuts[j][0]&&t<cuts[j][1]){
  draw(load(("cache/"+k+".png").c_str()),-3,-3,966,546);
- Close::picture(F,atoi(getenv("SIZE")?getenv("SIZE"):"448"));return;} wide(j,t,k);
+ Close::picture(F,atoi(getenv("SIZE")?getenv("SIZE"):"448"));if(j==0)liveview(F,t);return;} wide(j,t,k);
 }
 #include "main.h"
