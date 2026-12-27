@@ -1,0 +1,64 @@
+name: Publish birthday short
+on:
+  push:
+    branches: [ba-oi-sinh-nhat]
+    paths: ['.github/workflows/birthday-release.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency: ba-oi-sinh-nhat-v1
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          name: birthday
+          github-token: ${{ github.token }}
+          run-id: 52075894750
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52035630626
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plate-*
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 52072871966
+          path: rig10
+      - uses: actions/download-artifact@v4
+        with:
+          name: plate-p
+          github-token: ${{ github.token }}
+          run-id: 52075310913
+          path: rig10
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: banh-sinh-nhat-cua-ba-v1
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          test -s rig10/form.bin
+          for k in y k v p;do test -s rig10/bg/$k.png;done
+          mkdir BIRTHDAY
+          cp rig10/{*.h,stage.cpp,episode.cpp,score.m4a,act.py,mesh.py,motion.py,hero.py,plan.py,wide.py,patio.py,form.py,film.sh,finish.sh,setup.sh,form.bin,EPISODE.md,render-episode.sh} BIRTHDAY/
+          cp -r rig10/bg BIRTHDAY/
+          zip -qr BANH_SINH_NHAT_SOURCE.zip BIRTHDAY .github/workflows/birthday*.yml
+          unzip -tq BANH_SINH_NHAT_SOURCE.zip
+          sha256sum BANH_SINH_NHAT_SOURCE.zip >> SHA256SUMS
+          gh release create "$TAG" BANH_SINH_NHAT_CUA_BA.mp4 BANH_SINH_NHAT_SOURCE.zip SHA256SUMS --target "$GITHUB_SHA" --title "Bánh sinh nhật của bà" --notes "Một chiếc cốc, một quả bóng và một vị khách bốn chân. Phim hoạt hình ngắn 01:08 · Full HD · 25 hình/giây · Nhạc gốc và thoại chữ tiếng Việt." --latest=false
+          for f in *.mp4 BANH_SINH_NHAT_SOURCE.zip;do
+            url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f"
+            curl -fsSL --retry 6 --retry-all-errors -o verified "$url"
+            cmp verified "$f"
+            echo "Verified $url"
+          done
